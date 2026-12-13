@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the per-group Smithy JSON models in .generated-specs into
  * the Microsoft Graph Effect SDK.
@@ -19,6 +18,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *   • `x-ms-pageable` list ops paginate in cursor mode over
  *     `@odata.nextLink` (see src/pagination.ts and src/protocol.ts)
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";

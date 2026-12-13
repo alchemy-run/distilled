@@ -1,3 +1,16 @@
+/**
+ * Fly.io protocols -- Machines REST, UI-EX REST (MPG), and Sprites REST. The
+ * GraphQL API is a Query SDK (`./GraphQL`, src/graphql-transport.ts).
+ *
+ * Machines (`FlyIoProtocol`) is a plain bearer-token JSON API at
+ * `api.machines.dev` (routes carry the `/v1` prefix). MPG (`FlyApiProtocol`) is the same token against
+ * `https://api.fly.io`.
+ *
+ * Sprites (`SpritesProtocol`) sends the {@link SpritesCredentials} token as
+ * `Authorization: Bearer` at `https://api.sprites.dev/v1`. The Sprites API
+ * rejects a Fly token, and the protocol never mints a Sprites token.
+ */
+
 import { InternalServerError } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
@@ -15,18 +28,6 @@ import {
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-/**
- * Fly.io protocols -- Machines REST, UI-EX REST (MPG), and Sprites REST. The
- * GraphQL API is a Query SDK (`./GraphQL`, src/graphql-transport.ts).
- *
- * Machines (`FlyIoProtocol`) is a plain bearer-token JSON API at
- * `api.machines.dev` (routes carry the `/v1` prefix). MPG (`FlyApiProtocol`) is the same token against
- * `https://api.fly.io`.
- *
- * Sprites (`SpritesProtocol`) sends the {@link SpritesCredentials} token as
- * `Authorization: Bearer` at `https://api.sprites.dev/v1`. The Sprites API
- * rejects a Fly token, and the protocol never mints a Sprites token.
- */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";

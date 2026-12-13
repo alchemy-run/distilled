@@ -1,3 +1,11 @@
+/**
+ * Linear {@link GqlTransport}: POST /graphql with an API key or OAuth token.
+ *
+ * Returns the parsed `data` and raw `errors`; `Query.fn` classifies the
+ * errors into the typed tags declared in `patches/graphql/`. Failures that
+ * never produce a GraphQL body are {@link GraphQLTransportError}.
+ */
+
 import {
   GqlTransport,
   GraphQLTransportError,
@@ -6,13 +14,6 @@ import {
 } from "@distilled.cloud/core/graphql";
 import * as Send from "@distilled.cloud/core/send";
 import type * as Context from "effect/Context";
-/**
- * Linear {@link GqlTransport}: POST /graphql with an API key or OAuth token.
- *
- * Returns the parsed `data` and raw `errors`; `Query.fn` classifies the
- * errors into the typed tags declared in `patches/graphql/`. Failures that
- * never produce a GraphQL body are {@link GraphQLTransportError}.
- */
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";

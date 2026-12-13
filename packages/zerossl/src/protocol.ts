@@ -1,3 +1,14 @@
+/**
+ * ZeroSslProtocol -- hand-written.
+ *
+ * ZeroSSL's REST API is JSON at `https://api.zerossl.com` authenticated by
+ * the account's access key in the `Authorization: ApiKey` header. Failures
+ * arrive as `{ success: false, error: { code, type, info? } }`, usually with
+ * HTTP 200, so the decoder inspects the envelope and matches `error.type`
+ * against the operation's typed error classes before trusting the status
+ * (core's class for it, which the service declares: `ZeroSslServiceErrors`).
+ */
+
 import { InternalServerError } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
@@ -13,16 +24,6 @@ import {
   unwrapRedactedDeep,
   wrapSensitive,
 } from "@distilled.cloud/core/protocol-rest";
-/**
- * ZeroSslProtocol -- hand-written.
- *
- * ZeroSSL's REST API is JSON at `https://api.zerossl.com` authenticated by
- * the account's access key in the `Authorization: ApiKey` header. Failures
- * arrive as `{ success: false, error: { code, type, info? } }`, usually with
- * HTTP 200, so the decoder inspects the envelope and matches `error.type`
- * against the operation's typed error classes before trusting the status
- * (core's class for it, which the service declares: `ZeroSslServiceErrors`).
- */
 import {
   failUnlessLenient,
   isValidating,

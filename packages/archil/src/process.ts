@@ -19,6 +19,7 @@
  * with `attach({ offset })` resumes without duplicating output. Processes
  * keep running when a socket closes.
  */
+
 import * as Category from "@distilled.cloud/core/category";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

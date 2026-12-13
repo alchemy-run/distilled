@@ -1,6 +1,3 @@
-import { reveal } from "@distilled.cloud/core/redacted";
-import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
-import type { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 /**
  * Resend webhook verification -- hand-written.
  *
@@ -23,6 +20,10 @@ import type { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
  * if (event.type === "email.bounced") event.data.bounce.type;
  * ```
  */
+
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
+import type { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
 import { ResendWebhookPayloadParseError, ResendWebhookSignatureError } from "./errors.ts";

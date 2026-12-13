@@ -13,6 +13,7 @@
  * prints that same shape to stdout instead of the markdown. `--runs`
  * defaults to `$BENCH_RUNS`, then 3.
  */
+
 import { spawn, spawnSync } from "node:child_process";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";

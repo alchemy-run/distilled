@@ -1,11 +1,3 @@
-import {
-  GqlTransport,
-  GraphQLTransportError,
-  type CompiledOperation,
-  type RawGraphQLError,
-} from "@distilled.cloud/core/graphql";
-import * as Send from "@distilled.cloud/core/send";
-import type * as Context from "effect/Context";
 /**
  * EAS {@link GqlTransport}: POST `<apiBaseUrl>/graphql` with an Expo access
  * token as `Authorization: Bearer`.
@@ -15,6 +7,15 @@ import type * as Context from "effect/Context";
  * `patches/graphql/`. Failures that never produce a GraphQL body are
  * {@link GraphQLTransportError}.
  */
+
+import {
+  GqlTransport,
+  GraphQLTransportError,
+  type CompiledOperation,
+  type RawGraphQLError,
+} from "@distilled.cloud/core/graphql";
+import * as Send from "@distilled.cloud/core/send";
+import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";

@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Modal
  * Effect SDK.
@@ -12,6 +11,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * Wire names are proto3 JSON camelCase, which convert.ts already uses as
  * Smithy member names, so no renaming.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";

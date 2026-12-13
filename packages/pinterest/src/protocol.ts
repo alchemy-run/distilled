@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * PinterestProtocol -- the shared REST protocol instantiated for the
  * Pinterest API v5.
@@ -12,6 +10,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             (core's default error envelope) map to the shared
  *             HTTP-status classes, then {@link UnknownPinterestError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

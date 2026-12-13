@@ -10,6 +10,7 @@
  * which is how generated services reach it as `T.ErrorMessage`, and defines
  * the `hasErrorMessage` lookup alongside the other annotation getters.
  */
+
 import { makeAnnotation } from "@distilled.cloud/core/trait";
 
 /**

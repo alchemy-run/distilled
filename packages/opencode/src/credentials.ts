@@ -7,6 +7,7 @@
  * local HTTP server; set `OPENCODE_SERVER_PASSWORD` to protect it with HTTP
  * basic auth (username defaults to `opencode`).
  */
+
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

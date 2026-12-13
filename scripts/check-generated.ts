@@ -20,6 +20,7 @@
  * left out: `distilled.generatedAt` is today's date. The formatter needs no
  * check here: `pnpm format:check` already covers the generated files.
  */
+
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

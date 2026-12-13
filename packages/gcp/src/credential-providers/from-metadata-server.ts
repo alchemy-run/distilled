@@ -3,6 +3,7 @@
  * Functions and App Engine, the attached service account's access token
  * and the project id come from `http://metadata.google.internal`.
  */
+
 import { encodeLabel, InvalidInput, originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

@@ -24,6 +24,7 @@
  * {@link dropProtocolParameters} removes them before conversion rather than
  * making each one a per-call input.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

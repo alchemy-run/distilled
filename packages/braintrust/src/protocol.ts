@@ -1,11 +1,12 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * BraintrustProtocol -- hand-written.
  *
  * Braintrust speaks bearer-authenticated JSON REST (no response envelope), so
  * the whole protocol is one `restProtocol` call from `core/protocol-rest`.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

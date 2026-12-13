@@ -1,24 +1,3 @@
-import { InternalServerError } from "@distilled.cloud/core/errors";
-import type {
-  DecodeArgs,
-  EncodeArgs,
-  ErrorOf,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import {
-  buildRequest,
-  getAnn,
-  mapKeys,
-  matchTypedError,
-} from "@distilled.cloud/core/protocol-http";
-import {
-  declaredStatusClass,
-  unwrapRedactedDeep,
-  validateSuccess,
-} from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 /**
  * MongodbAtlasProtocol -- hand-written.
  *
@@ -44,6 +23,28 @@ import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
  *             {@link UnknownMongodbAtlasError} -- with `retryAfter` stamped
  *             from the standard hint headers on retryable statuses.
  */
+
+import { InternalServerError } from "@distilled.cloud/core/errors";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import {
+  buildRequest,
+  getAnn,
+  mapKeys,
+  matchTypedError,
+} from "@distilled.cloud/core/protocol-http";
+import {
+  declaredStatusClass,
+  unwrapRedactedDeep,
+  validateSuccess,
+} from "@distilled.cloud/core/protocol-rest";
+import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

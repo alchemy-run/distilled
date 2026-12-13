@@ -1,6 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { refreshing } from "@distilled.cloud/core/token-cache";
 /**
  * 1Password credentials -- hand-written. One credentials service per API,
  * because each authenticates differently:
@@ -14,6 +11,10 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
  * Each service holds an *effect* that resolves the current credentials; the
  * protocol resolves it per request on the calling fiber.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";

@@ -49,6 +49,7 @@
  * invoice scenario): the first page, in the manifest's order, is read, and
  * the others are named in a warning.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 

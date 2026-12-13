@@ -1,7 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
-import { refreshing } from "@distilled.cloud/core/token-cache";
 /**
  * Auth0 credentials -- hand-written.
  *
@@ -19,6 +15,11 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
  * at setup, and no call fails for it. A failed token exchange is a failed
  * request at run time: it fails the call with {@link TokenRequestFailed}.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
+import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";

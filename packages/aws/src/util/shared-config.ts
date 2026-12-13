@@ -7,6 +7,7 @@
  * A file that exists but cannot be read or parsed fails with
  * `SharedConfigError`.
  */
+
 import { homedir } from "node:os";
 import { join, sep } from "node:path";
 import * as Effect from "effect/Effect";

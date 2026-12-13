@@ -3,6 +3,7 @@
  * function: generated code imports this only where a trait has one
  * (messaging operations). See `packages/dev/src/codegen/telemetry-traits.md`.
  */
+
 import type { SpanRename } from "./telemetry.ts";
 
 const PLACEHOLDER = /\{([^{}]+)\}/g;

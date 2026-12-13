@@ -1,5 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * Chronosphere credentials -- hand-written.
  *
@@ -15,6 +13,9 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
  * missing variable or an instance that is more than a host is a
  * `ConfigError` at setup, and no call fails for it.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,8 +1,3 @@
-import {
-  getPath,
-  missingPaginationConfig,
-  type PaginationStrategy,
-} from "@distilled.cloud/core/pagination";
 /**
  * Mux pagination -- hand-written.
  *
@@ -14,6 +9,12 @@ import {
  * `page + 1` and stops once a page has no items): request `page`, `page+1`,
  * ... until a page comes back empty.
  */
+
+import {
+  getPath,
+  missingPaginationConfig,
+  type PaginationStrategy,
+} from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

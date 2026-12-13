@@ -12,6 +12,7 @@
  * stamps `T.RestliMethod(...)` on its input, and the protocol sends it as
  * `X-RestLi-Method`.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {

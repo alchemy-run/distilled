@@ -1,26 +1,3 @@
-import { InternalServerError } from "@distilled.cloud/core/errors";
-import type {
-  DeclaredError,
-  DeclaredErrorClass,
-  DecodeArgs,
-  EncodeArgs,
-  ErrorOf,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import {
-  buildRequest,
-  getAnn,
-  mapKeys,
-  matchTypedError,
-} from "@distilled.cloud/core/protocol-http";
-import {
-  declaredStatusClass,
-  unwrapRedactedDeep,
-  validateSuccess,
-} from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 /**
  * SupabaseProtocol -- hand-written.
  *
@@ -51,6 +28,30 @@ import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
  *             are the service's errors (`SupabaseServiceErrors`): the
  *             protocol builds one only from the classes the operation lists.
  */
+
+import { InternalServerError } from "@distilled.cloud/core/errors";
+import type {
+  DeclaredError,
+  DeclaredErrorClass,
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import {
+  buildRequest,
+  getAnn,
+  mapKeys,
+  matchTypedError,
+} from "@distilled.cloud/core/protocol-http";
+import {
+  declaredStatusClass,
+  unwrapRedactedDeep,
+  validateSuccess,
+} from "@distilled.cloud/core/protocol-rest";
+import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import { httpSymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";

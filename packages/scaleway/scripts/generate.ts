@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * Scaleway Effect SDK.
@@ -22,6 +21,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * `lb_zoned_v1.ts`) while the barrel exports them camelCased
  * (`instanceV1.listServers`, `lbZonedV1.listLbs`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

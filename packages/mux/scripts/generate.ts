@@ -17,6 +17,7 @@
  * src/pagination.ts's `paginatePage` walks it the way Mux's official SDKs do:
  * `page`, `page+1`, … until a page comes back empty.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {

@@ -1,3 +1,29 @@
+/**
+ * CloudflareProtocol -- hand-written.
+ *
+ * Speaks Cloudflare's client-v4 JSON protocol. The generic request/response
+ * machinery (trait-driven request building, recursive wire-name mapping,
+ * typed-error matcher evaluation) lives in
+ * `@distilled.cloud/core/protocol-http`; this module supplies what is
+ * Cloudflare's own:
+ *
+ *   request:  credentials -> auth headers + API base URL, the Bearer-prefix
+ *             quirk for member-supplied Authorization headers, snake_case
+ *             wire names for unknown input keys
+ *
+ *   response: { success, errors, messages, result, result_info }
+ *             * success:false / non-2xx -> typed error, matched like the
+ *               distilled cloudflare client (per-op matchers, global error
+ *               codes, throttling, HTTP status, unknown fallback). A class
+ *               of the service's errors (`CloudflareServiceErrors`) is
+ *               built from the classes the operation lists, never by name
+ *             * result (the payload) -> mapped onto the output schema:
+ *                 EnvelopePayload()  -> receives the whole `result`
+ *                 Header(name?)      -> read from a response header
+ *                 ResponseCode()     -> the HTTP status code
+ *                 (otherwise)        -> result.<field>
+ */
+
 import * as API from "@distilled.cloud/core/api";
 import { retryableKey } from "@distilled.cloud/core/category";
 import {
@@ -54,31 +80,6 @@ import {
   labelSymbol,
   responseCodeSymbol,
 } from "@distilled.cloud/core/trait";
-/**
- * CloudflareProtocol -- hand-written.
- *
- * Speaks Cloudflare's client-v4 JSON protocol. The generic request/response
- * machinery (trait-driven request building, recursive wire-name mapping,
- * typed-error matcher evaluation) lives in
- * `@distilled.cloud/core/protocol-http`; this module supplies what is
- * Cloudflare's own:
- *
- *   request:  credentials -> auth headers + API base URL, the Bearer-prefix
- *             quirk for member-supplied Authorization headers, snake_case
- *             wire names for unknown input keys
- *
- *   response: { success, errors, messages, result, result_info }
- *             * success:false / non-2xx -> typed error, matched like the
- *               distilled cloudflare client (per-op matchers, global error
- *               codes, throttling, HTTP status, unknown fallback). A class
- *               of the service's errors (`CloudflareServiceErrors`) is
- *               built from the classes the operation lists, never by name
- *             * result (the payload) -> mapped onto the output schema:
- *                 EnvelopePayload()  -> receives the whole `result`
- *                 Header(name?)      -> read from a response header
- *                 ResponseCode()     -> the HTTP status code
- *                 (otherwise)        -> result.<field>
- */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";

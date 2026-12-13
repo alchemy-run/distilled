@@ -8,6 +8,7 @@
  * same rule. Fix a failure with `--` for an em dash, `'` / `"` for curly
  * quotes, `->` for arrows, or a `\u` escape inside a string.
  */
+
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
