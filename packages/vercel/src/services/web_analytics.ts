@@ -128,6 +128,7 @@ export interface AggregateEventsResponseDataCase0Item {
   eventName?: string | undefined;
   flags?: string | undefined;
   groupId?: string | undefined;
+  isBot?: string | undefined;
   osName?: string | undefined;
   projectId?: string | undefined;
   projectName?: string | undefined;
@@ -157,6 +158,7 @@ export interface AggregateEventsResponseDataCase1Item {
   eventName: string;
   flags: string;
   groupId: string;
+  isBot: string;
   osName: string;
   projectId: string;
   projectName: string;
@@ -266,6 +268,7 @@ export interface AggregatePageviewsResponseDataCase0Item {
   environment?: string | undefined;
   flags?: string | undefined;
   groupId?: string | undefined;
+  isBot?: string | undefined;
   osName?: string | undefined;
   projectId?: string | undefined;
   projectName?: string | undefined;
@@ -294,6 +297,7 @@ export interface AggregatePageviewsResponseDataCase1Item {
   environment: string;
   flags: string;
   groupId: string;
+  isBot: string;
   osName: string;
   projectId: string;
   projectName: string;
