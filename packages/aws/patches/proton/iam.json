@@ -1,0 +1,13 @@
+{
+  "description": "Corrections to what AWS's Service Authorization Reference says these operations are authorized as, where it disagrees (scripts/iam.ts). Each `reason` is the evidence.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.proton#UpdateTemplateSyncConfig/traits/com.distilled.iam#override",
+      "value": {
+        "reason": "The December 2026 reference maps UpdateTemplateSyncConfig to no action, though it still lists the proton:UpdateTemplateSyncConfig action; the November reference mapped the operation to it, like its Create/Delete/Get siblings.",
+        "actions": ["proton:UpdateTemplateSyncConfig"]
+      }
+    }
+  ]
+}
