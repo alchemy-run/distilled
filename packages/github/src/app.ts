@@ -1,5 +1,3 @@
-import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
-import { refreshing } from "@distilled.cloud/core/token-cache";
 /**
  * GitHub App authentication -- hand-written.
  *
@@ -34,6 +32,9 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
  * );
  * ```
  */
+
+import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
+import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
@@ -154,8 +155,9 @@ const signJwt = (
       }),
     );
   }
-  const header = toBase64Url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const header = toBase64Url('{"alg":"RS256","typ":"JWT"}');
   const claims = toBase64Url(
+    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the claims are a string and two numbers that this function builds
     JSON.stringify({
       iss: String(config.appId),
       iat: issuedAt,

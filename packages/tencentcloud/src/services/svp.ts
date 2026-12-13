@@ -52,6 +52,10 @@ export interface DescribeSavingPlanCoverageRequest {
   Offset: number;
   Limit: number;
   PeriodType?: number | undefined;
+  ProductCode?: string | undefined;
+  SubProductCode?: string | undefined;
+  RegionId?: number | undefined;
+  ActionType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -73,11 +77,15 @@ export interface SavingPlanCoverageDetail {
   SubBillingItemName?: string | undefined;
   BillingItemName?: string | undefined;
   SubProductName?: string | undefined;
+  ActionType?: string | undefined;
+  ActionName?: string | undefined;
 }
 export type SavingPlanCoverageDetailList = Array<SavingPlanCoverageDetail>;
 export interface SavingPlanCoverageRate {
   DatePoint?: string | undefined;
   Rate?: number | undefined;
+  SpCoveredAmount?: number | undefined;
+  SpUncoveredAmount?: number | undefined;
 }
 export type SavingPlanCoverageRateList = Array<SavingPlanCoverageRate>;
 export interface DescribeSavingPlanCoverageResponse {
@@ -310,6 +318,10 @@ function __c1(j: number): any {
           Offset: S.Number,
           Limit: S.Number,
           PeriodType: S.optional(S.Number),
+          ProductCode: S.optional(S.String),
+          SubProductCode: S.optional(S.String),
+          RegionId: S.optional(S.Number),
+          ActionType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "svp", version: "2024-01-25", action: "DescribeSavingPlanCoverage" }),
@@ -335,6 +347,8 @@ function __c1(j: number): any {
           SubBillingItemName: S.optional(S.String),
           BillingItemName: S.optional(S.String),
           SubProductName: S.optional(S.String),
+          ActionType: S.optional(S.String),
+          ActionName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SavingPlanCoverageDetail" });
     case 2:
@@ -344,6 +358,8 @@ function __c1(j: number): any {
         S.Struct({
           DatePoint: S.optional(S.String),
           Rate: S.optional(S.Number),
+          SpCoveredAmount: S.optional(S.Number),
+          SpUncoveredAmount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SavingPlanCoverageRate" });
     case 4:

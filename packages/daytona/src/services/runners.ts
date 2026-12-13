@@ -35,7 +35,12 @@ export class RunnerNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Daytona Cloud doesn't serve runner listing to this organization (HTTP 404 "Cannot GET /api/runners"). */
 export class RunnersUnavailable
@@ -46,8 +51,29 @@ export class RunnersUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Cannot GET /api/runners" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
+export interface AbortRunnerApiKeyRotationRequest {
+  /** Runner ID */
+  id: string;
+  /** Use with JWT to specify the organization ID */
+  xDaytonaOrganizationID?: string | undefined;
+}
+export interface AbortRunnerApiKeyRotationResponse {}
+export interface CommitRunnerApiKeyRotationRequest {
+  /** Runner ID */
+  id: string;
+  /** Use with JWT to specify the organization ID */
+  xDaytonaOrganizationID?: string | undefined;
+  /** How long (in seconds) the previous API key keeps authenticating after the commit. Between 300 seconds (longer than the proxy runner-info cache) and 24 hours. Defaults to the server-configured grace period. */
+  gracePeriodSeconds?: number | undefined;
+}
+export interface CommitRunnerApiKeyRotationResponse {}
 /** Tags to associate with the runner */
 export type CreateRunnerRequestTagsList = Array<string>;
 /** The sandbox class supported by the runner. Defaults to container when omitted or null. */
@@ -61,6 +87,8 @@ export interface CreateRunnerRequest {
   tags?: CreateRunnerRequestTagsList | undefined;
   /** The sandbox class supported by the runner. Defaults to container when omitted or null. */
   sandboxClass?: CreateRunnerSandboxClass | (string & {}) | null | undefined;
+  /** When set, the runner's API key only authenticates requests coming from this IPv4 or IPv6 address */
+  ipAddress?: string | null | undefined;
 }
 export interface CreateRunnerResponse {
   /** The ID of the runner */
@@ -140,6 +168,8 @@ export interface RunnerFull {
   unschedulable: boolean;
   /** Tags associated with the runner */
   tags: RunnerFullTagsList;
+  /** The only client IP address the runner's API key authenticates from; null when unrestricted */
+  ipAddress?: string | null | undefined;
   /** The creation timestamp of the runner */
   createdAt: string;
   /** The last update timestamp of the runner */
@@ -220,6 +250,8 @@ export interface Runner {
   unschedulable: boolean;
   /** Tags associated with the runner */
   tags: RunnerTagsList;
+  /** The only client IP address the runner's API key authenticates from; null when unrestricted */
+  ipAddress?: string | null | undefined;
   /** The creation timestamp of the runner */
   createdAt: string;
   /** The last update timestamp of the runner */
@@ -270,6 +302,33 @@ export interface ListRunnersRequest {
 }
 export type ListRunnersResponseBodyList = Array<Runner>;
 export type ListRunnersResponse = ListRunnersResponseBodyList;
+export interface RevokeRunnerPreviousApiKeyRequest {
+  /** Runner ID */
+  id: string;
+  /** Use with JWT to specify the organization ID */
+  xDaytonaOrganizationID?: string | undefined;
+}
+export interface RevokeRunnerPreviousApiKeyResponse {}
+export interface RollbackRunnerApiKeyRotationRequest {
+  /** Runner ID */
+  id: string;
+  /** Use with JWT to specify the organization ID */
+  xDaytonaOrganizationID?: string | undefined;
+}
+export interface RollbackRunnerApiKeyRotationResponse {}
+export interface RotateApiKeyForAuthenticatedRunnerRequest {}
+export interface RotateRunnerApiKeyResponse {
+  /** The ID of the runner */
+  id: string;
+  /** The staged API key for the runner. It is accepted for authentication immediately, but only sent to the runner once the rotation is committed. This is the only time it is exposed. */
+  apiKey: string | Redacted.Redacted<string>;
+}
+export interface RotateRunnerApiKeyRequest {
+  /** Runner ID */
+  id: string;
+  /** Use with JWT to specify the organization ID */
+  xDaytonaOrganizationID?: string | undefined;
+}
 export type RunnerFabricHealthTransport = "roce-v2";
 export interface RunnerFabricRail {
   index: number;
@@ -369,6 +428,42 @@ export interface UpdateRunnerSchedulingRequest {
   /** Whether the scheduler stops placing new sandboxes on the runner. */
   unschedulable: boolean;
 }
+export type AbortRunnerApiKeyRotationError = DaytonaOpError;
+/** Abort runner API key rotation Discards the staged API key. Safe at any point before commit. Idempotent. */
+export const abortRunnerApiKeyRotation: API.OperationMethod<
+  AbortRunnerApiKeyRotationRequest,
+  AbortRunnerApiKeyRotationResponse,
+  AbortRunnerApiKeyRotationError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c10, 0) as any as S.Schema<AbortRunnerApiKeyRotationRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<AbortRunnerApiKeyRotationResponse>,
+  errors: [],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AbortRunnerApiKeyRotation",
+}));
+
+export type CommitRunnerApiKeyRotationError = DaytonaOpError;
+/** Commit runner API key rotation Promotes the staged API key to active. Only commit once the runner accepts the staged key. The previous key keeps authenticating until the grace period ends. */
+export const commitRunnerApiKeyRotation: API.OperationMethod<
+  CommitRunnerApiKeyRotationRequest,
+  CommitRunnerApiKeyRotationResponse,
+  CommitRunnerApiKeyRotationError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c12, 0) as any as S.Schema<CommitRunnerApiKeyRotationRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<CommitRunnerApiKeyRotationResponse>,
+  errors: [],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CommitRunnerApiKeyRotation",
+}));
+
 export type CreateRunnerError = DaytonaOpError;
 /** Create runner */
 export const createRunner: API.OperationMethod<
@@ -377,8 +472,8 @@ export const createRunner: API.OperationMethod<
   CreateRunnerError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreateRunnerRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<CreateRunnerResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<CreateRunnerRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<CreateRunnerResponse>,
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -395,8 +490,8 @@ export const deleteRunner: API.OperationMethod<
   DeleteRunnerError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteRunnerRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DeleteRunnerResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DeleteRunnerRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<DeleteRunnerResponse>,
   errors: [RunnerNotFound],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -413,8 +508,8 @@ export const getInfoForAuthenticatedRunner: API.OperationMethod<
   GetInfoForAuthenticatedRunnerError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetInfoForAuthenticatedRunnerRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<RunnerFull>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetInfoForAuthenticatedRunnerRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<RunnerFull>,
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -431,8 +526,8 @@ export const getRunner: API.OperationMethod<
   GetRunnerError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetRunnerRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<Runner>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetRunnerRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<Runner>,
   errors: [RunnerNotFound],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -449,8 +544,8 @@ export const getRunnerBySandboxId: API.OperationMethod<
   GetRunnerBySandboxIdError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetRunnerBySandboxIdRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<RunnerFull>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetRunnerBySandboxIdRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<RunnerFull>,
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -467,8 +562,8 @@ export const getRunnerFullById: API.OperationMethod<
   GetRunnerFullByIdError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetRunnerFullByIdRequest>,
-  output: __S(72, __c9, 0) as any as S.Schema<RunnerFull>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetRunnerFullByIdRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<RunnerFull>,
   errors: [RunnerNotFound],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -485,8 +580,8 @@ export const getRunnersBySnapshotRef: API.OperationMethod<
   GetRunnersBySnapshotRefError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetRunnersBySnapshotRefRequest>,
-  output: __S(115, __c14, 3) as any as S.Schema<GetRunnersBySnapshotRefResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetRunnersBySnapshotRefRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<GetRunnersBySnapshotRefResponse>,
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -503,8 +598,8 @@ export const getSnapshotRefsForAuthenticatedRunner: API.OperationMethod<
   GetSnapshotRefsForAuthenticatedRunnerError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetSnapshotRefsForAuthenticatedRunnerRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<GetSnapshotRefsForAuthenticatedRunnerResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<GetSnapshotRefsForAuthenticatedRunnerRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<GetSnapshotRefsForAuthenticatedRunnerResponse>,
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -521,14 +616,86 @@ export const listRunners: API.OperationMethod<
   ListRunnersError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListRunnersRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<ListRunnersResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<ListRunnersRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<ListRunnersResponse>,
   errors: [RunnersUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRunners",
+}));
+
+export type RevokeRunnerPreviousApiKeyError = DaytonaOpError;
+/** Revoke previous runner API key Immediately revokes the retiring key from a committed rotation instead of waiting out the grace period. Senders still holding the old key will start failing. This only stops the API from accepting the old key: the runner keeps accepting it for as long as it is in the runner environment, so remove it there too when the key is compromised. Idempotent. */
+export const revokeRunnerPreviousApiKey: API.OperationMethod<
+  RevokeRunnerPreviousApiKeyRequest,
+  RevokeRunnerPreviousApiKeyResponse,
+  RevokeRunnerPreviousApiKeyError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<RevokeRunnerPreviousApiKeyRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<RevokeRunnerPreviousApiKeyResponse>,
+  errors: [],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeRunnerPreviousApiKey",
+}));
+
+export type RollbackRunnerApiKeyRotationError = DaytonaOpError;
+/** Roll back runner API key rotation Reverts a committed rotation while the previous key is still inside its grace period: swaps the active and previous keys and refreshes the grace deadline. */
+export const rollbackRunnerApiKeyRotation: API.OperationMethod<
+  RollbackRunnerApiKeyRotationRequest,
+  RollbackRunnerApiKeyRotationResponse,
+  RollbackRunnerApiKeyRotationError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<RollbackRunnerApiKeyRotationRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<RollbackRunnerApiKeyRotationResponse>,
+  errors: [],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RollbackRunnerApiKeyRotation",
+}));
+
+export type RotateApiKeyForAuthenticatedRunnerError = DaytonaOpError;
+/** Rotate API key for authenticated runner Stages a new API key for the authenticated runner. The staged key is accepted for authentication immediately; the rotation is committed automatically once the runner starts authenticating with it. Only available to runners whose API key is bound to an IP address, and only with the active key. Fails with 409 if a rotation is already staged. */
+export const rotateApiKeyForAuthenticatedRunner: API.OperationMethod<
+  RotateApiKeyForAuthenticatedRunnerRequest,
+  RotateRunnerApiKeyResponse,
+  RotateApiKeyForAuthenticatedRunnerError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<RotateApiKeyForAuthenticatedRunnerRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<RotateRunnerApiKeyResponse>,
+  errors: [],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RotateApiKeyForAuthenticatedRunner",
+}));
+
+export type RotateRunnerApiKeyError = DaytonaOpError;
+/** Stage runner API key rotation Generates and stages a new API key for the runner. The staged key is accepted for authentication immediately, but the API and proxy keep sending the current key to the runner until the rotation is committed. Restart the runner with both keys configured (new key first), then commit. The runner accepts every key in its environment for as long as it is there: once the rotation is committed, remove the old key from the runner environment and restart it. */
+export const rotateRunnerApiKey: API.OperationMethod<
+  RotateRunnerApiKeyRequest,
+  RotateRunnerApiKeyResponse,
+  RotateRunnerApiKeyError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<RotateRunnerApiKeyRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<RotateRunnerApiKeyResponse>,
+  errors: [],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RotateRunnerApiKey",
 }));
 
 export type RunnerHealthcheckError = DaytonaOpError;
@@ -539,8 +706,8 @@ export const runnerHealthcheck: API.OperationMethod<
   RunnerHealthcheckError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15, __c1, 7) as any as S.Schema<RunnerHealthcheckRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<RunnerHealthcheckResponse>,
+  input: __S(63, __c7, 7) as any as S.Schema<RunnerHealthcheckRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<RunnerHealthcheckResponse>,
   errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -557,8 +724,8 @@ export const updateRunnerDraining: API.OperationMethod<
   UpdateRunnerDrainingError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateRunnerDrainingRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<Runner>,
+  input: __S(64, __c8, 0) as any as S.Schema<UpdateRunnerDrainingRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<Runner>,
   errors: [RunnerNotFound],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -575,8 +742,8 @@ export const updateRunnerScheduling: API.OperationMethod<
   UpdateRunnerSchedulingError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<UpdateRunnerSchedulingRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<Runner>,
+  input: __S(72, __c9, 0) as any as S.Schema<UpdateRunnerSchedulingRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<Runner>,
   errors: [RunnerNotFound],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -591,19 +758,98 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ref: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/runners/by-snapshot-ref", code: 200 })),
+      ).annotate({ identifier: "GetRunnersBySnapshotRefRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          runnerSnapshotId: S.String,
+          runnerId: S.String,
+          runnerDomain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunnerSnapshotDto" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() => __S(2, __c0, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetRunnersBySnapshotRefResponse",
+      });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/runners/me/snapshots", code: 200 })),
+      ).annotate({ identifier: "GetSnapshotRefsForAuthenticatedRunnerRequest" });
+    case 1:
+      return S.suspend(() => __S(120, __c15, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetSnapshotRefsForAuthenticatedRunnerResponse",
+      });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           regionId: S.optional(S.String.pipe(T.Query())),
           xDaytonaOrganizationID: S.optional(S.String.pipe(T.Header("X-Daytona-Organization-ID"))),
         }).pipe(T.Http({ method: "GET", uri: "/runners", code: 200 })),
       ).annotate({ identifier: "ListRunnersRequest" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(160, __c20, 0));
     case 2:
-      return S.suspend(() => __S(1, __c0, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(17, __c2, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRunnersResponse",
       });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          xDaytonaOrganizationID: S.optional(S.String.pipe(T.Header("X-Daytona-Organization-ID"))),
+        }).pipe(T.Http({ method: "DELETE", uri: "/runners/{id}/api-key/previous", code: 200 })),
+      ).annotate({ identifier: "RevokeRunnerPreviousApiKeyRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          xDaytonaOrganizationID: S.optional(S.String.pipe(T.Header("X-Daytona-Organization-ID"))),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/runners/{id}/api-key/rotate/rollback", code: 200 }),
+        ),
+      ).annotate({ identifier: "RollbackRunnerApiKeyRotationRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/runners/me/api-key/rotate", code: 200 })),
+      ).annotate({ identifier: "RotateApiKeyForAuthenticatedRunnerRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          xDaytonaOrganizationID: S.optional(S.String.pipe(T.Header("X-Daytona-Organization-ID"))),
+        }).pipe(T.Http({ method: "POST", uri: "/runners/{id}/api-key/rotate", code: 200 })),
+      ).annotate({ identifier: "RotateRunnerApiKeyRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -619,7 +865,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "RunnerFabricRail" });
     case 1:
-      return S.Array(__S(8, __c1, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.Record(S.String, S.Unknown);
     case 3:
@@ -629,8 +875,8 @@ function __c1(j: number): any {
           transport: S.String,
           profileId: S.String,
           healthy: S.Boolean,
-          rails: __S(9, __c1, 1),
-          transportConfig: __S(10, __c1, 2),
+          rails: __S(57, __c7, 1),
+          transportConfig: __S(58, __c7, 2),
           gdrHint: S.optional(S.String),
           errorReason: S.optional(S.String),
         }),
@@ -663,13 +909,13 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "RunnerServiceHealth" });
     case 6:
-      return S.Array(__S(13, __c1, 5));
+      return S.Array(__S(61, __c7, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          fabric: S.optional(__S(11, __c1, 3)),
-          metrics: S.optional(__S(12, __c1, 4)),
-          serviceHealth: S.optional(__S(14, __c1, 6)),
+          fabric: S.optional(__S(59, __c7, 3)),
+          metrics: S.optional(__S(60, __c7, 4)),
+          serviceHealth: S.optional(__S(62, __c7, 6)),
           domain: S.optional(S.String),
           proxyUrl: S.optional(S.String),
           apiUrl: S.optional(S.String),
@@ -679,7 +925,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "RunnerHealthcheckRequest" });
   }
 }
-function __c2(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -691,7 +937,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateRunnerDrainingRequest" });
   }
 }
-function __c3(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -703,7 +949,38 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateRunnerSchedulingRequest" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          xDaytonaOrganizationID: S.optional(S.String.pipe(T.Header("X-Daytona-Organization-ID"))),
+        }).pipe(T.Http({ method: "DELETE", uri: "/runners/{id}/api-key/rotate", code: 200 })),
+      ).annotate({ identifier: "AbortRunnerApiKeyRotationRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "AbortRunnerApiKeyRotationResponse",
+      });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          xDaytonaOrganizationID: S.optional(S.String.pipe(T.Header("X-Daytona-Organization-ID"))),
+          gracePeriodSeconds: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/runners/{id}/api-key/rotate/commit", code: 200 })),
+      ).annotate({ identifier: "CommitRunnerApiKeyRotationRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -711,11 +988,16 @@ function __c4(j: number): any {
           xDaytonaOrganizationID: S.optional(S.String.pipe(T.Header("X-Daytona-Organization-ID"))),
           regionId: S.String,
           name: S.String,
-          tags: S.optional(__S(40, __c5, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
           sandboxClass: S.optional(S.NullOr(S.String)),
+          ipAddress: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/runners", code: 200 })),
       ).annotate({ identifier: "CreateRunnerRequest" });
-    case 1:
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -724,13 +1006,13 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateRunnerResponse" });
   }
 }
-function __c5(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c6(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -742,13 +1024,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteRunnerRequest" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteRunnerResponse" });
-  }
-}
-function __c8(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -756,7 +1032,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetInfoForAuthenticatedRunnerRequest" });
   }
 }
-function __c9(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -786,7 +1062,8 @@ function __c9(j: number): any {
           state: S.String,
           lastChecked: S.optional(S.String),
           unschedulable: S.Boolean,
-          tags: __S(40, __c5, 0),
+          tags: __S(120, __c15, 0),
+          ipAddress: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
           updatedAt: S.String,
           version: S.String,
@@ -800,7 +1077,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "RunnerFull" });
   }
 }
-function __c10(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -811,7 +1088,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetRunnerRequest" });
   }
 }
-function __c11(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -841,7 +1118,8 @@ function __c11(j: number): any {
           state: S.String,
           lastChecked: S.optional(S.String),
           unschedulable: S.Boolean,
-          tags: __S(40, __c5, 0),
+          tags: __S(120, __c15, 0),
+          ipAddress: S.optional(S.NullOr(S.String)),
           createdAt: S.String,
           updatedAt: S.String,
           version: S.String,
@@ -854,7 +1132,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "Runner" });
   }
 }
-function __c12(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -864,7 +1142,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetRunnerBySandboxIdRequest" });
   }
 }
-function __c13(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -872,42 +1150,6 @@ function __c13(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/runners/{id}/full", code: 200 })),
       ).annotate({ identifier: "GetRunnerFullByIdRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ref: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/runners/by-snapshot-ref", code: 200 })),
-      ).annotate({ identifier: "GetRunnersBySnapshotRefRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          runnerSnapshotId: S.String,
-          runnerId: S.String,
-          runnerDomain: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RunnerSnapshotDto" });
-    case 2:
-      return S.Array(__S(113, __c14, 1));
-    case 3:
-      return S.suspend(() => __S(114, __c14, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetRunnersBySnapshotRefResponse",
-      });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/runners/me/snapshots", code: 200 })),
-      ).annotate({ identifier: "GetSnapshotRefsForAuthenticatedRunnerRequest" });
-    case 1:
-      return S.suspend(() => __S(40, __c5, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetSnapshotRefsForAuthenticatedRunnerResponse",
-      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

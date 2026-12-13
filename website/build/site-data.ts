@@ -8,6 +8,7 @@
  * route's client chunk only carries the data it renders; the brand marks are
  * written out once as an SVG sprite and referenced by `<use>`.
  */
+
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";

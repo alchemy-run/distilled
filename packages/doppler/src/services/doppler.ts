@@ -52,6 +52,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body3
     | Error400Body5
@@ -59,6 +61,7 @@ export class BadRequest
     | Error400Body2
     | Error400Body4
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -74,7 +77,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -94,7 +100,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | Error404Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ActivityLogsListRequest {
@@ -533,6 +542,8 @@ export interface CreateConfigResponseConfig {
 export interface CreateConfigResponse {
   config?: CreateConfigResponseConfig | undefined;
 }
+/** The visibility given to new secrets in the environment */
+export type CreateEnvironmentRequestDefaultSecretVisibility = "masked" | "unmasked" | "restricted";
 export interface CreateEnvironmentRequest {
   /** The project's name */
   project: string;
@@ -540,6 +551,11 @@ export interface CreateEnvironmentRequest {
   slug: string;
   /** Whether or not to enable personal configs for the environment */
   personal_configs?: boolean | undefined;
+  /** The visibility given to new secrets in the environment */
+  default_secret_visibility?:
+    | CreateEnvironmentRequestDefaultSecretVisibility
+    | (string & {})
+    | undefined;
 }
 export interface CreateEnvironmentResponseEnvironment {
   id?: string | undefined;
@@ -2742,6 +2758,8 @@ export interface PutV3workplaceserviceAccountsserviceAccountServiceAccountIdenti
     | PutV3workplaceserviceAccountsserviceAccountServiceAccountIdentitiesidentityIdentityResponseIdentity
     | undefined;
 }
+/** The visibility given to new secrets in the environment. Existing secrets are not changed. Unchanged when omitted. */
+export type RenameEnvironmentRequestDefaultSecretVisibility = "masked" | "unmasked" | "restricted";
 export interface RenameEnvironmentRequest {
   /** The project's name */
   project: string;
@@ -2751,8 +2769,13 @@ export interface RenameEnvironmentRequest {
   name?: string | undefined;
   /** Desired slug */
   slug?: string | undefined;
-  /** Whether or not to enable personal configs for the environment */
+  /** Whether or not to enable personal configs for the environment. Unchanged when omitted. */
   personal_configs?: boolean | undefined;
+  /** The visibility given to new secrets in the environment. Existing secrets are not changed. Unchanged when omitted. */
+  default_secret_visibility?:
+    | RenameEnvironmentRequestDefaultSecretVisibility
+    | (string & {})
+    | undefined;
 }
 export type RenameEnvironmentResponseEnvironment = CreateEnvironmentResponseEnvironment;
 export interface RenameEnvironmentResponse {
@@ -6574,6 +6597,7 @@ function __c18(j: number): any {
           name: S.optional(S.String),
           slug: S.optional(S.String),
           personal_configs: S.optional(S.Boolean),
+          default_secret_visibility: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v3/environments/environment", code: 200 })),
       ).annotate({ identifier: "RenameEnvironmentRequest" });
   }
@@ -7573,6 +7597,7 @@ function __c77(j: number): any {
           name: S.String,
           slug: S.String,
           personal_configs: S.optional(S.Boolean),
+          default_secret_visibility: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v3/environments", code: 200 })),
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }

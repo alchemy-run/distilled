@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,18 +106,28 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 export interface GenerateAccessTokenRequest {
-  /** The sequence of service accounts in a delegation chain. This field is required for [delegated requests](https://cloud.google.com/iam/help/credentials/delegated-request). For [direct requests](https://cloud.google.com/iam/help/credentials/direct-request), which are more common, do not specify this field. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
-  delegates?: StringList | undefined;
   /** Required. Code to identify the scopes to be included in the OAuth 2.0 access token. See https://developers.google.com/identity/protocols/googlescopes for more information. At least one value required. */
   scope?: StringList | undefined;
+  /** The sequence of service accounts in a delegation chain. This field is required for [delegated requests](https://cloud.google.com/iam/help/credentials/delegated-request). For [direct requests](https://cloud.google.com/iam/help/credentials/direct-request), which are more common, do not specify this field. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
+  delegates?: StringList | undefined;
   /** The desired lifetime duration of the access token in seconds. By default, the maximum allowed value is 1 hour. To set a lifetime of up to 12 hours, you can add the service account as an allowed value in an Organization Policy that enforces the `constraints/iam.allowServiceAccountCredentialLifetimeExtension` constraint. See detailed instructions at https://cloud.google.com/iam/help/credentials/lifetime If a value is not specified, the token's lifetime will be set to a default value of 1 hour. */
   lifetime?: string | undefined;
 }
 export interface GenerateAccessTokenProjectsServiceAccountsRequest extends GenerateAccessTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the service account for which the credentials are requested, in the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   name: string;
 }
@@ -108,12 +142,14 @@ export interface GenerateIdTokenRequest {
   organizationNumberIncluded?: boolean | undefined;
   /** The sequence of service accounts in a delegation chain. Each service account must be granted the `roles/iam.serviceAccountTokenCreator` role on its next service account in the chain. The last service account in the chain must be granted the `roles/iam.serviceAccountTokenCreator` role on the service account that is specified in the `name` field of the request. The delegates must have the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   delegates?: StringList | undefined;
-  /** Include the service account email in the token. If set to `true`, the token will contain `email` and `email_verified` claims. */
-  includeEmail?: boolean | undefined;
   /** Required. The audience for the token, such as the API or account that this token grants access to. */
   audience?: string | undefined;
+  /** Include the service account email in the token. If set to `true`, the token will contain `email` and `email_verified` claims. */
+  includeEmail?: boolean | undefined;
 }
 export interface GenerateIdTokenProjectsServiceAccountsRequest extends GenerateIdTokenRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the service account for which the credentials are requested, in the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   name: string;
 }
@@ -122,6 +158,8 @@ export interface GenerateIdTokenResponse {
   token?: string | Redacted.Redacted<string> | undefined;
 }
 export interface GetAllowedLocationsLocationsWorkforcePoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of workforce pool. */
   name: string;
 }
@@ -133,6 +171,8 @@ export interface WorkforcePoolAllowedLocations {
   locations?: StringList | undefined;
 }
 export interface GetAllowedLocationsProjectsLocationsWorkloadIdentityPoolsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of workload identity pool. */
   name: string;
 }
@@ -144,6 +184,8 @@ export interface WorkloadIdentityPoolAllowedLocations {
   locations?: StringList | undefined;
 }
 export interface GetAllowedLocationsProjectsServiceAccountsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of service account. Format: `projects/-/serviceAccounts/{service_account_email}` */
   name: string;
 }
@@ -161,14 +203,16 @@ export interface SignBlobRequest {
   payload?: string | undefined;
 }
 export interface SignBlobProjectsServiceAccountsRequest extends SignBlobRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the service account for which the credentials are requested, in the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   name: string;
 }
 export interface SignBlobResponse {
-  /** The ID of the key used to sign the blob. The key used for signing will remain valid for at least 12 hours after the blob is signed. To verify the signature, you can retrieve the public key in several formats from the following endpoints: - RSA public key wrapped in an X.509 v3 certificate: `https://www.googleapis.com/service_accounts/v1/metadata/x509/{ACCOUNT_EMAIL}` - Raw key in JSON format: `https://www.googleapis.com/service_accounts/v1/metadata/raw/{ACCOUNT_EMAIL}` - JSON Web Key (JWK): `https://www.googleapis.com/service_accounts/v1/metadata/jwk/{ACCOUNT_EMAIL}` */
-  keyId?: string | undefined;
   /** The signature for the blob. Does not include the original blob. After the key pair referenced by the `key_id` response field expires, Google no longer exposes the public key that can be used to verify the blob. As a result, the receiver can no longer verify the signature. */
   signedBlob?: string | undefined;
+  /** The ID of the key used to sign the blob. The key used for signing will remain valid for at least 12 hours after the blob is signed. To verify the signature, you can retrieve the public key in several formats from the following endpoints: - RSA public key wrapped in an X.509 v3 certificate: `https://www.googleapis.com/service_accounts/v1/metadata/x509/{ACCOUNT_EMAIL}` - Raw key in JSON format: `https://www.googleapis.com/service_accounts/v1/metadata/raw/{ACCOUNT_EMAIL}` - JSON Web Key (JWK): `https://www.googleapis.com/service_accounts/v1/metadata/jwk/{ACCOUNT_EMAIL}` */
+  keyId?: string | undefined;
 }
 export interface SignJwtRequest {
   /** Required. The JWT payload to sign. Must be a serialized JSON object that contains a JWT Claims Set. For example: `{"sub": "user@example.com", "iat": 313435}` If the JWT Claims Set contains an expiration time (`exp`) claim, it must be an integer timestamp that is not in the past and no more than 12 hours in the future. */
@@ -177,6 +221,8 @@ export interface SignJwtRequest {
   delegates?: StringList | undefined;
 }
 export interface SignJwtProjectsServiceAccountsRequest extends SignJwtRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the service account for which the credentials are requested, in the following format: `projects/-/serviceAccounts/{ACCOUNT_EMAIL_OR_UNIQUEID}`. The `-` wildcard character is required; replacing it with a project ID is invalid. */
   name: string;
 }
@@ -354,6 +400,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(0, __c0, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -378,8 +425,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          delegates: S.optional(__S(8, __c2, 0)),
           scope: S.optional(__S(8, __c2, 0)),
+          delegates: S.optional(__S(8, __c2, 0)),
           lifetime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GenerateAccessTokenRequest" });
@@ -388,6 +435,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(4, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -420,8 +468,8 @@ function __c3(j: number): any {
         S.Struct({
           organizationNumberIncluded: S.optional(S.Boolean),
           delegates: S.optional(__S(8, __c2, 0)),
-          includeEmail: S.optional(S.Boolean),
           audience: S.optional(S.String),
+          includeEmail: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GenerateIdTokenRequest" });
     case 1:
@@ -429,6 +477,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(12, __c3, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -452,6 +501,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -479,6 +529,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -497,6 +548,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -529,6 +581,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(32, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -542,8 +595,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.optional(S.String),
           signedBlob: S.optional(S.String),
+          keyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignBlobResponse" });
   }

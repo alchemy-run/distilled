@@ -41,7 +41,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -54,7 +62,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,7 +83,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,18 +104,29 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type StringList = Array<string>;
 export type BatchGetAmpUrlsRequestLookupStrategyEnum = "FETCH_LIVE_DOC" | "IN_INDEX_DOC";
+export type StringList = Array<string>;
 /** AMP URL request for a batch of URLs. */
 export interface BatchGetAmpUrlsRequest {
-  /** List of URLs to look up for the paired AMP URLs. The URLs are case-sensitive. Up to 50 URLs per lookup (see [Usage Limits](/amp/cache/reference/limits)). */
-  urls?: StringList | undefined;
   /** The lookup_strategy being requested. */
   lookupStrategy?: BatchGetAmpUrlsRequestLookupStrategyEnum | (string & {}) | undefined;
+  /** List of URLs to look up for the paired AMP URLs. The URLs are case-sensitive. Up to 50 URLs per lookup (see [Usage Limits](/amp/cache/reference/limits)). */
+  urls?: StringList | undefined;
 }
-export interface BatchGetAmpUrlsRequest_ extends BatchGetAmpUrlsRequest {}
+export interface BatchGetAmpUrlsRequest_ extends BatchGetAmpUrlsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type AmpUrlErrorErrorCodeEnum =
   | "ERROR_CODE_UNSPECIFIED"
   | "INPUT_URL_NOT_FOUND"
@@ -101,10 +136,10 @@ export type AmpUrlErrorErrorCodeEnum =
   | "URL_IS_INVALID_AMP";
 /** AMP URL Error resource for a requested URL that couldn't be found. */
 export interface AmpUrlError {
-  /** An optional descriptive error message. */
-  errorMessage?: string | undefined;
   /** The error code of an API call. */
   errorCode?: AmpUrlErrorErrorCodeEnum | undefined;
+  /** An optional descriptive error message. */
+  errorMessage?: string | undefined;
   /** The original non-AMP URL. */
   originalUrl?: string | undefined;
 }
@@ -152,13 +187,18 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          urls: S.optional(__S(0, __c0, 0)),
           lookupStrategy: S.optional(S.String),
+          urls: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "BatchGetAmpUrlsRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(1, __c0, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(1, __c0, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/ampUrls:batchGet",
@@ -169,8 +209,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          errorMessage: S.optional(S.String),
           errorCode: S.optional(S.String),
+          errorMessage: S.optional(S.String),
           originalUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "AmpUrlError" });

@@ -25,8 +25,12 @@ import { formatHeaderList, toBase64Header } from "./headers.ts";
 /**
  * Percent-encode a URI label value: everything except RFC 3986 unreserved
  * characters, so "/" becomes "%2F" (Smithy / AWS SDK `extendedEncodeURIComponent`).
+ * The caller first checks the value with core's `invalidLabel`, which refuses
+ * a string that holds half of an emoji (a lone UTF-16 surrogate, such as
+ * `"\ud83d"`): `encodeURIComponent` throws on one.
  */
 export const encodeLabel = (value: string): string =>
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). Every caller refuses such a value first (invalidLabel); this runs on every call
   encodeURIComponent(value).replace(
     /[!'()*]/g,
     (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase(),
@@ -105,6 +109,7 @@ const bindingsOf = (ast: AST.AST): ReadonlyArray<MemberBinding> => {
         header: getHttpHeader(prop),
         quoteHeader: element !== undefined && !isDateAST(element),
         base64Header: getMediaType(prop) !== undefined && isStringAST(prop.type),
+        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the label name is from the SDK's own schema
         label: hasHttpLabel(prop) ? new RegExp(`\\{${labelName}\\+?\\}`) : undefined,
         greedy: uri.includes(`{${labelName}+}`),
         queryParam: getHttpQuery(prop),

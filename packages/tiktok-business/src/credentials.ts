@@ -1,6 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * TikTok Business credentials -- hand-written.
  *
@@ -21,6 +18,10 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * ({@link check}): a missing access token or a base URL that is not an
  * http(s) URL is a `ConfigError` at setup, and no call fails for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -65,7 +66,7 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
       Effect.succeed(config as Checked<Config>)
     : Effect.fail(
         new ConfigError({
-          message: `The configured TikTok Business API base URL ${JSON.stringify(config.apiBaseUrl)} is not an absolute http(s) URL without credentials, query or fragment`,
+          message: `The configured TikTok Business API base URL ${JSON.stringify(String(config.apiBaseUrl))} is not an absolute http(s) URL without credentials, query or fragment`,
         }),
       );
 

@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,9 +106,19 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface InsertArchiveRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The group ID */
   groupId: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: message/rfc822. At most 26214400 bytes. The other members of the input are its metadata. */
@@ -94,10 +128,10 @@ export interface InsertArchiveRequest {
 }
 /** JSON response template for groups migration API. */
 export interface Groups {
-  /** The kind of insert resource this is. */
-  kind?: string | undefined;
   /** The status of the insert request. */
   responseCode?: string | undefined;
+  /** The kind of insert resource this is. */
+  kind?: string | undefined;
 }
 export type InsertArchiveError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Inserts a new mail into the archive of the Google group. */
@@ -123,6 +157,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           groupId: S.String.pipe(T.Label()),
           media: S.optional(RawBody.pipe(T.Media())),
           mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),
@@ -142,8 +177,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           responseCode: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "Groups" });
   }

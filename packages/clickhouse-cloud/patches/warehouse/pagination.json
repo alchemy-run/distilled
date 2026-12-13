@@ -1,0 +1,16 @@
+{
+  "description": "Page warehouseGetList (GET /v1/organizations/{organizationId}/warehouses) by cursor. Each operation takes `cursor` and `limit` query parameters and answers { status, requestId, result: [...], limit, totalCount, nextCursor }; the spec describes nextCursor as the cursor for the next page, sent as the `cursor` query parameter, null on the last page. The converter does not recognise `nextCursor`, so without this the list is a single-page call. Evidence: the 2026-12-12 spec (mirror ab5609e). Not yet observed live; the multi-page traversal was captured on listApiKeys, which answers the same envelope.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.clickhouse.cloud.warehouse#WarehouseGetList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "result",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

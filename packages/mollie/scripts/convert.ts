@@ -23,6 +23,7 @@
  * Pagination, sensitive members and the routes the shared REST protocol
  * can't call are patches in `patches/`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

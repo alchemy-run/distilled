@@ -129,7 +129,14 @@ export class ThrottlingException
 export class ValidationException
   extends /*@__PURE__*/ S.TaggedError<ValidationException>()(
     "ValidationException",
-    { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
+    {
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+      Reason: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.suspend(() => S.String).annotate({
+          identifier: "ValidationExceptionReason",
+        }),
+      ),
+    },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type IdempotencyToken = string;
@@ -570,6 +577,44 @@ export interface InvokeLambdaAction {
   RoleArn: string;
   RetryTimeMinutes?: number | undefined;
 }
+export interface LambdaReplyEngine {
+  FunctionArn: string;
+}
+export type AgentRuntimeArn = string;
+export type AgentRuntimeQualifier = string;
+export interface AgentCoreRuntimeReplyEngine {
+  AgentRuntimeArn: string;
+  RuntimeQualifier?: string | undefined;
+}
+export type AgentHarnessArn = string;
+export type AgentHarnessQualifier = string;
+export interface AgentCoreHarnessReplyEngine {
+  AgentHarnessArn: string;
+  HarnessQualifier?: string | undefined;
+}
+export type ReplyEngine =
+  | { Lambda: LambdaReplyEngine; AgentCoreRuntime?: undefined; AgentCoreHarness?: undefined }
+  | {
+      Lambda?: undefined;
+      AgentCoreRuntime: AgentCoreRuntimeReplyEngine;
+      AgentCoreHarness?: undefined;
+    }
+  | {
+      Lambda?: undefined;
+      AgentCoreRuntime?: undefined;
+      AgentCoreHarness: AgentCoreHarnessReplyEngine;
+    };
+export type ReplyFromEmailAddress = string | redacted.Redacted<string>;
+export type ReplyRetryTimeMinutes = number;
+export type ConfigurationSetName = string;
+export interface ReplyAction {
+  ActionFailurePolicy?: ActionFailurePolicy | undefined;
+  RoleArn: string;
+  Engine: ReplyEngine;
+  FromEmailAddress: string | redacted.Redacted<string>;
+  RetryTimeMinutes?: number | undefined;
+  ConfigurationSetName?: string | undefined;
+}
 export type RuleAction =
   | {
       Drop: DropAction;
@@ -584,6 +629,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -598,6 +644,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -612,6 +659,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -626,6 +674,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -640,6 +689,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -654,6 +704,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -668,6 +719,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -682,6 +734,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -696,6 +749,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -710,6 +764,7 @@ export type RuleAction =
       PublishToSns: SnsAction;
       Bounce?: undefined;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -724,6 +779,7 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce: BounceAction;
       InvokeLambda?: undefined;
+      Reply?: undefined;
     }
   | {
       Drop?: undefined;
@@ -738,6 +794,22 @@ export type RuleAction =
       PublishToSns?: undefined;
       Bounce?: undefined;
       InvokeLambda: InvokeLambdaAction;
+      Reply?: undefined;
+    }
+  | {
+      Drop?: undefined;
+      Relay?: undefined;
+      Archive?: undefined;
+      WriteToS3?: undefined;
+      Send?: undefined;
+      AddHeader?: undefined;
+      ReplaceRecipient?: undefined;
+      DeliverToMailbox?: undefined;
+      DeliverToQBusiness?: undefined;
+      PublishToSns?: undefined;
+      Bounce?: undefined;
+      InvokeLambda?: undefined;
+      Reply: ReplyAction;
     };
 export type RuleActions = RuleAction[];
 export interface Rule {
@@ -993,6 +1065,10 @@ export type ArchiveStringEmailAttribute =
   | "FROM"
   | "CC"
   | "SUBJECT"
+  | "MESSAGE_ID"
+  | "IN_REPLY_TO"
+  | "REFERENCES"
+  | "REPLY_TO"
   | "ENVELOPE_TO"
   | "ENVELOPE_FROM"
   | (string & {});
@@ -1075,10 +1151,24 @@ export interface Envelope {
   From?: string | undefined;
   To?: string[] | undefined;
 }
+export type ArchiveThreadStatus = "COMPLETE" | "TRUNCATED" | (string & {});
+export type ArchiveThreadLinkState = "ROOT" | "LINKED" | "UNLINKED" | "CONFLICT" | (string & {});
+export interface ArchiveThreadMessage {
+  ArchivedMessageId: string;
+  ParentArchivedMessageId?: string | undefined;
+  ReceivedTimestamp: Date;
+  LinkState: ArchiveThreadLinkState;
+}
+export type ArchiveThreadMessageList = ArchiveThreadMessage[];
+export interface ArchiveMessageThread {
+  Status: ArchiveThreadStatus;
+  Messages: ArchiveThreadMessage[];
+}
 export interface GetArchiveMessageResponse {
   MessageDownloadLink?: string | undefined;
   Metadata?: Metadata | undefined;
   Envelope?: Envelope | undefined;
+  Thread?: ArchiveMessageThread | undefined;
 }
 export interface GetArchiveMessageContentRequest {
   ArchivedMessageId: string;
@@ -1121,6 +1211,8 @@ export interface GetArchiveSearchResultsRequest {
   SearchId: string;
 }
 export type EmailReceivedHeadersList = string[];
+export type EmailReplyToList = string[];
+export type EmailReferencesList = string[];
 export interface Row {
   ArchivedMessageId?: string | undefined;
   ReceivedTimestamp?: Date | undefined;
@@ -1133,6 +1225,8 @@ export interface Row {
   HasAttachments?: boolean | undefined;
   ReceivedHeaders?: string[] | undefined;
   InReplyTo?: string | undefined;
+  ReplyTo?: string[] | undefined;
+  References?: string[] | undefined;
   XMailer?: string | undefined;
   XOriginalMailer?: string | undefined;
   XPriority?: string | undefined;
@@ -1361,6 +1455,8 @@ export interface IngressPoint {
   Status: IngressPointStatus;
   Type: IngressPointType;
   ARecord?: string | undefined;
+  RuleSetId?: string | undefined;
+  TrafficPolicyId?: string | undefined;
 }
 export type IngressPointsList = IngressPoint[];
 export interface ListIngressPointsResponse {
@@ -1401,7 +1497,11 @@ export interface ListRelaysResponse {
   Relays: Relay[];
   NextToken?: string | undefined;
 }
+export type RuleSetFilterKey = "CONTAINS_ACTION_TYPE" | (string & {});
+export type RuleSetFilterValue = string;
+export type RuleSetFilter = { [key in RuleSetFilterKey]?: string | undefined };
 export interface ListRuleSetsRequest {
+  Filter?: { [key: string]: string | undefined } | undefined;
   NextToken?: string | undefined;
   PageSize?: number | undefined;
 }
@@ -1529,6 +1629,12 @@ export interface UpdateTrafficPolicyRequest {
   MaxMessageSizeBytes?: number | undefined;
 }
 export interface UpdateTrafficPolicyResponse {}
+export type ValidationExceptionReason =
+  | "SECRET_NOT_FOUND"
+  | "CANNOT_ACCESS_SECRET"
+  | "CANNOT_DECRYPT_SECRET"
+  | "SECRET_HAS_INCORRECT_FORMAT"
+  | (string & {});
 export type CreateAddonInstanceError =
   | ConflictException
   | ResourceNotFoundException
@@ -2189,7 +2295,7 @@ export const getArchiveMessage: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<GetArchiveMessageRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<GetArchiveMessageResponse>,
+  output: __S(1157, __c36, 5) as any as S.Schema<GetArchiveMessageResponse>,
   errors: [AccessDeniedException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2729,8 +2835,8 @@ export const listRuleSets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   RuleSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListRuleSetsRequest>,
-  output: __S(1827, __c57, 3) as any as S.Schema<ListRuleSetsResponse>,
+  input: __S(1825, __c57, 1) as any as S.Schema<ListRuleSetsRequest>,
+  output: __S(1828, __c57, 4) as any as S.Schema<ListRuleSetsResponse>,
   errors: [ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3341,7 +3447,7 @@ function __c9(j: number): any {
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           RuleSetName: S.String,
-          Rules: __S(441, __c13, 25),
+          Rules: __S(446, __c13, 30),
           Tags: S.optional(__S(2209, __c69, 1)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateRuleSetRequest" });
@@ -3518,6 +3624,35 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "InvokeLambdaAction" });
     case 22:
+      return S.suspend(() => S.Struct({ FunctionArn: S.String })).annotate({
+        identifier: "LambdaReplyEngine",
+      });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({ AgentRuntimeArn: S.String, RuntimeQualifier: S.optional(S.String) }),
+      ).annotate({ identifier: "AgentCoreRuntimeReplyEngine" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({ AgentHarnessArn: S.String, HarnessQualifier: S.optional(S.String) }),
+      ).annotate({ identifier: "AgentCoreHarnessReplyEngine" });
+    case 25:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ Lambda: __S(438, __c13, 22) }),
+        /*@__PURE__*/ S.Struct({ AgentCoreRuntime: __S(439, __c13, 23) }),
+        /*@__PURE__*/ S.Struct({ AgentCoreHarness: __S(440, __c13, 24) }),
+      ]);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          ActionFailurePolicy: S.optional(S.String),
+          RoleArn: S.String,
+          Engine: __S(441, __c13, 25),
+          FromEmailAddress: SensitiveString,
+          RetryTimeMinutes: S.optional(S.Number),
+          ConfigurationSetName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReplyAction" });
+    case 27:
       return S.Union([
         /*@__PURE__*/ S.Struct({ Drop: __S(224, __c7, 0) }),
         /*@__PURE__*/ S.Struct({ Relay: __S(427, __c13, 11) }),
@@ -3531,20 +3666,21 @@ function __c13(j: number): any {
         /*@__PURE__*/ S.Struct({ PublishToSns: __S(435, __c13, 19) }),
         /*@__PURE__*/ S.Struct({ Bounce: __S(436, __c13, 20) }),
         /*@__PURE__*/ S.Struct({ InvokeLambda: __S(437, __c13, 21) }),
+        /*@__PURE__*/ S.Struct({ Reply: __S(442, __c13, 26) }),
       ]);
-    case 23:
-      return S.Array(__S(438, __c13, 22));
-    case 24:
+    case 28:
+      return S.Array(__S(443, __c13, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
           Conditions: S.optional(__S(426, __c13, 10)),
           Unless: S.optional(__S(426, __c13, 10)),
-          Actions: __S(439, __c13, 23),
+          Actions: __S(444, __c13, 28),
         }),
       ).annotate({ identifier: "Rule" });
-    case 25:
-      return S.Array(__S(440, __c13, 24));
+    case 30:
+      return S.Array(__S(445, __c13, 29));
   }
 }
 function __c14(j: number): any {
@@ -3904,9 +4040,25 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          ArchivedMessageId: S.String,
+          ParentArchivedMessageId: S.optional(S.String),
+          ReceivedTimestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+          LinkState: S.String,
+        }),
+      ).annotate({ identifier: "ArchiveThreadMessage" });
+    case 3:
+      return S.Array(__S(1154, __c36, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({ Status: S.String, Messages: __S(1155, __c36, 3) }),
+      ).annotate({ identifier: "ArchiveMessageThread" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           MessageDownloadLink: S.optional(S.String),
           Metadata: S.optional(__S(1153, __c36, 1)),
           Envelope: S.optional(__S(1184, __c37, 0)),
+          Thread: S.optional(__S(1156, __c36, 4)),
         }),
       ).annotate({ identifier: "GetArchiveMessageResponse" });
   }
@@ -3988,6 +4140,8 @@ function __c40(j: number): any {
           HasAttachments: S.optional(S.Boolean),
           ReceivedHeaders: S.optional(__S(320, __c10, 0)),
           InReplyTo: S.optional(S.String),
+          ReplyTo: S.optional(__S(320, __c10, 0)),
+          References: S.optional(__S(320, __c10, 0)),
           XMailer: S.optional(S.String),
           XOriginalMailer: S.optional(S.String),
           XPriority: S.optional(S.String),
@@ -4113,7 +4267,7 @@ function __c45(j: number): any {
           RuleSetName: S.String,
           CreatedDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastModificationDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Rules: __S(441, __c13, 25),
+          Rules: __S(446, __c13, 30),
         }),
       ).annotate({ identifier: "GetRuleSetResponse" });
   }
@@ -4317,6 +4471,8 @@ function __c54(j: number): any {
           Status: S.String,
           Type: S.String,
           ARecord: S.optional(S.String),
+          RuleSetId: S.optional(S.String),
+          TrafficPolicyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngressPoint" });
     case 2:
@@ -4380,12 +4536,16 @@ function __c56(j: number): any {
 function __c57(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), PageSize: S.optional(S.Number) }).pipe(
-          T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "ListRuleSetsRequest" });
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Filter: S.optional(__S(1824, __c57, 0)),
+          NextToken: S.optional(S.String),
+          PageSize: S.optional(S.Number),
+        }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListRuleSetsRequest" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           RuleSetId: S.optional(S.String),
@@ -4393,11 +4553,11 @@ function __c57(j: number): any {
           LastModificationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "RuleSet" });
-    case 2:
-      return S.Array(__S(1825, __c57, 1));
     case 3:
+      return S.Array(__S(1826, __c57, 2));
+    case 4:
       return S.suspend(() =>
-        S.Struct({ RuleSets: __S(1826, __c57, 2), NextToken: S.optional(S.String) }),
+        S.Struct({ RuleSets: __S(1827, __c57, 3), NextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListRuleSetsResponse" });
   }
 }
@@ -4625,7 +4785,7 @@ function __c74(j: number): any {
         S.Struct({
           RuleSetId: S.String,
           RuleSetName: S.optional(S.String),
-          Rules: S.optional(__S(441, __c13, 25)),
+          Rules: S.optional(__S(446, __c13, 30)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateRuleSetRequest" });
   }

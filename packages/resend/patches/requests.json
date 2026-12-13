@@ -1,5 +1,5 @@
 {
-  "description": "Match request shapes to what Resend accepts. Audiences became Segments and the spec marks `audience_id` deprecated; it is removed from createBroadcast, updateBroadcast, createContact and createSegment, where `segment_id` replaces it. updateContactTopics takes the topic list as the bare JSON body, as resend-node sends it (the spec's `{ topics: [...] }` is refused with 422). updateEmail takes `scheduled_at` in the body; the spec declares no body, so the SDK could not reschedule. createEmailBatch takes the `x-batch-validation` header (`strict`, the default, or `permissive`).\n\nContact properties can be booleans. The spec lists only `string` and `number` for createContactProperty's `type` and types `fallback_value` as a string or number, but Resend accepts `boolean`: a request with `type: \"date\"` was refused with 422 \"The `type` field must be one of \\\"string\\\", \\\"number\\\", or \\\"boolean\\\".\" (live, 2026-10-29). A fallback value must match the property's type, so `fallback_value` also takes a boolean on createContactProperty and updateContactProperty and comes back as one from getContactProperty and listContactProperties.\n\nA custom event's `schema` is a flat map from payload key to type, one of `string`, `number`, `boolean` or `date`. The spec says so in prose but types `schema` as an untyped document on createEvent, updateEvent, getEvent and listEvents. resend-node (`src/events/interfaces/event.ts`, `EventSchemaMap = Record<string, EventSchemaType>`) and Resend's custom events docs give the same four types. All four now target EventSchemaMap; nullability is unchanged.\n\nAn email's custom `headers` are a map from header name to string value. The spec types `headers` as an untyped document on createEmail and on each createEmailBatch item. resend-node (`src/emails/interfaces/create-email-options.interface.ts`) sends `headers?: Record<string, string>`, as the inbox send operations in this spec already type theirs. Both now target EmailHeadersMap.\n\nAn automation step's `config` depends on the step's `type`, which the spec describes only in prose and types as an untyped document. createAutomation and updateAutomation now take each step as a union of eight step shapes, one per `type` (`trigger`, `delay`, `send_email`, `wait_for_event`, `condition`, `contact_update`, `contact_delete`, `add_to_segment`), each with its own config shape, taken from resend-node (`src/automations/interfaces/automation-step.interface.ts`, and the wire names from `src/common/utils/parse-automation-to-api-options.ts`, which maps `eventName` to `event_name`, `replyTo` to `reply_to`, `filterRule` to `filter_rule`, `firstName`/`lastName` to `first_name`/`last_name` and `segmentId` to `segment_id`). A condition rule is one shape for every operator, where resend-node splits rules by operator; the operator's JSDoc says which value each takes. Responses keep AutomationStepResponse, whose `config` stays an untyped document: resend-node types it as `Record<string, unknown>`.",
+  "description": "Match request shapes to what Resend accepts. Audiences became Segments and the spec marks `audience_id` deprecated; it is removed from createBroadcast, updateBroadcast, createContact and createSegment, where `segment_id` replaces it. updateContactTopics sends the topic list as the bare JSON body, as resend-node does; the spec names that payload `body` and leaves it optional, so it is named `topics` and required, as callers already pass it. createEmailBatch takes the `x-batch-validation` header (`strict`, the default, or `permissive`).\n\nA custom event's `schema` is a flat map from payload key to type, one of `string`, `number`, `boolean` or `date`. The spec says so in prose but types `schema` as an untyped document on createEvent, updateEvent, getEvent and listEvents. resend-node (`src/events/interfaces/event.ts`, `EventSchemaMap = Record<string, EventSchemaType>`) and Resend's custom events docs give the same four types. All four now target EventSchemaMap; nullability is unchanged.\n\nAn email's custom `headers` are a map from header name to string value. The spec types `headers` as an untyped document on createEmail and on each createEmailBatch item. resend-node (`src/emails/interfaces/create-email-options.interface.ts`) sends `headers?: Record<string, string>`, as the inbox send operations in this spec already type theirs. Both now target EmailHeadersMap.\n\nAn automation step's `config` depends on the step's `type`, which the spec describes only in prose and types as an untyped document. createAutomation and updateAutomation now take each step as a union of eight step shapes (the spec now publishes the `send_email` and `contact_update` step shapes itself), one per `type` (`trigger`, `delay`, `send_email`, `wait_for_event`, `condition`, `contact_update`, `contact_delete`, `add_to_segment`), each with its own config shape, taken from resend-node (`src/automations/interfaces/automation-step.interface.ts`, and the wire names from `src/common/utils/parse-automation-to-api-options.ts`, which maps `eventName` to `event_name`, `replyTo` to `reply_to`, `filterRule` to `filter_rule`, `firstName`/`lastName` to `first_name`/`last_name` and `segmentId` to `segment_id`). A condition rule is one shape for every operator, where resend-node splits rules by operator; the operator's JSDoc says which value each takes. Responses keep AutomationStepResponse, whose `config` stays an untyped document: resend-node types it as `Record<string, unknown>`.",
   "patches": [
     {
       "op": "remove",
@@ -14,20 +14,14 @@
       "path": "/shapes/com.resend.api#ContactsCreateRequest/members/audience_id"
     },
     {
-      "op": "add",
-      "path": "/shapes/com.resend.api#ContactsUpdateTopicsRequest/members/topics/traits/smithy.api#httpPayload",
-      "value": {}
+      "op": "move",
+      "from": "/shapes/com.resend.api#ContactsUpdateTopicsRequest/members/body",
+      "path": "/shapes/com.resend.api#ContactsUpdateTopicsRequest/members/topics"
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#EmailsUpdateRequest/members/scheduled_at",
-      "value": {
-        "target": "smithy.api#String",
-        "traits": {
-          "smithy.api#documentation": "When to send the email instead: ISO 8601, or natural language such as `in 1 hour`.",
-          "smithy.api#required": {}
-        }
-      }
+      "path": "/shapes/com.resend.api#ContactsUpdateTopicsRequest/members/topics/traits/smithy.api#required",
+      "value": {}
     },
     {
       "op": "add",
@@ -63,44 +57,6 @@
             }
           }
         }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#ContactPropertiesCreateRequestType/members/BOOLEAN",
-      "value": {
-        "target": "smithy.api#Unit",
-        "traits": {
-          "smithy.api#enumValue": "boolean"
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#ContactPropertiesCreateRequestFallbackValue/members/Case2",
-      "value": {
-        "target": "smithy.api#Boolean"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#ContactPropertiesUpdateRequestFallbackValue/members/Case2",
-      "value": {
-        "target": "smithy.api#Boolean"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#GetContactPropertyResponseSuccessFallbackValue/members/Case2",
-      "value": {
-        "target": "smithy.api#Boolean"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#ListContactPropertiesResponseSuccessDataItemFallbackValue/members/Case2",
-      "value": {
-        "target": "smithy.api#Boolean"
       }
     },
     {
@@ -980,57 +936,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.resend.api#AutomationSendEmailStepType",
-      "value": {
-        "type": "enum",
-        "members": {
-          "SEND_EMAIL": {
-            "target": "smithy.api#Unit",
-            "traits": {
-              "smithy.api#enumValue": "send_email"
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#documentation": "Always `send_email`."
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#AutomationSendEmailStep",
-      "value": {
-        "type": "structure",
-        "members": {
-          "key": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#documentation": "A unique key for this step within the automation graph.",
-              "smithy.api#required": {}
-            }
-          },
-          "type": {
-            "target": "com.resend.api#AutomationSendEmailStepType",
-            "traits": {
-              "smithy.api#documentation": "Always `send_email`.",
-              "smithy.api#required": {}
-            }
-          },
-          "config": {
-            "target": "com.resend.api#AutomationSendEmailStepConfig",
-            "traits": {
-              "smithy.api#documentation": "The step's config.",
-              "smithy.api#required": {}
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#documentation": "A `send_email` step: sends a template to the contact."
-        }
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.resend.api#AutomationWaitForEventStepType",
       "value": {
         "type": "enum",
@@ -1128,57 +1033,6 @@
         },
         "traits": {
           "smithy.api#documentation": "A `condition` step: follows `condition_met` or `condition_not_met` by a rule tree."
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#AutomationContactUpdateStepType",
-      "value": {
-        "type": "enum",
-        "members": {
-          "CONTACT_UPDATE": {
-            "target": "smithy.api#Unit",
-            "traits": {
-              "smithy.api#enumValue": "contact_update"
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#documentation": "Always `contact_update`."
-        }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.resend.api#AutomationContactUpdateStep",
-      "value": {
-        "type": "structure",
-        "members": {
-          "key": {
-            "target": "smithy.api#String",
-            "traits": {
-              "smithy.api#documentation": "A unique key for this step within the automation graph.",
-              "smithy.api#required": {}
-            }
-          },
-          "type": {
-            "target": "com.resend.api#AutomationContactUpdateStepType",
-            "traits": {
-              "smithy.api#documentation": "Always `contact_update`.",
-              "smithy.api#required": {}
-            }
-          },
-          "config": {
-            "target": "com.resend.api#AutomationContactUpdateStepConfig",
-            "traits": {
-              "smithy.api#documentation": "The step's config.",
-              "smithy.api#required": {}
-            }
-          }
-        },
-        "traits": {
-          "smithy.api#documentation": "A `contact_update` step: updates the contact."
         }
       }
     },

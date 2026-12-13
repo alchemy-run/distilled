@@ -25,6 +25,7 @@
  * one is marked `smithy.api#unstable`, so generate writes it to
  * `unstable/v2` and the other operations to the stable `v2` module.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

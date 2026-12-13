@@ -77,7 +77,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidMember
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -88,7 +94,13 @@ export class InvalidMember
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PolicyValidationFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -99,7 +111,13 @@ export class PolicyValidationFailed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "Policy validation failed" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ResourceGroupNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -110,7 +128,13 @@ export class ResourceGroupNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 404, message: { includes: "Resource group" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UserGroupMemberNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -121,7 +145,13 @@ export class UserGroupMemberNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 404, message: { includes: "not found in user group" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UserGroupNameInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -132,7 +162,13 @@ export class UserGroupNameInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 400, message: { includes: "already in use" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UserGroupNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -143,7 +179,13 @@ export class UserGroupNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 404, message: { includes: "User group" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BeginVerificationSsoRequest {
   /** Account identifier tag. */

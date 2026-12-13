@@ -47,7 +47,13 @@ export class Gone
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 3005 }, { message: { includes: "index deleted" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class IndexAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +64,13 @@ export class IndexAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 3002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class IndexInvalidConfig
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +81,13 @@ export class IndexInvalidConfig
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 3003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class IndexInvalidName
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +98,13 @@ export class IndexInvalidName
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 3001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MetadataIndexAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -91,7 +115,13 @@ export class MetadataIndexAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 40004 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MetadataIndexInvalidType
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -102,7 +132,13 @@ export class MetadataIndexInvalidType
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 40026 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MetadataIndexNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -113,7 +149,13 @@ export class MetadataIndexNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 40005 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -124,7 +166,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 3000 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type IndexesCreateRequestConfigIndexDimensionConfigurationMetric =
   | "cosine"
@@ -459,7 +507,7 @@ export const createIndex: API.OperationMethod<
   CreateIndexError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c14, 1) as any as S.Schema<CreateIndexRequest>,
+  input: __S(59, __c14, 3) as any as S.Schema<CreateIndexRequest>,
   output: __S(60, __c15, 0) as any as S.Schema<CreateIndexResponse>,
   errors: [IndexAlreadyExists, IndexInvalidName, IndexInvalidConfig],
   serviceErrors: CloudflareServiceErrors,
@@ -1075,12 +1123,25 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["dimensions", "metric"], ["preset"]]));
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: S.Number,
+          metric: S.String,
+        }),
+      ).annotate({ identifier: "IndexesCreateRequestConfigIndexDimensionConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          preset: S.String,
+        }),
+      ).annotate({ identifier: "IndexesCreateRequestConfigVectorizeIndexPresetConfiguration" });
+    case 2:
+      return S.Union([__S(56, __c14, 0), __S(57, __c14, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          config: __S(56, __c14, 0),
+          config: __S(58, __c14, 2),
           name: S.String,
           description: S.optional(S.String),
         })

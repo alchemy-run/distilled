@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn Smithy JSON models in .generated-specs into Effect SDKs.
  *
@@ -11,6 +10,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * compiles the already-patched Smithy models. The GraphQL Query SDK
  * (src/graphql.ts) comes from scripts/generate-graphql.ts, which runs first.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

@@ -43,7 +43,13 @@ export class CustomizationGroupNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "DevBoxCustomizationGroupNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The catalog does not publish a customization task with that name (HTTP 404 with an empty body). */
 export class CustomizationTaskNotFound
@@ -55,7 +61,13 @@ export class CustomizationTaskNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { matches: "^$" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The dev box or its scheduled action does not exist (HTTP 404 RFC 9110 problem details `{ title: "Not Found" }` with no error code). */
 export class DevBoxActionNotFound
@@ -67,7 +79,13 @@ export class DevBoxActionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/title": "Not Found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Dev Center data plane: the dev box does not exist. Azure error code: `DevBoxNotFound` / */
 export class DevBoxNotFound
@@ -79,7 +97,13 @@ export class DevBoxNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "DevBoxNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The dev box or its operation does not exist (HTTP 404 RFC 9110 problem details with no error code). */
 export class DevBoxOperationNotFound
@@ -91,7 +115,13 @@ export class DevBoxOperationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/title": "Not Found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The pool does not exist or has no schedule with that name (HTTP 404 `ScheduleNotFound`). */
 export class DevBoxScheduleNotFound
@@ -103,7 +133,13 @@ export class DevBoxScheduleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "ScheduleNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The dev box has no snapshot with that id (HTTP 404 `SnapshotNotFound`). */
 export class DevBoxSnapshotNotFound
@@ -115,7 +151,13 @@ export class DevBoxSnapshotNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "SnapshotNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Dev Center data plane: the catalog has no environment definition with that name (a `ValidationError` detail). Azure error code: `EnvironmentDefinitionNotFound` / */
 export class EnvironmentDefinitionNotFound
@@ -130,7 +172,13 @@ export class EnvironmentDefinitionNotFound
       { body: { "/error/code": "EnvironmentDefinitionNotFound" } },
       { body: { "/error/details/0/code": "EnvironmentDefinitionNotFound" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Dev Center data plane: the deployment environment does not exist. Azure error code: `EnvironmentNotFound` / */
 export class EnvironmentNotFound
@@ -142,7 +190,13 @@ export class EnvironmentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "EnvironmentNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The project has no image build log with that id (HTTP 404 `ImageBuildLogIdNotFound`). */
 export class ImageBuildLogNotFound
@@ -154,7 +208,13 @@ export class ImageBuildLogNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "ImageBuildLogIdNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Dev Center data plane: the pool name is not an existing pool of the project (a `ValidationError` detail). Azure error code: `InvalidPoolName` / */
 export class InvalidPoolName
@@ -169,7 +229,13 @@ export class InvalidPoolName
       { body: { "/error/code": "InvalidPoolName" } },
       { body: { "/error/details/0/code": "InvalidPoolName" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The project has no long-running operation with that id (HTTP 404 RFC 9110 problem details with no error code). */
 export class OperationStatusNotFound
@@ -181,7 +247,13 @@ export class OperationStatusNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/title": "Not Found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Dev Center data plane: the dev box pool does not exist in the project. Azure error code: `PoolNotFound` / */
 export class PoolNotFound
@@ -193,7 +265,13 @@ export class PoolNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "PoolNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CaptureDevBoxSnapshotRequest {
   /** The DevCenter-specific URI to operate on. */

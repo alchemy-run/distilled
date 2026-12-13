@@ -173,16 +173,16 @@ export interface CustomPropertySource {
 }
 /** A place that uses a custom property definition (read-only). */
 export interface CustomPropertyReference {
-  /** Id of the referring entity (e.g. the workflow id). */
+  /** Id of the referring workflow or feature flag. */
   id: string;
-  /** Display name of the referring entity. */
+  /** Display name of the referring entity. The flag key for a feature flag. */
   name: string;
-  /** Status of the referring entity (e.g. workflow status). */
+  /** Status of the referring entity: the workflow status, or 'active' or 'inactive' for a feature flag. */
   status: string;
-  /** Kind of reference. Currently always 'workflow'. */
+  /** Kind of reference: 'workflow' for a workflow that sets this property, 'feature_flag' for a flag whose release conditions filter on it. */
   type: string;
 }
-/** Workflows that use this property, resolved by definition id when the caller can view workflows. */
+/** Workflows and feature flags that use this property. Each kind is listed only when the caller can view it. */
 export type CustomPropertyDefinitionReferencesList = Array<CustomPropertyReference>;
 /** A team-scoped definition of a custom account property -- the attribute side of the model. Holds only the property's shape (name, display type, big-number flag). Per-account values are stored separately, so this serializer never reads or writes account values. */
 export interface CustomPropertyDefinition {
@@ -210,7 +210,7 @@ export interface CustomPropertyDefinition {
   created_at: string;
   created_by: number | null;
   updated_at: string | null;
-  /** Workflows that use this property, resolved by definition id when the caller can view workflows. */
+  /** Workflows and feature flags that use this property. Each kind is listed only when the caller can view it. */
   references: CustomPropertyDefinitionReferencesList;
   /** Whether a workflow updates this property. Always returned, even when workflow details are hidden. */
   has_workflow_reference: boolean;

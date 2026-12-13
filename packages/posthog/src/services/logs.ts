@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: LogsSeriesBandsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -50,7 +53,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -61,7 +70,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +95,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: LogsAnomalyScanError | LogsSeriesBandsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type FilterLogicalOperator = "AND" | "OR";
@@ -3050,7 +3068,7 @@ export const createLogsAlert: API.OperationMethod<
 }));
 
 export type CreateLogsAlertsDestinationError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Create a notification destination for this alert. One HogFunction is created per alert event kind (firing, resolved, ...) atomically. A PagerDuty destination gets the incident opened and incident closed kinds instead. They follow every start and end of a firing, cooldown included, so each incident it opens is resolved. */
+/** Create a notification destination for this alert. The returned `id` identifies the destination; delete it by passing that `id` in `destination_ids`. The alerts platform sends the destination's message itself, so `hog_function_ids` is empty until someone customizes the message. A PagerDuty destination opens an incident when the alert starts firing and resolves it when the firing ends, cooldown included. Terraform providers older than 1.0.32 get a 400 with code `terraform_provider_upgrade_required` and nothing is created. */
 export const createLogsAlertsDestination: API.OperationMethod<
   CreateLogsAlertsDestinationRequest,
   LogsAlertCreatedDestinationResponse,

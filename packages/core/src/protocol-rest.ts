@@ -1,47 +1,3 @@
-import * as Context from "effect/Context";
-import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import type * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
-import type * as Schema from "effect/Schema";
-import type * as AST from "effect/SchemaAST";
-import type * as Stream from "effect/Stream";
-import { rawResponseRootSymbol, resolveNode } from "./annotations.ts";
-import * as API from "./api.ts";
-import { HTTP_STATUS_MAP, InternalServerError } from "./errors.ts";
-import { recordPageHeaders } from "./pagination.ts";
-import { isEffectStream, unwrapRedactedDeep } from "./plain-values.ts";
-import {
-  binaryBodySymbol,
-  buildRequest,
-  getAnn,
-  getProps,
-  hasPropAnn,
-  mapKeys,
-  mapsVerbatim,
-  matchTypedError,
-  responseErrorFields,
-  responseHeaderMembers,
-  unsendable,
-  withResponseHeaders,
-  type InvalidInput,
-  type ResponseHeaderMember,
-} from "./protocol-http.ts";
-import type {
-  DecodeArgs,
-  EncodeArgs,
-  Operation,
-  DeclaredError,
-  DeclaredErrorClass,
-  Protocol,
-} from "./protocol.ts";
-import { checkResponse, withholdActual } from "./response-validation.ts";
-import { parseRetryAfterForStatus } from "./retry-after.ts";
-import * as Lite from "./schema-lite-impl.ts";
-import { SdkError } from "./sdk-error.ts";
-import * as Send from "./send.ts";
-import { holdsSensitive, sensitiveValueSymbol, wrapSensitive } from "./sensitive.ts";
 /**
  * Generic REST protocol factory for simple bearer/header-auth JSON APIs
  * (Neon, Fly.io, PlanetScale, Supabase, Turso, ...).
@@ -75,6 +31,50 @@ import { holdsSensitive, sensitiveValueSymbol, wrapSensitive } from "./sensitive
  * Anything provider-specific (envelope quirks, bespoke error codes) belongs
  * in the provider package -- via these options or a hand-written protocol.
  */
+
+import * as Context from "effect/Context";
+import * as Effect from "effect/Effect";
+import * as HttpClient from "effect/http/HttpClient";
+import type * as HttpClientError from "effect/http/HttpClientError";
+import type * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import type * as Schema from "effect/Schema";
+import type * as AST from "effect/SchemaAST";
+import type * as Stream from "effect/Stream";
+import { rawResponseRootSymbol, resolveNode } from "./annotations.ts";
+import * as API from "./api.ts";
+import { HTTP_STATUS_MAP, InternalServerError } from "./errors.ts";
+import { recordPageHeaders } from "./pagination.ts";
+import { isEffectStream, unwrapRedactedDeep } from "./plain-values.ts";
+import {
+  binaryBodySymbol,
+  buildRequest,
+  getAnn,
+  getProps,
+  hasPropAnn,
+  mapKeys,
+  mapsVerbatim,
+  matchTypedError,
+  responseErrorFields,
+  responseHeaderMembers,
+  withResponseHeaders,
+  type InvalidInput,
+  type ResponseHeaderMember,
+} from "./protocol-http.ts";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  Operation,
+  DeclaredError,
+  DeclaredErrorClass,
+  Protocol,
+} from "./protocol.ts";
+import { checkResponse, withholdActual } from "./response-validation.ts";
+import { parseRetryAfterForStatus } from "./retry-after.ts";
+import * as Lite from "./schema-lite-impl.ts";
+import { SdkError } from "./sdk-error.ts";
+import * as Send from "./send.ts";
+import { holdsSensitive, sensitiveValueSymbol, wrapSensitive } from "./sensitive.ts";
 import { httpSymbol, makeAnnotation, type HttpTrait } from "./trait.ts";
 import type { UnknownErrorProps } from "./unknown-error.ts";
 
@@ -611,15 +611,10 @@ export const restProtocolMethods = <
     // A baseUrl that refuses the route (missing scope in the credentials)
     // returns the failure.
     if (typeof baseUrl !== "string") return baseUrl;
-    let plain: unknown;
-    try {
-      plain = unwrapRedactedDeep(input);
-    } catch (cause) {
-      // An input that contains itself: the walk overflows the stack.
-      return Effect.fail(unsendable(cause));
-    }
     return buildRequest({
-      input: plain,
+      input,
+      // Run by the builder, which refuses an input that contains itself.
+      unwrap: unwrapRedactedDeep,
       inputAst,
       baseUrl,
       headers: options.headers(creds),

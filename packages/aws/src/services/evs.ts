@@ -287,6 +287,7 @@ export type InstanceType =
   | "i7i.metal-48xl"
   | "r7i.metal-24xl"
   | "r7i.metal-48xl"
+  | "i7ie.metal-24xl"
   | (string & {});
 export type PlacementGroupId = string;
 export type DedicatedHostId = string;

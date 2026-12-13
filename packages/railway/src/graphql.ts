@@ -143,6 +143,7 @@ const RailwayRateLimitedSpec: ErrorSpec<RailwayRateLimited> = errorSpec(
     { code: "TOO_MANY_REQUESTS" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating projects too quickly" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating volumes too quickly" },
+    { code: "BAD_USER_INPUT", messageIncludes: "creating volumes too quickly" },
     { code: "INTERNAL_SERVER_ERROR", messageIncludes: "creating environments too quickly" },
     {
       code: "INTERNAL_SERVER_ERROR",
@@ -330,20 +331,22 @@ export type ActiveFeatureFlag =
   | "AGENT_BYOK"
   | "AGENT_BYOK_FIREWORKS"
   | "AGENT_FORKS_V2"
+  | "AGENT_IAC_BACKBONE"
   | "CLEARANCE"
   | "CLOUD_AGENT_BUILDER"
   | "CLOUD_AGENT_ROOTFS_SIZE"
   | "CONNECTOR_TUNNELS"
   | "CS_MCP_EXPRESS"
   | "MAGIC_CONFIG"
+  | "PREVIEW_DATABASE_ENGINES"
   | "PRIORITY_BOARDING"
   | "RAILQL"
+  | "RAILQL_TOPK"
   | "RAILWAY_AGENT_DASHBOARD"
   | "RAILWAY_AUTOMATIONS"
   | "TRACING"
   | "VERIFIERS"
-  | "VM_STORAGE_TRACES"
-  | "WEBSITES";
+  | "VM_STORAGE_TRACES";
 
 export type ActivePlatformFlag =
   | "ACTIVITY_FEED_FILTERS_KILLSWITCH"
@@ -355,7 +358,6 @@ export type ActivePlatformFlag =
   | "AI_GATEWAY_AGENTS"
   | "ALERT_SUS_USERS_CRON_KILLSWITCH"
   | "AUTOMATION_PR_TRIGGER_WEBHOOK"
-  | "BLOCK_TRIAL_RESTRICTION_APPEALS"
   | "BUILD_DEPLOY_QUEUE_V2"
   | "CAC_T0_KILLSWITCH"
   | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
@@ -374,7 +376,6 @@ export type ActivePlatformFlag =
   | "DEV_STUDIO_ANON_PROVISIONS"
   | "DOMAIN_RECONCILE_KILLSWITCH"
   | "EMAIL_FORWARDING_KILLSWITCH"
-  | "EMAIL_LOGIN_EIGHT_DIGIT_CODES"
   | "EMAIL_LOGIN_UNANSWERED_PAUSE"
   | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
@@ -400,7 +401,9 @@ export type ActivePlatformFlag =
   | "RADAR_DNS_ANON_ENFORCEMENT"
   | "RADAR_HTTP_PATTERN_DETECTION"
   | "RADAR_SIGNUP_ENFORCE"
+  | "RAILQL_ROLLOUT"
   | "RELAY_SPEND_RESERVATION_KILLSWITCH"
+  | "RESTRICTED_SOURCE_REUSE_ENFORCE"
   | "RESTRICTION_ABUSE_QUEUE"
   | "SECRETS_SHADOW_COMPARE_SAMPLE"
   | "SECRET_SCANNING_EMAIL"
@@ -428,12 +431,12 @@ export type ActivePlatformFlag =
 
 export type ActiveProjectFeatureFlag =
   | "LEGACY_CONFIG_AS_CODE"
+  | "OTEL_METRICS"
   | "PLACEHOLDER"
   | "RBS_VOLUMES"
   | "TRACING_AUTO_INSTRUMENTATION"
   | "VERIFIERS"
-  | "VM_CONFORMANCE_PROJECT"
-  | "VULN_PATCH_VOLUME_GROW";
+  | "VM_CONFORMANCE_PROJECT";
 
 export type ActiveServiceFeatureFlag =
   | "COPY_VOLUME_TO_ENVIRONMENT"
@@ -752,7 +755,6 @@ export type PlatformFeatureFlag =
   | "AI_GATEWAY_AGENTS"
   | "ALERT_SUS_USERS_CRON_KILLSWITCH"
   | "AUTOMATION_PR_TRIGGER_WEBHOOK"
-  | "BLOCK_TRIAL_RESTRICTION_APPEALS"
   | "BUILD_DEPLOY_QUEUE_V2"
   | "CAC_T0_KILLSWITCH"
   | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
@@ -771,7 +773,6 @@ export type PlatformFeatureFlag =
   | "DEV_STUDIO_ANON_PROVISIONS"
   | "DOMAIN_RECONCILE_KILLSWITCH"
   | "EMAIL_FORWARDING_KILLSWITCH"
-  | "EMAIL_LOGIN_EIGHT_DIGIT_CODES"
   | "EMAIL_LOGIN_UNANSWERED_PAUSE"
   | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
   | "ENVIRONMENT_PATCH_ARCHIVE_READ"
@@ -797,7 +798,9 @@ export type PlatformFeatureFlag =
   | "RADAR_DNS_ANON_ENFORCEMENT"
   | "RADAR_HTTP_PATTERN_DETECTION"
   | "RADAR_SIGNUP_ENFORCE"
+  | "RAILQL_ROLLOUT"
   | "RELAY_SPEND_RESERVATION_KILLSWITCH"
+  | "RESTRICTED_SOURCE_REUSE_ENFORCE"
   | "RESTRICTION_ABUSE_QUEUE"
   | "SECRETS_SHADOW_COMPARE_SAMPLE"
   | "SECRET_SCANNING_EMAIL"
@@ -840,13 +843,20 @@ export type PrivateNetworkEndpointSyncStatus =
 export type ProjectRole = "ADMIN" | "MEMBER" | "VIEWER";
 
 export type ProjectUsageProperty =
+  | "AGENT_TOKEN_USAGE"
   | "BACKUP_USAGE"
+  | "CLOUD_AGENT_USAGE"
+  | "CONTAINER_USAGE"
   | "CPU_USAGE"
   | "CURRENT_USAGE"
   | "DISK_USAGE"
   | "ESTIMATED_USAGE"
   | "MEMORY_USAGE"
-  | "NETWORK_USAGE";
+  | "NETWORK_USAGE"
+  | "OBJECT_STORAGE_USAGE"
+  | "SANDBOX_USAGE"
+  | "STORAGE_USAGE"
+  | "VM_USAGE";
 
 export type ProjectsOrderBy = "CREATED_AT_DESC" | "NAME_ASC" | "UPDATED_AT_DESC";
 
@@ -910,6 +920,17 @@ export type ReplicateVolumeInstanceStatus =
 export type ResourceOwnerType = "WORKSPACE";
 
 export type RestartPolicyType = "ALWAYS" | "NEVER" | "ON_FAILURE";
+
+/** Why a sandbox failed. */
+export type SandboxFailureReason =
+  | "IMAGE_BAD_IMAGE"
+  | "IMAGE_FORBIDDEN"
+  | "IMAGE_INVALID"
+  | "IMAGE_NOT_FOUND"
+  | "IMAGE_TOO_LARGE"
+  | "IMAGE_UNAUTHORIZED"
+  | "IMAGE_UNSUPPORTED"
+  | "UNKNOWN";
 
 /** Controls a sandbox's access to the environment's private network. */
 export type SandboxNetworkIsolation = "ISOLATED" | "PRIVATE";
@@ -1197,7 +1218,6 @@ export interface CloudAgentSnapshotInput {
   readonly prompt?: string | null | undefined;
   readonly sessionId: string;
   readonly sessionName?: string | null | undefined;
-  readonly source?: string | null | undefined;
   readonly state: string;
   readonly taskId?: string | null | undefined;
   readonly terminal: boolean;
@@ -1466,20 +1486,22 @@ export interface FeatureFlagToggleInput {
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
     | "AGENT_FORKS_V2"
+    | "AGENT_IAC_BACKBONE"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
+    | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
+    | "RAILQL_TOPK"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
     | "VERIFIERS"
-    | "VM_STORAGE_TRACES"
-    | "WEBSITES";
+    | "VM_STORAGE_TRACES";
 }
 
 export interface GitHubRepoDeployInput {
@@ -1568,13 +1590,20 @@ export interface ObservabilityDashboardItemConfigInput {
     | undefined;
   readonly projectUsageProperties?:
     | ReadonlyArray<
+        | "AGENT_TOKEN_USAGE"
         | "BACKUP_USAGE"
+        | "CLOUD_AGENT_USAGE"
+        | "CONTAINER_USAGE"
         | "CPU_USAGE"
         | "CURRENT_USAGE"
         | "DISK_USAGE"
         | "ESTIMATED_USAGE"
         | "MEMORY_USAGE"
         | "NETWORK_USAGE"
+        | "OBJECT_STORAGE_USAGE"
+        | "SANDBOX_USAGE"
+        | "STORAGE_USAGE"
+        | "VM_USAGE"
       >
     | null
     | undefined;
@@ -1647,17 +1676,18 @@ export interface ProjectCreateInput {
 export interface ProjectCreateRepo {
   readonly branch: string;
   readonly fullRepoName: string;
+  readonly kind?: "WEBSITE" | null | undefined;
 }
 
 export interface ProjectFeatureFlagToggleInput {
   readonly flag:
     | "LEGACY_CONFIG_AS_CODE"
+    | "OTEL_METRICS"
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
     | "VERIFIERS"
-    | "VM_CONFORMANCE_PROJECT"
-    | "VULN_PATCH_VOLUME_GROW";
+    | "VM_CONFORMANCE_PROJECT";
   readonly projectId: string;
 }
 
@@ -1826,9 +1856,11 @@ export interface RegistryCredentialsInput {
 export interface SandboxCreateInput {
   readonly environmentId: string;
   readonly idleTimeoutMinutes?: number | null | undefined;
+  readonly image?: string | null | undefined;
   readonly networkIsolation?: "ISOLATED" | "PRIVATE" | null | undefined;
   readonly publicDomains?: ReadonlyArray<SandboxDomainInput> | null | undefined;
   readonly region?: string | null | undefined;
+  readonly registryCredentials?: RegistryCredentialsInput | null | undefined;
   readonly resources?: SandboxResourcesInput | null | undefined;
   readonly sourceSandboxId?: string | null | undefined;
   readonly template?: SandboxTemplateInput | null | undefined;
@@ -1927,6 +1959,7 @@ export interface ServiceInstanceUpdateInput {
   readonly drainingSeconds?: number | null | undefined;
   readonly healthcheckCommand?: string | null | undefined;
   readonly healthcheckPath?: string | null | undefined;
+  readonly healthcheckPort?: number | null | undefined;
   readonly healthcheckTimeout?: number | null | undefined;
   readonly healthcheckType?: "EXEC" | "HTTP" | "TCP" | null | undefined;
   readonly hideUnhealthyReplicas?: boolean | null | undefined;
@@ -2533,6 +2566,7 @@ export interface Bucket {
 }
 
 export interface BucketInstanceDetails {
+  readonly isAccessSuspended: boolean | null;
   readonly objectCount: string | number;
   readonly sizeBytes: string | number;
 }
@@ -2587,6 +2621,20 @@ export interface ChangeSetPreview {
   readonly changeSet: unknown;
   readonly diagnostics: unknown;
   readonly effects: unknown;
+}
+
+/** A published Railway product changelog entry. */
+export interface ChangelogEntry {
+  readonly content: string | null;
+  readonly description: string | null;
+  readonly id: string;
+  readonly number: string | null;
+  readonly previewImageUrl: string | null;
+  readonly publishedAt: string;
+  readonly slug: string;
+  readonly title: string;
+  readonly updatedAt: string;
+  readonly url: string;
 }
 
 /** A Railway Authentication machine token: gets non-human callers past the sign-in on a project's protected services. The token itself is only returned when it's created. */
@@ -2683,7 +2731,6 @@ export interface CloudAgentSnapshot {
   readonly prompt: string | null;
   readonly sessionId: string;
   readonly sessionName: string | null;
-  readonly source: string | null;
   readonly state: string;
   readonly taskId: string | null;
   readonly terminal: boolean;
@@ -2961,6 +3008,7 @@ export interface Customer {
   readonly isUsageSubscriber: boolean;
   readonly isWithdrawingToCredits: boolean;
   readonly planLimitOverride: PlanLimitOverride | null;
+  readonly previousBillingPeriod: BillingPeriod | null;
   readonly remainingUsageCreditBalance: number;
   readonly spendCommitment: SpendCommitment | null;
   readonly state: "ACTIVE" | "CANCELLED" | "INACTIVE" | "PAST_DUE" | "UNPAID";
@@ -3973,13 +4021,20 @@ export interface ObservabilityDashboardItemConfig {
     | "UNRECOGNIZED"
   > | null;
   readonly projectUsageProperties: ReadonlyArray<
+    | "AGENT_TOKEN_USAGE"
     | "BACKUP_USAGE"
+    | "CLOUD_AGENT_USAGE"
+    | "CONTAINER_USAGE"
     | "CPU_USAGE"
     | "CURRENT_USAGE"
     | "DISK_USAGE"
     | "ESTIMATED_USAGE"
     | "MEMORY_USAGE"
     | "NETWORK_USAGE"
+    | "OBJECT_STORAGE_USAGE"
+    | "SANDBOX_USAGE"
+    | "STORAGE_USAGE"
+    | "VM_USAGE"
   > | null;
   readonly query: string | null;
   readonly resourceIds: ReadonlyArray<string> | null;
@@ -4144,7 +4199,6 @@ export interface PlatformFeatureFlagStatus {
     | "AI_GATEWAY_AGENTS"
     | "ALERT_SUS_USERS_CRON_KILLSWITCH"
     | "AUTOMATION_PR_TRIGGER_WEBHOOK"
-    | "BLOCK_TRIAL_RESTRICTION_APPEALS"
     | "BUILD_DEPLOY_QUEUE_V2"
     | "CAC_T0_KILLSWITCH"
     | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
@@ -4163,7 +4217,6 @@ export interface PlatformFeatureFlagStatus {
     | "DEV_STUDIO_ANON_PROVISIONS"
     | "DOMAIN_RECONCILE_KILLSWITCH"
     | "EMAIL_FORWARDING_KILLSWITCH"
-    | "EMAIL_LOGIN_EIGHT_DIGIT_CODES"
     | "EMAIL_LOGIN_UNANSWERED_PAUSE"
     | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
@@ -4189,7 +4242,9 @@ export interface PlatformFeatureFlagStatus {
     | "RADAR_DNS_ANON_ENFORCEMENT"
     | "RADAR_HTTP_PATTERN_DETECTION"
     | "RADAR_SIGNUP_ENFORCE"
+    | "RAILQL_ROLLOUT"
     | "RELAY_SPEND_RESERVATION_KILLSWITCH"
+    | "RESTRICTED_SOURCE_REUSE_ENFORCE"
     | "RESTRICTION_ABUSE_QUEUE"
     | "SECRETS_SHADOW_COMPARE_SAMPLE"
     | "SECRET_SCANNING_EMAIL"
@@ -4379,12 +4434,12 @@ export interface Project {
   readonly expiredAt: string | null;
   readonly featureFlags: ReadonlyArray<
     | "LEGACY_CONFIG_AS_CODE"
+    | "OTEL_METRICS"
     | "PLACEHOLDER"
     | "RBS_VOLUMES"
     | "TRACING_AUTO_INSTRUMENTATION"
     | "VERIFIERS"
     | "VM_CONFORMANCE_PROJECT"
-    | "VULN_PATCH_VOLUME_GROW"
   >;
   readonly focusedPrEnvironments: boolean;
   readonly groups: ReadonlyArray<Group>;
@@ -5046,6 +5101,14 @@ export interface RailqlMetricDefinition {
   readonly unit: string;
 }
 
+/** How one ranked grouping (`by top 10 service`) chose its groups: exactly, or from a bounded summary of its Source */
+export interface RailqlRanking {
+  readonly bound: number | null;
+  readonly end: number;
+  readonly exact: boolean;
+  readonly start: number;
+}
+
 /** A name an event source no longer has, with the spellings that replaced it */
 export interface RailqlRetiredName {
   readonly name: string;
@@ -5082,7 +5145,7 @@ export interface RailqlScalarResult {
   readonly value: number;
 }
 
-/** Everything a RailQL query against an environment may reference. Label values and attribute keys are not part of it; they come from their own queries. */
+/** Everything a RailQL query against a scope may reference. Label values and attribute keys are not part of it; they come from their own queries. */
 export interface RailqlSchema {
   readonly events: ReadonlyArray<RailqlEventSource>;
   readonly metricLabels: ReadonlyArray<RailqlLabelDefinition>;
@@ -5093,6 +5156,7 @@ export interface RailqlSchema {
 /** One series of a RailQL result */
 export interface RailqlSeries {
   readonly labels: ReadonlyArray<RailqlLabel>;
+  readonly other: ReadonlyArray<string>;
   readonly values: ReadonlyArray<unknown | null>;
 }
 
@@ -5102,6 +5166,7 @@ export interface RailqlSeriesResult {
   readonly liveTail: boolean;
   readonly rangeEnd: string;
   readonly rangeStart: string;
+  readonly rankings: ReadonlyArray<RailqlRanking>;
   readonly series: ReadonlyArray<RailqlSeries>;
   readonly stepSeconds: number;
   readonly timestamps: ReadonlyArray<number>;
@@ -5265,8 +5330,19 @@ export interface Sandbox {
   readonly createdAt: string;
   readonly domains: ReadonlyArray<SandboxDomain>;
   readonly environmentId: string;
+  readonly failureReason:
+    | "IMAGE_BAD_IMAGE"
+    | "IMAGE_FORBIDDEN"
+    | "IMAGE_INVALID"
+    | "IMAGE_NOT_FOUND"
+    | "IMAGE_TOO_LARGE"
+    | "IMAGE_UNAUTHORIZED"
+    | "IMAGE_UNSUPPORTED"
+    | "UNKNOWN"
+    | null;
   readonly id: string;
   readonly idleTimeoutMinutes: number | null;
+  readonly image: string | null;
   readonly networkIsolation: "ISOLATED" | "PRIVATE";
   readonly privateDomain: string | null;
   readonly region: string;
@@ -5406,6 +5482,7 @@ export interface ServiceInstance {
   readonly hasEverDeployed: boolean;
   readonly healthcheckCommand: string | null;
   readonly healthcheckPath: string | null;
+  readonly healthcheckPort: number | null;
   readonly healthcheckTimeout: number | null;
   readonly healthcheckType: "EXEC" | "HTTP" | "TCP" | null;
   readonly hideUnhealthyReplicas: boolean;
@@ -5435,6 +5512,7 @@ export interface ServiceInstance {
   readonly tracingEnabled: boolean;
   readonly updatedAt: string;
   readonly upstreamUrl: string | null;
+  readonly usesConfigAsCode: boolean;
   readonly vmCronPhaseSeconds: number | null;
   readonly watchPatterns: ReadonlyArray<string>;
 }
@@ -5628,20 +5706,22 @@ export interface TeamMember {
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
     | "AGENT_FORKS_V2"
+    | "AGENT_IAC_BACKBONE"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
+    | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
+    | "RAILQL_TOPK"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
-    | "WEBSITES"
   > | null;
   readonly id: string;
   readonly name: string | null;
@@ -5879,20 +5959,22 @@ export interface User {
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
     | "AGENT_FORKS_V2"
+    | "AGENT_IAC_BACKBONE"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
+    | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
+    | "RAILQL_TOPK"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
-    | "WEBSITES"
   >;
   readonly flags: ReadonlyArray<"BETA">;
   readonly githubProviderId: string | null;
@@ -5915,7 +5997,6 @@ export interface User {
     | "AI_GATEWAY_AGENTS"
     | "ALERT_SUS_USERS_CRON_KILLSWITCH"
     | "AUTOMATION_PR_TRIGGER_WEBHOOK"
-    | "BLOCK_TRIAL_RESTRICTION_APPEALS"
     | "BUILD_DEPLOY_QUEUE_V2"
     | "CAC_T0_KILLSWITCH"
     | "CANVAS_CROSS_ENV_GUARD_ENFORCE"
@@ -5934,7 +6015,6 @@ export interface User {
     | "DEV_STUDIO_ANON_PROVISIONS"
     | "DOMAIN_RECONCILE_KILLSWITCH"
     | "EMAIL_FORWARDING_KILLSWITCH"
-    | "EMAIL_LOGIN_EIGHT_DIGIT_CODES"
     | "EMAIL_LOGIN_UNANSWERED_PAUSE"
     | "ENVIRONMENT_PATCH_ARCHIVE_PRODUCE"
     | "ENVIRONMENT_PATCH_ARCHIVE_READ"
@@ -5960,7 +6040,9 @@ export interface User {
     | "RADAR_DNS_ANON_ENFORCEMENT"
     | "RADAR_HTTP_PATTERN_DETECTION"
     | "RADAR_SIGNUP_ENFORCE"
+    | "RAILQL_ROLLOUT"
     | "RELAY_SPEND_RESERVATION_KILLSWITCH"
+    | "RESTRICTED_SOURCE_REUSE_ENFORCE"
     | "RESTRICTION_ABUSE_QUEUE"
     | "SECRETS_SHADOW_COMPARE_SAMPLE"
     | "SECRET_SCANNING_EMAIL"
@@ -6285,20 +6367,22 @@ export interface WorkspaceMember {
     | "AGENT_BYOK"
     | "AGENT_BYOK_FIREWORKS"
     | "AGENT_FORKS_V2"
+    | "AGENT_IAC_BACKBONE"
     | "CLEARANCE"
     | "CLOUD_AGENT_BUILDER"
     | "CLOUD_AGENT_ROOTFS_SIZE"
     | "CONNECTOR_TUNNELS"
     | "CS_MCP_EXPRESS"
     | "MAGIC_CONFIG"
+    | "PREVIEW_DATABASE_ENGINES"
     | "PRIORITY_BOARDING"
     | "RAILQL"
+    | "RAILQL_TOPK"
     | "RAILWAY_AGENT_DASHBOARD"
     | "RAILWAY_AUTOMATIONS"
     | "TRACING"
     | "VERIFIERS"
     | "VM_STORAGE_TRACES"
-    | "WEBSITES"
   > | null;
   readonly id: string;
   readonly name: string | null;
@@ -6547,6 +6631,12 @@ export const ChangeSetPreview: TypeMeta = {
   name: "ChangeSetPreview",
   get fields() {
     return ChangeSetPreviewFields;
+  },
+};
+export const ChangelogEntry: TypeMeta = {
+  name: "ChangelogEntry",
+  get fields() {
+    return ChangelogEntryFields;
   },
 };
 export const ClearanceToken: TypeMeta = {
@@ -8103,6 +8193,12 @@ export const RailqlMetricDefinition: TypeMeta = {
     return RailqlMetricDefinitionFields;
   },
 };
+export const RailqlRanking: TypeMeta = {
+  name: "RailqlRanking",
+  get fields() {
+    return RailqlRankingFields;
+  },
+};
 export const RailqlRetiredName: TypeMeta = {
   name: "RailqlRetiredName",
   get fields() {
@@ -9076,6 +9172,7 @@ const BucketFields: TypeMeta["fields"] = {
 };
 
 const BucketInstanceDetailsFields: TypeMeta["fields"] = {
+  isAccessSuspended: scalarField("isAccessSuspended"),
   objectCount: scalarField("objectCount"),
   sizeBytes: scalarField("sizeBytes"),
 };
@@ -9125,6 +9222,19 @@ const ChangeSetPreviewFields: TypeMeta["fields"] = {
   changeSet: scalarField("changeSet"),
   diagnostics: scalarField("diagnostics"),
   effects: scalarField("effects"),
+};
+
+const ChangelogEntryFields: TypeMeta["fields"] = {
+  content: scalarField("content"),
+  description: scalarField("description"),
+  id: scalarField("id"),
+  number: scalarField("number"),
+  previewImageUrl: scalarField("previewImageUrl"),
+  publishedAt: scalarField("publishedAt"),
+  slug: scalarField("slug"),
+  title: scalarField("title"),
+  updatedAt: scalarField("updatedAt"),
+  url: scalarField("url"),
 };
 
 const ClearanceTokenFields: TypeMeta["fields"] = {
@@ -9215,7 +9325,6 @@ const CloudAgentSnapshotFields: TypeMeta["fields"] = {
   prompt: scalarField("prompt"),
   sessionId: scalarField("sessionId"),
   sessionName: scalarField("sessionName"),
-  source: scalarField("source"),
   state: scalarField("state"),
   taskId: scalarField("taskId"),
   terminal: scalarField("terminal"),
@@ -9459,6 +9568,7 @@ const CustomerFields: TypeMeta["fields"] = {
   isUsageSubscriber: scalarField("isUsageSubscriber"),
   isWithdrawingToCredits: scalarField("isWithdrawingToCredits"),
   planLimitOverride: objectField("planLimitOverride", PlanLimitOverride),
+  previousBillingPeriod: objectField("previousBillingPeriod", BillingPeriod),
   remainingUsageCreditBalance: scalarField("remainingUsageCreditBalance"),
   spendCommitment: objectField("spendCommitment", SpendCommitment),
   state: scalarField("state"),
@@ -11299,6 +11409,13 @@ const RailqlMetricDefinitionFields: TypeMeta["fields"] = {
   unit: scalarField("unit"),
 };
 
+const RailqlRankingFields: TypeMeta["fields"] = {
+  bound: scalarField("bound"),
+  end: scalarField("end"),
+  exact: scalarField("exact"),
+  start: scalarField("start"),
+};
+
 const RailqlRetiredNameFields: TypeMeta["fields"] = {
   name: scalarField("name"),
   replacedBy: scalarField("replacedBy"),
@@ -11339,6 +11456,7 @@ const RailqlSchemaFields: TypeMeta["fields"] = {
 
 const RailqlSeriesFields: TypeMeta["fields"] = {
   labels: listField("labels", RailqlLabel),
+  other: scalarField("other"),
   values: scalarField("values"),
 };
 
@@ -11347,6 +11465,7 @@ const RailqlSeriesResultFields: TypeMeta["fields"] = {
   liveTail: scalarField("liveTail"),
   rangeEnd: scalarField("rangeEnd"),
   rangeStart: scalarField("rangeStart"),
+  rankings: listField("rankings", RailqlRanking),
   series: listField("series", RailqlSeries),
   stepSeconds: scalarField("stepSeconds"),
   timestamps: scalarField("timestamps"),
@@ -11505,8 +11624,10 @@ const SandboxFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt"),
   domains: listField("domains", SandboxDomain),
   environmentId: scalarField("environmentId"),
+  failureReason: scalarField("failureReason"),
   id: scalarField("id"),
   idleTimeoutMinutes: scalarField("idleTimeoutMinutes"),
+  image: scalarField("image"),
   networkIsolation: scalarField("networkIsolation"),
   privateDomain: scalarField("privateDomain"),
   region: scalarField("region"),
@@ -11652,6 +11773,7 @@ const ServiceInstanceFields: TypeMeta["fields"] = {
   hasEverDeployed: scalarField("hasEverDeployed"),
   healthcheckCommand: scalarField("healthcheckCommand"),
   healthcheckPath: scalarField("healthcheckPath"),
+  healthcheckPort: scalarField("healthcheckPort"),
   healthcheckTimeout: scalarField("healthcheckTimeout"),
   healthcheckType: scalarField("healthcheckType"),
   hideUnhealthyReplicas: scalarField("hideUnhealthyReplicas"),
@@ -11681,6 +11803,7 @@ const ServiceInstanceFields: TypeMeta["fields"] = {
   tracingEnabled: scalarField("tracingEnabled"),
   updatedAt: scalarField("updatedAt"),
   upstreamUrl: scalarField("upstreamUrl"),
+  usesConfigAsCode: scalarField("usesConfigAsCode"),
   vmCronPhaseSeconds: scalarField("vmCronPhaseSeconds"),
   watchPatterns: scalarField("watchPatterns"),
 };
@@ -12663,6 +12786,22 @@ export const Railway = {
       { sourceEnvironmentId: "String!", targetEnvironmentId: "String!" },
       [RailwayNotFoundSpec, ...globalErrors],
     ),
+  changelogEntries: (args?: {
+    readonly limit?: number | null | undefined;
+    readonly query?: string | null | undefined;
+  }): Query<ReadonlyArray<ChangelogEntry>, RailwayGlobalError> =>
+    rootList(
+      "query",
+      "changelogEntries",
+      ChangelogEntry,
+      args,
+      { limit: "Int", query: "String" },
+      globalErrors,
+    ),
+  changelogEntry: (args: {
+    readonly slug: string;
+  }): Query<ChangelogEntry | null, RailwayGlobalError> =>
+    root("query", "changelogEntry", ChangelogEntry, args, { slug: "String!" }, globalErrors),
   cloudAgent: (args: {
     readonly environmentId: string;
     readonly id: string;
@@ -13915,13 +14054,14 @@ export const Railway = {
   publicStats: (): Query<PublicStats, RailwayGlobalError> =>
     root("query", "publicStats", PublicStats, undefined, undefined, globalErrors),
   railqlQuery: (args: {
-    readonly environmentId: string;
     readonly query: string;
     readonly startDate: string;
     readonly endDate?: string | null | undefined;
+    readonly environmentId?: string | null | undefined;
     readonly histogram?: RailqlHistogramInput | null | undefined;
     readonly rows?: RailqlRowsInput | null | undefined;
     readonly stepSeconds?: number | null | undefined;
+    readonly workspaceId?: string | null | undefined;
   }): Query<RailqlRowsResult | RailqlScalarResult | RailqlSeriesResult, RailwayGlobalError> =>
     rootLeaf(
       "query",
@@ -13930,29 +14070,39 @@ export const Railway = {
       args,
       {
         endDate: "DateTime",
-        environmentId: "String!",
+        environmentId: "String",
         histogram: "RailqlHistogramInput",
         query: "String!",
         rows: "RailqlRowsInput",
         startDate: "DateTime!",
         stepSeconds: "Int",
+        workspaceId: "String",
       },
       globalErrors,
     ),
-  railqlSchema: (args: {
-    readonly environmentId: string;
+  railqlSchema: (args?: {
+    readonly environmentId?: string | null | undefined;
+    readonly workspaceId?: string | null | undefined;
   }): Query<RailqlSchema, RailwayGlobalError> =>
-    root("query", "railqlSchema", RailqlSchema, args, { environmentId: "String!" }, globalErrors),
+    root(
+      "query",
+      "railqlSchema",
+      RailqlSchema,
+      args,
+      { environmentId: "String", workspaceId: "String" },
+      globalErrors,
+    ),
   railqlValidate: (args: {
-    readonly environmentId: string;
     readonly query: string;
+    readonly environmentId?: string | null | undefined;
+    readonly workspaceId?: string | null | undefined;
   }): Query<RailqlValidation, RailwayGlobalError> =>
     root(
       "query",
       "railqlValidate",
       RailqlValidation,
       args,
-      { environmentId: "String!", query: "String!" },
+      { environmentId: "String", query: "String!", workspaceId: "String" },
       globalErrors,
     ),
   railwayDomain: (args: { readonly id: string }): Query<RailwayDomain, RailwayGlobalError> =>

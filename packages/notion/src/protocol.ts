@@ -1,11 +1,3 @@
-import { ServiceUnavailable } from "@distilled.cloud/core/errors";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { responseErrorFields } from "@distilled.cloud/core/protocol-http";
-import {
-  type RestErrorInfo,
-  restProtocol,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * NotionProtocol -- the shared bearer-REST protocol instantiated for Notion.
  *
@@ -15,6 +7,15 @@ import {
  * factory's default envelope extractor already reads. 529
  * (`service_overload`) maps to the shared, retryable `ServiceUnavailable`.
  */
+
+import { ServiceUnavailable } from "@distilled.cloud/core/errors";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { responseErrorFields } from "@distilled.cloud/core/protocol-http";
+import {
+  type RestErrorInfo,
+  restProtocol,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

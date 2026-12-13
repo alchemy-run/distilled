@@ -1,5 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * NetBird credentials -- hand-written.
  *
@@ -16,6 +14,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * its own origin. Operation paths in the spec already start with `/api`, so
  * the base URL is an origin without a path.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

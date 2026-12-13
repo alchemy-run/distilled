@@ -41,7 +41,12 @@ export class DurableTaskAccessDenied
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401 }, { status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** An instance with this ID already exists and is not in a reusable state (HTTP 409 `An Orchestration instance with the status '<status>' already exists.`). */
 export class OrchestrationAlreadyExists
@@ -52,7 +57,12 @@ export class OrchestrationAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** No orchestration instance with this ID exists in the task hub (HTTP 404). */
 export class OrchestrationNotFound
@@ -63,7 +73,12 @@ export class OrchestrationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface RaiseEventDetails {
   /** The event name. */

@@ -49,7 +49,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class KeylessCertificateNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -60,7 +66,13 @@ export class KeylessCertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1005, message: { includes: "Invalid or missing Keyless SSL" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class KeylessSslNotAvailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -71,7 +83,13 @@ export class KeylessSslNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1067, message: { includes: "Keyless SSL is not available" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateRequestBundleMethod = "ubiquitous" | "optimal" | "force";
 export interface CreateRequestTunnel {

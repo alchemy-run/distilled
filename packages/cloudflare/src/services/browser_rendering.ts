@@ -2515,7 +2515,7 @@ export const activateDevtoolBrowserTarget: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ActivateDevtoolBrowserTargetRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<ActivateDevtoolBrowserTargetResponse>,
+  output: __S(16, __c1, 0) as any as S.Schema<ActivateDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2532,8 +2532,8 @@ export const closeDevtoolBrowserTarget: API.OperationMethod<
   CloseDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<CloseDevtoolBrowserTargetRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<CloseDevtoolBrowserTargetResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<CloseDevtoolBrowserTargetRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<CloseDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2550,8 +2550,8 @@ export const connectDevtoolBrowser: API.OperationMethod<
   ConnectDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<ConnectDevtoolBrowserRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<ConnectDevtoolBrowserResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ConnectDevtoolBrowserRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<ConnectDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2568,8 +2568,8 @@ export const createAccessibilityTree: API.OperationMethod<
   CreateAccessibilityTreeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(866, __c27, 2) as any as S.Schema<CreateAccessibilityTreeRequest>,
-  output: __S(871, __c27, 7) as any as S.Schema<CreateAccessibilityTreeResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreateAccessibilityTreeRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<CreateAccessibilityTreeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2586,8 +2586,8 @@ export const createContent: API.OperationMethod<
   CreateContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(994, __c31, 2) as any as S.Schema<CreateContentRequest>,
-  output: __S(1024, __c32, 0) as any as S.Schema<CreateContentResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<CreateContentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<CreateContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2604,8 +2604,8 @@ export const createCrawl: API.OperationMethod<
   CreateCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1060, __c33, 4) as any as S.Schema<CreateCrawlRequest>,
-  output: __S(1024, __c32, 0) as any as S.Schema<CreateCrawlResponse>,
+  input: __S(594, __c37, 2) as any as S.Schema<CreateCrawlRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<CreateCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2622,8 +2622,8 @@ export const createDevtoolBrowser: API.OperationMethod<
   CreateDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1153, __c36, 1) as any as S.Schema<CreateDevtoolBrowserRequest>,
-  output: __S(1154, __c36, 2) as any as S.Schema<CreateDevtoolBrowserResponse>,
+  input: __S(641, __c40, 1) as any as S.Schema<CreateDevtoolBrowserRequest>,
+  output: __S(642, __c40, 2) as any as S.Schema<CreateDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2640,8 +2640,8 @@ export const createDevtoolBrowserTarget: API.OperationMethod<
   CreateDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<CreateDevtoolBrowserTargetRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<CreateDevtoolBrowserTargetResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<CreateDevtoolBrowserTargetRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<CreateDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2658,8 +2658,8 @@ export const createDevtoolsBrowserLiveView: API.OperationMethod<
   CreateDevtoolsBrowserLiveViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1249, __c39, 1) as any as S.Schema<CreateDevtoolsBrowserLiveViewRequest>,
-  output: __S(1251, __c39, 3) as any as S.Schema<CreateDevtoolsBrowserLiveViewResponse>,
+  input: __S(689, __c43, 1) as any as S.Schema<CreateDevtoolsBrowserLiveViewRequest>,
+  output: __S(691, __c43, 3) as any as S.Schema<CreateDevtoolsBrowserLiveViewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2676,8 +2676,8 @@ export const createJson: API.OperationMethod<
   CreateJsonError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1282, __c40, 2) as any as S.Schema<CreateJsonRequest>,
-  output: __S(1283, __c40, 3) as any as S.Schema<CreateJsonResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<CreateJsonRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<CreateJsonResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2694,8 +2694,8 @@ export const createLink: API.OperationMethod<
   CreateLinkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<CreateLinkRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<CreateLinkResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<CreateLinkRequest>,
+  output: __S(49, __c3, 1) as any as S.Schema<CreateLinkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2712,8 +2712,8 @@ export const createMarkdown: API.OperationMethod<
   CreateMarkdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c4, 2) as any as S.Schema<CreateMarkdownRequest>,
-  output: __S(1024, __c32, 0) as any as S.Schema<CreateMarkdownResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateMarkdownRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<CreateMarkdownResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2730,8 +2730,8 @@ export const createPdf: API.OperationMethod<
   CreatePdfError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(170, __c5, 10) as any as S.Schema<CreatePdfRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<CreatePdfResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<CreatePdfRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<CreatePdfResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2748,8 +2748,8 @@ export const createScrape: API.OperationMethod<
   CreateScrapeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(194, __c6, 2) as any as S.Schema<CreateScrapeRequest>,
-  output: __S(198, __c6, 6) as any as S.Schema<CreateScrapeResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<CreateScrapeRequest>,
+  output: __S(116, __c7, 4) as any as S.Schema<CreateScrapeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2766,8 +2766,8 @@ export const createScreenshot: API.OperationMethod<
   CreateScreenshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(259, __c8, 3) as any as S.Schema<CreateScreenshotRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<CreateScreenshotResponse>,
+  input: __S(145, __c9, 1) as any as S.Schema<CreateScreenshotRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<CreateScreenshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2784,8 +2784,8 @@ export const createScript: API.OperationMethod<
   CreateScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<CreateScriptRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<CreateScriptResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<CreateScriptRequest>,
+  output: __S(195, __c12, 3) as any as S.Schema<CreateScriptResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2802,8 +2802,8 @@ export const createSnapshot: API.OperationMethod<
   CreateSnapshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(363, __c11, 11) as any as S.Schema<CreateSnapshotRequest>,
-  output: __S(373, __c11, 21) as any as S.Schema<CreateSnapshotResponse>,
+  input: __S(209, __c13, 1) as any as S.Schema<CreateSnapshotRequest>,
+  output: __S(215, __c13, 7) as any as S.Schema<CreateSnapshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2820,8 +2820,8 @@ export const deleteCrawl: API.OperationMethod<
   DeleteCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteCrawlRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<DeleteCrawlResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteCrawlRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<DeleteCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2838,8 +2838,8 @@ export const deleteDevtoolBrowser: API.OperationMethod<
   DeleteDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<DeleteDevtoolBrowserRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<DeleteDevtoolBrowserResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteDevtoolBrowserRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<DeleteDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2856,8 +2856,8 @@ export const executeScript: API.OperationMethod<
   ExecuteScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<ExecuteScriptRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<ExecuteScriptResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<ExecuteScriptRequest>,
+  output: __S(195, __c12, 3) as any as S.Schema<ExecuteScriptResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2874,8 +2874,8 @@ export const getCrawl: API.OperationMethod<
   GetCrawlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetCrawlRequest>,
-  output: __S(551, __c17, 7) as any as S.Schema<GetCrawlResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetCrawlRequest>,
+  output: __S(312, __c19, 8) as any as S.Schema<GetCrawlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2892,8 +2892,8 @@ export const getDevtoolBrowserPage: API.OperationMethod<
   GetDevtoolBrowserPageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetDevtoolBrowserPageRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<GetDevtoolBrowserPageResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetDevtoolBrowserPageRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<GetDevtoolBrowserPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2910,8 +2910,8 @@ export const getDevtoolBrowserTarget: API.OperationMethod<
   GetDevtoolBrowserTargetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetDevtoolBrowserTargetRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<GetDevtoolBrowserTargetResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetDevtoolBrowserTargetRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<GetDevtoolBrowserTargetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2928,8 +2928,8 @@ export const getDevtoolSession: API.OperationMethod<
   GetDevtoolSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetDevtoolSessionRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<GetDevtoolSessionResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetDevtoolSessionRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<GetDevtoolSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2946,8 +2946,8 @@ export const launchDevtoolBrowser: API.OperationMethod<
   LaunchDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<LaunchDevtoolBrowserRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<LaunchDevtoolBrowserResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<LaunchDevtoolBrowserRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<LaunchDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2964,8 +2964,8 @@ export const listDevtoolBrowserTargets: API.OperationMethod<
   ListDevtoolBrowserTargetsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListDevtoolBrowserTargetsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<ListDevtoolBrowserTargetsResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<ListDevtoolBrowserTargetsRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<ListDevtoolBrowserTargetsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2982,8 +2982,8 @@ export const listDevtoolSessions: API.OperationMethod<
   ListDevtoolSessionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ListDevtoolSessionsRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<ListDevtoolSessionsResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<ListDevtoolSessionsRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<ListDevtoolSessionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3000,8 +3000,8 @@ export const protocolDevtoolBrowser: API.OperationMethod<
   ProtocolDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<ProtocolDevtoolBrowserRequest>,
-  output: __S(805, __c25, 5) as any as S.Schema<ProtocolDevtoolBrowserResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<ProtocolDevtoolBrowserRequest>,
+  output: __S(437, __c27, 5) as any as S.Schema<ProtocolDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3018,8 +3018,8 @@ export const versionDevtoolBrowser: API.OperationMethod<
   VersionDevtoolBrowserError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<VersionDevtoolBrowserRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<VersionDevtoolBrowserResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<VersionDevtoolBrowserRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<VersionDevtoolBrowserResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3082,17 +3082,6 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(96, __c3, 0)),
-        }),
-      ).annotate({ identifier: "LinksCreateRequestGotoOptions" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3100,25 +3089,25 @@ function __c3(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
+          cookies: S.optional(__S(551, __c34, 7)),
           emulateMediaType: S.optional(S.String),
           excludeExternalLinks: S.optional(S.Boolean),
-          gotoOptions: S.optional(__S(97, __c3, 1)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
+          viewport: S.optional(__S(555, __c34, 11)),
           visibleLinksOnly: S.optional(S.Boolean),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3130,26 +3119,15 @@ function __c3(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateLinkRequest" });
-    case 3:
+    case 1:
       return S.suspend(() =>
-        __S(928, __c29, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(528, __c33, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateLinkResponse" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "MarkdownCreateRequestGotoOptions" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3157,23 +3135,23 @@ function __c4(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
+          cookies: S.optional(__S(551, __c34, 7)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(129, __c4, 1)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          viewport: S.optional(__S(555, __c34, 11)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3190,59 +3168,6 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(160, __c5, 0)),
-        }),
-      ).annotate({ identifier: "PdfCreateRequestGotoOptions" });
-    case 2:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 6:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          bottom: S.optional(__S(163, __c5, 3)),
-          left: S.optional(__S(164, __c5, 4)),
-          right: S.optional(__S(165, __c5, 5)),
-          top: S.optional(__S(166, __c5, 6)),
-        }),
-      ).annotate({ identifier: "PdfCreateRequestPdfOptionsMargin" });
-    case 8:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          displayHeaderFooter: S.optional(S.Boolean),
-          footerTemplate: S.optional(S.String),
-          format: S.optional(S.String),
-          headerTemplate: S.optional(S.String),
-          height: S.optional(__S(162, __c5, 2)),
-          landscape: S.optional(S.Boolean),
-          margin: S.optional(__S(167, __c5, 7)),
-          omitBackground: S.optional(S.Boolean),
-          outline: S.optional(S.Boolean),
-          pageRanges: S.optional(S.String),
-          preferCSSPageSize: S.optional(S.Boolean),
-          printBackground: S.optional(S.Boolean),
-          scale: S.optional(S.Number),
-          tagged: S.optional(S.Boolean),
-          timeout: S.optional(S.Number),
-          width: S.optional(__S(168, __c5, 8)),
-        }),
-      ).annotate({ identifier: "PdfCreateRequestPdfOptions" });
-    case 10:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3250,24 +3175,24 @@ function __c5(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
+          cookies: S.optional(__S(551, __c34, 7)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(161, __c5, 1)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
-          pdfOptions: S.optional(__S(169, __c5, 9)),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          pdfOptions: S.optional(__S(97, __c6, 1)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          viewport: S.optional(__S(555, __c34, 11)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3284,17 +3209,40 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.suspend(() =>
+        S.Struct({
+          bottom: S.optional(__S(480, __c30, 0)),
+          left: S.optional(__S(480, __c30, 0)),
+          right: S.optional(__S(480, __c30, 0)),
+          top: S.optional(__S(480, __c30, 0)),
+        }),
+      ).annotate({ identifier: "PdfCreateRequestPdfOptionsMargin" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
+          displayHeaderFooter: S.optional(S.Boolean),
+          footerTemplate: S.optional(S.String),
+          format: S.optional(S.String),
+          headerTemplate: S.optional(S.String),
+          height: S.optional(__S(480, __c30, 0)),
+          landscape: S.optional(S.Boolean),
+          margin: S.optional(__S(96, __c6, 0)),
+          omitBackground: S.optional(S.Boolean),
+          outline: S.optional(S.Boolean),
+          pageRanges: S.optional(S.String),
+          preferCSSPageSize: S.optional(S.Boolean),
+          printBackground: S.optional(S.Boolean),
+          scale: S.optional(S.Number),
+          tagged: S.optional(S.Boolean),
           timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(192, __c6, 0)),
+          width: S.optional(__S(480, __c30, 0)),
         }),
-      ).annotate({ identifier: "ScrapeCreateRequestGotoOptions" });
-    case 2:
+      ).annotate({ identifier: "PdfCreateRequestPdfOptions" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3302,24 +3250,24 @@ function __c6(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
-          elements: S.optional(__S(225, __c7, 1)),
+          cookies: S.optional(__S(551, __c34, 7)),
+          elements: S.optional(__S(129, __c8, 1)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(193, __c6, 1)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          viewport: S.optional(__S(555, __c34, 11)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3331,10 +3279,10 @@ function __c6(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScrapeRequest" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(227, __c7, 3),
+          attributes: __S(131, __c8, 3),
           height: S.Number,
           html: S.String,
           left: S.Number,
@@ -3343,22 +3291,22 @@ function __c6(j: number): any {
           width: S.Number,
         }),
       ).annotate({ identifier: "ScrapeCreateResultItemResults" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(195, __c6, 3),
+          results: __S(113, __c7, 1),
           selector: S.String,
         }),
       ).annotate({ identifier: "ScrapeCreateResultItem" });
-    case 5:
-      return S.Array(__S(196, __c6, 4));
-    case 6:
+    case 3:
+      return S.Array(__S(114, __c7, 2));
+    case 4:
       return S.suspend(() =>
-        __S(197, __c6, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(115, __c7, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScrapeResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3367,7 +3315,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "ScrapeCreateRequestElementsItem" });
     case 1:
-      return S.Array(__S(224, __c7, 0));
+      return S.Array(__S(128, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3376,27 +3324,16 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "ScrapeCreateResultItemResultsAttributesItem" });
     case 3:
-      return S.Array(__S(226, __c7, 2));
+      return S.Array(__S(130, __c8, 2));
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(256, __c8, 0)),
-        }),
-      ).annotate({ identifier: "ScreenshotCreateRequestGotoOptions" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           captureBeyondViewport: S.optional(S.Boolean),
-          clip: S.optional(__S(288, __c9, 0)),
+          clip: S.optional(__S(160, __c10, 0)),
           encoding: S.optional(S.String),
           fromSurface: S.optional(S.Boolean),
           fullPage: S.optional(S.Boolean),
@@ -3406,7 +3343,7 @@ function __c8(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScreenshotCreateRequestScreenshotOptions" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3414,26 +3351,26 @@ function __c8(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
+          cookies: S.optional(__S(551, __c34, 7)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(257, __c8, 1)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
-          screenshotOptions: S.optional(__S(258, __c8, 2)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          screenshotOptions: S.optional(__S(144, __c9, 0)),
           scrollPage: S.optional(S.Boolean),
           selector: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          viewport: S.optional(__S(555, __c34, 11)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3447,7 +3384,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateScreenshotRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3461,7 +3398,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ScreenshotCreateRequestScreenshotOptionsClip" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3484,74 +3421,29 @@ function __c10(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScriptRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number, S.Boolean, __S(608, __c38, 0)]);
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], [], [], []]));
+      return S.Array(__S(192, __c12, 0));
     case 2:
+      return S.Union([S.String, S.Number, S.Boolean, __S(608, __c38, 0), __S(193, __c12, 1)]);
+    case 3:
       return S.suspend(() =>
-        __S(321, __c10, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(194, __c12, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateScriptResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(352, __c11, 0)),
-        }),
-      ).annotate({ identifier: "SnapshotCreateRequestGotoOptions" });
-    case 2:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 6:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          bottom: S.optional(__S(355, __c11, 3)),
-          left: S.optional(__S(356, __c11, 4)),
-          right: S.optional(__S(357, __c11, 5)),
-          top: S.optional(__S(358, __c11, 6)),
-        }),
-      ).annotate({ identifier: "SnapshotCreateRequestPdfOptionsMargin" });
-    case 8:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          displayHeaderFooter: S.optional(S.Boolean),
-          footerTemplate: S.optional(S.String),
-          format: S.optional(S.String),
-          headerTemplate: S.optional(S.String),
-          height: S.optional(__S(354, __c11, 2)),
-          landscape: S.optional(S.Boolean),
-          margin: S.optional(__S(359, __c11, 7)),
-          omitBackground: S.optional(S.Boolean),
-          outline: S.optional(S.Boolean),
-          pageRanges: S.optional(S.String),
-          preferCSSPageSize: S.optional(S.Boolean),
-          printBackground: S.optional(S.Boolean),
-          scale: S.optional(S.Number),
-          tagged: S.optional(S.Boolean),
-          timeout: S.optional(S.Number),
-          width: S.optional(__S(360, __c11, 8)),
-        }),
-      ).annotate({ identifier: "SnapshotCreateRequestPdfOptions" });
-    case 10:
       return S.suspend(() =>
         S.Struct({
           captureBeyondViewport: S.optional(S.Boolean),
-          clip: S.optional(__S(288, __c9, 0)),
+          clip: S.optional(__S(160, __c10, 0)),
           fromSurface: S.optional(S.Boolean),
           fullPage: S.optional(S.Boolean),
           omitBackground: S.optional(S.Boolean),
@@ -3560,7 +3452,7 @@ function __c11(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SnapshotCreateRequestScreenshotOptions" });
-    case 11:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3568,36 +3460,36 @@ function __c11(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
-          customAi: S.optional(__S(1089, __c34, 1).pipe(T.Body("custom_ai"))),
-          elements: S.optional(__S(225, __c7, 1)),
+          cookies: S.optional(__S(551, __c34, 7)),
+          customAi: S.optional(__S(625, __c39, 1).pipe(T.Body("custom_ai"))),
+          elements: S.optional(__S(129, __c8, 1)),
           emulateMediaType: S.optional(S.String),
           excludeExternalLinks: S.optional(S.Boolean),
-          formats: S.optional(__S(964, __c30, 4)),
-          gotoOptions: S.optional(__S(353, __c11, 1)),
+          formats: S.optional(__S(548, __c34, 4)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
           interestingOnly: S.optional(S.Boolean),
-          pdfOptions: S.optional(__S(361, __c11, 9)),
+          pdfOptions: S.optional(__S(97, __c6, 1)),
           prompt: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
-          responseFormat: S.optional(__S(1090, __c34, 2).pipe(T.Body("response_format"))),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          responseFormat: S.optional(__S(626, __c39, 2).pipe(T.Body("response_format"))),
           root: S.optional(S.String),
-          screenshotOptions: S.optional(__S(362, __c11, 10)),
+          screenshotOptions: S.optional(__S(208, __c13, 0)),
           scrollPage: S.optional(S.Boolean),
           selector: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
+          viewport: S.optional(__S(555, __c34, 11)),
           visibleLinksOnly: S.optional(S.Boolean),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -3609,49 +3501,12 @@ function __c11(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSnapshotRequest" });
-    case 12:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 13:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 14:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 15:
+    case 2:
+      return S.Union([__S(608, __c38, 0), __S(512, __c32, 0)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          role: S.String,
-          autocomplete: S.optional(S.NullOr(S.String)),
-          checked: S.optional(S.NullOr(__S(364, __c11, 12))),
-          children: S.optional(S.NullOr(__S(896, __c28, 0))),
-          description: S.optional(S.NullOr(S.String)),
-          disabled: S.optional(S.NullOr(S.Boolean)),
-          expanded: S.optional(S.NullOr(S.Boolean)),
-          focused: S.optional(S.NullOr(S.Boolean)),
-          haspopup: S.optional(S.NullOr(S.String)),
-          invalid: S.optional(S.NullOr(S.String)),
-          keyshortcuts: S.optional(S.NullOr(S.String)),
-          level: S.optional(S.NullOr(S.Number)),
-          modal: S.optional(S.NullOr(S.Boolean)),
-          multiline: S.optional(S.NullOr(S.Boolean)),
-          multiselectable: S.optional(S.NullOr(S.Boolean)),
-          name: S.optional(S.NullOr(S.String)),
-          orientation: S.optional(S.NullOr(S.String)),
-          pressed: S.optional(S.NullOr(__S(365, __c11, 13))),
-          readonly: S.optional(S.NullOr(S.Boolean)),
-          required: S.optional(S.NullOr(S.Boolean)),
-          roledescription: S.optional(S.NullOr(S.String)),
-          selected: S.optional(S.NullOr(S.Boolean)),
-          value: S.optional(S.NullOr(__S(366, __c11, 14))),
-          valuemax: S.optional(S.NullOr(S.Number)),
-          valuemin: S.optional(S.NullOr(S.Number)),
-          valuetext: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SnapshotCreateResponseAccessibilityTree" });
-    case 16:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: __S(227, __c7, 3),
+          attributes: __S(131, __c8, 3),
           html: S.String,
           left: S.Number,
           top: S.Number,
@@ -3660,33 +3515,33 @@ function __c11(j: number): any {
           width: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SnapshotCreateResponseScrapeItemResultsItem" });
-    case 18:
-      return S.Array(__S(369, __c11, 17));
-    case 19:
+    case 4:
+      return S.Array(__S(211, __c13, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(370, __c11, 18),
+          results: __S(212, __c13, 4),
           selector: S.String,
         }),
       ).annotate({ identifier: "SnapshotCreateResponseScrapeItem" });
-    case 20:
-      return S.Array(__S(371, __c11, 19));
-    case 21:
+    case 6:
+      return S.Array(__S(213, __c13, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          accessibilityTree: S.optional(S.NullOr(__S(367, __c11, 15))),
+          accessibilityTree: S.optional(S.NullOr(__S(497, __c31, 1))),
           content: S.optional(S.NullOr(S.String)),
-          json: S.optional(S.NullOr(__S(368, __c11, 16))),
-          links: S.optional(S.NullOr(__S(928, __c29, 0))),
+          json: S.optional(S.NullOr(__S(210, __c13, 2))),
+          links: S.optional(S.NullOr(__S(528, __c33, 0))),
           markdown: S.optional(S.NullOr(S.String)),
           pdf: S.optional(S.NullOr(S.String)),
-          scrape: S.optional(S.NullOr(__S(372, __c11, 20))),
+          scrape: S.optional(S.NullOr(__S(214, __c13, 6))),
           screenshot: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSnapshotResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3712,7 +3567,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteCrawlResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3737,7 +3592,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteDevtoolBrowserResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3758,15 +3613,9 @@ function __c14(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ExecuteScriptRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], [], [], []]));
-    case 2:
-      return S.suspend(() =>
-        __S(449, __c14, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ExecuteScriptResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3789,7 +3638,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ConnectDevtoolBrowserRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -3797,7 +3646,7 @@ function __c16(j: number): any {
       });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3819,8 +3668,10 @@ function __c17(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCrawlRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
+      return S.Union([S.String, S.Number, S.Boolean, __S(512, __c32, 0), __S(608, __c38, 0)]);
     case 2:
+      return S.Union([S.String, __S(305, __c19, 1), __S(305, __c19, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.Number,
@@ -3834,21 +3685,21 @@ function __c17(j: number): any {
           title: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CrawlGetResponseRecordsItemMetadata" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           url: S.String,
           html: S.optional(S.NullOr(S.String)),
-          json: S.optional(S.NullOr(__S(545, __c17, 1))),
+          json: S.optional(S.NullOr(__S(306, __c19, 2))),
           markdown: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(546, __c17, 2))),
+          metadata: S.optional(S.NullOr(__S(307, __c19, 3))),
           outcome: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CrawlGetResponseRecordsItem" });
-    case 4:
-      return S.Array(__S(547, __c17, 3));
     case 5:
+      return S.Array(__S(308, __c19, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           origin: S.String,
@@ -3856,16 +3707,16 @@ function __c17(j: number): any {
           status: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CrawlGetResponseRobotsItem" });
-    case 6:
-      return S.Array(__S(549, __c17, 5));
     case 7:
+      return S.Array(__S(310, __c19, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           browserSecondsUsed: S.Number,
           finished: S.Number,
-          records: __S(548, __c17, 4),
-          robots: __S(550, __c17, 6),
+          records: __S(309, __c19, 5),
+          robots: __S(311, __c19, 7),
           skipped: S.Number,
           status: S.String,
           total: S.Number,
@@ -3874,7 +3725,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetCrawlResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3895,7 +3746,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetDevtoolBrowserPageRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3915,7 +3766,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetDevtoolBrowserTargetRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3934,7 +3785,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetDevtoolSessionRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3954,7 +3805,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetDevtoolSessionResponse" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3976,7 +3827,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "LaunchDevtoolBrowserRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3996,7 +3847,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListDevtoolBrowserTargetsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4016,7 +3867,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ListDevtoolSessionsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4034,20 +3885,20 @@ function __c25(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolDevtoolBrowserRequest" });
     case 1:
-      return S.Array(__S(1120, __c35, 0));
+      return S.Array(__S(608, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           domain: S.String,
-          commands: S.optional(S.NullOr(__S(801, __c25, 1))),
-          dependencies: S.optional(S.NullOr(__S(928, __c29, 0))),
-          events: S.optional(S.NullOr(__S(801, __c25, 1))),
+          commands: S.optional(S.NullOr(__S(433, __c27, 1))),
+          dependencies: S.optional(S.NullOr(__S(528, __c33, 0))),
+          events: S.optional(S.NullOr(__S(433, __c27, 1))),
           experimental: S.optional(S.NullOr(S.Boolean)),
-          types: S.optional(S.NullOr(__S(801, __c25, 1))),
+          types: S.optional(S.NullOr(__S(433, __c27, 1))),
         }),
       ).annotate({ identifier: "DevtoolsBrowserProtocolResponseDomainsItem" });
     case 3:
-      return S.Array(__S(802, __c25, 2));
+      return S.Array(__S(434, __c27, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4058,13 +3909,13 @@ function __c25(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(803, __c25, 3),
-          version: S.optional(S.NullOr(__S(804, __c25, 4))),
+          domains: __S(435, __c27, 3),
+          version: S.optional(S.NullOr(__S(436, __c27, 4))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolDevtoolBrowserResponse" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4094,20 +3945,9 @@ function __c26(j: number): any {
       ).annotate({ identifier: "VersionDevtoolBrowserResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(864, __c27, 0)),
-        }),
-      ).annotate({ identifier: "CreateAccessibilityTreeRequestGotoOptions" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -4115,25 +3955,25 @@ function __c27(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
+          cookies: S.optional(__S(551, __c34, 7)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(865, __c27, 1)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
           interestingOnly: S.optional(S.Boolean),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
           root: S.optional(S.String),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          viewport: S.optional(__S(555, __c34, 11)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -4145,19 +3985,31 @@ function __c27(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAccessibilityTreeRequest" });
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 5:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 6:
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityTree: __S(497, __c31, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessibilityTreeResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Boolean]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           role: S.String,
           autocomplete: S.optional(S.NullOr(S.String)),
-          checked: S.optional(S.NullOr(__S(867, __c27, 3))),
-          children: S.optional(S.NullOr(__S(896, __c28, 0))),
+          checked: S.optional(S.NullOr(__S(496, __c31, 0))),
+          children: S.optional(S.NullOr(__S(512, __c32, 0))),
           description: S.optional(S.NullOr(S.String)),
           disabled: S.optional(S.NullOr(S.Boolean)),
           expanded: S.optional(S.NullOr(S.Boolean)),
@@ -4171,38 +4023,32 @@ function __c27(j: number): any {
           multiselectable: S.optional(S.NullOr(S.Boolean)),
           name: S.optional(S.NullOr(S.String)),
           orientation: S.optional(S.NullOr(S.String)),
-          pressed: S.optional(S.NullOr(__S(868, __c27, 4))),
+          pressed: S.optional(S.NullOr(__S(496, __c31, 0))),
           readonly: S.optional(S.NullOr(S.Boolean)),
           required: S.optional(S.NullOr(S.Boolean)),
           roledescription: S.optional(S.NullOr(S.String)),
           selected: S.optional(S.NullOr(S.Boolean)),
-          value: S.optional(S.NullOr(__S(869, __c27, 5))),
+          value: S.optional(S.NullOr(__S(480, __c30, 0))),
           valuemax: S.optional(S.NullOr(S.Number)),
           valuemin: S.optional(S.NullOr(S.Number)),
           valuetext: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CreateAccessibilityTreeResponseAccessibilityTree" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          accessibilityTree: __S(870, __c27, 6),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessibilityTreeResponse" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4214,7 +4060,7 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "CreateAccessibilityTreeRequestAddScriptTagItem" });
     case 1:
-      return S.Array(__S(960, __c30, 0));
+      return S.Array(__S(544, __c34, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4223,7 +4069,7 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "CreateAccessibilityTreeRequestAddStyleTagItem" });
     case 3:
-      return S.Array(__S(962, __c30, 2));
+      return S.Array(__S(546, __c34, 2));
     case 4:
       return S.Array(S.String);
     case 5:
@@ -4253,10 +4099,21 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "CreateAccessibilityTreeRequestCookiesItem" });
     case 7:
-      return S.Array(__S(966, __c30, 6));
+      return S.Array(__S(550, __c34, 6));
     case 8:
-      return S.Record(S.String, S.String);
+      return S.Union([S.String, __S(548, __c34, 4)]);
     case 9:
+      return S.suspend(() =>
+        S.Struct({
+          referer: S.optional(S.String),
+          referrerPolicy: S.optional(S.String),
+          timeout: S.optional(S.Number),
+          waitUntil: S.optional(__S(552, __c34, 8)),
+        }),
+      ).annotate({ identifier: "CreateAccessibilityTreeRequestGotoOptions" });
+    case 10:
+      return S.Record(S.String, S.String);
+    case 11:
       return S.suspend(() =>
         S.Struct({
           height: S.Number,
@@ -4267,7 +4124,7 @@ function __c30(j: number): any {
           isMobile: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateAccessibilityTreeRequestViewport" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           selector: S.String,
@@ -4278,20 +4135,9 @@ function __c30(j: number): any {
       ).annotate({ identifier: "CreateAccessibilityTreeRequestWaitForSelector" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "ContentCreateRequestGotoOptions" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -4299,23 +4145,23 @@ function __c31(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
+          cookies: S.optional(__S(551, __c34, 7)),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(993, __c31, 1)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          viewport: S.optional(__S(555, __c34, 11)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -4329,7 +4175,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateContentRequest" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4337,70 +4183,59 @@ function __c32(j: number): any {
       ).annotate({ identifier: "CreateContentResponse" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.suspend(() =>
+        S.Struct({
+          customAi: S.optional(__S(625, __c39, 1).pipe(T.Body("custom_ai"))),
+          prompt: S.optional(S.String),
+          responseFormat: S.optional(__S(626, __c39, 2).pipe(T.Body("response_format"))),
+        }),
+      ).annotate({ identifier: "CrawlCreateRequestJsonOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(1056, __c33, 0)),
-        }),
-      ).annotate({ identifier: "CrawlCreateRequestGotoOptions" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          customAi: S.optional(__S(1089, __c34, 1).pipe(T.Body("custom_ai"))),
-          prompt: S.optional(S.String),
-          responseFormat: S.optional(__S(1090, __c34, 2).pipe(T.Body("response_format"))),
-        }),
-      ).annotate({ identifier: "CrawlCreateRequestJsonOptions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          excludePatterns: S.optional(__S(928, __c29, 0)),
+          excludePatterns: S.optional(__S(528, __c33, 0)),
           includeExternalLinks: S.optional(S.Boolean),
-          includePatterns: S.optional(__S(928, __c29, 0)),
+          includePatterns: S.optional(__S(528, __c33, 0)),
           includeSubdomains: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CrawlCreateRequestOptions" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.String,
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
           browser: S.optional(S.String),
           contentUse: S.optional(S.String),
-          cookies: S.optional(__S(967, __c30, 7)),
-          crawlPurposes: S.optional(__S(964, __c30, 4)),
+          cookies: S.optional(__S(551, __c34, 7)),
+          crawlPurposes: S.optional(__S(548, __c34, 4)),
           depth: S.optional(S.Number),
           emulateMediaType: S.optional(S.String),
-          formats: S.optional(__S(964, __c30, 4)),
-          gotoOptions: S.optional(__S(1057, __c33, 1)),
-          jsonOptions: S.optional(__S(1058, __c33, 2)),
+          formats: S.optional(__S(548, __c34, 4)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
+          jsonOptions: S.optional(__S(592, __c37, 0)),
           limit: S.optional(S.Number),
           maxAge: S.optional(S.Number),
           modifiedSince: S.optional(S.Number),
-          options: S.optional(__S(1059, __c33, 3)),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
+          options: S.optional(__S(593, __c37, 1)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
           render: S.optional(S.Boolean),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           source: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          viewport: S.optional(__S(555, __c34, 11)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -4414,7 +4249,13 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateCrawlRequest" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4424,29 +4265,23 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "CrawlCreateRequestJsonOptionsCustomAiItem" });
     case 1:
-      return S.Array(__S(1088, __c34, 0));
+      return S.Array(__S(624, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          jsonSchema: S.optional(__S(1120, __c35, 0).pipe(T.Body("json_schema"))),
+          jsonSchema: S.optional(__S(608, __c38, 0).pipe(T.Body("json_schema"))),
         }),
       ).annotate({ identifier: "CrawlCreateRequestJsonOptionsResponseFormat" });
   }
 }
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedDomains: S.optional(__S(928, __c29, 0)),
-          allowedDomainSets: S.optional(__S(928, __c29, 0)),
+          allowedDomains: S.optional(__S(528, __c33, 0)),
+          allowedDomainSets: S.optional(__S(528, __c33, 0)),
         }),
       ).annotate({ identifier: "DevtoolsBrowserCreateRequestGuardrails" });
     case 1:
@@ -4458,7 +4293,7 @@ function __c36(j: number): any {
           liveViewUrlExpiresInMs: S.optional(S.Number.pipe(T.Query())),
           recording: S.optional(S.Boolean.pipe(T.Query())),
           targets: S.optional(S.Boolean.pipe(T.Query())),
-          guardrails: S.optional(__S(1152, __c36, 0)),
+          guardrails: S.optional(__S(640, __c40, 0)),
         })
           .pipe(
             T.Http({
@@ -4478,7 +4313,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreateDevtoolBrowserResponse" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4499,7 +4334,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CreateDevtoolBrowserTargetRequest" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4515,7 +4350,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreateDevtoolBrowserTargetResponse" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4529,7 +4364,7 @@ function __c39(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           sessionId: S.String.pipe(T.Label("session_id")),
           expiresInMs: S.optional(S.Number),
-          guardrails: S.optional(__S(1248, __c39, 0)),
+          guardrails: S.optional(__S(688, __c43, 0)),
           mode: S.optional(S.String),
           targetId: S.optional(S.String),
         })
@@ -4546,7 +4381,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          guardrails: S.optional(S.NullOr(__S(1248, __c39, 0))),
+          guardrails: S.optional(S.NullOr(__S(688, __c43, 0))),
         }),
       ).annotate({ identifier: "CreateDevtoolsBrowserLiveViewResponseOptions" });
     case 3:
@@ -4554,26 +4389,15 @@ function __c39(j: number): any {
         S.Struct({
           id: S.String,
           devtoolsFrontendUrl: S.String,
-          options: __S(1250, __c39, 2),
+          options: __S(690, __c43, 2),
           webSocketDebuggerUrl: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDevtoolsBrowserLiveViewResponse" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referer: S.optional(S.String),
-          referrerPolicy: S.optional(S.String),
-          timeout: S.optional(S.Number),
-          waitUntil: S.optional(__S(1280, __c40, 0)),
-        }),
-      ).annotate({ identifier: "JsonCreateRequestGotoOptions" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -4581,26 +4405,26 @@ function __c40(j: number): any {
           cacheTTL: S.optional(S.Number.pipe(T.Query())),
           url: S.optional(S.String),
           actionTimeout: S.optional(S.Number),
-          addScriptTag: S.optional(__S(961, __c30, 1)),
-          addStyleTag: S.optional(__S(963, __c30, 3)),
-          allowRequestPattern: S.optional(__S(928, __c29, 0)),
-          allowResourceTypes: S.optional(__S(964, __c30, 4)),
-          authenticate: S.optional(__S(965, __c30, 5)),
+          addScriptTag: S.optional(__S(545, __c34, 1)),
+          addStyleTag: S.optional(__S(547, __c34, 3)),
+          allowRequestPattern: S.optional(__S(528, __c33, 0)),
+          allowResourceTypes: S.optional(__S(548, __c34, 4)),
+          authenticate: S.optional(__S(549, __c34, 5)),
           bestAttempt: S.optional(S.Boolean),
-          cookies: S.optional(__S(967, __c30, 7)),
-          customAi: S.optional(__S(1089, __c34, 1).pipe(T.Body("custom_ai"))),
+          cookies: S.optional(__S(551, __c34, 7)),
+          customAi: S.optional(__S(625, __c39, 1).pipe(T.Body("custom_ai"))),
           emulateMediaType: S.optional(S.String),
-          gotoOptions: S.optional(__S(1281, __c40, 1)),
+          gotoOptions: S.optional(__S(553, __c34, 9)),
           html: S.optional(S.String),
           prompt: S.optional(S.String),
-          rejectRequestPattern: S.optional(__S(928, __c29, 0)),
-          rejectResourceTypes: S.optional(__S(964, __c30, 4)),
-          responseFormat: S.optional(__S(1090, __c34, 2).pipe(T.Body("response_format"))),
-          setExtraHTTPHeaders: S.optional(__S(968, __c30, 8)),
+          rejectRequestPattern: S.optional(__S(528, __c33, 0)),
+          rejectResourceTypes: S.optional(__S(548, __c34, 4)),
+          responseFormat: S.optional(__S(626, __c39, 2).pipe(T.Body("response_format"))),
+          setExtraHTTPHeaders: S.optional(__S(554, __c34, 10)),
           setJavaScriptEnabled: S.optional(S.Boolean),
           userAgent: S.optional(S.String),
-          viewport: S.optional(__S(969, __c30, 9)),
-          waitForSelector: S.optional(__S(970, __c30, 10)),
+          viewport: S.optional(__S(555, __c34, 11)),
+          waitForSelector: S.optional(__S(556, __c34, 12)),
           waitForTimeout: S.optional(S.Number),
         })
           .pipe(
@@ -4612,9 +4436,9 @@ function __c40(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateJsonRequest" });
-    case 3:
+    case 1:
       return S.suspend(() =>
-        __S(1120, __c35, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(608, __c38, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateJsonResponse" });
   }
 }

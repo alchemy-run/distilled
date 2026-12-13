@@ -7,6 +7,7 @@
  * (`Authorization: Bearer <apiToken>`) against `https://api.prisma.io`,
  * or none when the `HttpClient` authenticates requests itself.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

@@ -193,6 +193,7 @@ export interface AntennaDownlinkDemodDecodeConfig {
 export interface UplinkSpectrumConfig {
   centerFrequency: Frequency;
   polarization?: Polarization | undefined;
+  bandwidth?: FrequencyBandwidth | undefined;
 }
 export type EirpUnits = "dBW" | (string & {});
 export interface Eirp {
@@ -309,6 +310,8 @@ export type ConfigTypeData =
       s3RecordingConfig?: undefined;
       telemetrySinkConfig: TelemetrySinkConfig;
     };
+export type TagKey = string;
+export type TagValue = string;
 export type TagsMap = { [key: string]: string | undefined };
 export interface CreateConfigRequest {
   name: string;
@@ -638,6 +641,7 @@ export interface DataflowDetail {
   source?: Source | undefined;
   destination?: Destination | undefined;
   errorMessage?: string | undefined;
+  dataflowId?: string | undefined;
 }
 export type DataflowList = DataflowDetail[];
 export interface AzElProgramTrackSettings {
@@ -1275,6 +1279,8 @@ export type CreateConfigError =
   | CommonErrors;
 /**
  * Creates a `Config` with the specified `configData` parameters.
+ *
+ * If you omit `bandwidth` from an `antennaUplinkConfig`, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.
  *
  * Only one type of `configData` can be specified.
  */
@@ -2637,6 +2643,7 @@ function __c11(j: number): any {
           source: S.optional(__S(179, __c11, 3)),
           destination: S.optional(__S(180, __c11, 4)),
           errorMessage: S.optional(S.String),
+          dataflowId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataflowDetail" });
     case 6:
@@ -3680,7 +3687,11 @@ function __c50(j: number): any {
       ).annotate({ identifier: "AntennaDownlinkDemodDecodeConfig" });
     case 7:
       return S.suspend(() =>
-        S.Struct({ centerFrequency: __S(800, __c50, 0), polarization: S.optional(S.String) }),
+        S.Struct({
+          centerFrequency: __S(800, __c50, 0),
+          polarization: S.optional(S.String),
+          bandwidth: S.optional(__S(800, __c50, 0)),
+        }),
       ).annotate({ identifier: "UplinkSpectrumConfig" });
     case 8:
       return S.suspend(() =>

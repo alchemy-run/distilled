@@ -50,7 +50,13 @@ export class CertificateAlreadyDeleted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "already deleted" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CertificateAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -61,7 +67,13 @@ export class CertificateAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1471, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CertificateInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -72,7 +84,13 @@ export class CertificateInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "cannot be deleted while in use" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CertificateNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -83,7 +101,13 @@ export class CertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1472, message: { includes: "Certificate not found" } }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateMtlsCertificateRequest {
   /** Identifier. */

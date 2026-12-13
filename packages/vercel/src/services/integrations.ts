@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +104,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsItemCase0 =
   | "production"
@@ -89,6 +119,7 @@ export type ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsItemCase
 export type ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsItem =
   | ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsItemCase0
   | string;
+/** The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default. */
 export type ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsList =
   Array<ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsItem>;
 export interface ConnectIntegrationResourceToProjectRequest {
@@ -99,7 +130,9 @@ export interface ConnectIntegrationResourceToProjectRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   projectId: string;
+  /** The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`. Locked resources can only target `production`, which is also their default. */
   envVarEnvironments?: ConnectIntegrationResourceToProjectRequestEnvVarEnvironmentsList | undefined;
+  /** When `true`, every environment variable added by this connection is created as `sensitive`, so its value cannot be read after creation. Sensitive environment variables cannot target `development`, so the request fails if `envVarEnvironments` includes `development`. */
   makeEnvVarsSensitive?: boolean | undefined;
 }
 export interface ConnectIntegrationResourceToProjectResponse {}
@@ -340,6 +373,11 @@ export interface CreateIntegrationStoreDirectResponseStoreBillingPlan {
   scope: CreateIntegrationStoreDirectResponseStoreBillingPlanScope;
   type: CreateIntegrationStoreDirectResponseStoreBillingPlanType;
 }
+export type CreateIntegrationStoreDirectResponseStoreCapabilitiesAvailableCredentialTypesItem =
+  | "oidc"
+  | "static";
+export type CreateIntegrationStoreDirectResponseStoreCapabilitiesAvailableCredentialTypesList =
+  Array<CreateIntegrationStoreDirectResponseStoreCapabilitiesAvailableCredentialTypesItem>;
 export type CreateIntegrationStoreDirectResponseStoreCapabilitiesCredentialTypesTransitionsItemItem =
   | "oidc"
   | "static";
@@ -357,6 +395,9 @@ export type CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation 
 export interface CreateIntegrationStoreDirectResponseStoreCapabilities {
   agentTools?: boolean | undefined;
   autoSensitive?: boolean | undefined;
+  availableCredentialTypes?:
+    | CreateIntegrationStoreDirectResponseStoreCapabilitiesAvailableCredentialTypesList
+    | undefined;
   billable?: boolean | undefined;
   credentialTypesTransitions?:
     | CreateIntegrationStoreDirectResponseStoreCapabilitiesCredentialTypesTransitionsList
@@ -1723,6 +1764,13 @@ export interface CreateIntegrationStoreDirectResponseStoreProductRepl {
   supportsReadOnlyMode: boolean;
   welcomeMessage?: string | undefined;
 }
+export type CreateIntegrationStoreDirectResponseStoreProductGuidesItemCredentialTypesItemItem =
+  | "oidc"
+  | "static";
+export type CreateIntegrationStoreDirectResponseStoreProductGuidesItemCredentialTypesItemList =
+  Array<CreateIntegrationStoreDirectResponseStoreProductGuidesItemCredentialTypesItemItem>;
+export type CreateIntegrationStoreDirectResponseStoreProductGuidesItemCredentialTypesList =
+  Array<CreateIntegrationStoreDirectResponseStoreProductGuidesItemCredentialTypesItemList>;
 export type CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItemActionsItemType =
   | "add_drain"
   | "configure_project_connections"
@@ -1742,6 +1790,9 @@ export interface CreateIntegrationStoreDirectResponseStoreProductGuidesItemSteps
 export type CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsList =
   Array<CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItem>;
 export interface CreateIntegrationStoreDirectResponseStoreProductGuidesItem {
+  credentialTypes?:
+    | CreateIntegrationStoreDirectResponseStoreProductGuidesItemCredentialTypesList
+    | undefined;
   framework: string;
   steps: CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsList;
   title: string;
@@ -1887,6 +1938,12 @@ export interface CreateIntegrationStoreDirectResponseStoreProtocolSettings {
     | CreateIntegrationStoreDirectResponseStoreProtocolSettingsExperimentation
     | undefined;
 }
+export type CreateIntegrationStoreDirectResponseStoreResourceTokenMetadataRolesList = Array<string>;
+/** Metadata about the OIDC resource tokens Vercel can mint for this resource. */
+export interface CreateIntegrationStoreDirectResponseStoreResourceTokenMetadata {
+  defaultRole?: string | undefined;
+  roles?: CreateIntegrationStoreDirectResponseStoreResourceTokenMetadataRolesList | undefined;
+}
 export interface CreateIntegrationStoreDirectResponseStoreSecretsItem {
   frameworkPublishable?: boolean | undefined;
   length: number;
@@ -1932,6 +1989,10 @@ export interface CreateIntegrationStoreDirectResponseStore {
   parentId?: string | undefined;
   product: CreateIntegrationStoreDirectResponseStoreProduct;
   protocolSettings?: CreateIntegrationStoreDirectResponseStoreProtocolSettings | undefined;
+  /** Metadata about the OIDC resource tokens Vercel can mint for this resource. */
+  resourceTokenMetadata?:
+    | CreateIntegrationStoreDirectResponseStoreResourceTokenMetadata
+    | undefined;
   /** The timestamp when secret rotation was completed. */
   secretRotationCompletedAt?: number | undefined;
   /** The timestamp when secret rotation was requested. */
@@ -3993,7 +4054,7 @@ export const createIntegrationStoreDirect: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(226, __c7, 2) as any as S.Schema<CreateIntegrationStoreDirectRequest>,
-  output: __S(262, __c8, 6) as any as S.Schema<CreateIntegrationStoreDirectResponse>,
+  output: __S(263, __c8, 7) as any as S.Schema<CreateIntegrationStoreDirectResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4481,6 +4542,7 @@ function __c7(j: number): any {
         S.Struct({
           agentTools: S.optional(S.Boolean),
           autoSensitive: S.optional(S.Boolean),
+          availableCredentialTypes: S.optional(__S(227, __c7, 3)),
           billable: S.optional(S.Boolean),
           credentialTypesTransitions: S.optional(__S(235, __c7, 11)),
           mcp: S.optional(S.Boolean),
@@ -4585,6 +4647,7 @@ function __c7(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
+          credentialTypes: S.optional(__S(235, __c7, 11)),
           framework: S.String,
           steps: __S(248, __c7, 24),
           title: S.String,
@@ -4705,6 +4768,13 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          defaultRole: S.optional(S.String),
+          roles: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreResourceTokenMetadata" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           frameworkPublishable: S.optional(S.Boolean),
           length: S.Number,
           name: S.String,
@@ -4712,9 +4782,9 @@ function __c8(j: number): any {
           tokenSetKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreSecretsItem" });
-    case 4:
-      return S.Array(__S(259, __c8, 3));
     case 5:
+      return S.Array(__S(260, __c8, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           projectFilter: S.optional(__S(229, __c7, 5)),
@@ -4735,19 +4805,20 @@ function __c8(j: number): any {
           parentId: S.optional(S.String),
           product: __S(253, __c7, 29),
           protocolSettings: S.optional(__S(258, __c8, 2)),
+          resourceTokenMetadata: S.optional(__S(259, __c8, 3)),
           secretRotationCompletedAt: S.optional(S.Number),
           secretRotationRequestedAt: S.optional(S.Number),
           secretRotationRequestedBy: S.optional(S.String),
           secretRotationRequestedReason: S.optional(S.String),
-          secrets: __S(260, __c8, 4),
+          secrets: __S(261, __c8, 5),
           secretsAppliedAt: S.optional(S.Number),
           targets: S.optional(__S(227, __c7, 3)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStore" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          store: S.NullOr(__S(261, __c8, 5)),
+          store: S.NullOr(__S(262, __c8, 6)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponse" });
   }

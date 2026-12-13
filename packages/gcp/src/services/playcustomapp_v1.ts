@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Represents an organization that can access a custom app. */
 export interface Organization {
@@ -94,16 +126,18 @@ export interface Organization {
 export type OrganizationList = Array<Organization>;
 /** This resource represents a custom app. */
 export interface CustomApp {
+  /** Organizations to which the custom app should be made available. If the request contains any organizations, then the app will be restricted to only these organizations. To support the organization linked to the developer account, the organization ID should be provided explicitly together with other organizations. If no organizations are provided, then the app is only available to the organization linked to the developer account. */
+  organizations?: OrganizationList | undefined;
   /** Default listing language in BCP 47 format. */
   languageCode?: string | undefined;
   /** Output only. Package name of the created Android app. Only present in the API response. */
   packageName?: string | undefined;
-  /** Organizations to which the custom app should be made available. If the request contains any organizations, then the app will be restricted to only these organizations. To support the organization linked to the developer account, the organization ID should be provided explicitly together with other organizations. If no organizations are provided, then the app is only available to the organization linked to the developer account. */
-  organizations?: OrganizationList | undefined;
   /** Title for the Android app. */
   title?: string | undefined;
 }
 export interface CreateAccountsCustomAppsRequest extends CustomApp {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Developer account ID. */
   account: string;
   /** The file to upload: bytes, a string, a Blob or a stream of bytes. Accepted types: *\/*. At most 10737418240 bytes. The other members of the input are its metadata. */
@@ -149,9 +183,9 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          organizations: S.optional(__S(1, __c0, 1)),
           languageCode: S.optional(S.String),
           packageName: S.optional(S.String),
-          organizations: S.optional(__S(1, __c0, 1)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomApp" });
@@ -160,6 +194,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2, __c0, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             account: S.String.pipe(T.Label()),
             media: S.optional(RawBody.pipe(T.Media())),
             mediaContentType: S.optional(S.String.pipe(T.MediaContentType())),

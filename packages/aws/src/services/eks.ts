@@ -1708,6 +1708,7 @@ export type Category =
   | "UPGRADE_READINESS"
   | "MISCONFIGURATION"
   | "ROLLBACK_READINESS"
+  | "CA_ROTATION"
   | (string & {});
 export type InsightStatusValue = "PASSING" | "WARNING" | "ERROR" | "UNKNOWN" | (string & {});
 export interface InsightStatus {
@@ -4217,6 +4218,10 @@ export type ListInsightsError =
  * - `MISCONFIGURATION`: Amazon EKS identifies misconfiguration in your EKS
  * Hybrid Nodes setup that could impair functionality of your cluster or
  * workloads. These are called configuration insights.
+ *
+ * - `CA_ROTATION`: Amazon EKS identifies issues that could impact your
+ * ability to complete a cluster certificate authority (CA) rotation. These are
+ * called CA rotation insights.
  */
 export const listInsights: API.PaginatedOperationMethod<
   ListInsightsRequest & RegionInput,

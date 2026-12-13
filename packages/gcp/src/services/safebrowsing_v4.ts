@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +105,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Details about the user that encountered the threat. */
 export interface GoogleSecuritySafebrowsingV4ThreatHitUserInfo {
@@ -90,16 +122,6 @@ export interface GoogleSecuritySafebrowsingV4ThreatHitUserInfo {
   /** The UN M.49 region code associated with the user's location. */
   regionCode?: string | undefined;
 }
-export type GoogleSecuritySafebrowsingV4ThreatHitPlatformTypeEnum =
-  | "PLATFORM_TYPE_UNSPECIFIED"
-  | "WINDOWS"
-  | "LINUX"
-  | "ANDROID"
-  | "OSX"
-  | "IOS"
-  | "ANY_PLATFORM"
-  | "ALL_PLATFORMS"
-  | "CHROME";
 /** The client metadata associated with Safe Browsing API requests. */
 export interface GoogleSecuritySafebrowsingV4ClientInfo {
   /** The version of the client implementation. */
@@ -109,32 +131,13 @@ export interface GoogleSecuritySafebrowsingV4ClientInfo {
 }
 /** An individual threat; for example, a malicious URL or its hash representation. Only one of these fields should be set. */
 export interface GoogleSecuritySafebrowsingV4ThreatEntry {
+  /** A URL. */
+  url?: string | undefined;
   /** A hash prefix, consisting of the most significant 4-32 bytes of a SHA256 hash. This field is in binary format. For JSON requests, hashes are base64-encoded. */
   hash?: string | undefined;
   /** The digest of an executable in SHA256 format. The API supports both binary and hex digests. For JSON requests, digests are base64-encoded. */
   digest?: string | undefined;
-  /** A URL. */
-  url?: string | undefined;
 }
-export type GoogleSecuritySafebrowsingV4ThreatHitThreatSourceTypeEnum =
-  | "THREAT_SOURCE_TYPE_UNSPECIFIED"
-  | "MATCHING_URL"
-  | "TAB_URL"
-  | "TAB_REDIRECT"
-  | "TAB_RESOURCE";
-/** A single resource related to a threat hit. */
-export interface GoogleSecuritySafebrowsingV4ThreatHitThreatSource {
-  /** The remote IP of the resource in ASCII format. Either IPv4 or IPv6. */
-  remoteIp?: string | undefined;
-  /** The URL of the resource. */
-  url?: string | undefined;
-  /** Referrer of the resource. Only set if the referrer is available. */
-  referrer?: string | undefined;
-  /** The type of source reported. */
-  type?: GoogleSecuritySafebrowsingV4ThreatHitThreatSourceTypeEnum | (string & {}) | undefined;
-}
-export type GoogleSecuritySafebrowsingV4ThreatHitThreatSourceList =
-  Array<GoogleSecuritySafebrowsingV4ThreatHitThreatSource>;
 export type GoogleSecuritySafebrowsingV4ThreatHitThreatTypeEnum =
   | "THREAT_TYPE_UNSPECIFIED"
   | "MALWARE"
@@ -154,23 +157,81 @@ export type GoogleSecuritySafebrowsingV4ThreatHitThreatTypeEnum =
   | "TRICK_TO_BILL"
   | "HIGH_CONFIDENCE_ALLOWLIST"
   | "ACCURACY_TIPS";
+export type GoogleSecuritySafebrowsingV4ThreatHitPlatformTypeEnum =
+  | "PLATFORM_TYPE_UNSPECIFIED"
+  | "WINDOWS"
+  | "LINUX"
+  | "ANDROID"
+  | "OSX"
+  | "IOS"
+  | "ANY_PLATFORM"
+  | "ALL_PLATFORMS"
+  | "CHROME";
+export type GoogleSecuritySafebrowsingV4ThreatHitThreatSourceTypeEnum =
+  | "THREAT_SOURCE_TYPE_UNSPECIFIED"
+  | "MATCHING_URL"
+  | "TAB_URL"
+  | "TAB_REDIRECT"
+  | "TAB_RESOURCE";
+/** A single resource related to a threat hit. */
+export interface GoogleSecuritySafebrowsingV4ThreatHitThreatSource {
+  /** The remote IP of the resource in ASCII format. Either IPv4 or IPv6. */
+  remoteIp?: string | undefined;
+  /** Referrer of the resource. Only set if the referrer is available. */
+  referrer?: string | undefined;
+  /** The URL of the resource. */
+  url?: string | undefined;
+  /** The type of source reported. */
+  type?: GoogleSecuritySafebrowsingV4ThreatHitThreatSourceTypeEnum | (string & {}) | undefined;
+}
+export type GoogleSecuritySafebrowsingV4ThreatHitThreatSourceList =
+  Array<GoogleSecuritySafebrowsingV4ThreatHitThreatSource>;
 export interface GoogleSecuritySafebrowsingV4ThreatHit {
   /** Details about the user that encountered the threat. */
   userInfo?: GoogleSecuritySafebrowsingV4ThreatHitUserInfo | undefined;
-  /** The platform type reported. */
-  platformType?: GoogleSecuritySafebrowsingV4ThreatHitPlatformTypeEnum | (string & {}) | undefined;
   /** Client-reported identification. */
   clientInfo?: GoogleSecuritySafebrowsingV4ClientInfo | undefined;
   /** The threat entry responsible for the hit. Full hash should be reported for hash-based hits. */
   entry?: GoogleSecuritySafebrowsingV4ThreatEntry | undefined;
-  /** The resources related to the threat hit. */
-  resources?: GoogleSecuritySafebrowsingV4ThreatHitThreatSourceList | undefined;
   /** The threat type reported. */
   threatType?: GoogleSecuritySafebrowsingV4ThreatHitThreatTypeEnum | (string & {}) | undefined;
+  /** The platform type reported. */
+  platformType?: GoogleSecuritySafebrowsingV4ThreatHitPlatformTypeEnum | (string & {}) | undefined;
+  /** The resources related to the threat hit. */
+  resources?: GoogleSecuritySafebrowsingV4ThreatHitThreatSourceList | undefined;
 }
-export interface CreateThreatHitsRequest extends GoogleSecuritySafebrowsingV4ThreatHit {}
+export interface CreateThreatHitsRequest extends GoogleSecuritySafebrowsingV4ThreatHit {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
+export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnum =
+  | "COMPRESSION_TYPE_UNSPECIFIED"
+  | "RAW"
+  | "RICE";
+export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnumList =
+  Array<
+    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnum
+    | (string & {})
+  >;
+/** The constraints for this update. */
+export interface GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraints {
+  /** A client's physical location, expressed as a ISO 31166-1 alpha-2 region code. */
+  deviceLocation?: string | undefined;
+  /** The compression types supported by the client. */
+  supportedCompressions?:
+    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnumList
+    | undefined;
+  /** Requests the lists for a specific language. Expects ISO 639 alpha-2 format. */
+  language?: string | undefined;
+  /** The maximum size in number of entries. The update will not contain more entries than this value. This should be a power of 2 between 2**10 and 2**20. If zero, no update size limit is set. */
+  maxUpdateEntries?: number | undefined;
+  /** Sets the maximum number of entries that the client is willing to have in the local database for the specified list. This should be a power of 2 between 2**10 and 2**20. If zero, no database size limit is set. */
+  maxDatabaseEntries?: number | undefined;
+  /** Requests the list for a specific geographic location. If not set the server may pick that value based on the user's IP address. Expects ISO 3166-1 alpha-2 format. */
+  region?: string | undefined;
+}
 export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestThreatEntryTypeEnum =
   | "THREAT_ENTRY_TYPE_UNSPECIFIED"
   | "URL"
@@ -179,6 +240,16 @@ export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateR
   | "CHROME_EXTENSION"
   | "FILENAME"
   | "CERT";
+export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestPlatformTypeEnum =
+  | "PLATFORM_TYPE_UNSPECIFIED"
+  | "WINDOWS"
+  | "LINUX"
+  | "ANDROID"
+  | "OSX"
+  | "IOS"
+  | "ANY_PLATFORM"
+  | "ALL_PLATFORMS"
+  | "CHROME";
 export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestThreatTypeEnum =
   | "THREAT_TYPE_UNSPECIFIED"
   | "MALWARE"
@@ -198,61 +269,25 @@ export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateR
   | "TRICK_TO_BILL"
   | "HIGH_CONFIDENCE_ALLOWLIST"
   | "ACCURACY_TIPS";
-export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnum =
-  | "COMPRESSION_TYPE_UNSPECIFIED"
-  | "RAW"
-  | "RICE";
-export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnumList =
-  Array<
-    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnum
-    | (string & {})
-  >;
-/** The constraints for this update. */
-export interface GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraints {
-  /** Sets the maximum number of entries that the client is willing to have in the local database for the specified list. This should be a power of 2 between 2**10 and 2**20. If zero, no database size limit is set. */
-  maxDatabaseEntries?: number | undefined;
-  /** The compression types supported by the client. */
-  supportedCompressions?:
-    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraintsSupportedCompressionsItemEnumList
-    | undefined;
-  /** Requests the list for a specific geographic location. If not set the server may pick that value based on the user's IP address. Expects ISO 3166-1 alpha-2 format. */
-  region?: string | undefined;
-  /** A client's physical location, expressed as a ISO 31166-1 alpha-2 region code. */
-  deviceLocation?: string | undefined;
-  /** The maximum size in number of entries. The update will not contain more entries than this value. This should be a power of 2 between 2**10 and 2**20. If zero, no update size limit is set. */
-  maxUpdateEntries?: number | undefined;
-  /** Requests the lists for a specific language. Expects ISO 639 alpha-2 format. */
-  language?: string | undefined;
-}
-export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestPlatformTypeEnum =
-  | "PLATFORM_TYPE_UNSPECIFIED"
-  | "WINDOWS"
-  | "LINUX"
-  | "ANDROID"
-  | "OSX"
-  | "IOS"
-  | "ANY_PLATFORM"
-  | "ALL_PLATFORMS"
-  | "CHROME";
 /** A single list update request. */
 export interface GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequest {
+  /** The constraints associated with this request. */
+  constraints?:
+    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraints
+    | undefined;
   /** The types of entries present in the list. */
   threatEntryType?:
     | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestThreatEntryTypeEnum
     | (string & {})
     | undefined;
-  /** The type of threat posed by entries present in the list. */
-  threatType?:
-    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestThreatTypeEnum
-    | (string & {})
-    | undefined;
-  /** The constraints associated with this request. */
-  constraints?:
-    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestConstraints
-    | undefined;
   /** The type of platform at risk by entries present in the list. */
   platformType?:
     | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestPlatformTypeEnum
+    | (string & {})
+    | undefined;
+  /** The type of threat posed by entries present in the list. */
+  threatType?:
+    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestThreatTypeEnum
     | (string & {})
     | undefined;
   /** The current state of the client for the requested list (the encrypted client state that was received from the last successful list update). */
@@ -262,35 +297,32 @@ export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateR
   Array<GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequest>;
 /** Describes a Safe Browsing API update request. Clients can request updates for multiple lists in a single request. The server may not respond to all requests, if the server has no updates for that list. NOTE: Field index 2 is unused. NEXT: 5 */
 export interface GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequest {
+  /** The client metadata. */
+  client?: GoogleSecuritySafebrowsingV4ClientInfo | undefined;
   /** The requested threat list updates. */
   listUpdateRequests?:
     | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequestListUpdateRequestList
     | undefined;
-  /** The client metadata. */
-  client?: GoogleSecuritySafebrowsingV4ClientInfo | undefined;
 }
-export interface FetchThreatListUpdatesRequest extends GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequest {}
-export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponsePlatformTypeEnum =
-  | "PLATFORM_TYPE_UNSPECIFIED"
-  | "WINDOWS"
-  | "LINUX"
-  | "ANDROID"
-  | "OSX"
-  | "IOS"
-  | "ANY_PLATFORM"
-  | "ALL_PLATFORMS"
-  | "CHROME";
+export interface FetchThreatListUpdatesRequest extends GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** The expected state of a client's local database. */
 export interface GoogleSecuritySafebrowsingV4Checksum {
   /** The SHA256 hash of the client state; that is, of the sorted list of all hashes present in the database. */
   sha256?: string | undefined;
 }
+export type GoogleSecuritySafebrowsingV4ThreatEntrySetCompressionTypeEnum =
+  | "COMPRESSION_TYPE_UNSPECIFIED"
+  | "RAW"
+  | "RICE";
 /** The uncompressed threat entries in hash format of a particular prefix length. Hashes can be anywhere from 4 to 32 bytes in size. A large majority are 4 bytes, but some hashes are lengthened if they collide with the hash of a popular URL. Used for sending ThreatEntrySet to clients that do not support compression, or when sending non-4-byte hashes to clients that do support compression. */
 export interface GoogleSecuritySafebrowsingV4RawHashes {
-  /** The number of bytes for each prefix encoded below. This field can be anywhere from 4 (shortest prefix) to 32 (full SHA256 hash). */
-  prefixSize?: number | undefined;
   /** The hashes, in binary format, concatenated into one long string. Hashes are sorted in lexicographic order. For JSON API users, hashes are base64-encoded. */
   rawHashes?: string | undefined;
+  /** The number of bytes for each prefix encoded below. This field can be anywhere from 4 (shortest prefix) to 32 (full SHA256 hash). */
+  prefixSize?: number | undefined;
 }
 /** The Rice-Golomb encoded data. Used for sending compressed 4-byte hashes or compressed removal indices. */
 export interface GoogleSecuritySafebrowsingV4RiceDeltaEncoding {
@@ -303,10 +335,6 @@ export interface GoogleSecuritySafebrowsingV4RiceDeltaEncoding {
   /** The Golomb-Rice parameter, which is a number between 2 and 28. This field is missing (that is, zero) if `num_entries` is zero. */
   riceParameter?: number | undefined;
 }
-export type GoogleSecuritySafebrowsingV4ThreatEntrySetCompressionTypeEnum =
-  | "COMPRESSION_TYPE_UNSPECIFIED"
-  | "RAW"
-  | "RICE";
 export type IntegerList = Array<number>;
 /** A set of raw indices to remove from a local list. */
 export interface GoogleSecuritySafebrowsingV4RawIndices {
@@ -315,19 +343,41 @@ export interface GoogleSecuritySafebrowsingV4RawIndices {
 }
 /** A set of threats that should be added or removed from a client's local database. */
 export interface GoogleSecuritySafebrowsingV4ThreatEntrySet {
-  /** The raw SHA256-formatted entries. */
-  rawHashes?: GoogleSecuritySafebrowsingV4RawHashes | undefined;
-  /** The encoded 4-byte prefixes of SHA256-formatted entries, using a Golomb-Rice encoding. The hashes are converted to uint32, sorted in ascending order, then delta encoded and stored as encoded_data. */
-  riceHashes?: GoogleSecuritySafebrowsingV4RiceDeltaEncoding | undefined;
   /** The compression type for the entries in this set. */
   compressionType?: GoogleSecuritySafebrowsingV4ThreatEntrySetCompressionTypeEnum | undefined;
+  /** The raw SHA256-formatted entries. */
+  rawHashes?: GoogleSecuritySafebrowsingV4RawHashes | undefined;
   /** The encoded local, lexicographically-sorted list indices, using a Golomb-Rice encoding. Used for sending compressed removal indices. The removal indices (uint32) are sorted in ascending order, then delta encoded and stored as encoded_data. */
   riceIndices?: GoogleSecuritySafebrowsingV4RiceDeltaEncoding | undefined;
+  /** The encoded 4-byte prefixes of SHA256-formatted entries, using a Golomb-Rice encoding. The hashes are converted to uint32, sorted in ascending order, then delta encoded and stored as encoded_data. */
+  riceHashes?: GoogleSecuritySafebrowsingV4RiceDeltaEncoding | undefined;
   /** The raw removal indices for a local list. */
   rawIndices?: GoogleSecuritySafebrowsingV4RawIndices | undefined;
 }
 export type GoogleSecuritySafebrowsingV4ThreatEntrySetList =
   Array<GoogleSecuritySafebrowsingV4ThreatEntrySet>;
+export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseResponseTypeEnum =
+  | "RESPONSE_TYPE_UNSPECIFIED"
+  | "PARTIAL_UPDATE"
+  | "FULL_UPDATE";
+export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponsePlatformTypeEnum =
+  | "PLATFORM_TYPE_UNSPECIFIED"
+  | "WINDOWS"
+  | "LINUX"
+  | "ANDROID"
+  | "OSX"
+  | "IOS"
+  | "ANY_PLATFORM"
+  | "ALL_PLATFORMS"
+  | "CHROME";
+export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseThreatEntryTypeEnum =
+  | "THREAT_ENTRY_TYPE_UNSPECIFIED"
+  | "URL"
+  | "EXECUTABLE"
+  | "IP_RANGE"
+  | "CHROME_EXTENSION"
+  | "FILENAME"
+  | "CERT";
 export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseThreatTypeEnum =
   | "THREAT_TYPE_UNSPECIFIED"
   | "MALWARE"
@@ -347,43 +397,31 @@ export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdate
   | "TRICK_TO_BILL"
   | "HIGH_CONFIDENCE_ALLOWLIST"
   | "ACCURACY_TIPS";
-export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseResponseTypeEnum =
-  | "RESPONSE_TYPE_UNSPECIFIED"
-  | "PARTIAL_UPDATE"
-  | "FULL_UPDATE";
-export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseThreatEntryTypeEnum =
-  | "THREAT_ENTRY_TYPE_UNSPECIFIED"
-  | "URL"
-  | "EXECUTABLE"
-  | "IP_RANGE"
-  | "CHROME_EXTENSION"
-  | "FILENAME"
-  | "CERT";
 /** An update to an individual list. */
 export interface GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponse {
-  /** The platform type for which data is returned. */
-  platformType?:
-    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponsePlatformTypeEnum
-    | undefined;
   /** The expected SHA256 hash of the client state; that is, of the sorted list of all hashes present in the database after applying the provided update. If the client state doesn't match the expected state, the client must disregard this update and retry later. */
   checksum?: GoogleSecuritySafebrowsingV4Checksum | undefined;
-  /** A set of entries to add to a local threat type's list. Repeated to allow for a combination of compressed and raw data to be sent in a single response. */
-  additions?: GoogleSecuritySafebrowsingV4ThreatEntrySetList | undefined;
-  /** The new client state, in encrypted format. Opaque to clients. */
-  newClientState?: string | undefined;
-  /** The threat type for which data is returned. */
-  threatType?:
-    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseThreatTypeEnum
-    | undefined;
   /** A set of entries to remove from a local threat type's list. In practice, this field is empty or contains exactly one ThreatEntrySet. */
   removals?: GoogleSecuritySafebrowsingV4ThreatEntrySetList | undefined;
   /** The type of response. This may indicate that an action is required by the client when the response is received. */
   responseType?:
     | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseResponseTypeEnum
     | undefined;
+  /** A set of entries to add to a local threat type's list. Repeated to allow for a combination of compressed and raw data to be sent in a single response. */
+  additions?: GoogleSecuritySafebrowsingV4ThreatEntrySetList | undefined;
+  /** The new client state, in encrypted format. Opaque to clients. */
+  newClientState?: string | undefined;
+  /** The platform type for which data is returned. */
+  platformType?:
+    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponsePlatformTypeEnum
+    | undefined;
   /** The format of the threats. */
   threatEntryType?:
     | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseThreatEntryTypeEnum
+    | undefined;
+  /** The threat type for which data is returned. */
+  threatType?:
+    | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseThreatTypeEnum
     | undefined;
 }
 export type GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseList =
@@ -396,18 +434,21 @@ export interface GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponse {
     | GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponseList
     | undefined;
 }
-export type StringList = Array<string>;
-export type GoogleSecuritySafebrowsingV4ThreatInfoThreatEntryTypesItemEnum =
-  | "THREAT_ENTRY_TYPE_UNSPECIFIED"
-  | "URL"
-  | "EXECUTABLE"
-  | "IP_RANGE"
-  | "CHROME_EXTENSION"
-  | "FILENAME"
-  | "CERT";
-export type GoogleSecuritySafebrowsingV4ThreatInfoThreatEntryTypesItemEnumList = Array<
-  GoogleSecuritySafebrowsingV4ThreatInfoThreatEntryTypesItemEnum | (string & {})
+export type GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnum =
+  | "PLATFORM_TYPE_UNSPECIFIED"
+  | "WINDOWS"
+  | "LINUX"
+  | "ANDROID"
+  | "OSX"
+  | "IOS"
+  | "ANY_PLATFORM"
+  | "ALL_PLATFORMS"
+  | "CHROME";
+export type GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnumList = Array<
+  GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnum | (string & {})
 >;
+export type GoogleSecuritySafebrowsingV4ThreatEntryList =
+  Array<GoogleSecuritySafebrowsingV4ThreatEntry>;
 export type GoogleSecuritySafebrowsingV4ThreatInfoThreatTypesItemEnum =
   | "THREAT_TYPE_UNSPECIFIED"
   | "MALWARE"
@@ -430,9 +471,45 @@ export type GoogleSecuritySafebrowsingV4ThreatInfoThreatTypesItemEnum =
 export type GoogleSecuritySafebrowsingV4ThreatInfoThreatTypesItemEnumList = Array<
   GoogleSecuritySafebrowsingV4ThreatInfoThreatTypesItemEnum | (string & {})
 >;
-export type GoogleSecuritySafebrowsingV4ThreatEntryList =
-  Array<GoogleSecuritySafebrowsingV4ThreatEntry>;
-export type GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnum =
+export type GoogleSecuritySafebrowsingV4ThreatInfoThreatEntryTypesItemEnum =
+  | "THREAT_ENTRY_TYPE_UNSPECIFIED"
+  | "URL"
+  | "EXECUTABLE"
+  | "IP_RANGE"
+  | "CHROME_EXTENSION"
+  | "FILENAME"
+  | "CERT";
+export type GoogleSecuritySafebrowsingV4ThreatInfoThreatEntryTypesItemEnumList = Array<
+  GoogleSecuritySafebrowsingV4ThreatInfoThreatEntryTypesItemEnum | (string & {})
+>;
+/** The information regarding one or more threats that a client submits when checking for matches in threat lists. */
+export interface GoogleSecuritySafebrowsingV4ThreatInfo {
+  /** The platform types to be checked. */
+  platformTypes?: GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnumList | undefined;
+  /** The threat entries to be checked. */
+  threatEntries?: GoogleSecuritySafebrowsingV4ThreatEntryList | undefined;
+  /** The threat types to be checked. */
+  threatTypes?: GoogleSecuritySafebrowsingV4ThreatInfoThreatTypesItemEnumList | undefined;
+  /** The entry types to be checked. */
+  threatEntryTypes?: GoogleSecuritySafebrowsingV4ThreatInfoThreatEntryTypesItemEnumList | undefined;
+}
+export type StringList = Array<string>;
+/** Request to return full hashes matched by the provided hash prefixes. */
+export interface GoogleSecuritySafebrowsingV4FindFullHashesRequest {
+  /** The client metadata. */
+  client?: GoogleSecuritySafebrowsingV4ClientInfo | undefined;
+  /** Client metadata associated with callers of higher-level APIs built on top of the client's implementation. */
+  apiClient?: GoogleSecuritySafebrowsingV4ClientInfo | undefined;
+  /** The lists and hashes to be checked. */
+  threatInfo?: GoogleSecuritySafebrowsingV4ThreatInfo | undefined;
+  /** The current client states for each of the client's local threat lists. */
+  clientStates?: StringList | undefined;
+}
+export interface FindFullHashesRequest extends GoogleSecuritySafebrowsingV4FindFullHashesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
+export type GoogleSecuritySafebrowsingV4ThreatMatchPlatformTypeEnum =
   | "PLATFORM_TYPE_UNSPECIFIED"
   | "WINDOWS"
   | "LINUX"
@@ -442,32 +519,25 @@ export type GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnum =
   | "ANY_PLATFORM"
   | "ALL_PLATFORMS"
   | "CHROME";
-export type GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnumList = Array<
-  GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnum | (string & {})
->;
-/** The information regarding one or more threats that a client submits when checking for matches in threat lists. */
-export interface GoogleSecuritySafebrowsingV4ThreatInfo {
-  /** The entry types to be checked. */
-  threatEntryTypes?: GoogleSecuritySafebrowsingV4ThreatInfoThreatEntryTypesItemEnumList | undefined;
-  /** The threat types to be checked. */
-  threatTypes?: GoogleSecuritySafebrowsingV4ThreatInfoThreatTypesItemEnumList | undefined;
-  /** The threat entries to be checked. */
-  threatEntries?: GoogleSecuritySafebrowsingV4ThreatEntryList | undefined;
-  /** The platform types to be checked. */
-  platformTypes?: GoogleSecuritySafebrowsingV4ThreatInfoPlatformTypesItemEnumList | undefined;
-}
-/** Request to return full hashes matched by the provided hash prefixes. */
-export interface GoogleSecuritySafebrowsingV4FindFullHashesRequest {
-  /** The current client states for each of the client's local threat lists. */
-  clientStates?: StringList | undefined;
-  /** The client metadata. */
-  client?: GoogleSecuritySafebrowsingV4ClientInfo | undefined;
-  /** Client metadata associated with callers of higher-level APIs built on top of the client's implementation. */
-  apiClient?: GoogleSecuritySafebrowsingV4ClientInfo | undefined;
-  /** The lists and hashes to be checked. */
-  threatInfo?: GoogleSecuritySafebrowsingV4ThreatInfo | undefined;
-}
-export interface FindFullHashesRequest extends GoogleSecuritySafebrowsingV4FindFullHashesRequest {}
+export type GoogleSecuritySafebrowsingV4ThreatMatchThreatTypeEnum =
+  | "THREAT_TYPE_UNSPECIFIED"
+  | "MALWARE"
+  | "SOCIAL_ENGINEERING"
+  | "UNWANTED_SOFTWARE"
+  | "POTENTIALLY_HARMFUL_APPLICATION"
+  | "SOCIAL_ENGINEERING_INTERNAL"
+  | "API_ABUSE"
+  | "MALICIOUS_BINARY"
+  | "CSD_WHITELIST"
+  | "CSD_DOWNLOAD_WHITELIST"
+  | "CLIENT_INCIDENT"
+  | "CLIENT_INCIDENT_WHITELIST"
+  | "APK_MALWARE_OFFLINE"
+  | "SUBRESOURCE_FILTER"
+  | "SUSPICIOUS"
+  | "TRICK_TO_BILL"
+  | "HIGH_CONFIDENCE_ALLOWLIST"
+  | "ACCURACY_TIPS";
 export type GoogleSecuritySafebrowsingV4ThreatMatchThreatEntryTypeEnum =
   | "THREAT_ENTRY_TYPE_UNSPECIFIED"
   | "URL"
@@ -490,57 +560,28 @@ export interface GoogleSecuritySafebrowsingV4ThreatEntryMetadata {
   /** The metadata entries. */
   entries?: GoogleSecuritySafebrowsingV4ThreatEntryMetadataMetadataEntryList | undefined;
 }
-export type GoogleSecuritySafebrowsingV4ThreatMatchThreatTypeEnum =
-  | "THREAT_TYPE_UNSPECIFIED"
-  | "MALWARE"
-  | "SOCIAL_ENGINEERING"
-  | "UNWANTED_SOFTWARE"
-  | "POTENTIALLY_HARMFUL_APPLICATION"
-  | "SOCIAL_ENGINEERING_INTERNAL"
-  | "API_ABUSE"
-  | "MALICIOUS_BINARY"
-  | "CSD_WHITELIST"
-  | "CSD_DOWNLOAD_WHITELIST"
-  | "CLIENT_INCIDENT"
-  | "CLIENT_INCIDENT_WHITELIST"
-  | "APK_MALWARE_OFFLINE"
-  | "SUBRESOURCE_FILTER"
-  | "SUSPICIOUS"
-  | "TRICK_TO_BILL"
-  | "HIGH_CONFIDENCE_ALLOWLIST"
-  | "ACCURACY_TIPS";
-export type GoogleSecuritySafebrowsingV4ThreatMatchPlatformTypeEnum =
-  | "PLATFORM_TYPE_UNSPECIFIED"
-  | "WINDOWS"
-  | "LINUX"
-  | "ANDROID"
-  | "OSX"
-  | "IOS"
-  | "ANY_PLATFORM"
-  | "ALL_PLATFORMS"
-  | "CHROME";
 /** A match when checking a threat entry in the Safe Browsing threat lists. */
 export interface GoogleSecuritySafebrowsingV4ThreatMatch {
+  /** The platform type matching this threat. */
+  platformType?: GoogleSecuritySafebrowsingV4ThreatMatchPlatformTypeEnum | undefined;
   /** The cache lifetime for the returned match. Clients must not cache this response for more than this duration to avoid false positives. */
   cacheDuration?: string | undefined;
   /** The threat matching this threat. */
   threat?: GoogleSecuritySafebrowsingV4ThreatEntry | undefined;
+  /** The threat type matching this threat. */
+  threatType?: GoogleSecuritySafebrowsingV4ThreatMatchThreatTypeEnum | undefined;
   /** The threat entry type matching this threat. */
   threatEntryType?: GoogleSecuritySafebrowsingV4ThreatMatchThreatEntryTypeEnum | undefined;
   /** Optional metadata associated with this threat. */
   threatEntryMetadata?: GoogleSecuritySafebrowsingV4ThreatEntryMetadata | undefined;
-  /** The threat type matching this threat. */
-  threatType?: GoogleSecuritySafebrowsingV4ThreatMatchThreatTypeEnum | undefined;
-  /** The platform type matching this threat. */
-  platformType?: GoogleSecuritySafebrowsingV4ThreatMatchPlatformTypeEnum | undefined;
 }
 export type GoogleSecuritySafebrowsingV4ThreatMatchList =
   Array<GoogleSecuritySafebrowsingV4ThreatMatch>;
 export interface GoogleSecuritySafebrowsingV4FindFullHashesResponse {
-  /** The full hashes that matched the requested prefixes. */
-  matches?: GoogleSecuritySafebrowsingV4ThreatMatchList | undefined;
   /** The minimum duration the client must wait before issuing any find hashes request. If this field is not set, clients can issue a request as soon as they want. */
   minimumWaitDuration?: string | undefined;
+  /** The full hashes that matched the requested prefixes. */
+  matches?: GoogleSecuritySafebrowsingV4ThreatMatchList | undefined;
   /** For requested entities that did not match the threat list, how long to cache the response. */
   negativeCacheDuration?: string | undefined;
 }
@@ -551,36 +592,38 @@ export interface GoogleSecuritySafebrowsingV4FindThreatMatchesRequest {
   /** The lists and entries to be checked for matches. */
   threatInfo?: GoogleSecuritySafebrowsingV4ThreatInfo | undefined;
 }
-export interface FindThreatMatchesRequest extends GoogleSecuritySafebrowsingV4FindThreatMatchesRequest {}
+export interface FindThreatMatchesRequest extends GoogleSecuritySafebrowsingV4FindThreatMatchesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface GoogleSecuritySafebrowsingV4FindThreatMatchesResponse {
   /** The threat list matches. */
   matches?: GoogleSecuritySafebrowsingV4ThreatMatchList | undefined;
 }
 export interface GetEncodedFullHashesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** A serialized FindFullHashesRequest proto. */
+  encodedRequest: string;
   /** A client ID that (hopefully) uniquely identifies the client implementation of the Safe Browsing API. */
   clientId?: string | undefined;
   /** The version of the client implementation. */
   clientVersion?: string | undefined;
-  /** A serialized FindFullHashesRequest proto. */
-  encodedRequest: string;
 }
 export interface GetEncodedUpdatesRequest {
-  /** A client ID that uniquely identifies the client implementation of the Safe Browsing API. */
-  clientId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A serialized FetchThreatListUpdatesRequest proto. */
   encodedRequest: string;
+  /** A client ID that uniquely identifies the client implementation of the Safe Browsing API. */
+  clientId?: string | undefined;
   /** The version of the client implementation. */
   clientVersion?: string | undefined;
 }
-export interface ListThreatListsRequest {}
-export type GoogleSecuritySafebrowsingV4ThreatListDescriptorThreatEntryTypeEnum =
-  | "THREAT_ENTRY_TYPE_UNSPECIFIED"
-  | "URL"
-  | "EXECUTABLE"
-  | "IP_RANGE"
-  | "CHROME_EXTENSION"
-  | "FILENAME"
-  | "CERT";
+export interface ListThreatListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type GoogleSecuritySafebrowsingV4ThreatListDescriptorThreatTypeEnum =
   | "THREAT_TYPE_UNSPECIFIED"
   | "MALWARE"
@@ -610,14 +653,22 @@ export type GoogleSecuritySafebrowsingV4ThreatListDescriptorPlatformTypeEnum =
   | "ANY_PLATFORM"
   | "ALL_PLATFORMS"
   | "CHROME";
+export type GoogleSecuritySafebrowsingV4ThreatListDescriptorThreatEntryTypeEnum =
+  | "THREAT_ENTRY_TYPE_UNSPECIFIED"
+  | "URL"
+  | "EXECUTABLE"
+  | "IP_RANGE"
+  | "CHROME_EXTENSION"
+  | "FILENAME"
+  | "CERT";
 /** Describes an individual threat list. A list is defined by three parameters: the type of threat posed, the type of platform targeted by the threat, and the type of entries in the list. */
 export interface GoogleSecuritySafebrowsingV4ThreatListDescriptor {
-  /** The entry types contained in the list. */
-  threatEntryType?: GoogleSecuritySafebrowsingV4ThreatListDescriptorThreatEntryTypeEnum | undefined;
   /** The threat type posed by the list's entries. */
   threatType?: GoogleSecuritySafebrowsingV4ThreatListDescriptorThreatTypeEnum | undefined;
   /** The platform type targeted by the list's entries. */
   platformType?: GoogleSecuritySafebrowsingV4ThreatListDescriptorPlatformTypeEnum | undefined;
+  /** The entry types contained in the list. */
+  threatEntryType?: GoogleSecuritySafebrowsingV4ThreatListDescriptorThreatEntryTypeEnum | undefined;
 }
 export type GoogleSecuritySafebrowsingV4ThreatListDescriptorList =
   Array<GoogleSecuritySafebrowsingV4ThreatListDescriptor>;
@@ -766,7 +817,9 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v4/threatLists",
@@ -777,9 +830,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          threatEntryType: S.optional(S.String),
           threatType: S.optional(S.String),
           platformType: S.optional(S.String),
+          threatEntryType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4ThreatListDescriptor" });
     case 2:
@@ -805,8 +858,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           remoteIp: S.optional(S.String),
-          url: S.optional(S.String),
           referrer: S.optional(S.String),
+          url: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4ThreatHitThreatSource" });
@@ -816,16 +869,21 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userInfo: S.optional(__S(16, __c1, 0)),
-          platformType: S.optional(S.String),
           clientInfo: S.optional(__S(32, __c2, 0)),
           entry: S.optional(__S(48, __c3, 0)),
-          resources: S.optional(__S(18, __c1, 2)),
           threatType: S.optional(S.String),
+          platformType: S.optional(S.String),
+          resources: S.optional(__S(18, __c1, 2)),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4ThreatHit" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(19, __c1, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(19, __c1, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/threatHits",
@@ -853,9 +911,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          url: S.optional(S.String),
           hash: S.optional(S.String),
           digest: S.optional(S.String),
-          url: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4ThreatEntry" });
   }
@@ -865,12 +923,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxDatabaseEntries: S.optional(S.Number),
-          supportedCompressions: S.optional(__S(80, __c5, 0)),
-          region: S.optional(S.String),
           deviceLocation: S.optional(S.String),
-          maxUpdateEntries: S.optional(S.Number),
+          supportedCompressions: S.optional(__S(80, __c5, 0)),
           language: S.optional(S.String),
+          maxUpdateEntries: S.optional(S.Number),
+          maxDatabaseEntries: S.optional(S.Number),
+          region: S.optional(S.String),
         }),
       ).annotate({
         identifier:
@@ -879,10 +937,10 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          threatEntryType: S.optional(S.String),
-          threatType: S.optional(S.String),
           constraints: S.optional(__S(64, __c4, 0)),
+          threatEntryType: S.optional(S.String),
           platformType: S.optional(S.String),
+          threatType: S.optional(S.String),
           state: S.optional(S.String),
         }),
       ).annotate({
@@ -893,13 +951,18 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          listUpdateRequests: S.optional(__S(66, __c4, 2)),
           client: S.optional(__S(32, __c2, 0)),
+          listUpdateRequests: S.optional(__S(66, __c4, 2)),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4FetchThreatListUpdatesRequest" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(67, __c4, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(67, __c4, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/threatListUpdates:fetch",
@@ -926,8 +989,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          prefixSize: S.optional(S.Number),
           rawHashes: S.optional(S.String),
+          prefixSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4RawHashes" });
     case 2:
@@ -950,10 +1013,10 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rawHashes: S.optional(__S(97, __c6, 1)),
-          riceHashes: S.optional(__S(98, __c6, 2)),
           compressionType: S.optional(S.String),
+          rawHashes: S.optional(__S(97, __c6, 1)),
           riceIndices: S.optional(__S(98, __c6, 2)),
+          riceHashes: S.optional(__S(98, __c6, 2)),
           rawIndices: S.optional(__S(100, __c6, 4)),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4ThreatEntrySet" });
@@ -962,14 +1025,14 @@ function __c6(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          platformType: S.optional(S.String),
           checksum: S.optional(__S(96, __c6, 0)),
-          additions: S.optional(__S(102, __c6, 6)),
-          newClientState: S.optional(S.String),
-          threatType: S.optional(S.String),
           removals: S.optional(__S(102, __c6, 6)),
           responseType: S.optional(S.String),
+          additions: S.optional(__S(102, __c6, 6)),
+          newClientState: S.optional(S.String),
+          platformType: S.optional(S.String),
           threatEntryType: S.optional(S.String),
+          threatType: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleSecuritySafebrowsingV4FetchThreatListUpdatesResponseListUpdateResponse",
@@ -992,15 +1055,20 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clientStates: S.optional(__S(112, __c7, 0)),
           client: S.optional(__S(32, __c2, 0)),
           apiClient: S.optional(__S(32, __c2, 0)),
           threatInfo: S.optional(__S(129, __c8, 1)),
+          clientStates: S.optional(__S(112, __c7, 0)),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4FindFullHashesRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(113, __c7, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(113, __c7, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/fullHashes:find",
@@ -1017,10 +1085,10 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          threatEntryTypes: S.optional(__S(80, __c5, 0)),
-          threatTypes: S.optional(__S(80, __c5, 0)),
-          threatEntries: S.optional(__S(128, __c8, 0)),
           platformTypes: S.optional(__S(80, __c5, 0)),
+          threatEntries: S.optional(__S(128, __c8, 0)),
+          threatTypes: S.optional(__S(80, __c5, 0)),
+          threatEntryTypes: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4ThreatInfo" });
   }
@@ -1045,12 +1113,12 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          platformType: S.optional(S.String),
           cacheDuration: S.optional(S.String),
           threat: S.optional(__S(48, __c3, 0)),
+          threatType: S.optional(S.String),
           threatEntryType: S.optional(S.String),
           threatEntryMetadata: S.optional(__S(146, __c9, 2)),
-          threatType: S.optional(S.String),
-          platformType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4ThreatMatch" });
     case 4:
@@ -1062,8 +1130,8 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matches: S.optional(__S(148, __c9, 4)),
           minimumWaitDuration: S.optional(S.String),
+          matches: S.optional(__S(148, __c9, 4)),
           negativeCacheDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4FindFullHashesResponse" });
@@ -1080,7 +1148,12 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GoogleSecuritySafebrowsingV4FindThreatMatchesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(176, __c11, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(176, __c11, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v4/threatMatches:find",
@@ -1101,9 +1174,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          encodedRequest: S.String.pipe(T.Label()),
           clientId: S.optional(S.String.pipe(T.Query())),
           clientVersion: S.optional(S.String.pipe(T.Query())),
-          encodedRequest: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1119,8 +1193,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clientId: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           encodedRequest: S.String.pipe(T.Label()),
+          clientId: S.optional(S.String.pipe(T.Query())),
           clientVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

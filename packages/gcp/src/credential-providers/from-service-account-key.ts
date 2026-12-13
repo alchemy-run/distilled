@@ -4,6 +4,7 @@
  * (the OAuth 2.0 JWT bearer grant). Signs with WebCrypto, so it runs in
  * Node, Bun, workers and browsers.
  */
+
 import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
 import * as Effect from "effect/Effect";
 import type * as Layer from "effect/Layer";

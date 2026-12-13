@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TaskRunErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TaskRunErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TaskRunErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -83,7 +92,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** * `http` - http * `sse` - sse */
 export type ImportedMcpServerTypeEnum = "http" | "sse";
@@ -1017,7 +1032,7 @@ export type UpdateTasksRunsPartialRequestStateMap = { [key: string]: unknown | u
 export type UpdateTasksRunsPartialRequestStateRemoveKeysList = Array<string>;
 /** State keys whose value to append to the list stored at that key, atomically under the row lock. Use instead of sending the whole list back through `state`, which loses concurrent appends to a read-modify-write race. */
 export type UpdateTasksRunsPartialRequestStateAppendMap = { [key: string]: unknown | undefined };
-/** * `agent_reported` - agent_reported * `agent_server_crash` - agent_server_crash * `agent_declined` - agent_declined * `output_parse_failed` - output_parse_failed * `poll_timeout` - poll_timeout * `pi_runtime_error` - pi_runtime_error * `upstream_stream_terminated` - upstream_stream_terminated * `upstream_connection_error` - upstream_connection_error * `upstream_timeout` - upstream_timeout * `upstream_provider_failure` - upstream_provider_failure * `upstream_rate_limited` - upstream_rate_limited * `upstream_request_rejected` - upstream_request_rejected * `content_block_rejection` - content_block_rejection * `turn_ended_without_response` - turn_ended_without_response * `subscription_usage_limit` - subscription_usage_limit * `task_spend_limit` - task_spend_limit * `agent_error` - agent_error * `ActiveSessionCapError` - ActiveSessionCapError */
+/** * `agent_reported` - agent_reported * `agent_server_crash` - agent_server_crash * `agent_declined` - agent_declined * `output_parse_failed` - output_parse_failed * `poll_timeout` - poll_timeout * `pi_runtime_error` - pi_runtime_error * `upstream_stream_terminated` - upstream_stream_terminated * `upstream_connection_error` - upstream_connection_error * `upstream_timeout` - upstream_timeout * `upstream_provider_failure` - upstream_provider_failure * `upstream_rate_limited` - upstream_rate_limited * `upstream_request_rejected` - upstream_request_rejected * `content_block_rejection` - content_block_rejection * `turn_ended_without_response` - turn_ended_without_response * `subscription_usage_limit` - subscription_usage_limit * `task_spend_limit` - task_spend_limit * `gateway_usage_limit` - gateway_usage_limit * `agent_error` - agent_error * `ActiveSessionCapError` - ActiveSessionCapError */
 export type ErrorTypeEnum =
   | "agent_reported"
   | "agent_server_crash"
@@ -1035,6 +1050,7 @@ export type ErrorTypeEnum =
   | "turn_ended_without_response"
   | "subscription_usage_limit"
   | "task_spend_limit"
+  | "gateway_usage_limit"
   | "agent_error"
   | "ActiveSessionCapError";
 export interface UpdateTasksRunsPartialRequest {
@@ -1058,7 +1074,7 @@ export interface UpdateTasksRunsPartialRequest {
   state_append?: UpdateTasksRunsPartialRequestStateAppendMap | undefined;
   /** Error message if execution failed */
   error_message?: string | null | undefined;
-  /** Why the run failed, set by the caller that marked it failed. * `agent_reported` - agent_reported * `agent_server_crash` - agent_server_crash * `agent_declined` - agent_declined * `output_parse_failed` - output_parse_failed * `poll_timeout` - poll_timeout * `pi_runtime_error` - pi_runtime_error * `upstream_stream_terminated` - upstream_stream_terminated * `upstream_connection_error` - upstream_connection_error * `upstream_timeout` - upstream_timeout * `upstream_provider_failure` - upstream_provider_failure * `upstream_rate_limited` - upstream_rate_limited * `upstream_request_rejected` - upstream_request_rejected * `content_block_rejection` - content_block_rejection * `turn_ended_without_response` - turn_ended_without_response * `subscription_usage_limit` - subscription_usage_limit * `task_spend_limit` - task_spend_limit * `agent_error` - agent_error * `ActiveSessionCapError` - ActiveSessionCapError */
+  /** Why the run failed, set by the caller that marked it failed. * `agent_reported` - agent_reported * `agent_server_crash` - agent_server_crash * `agent_declined` - agent_declined * `output_parse_failed` - output_parse_failed * `poll_timeout` - poll_timeout * `pi_runtime_error` - pi_runtime_error * `upstream_stream_terminated` - upstream_stream_terminated * `upstream_connection_error` - upstream_connection_error * `upstream_timeout` - upstream_timeout * `upstream_provider_failure` - upstream_provider_failure * `upstream_rate_limited` - upstream_rate_limited * `upstream_request_rejected` - upstream_request_rejected * `content_block_rejection` - content_block_rejection * `turn_ended_without_response` - turn_ended_without_response * `subscription_usage_limit` - subscription_usage_limit * `task_spend_limit` - task_spend_limit * `gateway_usage_limit` - gateway_usage_limit * `agent_error` - agent_error * `ActiveSessionCapError` - ActiveSessionCapError */
   error_type?: ErrorTypeEnum | (string & {}) | null | undefined;
 }
 export interface UpdateTasksRunsSetOutputPartialRequest {

@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,7 +97,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The billing address. */
@@ -245,6 +257,8 @@ export type PaymentMethodTypes =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -292,6 +306,7 @@ export type PaymentMethodTypes =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"
@@ -445,7 +460,7 @@ export interface SetupIntent {
 }
 /** Custom metadata to attach to the setup intent. Returned on the setup intent and its webhooks. */
 export type CreateSetupIntentRequestMetadataMap = { [key: string]: string | undefined };
-/** What the saved payment method will pay for. Set to `ads_billing` when saving a card to pay for Whop Ads on `account_id`: the card is verified by Whop Ads, the merchant that charges it, which helps minimize security declines on ad payments, and it requires `ad_campaign:create` on `account_id`. Omit it for any other payment method. */
+/** What the saved payment method will pay for. Set to `ads_billing` to save a card that pays for Whop Ads on `account_id`. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. `ads_billing` requires `ad_campaign:create` on `account_id`. The buyer always completes a 3D Secure challenge. Omit it for any other payment method. */
 export type CreateSetupIntentRequestPurpose = "ads_billing";
 /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Applies to this setup only, and only while the buyer is present: ignored with `payment_method_id`, which re-verifies off session. Not available with `purpose: ads_billing`. Defaults to `frictionless_if_required`. */
 export type CreateSetupIntentRequestThreeDsLevel =
@@ -467,7 +482,7 @@ export interface CreateSetupIntentRequest {
   owner_id?: string | null | undefined;
   /** An existing payment method to re-verify and save, prefixed `payt_`. Provide this or `confirmation_token`, not both. Not available to a buyer credential. */
   payment_method_id?: string | null | undefined;
-  /** What the saved payment method will pay for. Set to `ads_billing` when saving a card to pay for Whop Ads on `account_id`: the card is verified by Whop Ads, the merchant that charges it, which helps minimize security declines on ad payments, and it requires `ad_campaign:create` on `account_id`. Omit it for any other payment method. */
+  /** What the saved payment method will pay for. Set to `ads_billing` to save a card that pays for Whop Ads on `account_id`. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. `ads_billing` requires `ad_campaign:create` on `account_id`. The buyer always completes a 3D Secure challenge. Omit it for any other payment method. */
   purpose?: CreateSetupIntentRequestPurpose | (string & {}) | null | undefined;
   /** Where the buyer continues after completing an off-site step. An absolute https URL without credentials, at most 2,048 characters. */
   return_url?: string | null | undefined;
@@ -587,6 +602,8 @@ export interface PaymentBankTransfer {
   bank_code_label?: string | undefined;
   /** The receiving bank's name. */
   bank_name?: string | undefined;
+  /** The account holder's address, which the buyer's bank may ask for alongside `beneficiary_name`. */
+  beneficiary_address?: string | undefined;
   /** The account holder's tax or identity document number, where the local system needs it to send. */
   beneficiary_document?: string | undefined;
   /** What kind of document `beneficiary_document` is, in the local system's own vocabulary. */

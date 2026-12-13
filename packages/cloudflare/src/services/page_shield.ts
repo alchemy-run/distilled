@@ -71,7 +71,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotEntitled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +88,13 @@ export class NotEntitled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403, message: { includes: "not entitled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PolicyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -93,7 +105,13 @@ export class PolicyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "Could not find Policy" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PolicyQuotaExceeded
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -111,7 +129,13 @@ export class PolicyQuotaExceeded
         },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type PoliciesCreateRequestAction = "allow" | "log" | "add_reporting_directives";
 export interface CreatePolicyRequest {

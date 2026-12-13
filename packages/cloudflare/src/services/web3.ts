@@ -46,7 +46,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidWeb3HostnameTarget
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +63,13 @@ export class InvalidWeb3HostnameTarget
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1006 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Web3HostnameNotEntitled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +80,13 @@ export class Web3HostnameNotEntitled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1010, message: { includes: "not entitled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Web3HostnameNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -79,7 +97,13 @@ export class Web3HostnameNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type HostnamesCreateRequestTarget = "ethereum" | "ipfs" | "ipfs_universal_path";
 export interface CreateHostnameRequest {

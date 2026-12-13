@@ -1541,7 +1541,9 @@ function __c10(j: number): any {
           IdentityId: S.String,
           Logins: S.optional(__S(88, __c11, 0)),
           CustomRoleArn: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "GetCredentialsForIdentityInput" });
     case 1:
       return S.suspend(() =>
@@ -1575,7 +1577,9 @@ function __c12(j: number): any {
           AccountId: S.optional(S.String),
           IdentityPoolId: S.String,
           Logins: S.optional(__S(88, __c11, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "GetIdInput" });
   }
 }
@@ -1634,7 +1638,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ IdentityId: S.String, Logins: S.optional(__S(88, __c11, 0)) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "GetOpenIdTokenInput" });
   }
@@ -1835,7 +1839,9 @@ function __c30(j: number): any {
           IdentityId: S.String,
           Logins: __S(88, __c11, 0),
           LoginsToRemove: __S(8, __c1, 0),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "UnlinkIdentityInput" });
   }
 }

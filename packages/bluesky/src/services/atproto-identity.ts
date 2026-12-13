@@ -33,7 +33,12 @@ export class DidDeactivated
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "DidDeactivated" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `DidNotFound`. The DID resolution process confirmed that there is no current DID. */
 export class DidNotFound
@@ -44,7 +49,12 @@ export class DidNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "DidNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `HandleNotFound`. The resolution process confirmed that the handle does not resolve to any DID. */
 export class HandleNotFound
@@ -55,7 +65,12 @@ export class HandleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "HandleNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GetRecommendedDidCredentialsRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */

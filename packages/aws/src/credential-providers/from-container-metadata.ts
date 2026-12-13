@@ -2,6 +2,7 @@
  * Credentials from the container credential endpoint, as the ECS agent
  * serves it.
  */
+
 import * as Effect from "effect/Effect";
 import { createLazyProvider } from "../credentials-service.ts";
 import { type CredentialSource, CredentialSourceError, env, retry } from "./credential-source.ts";

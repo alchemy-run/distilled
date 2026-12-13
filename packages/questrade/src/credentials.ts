@@ -31,6 +31,7 @@
  * (no refresh), and {@link CredentialsFromEnv} reads either form from the
  * environment.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -161,7 +162,7 @@ export const redeemRefreshToken = (
     }
     if (!isQuestradeApiServer(api_server)) {
       return yield* tokenError(
-        `the answer names api_server ${JSON.stringify(api_server)}, ` +
+        `the answer names api_server ${JSON.stringify(String(api_server))}, ` +
           "which is not an https: URL on a questrade.com host",
         response.status,
       );

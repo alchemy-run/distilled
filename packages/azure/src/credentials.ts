@@ -30,9 +30,11 @@
  * calling fiber's `HttpClient` when one is in scope (an operation always has
  * one), else the platform `fetch` client.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -285,7 +287,7 @@ const tokenEndpoint = (authorityHost: string, tenantId: string): string | Config
   const tenant = encodeLabel("tenantId", tenantId);
   return tenant instanceof InvalidInput
     ? new ConfigError({
-        message: `The configured tenantId ${JSON.stringify(tenantId)} cannot be a URL path segment`,
+        message: `The configured tenantId ${JSON.stringify(String(tenantId))} cannot be a URL path segment`,
       })
     : `${authorityHost.replace(/\/+$/, "")}/${tenant}/oauth2/v2.0/token`;
 };
@@ -678,11 +680,7 @@ const clientAssertionConfig = (
             }),
         ),
         Effect.flatMap((assertion) =>
-          requestClientAssertionToken(
-            identity,
-            Redacted.isRedacted(assertion) ? Redacted.value(assertion) : assertion,
-            scope,
-          ),
+          requestClientAssertionToken(identity, reveal(assertion), scope),
         ),
       ),
     {

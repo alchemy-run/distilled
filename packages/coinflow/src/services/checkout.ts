@@ -34,7 +34,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -44,7 +49,12 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CustomerBlocked
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -54,7 +64,12 @@ export class CustomerBlocked
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 423 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -64,7 +79,12 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Gone
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -74,7 +94,12 @@ export class Gone
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 410 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -84,7 +109,12 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PreconditionFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -94,7 +124,12 @@ export class PreconditionFailed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PreconditionRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -104,7 +139,12 @@ export class PreconditionRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 428 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -114,7 +154,12 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UpgradeRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -124,7 +169,12 @@ export class UpgradeRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 426 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class VerificationRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -144,7 +194,20 @@ export class VerificationRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 451 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: {
+    readonly verificationLink?: string;
+    readonly redirectLink?: string;
+    readonly additionalVerificationLinks?: unknown;
+    readonly rejectionReasons?: unknown;
+    readonly verification?: unknown;
+    readonly withdrawer?: unknown;
+    readonly message?: string;
+  };
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** End-user geographic coordinates captured at the moment of the withdrawal request. Consumed by `BlockingRuleMethod.GEOLOCATION` enforcement. Replay-of-different-coords bypass is prevented server-side: the first resolved {country, state} for a given (merchant, user) pair is pinned in Redis, and subsequent requests are evaluated against that pinned value regardless of the lat/lng they submit. */
 export interface IUserLocation {
@@ -1334,6 +1397,46 @@ export interface CardOnFileCheckoutArgsWithOriginalPaymentId {
   /** The payment ID of the original authorization. */
   originalPaymentId: string;
 }
+export type CardType = "VISA" | "MSTR" | "AMEX" | "DISC";
+/** Card on file using a network transaction ID from another processor */
+export interface CardOnFileCheckoutArgsWithExternalNetworkTransactionId {
+  userLocation?: IUserLocation | undefined;
+  customPayInFees?: CustomPayInFeesConfig | undefined;
+  fixedFee?: Cents | undefined;
+  /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
+  statementDescriptor?: string | undefined;
+  customerInfo?: CustomerInfo | undefined;
+  webhookInfo?: AnyObject | undefined;
+  chargebackProtectionData?: CartClassOmitted | undefined;
+  /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
+  feePercentage?: number | undefined;
+  /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
+  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  subtotal: Subtotal;
+  overrideChargebackProtectionDecision?: boolean | undefined;
+  chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
+  doNotReviewChargebackProtection?: boolean | undefined;
+  settlementType?: SettlementType | (string & {}) | undefined;
+  customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
+  customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
+  /** Only authorize the purchase. This will not actually capture the payment.(default: false) */
+  authOnly?: boolean | undefined;
+  accountFundingTransaction?: AccountFundingTransaction | undefined;
+  rent?: LamportsAmount | undefined;
+  transactionData?: EvmTransactionData | undefined;
+  presentment?: Currency | (string & {}) | undefined;
+  authentication3DS?: Authentication3DS | undefined;
+  /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
+  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  l2l3Data?: L2L3Data | undefined;
+  /** Token for the saved card. Must belong to this customer. */
+  token: string | Redacted.Redacted<string>;
+  /** Network transaction ID from the customer-initiated charge at the other processor: Visa or Amex Transaction ID, Mastercard Trace ID, or Discover Network Reference ID. */
+  networkTransactionId: string;
+  cardBrand: CardType | (string & {});
+  /** (Optional) Mastercard Transaction Link ID (TLID) from the customer-initiated charge. Mastercard cards only. */
+  tlid?: string | undefined;
+}
 /** Card on file using a token */
 export interface CardOnFileCheckoutArgsWithToken {
   userLocation?: IUserLocation | undefined;
@@ -1370,6 +1473,7 @@ export interface CardOnFileCheckoutArgsWithToken {
 }
 export type CardOnFileCheckoutArgs =
   | CardOnFileCheckoutArgsWithOriginalPaymentId
+  | CardOnFileCheckoutArgsWithExternalNetworkTransactionId
   | CardOnFileCheckoutArgsWithToken;
 export interface CardOnFileCheckoutRequest {
   xDeviceId?: string | undefined;
@@ -2065,6 +2169,8 @@ export interface GetTotalsRequest {
   transactionData?: EvmTransactionData | undefined;
   /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
   destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  /** Optional subscription plan code. Totals are priced from the plan's amount and a requested subtotal is ignored. A different subtotal signed into the checkout JWT returns a 400. */
+  planCode?: string | undefined;
   /** The bin of the card to get the exact fees */
   bin?: string | undefined;
   creditsBalance?: Cents | undefined;
@@ -2498,9 +2604,51 @@ export interface MerchantInitiatedSubscriptionTransactionArgs {
   /** Specify if using Subscription Plans that are Merchant Initiated - otherwise must specify originalPaymentId. */
   subscriptionPlanCode: string;
 }
+export type SubscriptionInterval = "Daily" | "Weekly" | "Monthly" | "Yearly";
+export interface ExternalRecurringSchedule {
+  interval: SubscriptionInterval | (string & {});
+  /** Number of intervals between charges. Default is 1. */
+  duration?: number | undefined;
+}
+/** A merchant-initiated charge chained to a customer-initiated charge made at another processor, using that charge's network transaction ID. */
+export interface MerchantInitiatedExternalNetworkTransactionArgs {
+  /** (Optional) Unique key to safely retry this request. A request reusing the key of a successful payment within 24 hours returns 409 with the original paymentId instead of charging again. A declined or failed request does not consume the key, so it can be retried with the same key. After 24 hours the key is forgotten and a request reusing it creates a new charge. */
+  idempotencyKey?: string | undefined;
+  userLocation?: IUserLocation | undefined;
+  customPayInFees?: CustomPayInFeesConfig | undefined;
+  fixedFee?: Cents | undefined;
+  /** If the bank supports dynamic descriptors, this will appear on the customer's statement. */
+  statementDescriptor?: string | undefined;
+  webhookInfo?: AnyObject | undefined;
+  /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
+  feePercentage?: number | undefined;
+  subtotal: Subtotal;
+  overrideChargebackProtectionDecision?: boolean | undefined;
+  chargebackProtectionAccountType?: ChargebackProtectionAccountType | (string & {}) | undefined;
+  doNotReviewChargebackProtection?: boolean | undefined;
+  settlementType?: SettlementType | (string & {}) | undefined;
+  /** Only authorize the purchase. This will not actually capture the payment.(default: false) */
+  authOnly?: boolean | undefined;
+  l2l3Data?: L2L3Data | undefined;
+  accountFundingTransaction?: AccountFundingTransaction | undefined;
+  rent?: LamportsAmount | undefined;
+  transactionData?: EvmTransactionData | undefined;
+  presentment?: Currency | (string & {}) | undefined;
+  /** If utilizing USDC settlement to addresses other than your main merchant settlement address. Utilize this destinationAuthKey which is a JWT encoded with the information for which address to send the USDC to. */
+  destinationAuthKey?: string | Redacted.Redacted<string> | undefined;
+  /** Token for the saved card. Must belong to this customer. */
+  token: string | Redacted.Redacted<string>;
+  /** Network transaction ID from the customer-initiated charge at the other processor: Visa or Amex Transaction ID, Mastercard Trace ID, or Discover Network Reference ID. */
+  networkTransactionId: string;
+  cardBrand: CardType | (string & {});
+  /** (Optional) Mastercard Transaction Link ID (TLID) from the customer-initiated charge. Mastercard cards only. */
+  tlid?: string | undefined;
+  recurring?: ExternalRecurringSchedule | undefined;
+}
 export type MerchantInitiatedTransactionArgs =
   | MerchantInitiatedStandardTransactionArgs
-  | MerchantInitiatedSubscriptionTransactionArgs;
+  | MerchantInitiatedSubscriptionTransactionArgs
+  | MerchantInitiatedExternalNetworkTransactionArgs;
 export interface MerchantInitiatedTransactionRequest {
   body?: MerchantInitiatedTransactionArgs | undefined;
   /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
@@ -4818,6 +4966,7 @@ function __c33(j: number): any {
           rent: S.optional(__S(16, __c1, 0)),
           transactionData: S.optional(S.Unknown),
           destinationAuthKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          planCode: S.optional(S.String),
           bin: S.optional(S.String),
           creditsBalance: S.optional(__S(32, __c2, 0)),
           usdcBalance: S.optional(__S(32, __c2, 0)),

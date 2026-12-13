@@ -18,6 +18,7 @@
  * `.pipe(...)`, `.annotate(...)`, `.fields` (structs) and `.key`/`.value`
  * (records).
  */
+
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
 import { pipeArguments, type Pipeable } from "effect/Pipeable";

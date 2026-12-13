@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -55,7 +58,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -87,7 +96,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface DeletePaymentMethodRequest {
@@ -145,6 +157,8 @@ export type PaymentMethodTypes =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -192,6 +206,7 @@ export type PaymentMethodTypes =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"

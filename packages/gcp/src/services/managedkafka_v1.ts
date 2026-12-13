@@ -43,7 +43,15 @@ export class AclClusterNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "cluster must exist" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BadRequest
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -95,7 +127,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A parent schema registry or context in the path does not exist (HTTP 400). */
 export class SchemaRegistryPathNotFound
@@ -109,7 +149,15 @@ export class SchemaRegistryPathNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "Path is invalid due to missing resources" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The region has no Managed Kafka cluster, so its Schema Registry service (and every registry in it) is unavailable (HTTP 400 FAILED_PRECONDITION). */
 export class SchemaRegistryRequiresCluster
@@ -123,49 +171,61 @@ export class SchemaRegistryRequiresCluster
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "is required to access the Schema Registry service" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Represents the access granted for a given Resource Pattern in an ACL. */
 export interface AclEntry {
+  /** Required. The operation type. Allowed values are (case insensitive): ALL, READ, WRITE, CREATE, DELETE, ALTER, DESCRIBE, CLUSTER_ACTION, DESCRIBE_CONFIGS, ALTER_CONFIGS, and IDEMPOTENT_WRITE. See https://kafka.apache.org/documentation/#operations_resources_and_protocols for valid combinations of resource_type and operation for different Kafka API requests. */
+  operation?: string | undefined;
   /** Required. The host. Must be set to "*" for Managed Service for Apache Kafka. */
   host?: string | undefined;
   /** Required. The principal. Specified as Google Cloud account, with the Kafka StandardAuthorizer prefix "User:". For example: "User:test-kafka-client@test-project.iam.gserviceaccount.com". Can be the wildcard "User:*" to refer to all users. */
   principal?: string | undefined;
-  /** Required. The operation type. Allowed values are (case insensitive): ALL, READ, WRITE, CREATE, DELETE, ALTER, DESCRIBE, CLUSTER_ACTION, DESCRIBE_CONFIGS, ALTER_CONFIGS, and IDEMPOTENT_WRITE. See https://kafka.apache.org/documentation/#operations_resources_and_protocols for valid combinations of resource_type and operation for different Kafka API requests. */
-  operation?: string | undefined;
   /** Required. The permission type. Accepted values are (case insensitive): ALLOW, DENY. */
   permissionType?: string | undefined;
 }
 export interface AddAclEntryProjectsLocationsClustersAclsRequest extends AclEntry {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the acl to add the acl entry to. Structured like: `projects/{project}/locations/{location}/clusters/{cluster}/acls/{acl_id}`. The structure of `acl_id` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. See `Acl.name` for details. */
   acl: string;
 }
 export type AclEntryList = Array<AclEntry>;
 /** Represents the set of ACLs for a given Kafka Resource Pattern, which consists of resource_type, resource_name and pattern_type. */
 export interface Acl {
-  /** Required. The ACL entries that apply to the resource pattern. The maximum number of allowed entries 100. */
-  aclEntries?: AclEntryList | undefined;
-  /** Output only. The ACL pattern type derived from the name. One of: LITERAL, PREFIXED. */
-  patternType?: string | undefined;
-  /** Output only. The ACL resource type derived from the name. One of: CLUSTER, TOPIC, GROUP, TRANSACTIONAL_ID. */
-  resourceType?: string | undefined;
   /** Optional. `etag` is used for concurrency control. An `etag` is returned in the response to `GetAcl` and `CreateAcl`. Callers are required to put that etag in the request to `UpdateAcl` to ensure that their change will be applied to the same version of the acl that exists in the Kafka Cluster. A terminal 'T' character in the etag indicates that the AclEntries were truncated; more entries for the Acl exist on the Kafka Cluster, but can't be returned in the Acl due to repeated field limits. */
   etag?: string | undefined;
-  /** Identifier. The name for the acl. Represents a single Resource Pattern. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/acls/{acl_id} The structure of `acl_id` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. `acl_id` is structured like one of the following: For acls on the cluster: `cluster` For acls on a single resource within the cluster: `topic/{resource_name}` `consumerGroup/{resource_name}` `transactionalId/{resource_name}` For acls on all resources that match a prefix: `topicPrefixed/{resource_name}` `consumerGroupPrefixed/{resource_name}` `transactionalIdPrefixed/{resource_name}` For acls on all resources of a given type (i.e. the wildcard literal "*"): `allTopics` (represents `topic/*`) `allConsumerGroups` (represents `consumerGroup/*`) `allTransactionalIds` (represents `transactionalId/*`) */
-  name?: string | undefined;
   /** Output only. The ACL resource name derived from the name. For cluster resource_type, this is always "kafka-cluster". Can be the wildcard literal "*". */
   resourceName?: string | undefined;
+  /** Output only. The ACL resource type derived from the name. One of: CLUSTER, TOPIC, GROUP, TRANSACTIONAL_ID. */
+  resourceType?: string | undefined;
+  /** Output only. The ACL pattern type derived from the name. One of: LITERAL, PREFIXED. */
+  patternType?: string | undefined;
+  /** Required. The ACL entries that apply to the resource pattern. The maximum number of allowed entries 100. */
+  aclEntries?: AclEntryList | undefined;
+  /** Identifier. The name for the acl. Represents a single Resource Pattern. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/acls/{acl_id} The structure of `acl_id` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. `acl_id` is structured like one of the following: For acls on the cluster: `cluster` For acls on a single resource within the cluster: `topic/{resource_name}` `consumerGroup/{resource_name}` `transactionalId/{resource_name}` For acls on all resources that match a prefix: `topicPrefixed/{resource_name}` `consumerGroupPrefixed/{resource_name}` `transactionalIdPrefixed/{resource_name}` For acls on all resources of a given type (i.e. the wildcard literal "*"): `allTopics` (represents `topic/*`) `allConsumerGroups` (represents `consumerGroup/*`) `allTransactionalIds` (represents `transactionalId/*`) */
+  name?: string | undefined;
 }
 /** Response for AddAclEntry. */
 export interface AddAclEntryResponse {
-  /** The updated acl. */
-  acl?: Acl | undefined;
   /** Whether the acl was created as a result of adding the acl entry. */
   aclCreated?: boolean | undefined;
+  /** The updated acl. */
+  acl?: Acl | undefined;
 }
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -180,41 +240,81 @@ export type CheckCompatibilityRequestSchemaTypeEnum =
   | "PROTOBUF";
 /** SchemaReference is a reference to a schema. */
 export interface SchemaReference {
+  /** Required. The name of the reference. */
+  name?: string | undefined;
   /** Required. The subject of the reference. */
   subject?: string | undefined;
   /** Required. The version of the reference. */
   version?: number | undefined;
-  /** Required. The name of the reference. */
-  name?: string | undefined;
 }
 export type SchemaReferenceList = Array<SchemaReference>;
 /** Request for CheckCompatibility. */
 export interface CheckCompatibilityRequest {
-  /** Optional. The schema type of the schema. */
-  schemaType?: CheckCompatibilityRequestSchemaTypeEnum | (string & {}) | undefined;
-  /** Optional. If true, the response will contain the compatibility check result with reasons for failed checks. The default is false. */
-  verbose?: boolean | undefined;
   /** Required. The schema payload */
   schema?: string | undefined;
+  /** Optional. The schema type of the schema. */
+  schemaType?: CheckCompatibilityRequestSchemaTypeEnum | (string & {}) | undefined;
   /** Optional. The schema references used by the schema. */
   references?: SchemaReferenceList | undefined;
+  /** Optional. If true, the response will contain the compatibility check result with reasons for failed checks. The default is false. */
+  verbose?: boolean | undefined;
 }
 export interface CheckCompatibilityProjectsLocationsSchemaRegistriesCompatibilityRequest extends CheckCompatibilityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource to check compatibility for. The format is either of following: * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/compatibility/subjects/*\/versions: Check compatibility with one or more versions of the specified subject. * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/compatibility/subjects/{subject}/versions/{version}: Check compatibility with a specific version of the subject. */
   name: string;
 }
 export type StringList = Array<string>;
 /** Response for CheckCompatibility. */
 export interface CheckCompatibilityResponse {
-  /** Failure reasons if verbose = true. */
-  messages?: StringList | undefined;
   /** The compatibility check result. If true, the schema is compatible with the resource. */
   is_compatible?: boolean | undefined;
+  /** Failure reasons if verbose = true. */
+  messages?: StringList | undefined;
 }
 export interface CheckCompatibilityProjectsLocationsSchemaRegistriesContextsCompatibilityRequest extends CheckCompatibilityRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the resource to check compatibility for. The format is either of following: * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/compatibility/subjects/*\/versions: Check compatibility with one or more versions of the specified subject. * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/compatibility/subjects/{subject}/versions/{version}: Check compatibility with a specific version of the subject. */
   name: string;
 }
+/** Details of the public cluster feature for the Kafka cluster. */
+export interface PublicClusterDetails {
+  /** Output only. DNS discovery records that resolve to all of the external IP addresses associated with the public cluster. Used for configuring DNS-based egress firewall rules to a public cluster. discovery_dns_record can be added to this list if the cluster is scaled up. Must configure DNS based firewalls to resolve ALL DNS records in this list as large clusters have IP addresses sharded across records. Each record contains a maximum of 30 IP addresses. */
+  discoveryDnsRecords?: StringList | undefined;
+  /** Output only. All of the external IP addresses associated with the public cluster used for configuring egress firewall rules to a public cluster. external_ip_address can be added to this list if the cluster is scaled up. */
+  externalIpAddresses?: StringList | undefined;
+}
+/** A capacity configuration of a Kafka cluster. */
+export interface CapacityConfig {
+  /** Required. The number of vCPUs to provision for the cluster. Minimum: 3. */
+  vcpuCount?: string | undefined;
+  /** Required. The memory to provision for the cluster in bytes. The CPU:memory ratio (vCPU:GiB) must be between 1:1 and 1:8. Minimum: 3221225472 (3 GiB). */
+  memoryBytes?: string | undefined;
+}
+/** Details of a broker in the Kafka cluster. */
+export interface BrokerDetails {
+  /** Output only. The node id of the broker. */
+  nodeId?: string | undefined;
+  /** Output only. The index of the broker. */
+  brokerIndex?: string | undefined;
+  /** Output only. The rack of the broker. */
+  rack?: string | undefined;
+}
+export type BrokerDetailsList = Array<BrokerDetails>;
+/** Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster. */
+export interface BrokerCapacityConfig {
+  /** Optional. The disk to provision for each broker in Gibibytes. Minimum: 100 GiB. */
+  diskSizeGib?: string | undefined;
+}
+export type ClusterStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "UPDATING";
+export type StringMap = { [key: string]: string | undefined };
 /** The configuration of a Virtual Private Cloud (VPC) network that can access the Kafka cluster. */
 export interface NetworkConfig {
   /** Required. Name of the VPC subnet in which to create Private Service Connect (PSC) endpoints for the Kafka brokers and bootstrap address. Structured like: projects/{project}/regions/{region}/subnetworks/{subnet_id} The subnet must be located in the same region as the Kafka cluster. The project may differ. Multiple subnets from the same parent network must not be specified. */
@@ -240,35 +340,6 @@ export interface GcpConfig {
   /** Optional. Immutable. The Cloud KMS Key name to use for encryption. The key must be located in the same region as the cluster and cannot be changed. Structured like: projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}. */
   kmsKey?: string | undefined;
 }
-export type ClusterStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "UPDATING";
-/** Describes the effective capacity configuration of a Kafka cluster, both cluster-wide and per-broker. */
-export interface EffectiveCapacityConfig {
-  /** Output only. The disk assigned to each broker in Gibibytes. */
-  brokerDiskSizeGib?: string | undefined;
-  /** Output only. The number of brokers in the cluster. */
-  brokerCount?: string | undefined;
-}
-/** UpdateOptions specifies options that influence how a cluster update is applied. These options control the behavior of the update process, rather than defining the desired end-state of a cluster. */
-export interface UpdateOptions {
-  /** Optional. If true, allows an update operation that increases the total vCPU and/or memory allocation of the cluster to significantly decrease the per-broker vCPU and/or memory allocation. This can result in reduced performance and availability. By default, the update operation will fail if an upscale request results in a vCPU or memory allocation for the brokers that is smaller than 90% of the current broker size. */
-  allowBrokerDownscaleOnClusterUpscale?: boolean | undefined;
-}
-/** Details of a broker in the Kafka cluster. */
-export interface BrokerDetails {
-  /** Output only. The rack of the broker. */
-  rack?: string | undefined;
-  /** Output only. The node id of the broker. */
-  nodeId?: string | undefined;
-  /** Output only. The index of the broker. */
-  brokerIndex?: string | undefined;
-}
-export type BrokerDetailsList = Array<BrokerDetails>;
-export type StringMap = { [key: string]: string | undefined };
 /** A configuration for the Google Certificate Authority Service. */
 export interface CertificateAuthorityServiceConfig {
   /** Required. The name of the CA pool to pull CA certificates from. Structured like: projects/{project}/locations/{location}/caPools/{ca_pool}. The CA pool does not need to be in the same project or location as the Kafka cluster. */
@@ -287,17 +358,10 @@ export interface TlsConfig {
   /** Optional. A list of rules for mapping from SSL principal names to short names. These are applied in order by Kafka. Refer to the Apache Kafka documentation for `ssl.principal.mapping.rules` for the precise formatting details and syntax. Example: "RULE:^CN=(.*?),OU=ServiceUsers.*$/$1@example.com/,DEFAULT" This is a static Kafka broker configuration. Setting or modifying this field will trigger a rolling restart of the Kafka brokers to apply the change. An empty string means no rules are applied (Kafka default). */
   sslPrincipalMappingRules?: string | undefined;
 }
-/** A capacity configuration of a Kafka cluster. */
-export interface CapacityConfig {
-  /** Required. The memory to provision for the cluster in bytes. The CPU:memory ratio (vCPU:GiB) must be between 1:1 and 1:8. Minimum: 3221225472 (3 GiB). */
-  memoryBytes?: string | undefined;
-  /** Required. The number of vCPUs to provision for the cluster. Minimum: 3. */
-  vcpuCount?: string | undefined;
-}
-/** Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster. */
-export interface BrokerCapacityConfig {
-  /** Optional. The disk to provision for each broker in Gibibytes. Minimum: 100 GiB. */
-  diskSizeGib?: string | undefined;
+/** UpdateOptions specifies options that influence how a cluster update is applied. These options control the behavior of the update process, rather than defining the desired end-state of a cluster. */
+export interface UpdateOptions {
+  /** Optional. If true, allows an update operation that increases the total vCPU and/or memory allocation of the cluster to significantly decrease the per-broker vCPU and/or memory allocation. This can result in reduced performance and availability. By default, the update operation will fail if an upscale request results in a vCPU or memory allocation for the brokers that is smaller than 90% of the current broker size. */
+  allowBrokerDownscaleOnClusterUpscale?: boolean | undefined;
 }
 export type RebalanceConfigModeEnum =
   | "MODE_UNSPECIFIED"
@@ -308,57 +372,59 @@ export interface RebalanceConfig {
   /** Optional. The rebalance behavior for the cluster. When not specified, defaults to `AUTO_REBALANCE_ON_SCALE_UP`. Clusters created before July 2026 defaulted to `NO_REBALANCE` if created without a gcloud, Terraform, or Cloud Console client. */
   mode?: RebalanceConfigModeEnum | (string & {}) | undefined;
 }
-/** Details of the public cluster feature for the Kafka cluster. */
-export interface PublicClusterDetails {
-  /** Output only. DNS discovery records that resolve to all of the external IP addresses associated with the public cluster. Used for configuring DNS-based egress firewall rules to a public cluster. discovery_dns_record can be added to this list if the cluster is scaled up. Must configure DNS based firewalls to resolve ALL DNS records in this list as large clusters have IP addresses sharded across records. Each record contains a maximum of 30 IP addresses. */
-  discoveryDnsRecords?: StringList | undefined;
-  /** Output only. All of the external IP addresses associated with the public cluster used for configuring egress firewall rules to a public cluster. external_ip_address can be added to this list if the cluster is scaled up. */
-  externalIpAddresses?: StringList | undefined;
+/** Describes the effective capacity configuration of a Kafka cluster, both cluster-wide and per-broker. */
+export interface EffectiveCapacityConfig {
+  /** Output only. The disk assigned to each broker in Gibibytes. */
+  brokerDiskSizeGib?: string | undefined;
+  /** Output only. The number of brokers in the cluster. */
+  brokerCount?: string | undefined;
 }
 /** An Apache Kafka cluster deployed in a location. */
 export interface Cluster {
-  /** Required. Configuration properties for a Kafka cluster deployed to Google Cloud Platform. */
-  gcpConfig?: GcpConfig | undefined;
-  /** Output only. The current state of the cluster. */
-  state?: ClusterStateEnum | (string & {}) | undefined;
-  /** Output only. Only populated when FULL view is requested. The effective capacity configuration of the cluster. */
-  effectiveCapacityConfig?: EffectiveCapacityConfig | undefined;
-  /** Output only. The bootstrap address of the Kafka cluster. The returned address format is: `bootstrap-...managedkafka.s.cloud.goog` or `bootstrap...managedkafka..cloud.goog` (legacy format). ## Examples: `bootstrap-nol2mecj8p94jhx2ge2rg54579a.c0aad26f.europe-west1.managedkafka.s.cloud.goog` - `bootstrap.my-cluster.us-central1.managedkafka.my-project.cloud.goog` The port number is omitted so clients can connect to their target listener (for example, `:9092` for TLS or `:9094` for mTLS). */
-  bootstrapAddress?: string | undefined;
-  /** Optional. UpdateOptions represents options that control how updates to the cluster are applied. */
-  updateOptions?: UpdateOptions | undefined;
-  /** Output only. Only populated when FULL view is requested. Details of each broker in the cluster. */
-  brokerDetails?: BrokerDetailsList | undefined;
-  /** Output only. The time when the cluster was last updated. */
-  updateTime?: string | undefined;
-  /** Optional. Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Optional. TLS configuration for the Kafka cluster. */
-  tlsConfig?: TlsConfig | undefined;
-  /** Required. Capacity configuration for the Kafka cluster. */
-  capacityConfig?: CapacityConfig | undefined;
   /** Output only. The time when the cluster was created. */
   createTime?: string | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Optional. Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster. */
-  brokerCapacityConfig?: BrokerCapacityConfig | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Optional. The Apache Kafka version of the cluster. Specifically, this value is the finalized metadata version. If not specified during cluster creation, defaults to `3.7.x`. Supported values: `3.7.x`. */
-  kafkaVersion?: string | undefined;
-  /** Identifier. The name of the cluster. Structured like: projects/{project_number}/locations/{location}/clusters/{cluster_id} */
-  name?: string | undefined;
-  /** Optional. Rebalance configuration for the Kafka cluster. */
-  rebalanceConfig?: RebalanceConfig | undefined;
   /** Output only. Details of the public cluster feature for the Kafka cluster. */
   publicClusterDetails?: PublicClusterDetails | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Required. Capacity configuration for the Kafka cluster. */
+  capacityConfig?: CapacityConfig | undefined;
+  /** Identifier. The name of the cluster. Structured like: projects/{project_number}/locations/{location}/clusters/{cluster_id} */
+  name?: string | undefined;
+  /** Output only. Only populated when FULL view is requested. Details of each broker in the cluster. */
+  brokerDetails?: BrokerDetailsList | undefined;
+  /** Optional. Capacity configuration at a per-broker level within the Kafka cluster. The config will be appled to each broker in the cluster. */
+  brokerCapacityConfig?: BrokerCapacityConfig | undefined;
+  /** Output only. The time when the cluster was last updated. */
+  updateTime?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Output only. The current state of the cluster. */
+  state?: ClusterStateEnum | (string & {}) | undefined;
+  /** Optional. Labels as key value pairs. */
+  labels?: StringMap | undefined;
+  /** Required. Configuration properties for a Kafka cluster deployed to Google Cloud Platform. */
+  gcpConfig?: GcpConfig | undefined;
+  /** Optional. TLS configuration for the Kafka cluster. */
+  tlsConfig?: TlsConfig | undefined;
+  /** Optional. UpdateOptions represents options that control how updates to the cluster are applied. */
+  updateOptions?: UpdateOptions | undefined;
+  /** Optional. The Apache Kafka version of the cluster. Specifically, this value is the finalized metadata version. If not specified during cluster creation, defaults to `3.7.x`. Supported values: `3.7.x`. */
+  kafkaVersion?: string | undefined;
+  /** Output only. The bootstrap address of the Kafka cluster. The returned address format is: `bootstrap-...managedkafka.s.cloud.goog` or `bootstrap...managedkafka..cloud.goog` (legacy format). ## Examples: `bootstrap-nol2mecj8p94jhx2ge2rg54579a.c0aad26f.europe-west1.managedkafka.s.cloud.goog` - `bootstrap.my-cluster.us-central1.managedkafka.my-project.cloud.goog` The port number is omitted so clients can connect to their target listener (for example, `:9092` for TLS or `:9094` for mTLS). */
+  bootstrapAddress?: string | undefined;
+  /** Optional. Rebalance configuration for the Kafka cluster. */
+  rebalanceConfig?: RebalanceConfig | undefined;
+  /** Output only. Only populated when FULL view is requested. The effective capacity configuration of the cluster. */
+  effectiveCapacityConfig?: EffectiveCapacityConfig | undefined;
 }
 export interface CreateProjectsLocationsClustersRequest extends Cluster {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID to avoid duplication of requests. If a request times out or fails, retrying with the same ID allows the server to recognize the previous attempt. For at least 60 minutes, the server ignores duplicate requests bearing the same ID. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID within 60 minutes of the last request, the server checks if an original operation with the same request ID was received. If so, the server ignores the second request. The request ID must be a valid UUID. A zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the cluster, which will become the final component of the cluster's name. The ID must be 1-63 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` to comply with RFC 1035. This value is structured like: `my-cluster-id`. */
   clusterId?: string | undefined;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID to avoid duplication of requests. If a request times out or fails, retrying with the same ID allows the server to recognize the previous attempt. For at least 60 minutes, the server ignores duplicate requests bearing the same ID. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID within 60 minutes of the last request, the server checks if an original operation with the same request ID was received. If so, the server ignores the second request. The request ID must be a valid UUID. A zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The parent region in which to create the cluster. Structured like `projects/{project}/locations/{location}`. */
   parent: string;
 }
@@ -366,27 +432,29 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
 export interface CreateProjectsLocationsClustersAclsRequest extends Acl {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the acl, which will become the final component of the acl's name. The structure of `acl_id` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. `acl_id` is structured like one of the following: For acls on the cluster: `cluster` For acls on a single resource within the cluster: `topic/{resource_name}` `consumerGroup/{resource_name}` `transactionalId/{resource_name}` For acls on all resources that match a prefix: `topicPrefixed/{resource_name}` `consumerGroupPrefixed/{resource_name}` `transactionalIdPrefixed/{resource_name}` For acls on all resources of a given type (i.e. the wildcard literal "*"): `allTopics` (represents `topic/*`) `allConsumerGroups` (represents `consumerGroup/*`) `allTransactionalIds` (represents `transactionalId/*`) */
   aclId?: string | undefined;
   /** Required. The parent cluster in which to create the acl. Structured like `projects/{project}/locations/{location}/clusters/{cluster}`. */
@@ -394,35 +462,31 @@ export interface CreateProjectsLocationsClustersAclsRequest extends Acl {
 }
 /** A Kafka topic in a given cluster. */
 export interface Topic {
+  /** Optional. Configurations for the topic that are overridden from the cluster defaults. The key of the map is a Kafka topic property name, for example: `cleanup.policy`, `compression.type`. */
+  configs?: StringMap | undefined;
+  /** Required. Immutable. The number of replicas of each partition. A replication factor of 3 is recommended for high availability. */
+  replicationFactor?: number | undefined;
   /** Required. The number of partitions this topic has. The partition count can only be increased, not decreased. Please note that if partitions are increased for a topic that has a key, the partitioning logic or the ordering of the messages will be affected. */
   partitionCount?: number | undefined;
   /** Identifier. The name of the topic. The `topic` segment is used when connecting directly to the cluster. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/topics/{topic} */
   name?: string | undefined;
-  /** Required. Immutable. The number of replicas of each partition. A replication factor of 3 is recommended for high availability. */
-  replicationFactor?: number | undefined;
-  /** Optional. Configurations for the topic that are overridden from the cluster defaults. The key of the map is a Kafka topic property name, for example: `cleanup.policy`, `compression.type`. */
-  configs?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsClustersTopicsRequest extends Topic {
-  /** Required. The ID to use for the topic, which will become the final component of the topic's name. This value is structured like: `my-topic-name`. */
-  topicId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent cluster in which to create the topic. Structured like `projects/{project}/locations/{location}/clusters/{cluster}`. */
   parent: string;
+  /** Required. The ID to use for the topic, which will become the final component of the topic's name. This value is structured like: `my-topic-name`. */
+  topicId?: string | undefined;
 }
-export type ConnectClusterStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "DETACHED";
 /** The configuration of a Virtual Private Cloud (VPC) network that can access the Kafka Connect cluster. */
 export interface ConnectNetworkConfig {
-  /** Required. VPC subnet to make available to the Kafka Connect cluster. Structured like: projects/{project}/regions/{region}/subnetworks/{subnet_id} It is used to create a Private Service Connect (PSC) interface for the Kafka Connect workers. It must be located in the same region as the Kafka Connect cluster. The CIDR range of the subnet must be within the IPv4 address ranges for private networks, as specified in RFC 1918. The primary subnet CIDR range must have a minimum size of /22 (1024 addresses). */
-  primarySubnet?: string | undefined;
-  /** Optional. Additional DNS domain names from the subnet's network to be made visible to the Connect Cluster. When using MirrorMaker2, it's necessary to add the bootstrap address's dns domain name of the target cluster to make it visible to the connector. For example: my-kafka-cluster.us-central1.managedkafka.my-project.cloud.goog */
-  dnsDomainNames?: StringList | undefined;
   /** Optional. Deprecated: Managed Kafka Connect clusters can now reach any endpoint accessible from the primary subnet without the need to define additional subnets. Please see https://cloud.google.com/managed-service-for-apache-kafka/docs/connect-cluster/create-connect-cluster#worker-subnet for more information. */
   additionalSubnets?: StringList | undefined;
+  /** Optional. Additional DNS domain names from the subnet's network to be made visible to the Connect Cluster. When using MirrorMaker2, it's necessary to add the bootstrap address's dns domain name of the target cluster to make it visible to the connector. For example: my-kafka-cluster.us-central1.managedkafka.my-project.cloud.goog */
+  dnsDomainNames?: StringList | undefined;
+  /** Required. VPC subnet to make available to the Kafka Connect cluster. Structured like: projects/{project}/regions/{region}/subnetworks/{subnet_id} It is used to create a Private Service Connect (PSC) interface for the Kafka Connect workers. It must be located in the same region as the Kafka Connect cluster. The CIDR range of the subnet must be within the IPv4 address ranges for private networks, as specified in RFC 1918. The primary subnet CIDR range must have a minimum size of /22 (1024 addresses). */
+  primarySubnet?: string | undefined;
 }
 export type ConnectNetworkConfigList = Array<ConnectNetworkConfig>;
 /** The configuration of access to the Kafka Connect cluster. */
@@ -437,32 +501,40 @@ export interface ConnectGcpConfig {
   /** Required. Access configuration for the Kafka Connect cluster. */
   accessConfig?: ConnectAccessConfig | undefined;
 }
+export type ConnectClusterStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "DETACHED";
 /** An Apache Kafka Connect cluster deployed in a location. */
 export interface ConnectCluster {
   /** Output only. Reserved for future use. */
   satisfiesPzi?: boolean | undefined;
-  /** Output only. The time when the cluster was created. */
-  createTime?: string | undefined;
-  /** Output only. The current state of the Kafka Connect cluster. */
-  state?: ConnectClusterStateEnum | (string & {}) | undefined;
-  /** Identifier. The name of the Kafka Connect cluster. Structured like: projects/{project_number}/locations/{location}/connectClusters/{connect_cluster_id} */
-  name?: string | undefined;
   /** Required. Capacity configuration for the Kafka Connect cluster. */
   capacityConfig?: CapacityConfig | undefined;
-  /** Required. Immutable. The name of the Kafka cluster this Kafka Connect cluster is attached to. Structured like: projects/{project}/locations/{location}/clusters/{cluster} */
-  kafkaCluster?: string | undefined;
-  /** Optional. Labels as key value pairs. */
-  labels?: StringMap | undefined;
-  /** Output only. The time when the cluster was last updated. */
-  updateTime?: string | undefined;
   /** Output only. Reserved for future use. */
   satisfiesPzs?: boolean | undefined;
+  /** Output only. The time when the cluster was created. */
+  createTime?: string | undefined;
   /** Required. Configuration properties for a Kafka Connect cluster deployed to Google Cloud Platform. */
   gcpConfig?: ConnectGcpConfig | undefined;
+  /** Output only. The current state of the Kafka Connect cluster. */
+  state?: ConnectClusterStateEnum | (string & {}) | undefined;
+  /** Optional. Labels as key value pairs. */
+  labels?: StringMap | undefined;
   /** Optional. Reserved for future use. This field is meant for worker config overrides, but is unsupported for now. */
   config?: StringMap | undefined;
+  /** Identifier. The name of the Kafka Connect cluster. Structured like: projects/{project_number}/locations/{location}/connectClusters/{connect_cluster_id} */
+  name?: string | undefined;
+  /** Output only. The time when the cluster was last updated. */
+  updateTime?: string | undefined;
+  /** Required. Immutable. The name of the Kafka cluster this Kafka Connect cluster is attached to. Structured like: projects/{project}/locations/{location}/clusters/{cluster} */
+  kafkaCluster?: string | undefined;
 }
 export interface CreateProjectsLocationsConnectClustersRequest extends ConnectCluster {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID to avoid duplication of requests. If a request times out or fails, retrying with the same ID allows the server to recognize the previous attempt. For at least 60 minutes, the server ignores duplicate requests bearing the same ID. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID within 60 minutes of the last request, the server checks if an original operation with the same request ID was received. If so, the server ignores the second request. The request ID must be a valid UUID. A zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The ID to use for the Connect cluster, which will become the final component of the cluster's name. The ID must be 1-63 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` to comply with RFC 1035. This value is structured like: `my-cluster-id`. */
@@ -480,29 +552,31 @@ export type ConnectorStateEnum =
   | "STOPPED";
 /** Task Retry Policy is implemented on a best-effort basis. The default policy retries tasks with a minimum_backoff of 60 seconds, and a maximum_backoff of 12 hours. You can disable the policy by setting the task_retry_disabled field to true. Retry delay will be exponential based on provided minimum and maximum backoffs. https://en.wikipedia.org/wiki/Exponential_backoff. Note that the delay between consecutive task restarts may not always precisely match the configured settings. This can happen when the ConnectCluster is in rebalancing state or if the ConnectCluster is unresponsive etc. The default values for minimum and maximum backoffs are 60 seconds and 12 hours respectively. */
 export interface TaskRetryPolicy {
+  /** Optional. If true, task retry is disabled. */
+  taskRetryDisabled?: boolean | undefined;
   /** Optional. The minimum amount of time to wait before retrying a failed task. This sets a lower bound for the backoff delay. */
   minimumBackoff?: string | undefined;
   /** Optional. The maximum amount of time to wait before retrying a failed task. This sets an upper bound for the backoff delay. */
   maximumBackoff?: string | undefined;
-  /** Optional. If true, task retry is disabled. */
-  taskRetryDisabled?: boolean | undefined;
 }
 /** A Kafka Connect connector in a given ConnectCluster. */
 export interface Connector {
-  /** Optional. Connector config as keys/values. The keys of the map are connector property names, for example: `connector.class`, `tasks.max`, `key.converter`. */
-  configs?: StringMap | undefined;
   /** Output only. The current state of the connector. */
   state?: ConnectorStateEnum | (string & {}) | undefined;
   /** Identifier. The name of the connector. Structured like: projects/{project}/locations/{location}/connectClusters/{connect_cluster}/connectors/{connector} */
   name?: string | undefined;
+  /** Optional. Connector config as keys/values. The keys of the map are connector property names, for example: `connector.class`, `tasks.max`, `key.converter`. */
+  configs?: StringMap | undefined;
   /** Optional. Restarts the individual tasks of a Connector. */
   taskRestartPolicy?: TaskRetryPolicy | undefined;
 }
 export interface CreateProjectsLocationsConnectClustersConnectorsRequest extends Connector {
-  /** Required. The parent Connect cluster in which to create the connector. Structured like `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The ID to use for the connector, which will become the final component of the connector's name. The ID must be 1-63 characters long, and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` to comply with RFC 1035. This value is structured like: `my-connector-id`. */
   connectorId?: string | undefined;
+  /** Required. The parent Connect cluster in which to create the connector. Structured like `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`. */
+  parent: string;
 }
 /** SchemaRegistry is a schema registry instance. */
 export interface SchemaRegistry {
@@ -513,12 +587,14 @@ export interface SchemaRegistry {
 }
 /** Request to create a schema registry instance. */
 export interface CreateSchemaRegistryRequest {
-  /** Required. The schema registry instance to create. The name field is ignored. */
-  schemaRegistry?: SchemaRegistry | undefined;
   /** Required. The schema registry instance ID to use for this schema registry. The ID must contain only letters (a-z, A-Z), numbers (0-9), and underscores (-). The maximum length is 63 characters. The ID must not start with a number. */
   schemaRegistryId?: string | undefined;
+  /** Required. The schema registry instance to create. The name field is ignored. */
+  schemaRegistry?: SchemaRegistry | undefined;
 }
 export interface CreateProjectsLocationsSchemaRegistriesRequest extends CreateSchemaRegistryRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent whose schema registry instance is to be created. Structured like: `projects/{project}/locations/{location}` */
   parent: string;
 }
@@ -529,20 +605,22 @@ export type CreateVersionRequestSchemaTypeEnum =
   | "PROTOBUF";
 /** Request for CreateVersion. */
 export interface CreateVersionRequest {
-  /** Optional. The version to create. It is optional. If not specified, the version will be created with the max version ID of the subject increased by 1. If the version ID is specified, it will be used as the new version ID and must not be used by an existing version of the subject. */
-  version?: number | undefined;
   /** Optional. If true, the schema will be normalized before being stored. The default is false. */
   normalize?: boolean | undefined;
-  /** Optional. The type of the schema. It is optional. If not specified, the schema type will be AVRO. */
-  schemaType?: CreateVersionRequestSchemaTypeEnum | (string & {}) | undefined;
-  /** Optional. The schema ID of the schema. If not specified, the schema ID will be generated by the server. If the schema ID is specified, it must not be used by an existing schema that is different from the schema to be created. */
-  id?: number | undefined;
+  /** Optional. The version to create. It is optional. If not specified, the version will be created with the max version ID of the subject increased by 1. If the version ID is specified, it will be used as the new version ID and must not be used by an existing version of the subject. */
+  version?: number | undefined;
   /** Optional. The schema references used by the schema. */
   references?: SchemaReferenceList | undefined;
+  /** Optional. The schema ID of the schema. If not specified, the schema ID will be generated by the server. If the schema ID is specified, it must not be used by an existing schema that is different from the schema to be created. */
+  id?: number | undefined;
   /** Required. The schema payload */
   schema?: string | undefined;
+  /** Optional. The type of the schema. It is optional. If not specified, the schema type will be AVRO. */
+  schemaType?: CreateVersionRequestSchemaTypeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsSchemaRegistriesContextsSubjectsVersionsRequest extends CreateVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subject to create the version for. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
   parent: string;
 }
@@ -552,46 +630,66 @@ export interface CreateVersionResponse {
   id?: number | undefined;
 }
 export interface CreateProjectsLocationsSchemaRegistriesSubjectsVersionsRequest extends CreateVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subject to create the version for. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
   parent: string;
 }
 export interface DeleteProjectsLocationsClustersRequest {
-  /** Optional. An optional request ID to identify requests. Specify a unique request ID to avoid duplication of requests. If a request times out or fails, retrying with the same ID allows the server to recognize the previous attempt. For at least 60 minutes, the server ignores duplicate requests bearing the same ID. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID within 60 minutes of the last request, the server checks if an original operation with the same request ID was received. If so, the server ignores the second request. The request ID must be a valid UUID. A zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the cluster to delete. */
   name: string;
+  /** Optional. An optional request ID to identify requests. Specify a unique request ID to avoid duplication of requests. If a request times out or fails, retrying with the same ID allows the server to recognize the previous attempt. For at least 60 minutes, the server ignores duplicate requests bearing the same ID. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID within 60 minutes of the last request, the server checks if an original operation with the same request ID was received. If so, the server ignores the second request. The request ID must be a valid UUID. A zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsClustersAclsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the acl to delete. Structured like: `projects/{project}/locations/{location}/clusters/{cluster}/acls/{acl_id}`. The structure of `acl_id` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. See `Acl.name` for details. */
   name: string;
 }
 export interface DeleteProjectsLocationsClustersConsumerGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the consumer group to delete. `projects/{project}/locations/{location}/clusters/{cluster}/consumerGroups/{consumerGroup}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsClustersTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the topic to delete. `projects/{project}/locations/{location}/clusters/{cluster}/topics/{topic}`. */
   name: string;
 }
 export interface DeleteProjectsLocationsConnectClustersRequest {
-  /** Required. The name of the Kafka Connect cluster to delete. Structured like `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID to avoid duplication of requests. If a request times out or fails, retrying with the same ID allows the server to recognize the previous attempt. For at least 60 minutes, the server ignores duplicate requests bearing the same ID. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID within 60 minutes of the last request, the server checks if an original operation with the same request ID was received. If so, the server ignores the second request. The request ID must be a valid UUID. A zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The name of the Kafka Connect cluster to delete. Structured like `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`. */
+  name: string;
 }
 export interface DeleteProjectsLocationsConnectClustersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the connector to delete. Structured like: projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector} */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the schema registry instance to delete. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}` */
   name: string;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of subject to delete the config for. The format is * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config/{subject} */
   name: string;
 }
@@ -605,18 +703,22 @@ export type SchemaConfigCompatibilityEnum =
   | "FULL_TRANSITIVE";
 /** SchemaConfig represents configuration for a schema registry or a specific subject. */
 export interface SchemaConfig {
-  /** Optional. If true, the schema will be normalized before being stored or looked up. The default is false. If unset in a SchemaSubject-level SchemaConfig, the global value will be used. If unset in a SchemaRegistry-level SchemaConfig, reverts to the default value. */
-  normalize?: boolean | undefined;
-  /** Optional. The subject to which this subject is an alias of. Only applicable for subject config. */
-  alias?: string | undefined;
   /** Required. The compatibility type of the schema. The default value is BACKWARD. If unset in a SchemaSubject-level SchemaConfig, defaults to the global value. If unset in a SchemaRegistry-level SchemaConfig, reverts to the default value. */
   compatibility?: SchemaConfigCompatibilityEnum | undefined;
+  /** Optional. The subject to which this subject is an alias of. Only applicable for subject config. */
+  alias?: string | undefined;
+  /** Optional. If true, the schema will be normalized before being stored or looked up. The default is false. If unset in a SchemaSubject-level SchemaConfig, the global value will be used. If unset in a SchemaRegistry-level SchemaConfig, reverts to the default value. */
+  normalize?: boolean | undefined;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesContextsConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of subject to delete the config for. The format is * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config/{subject} */
   name: string;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesContextsModeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of subject to delete the mode for. The format is * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/mode/{subject} * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/mode/{subject} */
   name: string;
 }
@@ -627,43 +729,55 @@ export interface SchemaMode {
   mode?: SchemaModeModeEnum | undefined;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesContextsSubjectsRequest {
-  /** Optional. If true, the subject and all associated metadata including the schema ID will be deleted permanently. Otherwise, only the subject is soft-deleted. The default is false. Soft-deleted subjects can still be searched in ListSubjects API call with deleted=true query parameter. A soft-delete of a subject must be performed before a hard-delete. */
-  permanent?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subject to delete. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
   name: string;
+  /** Optional. If true, the subject and all associated metadata including the schema ID will be deleted permanently. Otherwise, only the subject is soft-deleted. The default is false. Soft-deleted subjects can still be searched in ListSubjects API call with deleted=true query parameter. A soft-delete of a subject must be performed before a hard-delete. */
+  permanent?: boolean | undefined;
 }
 /** Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged. */
 export interface HttpBody {
-  /** The HTTP request/response body as raw binary. */
-  data?: string | undefined;
-  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
-  extensions?: DocumentMapList | undefined;
   /** The HTTP Content-Type header value specifying the content type of the body. */
   contentType?: string | undefined;
+  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
+  extensions?: DocumentMapList | undefined;
+  /** The HTTP request/response body as raw binary. */
+  data?: string | undefined;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesContextsSubjectsVersionsRequest {
-  /** Required. The name of the subject version to delete. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, both the version and the referenced schema ID will be permanently deleted. The default is false. If false, the version will be deleted but the schema ID will be retained. Soft-deleted versions can still be searched in ListVersions API call with deleted=true query parameter. A soft-delete of a version must be performed before a hard-delete. */
   permanent?: boolean | undefined;
+  /** Required. The name of the subject version to delete. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
+  name: string;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesModeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of subject to delete the mode for. The format is * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/mode/{subject} * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/mode/{subject} */
   name: string;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesSubjectsRequest {
-  /** Required. The name of the subject to delete. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, the subject and all associated metadata including the schema ID will be deleted permanently. Otherwise, only the subject is soft-deleted. The default is false. Soft-deleted subjects can still be searched in ListSubjects API call with deleted=true query parameter. A soft-delete of a subject must be performed before a hard-delete. */
   permanent?: boolean | undefined;
+  /** Required. The name of the subject to delete. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
+  name: string;
 }
 export interface DeleteProjectsLocationsSchemaRegistriesSubjectsVersionsRequest {
-  /** Required. The name of the subject version to delete. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, both the version and the referenced schema ID will be permanently deleted. The default is false. If false, the version will be deleted but the schema ID will be retained. Soft-deleted versions can still be searched in ListVersions API call with deleted=true query parameter. A soft-delete of a version must be performed before a hard-delete. */
   permanent?: boolean | undefined;
+  /** Required. The name of the subject version to delete. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
+  name: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
@@ -685,16 +799,22 @@ export type GetProjectsLocationsClustersViewEnum =
   | "CLUSTER_VIEW_BASIC"
   | "CLUSTER_VIEW_FULL";
 export interface GetProjectsLocationsClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the cluster whose configuration to return. */
   name: string;
   /** Optional. Specifies the view of the Cluster resource to be returned. Defaults to CLUSTER_VIEW_BASIC. See the ClusterView enum for possible values. */
   view?: GetProjectsLocationsClustersViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsClustersAclsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the acl to return. Structured like: `projects/{project}/locations/{location}/clusters/{cluster}/acls/{acl_id}`. The structure of `acl_id` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. See `Acl.name` for details. */
   name: string;
 }
 export interface GetProjectsLocationsClustersConsumerGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the consumer group whose configuration to return. `projects/{project}/locations/{location}/clusters/{cluster}/consumerGroups/{consumerGroup}`. */
   name: string;
 }
@@ -714,38 +834,52 @@ export interface ConsumerTopicMetadata {
 export type ConsumerTopicMetadataMap = { [key: string]: ConsumerTopicMetadata | undefined };
 /** A Kafka consumer group in a given cluster. */
 export interface ConsumerGroup {
-  /** Identifier. The name of the consumer group. The `consumer_group` segment is used when connecting directly to the cluster. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/consumerGroups/{consumer_group} */
-  name?: string | undefined;
   /** Optional. Metadata for this consumer group for all topics it has metadata for. The key of the map is a topic name, structured like: projects/{project}/locations/{location}/clusters/{cluster}/topics/{topic} */
   topics?: ConsumerTopicMetadataMap | undefined;
+  /** Identifier. The name of the consumer group. The `consumer_group` segment is used when connecting directly to the cluster. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/consumerGroups/{consumer_group} */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsClustersTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the topic whose configuration to return. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/topics/{topic}. */
   name: string;
 }
 export interface GetProjectsLocationsConnectClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the Kafka Connect cluster whose configuration to return. Structured like `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`. */
   name: string;
 }
 export interface GetProjectsLocationsConnectClustersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the connector whose configuration to return. Structured like: projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector} */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsSchemaRegistriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the schema registry instance to return. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}` */
   name: string;
 }
 export interface GetProjectsLocationsSchemaRegistriesConfigRequest {
-  /** Required. The resource name to get the config for. It can be either of following: * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config: Get config at global level. * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config/{subject}: Get config for a specific subject. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, the config will fall back to the config at the global level if no subject level config is found. */
   defaultToGlobal?: boolean | undefined;
+  /** Required. The resource name to get the config for. It can be either of following: * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config: Get config at global level. * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config/{subject}: Get config for a specific subject. */
+  name: string;
 }
 export interface GetProjectsLocationsSchemaRegistriesContextsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the context to return. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}` */
   name: string;
 }
@@ -757,16 +891,22 @@ export interface Context {
   subjects?: StringList | undefined;
 }
 export interface GetProjectsLocationsSchemaRegistriesContextsConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name to get the config for. It can be either of following: * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config: Get config at global level. * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config/{subject}: Get config for a specific subject. */
   name: string;
   /** Optional. If true, the config will fall back to the config at the global level if no subject level config is found. */
   defaultToGlobal?: boolean | undefined;
 }
 export interface GetProjectsLocationsSchemaRegistriesContextsModeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the mode. The format is * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/mode/{subject}: mode for a schema registry, or * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/mode/{subject}: mode for a specific subject in a specific context */
   name: string;
 }
 export interface GetProjectsLocationsSchemaRegistriesContextsSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the schema to return. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` */
   name: string;
   /** Optional. Used to limit the search for the schema ID to a specific subject, otherwise the schema ID will be searched for in all subjects in the given specified context. */
@@ -781,122 +921,144 @@ export type Managedkafka_SchemaSchemaTypeEnum =
 export interface Managedkafka_Schema {
   /** Optional. The schema type of the schema. */
   schemaType?: Managedkafka_SchemaSchemaTypeEnum | undefined;
-  /** The schema payload. */
-  schema?: string | undefined;
   /** Optional. The schema references used by the schema. */
   references?: SchemaReferenceList | undefined;
+  /** The schema payload. */
+  schema?: string | undefined;
 }
 export interface GetProjectsLocationsSchemaRegistriesContextsSubjectsVersionsRequest {
-  /** Required. The name of the subject to return versions. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, no matter if the subject/version is soft-deleted or not, it returns the version details. If false, it returns NOT_FOUND error if the subject/version is soft-deleted. The default is false. */
   deleted?: boolean | undefined;
+  /** Required. The name of the subject to return versions. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
+  name: string;
 }
 export type SchemaVersionSchemaTypeEnum = "SCHEMA_TYPE_UNSPECIFIED" | "AVRO" | "JSON" | "PROTOBUF";
 /** Version of a schema. */
 export interface SchemaVersion {
   /** Required. The schema payload. */
   schema?: string | undefined;
-  /** Optional. The schema type of the schema. */
-  schemaType?: SchemaVersionSchemaTypeEnum | undefined;
-  /** Required. The schema ID. */
-  id?: number | undefined;
   /** Optional. The schema references used by the schema. */
   references?: SchemaReferenceList | undefined;
   /** Required. The subject of the version. */
   subject?: string | undefined;
+  /** Optional. The schema type of the schema. */
+  schemaType?: SchemaVersionSchemaTypeEnum | undefined;
   /** Required. The version ID */
   version?: number | undefined;
+  /** Required. The schema ID. */
+  id?: number | undefined;
 }
 export interface GetProjectsLocationsSchemaRegistriesModeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the mode. The format is * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/mode/{subject}: mode for a schema registry, or * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/mode/{subject}: mode for a specific subject in a specific context */
   name: string;
 }
 export interface GetProjectsLocationsSchemaRegistriesSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the schema to return. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` */
   name: string;
   /** Optional. Used to limit the search for the schema ID to a specific subject, otherwise the schema ID will be searched for in all subjects in the given specified context. */
   subject?: string | undefined;
 }
 export interface GetProjectsLocationsSchemaRegistriesSubjectsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, no matter if the subject/version is soft-deleted or not, it returns the version details. If false, it returns NOT_FOUND error if the subject/version is soft-deleted. The default is false. */
   deleted?: boolean | undefined;
   /** Required. The name of the subject to return versions. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
   name: string;
 }
 export interface GetSchemaProjectsLocationsSchemaRegistriesContextsSchemasRequest {
-  /** Required. The name of the schema to return. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Used to limit the search for the schema ID to a specific subject, otherwise the schema ID will be searched for in all subjects in the given specified context. */
   subject?: string | undefined;
+  /** Required. The name of the schema to return. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` */
+  name: string;
 }
 export interface GetSchemaProjectsLocationsSchemaRegistriesContextsSubjectsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subject to return versions. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
   name: string;
   /** Optional. If true, no matter if the subject/version is soft-deleted or not, it returns the version details. If false, it returns NOT_FOUND error if the subject/version is soft-deleted. The default is false. */
   deleted?: boolean | undefined;
 }
 export interface GetSchemaProjectsLocationsSchemaRegistriesSchemasRequest {
-  /** Optional. Used to limit the search for the schema ID to a specific subject, otherwise the schema ID will be searched for in all subjects in the given specified context. */
-  subject?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the schema to return. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` */
   name: string;
+  /** Optional. Used to limit the search for the schema ID to a specific subject, otherwise the schema ID will be searched for in all subjects in the given specified context. */
+  subject?: string | undefined;
 }
 export interface GetSchemaProjectsLocationsSchemaRegistriesSubjectsVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subject to return versions. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
   name: string;
   /** Optional. If true, no matter if the subject/version is soft-deleted or not, it returns the version details. If false, it returns NOT_FOUND error if the subject/version is soft-deleted. The default is false. */
   deleted?: boolean | undefined;
 }
 export interface ListProjectsLocationsRequest {
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsClustersRequest {
-  /** Optional. The maximum number of clusters to return. The service may return fewer than this value. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Optional. Filter expression for the result. */
-  filter?: string | undefined;
-  /** Optional. Order by fields for the result. */
-  orderBy?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListClusters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListClusters` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent location whose clusters are to be listed. Structured like `projects/{project}/locations/{location}`. */
   parent: string;
+  /** Optional. The maximum number of clusters to return. The service may return fewer than this value. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** Optional. Order by fields for the result. */
+  orderBy?: string | undefined;
+  /** Optional. Filter expression for the result. */
+  filter?: string | undefined;
 }
 export type ClusterList = Array<Cluster>;
 /** Response for ListClusters. */
 export interface ListClustersResponse {
   /** A token that can be sent as `page_token` to retrieve the next page of results. If this field is omitted, there are no more results. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The list of Clusters in the requested parent. */
   clusters?: ClusterList | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsClustersAclsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListAcls` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAcls` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. The parent cluster whose acls are to be listed. Structured like `projects/{project}/locations/{location}/clusters/{cluster}`. */
-  parent: string;
   /** Optional. The maximum number of acls to return. The service may return fewer than this value. If unset or zero, all acls for the parent is returned. */
   pageSize?: number | undefined;
+  /** Required. The parent cluster whose acls are to be listed. Structured like `projects/{project}/locations/{location}/clusters/{cluster}`. */
+  parent: string;
 }
 export type AclList = Array<Acl>;
 /** Response for ListAcls. */
@@ -911,16 +1073,18 @@ export type ListProjectsLocationsClustersConsumerGroupsViewEnum =
   | "CONSUMER_GROUP_VIEW_BASIC"
   | "CONSUMER_GROUP_VIEW_FULL";
 export interface ListProjectsLocationsClustersConsumerGroupsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filter expression for the result. Only supports filtering by topic name as a key in the `topics` map. */
   filter?: string | undefined;
   /** Optional. The maximum number of consumer groups to return. The service may return fewer than this value. If unset or zero, all consumer groups for the parent is returned. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListConsumerGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConsumerGroups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Optional. Specifies the view (BASIC or FULL) of the ConsumerGroup resource to be returned in the response. Defaults to FULL view. */
   view?: ListProjectsLocationsClustersConsumerGroupsViewEnum | (string & {}) | undefined;
   /** Required. The parent cluster whose consumer groups are to be listed. Structured like `projects/{project}/locations/{location}/clusters/{cluster}`. */
   parent: string;
-  /** Optional. A page token, received from a previous `ListConsumerGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConsumerGroups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type ConsumerGroupList = Array<ConsumerGroup>;
 /** Response for ListConsumerGroups. */
@@ -931,6 +1095,8 @@ export interface ListConsumerGroupsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsClustersTopicsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent cluster whose topics are to be listed. Structured like `projects/{project}/locations/{location}/clusters/{cluster}`. */
   parent: string;
   /** Optional. A page token, received from a previous `ListTopics` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTopics` must match the call that provided the page token. */
@@ -947,34 +1113,38 @@ export interface ListTopicsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConnectClustersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. A page token, received from a previous `ListConnectClusters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConnectClusters` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent project/location whose Connect clusters are to be listed. Structured like `projects/{project}/locations/{location}`. */
+  parent: string;
+  /** Optional. The maximum number of Connect clusters to return. The service may return fewer than this value. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
   /** Optional. Filter expression for the result. */
   filter?: string | undefined;
   /** Optional. Order by fields for the result. */
   orderBy?: string | undefined;
-  /** Optional. The maximum number of Connect clusters to return. The service may return fewer than this value. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** Required. The parent project/location whose Connect clusters are to be listed. Structured like `projects/{project}/locations/{location}`. */
-  parent: string;
-  /** Optional. A page token, received from a previous `ListConnectClusters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConnectClusters` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type ConnectClusterList = Array<ConnectCluster>;
 /** Response for ListConnectClusters. */
 export interface ListConnectClustersResponse {
   /** The list of Connect clusters in the requested parent. */
   connectClusters?: ConnectClusterList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** A token that can be sent as `page_token` to retrieve the next page of results. If this field is omitted, there are no more results. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsConnectClustersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent Connect cluster whose connectors are to be listed. Structured like `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`. */
   parent: string;
-  /** Optional. The maximum number of connectors to return. The service may return fewer than this value. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListConnectors` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListConnectors` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Optional. The maximum number of connectors to return. The service may return fewer than this value. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
 }
 export type ConnectorList = Array<Connector>;
 /** Response for ListConnectors. */
@@ -985,24 +1155,26 @@ export interface ListConnectorsResponse {
   connectors?: ConnectorList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
 }
@@ -1011,10 +1183,12 @@ export type ListProjectsLocationsSchemaRegistriesViewEnum =
   | "SCHEMA_REGISTRY_VIEW_BASIC"
   | "SCHEMA_REGISTRY_VIEW_FULL";
 export interface ListProjectsLocationsSchemaRegistriesRequest {
-  /** Optional. Specifies the view to return for the schema registry instances. If not specified, the default view is SCHEMA_REGISTRY_VIEW_BASIC. */
-  view?: ListProjectsLocationsSchemaRegistriesViewEnum | (string & {}) | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent whose schema registry instances are to be listed. Structured like: `projects/{project}/locations/{location}` */
   parent: string;
+  /** Optional. Specifies the view to return for the schema registry instances. If not specified, the default view is SCHEMA_REGISTRY_VIEW_BASIC. */
+  view?: ListProjectsLocationsSchemaRegistriesViewEnum | (string & {}) | undefined;
 }
 export type SchemaRegistryList = Array<SchemaRegistry>;
 /** Request for ListSchemaRegistries. */
@@ -1023,22 +1197,30 @@ export interface ListSchemaRegistriesResponse {
   schemaRegistries?: SchemaRegistryList | undefined;
 }
 export interface ListProjectsLocationsSchemaRegistriesContextsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent of the contexts. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}` */
   parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesContextsSchemasSubjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, the response will include soft-deleted subjects. The default is false. */
   deleted?: boolean | undefined;
-  /** Required. The schema resource whose associated subjects are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/schemas/ids/{schema}` */
-  parent: string;
   /** Optional. The subject to filter the subjects by. */
   subject?: string | undefined;
+  /** Required. The schema resource whose associated subjects are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/schemas/ids/{schema}` */
+  parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesContextsSchemasTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent schema registry whose schema types are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}` */
   parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesContextsSchemasVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The subject to filter the subjects by. */
   subject?: string | undefined;
   /** Required. The schema whose schema versions are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/schemas/ids/{schema}` */
@@ -1047,58 +1229,76 @@ export interface ListProjectsLocationsSchemaRegistriesContextsSchemasVersionsReq
   deleted?: boolean | undefined;
 }
 export interface ListProjectsLocationsSchemaRegistriesContextsSubjectsRequest {
-  /** Optional. If true, the response will include soft-deleted subjects. The default is false. */
-  deleted?: boolean | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent schema registry/context whose subjects are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}` */
   parent: string;
+  /** Optional. If true, the response will include soft-deleted subjects. The default is false. */
+  deleted?: boolean | undefined;
   /** Optional. The context to filter the subjects by, in the format of `:.{context}:`. If unset, all subjects in the registry are returned. Set to empty string or add as '?subjectPrefix=' at the end of this request to list subjects in the default context. */
   subjectPrefix?: string | undefined;
 }
 export interface ListProjectsLocationsSchemaRegistriesContextsSubjectsVersionsRequest {
-  /** Required. The subject whose versions are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, the response will include soft-deleted versions of an active or soft-deleted subject. The default is false. */
   deleted?: boolean | undefined;
+  /** Required. The subject whose versions are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
+  parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesContextsSubjectsVersionsReferencedbyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The version to list referenced by. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
   parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesSchemasSubjectsRequest {
-  /** Required. The schema resource whose associated subjects are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/schemas/ids/{schema}` */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The subject to filter the subjects by. */
   subject?: string | undefined;
   /** Optional. If true, the response will include soft-deleted subjects. The default is false. */
   deleted?: boolean | undefined;
+  /** Required. The schema resource whose associated subjects are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/schemas/ids/{schema}` */
+  parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesSchemasTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent schema registry whose schema types are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}` */
   parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesSchemasVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The schema whose schema versions are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/schemas/ids/{schema}` */
+  parent: string;
   /** Optional. The subject to filter the subjects by. */
   subject?: string | undefined;
   /** Optional. If true, the response will include soft-deleted versions of the schema, even if the subject is soft-deleted. The default is false. */
   deleted?: boolean | undefined;
-  /** Required. The schema whose schema versions are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/schemas/ids/{schema}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/schemas/ids/{schema}` */
-  parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesSubjectsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The parent schema registry/context whose subjects are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}` */
+  parent: string;
   /** Optional. The context to filter the subjects by, in the format of `:.{context}:`. If unset, all subjects in the registry are returned. Set to empty string or add as '?subjectPrefix=' at the end of this request to list subjects in the default context. */
   subjectPrefix?: string | undefined;
   /** Optional. If true, the response will include soft-deleted subjects. The default is false. */
   deleted?: boolean | undefined;
-  /** Required. The parent schema registry/context whose subjects are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}` */
-  parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesSubjectsVersionsRequest {
-  /** Required. The subject whose versions are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. If true, the response will include soft-deleted versions of an active or soft-deleted subject. The default is false. */
   deleted?: boolean | undefined;
+  /** Required. The subject whose versions are to be listed. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
+  parent: string;
 }
 export interface ListProjectsLocationsSchemaRegistriesSubjectsVersionsReferencedbyRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The version to list referenced by. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}/versions/{version}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}/versions/{version}` */
   parent: string;
 }
@@ -1109,34 +1309,42 @@ export type LookupVersionRequestSchemaTypeEnum =
   | "PROTOBUF";
 /** Request for LookupVersion. */
 export interface LookupVersionRequest {
-  /** Optional. The schema references used by the schema. */
-  references?: SchemaReferenceList | undefined;
-  /** Optional. If true, the schema will be normalized before being looked up. The default is false. */
-  normalize?: boolean | undefined;
-  /** Optional. If true, soft-deleted versions will be included in lookup, no matter if the subject is active or soft-deleted. If false, soft-deleted versions will be excluded. The default is false. */
-  deleted?: boolean | undefined;
   /** Required. The schema payload */
   schema?: string | undefined;
+  /** Optional. If true, the schema will be normalized before being looked up. The default is false. */
+  normalize?: boolean | undefined;
+  /** Optional. The schema references used by the schema. */
+  references?: SchemaReferenceList | undefined;
   /** Optional. The schema type of the schema. */
   schemaType?: LookupVersionRequestSchemaTypeEnum | (string & {}) | undefined;
+  /** Optional. If true, soft-deleted versions will be included in lookup, no matter if the subject is active or soft-deleted. If false, soft-deleted versions will be excluded. The default is false. */
+  deleted?: boolean | undefined;
 }
 export interface LookupVersionProjectsLocationsSchemaRegistriesContextsSubjectsRequest extends LookupVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subject to lookup the schema in. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
   parent: string;
 }
 export interface LookupVersionProjectsLocationsSchemaRegistriesSubjectsRequest extends LookupVersionRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The subject to lookup the schema in. Structured like: `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/subjects/{subject}` or `projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/subjects/{subject}` */
   parent: string;
 }
 export interface PatchProjectsLocationsClustersRequest extends Omit<Cluster, "name"> {
-  /** Identifier. The name of the cluster. Structured like: projects/{project_number}/locations/{location}/clusters/{cluster_id} */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID to avoid duplication of requests. If a request times out or fails, retrying with the same ID allows the server to recognize the previous attempt. For at least 60 minutes, the server ignores duplicate requests bearing the same ID. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID within 60 minutes of the last request, the server checks if an original operation with the same request ID was received. If so, the server ignores the second request. The request ID must be a valid UUID. A zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Identifier. The name of the cluster. Structured like: projects/{project_number}/locations/{location}/clusters/{cluster_id} */
+  name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the cluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The mask is required and a value of * will update all fields. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsClustersAclsRequest extends Omit<Acl, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Acl resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. */
   updateMask?: string | undefined;
   /** Identifier. The name for the acl. Represents a single Resource Pattern. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/acls/{acl_id} The structure of `acl_id` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. `acl_id` is structured like one of the following: For acls on the cluster: `cluster` For acls on a single resource within the cluster: `topic/{resource_name}` `consumerGroup/{resource_name}` `transactionalId/{resource_name}` For acls on all resources that match a prefix: `topicPrefixed/{resource_name}` `consumerGroupPrefixed/{resource_name}` `transactionalIdPrefixed/{resource_name}` For acls on all resources of a given type (i.e. the wildcard literal "*"): `allTopics` (represents `topic/*`) `allConsumerGroups` (represents `consumerGroup/*`) `allTransactionalIds` (represents `transactionalId/*`) */
@@ -1146,37 +1354,47 @@ export interface PatchProjectsLocationsClustersConsumerGroupsRequest extends Omi
   ConsumerGroup,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The name of the consumer group. The `consumer_group` segment is used when connecting directly to the cluster. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/consumerGroups/{consumer_group} */
   name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the ConsumerGroup resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The mask is required and a value of * will update all fields. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsClustersTopicsRequest extends Omit<Topic, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. The name of the topic. The `topic` segment is used when connecting directly to the cluster. Structured like: projects/{project}/locations/{location}/clusters/{cluster}/topics/{topic} */
   name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the Topic resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The mask is required and a value of * will update all fields. */
   updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsConnectClustersRequest extends Omit<ConnectCluster, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. Field mask is used to specify the fields to be overwritten in the cluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The mask is required and a value of * will update all fields. */
+  updateMask?: string | undefined;
   /** Identifier. The name of the Kafka Connect cluster. Structured like: projects/{project_number}/locations/{location}/connectClusters/{connect_cluster_id} */
   name: string;
   /** Optional. An optional request ID to identify requests. Specify a unique request ID to avoid duplication of requests. If a request times out or fails, retrying with the same ID allows the server to recognize the previous attempt. For at least 60 minutes, the server ignores duplicate requests bearing the same ID. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID within 60 minutes of the last request, the server checks if an original operation with the same request ID was received. If so, the server ignores the second request. The request ID must be a valid UUID. A zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the cluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The mask is required and a value of * will update all fields. */
-  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsConnectClustersConnectorsRequest extends Omit<
   Connector,
   "name"
 > {
-  /** Identifier. The name of the connector. Structured like: projects/{project}/locations/{location}/connectClusters/{connect_cluster}/connectors/{connector} */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the cluster resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The mask is required and a value of * will update all fields. */
   updateMask?: string | undefined;
+  /** Identifier. The name of the connector. Structured like: projects/{project}/locations/{location}/connectClusters/{connect_cluster}/connectors/{connector} */
+  name: string;
 }
 /** Request for PauseConnector. */
 export type PauseConnectorRequest = CancelOperationRequest;
 export interface PauseProjectsLocationsConnectClustersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the connector to pause. Structured like: projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector} */
   name: string;
   /** Request body */
@@ -1185,6 +1403,8 @@ export interface PauseProjectsLocationsConnectClustersConnectorsRequest {
 /** Response for PauseConnector. */
 export interface PauseConnectorResponse {}
 export interface RemoveAclEntryProjectsLocationsClustersAclsRequest extends AclEntry {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the acl to remove the acl entry from. Structured like: `projects/{project}/locations/{location}/clusters/{cluster}/acls/{acl_id}`. The structure of `acl_id` defines the Resource Pattern (resource_type, resource_name, pattern_type) of the acl. See `Acl.name` for details. */
   acl: string;
 }
@@ -1198,6 +1418,8 @@ export interface RemoveAclEntryResponse {
 /** Request for RestartConnector. */
 export type RestartConnectorRequest = CancelOperationRequest;
 export interface RestartProjectsLocationsConnectClustersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the connector to restart. Structured like: projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector} */
   name: string;
   /** Request body */
@@ -1208,6 +1430,8 @@ export interface RestartConnectorResponse {}
 /** Request for ResumeConnector. */
 export type ResumeConnectorRequest = CancelOperationRequest;
 export interface ResumeProjectsLocationsConnectClustersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the connector to pause. Structured like: projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector} */
   name: string;
   /** Request body */
@@ -1218,6 +1442,8 @@ export interface ResumeConnectorResponse {}
 /** Request for StopConnector. */
 export type StopConnectorRequest = CancelOperationRequest;
 export interface StopProjectsLocationsConnectClustersConnectorsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the connector to stop. Structured like: projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector} */
   name: string;
   /** Request body */
@@ -1241,10 +1467,14 @@ export interface UpdateSchemaConfigRequest {
   normalize?: boolean | undefined;
 }
 export interface UpdateProjectsLocationsSchemaRegistriesConfigRequest extends UpdateSchemaConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name to update the config for. It can be either of following: * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config: Update config at global level. * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config/{subject}: Update config for a specific subject. */
   name: string;
 }
 export interface UpdateProjectsLocationsSchemaRegistriesContextsConfigRequest extends UpdateSchemaConfigRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name to update the config for. It can be either of following: * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config: Update config at global level. * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/config/{subject}: Update config for a specific subject. */
   name: string;
 }
@@ -1255,10 +1485,14 @@ export interface UpdateSchemaModeRequest {
   mode?: UpdateSchemaModeRequestModeEnum | (string & {}) | undefined;
 }
 export interface UpdateProjectsLocationsSchemaRegistriesContextsModeRequest extends UpdateSchemaModeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the mode. The format is * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/mode/{subject}: mode for a schema registry, or * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/mode/{subject}: mode for a specific subject in a specific context */
   name: string;
 }
 export interface UpdateProjectsLocationsSchemaRegistriesModeRequest extends UpdateSchemaModeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name of the mode. The format is * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/mode/{subject}: mode for a schema registry, or * projects/{project}/locations/{location}/schemaRegistries/{schema_registry}/contexts/{context}/mode/{subject}: mode for a specific subject in a specific context */
   name: string;
 }
@@ -3514,6 +3748,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(1664, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3536,8 +3771,9 @@ function __c1(j: number): any {
         S.Extend(
           __S(143, __c8, 15),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             clusterId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3573,19 +3809,19 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(64, __c4, 0)),
-          message: S.optional(S.String),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
+          details: S.optional(__S(64, __c4, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(80, __c5, 0)),
-          metadata: S.optional(__S(48, __c3, 0)),
-          done: S.optional(S.Boolean),
-          response: S.optional(__S(48, __c3, 0)),
           name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          error: S.optional(__S(80, __c5, 0)),
+          response: S.optional(__S(48, __c3, 0)),
+          metadata: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -3595,8 +3831,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memoryBytes: S.optional(S.String),
           vcpuCount: S.optional(S.String),
+          memoryBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "CapacityConfig" });
   }
@@ -3616,54 +3852,54 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          discoveryDnsRecords: S.optional(__S(1680, __c105, 0)),
+          externalIpAddresses: S.optional(__S(1680, __c105, 0)),
+        }),
+      ).annotate({ identifier: "PublicClusterDetails" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nodeId: S.optional(S.String),
+          brokerIndex: S.optional(S.String),
+          rack: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BrokerDetails" });
+    case 2:
+      return S.Array(__S(129, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          diskSizeGib: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BrokerCapacityConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           subnet: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkConfig" });
-    case 1:
-      return S.Array(__S(128, __c8, 0));
-    case 2:
+    case 5:
+      return S.Array(__S(132, __c8, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           allowedSourceIpRanges: S.optional(__S(1680, __c105, 0)),
         }),
       ).annotate({ identifier: "PublicClusterConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          networkConfigs: S.optional(__S(129, __c8, 1)),
-          publicClusterConfig: S.optional(__S(130, __c8, 2)),
-        }),
-      ).annotate({ identifier: "AccessConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          accessConfig: S.optional(__S(131, __c8, 3)),
-          kmsKey: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GcpConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          brokerDiskSizeGib: S.optional(S.String),
-          brokerCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EffectiveCapacityConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          allowBrokerDownscaleOnClusterUpscale: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdateOptions" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          rack: S.optional(S.String),
-          nodeId: S.optional(S.String),
-          brokerIndex: S.optional(S.String),
+          networkConfigs: S.optional(__S(133, __c8, 5)),
+          publicClusterConfig: S.optional(__S(134, __c8, 6)),
         }),
-      ).annotate({ identifier: "BrokerDetails" });
+      ).annotate({ identifier: "AccessConfig" });
     case 8:
-      return S.Array(__S(135, __c8, 7));
+      return S.suspend(() =>
+        S.Struct({
+          accessConfig: S.optional(__S(135, __c8, 7)),
+          kmsKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GcpConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -3688,37 +3924,37 @@ function __c8(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          diskSizeGib: S.optional(S.String),
+          allowBrokerDownscaleOnClusterUpscale: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "BrokerCapacityConfig" });
+      ).annotate({ identifier: "UpdateOptions" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          discoveryDnsRecords: S.optional(__S(1680, __c105, 0)),
-          externalIpAddresses: S.optional(__S(1680, __c105, 0)),
+          brokerDiskSizeGib: S.optional(S.String),
+          brokerCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PublicClusterDetails" });
+      ).annotate({ identifier: "EffectiveCapacityConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          gcpConfig: S.optional(__S(132, __c8, 4)),
-          state: S.optional(S.String),
-          effectiveCapacityConfig: S.optional(__S(133, __c8, 5)),
-          bootstrapAddress: S.optional(S.String),
-          updateOptions: S.optional(__S(134, __c8, 6)),
-          brokerDetails: S.optional(__S(136, __c8, 8)),
-          updateTime: S.optional(S.String),
-          labels: S.optional(__S(32, __c2, 0)),
-          tlsConfig: S.optional(__S(140, __c8, 12)),
-          capacityConfig: S.optional(__S(96, __c6, 0)),
           createTime: S.optional(S.String),
+          publicClusterDetails: S.optional(__S(128, __c8, 0)),
           satisfiesPzs: S.optional(S.Boolean),
-          brokerCapacityConfig: S.optional(__S(141, __c8, 13)),
-          satisfiesPzi: S.optional(S.Boolean),
-          kafkaVersion: S.optional(S.String),
+          capacityConfig: S.optional(__S(96, __c6, 0)),
           name: S.optional(S.String),
+          brokerDetails: S.optional(__S(130, __c8, 2)),
+          brokerCapacityConfig: S.optional(__S(131, __c8, 3)),
+          updateTime: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
+          state: S.optional(S.String),
+          labels: S.optional(__S(32, __c2, 0)),
+          gcpConfig: S.optional(__S(136, __c8, 8)),
+          tlsConfig: S.optional(__S(140, __c8, 12)),
+          updateOptions: S.optional(__S(141, __c8, 13)),
+          kafkaVersion: S.optional(S.String),
+          bootstrapAddress: S.optional(S.String),
           rebalanceConfig: S.optional(__S(112, __c7, 0)),
-          publicClusterDetails: S.optional(__S(142, __c8, 14)),
+          effectiveCapacityConfig: S.optional(__S(142, __c8, 14)),
         }),
       ).annotate({ identifier: "Cluster" });
   }
@@ -3730,6 +3966,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(1266, __c79, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             aclId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -3750,8 +3987,9 @@ function __c10(j: number): any {
         S.Extend(
           __S(176, __c11, 0),
           S.Struct({
-            topicId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            topicId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3768,10 +4006,10 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          configs: S.optional(__S(32, __c2, 0)),
+          replicationFactor: S.optional(S.Number),
           partitionCount: S.optional(S.Number),
           name: S.optional(S.String),
-          replicationFactor: S.optional(S.Number),
-          configs: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "Topic" });
   }
@@ -3783,6 +4021,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(212, __c13, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             connectClusterId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -3802,9 +4041,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primarySubnet: S.optional(S.String),
-          dnsDomainNames: S.optional(__S(1680, __c105, 0)),
           additionalSubnets: S.optional(__S(1680, __c105, 0)),
+          dnsDomainNames: S.optional(__S(1680, __c105, 0)),
+          primarySubnet: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectNetworkConfig" });
     case 1:
@@ -3826,16 +4065,16 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           satisfiesPzi: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
           capacityConfig: S.optional(__S(96, __c6, 0)),
-          kafkaCluster: S.optional(S.String),
-          labels: S.optional(__S(32, __c2, 0)),
-          updateTime: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
+          createTime: S.optional(S.String),
           gcpConfig: S.optional(__S(211, __c13, 3)),
+          state: S.optional(S.String),
+          labels: S.optional(__S(32, __c2, 0)),
           config: S.optional(__S(32, __c2, 0)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          kafkaCluster: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectCluster" });
   }
@@ -3847,8 +4086,9 @@ function __c14(j: number): any {
         S.Extend(
           __S(241, __c15, 1),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             connectorId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3865,17 +4105,17 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          taskRetryDisabled: S.optional(S.Boolean),
           minimumBackoff: S.optional(S.String),
           maximumBackoff: S.optional(S.String),
-          taskRetryDisabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TaskRetryPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configs: S.optional(__S(32, __c2, 0)),
           state: S.optional(S.String),
           name: S.optional(S.String),
+          configs: S.optional(__S(32, __c2, 0)),
           taskRestartPolicy: S.optional(__S(240, __c15, 0)),
         }),
       ).annotate({ identifier: "Connector" });
@@ -3886,8 +4126,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          schemaRegistry: S.optional(__S(272, __c17, 0)),
           schemaRegistryId: S.optional(S.String),
+          schemaRegistry: S.optional(__S(272, __c17, 0)),
         }),
       ).annotate({ identifier: "CreateSchemaRegistryRequest" });
     case 1:
@@ -3895,6 +4135,7 @@ function __c16(j: number): any {
         S.Extend(
           __S(256, __c16, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3925,6 +4166,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(304, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3944,12 +4186,12 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
           normalize: S.optional(S.Boolean),
-          schemaType: S.optional(S.String),
-          id: S.optional(S.Number),
+          version: S.optional(S.Number),
           references: S.optional(__S(1697, __c106, 1)),
+          id: S.optional(S.Number),
           schema: S.optional(S.String),
+          schemaType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateVersionRequest" });
     case 1:
@@ -3967,6 +4209,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(304, __c19, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3984,8 +4227,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4001,6 +4245,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4017,6 +4262,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4033,6 +4279,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4049,8 +4296,9 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4066,6 +4314,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4082,6 +4331,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4098,6 +4348,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4114,6 +4365,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4130,9 +4382,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          normalize: S.optional(S.Boolean),
-          alias: S.optional(S.String),
           compatibility: S.optional(S.String),
+          alias: S.optional(S.String),
+          normalize: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SchemaConfig" });
   }
@@ -4142,6 +4394,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4158,6 +4411,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4174,8 +4428,9 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permanent: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          permanent: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4191,9 +4446,9 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.String),
-          extensions: S.optional(__S(64, __c4, 0)),
           contentType: S.optional(S.String),
+          extensions: S.optional(__S(64, __c4, 0)),
+          data: S.optional(S.String),
         }),
       ).annotate({ identifier: "HttpBody" });
   }
@@ -4203,8 +4458,9 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           permanent: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4222,6 +4478,7 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4238,8 +4495,9 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           permanent: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4255,8 +4513,9 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           permanent: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -4272,6 +4531,7 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4302,6 +4562,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4319,6 +4580,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4335,6 +4597,7 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4368,8 +4631,8 @@ function __c44(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           topics: S.optional(__S(707, __c44, 3)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsumerGroup" });
   }
@@ -4379,6 +4642,7 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4395,6 +4659,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4411,6 +4676,7 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4427,6 +4693,7 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4443,6 +4710,7 @@ function __c49(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4459,8 +4727,9 @@ function __c50(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           defaultToGlobal: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4476,6 +4745,7 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4499,6 +4769,7 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           defaultToGlobal: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -4516,6 +4787,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4532,6 +4804,7 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           subject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4550,8 +4823,8 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           schemaType: S.optional(S.String),
-          schema: S.optional(S.String),
           references: S.optional(__S(1697, __c106, 1)),
+          schema: S.optional(S.String),
         }),
       ).annotate({ identifier: "Managedkafka_Schema" });
   }
@@ -4561,8 +4834,9 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4581,11 +4855,11 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           schema: S.optional(S.String),
-          schemaType: S.optional(S.String),
-          id: S.optional(S.Number),
           references: S.optional(__S(1697, __c106, 1)),
           subject: S.optional(S.String),
+          schemaType: S.optional(S.String),
           version: S.optional(S.Number),
+          id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SchemaVersion" });
   }
@@ -4595,6 +4869,7 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4611,6 +4886,7 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           subject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4628,6 +4904,7 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -4645,8 +4922,9 @@ function __c61(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           subject: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4664,6 +4942,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -4683,8 +4962,9 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subject: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          subject: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4700,6 +4980,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -4719,10 +5000,11 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(1680, __c105, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4737,8 +5019,8 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(1041, __c65, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(1041, __c65, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -4748,11 +5030,12 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4767,8 +5050,8 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1680, __c105, 0)),
           clusters: S.optional(__S(1057, __c66, 1)),
+          unreachable: S.optional(__S(1680, __c105, 0)),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -4778,9 +5061,10 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4805,11 +5089,12 @@ function __c68(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4834,6 +5119,7 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -4861,11 +5147,12 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4880,8 +5167,8 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connectClusters: S.optional(__S(1121, __c70, 1)),
-          unreachable: S.optional(__S(1680, __c105, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1680, __c105, 0)),
         }),
       ).annotate({ identifier: "ListConnectClustersResponse" });
   }
@@ -4891,9 +5178,10 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4918,11 +5206,12 @@ function __c72(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4936,8 +5225,8 @@ function __c72(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(1153, __c72, 1)),
           nextPageToken: S.optional(S.String),
+          operations: S.optional(__S(1153, __c72, 1)),
           unreachable: S.optional(__S(1680, __c105, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
@@ -4948,8 +5237,9 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          view: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4973,6 +5263,7 @@ function __c74(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4989,9 +5280,10 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           subject: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5009,6 +5301,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5027,6 +5320,7 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           subject: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
@@ -5049,6 +5343,7 @@ function __c78(j: number): any {
         S.Extend(
           __S(1264, __c79, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             acl: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5062,8 +5357,8 @@ function __c78(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          acl: S.optional(__S(1266, __c79, 2)),
           aclCreated: S.optional(S.Boolean),
+          acl: S.optional(__S(1266, __c79, 2)),
         }),
       ).annotate({ identifier: "AddAclEntryResponse" });
   }
@@ -5073,9 +5368,9 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          operation: S.optional(S.String),
           host: S.optional(S.String),
           principal: S.optional(S.String),
-          operation: S.optional(S.String),
           permissionType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AclEntry" });
@@ -5084,12 +5379,12 @@ function __c79(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          aclEntries: S.optional(__S(1265, __c79, 1)),
-          patternType: S.optional(S.String),
-          resourceType: S.optional(S.String),
           etag: S.optional(S.String),
-          name: S.optional(S.String),
           resourceName: S.optional(S.String),
+          resourceType: S.optional(S.String),
+          patternType: S.optional(S.String),
+          aclEntries: S.optional(__S(1265, __c79, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Acl" });
   }
@@ -5099,8 +5394,9 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deleted: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          deleted: S.optional(S.Boolean.pipe(T.Query())),
           subjectPrefix: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5117,8 +5413,9 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5136,6 +5433,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5155,9 +5453,10 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           subject: S.optional(S.String.pipe(T.Query())),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5173,6 +5472,7 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5189,9 +5489,10 @@ function __c85(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           subject: S.optional(S.String.pipe(T.Query())),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5207,9 +5508,10 @@ function __c86(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           subjectPrefix: S.optional(S.String.pipe(T.Query())),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5225,8 +5527,9 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           deleted: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5242,6 +5545,7 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5262,6 +5566,7 @@ function __c89(j: number): any {
         S.Extend(
           __S(1440, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5281,11 +5586,11 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          references: S.optional(__S(1697, __c106, 1)),
-          normalize: S.optional(S.Boolean),
-          deleted: S.optional(S.Boolean),
           schema: S.optional(S.String),
+          normalize: S.optional(S.Boolean),
+          references: S.optional(__S(1697, __c106, 1)),
           schemaType: S.optional(S.String),
+          deleted: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LookupVersionRequest" });
   }
@@ -5295,6 +5600,7 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1472, __c92, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5320,6 +5626,7 @@ function __c93(j: number): any {
         S.Extend(
           __S(1440, __c90, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5339,8 +5646,9 @@ function __c94(j: number): any {
         S.Extend(
           __S(143, __c8, 15),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -5360,6 +5668,7 @@ function __c95(j: number): any {
         S.Extend(
           __S(1266, __c79, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -5380,6 +5689,7 @@ function __c96(j: number): any {
         S.Extend(
           __S(708, __c44, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5400,6 +5710,7 @@ function __c97(j: number): any {
         S.Extend(
           __S(176, __c11, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5420,9 +5731,10 @@ function __c98(j: number): any {
         S.Extend(
           __S(212, __c13, 4),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5441,8 +5753,9 @@ function __c99(j: number): any {
         S.Extend(
           __S(241, __c15, 1),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5459,6 +5772,7 @@ function __c100(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1472, __c92, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5478,6 +5792,7 @@ function __c101(j: number): any {
         S.Extend(
           __S(1264, __c79, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             acl: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5502,6 +5817,7 @@ function __c102(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1472, __c92, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5521,6 +5837,7 @@ function __c103(j: number): any {
         S.Extend(
           __S(1664, __c104, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5540,17 +5857,17 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          schemaType: S.optional(S.String),
-          verbose: S.optional(S.Boolean),
           schema: S.optional(S.String),
+          schemaType: S.optional(S.String),
           references: S.optional(__S(1697, __c106, 1)),
+          verbose: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CheckCompatibilityRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(1680, __c105, 0)),
           is_compatible: S.optional(S.Boolean),
+          messages: S.optional(__S(1680, __c105, 0)),
         }),
       ).annotate({ identifier: "CheckCompatibilityResponse" });
   }
@@ -5566,9 +5883,9 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           subject: S.optional(S.String),
           version: S.optional(S.Number),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SchemaReference" });
     case 1:
@@ -5580,6 +5897,7 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1472, __c92, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5597,6 +5915,7 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(1472, __c92, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -5616,6 +5935,7 @@ function __c109(j: number): any {
         S.Extend(
           __S(1760, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5646,6 +5966,7 @@ function __c111(j: number): any {
         S.Extend(
           __S(1760, __c110, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5665,6 +5986,7 @@ function __c112(j: number): any {
         S.Extend(
           __S(112, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5684,6 +6006,7 @@ function __c113(j: number): any {
         S.Extend(
           __S(112, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(

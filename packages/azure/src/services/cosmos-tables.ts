@@ -42,7 +42,13 @@ export class TableAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/odata.error/code": "TableAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A table with the same name is still being deleted (HTTP 409 `TableBeingDeleted`); retry after a delay. */
 export class TableBeingDeleted
@@ -54,7 +60,13 @@ export class TableBeingDeleted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/odata.error/code": "TableBeingDeleted" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** An entity with the same PartitionKey and RowKey already exists (HTTP 409 `EntityAlreadyExists`). */
 export class TableEntityAlreadyExists
@@ -66,7 +78,13 @@ export class TableEntityAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/odata.error/code": "EntityAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The entity's ETag does not match the request's If-Match (HTTP 412 `UpdateConditionNotSatisfied`). */
 export class TableEntityConditionNotMet
@@ -78,7 +96,13 @@ export class TableEntityConditionNotMet
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412, body: { "/odata.error/code": "UpdateConditionNotSatisfied" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The entity does not exist (HTTP 404 `ResourceNotFound` in the `odata.error` body). */
 export class TableEntityNotFound
@@ -90,7 +114,13 @@ export class TableEntityNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/odata.error/code": "ResourceNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The table does not exist (HTTP 404 `TableNotFound`; Delete Table answers `ResourceNotFound`). Entity operations list `TableEntityNotFound` first, so their `ResourceNotFound` is the missing entity. */
 export class TableNotFound
@@ -105,7 +135,13 @@ export class TableNotFound
       { status: 404, body: { "/odata.error/code": "TableNotFound" } },
       { status: 404, body: { "/odata.error/code": "ResourceNotFound" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The principal lacks the data role for the operation: Azure Table storage answers HTTP 403 `AuthorizationPermissionMismatch`, Cosmos DB for Table HTTP 403 `Forbidden`. Seen for a few minutes after a role assignment while it propagates. */
 export class TablePermissionDenied
@@ -119,7 +155,12 @@ export class TablePermissionDenied
       { status: 403, body: { "/odata.error/code": "AuthorizationPermissionMismatch" } },
       { status: 403, body: { "/odata.error/code": "Forbidden" } },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateTableRequestFormat =
   | "application/json;odata=nometadata"

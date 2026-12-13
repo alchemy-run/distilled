@@ -35,7 +35,13 @@ export class EndpointAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The endpoint doesn't exist (gRPC NOT_FOUND). */
 export class EndpointNotFound
@@ -47,7 +53,13 @@ export class EndpointNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** An authenticated endpoint needs a proxy token with access to its environment to exist first. */
 export class EndpointProxyTokenRequired
@@ -59,7 +71,13 @@ export class EndpointProxyTokenRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "Create a proxy token" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 /** google.protobuf.Empty as a nested field. */
@@ -100,7 +118,8 @@ export type EndpointInputModality =
   | "ENDPOINT_INPUT_MODALITY_UNSPECIFIED"
   | "ENDPOINT_INPUT_MODALITY_TEXT"
   | "ENDPOINT_INPUT_MODALITY_IMAGE"
-  | "ENDPOINT_INPUT_MODALITY_AUDIO";
+  | "ENDPOINT_INPUT_MODALITY_AUDIO"
+  | "ENDPOINT_INPUT_MODALITY_VIDEO";
 export type EndpointInputModalityList = Array<EndpointInputModality | (string & {})>;
 export type EndpointServingMode =
   | "ENDPOINT_SERVING_MODE_UNSPECIFIED"
@@ -136,11 +155,11 @@ export interface CreateEndpointRequest {
   unauthenticated?: boolean | undefined;
   servingMode?: EndpointServingMode | (string & {}) | undefined;
   sharedEndpointNoticeAcknowledged?: boolean | undefined;
-  /** Requires Modal admin access. Dedicated endpoints only; must match model. */
+  /** Retired. Set values are rejected to avoid silently deploying another recipe. */
   recipeId?: string | undefined;
   /** Dedicated endpoints only. Fields that are set override the model's default autoscaling configuration. Target concurrency and scaledown rate limits are not supported. */
   autoscalerSettings?: AutoscalerSettings | undefined;
-  /** Requires Modal admin access. Dedicated endpoints only; mutually exclusive with recipe_id. */
+  /** Requires Modal admin access. Dedicated endpoints only. */
   frontierRecipeJson?: string | undefined;
 }
 export interface CreateEndpointResponse {

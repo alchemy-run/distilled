@@ -36,7 +36,9 @@ export class RepoNameInUse
     [{ status: 409, message: { includes: "already exists in this project" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The name is not a valid repository name: 1-64 lowercase letters, digits, `.` and `-` (HTTP 400). */
@@ -52,7 +54,9 @@ export class RepoNameInvalid
     [{ status: 400, message: { includes: "invalid name" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Clusters to add native mirrors on once the repo is active. Core stores them with the create and retries each until its mirror exists. */

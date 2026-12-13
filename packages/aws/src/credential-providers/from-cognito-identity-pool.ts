@@ -2,6 +2,7 @@
  * Credentials for an Amazon Cognito identity pool, which mints the identity
  * id before exchanging it for credentials.
  */
+
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import { createLazyProvider, regionFromEnv } from "../credentials-service.ts";

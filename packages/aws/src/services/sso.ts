@@ -344,6 +344,7 @@ function __c0(j: number): any {
             proto,
             ver,
             rules,
+            T.NoAuth(),
           ),
         ),
       ).annotate({ identifier: "GetRoleCredentialsRequest" });
@@ -372,7 +373,15 @@ function __c1(j: number): any {
           accessToken: SensitiveString.pipe(T.HttpHeader("x-amz-sso_bearer_token")),
           accountId: S.String.pipe(T.HttpQuery("account_id")),
         }).pipe(
-          T.all(T.Http({ method: "GET", uri: "/assignment/roles" }), svc, auth, proto, ver, rules),
+          T.all(
+            T.Http({ method: "GET", uri: "/assignment/roles" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.NoAuth(),
+          ),
         ),
       ).annotate({ identifier: "ListAccountRolesRequest" });
     case 1:
@@ -403,6 +412,7 @@ function __c2(j: number): any {
             proto,
             ver,
             rules,
+            T.NoAuth(),
           ),
         ),
       ).annotate({ identifier: "ListAccountsRequest" });
@@ -428,7 +438,17 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessToken: SensitiveString.pipe(T.HttpHeader("x-amz-sso_bearer_token")),
-        }).pipe(T.all(T.Http({ method: "POST", uri: "/logout" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/logout" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.NoAuth(),
+          ),
+        ),
       ).annotate({ identifier: "LogoutRequest" });
     case 1:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "LogoutResponse" });

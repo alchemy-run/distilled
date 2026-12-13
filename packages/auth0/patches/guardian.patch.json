@@ -1,0 +1,218 @@
+{
+  "description": "Guardian (MFA) settings. Observed live on the test tenant, 2026-12-11: PUT /guardian/factors/passkey answers 403 errorCode not_entitled ('Passkey as a second factor is not enabled for this tenant...'); PUT /guardian/factors/phone/message-types with sms or voice and no tenant phone provider answers 409 'Message Type sms is not supported by the configured phone provider' (no errorCode); PATCH /guardian/factors/push-notification/providers/apns with a p12 that is not an Apple Push Services bundle answers 400 'The PKCS #12 file is invalid. ...'; PATCH /guardian/factors/push-notification/providers/fcmv1 with credentials Google rejects answers 400 'Invalid server credentials.'. Secrets the spec leaves unmarked: GET /guardian/factors/duo/settings returns the Duo secret key `skey` in plain text, and the APNs `p12` and the FCM `server_key` are credentials, so they are marked sensitive (Redacted).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GuardianFactorNotEntitled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The tenant is not entitled to this MFA factor (passkey as a second factor needs Auth0 Support to enable it): 403 `not_entitled`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/errorCode": "not_entitled"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutFactorsByName/errors/-",
+      "value": {
+        "target": "com.auth0.api#GuardianFactorNotEntitled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GuardianPhoneMessageTypeNotSupported",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The tenant's phone provider can't send this message type (`sms` or `voice`), or no phone provider is configured: 409 'Message Type sms is not supported by the configured phone provider'.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/message": {
+                  "includes": "is not supported by the configured phone provider"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutMessageTypes/errors/-",
+      "value": {
+        "target": "com.auth0.api#GuardianPhoneMessageTypeNotSupported"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GuardianApnsCertificateInvalid",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The APNs `p12` is not a usable Apple Push Services PKCS #12 bundle: 400 'The PKCS #12 file is invalid. ...'.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/message": {
+                  "includes": "The PKCS #12 file is invalid"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchApns/errors/-",
+      "value": {
+        "target": "com.auth0.api#GuardianApnsCertificateInvalid"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutApns/errors/-",
+      "value": {
+        "target": "com.auth0.api#GuardianApnsCertificateInvalid"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GuardianFcmCredentialsInvalid",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The FCM v1 `server_credentials` are not a usable Google service account: 400 'Invalid server credentials.'.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/message": "Invalid server credentials."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchFcmv1/errors/-",
+      "value": {
+        "target": "com.auth0.api#GuardianFcmCredentialsInvalid"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutFcmv1/errors/-",
+      "value": {
+        "target": "com.auth0.api#GuardianFcmCredentialsInvalid"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetGuardianFactorDuoSettingsResponseContent/members/skey/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#SetGuardianFactorDuoSettingsResponseContent/members/skey/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#UpdateGuardianFactorDuoSettingsResponseContent/members/skey/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutFactorDuoSettingsRequest/members/skey/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchFactorDuoSettingsRequest/members/skey/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutApnsRequest/members/p12/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchApnsRequest/members/p12/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PutFcmRequest/members/server_key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchFcmRequest/members/server_key/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

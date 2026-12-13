@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Argo CD credentials -- hand-written.
  *
@@ -12,6 +11,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `POST /api/v1/session`. Paths in the published Swagger document already
  * include the `/api/v1` prefix, so `apiBaseUrl` is the instance origin.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

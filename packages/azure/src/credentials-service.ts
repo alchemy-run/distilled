@@ -5,6 +5,7 @@
  * Kept apart from the providers in `credentials.ts` so that both the
  * providers and the protocol can import it without an import cycle.
  */
+
 import * as Category from "@distilled.cloud/core/category";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -137,6 +138,6 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
       Effect.succeed(config as Checked<Config>)
     : Effect.fail(
         new ConfigError({
-          message: `The configured subscriptionId ${JSON.stringify(config.subscriptionId)} cannot be a URL path segment`,
+          message: `The configured subscriptionId ${JSON.stringify(String(config.subscriptionId))} cannot be a URL path segment`,
         }),
       );

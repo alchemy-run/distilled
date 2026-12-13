@@ -315,7 +315,8 @@ export type PublicCatalogProductPropertiesGenerativeApisTask =
   | "vision"
   | "audio_transcription"
   | "code"
-  | "ocr";
+  | "ocr"
+  | "decision";
 export type PublicCatalogProductPropertiesGenerativeApisTasksList =
   Array<PublicCatalogProductPropertiesGenerativeApisTask>;
 export type PublicCatalogProductPropertiesGenerativeApisTokenType =

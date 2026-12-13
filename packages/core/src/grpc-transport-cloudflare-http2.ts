@@ -23,6 +23,7 @@
  * it when the stream ends or the reader stops, and the trailers settle when
  * it ends.
  */
+
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -440,7 +441,8 @@ const exchange = (
         if ((flags & END_HEADERS) === 0) return;
         const complete = block;
         block = undefined;
-        const fields = yield* attempt(() => hpack.decode(concat(complete.fragments)));
+        // oxlint-disable-next-line distilled/or-throw -- `attempt` is Effect.try: a throw fails the exchange with the HpackError
+        const fields = yield* attempt(() => hpack.decodeOrThrow(concat(complete.fragments)));
         onHeaders(fields, complete.endStream);
       });
 

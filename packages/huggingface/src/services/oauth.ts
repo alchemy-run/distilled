@@ -59,7 +59,8 @@ export type GetUserInfoResponseOrgsItemSecurityRestrictionsItem =
   | "token-policy"
   | "token-revoked"
   | "sso"
-  | "ip";
+  | "ip"
+  | "oauth-app-policy";
 /** Current security restrictions for accessing data in this organization with current authentication method */
 export type GetUserInfoResponseOrgsItemSecurityRestrictionsList =
   Array<GetUserInfoResponseOrgsItemSecurityRestrictionsItem>;
@@ -164,7 +165,8 @@ export type PostUserInfoResponseOrgsItemSecurityRestrictionsItem =
   | "token-policy"
   | "token-revoked"
   | "sso"
-  | "ip";
+  | "ip"
+  | "oauth-app-policy";
 /** Current security restrictions for accessing data in this organization with current authentication method */
 export type PostUserInfoResponseOrgsItemSecurityRestrictionsList =
   Array<PostUserInfoResponseOrgsItemSecurityRestrictionsItem>;

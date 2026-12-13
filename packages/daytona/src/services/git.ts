@@ -38,7 +38,9 @@ export class GitReferenceNotFound
     [{ status: 404, message: { includes: "reference not found" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** files to add (use . for all files) */
@@ -278,6 +280,7 @@ export type DaemonErrorCode =
   | "A11Y_UNAVAILABLE"
   | "RECORDING_STILL_ACTIVE"
   | "RECORDING_FFMPEG_NOT_FOUND"
+  | "RECORDING_CAPTURE_FAILED"
   | "BAD_REQUEST"
   | "INVALID_REQUEST_BODY"
   | "UNAUTHORIZED"

@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IngestErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The output format to encode the file to. You can only encode a file to the same type, i.e. a video to a video or an image to an image. You can't encode a video as an image. The following formats are available: <ul> <li>`mp4` - mp4 video file (video only)</li> <li>`webm` - webm video file (video only)</li> <li>`mov` - mov video file (video only)</li> <li>`avi` - avi video file (video only)</li> <li>`mkv` - mkv video file (video only)</li> <li>`ogv` - ogv video file (video only)</li> <li>`wmv` - wmv video file (video only)</li> <li>`avif` - avif video file (video only)</li> <li>`gif` - animated gif file (video only)</li> <li>`jpg` - jpg image file (image only)</li> <li>`png` - png image file (image only)</li> <li>`webp` - webp image file (image only)</li> <li>`tif` - tif image file (image only)</li> <li>`mp3` - mp3 audio file (audio only)</li> <li>`wav` - wav audio file (audio only)</li> </ul> */

@@ -73,7 +73,7 @@ export const listIps: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListIpsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<ListIpsResponse>,
+  output: __S(5, __c0, 5) as any as S.Schema<ListIpsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -94,15 +94,29 @@ function __c0(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListIpsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["etag", "ipv4Cidrs", "ipv6Cidrs"],
-          ["etag", "ipv4Cidrs", "ipv6Cidrs", "jdcloudCidrs"],
-        ]),
-      );
+      return S.Array(S.String);
     case 2:
       return S.suspend(() =>
-        __S(1, __c0, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          etag: S.optional(S.NullOr(S.String)),
+          ipv4Cidrs: S.optional(S.NullOr(__S(1, __c0, 1)).pipe(T.Body("ipv4_cidrs"))),
+          ipv6Cidrs: S.optional(S.NullOr(__S(1, __c0, 1)).pipe(T.Body("ipv6_cidrs"))),
+        }),
+      ).annotate({ identifier: "ListResultPublicIPIPs" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          etag: S.optional(S.NullOr(S.String)),
+          ipv4Cidrs: S.optional(S.NullOr(__S(1, __c0, 1)).pipe(T.Body("ipv4_cidrs"))),
+          ipv6Cidrs: S.optional(S.NullOr(__S(1, __c0, 1)).pipe(T.Body("ipv6_cidrs"))),
+          jdcloudCidrs: S.optional(S.NullOr(__S(1, __c0, 1)).pipe(T.Body("jdcloud_cidrs"))),
+        }),
+      ).annotate({ identifier: "ListResultPublicIPIPsJDCloud" });
+    case 4:
+      return S.Union([__S(2, __c0, 2), __S(3, __c0, 3)]);
+    case 5:
+      return S.suspend(() =>
+        __S(4, __c0, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListIpsResponse" });
   }
 }

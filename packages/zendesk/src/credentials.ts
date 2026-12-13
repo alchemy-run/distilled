@@ -1,6 +1,3 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * Zendesk credentials -- hand-written.
  *
@@ -19,6 +16,10 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
  *
  * @see https://developer.zendesk.com/api-reference/introduction/security-and-auth/
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

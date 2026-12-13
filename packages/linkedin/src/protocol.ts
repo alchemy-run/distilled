@@ -1,12 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { getAnn, getProps, hasPropAnn, nameOf } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocolMethods,
-  unknownErrorProps,
-  unwrapRedactedDeep,
-} from "@distilled.cloud/core/protocol-rest";
-import { httpSymbol, labelSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 /**
  * LinkedInProtocol -- hand-written: core's REST protocol, with Rest.li's
  * query string and headers.
@@ -41,6 +32,16 @@ import { httpSymbol, labelSymbol, querySymbol, type HttpTrait } from "@distilled
  * message }`, or OAuth's `{ error, error_description }`, mapped by status;
  * `code` (or `error`) becomes the error's `code`.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { getAnn, getProps, hasPropAnn, nameOf } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocolMethods,
+  unknownErrorProps,
+  unwrapRedactedDeep,
+} from "@distilled.cloud/core/protocol-rest";
+import { httpSymbol, labelSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -90,7 +91,7 @@ const linkedInError = (body: unknown): { code?: string | number; message?: strin
  * the syntax (`(`, `)`, `,`, `:`, `'`) escaped too.
  */
 const encodeScalar = (value: string): string =>
-  encodeURIComponent(value).replace(
+  encodeURIComponent(value.toWellFormed()).replace(
     /[!'()*]/g,
     (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`,
   );
@@ -133,7 +134,7 @@ const restliPath = (url: string, input: unknown, inputAst: AST.AST): string => {
   for (const key of labelMembersOf(inputAst)) {
     const value = unwrapRedactedDeep(input[key]);
     if (typeof value !== "string" && typeof value !== "number") continue;
-    const written = encodeURIComponent(String(value));
+    const written = encodeURIComponent(String(value).toWellFormed());
     const restli = encodeScalar(String(value));
     if (written !== restli) path = path.replace(written, restli);
   }

@@ -1,7 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
 /**
  * Meta Threads credentials -- hand-written.
  *
@@ -25,6 +21,11 @@ import { invalidLabel } from "@distilled.cloud/core/protocol-http";
  * ({@link check}): a missing access token or a version that can't be a URL
  * path segment is a `ConfigError` at setup, and no call fails for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { invalidLabel } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -60,7 +61,7 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
       Effect.succeed(config as Checked<Config>)
     : Effect.fail(
         new ConfigError({
-          message: `The configured Threads API version ${JSON.stringify(config.apiVersion)} cannot be a URL path segment`,
+          message: `The configured Threads API version ${JSON.stringify(String(config.apiVersion))} cannot be a URL path segment`,
         }),
       );
 

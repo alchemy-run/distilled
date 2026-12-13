@@ -11,6 +11,7 @@
  * ({@link check}): a missing `SHOTSTACK_API_KEY` or an unknown `SHOTSTACK_STAGE`
  * fails the layer with `ConfigError`, and no call fails for it.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -58,7 +59,7 @@ export const check = (config: {
     return Effect.fail(
       new ConfigError({
         key: "SHOTSTACK_STAGE",
-        message: `Invalid Shotstack stage ${JSON.stringify(config.stage)}: expected "v1" or "stage"`,
+        message: `Invalid Shotstack stage ${JSON.stringify(String(config.stage))}: expected "v1" or "stage"`,
       }),
     );
   }

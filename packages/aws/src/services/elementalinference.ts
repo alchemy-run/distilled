@@ -822,7 +822,12 @@ export interface PutFeedPolicyRequest {
   policy: string;
 }
 export interface PutFeedPolicyResponse {}
-export type DataSourceSport = "basketball" | "american-football" | (string & {});
+export type DataSourceSport =
+  | "basketball"
+  | "american-football"
+  | "ice-hockey"
+  | "soccer"
+  | (string & {});
 export type FixtureDate = string;
 export type FilterName = "COMPETITOR" | (string & {});
 export type FilterValue = string;
@@ -1307,6 +1312,7 @@ export const deleteFeed: API.OperationMethod<
 
 export type DeleteFeedPolicyError =
   | AccessDeniedException
+  | ConflictException
   | InternalServerErrorException
   | ResourceNotFoundException
   | TooManyRequestException
@@ -1325,6 +1331,7 @@ export const deleteFeedPolicy: API.OperationMethod<
   output: __S(784, __c49, 0) as any as S.Schema<DeleteFeedPolicyResponse>,
   errors: [
     AccessDeniedException,
+    ConflictException,
     InternalServerErrorException,
     ResourceNotFoundException,
     TooManyRequestException,

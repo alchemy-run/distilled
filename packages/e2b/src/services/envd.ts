@@ -36,7 +36,13 @@ export class SandboxNotRunning
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 502 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CollapseEnvdRequest {}
 /** Per-call statistics from a heap collapse */
@@ -225,6 +231,27 @@ export interface ReadFileResponse {
   /** Media type of the body, from the response's `Content-Type` header (e.g. `image/jpeg`). */
   contentType?: string | undefined;
 }
+export interface ReclaimMemoryRequest {
+  /** How much memory to reclaim before reading, in bytes, through the root cgroup's memory.reclaim: only inactive page cache, and only what is not free already, so the call may reclaim less; that is reported, not failed. A guest with swap reclaims nothing, because there the kernel would also swap out the processes' memory. Omitted or non-positive reclaims nothing. */
+  bytes?: number | undefined;
+}
+/** The guest memory envd's limit is computed from and what the user and PTY cgroups hold, after any reclaim */
+export interface MemoryReclaimResult {
+  /** MemTotal now, in bytes */
+  memTotal: number;
+  /** What the guest's workload needs resident, in bytes, after the reclaim - the larger of the user and PTY cgroups' memory.current less their clean page cache, active or inactive (kept on a guest with swap) and the guest's MemTotal less MemAvailable, plus swapped-out memory */
+  used: number;
+  /** What envd's limit holds back from MemTotal now, in bytes; at a smaller size it holds back no more */
+  reserve: number;
+  /** How much the user and PTY cgroups' memory.current fell during the reclaim, in bytes */
+  reclaimed?: number | undefined;
+  /** The user and PTY cgroups' page cache mapped into a process (memory.stat's file_mapped), in bytes - program text, libraries and mmapped files, which fault back in on every touch once dropped - that used does not count, so all of it without swap and 0 on a guest with swap, where used counts every page cache page; it includes mapped shared memory, so it is an upper bound */
+  mapped?: number | undefined;
+  /** Why the reclaim stopped short, empty when it reclaimed what was asked or nothing was asked */
+  reclaimError?: string | undefined;
+  /** Wall-clock time of the call, in milliseconds */
+  elapsedMs?: number | undefined;
+}
 export interface UnfreezeEnvdRequest {}
 export interface UnfreezeEnvdResponse {}
 export interface WriteFilesRequest {
@@ -266,8 +293,8 @@ export const composeFiles: API.OperationMethod<
   ComposeFilesError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c4, 1) as any as S.Schema<ComposeFilesRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<EntryInfo>,
+  input: __S(21, __c5, 1) as any as S.Schema<ComposeFilesRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<EntryInfo>,
   errors: [SandboxNotRunning],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -284,8 +311,8 @@ export const freezeEnvd: API.OperationMethod<
   FreezeEnvdError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<FreezeEnvdRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<FreezeResult>,
+  input: __S(32, __c8, 0) as any as S.Schema<FreezeEnvdRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<FreezeResult>,
   errors: [],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -302,8 +329,8 @@ export const fsfreezeEnvd: API.OperationMethod<
   FsfreezeEnvdError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<FsfreezeEnvdRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<FsfreezeEnvdResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<FsfreezeEnvdRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<FsfreezeEnvdResponse>,
   errors: [],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -320,8 +347,8 @@ export const fsthawEnvd: API.OperationMethod<
   FsthawEnvdError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<FsthawEnvdRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<FsthawEnvdResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<FsthawEnvdRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<FsthawEnvdResponse>,
   errors: [],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -338,8 +365,8 @@ export const getEnvVars: API.OperationMethod<
   GetEnvVarsError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetEnvVarsRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<GetEnvVarsResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetEnvVarsRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<GetEnvVarsResponse>,
   errors: [SandboxNotRunning],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -356,8 +383,8 @@ export const getHealth: API.OperationMethod<
   GetHealthError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetHealthRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetHealthResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetHealthRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<GetHealthResponse>,
   errors: [],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -374,8 +401,8 @@ export const getMetrics: API.OperationMethod<
   GetMetricsError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetMetricsRequest>,
-  output: __S(55, __c13, 3) as any as S.Schema<Metrics>,
+  input: __S(56, __c14, 0) as any as S.Schema<GetMetricsRequest>,
+  output: __S(59, __c14, 3) as any as S.Schema<Metrics>,
   errors: [SandboxNotRunning],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -392,8 +419,8 @@ export const initEnvd: API.OperationMethod<
   InitEnvdError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c14, 2) as any as S.Schema<InitEnvdRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<InitEnvdResponse>,
+  input: __S(62, __c15, 2) as any as S.Schema<InitEnvdRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<InitEnvdResponse>,
   errors: [],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -420,6 +447,24 @@ export const readFile: API.OperationMethod<
   span: "ReadFile",
 }));
 
+export type ReclaimMemoryError = E2BOpError;
+/** Report the memory the guest's workload needs resident and, when asked, reclaim page cache first, so the host can pick a memory size to shrink the guest to without the guest, or the limit envd recomputes, landing below what the processes use. Best-effort. */
+export const reclaimMemory: API.OperationMethod<
+  ReclaimMemoryRequest,
+  MemoryReclaimResult,
+  ReclaimMemoryError,
+  EnvdOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c2, 0) as any as S.Schema<ReclaimMemoryRequest>,
+  output: __S(9, __c2, 1) as any as S.Schema<MemoryReclaimResult>,
+  errors: [],
+  serviceErrors: E2BServiceErrors,
+  protocol: EnvdProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReclaimMemory",
+}));
+
 export type UnfreezeEnvdError = E2BOpError;
 /** Unfreeze user/pty cgroups. Intended for the orchestrator's pause-failure rollback path and the thaw after an in-place checkpoint; the normal resume thaw happens inside /init, not here. */
 export const unfreezeEnvd: API.OperationMethod<
@@ -428,8 +473,8 @@ export const unfreezeEnvd: API.OperationMethod<
   UnfreezeEnvdError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<UnfreezeEnvdRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<UnfreezeEnvdResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<UnfreezeEnvdRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<UnfreezeEnvdResponse>,
   errors: [],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -446,8 +491,8 @@ export const writeFiles: API.OperationMethod<
   WriteFilesError,
   EnvdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<WriteFilesRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<WriteFilesResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<WriteFilesRequest>,
+  output: __S(18, __c4, 2) as any as S.Schema<WriteFilesResponse>,
   errors: [SandboxNotRunning],
   serviceErrors: E2BServiceErrors,
   protocol: EnvdProtocol,
@@ -500,11 +545,33 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          bytes: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/memory/reclaim", code: 200 })),
+      ).annotate({ identifier: "ReclaimMemoryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          memTotal: S.Number,
+          used: S.Number,
+          reserve: S.Number,
+          reclaimed: S.optional(S.Number),
+          mapped: S.optional(S.Number),
+          reclaimError: S.optional(S.String),
+          elapsedMs: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MemoryReclaimResult" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "POST", uri: "/unfreeze", code: 200 })),
       ).annotate({ identifier: "UnfreezeEnvdRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -524,28 +591,28 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "WriteFilesRequest" });
     case 1:
-      return S.Array(__S(20, __c5, 0));
+      return S.Array(__S(24, __c6, 0));
     case 2:
-      return S.suspend(() => __S(13, __c3, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(17, __c4, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "WriteFilesResponse",
       });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          source_paths: __S(16, __c4, 0),
+          source_paths: __S(20, __c5, 0),
           destination: S.String,
           username: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/files/compose", code: 200 })),
       ).annotate({ identifier: "ComposeFilesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -553,18 +620,18 @@ function __c5(j: number): any {
           path: S.String,
           name: S.String,
           type: S.String,
-          metadata: S.optional(__S(24, __c6, 0)),
+          metadata: S.optional(__S(28, __c7, 0)),
         }),
       ).annotate({ identifier: "EntryInfo" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -594,7 +661,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "FreezeResult" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -602,13 +669,13 @@ function __c8(j: number): any {
       ).annotate({ identifier: "FsfreezeEnvdRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "FsfreezeEnvdResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -616,19 +683,19 @@ function __c10(j: number): any {
       ).annotate({ identifier: "FsthawEnvdRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/envs", code: 200 })),
       ).annotate({ identifier: "GetEnvVarsRequest" });
     case 1:
-      return S.suspend(() => __S(24, __c6, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(28, __c7, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetEnvVarsResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -636,7 +703,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetHealthRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -650,7 +717,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "OOMKill" });
     case 2:
-      return S.Array(__S(53, __c13, 1));
+      return S.Array(__S(57, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -670,12 +737,12 @@ function __c13(j: number): any {
           mem_online_policy: S.optional(S.String),
           disk_used: S.optional(S.Number),
           disk_total: S.optional(S.Number),
-          oom_kills: S.optional(__S(54, __c13, 2)),
+          oom_kills: S.optional(__S(58, __c14, 2)),
         }),
       ).annotate({ identifier: "Metrics" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -685,14 +752,14 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "VolumeMount" });
     case 1:
-      return S.Array(__S(56, __c14, 0));
+      return S.Array(__S(60, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          volumeMounts: S.optional(__S(57, __c14, 1)),
+          volumeMounts: S.optional(__S(61, __c15, 1)),
           hyperloopIP: S.optional(S.String),
           lifecycleID: S.optional(S.String),
-          envVars: S.optional(__S(24, __c6, 0)),
+          envVars: S.optional(__S(28, __c7, 0)),
           accessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           timestamp: S.optional(S.String),
           defaultUser: S.optional(S.String),

@@ -223,13 +223,13 @@ export interface ClickPipePostObjectStorageSource {
   authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
   path?: string | null | undefined;
   /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
   azureContainerName?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
+  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
+  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
   serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
 }
@@ -538,6 +538,8 @@ export interface ClickPipeMutateMySQLSource {
   skipCertVerification?: boolean | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. Defaults to false when omitted. */
+  skipBinlogRetentionCheck?: boolean | undefined;
   /** List of table mappings defining which MySQL tables to replicate and how they map to ClickHouse tables. */
   tableMappings: ClickPipeMutateMySQLSourceTableMappingsList;
 }
@@ -997,8 +999,6 @@ export interface ClickPipeObjectStorageSource {
   authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
   path?: string | null | undefined;
   /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
@@ -1140,6 +1140,8 @@ export interface ClickPipeMySQLSource {
   skipCertVerification?: boolean | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. */
+  skipBinlogRetentionCheck?: boolean | undefined;
   settings: ClickPipeMySQLPipeSettings;
   /** List of table mappings defining which MySQL tables to replicate and how they map to ClickHouse tables. */
   tableMappings: ClickPipeMySQLSourceTableMappingsList;
@@ -1534,21 +1536,13 @@ export interface ClickPipePatchKafkaSource {
   credentials?: ClickPipePatchKafkaSourceCredentials | undefined;
 }
 export interface ClickPipePatchObjectStorageSource {
-  /** If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queueUrl is provided. */
-  skipInitialLoad?: boolean | null | undefined;
-  /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
-  startAfter?: string | null | undefined;
   /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
   authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
+  accessKey?: MskIamUser | null | undefined;
   /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
   connectionString?: string | Redacted.Redacted<string> | null | undefined;
-  /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
-  path?: string | null | undefined;
-  /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
-  azureContainerName?: string | null | undefined;
-  accessKey?: MskIamUser | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
   serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
 }
@@ -1707,6 +1701,8 @@ export interface ClickPipePatchMySQLSource {
   skipCertVerification?: boolean | null | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | null | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. */
+  skipBinlogRetentionCheck?: boolean | null | undefined;
   settings?: ClickPipePatchMySQLPipeSettings | undefined;
   /** Table mappings to add to the pipe. Can be an empty array if no tables are being added. */
   tableMappingsToAdd?: ClickPipePatchMySQLSourceTableMappingsToAddList | undefined;
@@ -1798,7 +1794,7 @@ export type ClickPipePatchMongoDBSourceTableMappingsToResyncList =
   Array<ClickPipeMongoDBPipeResyncTableMapping>;
 export interface ClickPipePatchMongoDBSource {
   credentials?: PLAIN | undefined;
-  /** MongoDB connection URI (mongodb:// or mongodb+srv://). Credentials are redacted in responses; a masked value is never saved as a credential, so a real credential equal to [REDACTED] cannot be set. To change the connection, send the full URI with real credentials; omit this field or resend the redacted value to leave it unchanged. */
+  /** MongoDB connection URI (mongodb:// or mongodb+srv://). Credentials are redacted in responses; a masked value is never saved as a credential, so a real credential equal to [REDACTED] cannot be set. To change the connection, send the full new URI together with the credentials field; if the stored URI embeds a username and password, the new URI must embed them too. Omit this field or resend the redacted value to leave it unchanged. */
   uri: string | Redacted.Redacted<string> | null;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipePatchMongoDBSourceReadPreference | (string & {}) | null;
@@ -2131,7 +2127,7 @@ export const listClickPipes: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateClickPipeError = ClickHouseCloudOpError;
-/** Update ClickPipe Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce, tombstoneMode) are not applied, except schema registry credentials, which are rejected. */
+/** Update ClickPipe Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce, tombstoneMode) are not applied, except schema registry credentials, which are rejected. Changing how a Postgres, MySQL or MongoDB pipe connects requires credentials with a password in the same request. This covers host, port, uri, tlsHost, caCertificate, turning off TLS or certificate checks, and switching to basic authentication. Pipes using IAM_ROLE or SERVICE_ACCOUNT_WORKLOAD_IDENTITY don't need a password. */
 export const updateClickPipe: API.OperationMethod<
   UpdateClickPipeRequest,
   ClickPipe,
@@ -2307,10 +2303,10 @@ function __c0(j: number): any {
           startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           path: S.optional(S.NullOr(S.String)),
           azureContainerName: S.optional(S.NullOr(S.String)),
           accessKey: S.optional(S.NullOr(__S(65, __c2, 1))),
+          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClickPipePostObjectStorageSource" });
@@ -2381,6 +2377,7 @@ function __c0(j: number): any {
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           serverId: S.optional(S.Number),
+          skipBinlogRetentionCheck: S.optional(S.Boolean),
           tableMappings: __S(137, __c4, 9),
         }),
       ).annotate({ identifier: "ClickPipeMutateMySQLSource" });
@@ -2837,7 +2834,6 @@ function __c4(j: number): any {
           startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           path: S.optional(S.NullOr(S.String)),
           azureContainerName: S.optional(S.NullOr(S.String)),
         }),
@@ -2890,6 +2886,7 @@ function __c5(j: number): any {
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           serverId: S.optional(S.Number),
+          skipBinlogRetentionCheck: S.optional(S.Boolean),
           settings: __S(135, __c4, 7),
           tableMappings: __S(137, __c4, 9),
         }),
@@ -3055,14 +3052,10 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          skipInitialLoad: S.optional(S.NullOr(S.Boolean)),
-          startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          path: S.optional(S.NullOr(S.String)),
-          azureContainerName: S.optional(S.NullOr(S.String)),
           accessKey: S.optional(S.NullOr(__S(65, __c2, 1))),
+          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClickPipePatchObjectStorageSource" });
@@ -3155,6 +3148,7 @@ function __c8(j: number): any {
           disableTls: S.optional(S.NullOr(S.Boolean)),
           skipCertVerification: S.optional(S.NullOr(S.Boolean)),
           serverId: S.optional(S.NullOr(S.Number)),
+          skipBinlogRetentionCheck: S.optional(S.NullOr(S.Boolean)),
           settings: S.optional(__S(264, __c8, 8)),
           tableMappingsToAdd: S.optional(__S(137, __c4, 9)),
           tableMappingsToRemove: S.optional(__S(266, __c8, 10)),

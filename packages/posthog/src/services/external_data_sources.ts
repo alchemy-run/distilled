@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ExternalDataSourceErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -51,7 +54,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -62,7 +71,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -73,7 +88,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Connection credentials. Keys depend on source_type. Add a 'schemas' array to pick which tables sync; omit it and every discovered table syncs with default settings. */
 export type CreateExternalDataSourceRequestPayloadMap = { [key: string]: unknown | undefined };
@@ -634,6 +655,8 @@ export interface ExternalDataSchemaOutput {
   row_filters?: ExternalDataSchemaOutputRowFiltersList | null | undefined;
   /** Columns a row filter on this schema may use, with the operators each accepts. `null` means any column in `available_columns` with any operator, which is the case for SQL sources. A list means the source can filter on these columns only; an empty list means this schema accepts no row filter. */
   row_filter_columns: ExternalDataSchemaOutputRowFilterColumnsList | null;
+  /** How many days back a resync of this schema re-imports, or `null` when a resync restores all the history the source has. A resync deletes the table first, so rows older than this window are lost. */
+  resync_history_limit_days: number | null;
   /** Column metadata (name, data type, nullable) for this schema. For SQL sources this is the source-side schema discovered via `refresh_schemas`; for other sources (and once synced) it falls back to the synced table's columns. Empty only before the first successful sync/refresh. */
   available_columns?: ExternalDataSchemaOutputAvailableColumnsList | undefined;
   /** Whether exact source-side column metadata is available for safe source-query projection. */
@@ -1355,6 +1378,8 @@ export interface SourceDocumentedTable {
   sync_methods: SourceDocumentedTableSyncMethodsList;
   incremental_fields: SourceDocumentedTableIncrementalFieldsList;
   primary_keys: SourceDocumentedTablePrimaryKeysList;
+  /** Days of history a resync of this table imports again, or null when a resync restores all the history the source has. A resync deletes the table first, so older rows are lost. */
+  resync_history_limit_days?: number | null | undefined;
 }
 export type SourceConfigResponseTablesList = Array<SourceDocumentedTable>;
 /** A `SourceConfig` plus the runtime metadata the two catalog endpoints add per source. */
@@ -2851,6 +2876,7 @@ function __c12(j: number): any {
           masked_columns: S.optional(S.NullOr(__S(672, __c42, 0))),
           row_filters: S.optional(S.NullOr(__S(193, __c12, 1))),
           row_filter_columns: S.NullOr(__S(195, __c12, 3)),
+          resync_history_limit_days: S.NullOr(S.Number),
           available_columns: S.optional(__S(197, __c12, 5)),
           source_column_metadata_available: S.optional(S.Boolean),
           history_table_name: S.NullOr(S.String),
@@ -3510,6 +3536,7 @@ function __c37(j: number): any {
           sync_methods: __S(672, __c42, 0),
           incremental_fields: __S(672, __c42, 0),
           primary_keys: __S(672, __c42, 0),
+          resync_history_limit_days: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SourceDocumentedTable" });
     case 8:

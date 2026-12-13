@@ -21,6 +21,7 @@
  * Pagination, the `page` / `pagelen` query members it needs, and sensitive
  * members are patches in `patches/`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { operationNames } from "./operation-names.ts";

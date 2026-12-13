@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: HogInvocationRerunResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -51,7 +54,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -62,7 +71,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** * `destination` - Destination * `site_destination` - Site Destination * `internal_destination` - Internal Destination * `source_webhook` - Source Webhook * `warehouse_source_webhook` - Warehouse Source Webhook * `site_app` - Site App * `transformation` - Transformation * `transformation_log` - Transformation Log * `legacy_destination` - Legacy Destination */
 export type HogFunctionTypeEnum =
@@ -634,52 +649,6 @@ export interface HogFunctionsDestroyRequest {
   id: string;
 }
 export interface HogFunctionsDestroyResponse {}
-/** Schema defining the configurable input parameters for this function. */
-export type HogFunctionsEnableBackfillsCreateRequestInputsSchemaList = Array<InputsSchemaItem>;
-/** Values for each input defined in inputs_schema. */
-export type HogFunctionsEnableBackfillsCreateRequestInputsMap = {
-  [key: string]: InputsItemInput | undefined;
-};
-/** Event-to-destination field mappings. Only for destination and site_destination types. */
-export type HogFunctionsEnableBackfillsCreateRequestMappingsList = Array<MappingsInput>;
-export interface HogFunctionsEnableBackfillsCreateRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** A UUID string identifying this hog function. */
-  id: string;
-  /** Function type: destination, site_destination, internal_destination, source_webhook, warehouse_source_webhook, site_app, transformation, or transformation_log. * `destination` - Destination * `site_destination` - Site Destination * `internal_destination` - Internal Destination * `source_webhook` - Source Webhook * `warehouse_source_webhook` - Warehouse Source Webhook * `site_app` - Site App * `transformation` - Transformation * `transformation_log` - Transformation Log * `legacy_destination` - Legacy Destination */
-  type?: HogFunctionTypeEnum | (string & {}) | null | undefined;
-  /** Display name for the function. */
-  name?: string | null | undefined;
-  /** Human-readable description of what this function does. */
-  description?: string | undefined;
-  /** Whether the function is active and processing events. */
-  enabled?: boolean | undefined;
-  /** Soft-delete flag. Set to true to archive the function. */
-  deleted?: boolean | undefined;
-  /** Source code. Hog language for most types; TypeScript for site_destination and site_app. */
-  hog?: string | undefined;
-  /** Schema defining the configurable input parameters for this function. */
-  inputs_schema?: HogFunctionsEnableBackfillsCreateRequestInputsSchemaList | undefined;
-  /** Values for each input defined in inputs_schema. */
-  inputs?: HogFunctionsEnableBackfillsCreateRequestInputsMap | undefined;
-  /** Event filters that control which events trigger this function. */
-  filters?: HogFunctionFilters | undefined;
-  /** PII masking configuration with TTL, threshold, and hash expression. */
-  masking?: HogFunctionMasking | null | undefined;
-  /** Event-to-destination field mappings. Only for destination and site_destination types. */
-  mappings?: HogFunctionsEnableBackfillsCreateRequestMappingsList | null | undefined;
-  /** URL for the function's icon displayed in the UI. */
-  icon_url?: string | null | undefined;
-  /** ID of the template to create this function from. */
-  template_id?: string | null | undefined;
-  /** Execution priority for transformations. Lower values run first. */
-  execution_order?: number | null | undefined;
-  _create_in_folder?: string | undefined;
-  /** Optimistic concurrency: the updated_at (or draft_updated_at when editing a staged draft) you last read. If the stored side is newer, the write fails with 409 instead of overwriting the concurrent edit. Omit to overwrite unconditionally. */
-  base_updated_at?: string | undefined;
-}
-export interface HogFunctionsEnableBackfillsCreateResponse {}
 export interface HogFunctionsPublishCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -890,8 +859,8 @@ export const createHogFunction: API.OperationMethod<
   CreateHogFunctionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreateHogFunctionRequest>,
-  output: __S(180, __c22, 4) as any as S.Schema<HogFunctionOutput>,
+  input: __S(120, __c15, 0) as any as S.Schema<CreateHogFunctionRequest>,
+  output: __S(164, __c20, 4) as any as S.Schema<HogFunctionOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -907,8 +876,8 @@ export const createHogFunctionsDiscardDraft: API.OperationMethod<
   CreateHogFunctionsDiscardDraftError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreateHogFunctionsDiscardDraftRequest>,
-  output: __S(180, __c22, 4) as any as S.Schema<HogFunctionOutput>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreateHogFunctionsDiscardDraftRequest>,
+  output: __S(164, __c20, 4) as any as S.Schema<HogFunctionOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -924,8 +893,8 @@ export const createHogFunctionsInvocation: API.OperationMethod<
   CreateHogFunctionsInvocationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(201, __c25, 1) as any as S.Schema<CreateHogFunctionsInvocationRequest>,
-  output: __S(202, __c25, 2) as any as S.Schema<HogFunctionInvocationOutput>,
+  input: __S(185, __c23, 1) as any as S.Schema<CreateHogFunctionsInvocationRequest>,
+  output: __S(186, __c23, 2) as any as S.Schema<HogFunctionInvocationOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -942,7 +911,7 @@ export const createHogFunctionsRerun: API.OperationMethod<
   CreateHogFunctionsRerunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c26, 2) as any as S.Schema<CreateHogFunctionsRerunRequest>,
+  input: __S(194, __c24, 2) as any as S.Schema<CreateHogFunctionsRerunRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<HogInvocationRerunResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
@@ -959,8 +928,8 @@ export const getHogFunction: API.OperationMethod<
   GetHogFunctionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetHogFunctionRequest>,
-  output: __S(180, __c22, 4) as any as S.Schema<HogFunctionOutput>,
+  input: __S(208, __c26, 0) as any as S.Schema<GetHogFunctionRequest>,
+  output: __S(164, __c20, 4) as any as S.Schema<HogFunctionOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -976,8 +945,8 @@ export const getHogFunctionsIcon: API.OperationMethod<
   GetHogFunctionsIconError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetHogFunctionsIconRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<GetHogFunctionsIconResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetHogFunctionsIconRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<GetHogFunctionsIconResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -993,8 +962,8 @@ export const getHogFunctionsIcon2: API.OperationMethod<
   GetHogFunctionsIcon2Error,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetHogFunctionsIconRequest2>,
-  output: __S(240, __c30, 0) as any as S.Schema<GetHogFunctionsIcon2Response>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetHogFunctionsIconRequest2>,
+  output: __S(224, __c28, 0) as any as S.Schema<GetHogFunctionsIcon2Response>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1011,7 +980,7 @@ export const getHogFunctionsLog: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<GetHogFunctionsLogRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<GetHogFunctionsLogResponse>,
+  output: __S(224, __c28, 0) as any as S.Schema<GetHogFunctionsLogResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1098,34 +1067,13 @@ export const hogFunctionsDestroy: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<HogFunctionsDestroyRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<HogFunctionsDestroyResponse>,
+  output: __S(224, __c28, 0) as any as S.Schema<HogFunctionsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "HogFunctionsDestroy",
-}));
-
-export type HogFunctionsEnableBackfillsCreateError =
-  | BadRequest
-  | Forbidden
-  | NotFound
-  | PosthogOpError;
-export const hogFunctionsEnableBackfillsCreate: API.OperationMethod<
-  HogFunctionsEnableBackfillsCreateRequest,
-  HogFunctionsEnableBackfillsCreateResponse,
-  HogFunctionsEnableBackfillsCreateError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<HogFunctionsEnableBackfillsCreateRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<HogFunctionsEnableBackfillsCreateResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "HogFunctionsEnableBackfillsCreate",
 }));
 
 export type HogFunctionsPublishCreateError = PosthogOpError;
@@ -1135,8 +1083,8 @@ export const hogFunctionsPublishCreate: API.OperationMethod<
   HogFunctionsPublishCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<HogFunctionsPublishCreateRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<HogFunctionPublishResponseOutput>,
+  input: __S(64, __c8, 0) as any as S.Schema<HogFunctionsPublishCreateRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<HogFunctionPublishResponseOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1152,8 +1100,8 @@ export const hogFunctionsRevisionsRestoreCreate: API.OperationMethod<
   HogFunctionsRevisionsRestoreCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<HogFunctionsRevisionsRestoreCreateRequest>,
-  output: __S(180, __c22, 4) as any as S.Schema<HogFunctionOutput>,
+  input: __S(72, __c9, 0) as any as S.Schema<HogFunctionsRevisionsRestoreCreateRequest>,
+  output: __S(164, __c20, 4) as any as S.Schema<HogFunctionOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1169,8 +1117,8 @@ export const listHogFunctions: API.OperationMethod<
   ListHogFunctionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListHogFunctionsRequest>,
-  output: __S(91, __c11, 3) as any as S.Schema<PaginatedHogFunctionMinimalList>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListHogFunctionsRequest>,
+  output: __S(83, __c10, 3) as any as S.Schema<PaginatedHogFunctionMinimalList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1186,8 +1134,8 @@ export const listHogFunctionsRevisions: API.OperationMethod<
   ListHogFunctionsRevisionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<ListHogFunctionsRevisionsRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<PaginatedHogFunctionRevisionBasicList>,
+  input: __S(88, __c11, 0) as any as S.Schema<ListHogFunctionsRevisionsRequest>,
+  output: __S(91, __c11, 3) as any as S.Schema<PaginatedHogFunctionRevisionBasicList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1203,8 +1151,8 @@ export const updateHogFunction: API.OperationMethod<
   UpdateHogFunctionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<UpdateHogFunctionRequest>,
-  output: __S(180, __c22, 4) as any as S.Schema<HogFunctionOutput>,
+  input: __S(96, __c12, 0) as any as S.Schema<UpdateHogFunctionRequest>,
+  output: __S(164, __c20, 4) as any as S.Schema<HogFunctionOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1220,8 +1168,8 @@ export const updateHogFunctionsPartial: API.OperationMethod<
   UpdateHogFunctionsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpdateHogFunctionsPartialRequest>,
-  output: __S(180, __c22, 4) as any as S.Schema<HogFunctionOutput>,
+  input: __S(104, __c13, 0) as any as S.Schema<UpdateHogFunctionsPartialRequest>,
+  output: __S(164, __c20, 4) as any as S.Schema<HogFunctionOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1242,8 +1190,8 @@ export const updateHogFunctionsRearrangePartial: API.OperationMethod<
   UpdateHogFunctionsRearrangePartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<UpdateHogFunctionsRearrangePartialRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<UpdateHogFunctionsRearrangePartialResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpdateHogFunctionsRearrangePartialRequest>,
+  output: __S(114, __c14, 2) as any as S.Schema<UpdateHogFunctionsRearrangePartialResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1310,8 +1258,8 @@ function __c2(j: number): any {
           name: S.String,
           type: S.String,
           enabled: S.Boolean,
-          input_keys: __S(216, __c27, 0),
-          draft_input_keys: __S(216, __c27, 0),
+          input_keys: __S(200, __c25, 0),
+          draft_input_keys: __S(200, __c25, 0),
         }),
       ).annotate({ identifier: "HogFunctionMaskedSecret" });
     case 2:
@@ -1358,7 +1306,7 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(216, __c27, 0)),
+          labels: S.optional(__S(200, __c25, 0)),
           series: S.optional(__S(27, __c3, 3)),
         }),
       ).annotate({ identifier: "AppMetricsResponse" });
@@ -1421,7 +1369,7 @@ function __c6(j: number): any {
         S.Struct({
           version: S.Number,
           created_at: S.String,
-          created_by: S.NullOr(__S(160, __c20, 0)),
+          created_by: S.NullOr(__S(144, __c18, 0)),
           content: S.Unknown,
         }),
       ).annotate({ identifier: "HogFunctionRevision" });
@@ -1451,39 +1399,6 @@ function __c8(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          type: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          deleted: S.optional(S.Boolean),
-          hog: S.optional(S.String),
-          inputs_schema: S.optional(__S(146, __c18, 2)),
-          inputs: S.optional(__S(185, __c23, 1)),
-          filters: S.optional(__S(147, __c18, 3)),
-          masking: S.optional(S.NullOr(__S(148, __c18, 4))),
-          mappings: S.optional(S.NullOr(__S(187, __c23, 3))),
-          icon_url: S.optional(S.NullOr(S.String)),
-          template_id: S.optional(S.NullOr(S.String)),
-          execution_order: S.optional(S.NullOr(S.Number)),
-          _create_in_folder: S.optional(S.String),
-          base_updated_at: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/hog_functions/{id}/enable_backfills/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "HogFunctionsEnableBackfillsCreateRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
           confirm: S.optional(S.Boolean),
           confirm_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
@@ -1500,13 +1415,13 @@ function __c9(j: number): any {
           published: S.Boolean,
           draft_updated_at: S.NullOr(S.String),
           confirm_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          changed_fields: S.NullOr(__S(216, __c27, 0)),
-          function: S.optional(S.NullOr(__S(180, __c22, 4))),
+          changed_fields: S.NullOr(__S(200, __c25, 0)),
+          function: S.optional(S.NullOr(__S(164, __c20, 4))),
         }),
       ).annotate({ identifier: "HogFunctionPublishResponseOutput" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1526,7 +1441,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "HogFunctionsRevisionsRestoreCreateRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1538,7 +1453,7 @@ function __c11(j: number): any {
           id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(__S(216, __c27, 0).pipe(T.Query())),
+          type: S.optional(__S(200, __c25, 0).pipe(T.Query())),
           updated_at: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/hog_functions/", code: 200 }),
@@ -1552,33 +1467,33 @@ function __c11(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(160, __c20, 0))),
+          created_by: S.optional(S.NullOr(__S(144, __c18, 0))),
           updated_at: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           hog: S.optional(S.String),
           filters: S.optional(S.Unknown),
           icon_url: S.optional(S.NullOr(S.String)),
-          template: S.optional(__S(170, __c21, 2)),
-          status: S.optional(S.NullOr(__S(171, __c21, 3))),
+          template: S.optional(__S(154, __c19, 2)),
+          status: S.optional(S.NullOr(__S(155, __c19, 3))),
           execution_order: S.optional(S.NullOr(S.Number)),
           search_match_type: S.optional(S.NullOr(S.String)),
           draft_updated_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HogFunctionMinimal" });
     case 2:
-      return S.Array(__S(89, __c11, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(90, __c11, 2)),
+          results: S.optional(__S(82, __c10, 2)),
         }),
       ).annotate({ identifier: "PaginatedHogFunctionMinimalList" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1600,23 +1515,23 @@ function __c12(j: number): any {
         S.Struct({
           version: S.Number,
           created_at: S.String,
-          created_by: S.NullOr(__S(160, __c20, 0)),
+          created_by: S.NullOr(__S(144, __c18, 0)),
         }),
       ).annotate({ identifier: "HogFunctionRevisionBasic" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(98, __c12, 2),
+          results: __S(90, __c11, 2),
         }),
       ).annotate({ identifier: "PaginatedHogFunctionRevisionBasicList" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1629,11 +1544,11 @@ function __c13(j: number): any {
           enabled: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           hog: S.optional(S.String),
-          inputs_schema: S.optional(__S(146, __c18, 2)),
-          inputs: S.optional(__S(185, __c23, 1)),
-          filters: S.optional(__S(147, __c18, 3)),
-          masking: S.optional(S.NullOr(__S(148, __c18, 4))),
-          mappings: S.optional(S.NullOr(__S(187, __c23, 3))),
+          inputs_schema: S.optional(__S(138, __c17, 2)),
+          inputs: S.optional(__S(169, __c21, 1)),
+          filters: S.optional(__S(139, __c17, 3)),
+          masking: S.optional(S.NullOr(__S(140, __c17, 4))),
+          mappings: S.optional(S.NullOr(__S(171, __c21, 3))),
           icon_url: S.optional(S.NullOr(S.String)),
           template_id: S.optional(S.NullOr(S.String)),
           execution_order: S.optional(S.NullOr(S.Number)),
@@ -1649,7 +1564,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpdateHogFunctionRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1662,11 +1577,11 @@ function __c14(j: number): any {
           enabled: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           hog: S.optional(S.String),
-          inputs_schema: S.optional(__S(146, __c18, 2)),
-          inputs: S.optional(__S(185, __c23, 1)),
-          filters: S.optional(__S(147, __c18, 3)),
-          masking: S.optional(S.NullOr(__S(148, __c18, 4))),
-          mappings: S.optional(S.NullOr(__S(187, __c23, 3))),
+          inputs_schema: S.optional(__S(138, __c17, 2)),
+          inputs: S.optional(__S(169, __c21, 1)),
+          filters: S.optional(__S(139, __c17, 3)),
+          masking: S.optional(S.NullOr(__S(140, __c17, 4))),
+          mappings: S.optional(S.NullOr(__S(171, __c21, 3))),
           icon_url: S.optional(S.NullOr(S.String)),
           template_id: S.optional(S.NullOr(S.String)),
           execution_order: S.optional(S.NullOr(S.Number)),
@@ -1682,7 +1597,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateHogFunctionsPartialRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1698,14 +1613,14 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "UpdateHogFunctionsRearrangePartialRequest" });
     case 1:
-      return S.Array(__S(180, __c22, 4));
+      return S.Array(__S(164, __c20, 4));
     case 2:
-      return S.suspend(() => __S(121, __c15, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(113, __c14, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateHogFunctionsRearrangePartialResponse",
       });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1717,11 +1632,11 @@ function __c16(j: number): any {
           enabled: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           hog: S.optional(S.String),
-          inputs_schema: S.optional(__S(146, __c18, 2)),
-          inputs: S.optional(__S(185, __c23, 1)),
-          filters: S.optional(__S(147, __c18, 3)),
-          masking: S.optional(S.NullOr(__S(148, __c18, 4))),
-          mappings: S.optional(S.NullOr(__S(187, __c23, 3))),
+          inputs_schema: S.optional(__S(138, __c17, 2)),
+          inputs: S.optional(__S(169, __c21, 1)),
+          filters: S.optional(__S(139, __c17, 3)),
+          masking: S.optional(S.NullOr(__S(140, __c17, 4))),
+          mappings: S.optional(S.NullOr(__S(171, __c21, 3))),
           icon_url: S.optional(S.NullOr(S.String)),
           template_id: S.optional(S.NullOr(S.String)),
           execution_order: S.optional(S.NullOr(S.Number)),
@@ -1733,23 +1648,23 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateHogFunctionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(136, __c17, 0));
+      return S.Array(__S(128, __c16, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           key: S.optional(S.String),
           label: S.optional(S.String),
-          choices: S.optional(__S(144, __c18, 0)),
+          choices: S.optional(__S(136, __c17, 0)),
           searchable: S.optional(S.Boolean),
           required: S.optional(S.Boolean),
           default: S.optional(S.Unknown),
@@ -1765,15 +1680,15 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "InputsSchemaItem" });
     case 2:
-      return S.Array(__S(145, __c18, 1));
+      return S.Array(__S(137, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           source: S.optional(S.String),
-          actions: S.optional(__S(144, __c18, 0)),
-          events: S.optional(__S(144, __c18, 0)),
-          data_warehouse: S.optional(__S(144, __c18, 0)),
-          properties: S.optional(__S(144, __c18, 0)),
+          actions: S.optional(__S(136, __c17, 0)),
+          events: S.optional(__S(136, __c17, 0)),
+          data_warehouse: S.optional(__S(136, __c17, 0)),
+          properties: S.optional(__S(136, __c17, 0)),
           bytecode: S.optional(S.Unknown),
           transpiled: S.optional(S.Unknown),
           filter_test_accounts: S.optional(S.Boolean),
@@ -1791,15 +1706,11 @@ function __c18(j: number): any {
           bytecode: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "HogFunctionMasking" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
+    case 5:
       return S.Array(S.Unknown);
   }
 }
-function __c20(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1812,13 +1723,13 @@ function __c20(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(136, __c17, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(128, __c16, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c21(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1832,7 +1743,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "HogFunctionMappingTemplate" });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(152, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1849,7 +1760,7 @@ function __c21(j: number): any {
           icon_url: S.optional(S.NullOr(S.String)),
           filters: S.optional(S.Unknown),
           masking: S.optional(S.Unknown),
-          mapping_templates: S.optional(S.NullOr(__S(169, __c21, 1))),
+          mapping_templates: S.optional(S.NullOr(__S(153, __c19, 1))),
         }),
       ).annotate({ identifier: "HogFunctionTemplate" });
     case 3:
@@ -1861,32 +1772,32 @@ function __c21(j: number): any {
       ).annotate({ identifier: "HogFunctionStatus" });
   }
 }
-function __c22(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.Unknown),
           templating: S.optional(S.String),
-          bytecode: S.optional(__S(152, __c19, 0)),
+          bytecode: S.optional(__S(141, __c17, 5)),
           bytecode_contract: S.optional(S.String),
           order: S.optional(S.Number),
           transpiled: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "InputsItem" });
     case 1:
-      return S.Record(S.String, __S(176, __c22, 0));
+      return S.Record(S.String, __S(160, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          inputs_schema: S.optional(__S(146, __c18, 2)),
-          inputs: S.optional(__S(177, __c22, 1)),
+          inputs_schema: S.optional(__S(138, __c17, 2)),
+          inputs: S.optional(__S(161, __c20, 1)),
           name: S.optional(S.String),
-          filters: S.optional(__S(147, __c18, 3)),
+          filters: S.optional(__S(139, __c17, 3)),
         }),
       ).annotate({ identifier: "Mappings" });
     case 3:
-      return S.Array(__S(178, __c22, 2));
+      return S.Array(__S(162, __c20, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1895,20 +1806,20 @@ function __c22(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(160, __c20, 0))),
+          created_by: S.optional(S.NullOr(__S(144, __c18, 0))),
           updated_at: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           hog: S.optional(S.String),
           bytecode: S.optional(S.Unknown),
           transpiled: S.optional(S.NullOr(S.String)),
-          inputs_schema: S.optional(__S(146, __c18, 2)),
-          inputs: S.optional(__S(177, __c22, 1)),
-          filters: S.optional(__S(147, __c18, 3)),
-          masking: S.optional(S.NullOr(__S(148, __c18, 4))),
-          mappings: S.optional(S.NullOr(__S(179, __c22, 3))),
+          inputs_schema: S.optional(__S(138, __c17, 2)),
+          inputs: S.optional(__S(161, __c20, 1)),
+          filters: S.optional(__S(139, __c17, 3)),
+          masking: S.optional(S.NullOr(__S(140, __c17, 4))),
+          mappings: S.optional(S.NullOr(__S(163, __c20, 3))),
           icon_url: S.optional(S.NullOr(S.String)),
-          template: S.optional(__S(170, __c21, 2)),
-          status: S.optional(S.NullOr(__S(171, __c21, 3))),
+          template: S.optional(__S(154, __c19, 2)),
+          status: S.optional(S.NullOr(__S(155, __c19, 3))),
           execution_order: S.optional(S.NullOr(S.Number)),
           batch_export_id: S.optional(S.NullOr(S.String)),
           search_match_type: S.optional(S.NullOr(S.String)),
@@ -1919,7 +1830,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "HogFunctionOutput" });
   }
 }
-function __c23(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1929,21 +1840,21 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "InputsItemInput" });
     case 1:
-      return S.Record(S.String, __S(184, __c23, 0));
+      return S.Record(S.String, __S(168, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          inputs_schema: S.optional(__S(146, __c18, 2)),
-          inputs: S.optional(__S(185, __c23, 1)),
+          inputs_schema: S.optional(__S(138, __c17, 2)),
+          inputs: S.optional(__S(169, __c21, 1)),
           name: S.optional(S.String),
-          filters: S.optional(__S(147, __c18, 3)),
+          filters: S.optional(__S(139, __c17, 3)),
         }),
       ).annotate({ identifier: "MappingsInput" });
     case 3:
-      return S.Array(__S(186, __c23, 2));
+      return S.Array(__S(170, __c21, 2));
   }
 }
-function __c24(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1960,7 +1871,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateHogFunctionsDiscardDraftRequest" });
   }
 }
-function __c25(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1971,11 +1882,11 @@ function __c25(j: number): any {
           enabled: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           hog: S.optional(S.String),
-          inputs_schema: S.optional(__S(146, __c18, 2)),
-          inputs: S.optional(__S(185, __c23, 1)),
-          filters: S.optional(__S(147, __c18, 3)),
-          masking: S.optional(S.NullOr(__S(148, __c18, 4))),
-          mappings: S.optional(S.NullOr(__S(187, __c23, 3))),
+          inputs_schema: S.optional(__S(138, __c17, 2)),
+          inputs: S.optional(__S(169, __c21, 1)),
+          filters: S.optional(__S(139, __c17, 3)),
+          masking: S.optional(S.NullOr(__S(140, __c17, 4))),
+          mappings: S.optional(S.NullOr(__S(171, __c21, 3))),
           icon_url: S.optional(S.NullOr(S.String)),
           template_id: S.optional(S.NullOr(S.String)),
           execution_order: S.optional(S.NullOr(S.Number)),
@@ -1988,10 +1899,10 @@ function __c25(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          configuration: S.optional(__S(200, __c25, 0)),
+          configuration: S.optional(__S(184, __c23, 0)),
           use_draft: S.optional(S.Boolean),
-          globals: S.optional(__S(136, __c17, 0)),
-          clickhouse_event: S.optional(__S(136, __c17, 0)),
+          globals: S.optional(__S(128, __c16, 0)),
+          clickhouse_event: S.optional(__S(128, __c16, 0)),
           mock_async_functions: S.optional(S.Boolean),
           invocation_id: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -2006,13 +1917,13 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          logs: S.optional(__S(152, __c19, 0)),
+          logs: S.optional(__S(141, __c17, 5)),
           invocation_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HogFunctionInvocationOutput" });
   }
 }
-function __c26(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -2021,12 +1932,12 @@ function __c26(j: number): any {
         S.Struct({
           window_start: S.String,
           window_end: S.String,
-          status: S.optional(__S(208, __c26, 0)),
-          error_kind: S.optional(__S(216, __c27, 0)),
+          status: S.optional(__S(192, __c24, 0)),
+          error_kind: S.optional(__S(200, __c25, 0)),
           error_message_contains: S.optional(S.String),
           max_attempts: S.optional(S.Number),
           max_count: S.optional(S.Number),
-          invocation_ids: S.optional(__S(216, __c27, 0)),
+          invocation_ids: S.optional(__S(200, __c25, 0)),
         }),
       ).annotate({ identifier: "HogInvocationRerunFilter" });
     case 2:
@@ -2034,7 +1945,7 @@ function __c26(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          filter: __S(209, __c26, 1),
+          filter: __S(193, __c24, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2045,13 +1956,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreateHogFunctionsRerunRequest" });
   }
 }
-function __c27(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c28(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2068,7 +1979,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetHogFunctionRequest" });
   }
 }
-function __c29(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2084,13 +1995,13 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetHogFunctionsIconRequest" });
   }
 }
-function __c30(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "GetHogFunctionsIconResponse" });
   }
 }
-function __c31(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -1,0 +1,30 @@
+{
+  "description": "Type a missing video on getStream and deleteStream. Measured: both answer 404 \"Not Found: The requested resource or operation was not found.\" for a video id the account doesn't have.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.stream#StreamVideoNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": { "target": "smithy.api#Integer" },
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [{ "status": 404 }]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.stream#GetStream/errors",
+      "value": [{ "target": "com.cloudflare.stream#StreamVideoNotFound" }]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.stream#DeleteStream/errors",
+      "value": [{ "target": "com.cloudflare.stream#StreamVideoNotFound" }]
+    }
+  ]
+}

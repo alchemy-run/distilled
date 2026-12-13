@@ -1,0 +1,28 @@
+{
+  "description": "listModels answers the standard v4 envelope, `{ success, errors, messages, result: [model, …], result_info }`, but the spec gives its 200 response no schema, so the converter modelled it as a raw, empty payload and the SDK dropped the models. Model `result` as the envelope payload: a list of model objects. Measured: GET /accounts/{account_id}/ai/models/search returns `result` as an array of models.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai#ModelsListResultList",
+      "value": {
+        "type": "list",
+        "member": { "target": "smithy.api#Document" }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai#ListModelsResponse/members/result",
+      "value": {
+        "target": "com.cloudflare.ai#ModelsListResultList",
+        "traits": {
+          "com.cloudflare.protocols#envelopePayload": {},
+          "smithy.api#documentation": "The unwrapped `result` payload of the v4 response envelope."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.cloudflare.ai#ListModelsResponse/traits/smithy.api#documentation"
+    }
+  ]
+}

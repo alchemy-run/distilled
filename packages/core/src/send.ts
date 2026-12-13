@@ -20,6 +20,7 @@
  * origin keeps only {@link CROSS_ORIGIN_HEADERS}. Every `HttpClient` gets
  * the same rule: the Node clients hand a `3xx` back too.
  */
+
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -109,6 +110,7 @@ const nextHop = (
     // A 307 or 308 sends the body again, and the caller's stream is spent.
     return undefined;
   }
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `Url.fromString(location, request.url)` above parsed `request.url` as its base, so it is a URL
   if (url.origin !== new URL(request.url).origin) {
     headers = Headers.fromInput(
       Object.entries(headers).filter(([name]) => CROSS_ORIGIN_HEADERS.has(name)),

@@ -39,7 +39,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AssignResourceGroupRequest {
   namespace: string;
@@ -1159,7 +1165,7 @@ export interface SetSpaceVolumesRequestVolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount (true for repos, false default for buckets) */
+  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;

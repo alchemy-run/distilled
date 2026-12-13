@@ -50,7 +50,9 @@ export class DeletionProtectionNotEnabled
     ],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Sets the default transaction isolation level for new transactions. */

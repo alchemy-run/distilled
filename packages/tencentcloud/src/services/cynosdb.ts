@@ -590,6 +590,7 @@ export interface CreateClustersRequest {
   ProxyConfig?: ProxyConfig | undefined;
   AutoArchive?: string | undefined;
   AutoArchiveDelayHours?: number | undefined;
+  StorageVersion?: string | undefined;
   ClusterLevel?: string | undefined;
   CynosVersion?: string | undefined;
   SyncWay?: string | undefined;
@@ -14517,6 +14518,7 @@ function __c194(j: number): any {
           ProxyConfig: S.optional(__S(6208, __c194, 0)),
           AutoArchive: S.optional(S.String),
           AutoArchiveDelayHours: S.optional(S.Number),
+          StorageVersion: S.optional(S.String),
           ClusterLevel: S.optional(S.String),
           CynosVersion: S.optional(S.String),
           SyncWay: S.optional(S.String),

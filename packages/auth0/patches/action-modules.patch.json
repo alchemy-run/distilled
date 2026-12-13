@@ -1,0 +1,150 @@
+{
+  "description": "Type the Early Access action module errors a provider handles. Observed live on the test tenant, 2026-12-11: GET/PATCH/DELETE /actions/modules/{id} on a deleted module and GET on the nil UUID -> 404 {statusCode:404,error:'Not Found',message:'Not Found'}, no errorCode; POST /actions/modules with a name already taken -> 409 {message:'Conflict'}, no errorCode; DELETE /actions/modules/{id} while a deployed action version imports it -> 412 'Module cannot be deleted because it is in use by deployed action versions' (no 412 in the spec, so it surfaced as UnknownAuth0Error).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ActionModuleNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The action module does not exist: 404 with no `errorCode`, message \"Not Found\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "Not Found"
+            },
+            {
+              "status": 404,
+              "message": "Tenant does not exist."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ActionModuleNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "Another action module already has this name: 409 with no `errorCode`, message \"Conflict\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": "Conflict"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ActionModuleInUse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 412,
+          "smithy.api#documentation": "The action module is used by deployed action versions and cannot be deleted: 412 \"Module cannot be deleted because it is in use by deployed action versions\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 412,
+              "message": "Module cannot be deleted because it is in use by deployed action versions"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionModule/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchActionModule/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteActionModule/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionModuleActions/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionModuleVersions/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionModuleVersion/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostActionModuleVersion/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostActionModule/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleNameTaken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteActionModule/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionModuleInUse"
+      }
+    }
+  ]
+}

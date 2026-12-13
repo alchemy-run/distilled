@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,14 +105,41 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
+export type NodeStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "RESTARTING"
+  | "REIMAGING"
+  | "DELETING"
+  | "REPAIRING"
+  | "STOPPED"
+  | "STOPPING"
+  | "STARTING"
+  | "PREEMPTED"
+  | "TERMINATED"
+  | "HIDING"
+  | "HIDDEN"
+  | "UNHIDING"
+  | "UNKNOWN";
 export type NodeHealthEnum =
   | "HEALTH_UNSPECIFIED"
   | "HEALTHY"
@@ -99,10 +150,10 @@ export type NodeHealthEnum =
 export type StringMap = { [key: string]: string | undefined };
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Sets the scheduling options for this node. */
 export interface SchedulingConfig {
-  /** Whether the node is created under a reservation. */
-  reserved?: boolean | undefined;
   /** Defines whether the node is preemptible. */
   preemptible?: boolean | undefined;
+  /** Whether the node is created under a reservation. */
+  reserved?: boolean | undefined;
 }
 /** DEPRECATED: Please use TPU API v2alpha1 instead. A network endpoint over which a TPU worker can be reached. */
 export interface NetworkEndpoint {
@@ -122,80 +173,65 @@ export type SymptomSymptomTypeEnum =
   | "PROJECT_ABUSE";
 /** DEPRECATED: Please use TPU API v2alpha1 instead. A Symptom instance. */
 export interface Symptom {
-  /** Type of the Symptom. */
-  symptomType?: SymptomSymptomTypeEnum | (string & {}) | undefined;
   /** Detailed information of the current Symptom. */
   details?: string | undefined;
   /** A string used to uniquely distinguish a worker within a TPU node. */
   workerId?: string | undefined;
   /** Timestamp when the Symptom is created. */
   createTime?: string | undefined;
+  /** Type of the Symptom. */
+  symptomType?: SymptomSymptomTypeEnum | (string & {}) | undefined;
 }
 export type SymptomList = Array<Symptom>;
-export type NodeStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "READY"
-  | "RESTARTING"
-  | "REIMAGING"
-  | "DELETING"
-  | "REPAIRING"
-  | "STOPPED"
-  | "STOPPING"
-  | "STARTING"
-  | "PREEMPTED"
-  | "TERMINATED"
-  | "HIDING"
-  | "HIDDEN"
-  | "UNHIDING"
-  | "UNKNOWN";
 export type NodeApiVersionEnum = "API_VERSION_UNSPECIFIED" | "V1_ALPHA1" | "V1" | "V2_ALPHA1";
 /** DEPRECATED: Please use TPU API v2alpha1 instead. A TPU instance. */
 export interface Node {
-  /** Required. The version of Tensorflow running in the Node. */
-  tensorflowVersion?: string | undefined;
-  /** The health status of the TPU node. */
-  health?: NodeHealthEnum | (string & {}) | undefined;
-  /** Output only. The time when the node was created. */
-  createTime?: string | undefined;
-  /** Required. The type of hardware accelerators associated with this node. */
-  acceleratorType?: string | undefined;
-  /** Whether the VPC peering for the node is set up through Service Networking API. The VPC Peering should be set up before provisioning the node. If this field is set, cidr_block field should not be specified. If the network, that you want to peer the TPU Node to, is Shared VPC networks, the node must be created with this this field enabled. */
-  useServiceNetworking?: boolean | undefined;
-  /** Output only. Immutable. The name of the TPU */
-  name?: string | undefined;
-  /** Resource labels to represent user-provided metadata. */
-  labels?: StringMap | undefined;
-  /** The CIDR block that the TPU node will use when selecting an IP address. This CIDR block must be a /29 block; the Compute Engine networks API forbids a smaller block, and using a larger block would be wasteful (a node can only consume one IP address). Errors will occur if the CIDR block has already been used for a currently existing TPU node, the CIDR block conflicts with any subnetworks in the user's provided network, or the provided network is peered with another network that is using that CIDR block. */
-  cidrBlock?: string | undefined;
-  /** Output only. The service account used to run the tensor flow services within the node. To share resources, including Google Cloud Storage data, with the Tensorflow job running in the Node, this account must have permissions to that data. */
-  serviceAccount?: string | undefined;
-  /** Output only. DEPRECATED! Use network_endpoints instead. The network address for the TPU Node as visible to Compute Engine instances. */
-  ipAddress?: string | undefined;
-  /** The scheduling options for this node. */
-  schedulingConfig?: SchedulingConfig | undefined;
-  /** Output only. The network endpoints where TPU workers can be accessed and sent work. It is recommended that Tensorflow clients of the node reach out to the 0th entry in this map first. */
-  networkEndpoints?: NetworkEndpointList | undefined;
-  /** Output only. If this field is populated, it contains a description of why the TPU Node is unhealthy. */
-  healthDescription?: string | undefined;
-  /** Output only. The Symptoms that have occurred to the TPU Node. */
-  symptoms?: SymptomList | undefined;
   /** Output only. The current state for the TPU Node. */
   state?: NodeStateEnum | (string & {}) | undefined;
   /** The name of a network they wish to peer the TPU node to. It must be a preexisting Compute Engine network inside of the project on which this API has been activated. If none is provided, "default" will be used. */
   network?: string | undefined;
+  /** The health status of the TPU node. */
+  health?: NodeHealthEnum | (string & {}) | undefined;
+  /** The CIDR block that the TPU node will use when selecting an IP address. This CIDR block must be a /29 block; the Compute Engine networks API forbids a smaller block, and using a larger block would be wasteful (a node can only consume one IP address). Errors will occur if the CIDR block has already been used for a currently existing TPU node, the CIDR block conflicts with any subnetworks in the user's provided network, or the provided network is peered with another network that is using that CIDR block. */
+  cidrBlock?: string | undefined;
+  /** Resource labels to represent user-provided metadata. */
+  labels?: StringMap | undefined;
+  /** The scheduling options for this node. */
+  schedulingConfig?: SchedulingConfig | undefined;
+  /** Output only. If this field is populated, it contains a description of why the TPU Node is unhealthy. */
+  healthDescription?: string | undefined;
   /** Output only. DEPRECATED! Use network_endpoints instead. The network port for the TPU Node as visible to Compute Engine instances. */
   port?: string | undefined;
+  /** Output only. DEPRECATED! Use network_endpoints instead. The network address for the TPU Node as visible to Compute Engine instances. */
+  ipAddress?: string | undefined;
+  /** Output only. The network endpoints where TPU workers can be accessed and sent work. It is recommended that Tensorflow clients of the node reach out to the 0th entry in this map first. */
+  networkEndpoints?: NetworkEndpointList | undefined;
+  /** Output only. Immutable. The name of the TPU */
+  name?: string | undefined;
+  /** Required. The version of Tensorflow running in the Node. */
+  tensorflowVersion?: string | undefined;
+  /** Output only. The time when the node was created. */
+  createTime?: string | undefined;
   /** The user-supplied description of the TPU. Maximum of 512 characters. */
   description?: string | undefined;
+  /** Output only. The Symptoms that have occurred to the TPU Node. */
+  symptoms?: SymptomList | undefined;
+  /** Required. The type of hardware accelerators associated with this node. */
+  acceleratorType?: string | undefined;
   /** Output only. The API version that created this Node. */
   apiVersion?: NodeApiVersionEnum | (string & {}) | undefined;
+  /** Whether the VPC peering for the node is set up through Service Networking API. The VPC Peering should be set up before provisioning the node. If this field is set, cidr_block field should not be specified. If the network, that you want to peer the TPU Node to, is Shared VPC networks, the node must be created with this this field enabled. */
+  useServiceNetworking?: boolean | undefined;
+  /** Output only. The service account used to run the tensor flow services within the node. To share resources, including Google Cloud Storage data, with the Tensorflow job running in the Node, this account must have permissions to that data. */
+  serviceAccount?: string | undefined;
 }
 export interface CreateProjectsLocationsNodesRequest extends Node {
-  /** Idempotent request UUID. */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource name. */
   parent: string;
+  /** Idempotent request UUID. */
+  requestId?: string | undefined;
   /** The unqualified resource name. */
   nodeId?: string | undefined;
 }
@@ -205,10 +241,10 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface Status {
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
@@ -218,39 +254,47 @@ export interface Operation {
   done?: boolean | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export interface DeleteProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Idempotent request UUID. */
   requestId?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsAcceleratorTypesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
@@ -262,128 +306,144 @@ export interface AcceleratorType {
   type?: string | undefined;
 }
 export interface GetProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsTensorflowVersionsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name. */
   name: string;
 }
 /** DEPRECATED: Please use TPU API v2alpha1 instead. A tensorflow version that a Node can be configured with. */
 export interface TensorFlowVersion {
-  /** the tensorflow version. */
-  version?: string | undefined;
   /** The resource name. */
   name?: string | undefined;
+  /** the tensorflow version. */
+  version?: string | undefined;
 }
 export type StringList = Array<string>;
 export interface ListProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsAcceleratorTypesRequest {
-  /** List filter. */
-  filter?: string | undefined;
-  /** Required. The parent resource name. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
+  /** Required. The parent resource name. */
+  parent: string;
+  /** List filter. */
+  filter?: string | undefined;
   /** Sort results. */
   orderBy?: string | undefined;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
 }
 export type AcceleratorTypeList = Array<AcceleratorType>;
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Response for ListAcceleratorTypes. */
 export interface ListAcceleratorTypesResponse {
-  /** The listed nodes. */
-  acceleratorTypes?: AcceleratorTypeList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The next page token or empty if none. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The listed nodes. */
+  acceleratorTypes?: AcceleratorTypeList | undefined;
 }
 export interface ListProjectsLocationsNodesRequest {
-  /** Required. The parent resource name. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of items to return. */
   pageSize?: number | undefined;
+  /** Required. The parent resource name. */
+  parent: string;
   /** The next_page_token value returned from a previous List request, if any. */
   pageToken?: string | undefined;
 }
 export type NodeList = Array<Node>;
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Response for ListNodes. */
 export interface ListNodesResponse {
-  /** The listed nodes. */
-  nodes?: NodeList | undefined;
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The next page token or empty if none. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
+  /** The listed nodes. */
+  nodes?: NodeList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsTensorflowVersionsRequest {
-  /** Required. The parent resource name. */
-  parent: string;
-  /** The next_page_token value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
-  /** List filter. */
-  filter?: string | undefined;
-  /** The maximum number of items to return. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Sort results. */
   orderBy?: string | undefined;
+  /** The next_page_token value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
+  /** The maximum number of items to return. */
+  pageSize?: number | undefined;
+  /** Required. The parent resource name. */
+  parent: string;
+  /** List filter. */
+  filter?: string | undefined;
 }
 export type TensorFlowVersionList = Array<TensorFlowVersion>;
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Response for ListTensorFlowVersions. */
 export interface ListTensorFlowVersionsResponse {
-  /** Locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** The listed nodes. */
   tensorflowVersions?: TensorFlowVersionList | undefined;
   /** The next page token or empty if none. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Request for ReimageNode. */
 export interface ReimageNodeRequest {
@@ -391,12 +451,16 @@ export interface ReimageNodeRequest {
   tensorflowVersion?: string | undefined;
 }
 export interface ReimageProjectsLocationsNodesRequest extends ReimageNodeRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name. */
   name: string;
 }
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Request for StartNode. */
 export interface StartNodeRequest {}
 export interface StartProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name. */
   name: string;
   /** Request body */
@@ -405,6 +469,8 @@ export interface StartProjectsLocationsNodesRequest {
 /** DEPRECATED: Please use TPU API v2alpha1 instead. Request for StopNode. */
 export type StopNodeRequest = StartNodeRequest;
 export interface StopProjectsLocationsNodesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The resource name. */
   name: string;
   /** Request body */
@@ -767,6 +833,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -783,6 +850,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -799,6 +867,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -815,8 +884,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
           name: S.optional(S.String),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "TensorFlowVersion" });
   }
@@ -826,10 +895,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(40, __c5, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(40, __c5, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -844,8 +914,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(33, __c4, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(33, __c4, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -861,11 +931,12 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -879,9 +950,9 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          acceleratorTypes: S.optional(__S(49, __c6, 1)),
-          unreachable: S.optional(__S(40, __c5, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(40, __c5, 0)),
+          acceleratorTypes: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ListAcceleratorTypesResponse" });
   }
@@ -891,8 +962,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -907,9 +979,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nodes: S.optional(__S(57, __c7, 1)),
-          unreachable: S.optional(__S(40, __c5, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(40, __c5, 0)),
+          nodes: S.optional(__S(57, __c7, 1)),
         }),
       ).annotate({ identifier: "ListNodesResponse" });
   }
@@ -919,11 +991,12 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -937,8 +1010,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(65, __c8, 1)),
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
@@ -949,11 +1022,12 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -967,9 +1041,9 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(40, __c5, 0)),
           tensorflowVersions: S.optional(__S(73, __c9, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "ListTensorFlowVersionsResponse" });
   }
@@ -987,6 +1061,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(80, __c10, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1004,6 +1079,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(112, __c14, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1021,6 +1097,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(112, __c14, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -1038,6 +1115,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1062,8 +1140,9 @@ function __c15(j: number): any {
         S.Extend(
           __S(133, __c16, 5),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             nodeId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -1081,8 +1160,8 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reserved: S.optional(S.Boolean),
           preemptible: S.optional(S.Boolean),
+          reserved: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SchedulingConfig" });
     case 1:
@@ -1097,10 +1176,10 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          symptomType: S.optional(S.String),
           details: S.optional(S.String),
           workerId: S.optional(S.String),
           createTime: S.optional(S.String),
+          symptomType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Symptom" });
     case 4:
@@ -1108,25 +1187,25 @@ function __c16(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          tensorflowVersion: S.optional(S.String),
-          health: S.optional(S.String),
-          createTime: S.optional(S.String),
-          acceleratorType: S.optional(S.String),
-          useServiceNetworking: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          labels: S.optional(__S(152, __c19, 0)),
-          cidrBlock: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          schedulingConfig: S.optional(__S(128, __c16, 0)),
-          networkEndpoints: S.optional(__S(130, __c16, 2)),
-          healthDescription: S.optional(S.String),
-          symptoms: S.optional(__S(132, __c16, 4)),
           state: S.optional(S.String),
           network: S.optional(S.String),
+          health: S.optional(S.String),
+          cidrBlock: S.optional(S.String),
+          labels: S.optional(__S(152, __c19, 0)),
+          schedulingConfig: S.optional(__S(128, __c16, 0)),
+          healthDescription: S.optional(S.String),
           port: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          networkEndpoints: S.optional(__S(130, __c16, 2)),
+          name: S.optional(S.String),
+          tensorflowVersion: S.optional(S.String),
+          createTime: S.optional(S.String),
           description: S.optional(S.String),
+          symptoms: S.optional(__S(132, __c16, 4)),
+          acceleratorType: S.optional(S.String),
           apiVersion: S.optional(S.String),
+          useServiceNetworking: S.optional(S.Boolean),
+          serviceAccount: S.optional(S.String),
         }),
       ).annotate({ identifier: "Node" });
   }
@@ -1139,8 +1218,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          message: S.optional(S.String),
           details: S.optional(__S(136, __c17, 0)),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
@@ -1149,8 +1228,8 @@ function __c17(j: number): any {
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
           metadata: S.optional(__S(144, __c18, 0)),
-          response: S.optional(__S(144, __c18, 0)),
           error: S.optional(__S(137, __c17, 1)),
+          response: S.optional(__S(144, __c18, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1172,6 +1251,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
@@ -1189,6 +1269,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1205,6 +1286,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1221,11 +1303,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(152, __c19, 0)),
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
-          name: S.optional(S.String),
           metadata: S.optional(__S(144, __c18, 0)),
+          locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          labels: S.optional(__S(152, __c19, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1235,6 +1317,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

@@ -7,6 +7,7 @@
  * `patches/graphql/`. Failures that never produce a GraphQL body are
  * {@link GraphQLTransportError}.
  */
+
 import {
   GqlTransport,
   GraphQLTransportError,

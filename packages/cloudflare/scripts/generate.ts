@@ -164,12 +164,10 @@ const makeCfSpec = (
     },
   },
 
-  // Cloudflare returns every union case's keys (null for the inactive
-  // ones), so the protocol discriminates by key-set at decode time.
-  unionStyle: "opaque-cases",
-  // A union case's member-level dictionary (`{}` on a Worker binding's
-  // `json` or `props`) travels on `T.UnionCases`.
-  memberKeyDictionaryTrait: KEY_DICTIONARY_TRAIT,
+  // Each union case is a real schema, so the protocol renames a case's
+  // members by their own wire names, and a case member's own dictionary
+  // (`{}` on a Worker binding's `json` or `props`) stays a member pipe.
+  unionStyle: "untagged",
 
   operationDecl: {
     contextType: "CloudflareOpContext",

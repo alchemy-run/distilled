@@ -1,5 +1,3 @@
-import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
-import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 /**
  * AWS provider spec for the shared smithy→SDK compiler
  * (`@distilled.cloud/dev/codegen/generator`).
@@ -29,6 +27,9 @@ import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/gene
  * - `header`/`postProcess` own the service consts (svc/auth/proto/ver/ns/
  *   rules via compile-rules) and conditional-import placeholder pruning.
  */
+
+import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
+import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { cyclicShapeIds } from "@distilled.cloud/dev/codegen/graph";
 import { q } from "@distilled.cloud/dev/codegen/naming";
 import {
@@ -526,6 +527,8 @@ interface OperationInputTraits {
   requestCompression?: { encodings: string[] };
   /** The operation's input is `smithy.api#Unit` (rpcv2Cbor sends no body). */
   unitInput?: boolean;
+  /** `smithy.api#auth` is an empty list: the operation is sent without a signature. */
+  noAuth?: true;
 }
 
 /**
@@ -578,6 +581,10 @@ function collectOperationInputTraits(model: SmithyModel): {
         requestCompression: shape.traits?.["smithy.api#requestCompression"] as
           | OperationInputTraits["requestCompression"]
           | undefined,
+        noAuth:
+          (shape.traits?.["smithy.api#auth"] as unknown[] | undefined)?.length === 0
+            ? true
+            : undefined,
       };
 
       // Operations with `smithy.api#Unit` inputs get a synthesized
@@ -2095,6 +2102,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
               );
             }
             if (opTraits.unitInput && isCborProtocol) classAnnotations.push("T.UnitInput()");
+            if (opTraits.noAuth) classAnnotations.push("T.NoAuth()");
           }
           if (isOperationOutput && opOutputTraits?.s3UnwrappedXmlOutput) {
             classAnnotations.push("T.S3UnwrappedXmlOutput()");
@@ -2301,6 +2309,9 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
             overrideAnnotations.push(
               `T.StaticContextParams(${JSON.stringify(overrideTraits.staticContextParams)})`,
             );
+          }
+          if (overrideTraits.noAuth !== operationInputTraits.get(baseName)?.noAuth) {
+            overrideAnnotations.push(`T.NoAuth(${overrideTraits.noAuth === true})`);
           }
           const overridePipe =
             overrideAnnotations.length === 1

@@ -22,6 +22,7 @@
  * no credentials, is a `ConfigError` at setup, and no call fails for it.
  * Token requests stay per call.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
@@ -123,7 +124,7 @@ const clientSecretCredentials = (
   if (tenant instanceof InvalidInput) {
     return Effect.fail(
       new ConfigError({
-        message: `The configured tenantId ${JSON.stringify(config.tenantId)} cannot be a URL path segment`,
+        message: `The configured tenantId ${JSON.stringify(String(config.tenantId))} cannot be a URL path segment`,
       }),
     );
   }

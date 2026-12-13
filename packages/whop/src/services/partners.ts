@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,7 +97,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AcceptPartnerBusinessCommissionAdvanceRequestAcknowledgmentsItem =
@@ -177,7 +189,7 @@ export interface CreateReferralPartnerRequest {
   idempotency_key?: string | undefined;
 }
 export interface CreateReferralPartnerResponse {
-  /** The caller's referral link -- businesses that sign up through it are attributed to the caller. */
+  /** The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller. */
   referral_link: string;
   /** When the caller became a Whop partner. */
   whop_partner_enabled_at: string;
@@ -255,7 +267,7 @@ export interface UserSummary {
 export interface Partner {
   /** The business whose `payout_rates` these are, prefixed `biz_`, when the request sent `account_id`. `null` when the rates are the caller's own. */
   account_id: string | null;
-  /** Whether the user finished the partner certification course: every visible quiz and knowledge check has a passing result, or, when the course has none, every visible lesson is marked completed. */
+  /** Whether the user has access to the partner certification course. A Verified Partner application requires this access. The course quizzes are optional. */
   certification_complete: boolean;
   /** When the user joined the partner program, as an ISO 8601 timestamp. Null when they have not joined. */
   joined_at: string | null;
@@ -285,6 +297,8 @@ export type AccountCapabilitiesAcceptBankPayments = "active" | "inactive" | "pen
 export type AccountCapabilitiesAcceptBnplPayments = "active" | "inactive" | "pending";
 /** Card payins, including Apple Pay and Google Pay */
 export type AccountCapabilitiesAcceptCardPayments = "active" | "inactive" | "pending";
+/** In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform. */
+export type AccountCapabilitiesAcceptCardPresentPayments = "active" | "inactive" | "pending";
 /** Deposits by bank wire or ACH to the account's virtual bank account */
 export type AccountCapabilitiesBankDeposit = "active" | "inactive" | "pending";
 /** Balance top-ups by charging a stored payment method */
@@ -310,6 +324,8 @@ export interface AccountCapabilities {
   accept_bnpl_payments: AccountCapabilitiesAcceptBnplPayments;
   /** Card payins, including Apple Pay and Google Pay */
   accept_card_payments: AccountCapabilitiesAcceptCardPayments;
+  /** In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform. */
+  accept_card_present_payments: AccountCapabilitiesAcceptCardPresentPayments;
   /** Deposits by bank wire or ACH to the account's virtual bank account */
   bank_deposit: AccountCapabilitiesBankDeposit;
   /** Balance top-ups by charging a stored payment method */
@@ -855,28 +871,35 @@ export interface ListPartnerBusinessEarningsResponseDataItemResourceCase3 {
   merchant_name: string | null;
   object: ListPartnerBusinessEarningsResponseDataItemResourceCase3Object;
 }
-export type ListPartnerBusinessEarningsResponseDataItemResourceCase4Object = "onboarding_reward";
+export type ListPartnerBusinessEarningsResponseDataItemResourceCase4Object = "trade";
 export interface ListPartnerBusinessEarningsResponseDataItemResourceCase4 {
+  created_at: string;
+  /** The trade the fee was charged on, prefixed `tint_`. */
+  id: string;
+  object: ListPartnerBusinessEarningsResponseDataItemResourceCase4Object;
+}
+export type ListPartnerBusinessEarningsResponseDataItemResourceCase5Object = "onboarding_reward";
+export interface ListPartnerBusinessEarningsResponseDataItemResourceCase5 {
   /** The referred business that qualified. */
   business_id: string;
   created_at: string;
   /** The retired onboarding reward ID. Always null; retained for historical earnings compatibility. */
   id: string | null;
-  object: ListPartnerBusinessEarningsResponseDataItemResourceCase4Object;
+  object: ListPartnerBusinessEarningsResponseDataItemResourceCase5Object;
   /** The retired reward link slug. Always null; retained for historical earnings compatibility. */
   slug: string | null;
 }
-export type ListPartnerBusinessEarningsResponseDataItemResourceCase5Object = "partner_reward";
-export interface ListPartnerBusinessEarningsResponseDataItemResourceCase5 {
+export type ListPartnerBusinessEarningsResponseDataItemResourceCase6Object = "partner_reward";
+export interface ListPartnerBusinessEarningsResponseDataItemResourceCase6 {
   /** The referred business that qualified. */
   business_id: string;
   created_at: string;
   /** The referral link reward the business qualified for, prefixed `prwd_`. */
   id: string;
-  object: ListPartnerBusinessEarningsResponseDataItemResourceCase5Object;
+  object: ListPartnerBusinessEarningsResponseDataItemResourceCase6Object;
 }
 /** Which income source that commission is on. */
-export type ListPartnerBusinessEarningsResponseDataItemResourceCase6IncomeSource =
+export type ListPartnerBusinessEarningsResponseDataItemResourceCase7IncomeSource =
   | "sales"
   | "ad_spend"
   | "transfer"
@@ -888,16 +911,16 @@ export type ListPartnerBusinessEarningsResponseDataItemResourceCase6IncomeSource
   | "verified_partner_referral_payback"
   | "commission_advance"
   | "invest";
-export type ListPartnerBusinessEarningsResponseDataItemResourceCase6Object = "commission";
-export interface ListPartnerBusinessEarningsResponseDataItemResourceCase6 {
+export type ListPartnerBusinessEarningsResponseDataItemResourceCase7Object = "commission";
+export interface ListPartnerBusinessEarningsResponseDataItemResourceCase7 {
   created_at: string;
   /** The referred partner business's own commission the share was paid on, prefixed `afpy_`. */
   id: string;
   /** Which income source that commission is on. */
-  income_source: ListPartnerBusinessEarningsResponseDataItemResourceCase6IncomeSource;
-  object: ListPartnerBusinessEarningsResponseDataItemResourceCase6Object;
+  income_source: ListPartnerBusinessEarningsResponseDataItemResourceCase7IncomeSource;
+  object: ListPartnerBusinessEarningsResponseDataItemResourceCase7Object;
 }
-/** The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission. */
+/** The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For Invest earnings, it is the trade. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission. */
 export type ListPartnerBusinessEarningsResponseDataItemResource =
   | ListPartnerBusinessEarningsResponseDataItemResourceCase0
   | ListPartnerBusinessEarningsResponseDataItemResourceCase1
@@ -905,7 +928,8 @@ export type ListPartnerBusinessEarningsResponseDataItemResource =
   | ListPartnerBusinessEarningsResponseDataItemResourceCase3
   | ListPartnerBusinessEarningsResponseDataItemResourceCase4
   | ListPartnerBusinessEarningsResponseDataItemResourceCase5
-  | ListPartnerBusinessEarningsResponseDataItemResourceCase6;
+  | ListPartnerBusinessEarningsResponseDataItemResourceCase6
+  | ListPartnerBusinessEarningsResponseDataItemResourceCase7;
 /** Current status of the earning. */
 export type ListPartnerBusinessEarningsResponseDataItemStatus =
   | "awaiting_settlement"
@@ -935,7 +959,7 @@ export interface ListPartnerBusinessEarningsResponseDataItem {
   product: ListPartnerBusinessEarningsResponseDataItemProduct | null;
   /** Estimated commission while awaiting settlement. Zero when a funded commission advance covers the earning. Null when no estimate is available or the earning has settled. */
   projected_commission_amount_usd: Money | null;
-  /** The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission. */
+  /** The resource that generated the earning. For sales and ad spend earnings, it is the customer payment receipt. For transfer earnings, it is the balance transfer. For withdrawal earnings, it is the withdrawal. For card interchange earnings, it is the card transaction. For Invest earnings, it is the trade. For fixed reward earnings, it is the qualifying reward. For business referral earnings, it is the referred partner business's own commission. */
   resource: ListPartnerBusinessEarningsResponseDataItemResource | null;
   /** Whether this earning is a second-tier (grandparent) commission. */
   second_tier: boolean;
@@ -979,7 +1003,7 @@ export type ListPartnerBusinessesRequestDirection = "asc" | "desc";
 export type ListPartnerBusinessesRequestTier = "first" | "second" | "blueprint";
 export type ListPartnerBusinessesRequestEarningPartnerIdsList = Array<string>;
 export interface ListPartnerBusinessesRequest {
-  /** List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role reads every referral; anyone else reads only the referrals made by themselves and by the people under them in the org chart. */
+  /** List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role and the business's account API keys read every referral. Anyone else reads only their own referrals and those of the people under them in the org chart. */
   referring_account_id?: string | undefined;
   /** Filter the authenticated partner's CPA offers by status, or with referring_account_id, the CPA terms of the reps the caller manages. Use offered for every state after qualification. */
   advance_status?: ListPartnerBusinessesRequestAdvanceStatus | (string & {}) | undefined;
@@ -1276,7 +1300,7 @@ export const acceptPartnerBusinessCommissionAdvance: API.OperationMethod<
 }));
 
 export type CreateReferralPartnerError = Forbidden | Conflict | WhopOpError;
-/** Enroll as a Whop partner Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings. Idempotent -- enrolling again keeps the original enrollment time. */
+/** Enroll as a Whop partner Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings, and returns their referral link. Enrolling again keeps the original enrollment time and returns the same link. */
 export const createReferralPartner: API.OperationMethod<
   CreateReferralPartnerRequest,
   CreateReferralPartnerResponse,
@@ -2069,6 +2093,7 @@ function __c17(j: number): any {
           accept_bank_payments: S.String,
           accept_bnpl_payments: S.String,
           accept_card_payments: S.String,
+          accept_card_present_payments: S.String,
           bank_deposit: S.String,
           card_deposit: S.String,
           card_issuing: S.String,

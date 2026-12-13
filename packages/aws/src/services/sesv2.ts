@@ -297,9 +297,20 @@ export interface CancelExportJobResponse {}
 export type ConfigurationSetName = string;
 export type CustomRedirectDomain = string;
 export type HttpsPolicy = "REQUIRE" | "REQUIRE_OPEN_ONLY" | "OPTIONAL" | (string & {});
+export type FeatureStatus = "ENABLED" | "DISABLED" | (string & {});
+export type ReplyToLocalPartPrefix = string;
+export type ReplyToDisplayName = string;
+export type MailManagerRuleSetArn = string;
+export interface MessageThreading {
+  Status?: FeatureStatus | undefined;
+  ReplyToLocalPartPrefix?: string | undefined;
+  ReplyToDisplayName?: string | undefined;
+  ReplyRuleSetArn?: string | undefined;
+}
 export interface TrackingOptions {
-  CustomRedirectDomain: string;
+  CustomRedirectDomain?: string | undefined;
   HttpsPolicy?: HttpsPolicy | undefined;
+  MessageThreading?: MessageThreading | undefined;
 }
 export type TlsPolicy = "REQUIRE" | "OPTIONAL" | (string & {});
 export type PoolName = string;
@@ -330,7 +341,6 @@ export type TagList = Tag[];
 export type SuppressionListReason = "BOUNCE" | "COMPLAINT" | (string & {});
 export type SuppressionListReasons = SuppressionListReason[];
 export type SuppressionListScope = "ACCOUNT" | "TENANT" | (string & {});
-export type FeatureStatus = "ENABLED" | "DISABLED" | (string & {});
 export type SuppressionConfidenceVerdictThreshold = "MEDIUM" | "HIGH" | "MANAGED" | (string & {});
 export interface SuppressionConfidenceThreshold {
   ConfidenceVerdictThreshold: SuppressionConfidenceVerdictThreshold;
@@ -2069,6 +2079,7 @@ export interface UntagResourceResponse {}
 export interface UpdateConfigurationSetRequest {
   ConfigurationSetName: string;
   MessageSecurityOptions?: MessageSecurityOptions | undefined;
+  TrackingOptions?: TrackingOptions | undefined;
 }
 export interface UpdateConfigurationSetResponse {}
 export interface UpdateConfigurationSetEventDestinationRequest {
@@ -6319,7 +6330,8 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.String,
-          MessageSecurityOptions: S.optional(__S(706, __c44, 2)),
+          MessageSecurityOptions: S.optional(__S(708, __c44, 4)),
+          TrackingOptions: S.optional(__S(705, __c44, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/update-configuration-sets" }),
@@ -6642,15 +6654,15 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.String,
-          TrackingOptions: S.optional(__S(672, __c42, 0)),
-          DeliveryOptions: S.optional(__S(673, __c42, 1)),
-          ReputationOptions: S.optional(__S(674, __c42, 2)),
-          SendingOptions: S.optional(__S(675, __c42, 3)),
+          TrackingOptions: S.optional(__S(705, __c44, 1)),
+          DeliveryOptions: S.optional(__S(672, __c42, 0)),
+          ReputationOptions: S.optional(__S(673, __c42, 1)),
+          SendingOptions: S.optional(__S(674, __c42, 2)),
           Tags: S.optional(__S(625, __c39, 1)),
-          SuppressionOptions: S.optional(__S(676, __c42, 4)),
+          SuppressionOptions: S.optional(__S(675, __c42, 3)),
           VdmOptions: S.optional(__S(688, __c43, 0)),
-          ArchivingOptions: S.optional(__S(677, __c42, 5)),
-          MessageSecurityOptions: S.optional(__S(706, __c44, 2)),
+          ArchivingOptions: S.optional(__S(676, __c42, 4)),
+          MessageSecurityOptions: S.optional(__S(708, __c44, 4)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/email/configuration-sets" }),
@@ -6715,10 +6727,6 @@ function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CustomRedirectDomain: S.String, HttpsPolicy: S.optional(S.String) }),
-      ).annotate({ identifier: "TrackingOptions" });
-    case 1:
-      return S.suspend(() =>
         S.Struct({
           TlsPolicy: S.optional(S.String),
           SendingPoolName: S.optional(S.String),
@@ -6726,18 +6734,18 @@ function __c42(j: number): any {
           SharedPoolDeliveryMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeliveryOptions" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ReputationMetricsEnabled: S.optional(S.Boolean),
           LastFreshStart: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ReputationOptions" });
-    case 3:
+    case 2:
       return S.suspend(() => S.Struct({ SendingEnabled: S.optional(S.Boolean) })).annotate({
         identifier: "SendingOptions",
       });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           SuppressedReasons: S.optional(__S(608, __c38, 0)),
@@ -6745,7 +6753,7 @@ function __c42(j: number): any {
           ValidationOptions: S.optional(__S(642, __c40, 2)),
         }),
       ).annotate({ identifier: "SuppressionOptions" });
-    case 5:
+    case 4:
       return S.suspend(() => S.Struct({ ArchiveArn: S.optional(S.String) })).annotate({
         identifier: "ArchivingOptions",
       });
@@ -6765,16 +6773,33 @@ function __c43(j: number): any {
 function __c44(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          ReplyToLocalPartPrefix: S.optional(S.String),
+          ReplyToDisplayName: S.optional(S.String),
+          ReplyRuleSetArn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MessageThreading" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CustomRedirectDomain: S.optional(S.String),
+          HttpsPolicy: S.optional(S.String),
+          MessageThreading: S.optional(__S(704, __c44, 0)),
+        }),
+      ).annotate({ identifier: "TrackingOptions" });
+    case 2:
       return S.suspend(() => S.Struct({ SignatureFormat: S.optional(S.String) })).annotate({
         identifier: "SmimeSigningScheme",
       });
-    case 1:
+    case 3:
       return S.Union([
         /*@__PURE__*/ S.Struct({ DefaultScheme: __S(528, __c33, 0) }),
-        /*@__PURE__*/ S.Struct({ SmimeScheme: __S(704, __c44, 0) }),
+        /*@__PURE__*/ S.Struct({ SmimeScheme: __S(706, __c44, 2) }),
       ]);
-    case 2:
-      return S.suspend(() => S.Struct({ SigningScheme: S.optional(__S(705, __c44, 1)) })).annotate({
+    case 4:
+      return S.suspend(() => S.Struct({ SigningScheme: S.optional(__S(707, __c44, 3)) })).annotate({
         identifier: "MessageSecurityOptions",
       });
   }
@@ -7815,15 +7840,15 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ConfigurationSetName: S.optional(S.String),
-          TrackingOptions: S.optional(__S(672, __c42, 0)),
-          DeliveryOptions: S.optional(__S(673, __c42, 1)),
-          ReputationOptions: S.optional(__S(674, __c42, 2)),
-          SendingOptions: S.optional(__S(675, __c42, 3)),
+          TrackingOptions: S.optional(__S(705, __c44, 1)),
+          DeliveryOptions: S.optional(__S(672, __c42, 0)),
+          ReputationOptions: S.optional(__S(673, __c42, 1)),
+          SendingOptions: S.optional(__S(674, __c42, 2)),
           Tags: S.optional(__S(625, __c39, 1)),
-          SuppressionOptions: S.optional(__S(676, __c42, 4)),
+          SuppressionOptions: S.optional(__S(675, __c42, 3)),
           VdmOptions: S.optional(__S(688, __c43, 0)),
-          ArchivingOptions: S.optional(__S(677, __c42, 5)),
-          MessageSecurityOptions: S.optional(__S(706, __c44, 2)),
+          ArchivingOptions: S.optional(__S(676, __c42, 4)),
+          MessageSecurityOptions: S.optional(__S(708, __c44, 4)),
         }),
       ).annotate({ identifier: "GetConfigurationSetResponse" });
   }

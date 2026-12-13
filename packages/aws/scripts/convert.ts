@@ -8,6 +8,7 @@
  * `finalizeConvert` like every other package's. generate.ts compiles the
  * models and does not read the spec-mirror.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";

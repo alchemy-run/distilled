@@ -418,6 +418,7 @@ export * as Ssm from "./ssm.ts";
 export * as SsoAdmin from "./sso-admin.ts";
 export * as SsoOidc from "./sso-oidc.ts";
 export * as Sso from "./sso.ts";
+export * as Startups from "./startups.ts";
 export * as StorageGateway from "./storage-gateway.ts";
 export * as Sts from "./sts.ts";
 export * as Supplychain from "./supplychain.ts";

@@ -549,8 +549,10 @@ export interface MCPWrapped {
   year: number;
   /** When the wrap was computed. */
   generated_at: string;
-  /** When the wrap stops showing, 14 days after it was computed. */
+  /** When the wrap stops showing: January 15 of the next year, in UTC. */
   expires_at: string;
+  /** When the pop-up stops opening on its own: January 1 of the next year, in UTC. The header button still opens the wrap until `expires_at`. */
+  pop_up_until: string;
   /** Values for each story card. */
   cards: MCPWrappedCards;
 }
@@ -961,7 +963,7 @@ export const getMcpAnalyticsIntentCluster: API.OperationMethod<
 }));
 
 export type GetMcpAnalyticsWrappedError = PosthogOpError;
-/** Return the project's MCP Wrapped: a yearly story of its MCP tool calls. The wrap is returned for 14 days after it is computed, and `wrapped` is null outside that window or when the project has none. */
+/** Return the project's MCP Wrapped: a yearly story of its MCP tool calls. The wrap is returned from when it is computed until January 15 of the next year, and `wrapped` is null after that or when the project has none. */
 export const getMcpAnalyticsWrapped: API.OperationMethod<
   GetMcpAnalyticsWrappedRequest,
   MCPWrappedResponse,
@@ -1983,6 +1985,7 @@ function __c18(j: number): any {
           year: S.Number,
           generated_at: S.String,
           expires_at: S.String,
+          pop_up_until: S.String,
           cards: __S(594, __c18, 18),
         }),
       ).annotate({ identifier: "MCPWrapped" });

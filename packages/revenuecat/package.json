@@ -61,7 +61,6 @@
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",
       "worker": "./src/unstable-services/*.ts",
-      "distilled-lazy": "./lib/unstable-services.lazy/*.js",
       "default": "./lib/unstable-services/*.js"
     },
     "./*": {
@@ -92,7 +91,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-02",
-    "specUpdatedAt": "2026-12-02"
+    "generatedAt": "2026-12-13",
+    "specUpdatedAt": "2026-12-11"
   }
 }

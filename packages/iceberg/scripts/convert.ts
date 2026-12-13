@@ -46,6 +46,7 @@
  * Patches: Smithy RFC-6902 files under `patches/catalog/` apply in
  * `finalizeConvert` (there are none yet).
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { writeModel } from "@distilled.cloud/dev/codegen/models";

@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * Coinbase CDP credentials -- hand-written.
  *
@@ -10,6 +9,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * parses the API Key Secret and the base URL when it is built, so a bad
  * value is a `ConfigError` at setup and no call can fail for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -78,7 +79,7 @@ export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError>
       }))
     : Effect.fail(
         new ConfigError({
-          message: `Coinbase apiBaseUrl must be an absolute URL such as ${DEFAULT_API_BASE_URL}; got ${JSON.stringify(config.apiBaseUrl)}`,
+          message: `Coinbase apiBaseUrl must be an absolute URL such as ${DEFAULT_API_BASE_URL}; got ${JSON.stringify(String(config.apiBaseUrl))}`,
         }),
       );
 

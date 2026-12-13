@@ -7,6 +7,7 @@
  * ARM-only program never loads the data-plane code (Storage XML, the
  * Container Registry token exchange).
  */
+
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError, InternalServerError } from "@distilled.cloud/core/errors";
 import type { DeclaredErrorClass } from "@distilled.cloud/core/protocol";
@@ -53,7 +54,8 @@ export const configuredSubscriptionId = (
   uri: string | undefined,
 ): string | ConfigError =>
   creds?.subscriptionId
-    ? encodeURIComponent(creds.subscriptionId)
+    ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `check` (./credentials-service.ts) refused such a subscriptionId when the layer was built
+      encodeURIComponent(creds.subscriptionId)
     : new ConfigError({
         message: `${uri ?? "this operation"} needs a subscriptionId: pass it or configure one on the credentials`,
       });

@@ -262,6 +262,8 @@ export interface Server {
   server_type?: string | undefined;
   /** ID of the placement group the server belongs to. */
   placement_group_id?: string | null | undefined;
+  /** ID of the Dedicated Pool the server belongs to. */
+  dedicated_pool_id?: string | null | undefined;
   /** Current status of the server. */
   status?: ServerStatus | undefined;
   /** List of volumes attached to the server. */
@@ -397,11 +399,7 @@ export type CreatePlacementGroupRequestZone =
   | "it-mil-1"
   | "it-mil-2"
   | "it-mil-3";
-export type PlacementGroupPolicyType =
-  | "unknown_policy_type"
-  | "low_latency"
-  | "max_availability"
-  | "max_availability_enforced";
+export type PlacementGroupPolicyType = "unknown_policy_type" | "low_latency" | "max_availability";
 /** Tags of the placement group. */
 export type CreatePlacementGroupRequestTagsList = Array<string>;
 export interface CreatePlacementGroupRequest {
@@ -427,7 +425,7 @@ export interface PlacementGroup {
   project_id?: string | undefined;
   /** Placement group name. */
   name?: string | undefined;
-  /** Type of the placement group. The type determines how servers within the Placement Group (members) will be allocated, by constraining their location. With `low_latency`, the members are allocated as close to each other as possible. With `max_availability` or `max_availability_enforced`, the members are spread across different physical hosts to maximize availability. The difference between `max_availability` and `max_availability_enforced` is the behavior when the policy cannot be satisfied: - with `max_availability`, the member is allowed to start on a physical node that already holds another member; - with `max_availability_enforced`, the member will fail to start after a short amount of time. */
+  /** Type of the placement group. The type determines how servers within the Placement Group (members) will be allocated, by constraining their location. With `low_latency`, the members are allocated as close to each other as possible. With `max_availability`, the members are spread across different physical hosts to maximize availability. */
   policy_type?: PlacementGroupPolicyType | undefined;
   /** Placement group tags. */
   tags?: PlacementGroupTagsList | undefined;
@@ -631,6 +629,8 @@ export interface CreateServerRequest {
   server_type?: string | undefined;
   /** ID of the placement group the server belongs to. */
   placement_group_id?: string | null | undefined;
+  /** ID of the Dedicated Pool this server belongs to. */
+  dedicated_pool_id?: string | null | undefined;
   /** Volumes to attach to the server. */
   volumes?: CreateServerRequestVolumesList | undefined;
   /** IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use. */
@@ -1069,6 +1069,53 @@ export interface DetachServerVolumeRequest {
   /** ID of the volume to detach. */
   volume_id?: string | undefined;
 }
+export type GetDedicatedPoolRequestZone =
+  | "fr-par-1"
+  | "fr-par-2"
+  | "fr-par-3"
+  | "nl-ams-1"
+  | "nl-ams-2"
+  | "nl-ams-3"
+  | "pl-waw-1"
+  | "pl-waw-2"
+  | "pl-waw-3"
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
+export interface GetDedicatedPoolRequest {
+  /** The zone you want to target */
+  zone?: GetDedicatedPoolRequestZone | (string & {}) | undefined;
+  /** ID of the Dedicated Pool to retrieve. */
+  dedicated_pool_id: string;
+}
+/** Tags associated with the Dedicated Pool. */
+export type DedicatedPoolTagsList = Array<string>;
+export interface DedicatedPoolPhysicalHost {
+  /** The unique identifier of this physical host. */
+  id?: string | undefined;
+}
+/** Physical hosts associated with the Dedicated Pool. */
+export type DedicatedPoolPhysicalHostsList = Array<DedicatedPoolPhysicalHost>;
+export interface DedicatedPool {
+  /** Unique ID of the Dedicated Pool. */
+  id?: string | undefined;
+  /** The SRN of the Dedicated Pool. */
+  srn?: string | undefined;
+  /** Organization ID the Dedicated Pool belongs to. */
+  organization_id?: string | undefined;
+  /** The name of the Dedicated Pool. */
+  name?: string | undefined;
+  /** Tags associated with the Dedicated Pool. */
+  tags?: DedicatedPoolTagsList | undefined;
+  /** Physical hosts associated with the Dedicated Pool. */
+  physical_hosts?: DedicatedPoolPhysicalHostsList | undefined;
+  /** Creation timestamp of the Dedicated Pool. (RFC 3339 format) */
+  created_at?: string | null | undefined;
+  /** Last update timestamp of the Dedicated Pool. (RFC 3339 format) */
+  updated_at?: string | null | undefined;
+  /** Zone of the Dedicated Pool. */
+  zone?: string | undefined;
+}
 export type GetPlacementGroupRequestZone =
   | "fr-par-1"
   | "fr-par-2"
@@ -1300,6 +1347,160 @@ export interface GetUserDataRequest {
   server_id: string;
   /** The key of the user data to retrieve. */
   key: string;
+}
+export type ListDedicatedPoolsRequestZone =
+  | "fr-par-1"
+  | "fr-par-2"
+  | "fr-par-3"
+  | "nl-ams-1"
+  | "nl-ams-2"
+  | "nl-ams-3"
+  | "pl-waw-1"
+  | "pl-waw-2"
+  | "pl-waw-3"
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
+export type ListDedicatedPoolsRequestOrderBy =
+  | "created_at_desc"
+  | "created_at_asc"
+  | "updated_at_desc"
+  | "updated_at_asc";
+export interface ListDedicatedPoolsRequest {
+  /** The zone you want to target */
+  zone?: ListDedicatedPoolsRequestZone | (string & {}) | undefined;
+  /** Token for pagination. */
+  page_token?: string | undefined;
+  /** Number of Dedicated Pools to return per page. */
+  page_size?: number | undefined;
+  /** Order in which to return Dedicated Pools. */
+  order_by?: ListDedicatedPoolsRequestOrderBy | (string & {}) | undefined;
+  /** Organization ID to filter Dedicated Pools by. */
+  organization_id: string;
+}
+/** Tags associated with the Dedicated Pool. */
+export type DedicatedPoolSummaryTagsList = Array<string>;
+export interface DedicatedPoolSummary {
+  /** Unique ID of the Dedicated Pool. */
+  id?: string | undefined;
+  /** SRN of the Dedicated Pool. */
+  srn?: string | undefined;
+  /** Organization ID the Dedicated Pool belongs to. */
+  organization_id?: string | undefined;
+  /** Name of the Dedicated Pool. */
+  name?: string | undefined;
+  /** Tags associated with the Dedicated Pool. */
+  tags?: DedicatedPoolSummaryTagsList | undefined;
+  /** Creation timestamp of the Dedicated Pool. (RFC 3339 format) */
+  created_at?: string | null | undefined;
+  /** Last update timestamp of the Dedicated Pool. (RFC 3339 format) */
+  updated_at?: string | null | undefined;
+  /** Zone of the Dedicated Pool. */
+  zone?: string | undefined;
+}
+/** List of Dedicated Pools. */
+export type ListDedicatedPoolsResponseDedicatedPoolsList = Array<DedicatedPoolSummary>;
+export interface ListDedicatedPoolsResponse {
+  /** List of Dedicated Pools. */
+  dedicated_pools: ListDedicatedPoolsResponseDedicatedPoolsList;
+  /** Token for the next page. */
+  next_page_token?: string | null | undefined;
+  /** Total number of Dedicated Pools. */
+  total_count?: number | undefined;
+}
+export type ListDedicatedPoolServerTypesRequestZone =
+  | "fr-par-1"
+  | "fr-par-2"
+  | "fr-par-3"
+  | "nl-ams-1"
+  | "nl-ams-2"
+  | "nl-ams-3"
+  | "pl-waw-1"
+  | "pl-waw-2"
+  | "pl-waw-3"
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
+export interface ListDedicatedPoolServerTypesRequest {
+  /** The zone you want to target */
+  zone?: ListDedicatedPoolServerTypesRequestZone | (string & {}) | undefined;
+  /** ID of the Dedicated Pool to list Instance types for. */
+  dedicated_pool_id: string;
+  /** Token for pagination. */
+  page_token?: string | undefined;
+  /** Number of Instance types to return per page. */
+  page_size?: number | undefined;
+}
+export type ServerTypeArchitecture = "unknown_architecture" | "x86_64" | "aarch64";
+export type ServerTypeAvailability =
+  | "unknown_availability"
+  | "available"
+  | "low_stock"
+  | "out_of_stock"
+  | "unavailable";
+export interface ServerTypeLimits {
+  /** Maximum number of Private Networks. */
+  private_network_count?: number | undefined;
+  /** Maximum number of filesystems. */
+  file_system_count?: number | undefined;
+  /** Maximum Private Network bandwidth. */
+  private_network_bandwidth?: number | undefined;
+  /** Maximum block storage bandwidth. */
+  block_bandwidth?: number | undefined;
+  /** Maximum internet bandwidth. */
+  internet_bandwidth?: number | undefined;
+  /** Maximum size of local SSD. (in bytes) */
+  l_ssd_size?: number | undefined;
+  /** Maximum size of scratch storage. (in bytes) */
+  scratch_size?: number | undefined;
+  /** Maximum number of scratch volumes. */
+  scratch_volumes_count?: number | undefined;
+  /** Maximum number of IPs. */
+  ip_count?: number | undefined;
+  /** Maximum number of volumes. */
+  volume_count?: number | undefined;
+}
+export interface ServerTypeGpuInfo {
+  /** Manufacturer of the GPU. */
+  manufacturer?: string | undefined;
+  /** Name of the GPU. */
+  name?: string | undefined;
+  /** Memory of the GPU. (in bytes) */
+  memory?: number | undefined;
+}
+export interface DedicatedPoolServerType {
+  /** Name of the server type. */
+  name?: string | undefined;
+  /** Number of vCPUs. */
+  vcpu_count?: number | undefined;
+  /** Number of GPUs. */
+  gpu_count?: number | undefined;
+  /** Amount of memory. (in bytes) */
+  memory?: number | undefined;
+  /** Architecture of the server type. */
+  architecture?: ServerTypeArchitecture | undefined;
+  /** Availability status of the server type. */
+  availability?: ServerTypeAvailability | undefined;
+  /** Limits for the server type. */
+  limits?: ServerTypeLimits | undefined;
+  /** GPU information for the server type. */
+  gpu_info?: ServerTypeGpuInfo | undefined;
+  /** Whether the server type has reached end of service. */
+  end_of_service?: boolean | undefined;
+  /** Number of additional Instances of this type that can currently be started in this Dedicated Pool. */
+  slots_available?: number | undefined;
+  /** The billing SKU for this server type. */
+  sku?: string | undefined;
+}
+/** List of Instance types. */
+export type ListDedicatedPoolServerTypesResponseServerTypesList = Array<DedicatedPoolServerType>;
+export interface ListDedicatedPoolServerTypesResponse {
+  /** List of Instance types. */
+  server_types: ListDedicatedPoolServerTypesResponseServerTypesList;
+  /** Token for the next page. */
+  next_page_token?: string | null | undefined;
+  /** Total number of Instance types. */
+  total_count?: number | undefined;
 }
 export type ListPlacementGroupsRequestZone =
   | "fr-par-1"
@@ -1537,43 +1738,6 @@ export interface ListServerCompatibleTypesRequest {
   /** Number of server types to return per page. */
   page_size?: number | undefined;
 }
-export type ServerTypeArchitecture = "unknown_architecture" | "x86_64" | "aarch64";
-export type ServerTypeAvailability =
-  | "unknown_availability"
-  | "available"
-  | "low_stock"
-  | "out_of_stock"
-  | "unavailable";
-export interface ServerTypeLimits {
-  /** Maximum number of Private Networks. */
-  private_network_count?: number | undefined;
-  /** Maximum number of filesystems. */
-  file_system_count?: number | undefined;
-  /** Maximum Private Network bandwidth. */
-  private_network_bandwidth?: number | undefined;
-  /** Maximum block storage bandwidth. */
-  block_bandwidth?: number | undefined;
-  /** Maximum internet bandwidth. */
-  internet_bandwidth?: number | undefined;
-  /** Maximum size of local SSD. (in bytes) */
-  l_ssd_size?: number | undefined;
-  /** Maximum size of scratch storage. (in bytes) */
-  scratch_size?: number | undefined;
-  /** Maximum number of scratch volumes. */
-  scratch_volumes_count?: number | undefined;
-  /** Maximum number of IPs. */
-  ip_count?: number | undefined;
-  /** Maximum number of volumes. */
-  volume_count?: number | undefined;
-}
-export interface ServerTypeGpuInfo {
-  /** Manufacturer of the GPU. */
-  manufacturer?: string | undefined;
-  /** Name of the GPU. */
-  name?: string | undefined;
-  /** Memory of the GPU. (in bytes) */
-  memory?: number | undefined;
-}
 export interface ServerTypeSpotInfo {
   availability?: ServerTypeAvailability | undefined;
 }
@@ -1629,9 +1793,9 @@ export type ListServersRequestServerIdsList = Array<string>;
 export type ListServersRequestTagsList = Array<string>;
 export type ListServersRequestSecurityGroupIdsList = Array<string>;
 export type ListServersRequestPlacementGroupIdsList = Array<string>;
+export type ListServersRequestDedicatedPoolIdsList = Array<string>;
 export type ListServersRequestPrivateNetworkIdsList = Array<string>;
 export type ListServersRequestMacAddressesList = Array<string>;
-export type ListServersRequestDedicatedPoolIdsList = Array<string>;
 export interface ListServersRequest {
   /** The zone you want to target */
   zone?: ListServersRequestZone | (string & {}) | undefined;
@@ -1655,12 +1819,12 @@ export interface ListServersRequest {
   security_group_ids?: ListServersRequestSecurityGroupIdsList | undefined;
   /** Placement group IDs to filter servers. */
   placement_group_ids?: ListServersRequestPlacementGroupIdsList | undefined;
+  /** Filter servers by dedicated pool IDs. */
+  dedicated_pool_ids?: ListServersRequestDedicatedPoolIdsList | undefined;
   /** Private Network IDs to filter servers. */
   private_network_ids?: ListServersRequestPrivateNetworkIdsList | undefined;
   /** MAC addresses to filter servers. */
   mac_addresses?: ListServersRequestMacAddressesList | undefined;
-  /** Filter servers by dedicated pool IDs. */
-  dedicated_pool_ids?: ListServersRequestDedicatedPoolIdsList | undefined;
 }
 /** Tags associated with the server. */
 export type ServerSummaryTagsList = Array<string>;
@@ -2143,6 +2307,31 @@ export interface StopServerRequest {
   /** ID of the server to stop. */
   server_id: string;
 }
+export type UpdateDedicatedPoolRequestZone =
+  | "fr-par-1"
+  | "fr-par-2"
+  | "fr-par-3"
+  | "nl-ams-1"
+  | "nl-ams-2"
+  | "nl-ams-3"
+  | "pl-waw-1"
+  | "pl-waw-2"
+  | "pl-waw-3"
+  | "it-mil-1"
+  | "it-mil-2"
+  | "it-mil-3";
+/** New tags for the Dedicated Pool. */
+export type UpdateDedicatedPoolRequestTagsList = Array<unknown>;
+export interface UpdateDedicatedPoolRequest {
+  /** The zone you want to target */
+  zone?: UpdateDedicatedPoolRequestZone | (string & {}) | undefined;
+  /** ID of the Dedicated Pool to update. */
+  dedicated_pool_id: string;
+  /** New name for the Dedicated Pool. */
+  name?: string | null | undefined;
+  /** New tags for the Dedicated Pool. */
+  tags?: UpdateDedicatedPoolRequestTagsList | null | undefined;
+}
 export type UpdatePlacementGroupRequestZone =
   | "fr-par-1"
   | "fr-par-2"
@@ -2299,6 +2488,8 @@ export interface UpdateServerRequest {
   server_type?: string | null | undefined;
   /** New placement group ID. */
   placement_group_id?: string | null | undefined;
+  /** New Dedicated Pool ID. */
+  dedicated_pool_id?: string | null | undefined;
   /** New rescue mode setting. */
   rescue_mode?: boolean | null | undefined;
   /** New boot volume ID. */
@@ -2435,7 +2626,7 @@ export const attachServerPrivateNetworkInterface: API.OperationMethod<
   AttachServerPrivateNetworkInterfaceError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<AttachServerPrivateNetworkInterfaceRequest>,
+  input: __S(464, __c29, 0) as any as S.Schema<AttachServerPrivateNetworkInterfaceRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2453,7 +2644,7 @@ export const attachServerVolume: API.OperationMethod<
   AttachServerVolumeError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<AttachServerVolumeRequest>,
+  input: __S(672, __c42, 0) as any as S.Schema<AttachServerVolumeRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2471,8 +2662,8 @@ export const checkTemplate: API.OperationMethod<
   CheckTemplateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<CheckTemplateRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<CheckTemplateResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<CheckTemplateRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<CheckTemplateResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2489,8 +2680,8 @@ export const createPlacementGroup: API.OperationMethod<
   CreatePlacementGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<CreatePlacementGroupRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<PlacementGroup>,
+  input: __S(1088, __c68, 0) as any as S.Schema<CreatePlacementGroupRequest>,
+  output: __S(1104, __c69, 0) as any as S.Schema<PlacementGroup>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2507,8 +2698,8 @@ export const createPrivateNetworkInterface: API.OperationMethod<
   CreatePrivateNetworkInterfaceError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<CreatePrivateNetworkInterfaceRequest>,
-  output: __S(1120, __c70, 0) as any as S.Schema<PrivateNetworkInterface>,
+  input: __S(1200, __c75, 0) as any as S.Schema<CreatePrivateNetworkInterfaceRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<PrivateNetworkInterface>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2525,7 +2716,7 @@ export const createSecurityGroup: API.OperationMethod<
   CreateSecurityGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<CreateSecurityGroupRequest>,
+  input: __S(1232, __c77, 0) as any as S.Schema<CreateSecurityGroupRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<SecurityGroup>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2543,7 +2734,7 @@ export const createServer: API.OperationMethod<
   CreateServerError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1159, __c72, 7) as any as S.Schema<CreateServerRequest>,
+  input: __S(1255, __c78, 7) as any as S.Schema<CreateServerRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2598,7 +2789,7 @@ export const deletePlacementGroup: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<DeletePlacementGroupRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<DeletePlacementGroupResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeletePlacementGroupResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2616,7 +2807,7 @@ export const deletePrivateNetworkInterface: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<DeletePrivateNetworkInterfaceRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<DeletePrivateNetworkInterfaceResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeletePrivateNetworkInterfaceResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2634,7 +2825,7 @@ export const deleteSecurityGroup: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<DeleteSecurityGroupRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<DeleteSecurityGroupResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeleteSecurityGroupResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2652,7 +2843,7 @@ export const deleteSecurityGroupRules: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<DeleteSecurityGroupRulesRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<DeleteSecurityGroupRulesResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeleteSecurityGroupRulesResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2670,7 +2861,7 @@ export const deleteServer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<DeleteServerRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<DeleteServerResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeleteServerResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2688,7 +2879,7 @@ export const deleteTemplate: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<DeleteTemplateRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<DeleteTemplateResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeleteTemplateResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2706,7 +2897,7 @@ export const deleteTemplateUserData: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<DeleteTemplateUserDataRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<DeleteTemplateUserDataResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeleteTemplateUserDataResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2724,7 +2915,7 @@ export const deleteUserData: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<DeleteUserDataRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<DeleteUserDataResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeleteUserDataResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2734,6 +2925,7 @@ export const deleteUserData: API.OperationMethod<
 }));
 
 export type DetachAndDeletePrivateNetworkInterfaceError = ScalewayOpError;
+/** Detach and delete a private network interface Detach a private network interface from a server and then delete it. */
 export const detachAndDeletePrivateNetworkInterface: API.OperationMethod<
   DetachAndDeletePrivateNetworkInterfaceRequest,
   PrivateNetworkInterface,
@@ -2741,7 +2933,7 @@ export const detachAndDeletePrivateNetworkInterface: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<DetachAndDeletePrivateNetworkInterfaceRequest>,
-  output: __S(1120, __c70, 0) as any as S.Schema<PrivateNetworkInterface>,
+  output: __S(1216, __c76, 0) as any as S.Schema<PrivateNetworkInterface>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2822,6 +3014,24 @@ export const detachServerVolume: API.OperationMethod<
   span: "DetachServerVolume",
 }));
 
+export type GetDedicatedPoolError = ScalewayOpError;
+/** Get a Dedicated Pool Get detailed information about a Dedicated Pool. */
+export const getDedicatedPool: API.OperationMethod<
+  GetDedicatedPoolRequest,
+  DedicatedPool,
+  GetDedicatedPoolError,
+  ScalewayOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(368, __c23, 0) as any as S.Schema<GetDedicatedPoolRequest>,
+  output: __S(386, __c24, 2) as any as S.Schema<DedicatedPool>,
+  errors: [],
+  serviceErrors: ScalewayServiceErrors,
+  protocol: ScalewayProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDedicatedPool",
+}));
+
 export type GetPlacementGroupError = ScalewayOpError;
 /** Get a placement group Get a specified placement group. */
 export const getPlacementGroup: API.OperationMethod<
@@ -2830,8 +3040,8 @@ export const getPlacementGroup: API.OperationMethod<
   GetPlacementGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetPlacementGroupRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<PlacementGroup>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetPlacementGroupRequest>,
+  output: __S(1104, __c69, 0) as any as S.Schema<PlacementGroup>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2848,8 +3058,8 @@ export const getPrivateNetworkInterface: API.OperationMethod<
   GetPrivateNetworkInterfaceError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetPrivateNetworkInterfaceRequest>,
-  output: __S(1120, __c70, 0) as any as S.Schema<PrivateNetworkInterface>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetPrivateNetworkInterfaceRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<PrivateNetworkInterface>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2866,8 +3076,8 @@ export const getResourceCounts: API.OperationMethod<
   GetResourceCountsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetResourceCountsRequest>,
-  output: __S(402, __c25, 2) as any as S.Schema<ResourceCounts>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetResourceCountsRequest>,
+  output: __S(434, __c27, 2) as any as S.Schema<ResourceCounts>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2884,7 +3094,7 @@ export const getSecurityGroup: API.OperationMethod<
   GetSecurityGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetSecurityGroupRequest>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetSecurityGroupRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<SecurityGroup>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2902,7 +3112,7 @@ export const getServer: API.OperationMethod<
   GetServerError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetServerRequest>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetServerRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2920,8 +3130,8 @@ export const getServerCloudInit: API.OperationMethod<
   GetServerCloudInitError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetServerCloudInitRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<UserData>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetServerCloudInitRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<UserData>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2938,7 +3148,7 @@ export const getTemplate: API.OperationMethod<
   GetTemplateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetTemplateRequest>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetTemplateRequest>,
   output: __S(132, __c8, 4) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2956,8 +3166,8 @@ export const getTemplateCloudInit: API.OperationMethod<
   GetTemplateCloudInitError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetTemplateCloudInitRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<UserData>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetTemplateCloudInitRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<UserData>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2974,8 +3184,8 @@ export const getTemplateUserData: API.OperationMethod<
   GetTemplateUserDataError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetTemplateUserDataRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<UserData>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetTemplateUserDataRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<UserData>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2992,8 +3202,8 @@ export const getUserData: API.OperationMethod<
   GetUserDataError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetUserDataRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<UserData>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetUserDataRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<UserData>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3001,6 +3211,64 @@ export const getUserData: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetUserData",
 }));
+
+export type ListDedicatedPoolsError = ScalewayOpError;
+/** List Dedicated Pools List Dedicated Pools for an organization. */
+export const listDedicatedPools: API.PaginatedOperationMethod<
+  ListDedicatedPoolsRequest,
+  ListDedicatedPoolsResponse,
+  ListDedicatedPoolsError,
+  ScalewayOpContext,
+  DedicatedPoolSummary
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(592, __c37, 0) as any as S.Schema<ListDedicatedPoolsRequest>,
+    output: __S(595, __c37, 3) as any as S.Schema<ListDedicatedPoolsResponse>,
+    errors: [],
+    serviceErrors: ScalewayServiceErrors,
+    protocol: ScalewayProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDedicatedPools",
+    pagination: {
+      mode: "token",
+      inputToken: "page_token",
+      outputToken: "next_page_token",
+      items: "dedicated_pools",
+      pageSize: "page_size",
+    } as const,
+  }),
+  paginateToken,
+) as any;
+
+export type ListDedicatedPoolServerTypesError = ScalewayOpError;
+/** List Instance types for a Dedicated Pool List Instance types available in a Dedicated Pool and their technical details. */
+export const listDedicatedPoolServerTypes: API.PaginatedOperationMethod<
+  ListDedicatedPoolServerTypesRequest,
+  ListDedicatedPoolServerTypesResponse,
+  ListDedicatedPoolServerTypesError,
+  ScalewayOpContext,
+  DedicatedPoolServerType
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(608, __c38, 0) as any as S.Schema<ListDedicatedPoolServerTypesRequest>,
+    output: __S(611, __c38, 3) as any as S.Schema<ListDedicatedPoolServerTypesResponse>,
+    errors: [],
+    serviceErrors: ScalewayServiceErrors,
+    protocol: ScalewayProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDedicatedPoolServerTypes",
+    pagination: {
+      mode: "token",
+      inputToken: "page_token",
+      outputToken: "next_page_token",
+      items: "server_types",
+      pageSize: "page_size",
+    } as const,
+  }),
+  paginateToken,
+) as any;
 
 export type ListPlacementGroupsError = ScalewayOpError;
 /** List placement groups List all placement groups. */
@@ -3012,8 +3280,8 @@ export const listPlacementGroups: API.PaginatedOperationMethod<
   PlacementGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(560, __c35, 0) as any as S.Schema<ListPlacementGroupsRequest>,
-    output: __S(562, __c35, 2) as any as S.Schema<ListPlacementGroupsResponse>,
+    input: __S(640, __c40, 0) as any as S.Schema<ListPlacementGroupsRequest>,
+    output: __S(642, __c40, 2) as any as S.Schema<ListPlacementGroupsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3041,8 +3309,8 @@ export const listPrivateNetworkInterfaces: API.PaginatedOperationMethod<
   PrivateNetworkInterfaceSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(576, __c36, 0) as any as S.Schema<ListPrivateNetworkInterfacesRequest>,
-    output: __S(578, __c36, 2) as any as S.Schema<ListPrivateNetworkInterfacesResponse>,
+    input: __S(656, __c41, 0) as any as S.Schema<ListPrivateNetworkInterfacesRequest>,
+    output: __S(658, __c41, 2) as any as S.Schema<ListPrivateNetworkInterfacesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3070,8 +3338,8 @@ export const listSecurityGroups: API.PaginatedOperationMethod<
   SecurityGroupSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(592, __c37, 0) as any as S.Schema<ListSecurityGroupsRequest>,
-    output: __S(595, __c37, 3) as any as S.Schema<ListSecurityGroupsResponse>,
+    input: __S(688, __c43, 0) as any as S.Schema<ListSecurityGroupsRequest>,
+    output: __S(691, __c43, 3) as any as S.Schema<ListSecurityGroupsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3099,8 +3367,8 @@ export const listServerCompatibleTypes: API.PaginatedOperationMethod<
   ServerType
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c38, 0) as any as S.Schema<ListServerCompatibleTypesRequest>,
-    output: __S(629, __c39, 5) as any as S.Schema<ListServerCompatibleTypesResponse>,
+    input: __S(704, __c44, 0) as any as S.Schema<ListServerCompatibleTypesRequest>,
+    output: __S(723, __c45, 3) as any as S.Schema<ListServerCompatibleTypesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3128,8 +3396,8 @@ export const listServers: API.PaginatedOperationMethod<
   ServerSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c40, 0) as any as S.Schema<ListServersRequest>,
-    output: __S(643, __c40, 3) as any as S.Schema<ListServersResponse>,
+    input: __S(736, __c46, 0) as any as S.Schema<ListServersRequest>,
+    output: __S(739, __c46, 3) as any as S.Schema<ListServersResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3157,8 +3425,8 @@ export const listServerTypes: API.PaginatedOperationMethod<
   ServerType
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c42, 0) as any as S.Schema<ListServerTypesRequest>,
-    output: __S(629, __c39, 5) as any as S.Schema<ListServerTypesResponse>,
+    input: __S(752, __c47, 0) as any as S.Schema<ListServerTypesRequest>,
+    output: __S(723, __c45, 3) as any as S.Schema<ListServerTypesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3186,8 +3454,8 @@ export const listTemplates: API.PaginatedOperationMethod<
   TemplateSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(688, __c43, 0) as any as S.Schema<ListTemplatesRequest>,
-    output: __S(691, __c43, 3) as any as S.Schema<ListTemplatesResponse>,
+    input: __S(768, __c48, 0) as any as S.Schema<ListTemplatesRequest>,
+    output: __S(771, __c48, 3) as any as S.Schema<ListTemplatesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3215,8 +3483,8 @@ export const listTemplateUserDataKeys: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c44, 0) as any as S.Schema<ListTemplateUserDataKeysRequest>,
-    output: __S(720, __c45, 0) as any as S.Schema<ListTemplateUserDataKeysResponse>,
+    input: __S(784, __c49, 0) as any as S.Schema<ListTemplateUserDataKeysRequest>,
+    output: __S(800, __c50, 0) as any as S.Schema<ListTemplateUserDataKeysResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3244,8 +3512,8 @@ export const listUserDataKeys: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c46, 0) as any as S.Schema<ListUserDataKeysRequest>,
-    output: __S(720, __c45, 0) as any as S.Schema<ListUserDataKeysResponse>,
+    input: __S(816, __c51, 0) as any as S.Schema<ListUserDataKeysRequest>,
+    output: __S(800, __c50, 0) as any as S.Schema<ListUserDataKeysResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -3271,7 +3539,7 @@ export const pauseServer: API.OperationMethod<
   PauseServerError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<PauseServerRequest>,
+  input: __S(832, __c52, 0) as any as S.Schema<PauseServerRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3289,7 +3557,7 @@ export const rebootServer: API.OperationMethod<
   RebootServerError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<RebootServerRequest>,
+  input: __S(848, __c53, 0) as any as S.Schema<RebootServerRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3307,7 +3575,7 @@ export const setSecurityGroupRules: API.OperationMethod<
   SetSecurityGroupRulesError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<SetSecurityGroupRulesRequest>,
+  input: __S(864, __c54, 0) as any as S.Schema<SetSecurityGroupRulesRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<SecurityGroup>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3325,8 +3593,8 @@ export const setServerCloudInit: API.OperationMethod<
   SetServerCloudInitError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<SetServerCloudInitRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<SetServerCloudInitResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<SetServerCloudInitRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<SetServerCloudInitResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3343,7 +3611,7 @@ export const setServerDefaultIP: API.OperationMethod<
   SetServerDefaultIPError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<SetServerDefaultIPRequest>,
+  input: __S(928, __c58, 0) as any as S.Schema<SetServerDefaultIPRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3361,8 +3629,8 @@ export const setTemplateCloudInit: API.OperationMethod<
   SetTemplateCloudInitError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<SetTemplateCloudInitRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<SetTemplateCloudInitResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<SetTemplateCloudInitRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<SetTemplateCloudInitResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3379,8 +3647,8 @@ export const setTemplateUserData: API.OperationMethod<
   SetTemplateUserDataError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<SetTemplateUserDataRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<SetTemplateUserDataResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<SetTemplateUserDataRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<SetTemplateUserDataResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3397,8 +3665,8 @@ export const setUserData: API.OperationMethod<
   SetUserDataError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<SetUserDataRequest>,
-  output: __S(864, __c54, 0) as any as S.Schema<SetUserDataResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<SetUserDataRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<SetUserDataResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3415,7 +3683,7 @@ export const startServer: API.OperationMethod<
   StartServerError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<StartServerRequest>,
+  input: __S(992, __c62, 0) as any as S.Schema<StartServerRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3433,7 +3701,7 @@ export const stopAndDeleteServer: API.OperationMethod<
   StopAndDeleteServerError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<StopAndDeleteServerRequest>,
+  input: __S(1008, __c63, 0) as any as S.Schema<StopAndDeleteServerRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3451,7 +3719,7 @@ export const stopServer: API.OperationMethod<
   StopServerError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<StopServerRequest>,
+  input: __S(1040, __c65, 0) as any as S.Schema<StopServerRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3459,6 +3727,24 @@ export const stopServer: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "StopServer",
+}));
+
+export type UpdateDedicatedPoolError = ScalewayOpError;
+/** Update a Dedicated Pool Update the name and tags of a Dedicated Pool. */
+export const updateDedicatedPool: API.OperationMethod<
+  UpdateDedicatedPoolRequest,
+  DedicatedPool,
+  UpdateDedicatedPoolError,
+  ScalewayOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1056, __c66, 0) as any as S.Schema<UpdateDedicatedPoolRequest>,
+  output: __S(386, __c24, 2) as any as S.Schema<DedicatedPool>,
+  errors: [],
+  serviceErrors: ScalewayServiceErrors,
+  protocol: ScalewayProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateDedicatedPool",
 }));
 
 export type UpdatePlacementGroupError = ScalewayOpError;
@@ -3469,8 +3755,8 @@ export const updatePlacementGroup: API.OperationMethod<
   UpdatePlacementGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<UpdatePlacementGroupRequest>,
-  output: __S(1072, __c67, 0) as any as S.Schema<PlacementGroup>,
+  input: __S(1072, __c67, 0) as any as S.Schema<UpdatePlacementGroupRequest>,
+  output: __S(1104, __c69, 0) as any as S.Schema<PlacementGroup>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3487,8 +3773,8 @@ export const updatePrivateNetworkInterface: API.OperationMethod<
   UpdatePrivateNetworkInterfaceError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<UpdatePrivateNetworkInterfaceRequest>,
-  output: __S(1120, __c70, 0) as any as S.Schema<PrivateNetworkInterface>,
+  input: __S(1120, __c70, 0) as any as S.Schema<UpdatePrivateNetworkInterfaceRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<PrivateNetworkInterface>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3505,7 +3791,7 @@ export const updateSecurityGroup: API.OperationMethod<
   UpdateSecurityGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<UpdateSecurityGroupRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<UpdateSecurityGroupRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<SecurityGroup>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3523,7 +3809,7 @@ export const updateSecurityGroupRule: API.OperationMethod<
   UpdateSecurityGroupRuleError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<UpdateSecurityGroupRuleRequest>,
+  input: __S(1152, __c72, 0) as any as S.Schema<UpdateSecurityGroupRuleRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<SecurityGroup>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3541,7 +3827,7 @@ export const updateServer: API.OperationMethod<
   UpdateServerError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1041, __c65, 1) as any as S.Schema<UpdateServerRequest>,
+  input: __S(1169, __c73, 1) as any as S.Schema<UpdateServerRequest>,
   output: __S(92, __c5, 12) as any as S.Schema<Server>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3559,7 +3845,7 @@ export const updateTemplate: API.OperationMethod<
   UpdateTemplateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1090, __c68, 2) as any as S.Schema<UpdateTemplateRequest>,
+  input: __S(1186, __c74, 2) as any as S.Schema<UpdateTemplateRequest>,
   output: __S(132, __c8, 4) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -3774,6 +4060,7 @@ function __c5(j: number): any {
           tags: S.optional(__S(16, __c1, 0)),
           server_type: S.optional(S.String),
           placement_group_id: S.optional(S.NullOr(S.String)),
+          dedicated_pool_id: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
           volumes: S.optional(__S(81, __c5, 1)),
           filesystems: S.optional(__S(83, __c5, 3)),
@@ -4165,6 +4452,50 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zone: S.optional(S.String.pipe(T.Label())),
+          dedicated_pool_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "GetDedicatedPoolRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DedicatedPoolPhysicalHost" });
+    case 1:
+      return S.Array(__S(384, __c24, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          srn: S.optional(S.String),
+          organization_id: S.optional(S.String),
+          name: S.optional(S.String),
+          tags: S.optional(__S(16, __c1, 0)),
+          physical_hosts: S.optional(__S(385, __c24, 1)),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DedicatedPool" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
           placement_group_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4177,7 +4508,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetPlacementGroupRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4195,7 +4526,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetPrivateNetworkInterfaceRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4219,7 +4550,7 @@ function __c25(j: number): any {
         S.Struct({
           servers: S.optional(S.Number),
           gpu_servers: S.optional(S.Number),
-          servers_by_type: S.optional(__S(401, __c25, 1)),
+          servers_by_type: S.optional(__S(433, __c27, 1)),
           security_groups: S.optional(S.Number),
           placement_groups: S.optional(S.Number),
           snapshots: S.optional(S.Number),
@@ -4234,7 +4565,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ResourceCounts" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4252,25 +4583,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetSecurityGroupRequest" });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          server_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/instance/v2alpha1/zones/{zone}/servers/{server_id}",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "GetServerRequest" });
-  }
-}
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4289,7 +4602,25 @@ function __c28(j: number): any {
       ).annotate({ identifier: "AttachServerPrivateNetworkInterfaceRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          server_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/instance/v2alpha1/zones/{zone}/servers/{server_id}",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "GetServerRequest" });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4307,7 +4638,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetServerCloudInitRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4318,7 +4649,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UserData" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4336,7 +4667,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetTemplateRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4354,7 +4685,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetTemplateCloudInitRequest" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4373,7 +4704,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetTemplateUserDataRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4392,7 +4723,124 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetUserDataRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          page_token: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          organization_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/instance/v2alpha1/zones/{zone}/dedicated-pools",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListDedicatedPoolsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          srn: S.optional(S.String),
+          organization_id: S.optional(S.String),
+          name: S.optional(S.String),
+          tags: S.optional(__S(16, __c1, 0)),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DedicatedPoolSummary" });
+    case 2:
+      return S.Array(__S(593, __c37, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          dedicated_pools: __S(594, __c37, 2),
+          next_page_token: S.optional(S.NullOr(S.String)),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListDedicatedPoolsResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          dedicated_pool_id: S.String.pipe(T.Label()),
+          page_token: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}/server-types",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListDedicatedPoolServerTypesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          vcpu_count: S.optional(S.Number),
+          gpu_count: S.optional(S.Number),
+          memory: S.optional(S.Number),
+          architecture: S.optional(S.String),
+          availability: S.optional(S.String),
+          limits: S.optional(__S(624, __c39, 0)),
+          gpu_info: S.optional(__S(625, __c39, 1)),
+          end_of_service: S.optional(S.Boolean),
+          slots_available: S.optional(S.Number),
+          sku: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DedicatedPoolServerType" });
+    case 2:
+      return S.Array(__S(609, __c38, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          server_types: __S(610, __c38, 2),
+          next_page_token: S.optional(S.NullOr(S.String)),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListDedicatedPoolServerTypesResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          private_network_count: S.optional(S.Number),
+          file_system_count: S.optional(S.Number),
+          private_network_bandwidth: S.optional(S.Number),
+          block_bandwidth: S.optional(S.Number),
+          internet_bandwidth: S.optional(S.Number),
+          l_ssd_size: S.optional(S.Number),
+          scratch_size: S.optional(S.Number),
+          scratch_volumes_count: S.optional(S.Number),
+          ip_count: S.optional(S.Number),
+          volume_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ServerTypeLimits" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          manufacturer: S.optional(S.String),
+          name: S.optional(S.String),
+          memory: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ServerTypeGpuInfo" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4415,18 +4863,18 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListPlacementGroupsRequest" });
     case 1:
-      return S.Array(__S(1072, __c67, 0));
+      return S.Array(__S(1104, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          placement_groups: __S(561, __c35, 1),
+          placement_groups: __S(641, __c40, 1),
           next_page_token: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListPlacementGroupsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4450,18 +4898,39 @@ function __c36(j: number): any {
         ),
       ).annotate({ identifier: "ListPrivateNetworkInterfacesRequest" });
     case 1:
-      return S.Array(__S(1120, __c70, 0));
+      return S.Array(__S(1216, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          private_network_interfaces: __S(577, __c36, 1),
+          private_network_interfaces: __S(657, __c41, 1),
           next_page_token: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListPrivateNetworkInterfacesResponse" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          server_id: S.String.pipe(T.Label()),
+          volume_id: S.optional(S.String),
+          volume_type: S.optional(S.String),
+          boot_volume: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/instance/v2alpha1/zones/{zone}/servers/{server_id}/attach-volume",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "AttachServerVolumeRequest" });
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4503,18 +4972,18 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "SecurityGroupSummary" });
     case 2:
-      return S.Array(__S(593, __c37, 1));
+      return S.Array(__S(689, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          security_groups: __S(594, __c37, 2),
+          security_groups: __S(690, __c43, 2),
           next_page_token: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListSecurityGroupsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4534,38 +5003,15 @@ function __c38(j: number): any {
       ).annotate({ identifier: "ListServerCompatibleTypesRequest" });
   }
 }
-function __c39(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          private_network_count: S.optional(S.Number),
-          file_system_count: S.optional(S.Number),
-          private_network_bandwidth: S.optional(S.Number),
-          block_bandwidth: S.optional(S.Number),
-          internet_bandwidth: S.optional(S.Number),
-          l_ssd_size: S.optional(S.Number),
-          scratch_size: S.optional(S.Number),
-          scratch_volumes_count: S.optional(S.Number),
-          ip_count: S.optional(S.Number),
-          volume_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ServerTypeLimits" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          manufacturer: S.optional(S.String),
-          name: S.optional(S.String),
-          memory: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ServerTypeGpuInfo" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           availability: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServerTypeSpotInfo" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -4577,23 +5023,23 @@ function __c39(j: number): any {
           limits: S.optional(__S(624, __c39, 0)),
           gpu_info: S.optional(__S(625, __c39, 1)),
           end_of_service: S.optional(S.Boolean),
-          spot_info: S.optional(__S(626, __c39, 2)),
+          spot_info: S.optional(__S(720, __c45, 0)),
           sku: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServerType" });
-    case 4:
-      return S.Array(__S(627, __c39, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(721, __c45, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          server_types: __S(628, __c39, 4),
+          server_types: __S(722, __c45, 2),
           next_page_token: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListServerCompatibleTypesResponse" });
   }
 }
-function __c40(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4609,9 +5055,9 @@ function __c40(j: number): any {
           tags: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           security_group_ids: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           placement_group_ids: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dedicated_pool_ids: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           private_network_ids: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           mac_addresses: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dedicated_pool_ids: S.optional(__S(16, __c1, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4640,39 +5086,18 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "ServerSummary" });
     case 2:
-      return S.Array(__S(641, __c40, 1));
+      return S.Array(__S(737, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          servers: __S(642, __c40, 2),
+          servers: __S(738, __c46, 2),
           next_page_token: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListServersResponse" });
   }
 }
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          server_id: S.String.pipe(T.Label()),
-          volume_id: S.optional(S.String),
-          volume_type: S.optional(S.String),
-          boot_volume: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/instance/v2alpha1/zones/{zone}/servers/{server_id}/attach-volume",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "AttachServerVolumeRequest" });
-  }
-}
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4691,7 +5116,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ListServerTypesRequest" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4737,18 +5162,18 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "TemplateSummary" });
     case 2:
-      return S.Array(__S(689, __c43, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          templates: __S(690, __c43, 2),
+          templates: __S(770, __c48, 2),
           next_page_token: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListTemplatesResponse" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4768,7 +5193,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListTemplateUserDataKeysRequest" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4780,7 +5205,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ListTemplateUserDataKeysResponse" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4800,7 +5225,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ListUserDataKeysRequest" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4818,7 +5243,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "PauseServerRequest" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4836,7 +5261,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "RebootServerRequest" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4855,7 +5280,31 @@ function __c49(j: number): any {
       ).annotate({ identifier: "SetSecurityGroupRulesRequest" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          template_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/instance/v2alpha1/zones/{zone}/templates/{template_id}/check",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "CheckTemplateRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CheckTemplateResponse" });
+  }
+}
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4874,7 +5323,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "SetServerCloudInitRequest" });
   }
 }
-function __c51(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4893,7 +5342,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "SetServerDefaultIPRequest" });
   }
 }
-function __c52(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4912,31 +5361,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "SetTemplateCloudInitRequest" });
   }
 }
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          template_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/instance/v2alpha1/zones/{zone}/templates/{template_id}/check",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "CheckTemplateRequest" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "CheckTemplateResponse" });
-  }
-}
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4956,7 +5381,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "SetTemplateUserDataRequest" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4976,7 +5401,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "SetUserDataRequest" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4994,7 +5419,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "StartServerRequest" });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5002,11 +5427,11 @@ function __c58(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           server_id: S.String.pipe(T.Label()),
           delete_all_ips: S.optional(S.NullOr(S.Boolean)),
-          delete_ip_ids: S.optional(S.NullOr(__S(944, __c59, 0))),
+          delete_ip_ids: S.optional(S.NullOr(__S(1024, __c64, 0))),
           delete_all_volumes: S.optional(S.NullOr(S.Boolean)),
-          delete_volume_ids: S.optional(S.NullOr(__S(944, __c59, 0))),
+          delete_volume_ids: S.optional(S.NullOr(__S(1024, __c64, 0))),
           keep_all_private_nics: S.optional(S.NullOr(S.Boolean)),
-          delete_private_nic_ids: S.optional(S.NullOr(__S(944, __c59, 0))),
+          delete_private_nic_ids: S.optional(S.NullOr(__S(1024, __c64, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5018,13 +5443,13 @@ function __c58(j: number): any {
       ).annotate({ identifier: "StopAndDeleteServerRequest" });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5042,7 +5467,27 @@ function __c60(j: number): any {
       ).annotate({ identifier: "StopServerRequest" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          dedicated_pool_id: S.String.pipe(T.Label()),
+          name: S.optional(S.NullOr(S.String)),
+          tags: S.optional(S.NullOr(__S(1024, __c64, 0))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDedicatedPoolRequest" });
+  }
+}
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5051,7 +5496,7 @@ function __c61(j: number): any {
           placement_group_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           policy_type: S.optional(S.String),
-          tags: S.optional(S.NullOr(__S(944, __c59, 0))),
+          tags: S.optional(S.NullOr(__S(1024, __c64, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5063,7 +5508,46 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdatePlacementGroupRequest" });
   }
 }
-function __c62(j: number): any {
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          project_id: S.optional(S.String),
+          name: S.optional(S.String),
+          policy_type: S.optional(S.String),
+          tags: S.optional(__S(16, __c1, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/instance/v2alpha1/zones/{zone}/placement-groups",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "CreatePlacementGroupRequest" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          srn: S.optional(S.String),
+          project_id: S.optional(S.String),
+          name: S.optional(S.String),
+          policy_type: S.optional(S.String),
+          tags: S.optional(__S(16, __c1, 0)),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlacementGroup" });
+  }
+}
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5071,7 +5555,7 @@ function __c62(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           private_network_interface_id: S.String.pipe(T.Label()),
           security_group_id: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(944, __c59, 0))),
+          tags: S.optional(S.NullOr(__S(1024, __c64, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5083,7 +5567,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdatePrivateNetworkInterfaceRequest" });
   }
 }
-function __c63(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5093,7 +5577,7 @@ function __c63(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           disable_default_rules: S.optional(S.NullOr(S.Boolean)),
-          tags: S.optional(S.NullOr(__S(944, __c59, 0))),
+          tags: S.optional(S.NullOr(__S(1024, __c64, 0))),
           project_default: S.optional(S.NullOr(S.Boolean)),
           inbound_default_action: S.optional(S.String),
           outbound_default_action: S.optional(S.String),
@@ -5109,7 +5593,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateSecurityGroupRequest" });
   }
 }
-function __c64(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5135,7 +5619,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "UpdateSecurityGroupRuleRequest" });
   }
 }
-function __c65(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5149,14 +5633,15 @@ function __c65(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           server_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(944, __c59, 0))),
+          tags: S.optional(S.NullOr(__S(1024, __c64, 0))),
           server_type: S.optional(S.NullOr(S.String)),
           placement_group_id: S.optional(S.NullOr(S.String)),
+          dedicated_pool_id: S.optional(S.NullOr(S.String)),
           rescue_mode: S.optional(S.NullOr(S.Boolean)),
           boot_volume_id: S.optional(S.NullOr(S.String)),
           windows_rdp_ssh_key_id: S.optional(S.NullOr(S.String)),
           protected: S.optional(S.NullOr(S.Boolean)),
-          public_network_interface: S.optional(__S(1040, __c65, 0)),
+          public_network_interface: S.optional(__S(1168, __c73, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5168,46 +5653,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateServerRequest" });
   }
 }
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          project_id: S.optional(S.String),
-          name: S.optional(S.String),
-          policy_type: S.optional(S.String),
-          tags: S.optional(__S(16, __c1, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/instance/v2alpha1/zones/{zone}/placement-groups",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "CreatePlacementGroupRequest" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          srn: S.optional(S.String),
-          project_id: S.optional(S.String),
-          name: S.optional(S.String),
-          policy_type: S.optional(S.String),
-          tags: S.optional(__S(16, __c1, 0)),
-          created_at: S.optional(S.NullOr(S.String)),
-          updated_at: S.optional(S.NullOr(S.String)),
-          zone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PlacementGroup" });
-  }
-}
-function __c68(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5227,14 +5673,14 @@ function __c68(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           template_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(944, __c59, 0))),
-          server_tags: S.optional(S.NullOr(__S(944, __c59, 0))),
+          tags: S.optional(S.NullOr(__S(1024, __c64, 0))),
+          server_tags: S.optional(S.NullOr(__S(1024, __c64, 0))),
           server_type: S.optional(S.NullOr(S.String)),
           security_group_id: S.optional(S.NullOr(S.String)),
           placement_group_id: S.optional(S.NullOr(S.String)),
-          update_volumes: S.optional(__S(1088, __c68, 0)),
-          update_private_networks: S.optional(__S(1089, __c68, 1)),
-          filesystem_ids: S.optional(S.NullOr(__S(944, __c59, 0))),
+          update_volumes: S.optional(__S(1184, __c74, 0)),
+          update_private_networks: S.optional(__S(1185, __c74, 1)),
+          filesystem_ids: S.optional(S.NullOr(__S(1024, __c64, 0))),
           public_ip_v4_count: S.optional(S.NullOr(S.Number)),
           public_ip_v6_count: S.optional(S.NullOr(S.Number)),
           windows_rdp_ssh_key_id: S.optional(S.NullOr(S.String)),
@@ -5249,7 +5695,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "UpdateTemplateRequest" });
   }
 }
-function __c69(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5272,7 +5718,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreatePrivateNetworkInterfaceRequest" });
   }
 }
-function __c70(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5294,7 +5740,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "PrivateNetworkInterface" });
   }
 }
-function __c71(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5320,7 +5766,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateSecurityGroupRequest" });
   }
 }
-function __c72(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5338,11 +5784,11 @@ function __c72(j: number): any {
         S.Struct({
           volume_type: S.optional(S.String),
           volume_id: S.optional(S.NullOr(S.String)),
-          new_volume: S.optional(S.NullOr(__S(1152, __c72, 0))),
+          new_volume: S.optional(S.NullOr(__S(1248, __c78, 0))),
         }),
       ).annotate({ identifier: "CreateServerRequestServerVolume" });
     case 2:
-      return S.Array(__S(1153, __c72, 1));
+      return S.Array(__S(1249, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5354,16 +5800,16 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ipam_ip_id: S.optional(S.NullOr(S.String)),
-          new_ip: S.optional(S.NullOr(__S(1155, __c72, 3))),
+          new_ip: S.optional(S.NullOr(__S(1251, __c78, 3))),
         }),
       ).annotate({ identifier: "CreateServerRequestServerIP" });
     case 5:
-      return S.Array(__S(1156, __c72, 4));
+      return S.Array(__S(1252, __c78, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           security_group_id: S.optional(S.NullOr(S.String)),
-          ips: S.optional(__S(1157, __c72, 5)),
+          ips: S.optional(__S(1253, __c78, 5)),
         }),
       ).annotate({ identifier: "CreateServerRequestPublicNetworkInterface" });
     case 7:
@@ -5375,9 +5821,10 @@ function __c72(j: number): any {
           tags: S.optional(__S(16, __c1, 0)),
           server_type: S.optional(S.String),
           placement_group_id: S.optional(S.NullOr(S.String)),
-          volumes: S.optional(__S(1154, __c72, 2)),
+          dedicated_pool_id: S.optional(S.NullOr(S.String)),
+          volumes: S.optional(__S(1250, __c78, 2)),
           windows_rdp_ssh_key_id: S.optional(S.NullOr(S.String)),
-          public_network_interface: S.optional(__S(1158, __c72, 6)),
+          public_network_interface: S.optional(__S(1254, __c78, 6)),
         }).pipe(
           T.Http({
             method: "POST",

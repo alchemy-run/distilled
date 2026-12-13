@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +104,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateTeamRequestAttributionUtm {
   /** UTM source */
@@ -295,7 +325,9 @@ export type TeamDefaultRolesTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -415,7 +447,10 @@ export type TeamDeploymentStorageRolloutCohort =
   | "high"
   | "low"
   | "medium"
+  | "medium_no_billing_history"
   | "medium_plus"
+  | "medium_under_50g"
+  | "medium_under_5_percent"
   | "metered_opt_in";
 export type TeamDeploymentStorageRolloutMeterReason =
   | "low_scheduled"
@@ -517,7 +552,9 @@ export type TeamMembershipTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -648,7 +685,9 @@ export type TeamSamlRolesValueCase1TeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -946,7 +985,9 @@ export type GetTeamMembersResponseEmailInviteCodesItemTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1190,7 +1231,9 @@ export type TeamLimitedMembershipTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1369,7 +1412,9 @@ export type InvitedTeamMemberTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1912,6 +1957,7 @@ export interface UpdateTeamRequest {
 }
 export type UpdateTeamMemberRequestTeamPermissionsItem =
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "IntegrationManager"
   | "CreateProject"
   | "FullProductionDeployment"
@@ -1927,6 +1973,7 @@ export type UpdateTeamMemberRequestTeamPermissionsItem =
   | "AiGatewayBudgetManager"
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
+  | "AiTranscriptsFromTeamViewer"
   | "V0Builder"
   | "V0Chatter"
   | "V0Viewer";
@@ -1967,7 +2014,7 @@ export interface UpdateTeamMemberResponse {
   id: string;
 }
 export type CreateTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Create a Team Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. */
+/** Create a Team Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. To create a team in an organization, use `POST /v1/organizations/{organizationId}/teams`. */
 export const createTeam: API.OperationMethod<
   CreateTeamRequest,
   CreateTeamResponse,

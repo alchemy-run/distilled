@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,44 +106,54 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
-
-export type KeyVariantEnum = "VARIANT_UNSPECIFIED" | "VARIANT_CPU" | "VARIANT_GPU" | "VARIANT_TPU";
-export type KeyShapeEnum = "SHAPE_UNSPECIFIED" | "SHAPE_STANDARD" | "SHAPE_HIGHMEM";
-/** Key fields that uniquely identify a runtime spec. */
-export interface Key {
-  /** Required. Runtime variant. */
-  variant?: KeyVariantEnum | (string & {}) | undefined;
-  /** Required. Runtime accelerator model name (e.g., "T4", "L4", "A100"). For CPU runtime specs, this field will be "NONE". */
-  accelerator?: string | undefined;
-  /** Required. Runtime shape. */
-  shape?: KeyShapeEnum | (string & {}) | undefined;
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
 }
+
 /** Connection info used to authenticate to the runtime. */
 export interface ConnectionInfo {
   /** Required. Output only. The authenticated URL that can be used to connect to the runtime. */
   url?: string | undefined;
-  /** Required. Output only. The runtime proxy token. This is a short-lived credential used to authenticate to the runtime. Clients should set this token as the value of the `X-Colab-Runtime-Proxy-Token` HTTP header when connecting to the runtime, and call the GetRuntime API to refresh this token when approaching `expire_time`. */
-  token?: string | Redacted.Redacted<string> | undefined;
   /** Required. Output only. The expiration time of the runtime proxy token. */
   expireTime?: string | undefined;
+  /** Required. Output only. The runtime proxy token. This is a short-lived credential used to authenticate to the runtime. Clients should set this token as the value of the `X-Colab-Runtime-Proxy-Token` HTTP header when connecting to the runtime, and call the GetRuntime API to refresh this token when approaching `expire_time`. */
+  token?: string | Redacted.Redacted<string> | undefined;
+}
+export type KeyShapeEnum = "SHAPE_UNSPECIFIED" | "SHAPE_STANDARD" | "SHAPE_HIGHMEM";
+export type KeyVariantEnum = "VARIANT_UNSPECIFIED" | "VARIANT_CPU" | "VARIANT_GPU" | "VARIANT_TPU";
+/** Key fields that uniquely identify a runtime spec. */
+export interface Key {
+  /** Required. Runtime shape. */
+  shape?: KeyShapeEnum | (string & {}) | undefined;
+  /** Required. Runtime accelerator model name (e.g., "T4", "L4", "A100"). For CPU runtime specs, this field will be "NONE". */
+  accelerator?: string | undefined;
+  /** Required. Runtime variant. */
+  variant?: KeyVariantEnum | (string & {}) | undefined;
 }
 /** A Colab managed runtime. This is essentially a Jupyter server that runs on Google infrastructure. Clients should use the connection_info provided to connect to the runtime, and leverage the standard Jupyter [REST API](https://jupyter-server.readthedocs.io/en/stable/developers/rest-api.html) and/or [client library](https://jupyter-client.readthedocs.io/en/stable/api/jupyter_client.html) to interact with the runtime. */
 export interface Runtime {
-  /** Optional. The version of the runtime image. See [Colab Runtime Version FAQ](https://research.google.com/colaboratory/runtime-version-faq.html) for supported runtime versions. If omitted (empty), the latest runtime image is used. */
-  version?: string | undefined;
-  /** Required. The specification of the runtime. When calling `CreateRuntime`, this field should be set to an eligible runtime spec obtained from the ListRuntimeSpecsResponse. */
-  runtimeSpec?: Key | undefined;
-  /** Identifier. The name of the runtime in the format `runtimes/{runtime_id}`, where `runtime_id` is either the value supplied via CreateRuntimeRequest.runtime_id or, if none was supplied, a random ID generated by the backend. */
-  name?: string | undefined;
   /** Output only. The connection info used to authenticate to the runtime. */
   connectionInfo?: ConnectionInfo | undefined;
+  /** Identifier. The name of the runtime in the format `runtimes/{runtime_id}`, where `runtime_id` is either the value supplied via CreateRuntimeRequest.runtime_id or, if none was supplied, a random ID generated by the backend. */
+  name?: string | undefined;
+  /** Required. The specification of the runtime. When calling `CreateRuntime`, this field should be set to an eligible runtime spec obtained from the ListRuntimeSpecsResponse. */
+  runtimeSpec?: Key | undefined;
+  /** Optional. The version of the runtime image. See [Colab Runtime Version FAQ](https://research.google.com/colaboratory/runtime-version-faq.html) for supported runtime versions. If omitted (empty), the latest runtime image is used. */
+  version?: string | undefined;
 }
 export interface CreateRuntimesRequest extends Runtime {
-  /** Optional. A unique identifier for this request. This request is only idempotent if a `request_id` is provided. See [AIP-155](https://google.aip.dev/155) for more details. If provided, the request ID must be in UUID4 format per https://linter.aip.dev/155/request-id-format. */
-  requestId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A unique identifier for the runtime. If not supplied, a random ID will be generated. If a runtime with the given ID owned by the requesting user already exists, a completed Operation with an [`ALREADY_EXISTS` (code: 6)](https://github.com/googleapis/googleapis/blob/437254f595a380cd9323111700ce0fcf9d6d2c21/google/rpc/code.proto#L84) error will be returned. See [AIP-133](https://google.aip.dev/133#user-specified-ids) for more details. The ID must conform to [RFC-1034](https://datatracker.ietf.org/doc/html/rfc1034), specifically: - 1 to 63 characters - Lower-case letters, digits, and hyphens - Start with a letter - End with a letter or digit */
   runtimeId?: string | undefined;
+  /** Optional. A unique identifier for this request. This request is only idempotent if a `request_id` is provided. See [AIP-155](https://google.aip.dev/155) for more details. If provided, the request ID must be in UUID4 format per https://linter.aip.dev/155/request-id-format. */
+  requestId?: string | undefined;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -134,18 +168,20 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export interface DeleteRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the runtime to unassign. Format: `runtimes/{runtime_id}`. */
   name: string;
   /** Optional. If set to `true`, and the runtime is not found, the request will succeed but no action will be taken on the server. */
@@ -154,10 +190,14 @@ export interface DeleteRuntimesRequest {
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface GetRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the runtime to retrieve. Format: `runtimes/{runtime_id}`. */
   name: string;
 }
 export interface GetSubscriptionV1betaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the subscription to retrieve. The only valid value is "subscription". */
   name: string;
 }
@@ -168,19 +208,25 @@ export type SubscriptionTierEnum =
   | "SUBSCRIPTION_TIER_PRO_PLUS";
 /** Colab user subscription information. */
 export interface Subscription {
-  /** Required. User's Colab subscription tier. */
-  tier?: SubscriptionTierEnum | undefined;
   /** Identifier. Name of the subscription. This will always be "subscription". */
   name?: string | undefined;
+  /** Required. User's Colab subscription tier. */
+  tier?: SubscriptionTierEnum | undefined;
 }
-export interface ListRuntimesRequest {}
+export interface ListRuntimesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type RuntimeList = Array<Runtime>;
 /** Response message for `ListRuntimes`. */
 export interface ListRuntimesResponse {
   /** The list of runtimes assigned to the requesting user. */
   runtimes?: RuntimeList | undefined;
 }
-export interface ListRuntimespecsRequest {}
+export interface ListRuntimespecsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 /** A specification of a runtime. */
 export interface RuntimeSpec {
   /** Required. The key of the runtime spec. */
@@ -310,8 +356,9 @@ function __c0(j: number): any {
         S.Extend(
           __S(9, __c1, 1),
           S.Struct({
-            requestId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             runtimeId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -336,11 +383,11 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(1, __c0, 1)),
           name: S.optional(S.String),
           error: S.optional(__S(3, __c0, 3)),
+          metadata: S.optional(__S(1, __c0, 1)),
           response: S.optional(__S(1, __c0, 1)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -351,17 +398,17 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expireTime: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ConnectionInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          runtimeSpec: S.optional(__S(16, __c2, 0)),
-          name: S.optional(S.String),
           connectionInfo: S.optional(__S(8, __c1, 0)),
+          name: S.optional(S.String),
+          runtimeSpec: S.optional(__S(16, __c2, 0)),
+          version: S.optional(S.String),
         }),
       ).annotate({ identifier: "Runtime" });
   }
@@ -371,9 +418,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          variant: S.optional(S.String),
-          accelerator: S.optional(S.String),
           shape: S.optional(S.String),
+          accelerator: S.optional(S.String),
+          variant: S.optional(S.String),
         }),
       ).annotate({ identifier: "Key" });
   }
@@ -383,6 +430,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           allowMissing: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -402,6 +450,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -418,6 +467,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -430,8 +480,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tier: S.optional(S.String),
           name: S.optional(S.String),
+          tier: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -440,7 +490,9 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1beta/runtimes",
@@ -462,7 +514,9 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
           T.Http({
             method: "GET",
             uri: "v1beta/runtimespecs",

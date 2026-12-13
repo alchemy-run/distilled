@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * CoinflowProtocol -- the shared REST protocol instantiated for the Coinflow
  * API.
@@ -14,6 +12,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * error class, which keeps the parsed body; status classes from core's
  * shared map cover the rest.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,14 +76,19 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type BuildCohortsRequestMode = "global" | "owner" | "partners" | "platforms" | "public";
+export type BuildCohortsRequestMode = "owner" | "partners" | "platforms" | "public";
 export type BuildCohortsRequestInterval = "day" | "week" | "month";
 export interface BuildCohortsRequest {
-  /** Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | */
-  metrics: string;
+  /** Key of the primary metric to read. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `fees_usd` | Fees in US dollars, by ledger posting date. For an account, fees Whop charges that account. With mode=platforms, total fees Whop charges the platform's businesses. With mode=global, Whop's processor and payment fee costs. Costs without a linked payment remain unattributed and are included in global totals. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. | */
+  metric: string;
+  /** Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`. */
+  additional_metrics?: string | undefined;
   /** Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named. */
   mode?: BuildCohortsRequestMode | (string & {}) | undefined;
   /** Account to read, prefixed `biz_`. Defaults to the account of your credential. */
@@ -115,6 +126,8 @@ export interface StatsCohortsCohortsItem {
   cohort: string;
   /** One point for each age that the cohort has reached, by column key. A metric with no rows for the cohort is `null`. In a cohort it has rows for, an age with no rows is `0`. */
   points: StatsCohortsCohortsItemPointsList;
+  /** How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. `null` across Whop (`mode=global`), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it. */
+  size: number | null;
 }
 /** One entry for each cohort that has data, oldest first. */
 export type StatsCohortsCohortsList = Array<StatsCohortsCohortsItem>;
@@ -134,14 +147,14 @@ export interface StatsColumn {
   /** Metrics only. A `currency` value is a Money object. Other values are numbers. */
   unit?: StatsColumnUnit | undefined;
 }
-/** Each requested metric, in the order of `metrics`. */
+/** The path metric first, then any `additional_metrics` in order. */
 export type StatsCohortsColumnsList = Array<StatsColumn>;
 export interface StatsCohorts {
   /** Event that puts an owner in a cohort. */
   anchor: string;
   /** One entry for each cohort that has data, oldest first. */
   cohorts: StatsCohortsCohortsList;
-  /** Each requested metric, in the order of `metrics`. */
+  /** The path metric first, then any `additional_metrics` in order. */
   columns: StatsCohortsColumnsList;
   /** When the data was read, as an ISO 8601 timestamp. */
   data_as_of: string;
@@ -151,13 +164,15 @@ export interface StatsCohorts {
 export interface BuildCohortsResponse {
   data: StatsCohorts;
 }
-export type BuildReportRequestMode = "global" | "owner" | "partners" | "platforms" | "public";
+export type BuildReportRequestMode = "owner" | "partners" | "platforms" | "public";
 export type BuildReportRequestCompareTo = "previous_period" | "previous_year";
 export type BuildReportRequestAggregation = "sum" | "average" | "last";
 export type BuildReportRequestDirection = "desc" | "asc";
 export interface BuildReportRequest {
-  /** Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | */
-  metrics: string;
+  /** Key of the primary metric to read. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `fees_usd` | Fees in US dollars, by ledger posting date. For an account, fees Whop charges that account. With mode=platforms, total fees Whop charges the platform's businesses. With mode=global, Whop's processor and payment fee costs. Costs without a linked payment remain unattributed and are included in global totals. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. | */
+  metric: string;
+  /** Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`. */
+  additional_metrics?: string | undefined;
   /** Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named. */
   mode?: BuildReportRequestMode | (string & {}) | undefined;
   /** Account to read, prefixed `biz_`. Defaults to the account of your credential. */
@@ -174,15 +189,17 @@ export interface BuildReportRequest {
   to?: string | undefined;
   /** Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before. */
   compare_to?: BuildReportRequestCompareTo | (string & {}) | undefined;
-  /** Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values. | Property | Description | | --- | --- | | `account_country` | Country of the account. | | `business_type` | Business type of the account, such as `education`. | | `category` | Category of the ledger line, such as `application_fee`. | | `customer_country` | Country of the customer who paid. | | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. | | `industry_type` | Industry type of the account. Each industry type is in one business type. | | `member` | Member of the team of a partner organization, prefixed `mber_`. | | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. | | `product_category` | Category of the product that was sold. | | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. | */
+  /** Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values. | Property | Description | | --- | --- | | `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. | | `account_country` | Country of the account. | | `business_type` | Business type of the account, such as `education`. | | `card_brand` | Card brand used for the payment, such as visa or amex. | | `card_funding` | Card funding type, such as credit, debit or prepaid. | | `card_segment` | Card segment reported by the provider, such as consumer or commercial. | | `category` | Category of the ledger line, such as `application_fee`. | | `customer_country` | Country of the customer who paid. | | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. | | `industry_type` | Industry type of the account. Each industry type is in one business type. | | `member` | Member of the team of a partner organization, prefixed `mber_`. | | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. | | `payment_attribution` | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). | | `product` | Product that was sold. | | `product_category` | Category of the product that was sold. | | `psp` | Processor account associated with the payment or fee. | | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. | | `status` | Status of the records a metric counts, such as `pending` or `completed`. | | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. | */
   breakdown_by?: string | undefined;
+  /** With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`. */
+  breakdown_limit?: number | undefined;
   /** Trailing span that each value includes, such as `30d`. Each metric must have the window. */
   window?: string | undefined;
   /** How each metric becomes one value over the period. Defaults to the first aggregation of each metric. */
   aggregation?: BuildReportRequestAggregation | (string & {}) | undefined;
   /** Interval that `aggregation=average` divides by, such as `day`. Required with `average`. Not used with other aggregations. */
   interval?: string | undefined;
-  /** Metric that ranks the rows, by its value in the first period. Defaults to the first metric. */
+  /** Metric that ranks the rows, by its value in the first period. Defaults to the path metric. */
   order?: string | undefined;
   /** Direction of the ranking. Defaults to `desc`. */
   direction?: BuildReportRequestDirection | (string & {}) | undefined;
@@ -204,12 +221,6 @@ export interface StatsPeriod {
   /** End of the period, as an ISO 8601 timestamp. */
   to: string;
 }
-export interface StatsPropertyValue {
-  /** Value of the property, such as `payments` for `source`. */
-  id: string;
-  /** Name of the value. */
-  name: string | null;
-}
 export interface Money {
   /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
   amount: string;
@@ -220,8 +231,14 @@ export interface Money {
   /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
   display_decimals: number;
 }
+export interface StatsPropertyValue {
+  /** Value of the property, such as `payments` for `source`. `null` for the row that `breakdown_limit` sums the rest into. */
+  id: string | null;
+  /** Name of the value. */
+  name: string | null;
+}
 /** One column of a stats row. A property is an object with its `id` and `name`. A `currency` metric is a Money object. Other metrics are numbers. `null` when a metric has no value for the row. */
-export type StatsReportValue = StatsPropertyValue | Money | number;
+export type StatsReportValue = Money | StatsPropertyValue | number;
 export type StatsReportPeriodsItemRowsItemMap = {
   [key: string]: StatsReportValue | null | undefined;
 };
@@ -258,12 +275,14 @@ export interface BuildReportResponse {
   data: StatsReport;
   page_info: StatsPageInfo;
 }
-export type BuildTimeSeriesRequestMode = "global" | "owner" | "partners" | "platforms" | "public";
+export type BuildTimeSeriesRequestMode = "owner" | "partners" | "platforms" | "public";
 export type BuildTimeSeriesRequestCompareTo = "previous_period" | "previous_year";
 export type BuildTimeSeriesRequestInterval = "hour" | "day" | "week" | "month" | "year";
 export interface BuildTimeSeriesRequest {
-  /** Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | */
-  metrics: string;
+  /** Key of the primary metric to read. List the metrics with `GET /stats`. | Metric | Description | | --- | --- | | `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. | | `fees_usd` | Fees in US dollars, by ledger posting date. For an account, fees Whop charges that account. With mode=platforms, total fees Whop charges the platform's businesses. With mode=global, Whop's processor and payment fee costs. Costs without a linked payment remain unattributed and are included in global totals. | | `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. | | `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. | | `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. | | `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. | | `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. | */
+  metric: string;
+  /** Comma-separated keys of additional metrics to read alongside `metric`. A request can read at most 10 metrics in total, including `metric`. */
+  additional_metrics?: string | undefined;
   /** Whose figures to read. Each metric must have the mode. Defaults to `owner`, the account or user named. */
   mode?: BuildTimeSeriesRequestMode | (string & {}) | undefined;
   /** Account to read, prefixed `biz_`. Defaults to the account of your credential. */
@@ -280,8 +299,10 @@ export interface BuildTimeSeriesRequest {
   to?: string | undefined;
   /** Adds a second period. `previous_period` is the period of the same length before. `previous_year` is the same period one year before. */
   compare_to?: BuildTimeSeriesRequestCompareTo | (string & {}) | undefined;
-  /** Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values. | Property | Description | | --- | --- | | `account_country` | Country of the account. | | `business_type` | Business type of the account, such as `education`. | | `category` | Category of the ledger line, such as `application_fee`. | | `customer_country` | Country of the customer who paid. | | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. | | `industry_type` | Industry type of the account. Each industry type is in one business type. | | `member` | Member of the team of a partner organization, prefixed `mber_`. | | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. | | `product_category` | Category of the product that was sold. | | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. | */
+  /** Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values. | Property | Description | | --- | --- | | `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. | | `account_country` | Country of the account. | | `business_type` | Business type of the account, such as `education`. | | `card_brand` | Card brand used for the payment, such as visa or amex. | | `card_funding` | Card funding type, such as credit, debit or prepaid. | | `card_segment` | Card segment reported by the provider, such as consumer or commercial. | | `category` | Category of the ledger line, such as `application_fee`. | | `customer_country` | Country of the customer who paid. | | `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. | | `industry_type` | Industry type of the account. Each industry type is in one business type. | | `member` | Member of the team of a partner organization, prefixed `mber_`. | | `metadata_key` | Key in the metadata of the records that a metric counts, such as members. | | `payment_attribution` | Whether a cost is linked to a payment (direct) or has no linked payment (unattributed). | | `product` | Product that was sold. | | `product_category` | Category of the product that was sold. | | `psp` | Processor account associated with the payment or fee. | | `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. | | `status` | Status of the records a metric counts, such as `pending` or `completed`. | | `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. | */
   breakdown_by?: string | undefined;
+  /** With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`. */
+  breakdown_limit?: number | undefined;
   /** Trailing span that each value includes, such as `30d`. Each metric must have the window. */
   window?: string | undefined;
   /** Length of each row of the series. Each metric must have the interval. */
@@ -382,16 +403,11 @@ export interface GetMetricTimeSeriesRequestSteps {
   _10?: FunnelStep | undefined;
 }
 export type GetMetricTimeSeriesRequestActivity = "all" | "earning" | "not_earning";
-export type GetMetricTimeSeriesRequestMode =
-  | "global"
-  | "owner"
-  | "partners"
-  | "platforms"
-  | "public";
+export type GetMetricTimeSeriesRequestMode = "owner" | "partners" | "platforms" | "public";
 export type GetMetricTimeSeriesRequestAccountIdsList = Array<string>;
 export type GetMetricTimeSeriesRequestRunnerIdsList = Array<string>;
 export interface GetMetricTimeSeriesRequest {
-  /** The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by. */
+  /** The metric key, for example `net_revenue`. See the Stats glossary for units, filters, and breakdowns. Use `GET /stats/{metric}/time_series` for keys from `GET /stats`. */
   metric: string;
   /** Account this query concerns, prefixed `biz_`, or `platform` for all of Whop. */
   account_id?: string | undefined;
@@ -409,7 +425,7 @@ export interface GetMetricTimeSeriesRequest {
   convert_to?: string | undefined;
   /** Select the source currency or asset on metrics that list currency. For transaction metrics, for example currency=eur, values are reported without conversion. For market_prices, use btc or xaut and convert_to=usd. Pair with breakdown_by=currency to split a metric by currency. */
   currency?: string | undefined;
-  /** IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only. */
+  /** IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC. */
   time_zone?: string | undefined;
   /** Filter to a single payment method, for example card or crypto. Available on metrics that list payment_method. */
   payment_method?: string | undefined;
@@ -427,11 +443,11 @@ export interface GetMetricTimeSeriesRequest {
   device_type?: string | undefined;
   /** Filter traffic metrics to one visitor country (uppercase ISO 3166-1 alpha-2, for example US). Pair with breakdown_by=country_code to split by country. */
   country_code?: string | undefined;
-  /** Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event. */
+  /** Filter `traffic_events` by event name, such as `pixel.page` or `pixel.custom`. Use `breakdown_by=event_name` to split by event. */
   event_name?: string | undefined;
-  /** Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group. */
+  /** Filter `traffic_events` by group. `page_view` counts pixel page views and whop.com store views. `checkout_start` counts hosted and embedded checkout views. `other` counts the remaining events. Use `breakdown_by=event_type` to split by group. */
   event_type?: GetMetricTimeSeriesRequestEventType | (string & {}) | undefined;
-  /** Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name. */
+  /** Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. Use `breakdown_by=custom_name` to split by name. */
   custom_name?: string | undefined;
   /** Filter to a single wallet-balance segment, for example available. Pair with breakdown_by=segment to split the balance. Available on metrics that list segment. */
   segment?: string | undefined;
@@ -553,9 +569,9 @@ export interface GetMetricTimeSeriesRequest {
   income_source?: string | undefined;
   /** With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups. */
   breakdown_limit?: number | undefined;
-  /** Whose figures the metric reads, one of the modes the metric lists. `global` reads all of Whop and takes no account_id. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named. */
+  /** Whose figures the metric reads, one of the modes the metric lists. `public` reads the figures of Whop that are shown in public, and takes no account_id. Without it, the metric reads the account or user named. */
   mode?: GetMetricTimeSeriesRequestMode | (string & {}) | undefined;
-  /** Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner`, `global` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `global` or `public`. */
+  /** Business ids (biz_...) to scope the series to. The series sums their figures. On a metric that lists account as a breakdown, it replaces account_id and takes at most 50 ids. On such a metric, breakdown_by=account returns an entry for each id. Available on metrics that list account_ids. With a mode other than `owner` and `public`, it is used with account_id. It keeps only these accounts inside the mode. An account that is not inside the mode adds nothing. It cannot be combined with `public`. */
   account_ids?: GetMetricTimeSeriesRequestAccountIdsList | undefined;
   /** Runner user ids (user_...) to scope the series to; the series sums the figures of the campaigns they hold. Available on metrics that list runner_ids. */
   runner_ids?: GetMetricTimeSeriesRequestRunnerIdsList | undefined;
@@ -675,7 +691,7 @@ export interface GetPartnerRevenueLinesReportRequest {
   first?: number | undefined;
   /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
   after?: string | undefined;
-  /** Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out. */
+  /** Whose figures the report reads, one of the modes the report has. */
   mode?: GetPartnerRevenueLinesReportRequestMode | (string & {}) | undefined;
 }
 /** The breakdown first, then each requested column, in row order. */
@@ -771,7 +787,7 @@ export type GetPlatformTrendsReportRequestOrder =
   | "completed_checkouts"
   | "checkout_conversion";
 export type GetPlatformTrendsReportRequestDirection = "asc" | "desc";
-export type GetPlatformTrendsReportRequestMode = "global" | "public";
+export type GetPlatformTrendsReportRequestMode = "public";
 export interface GetPlatformTrendsReportRequest {
   /** What each row is. Omit it for one row per window, holding the window's total. */
   breakdown_by?: GetPlatformTrendsReportRequestBreakdownBy | (string & {}) | undefined;
@@ -803,7 +819,7 @@ export interface GetPlatformTrendsReportRequest {
   first?: number | undefined;
   /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
   after?: string | undefined;
-  /** Whose figures the report reads, one of the modes the report has. `global` reads all of Whop with nothing left out. */
+  /** Whose figures the report reads, one of the modes the report has. */
   mode?: GetPlatformTrendsReportRequestMode | (string & {}) | undefined;
 }
 /** Metrics only. How to combine the metric across rows. */
@@ -1016,15 +1032,25 @@ export type ListMetricsResponseDataItemCohortAnchorsItemMode =
   | "partners"
   | "platforms"
   | "public";
+/** Keys in `properties` that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For `source`, that is its first network volume from that source. Without the filter, they start an owner at its time in any value. */
+export type ListMetricsResponseDataItemCohortAnchorsItemOneValuePropertiesList = Array<string>;
+/** Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter. */
+export type ListMetricsResponseDataItemCohortAnchorsItemPropertiesList = Array<string>;
 export interface ListMetricsResponseDataItemCohortAnchorsItem {
   /** Value of `anchor`: the event that puts an owner in a cohort. */
   anchor: string;
   /** Values of `interval` that the cohorts take. */
   intervals: ListMetricsResponseDataItemCohortAnchorsItemIntervalsList;
+  /** Whether an owner can be in more than one cohort, such as each interval it is active in. When true, the values of different cohorts must not be added up. */
+  is_overlapping: boolean;
   /** Value of `mode` that the cohorts take. */
   mode: ListMetricsResponseDataItemCohortAnchorsItemMode;
+  /** Keys in `properties` that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For `source`, that is its first network volume from that source. Without the filter, they start an owner at its time in any value. */
+  one_value_properties: ListMetricsResponseDataItemCohortAnchorsItemOneValuePropertiesList;
+  /** Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter. */
+  properties: ListMetricsResponseDataItemCohortAnchorsItemPropertiesList;
 }
-/** Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none. */
+/** Cohorts that `GET /stats/{metric}/cohorts` builds from the metric. Empty when it builds none. */
 export type ListMetricsResponseDataItemCohortAnchorsList =
   Array<ListMetricsResponseDataItemCohortAnchorsItem>;
 /** Values of `window` that the metric takes. Empty when it takes none. */
@@ -1078,7 +1104,7 @@ export type ListMetricsResponseDataItemUnit = "count" | "currency" | "percent";
 export interface ListMetricsResponseDataItem {
   /** Aggregations of the metric over a period. The first is the default. Empty when the metric has one value for the full period. */
   aggregations: ListMetricsResponseDataItemAggregationsList;
-  /** Cohorts that `GET /stats/cohorts` builds from the metric. Empty when it builds none. */
+  /** Cohorts that `GET /stats/{metric}/cohorts` builds from the metric. Empty when it builds none. */
   cohort_anchors: ListMetricsResponseDataItemCohortAnchorsList;
   /** Values of `window` that the metric takes. Empty when it takes none. */
   cumulative_windows: ListMetricsResponseDataItemCumulativeWindowsList;
@@ -1088,7 +1114,7 @@ export interface ListMetricsResponseDataItem {
   intervals: ListMetricsResponseDataItemIntervalsList;
   /** Whether a time series or report of the metric can get live updates. A read that also names a metric that is not live gets no live updates. With `breakdown_by` or the `average` aggregation, a live update reads the values again after a change. */
   is_live: boolean;
-  /** Key of the metric. Pass it in `metrics`. */
+  /** Key of the metric. Pass it as `metric` in the path, or in `additional_metrics`. */
   key: string;
   /** Params that each value of `mode` takes to name whose figures a read covers. */
   mode_params: ListMetricsResponseDataItemModeParamsList;
@@ -1117,7 +1143,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type BuildCohortsError = BadRequest | Forbidden | WhopOpError;
-/** Build Cohorts Builds cohorts of the metrics you name. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`. */
+/** Build Cohorts Builds cohorts of the metric in the path and any `additional_metrics`. A cohort is the owners whose anchor falls in the same interval. Each point is the value of the cohort at one age. An age is a whole interval since the start of the cohort. List the anchors and intervals of each metric with `GET /stats`. */
 export const buildCohorts: API.OperationMethod<
   BuildCohortsRequest,
   BuildCohortsResponse,
@@ -1135,7 +1161,7 @@ export const buildCohorts: API.OperationMethod<
 }));
 
 export type BuildReportError = BadRequest | Forbidden | WhopOpError;
-/** Build Report Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`. */
+/** Build Report Builds a report of the metric in the path and any `additional_metrics`, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. Filtering by one cohort, as `{anchor}_{interval}={start date}`, and breaking down by `account` lists that cohort's members. To get a value for each interval, use `GET /stats/{metric}/time_series`. */
 export const buildReport: API.OperationMethod<
   BuildReportRequest,
   BuildReportResponse,
@@ -1153,7 +1179,7 @@ export const buildReport: API.OperationMethod<
 }));
 
 export type BuildTimeSeriesError = BadRequest | Forbidden | WhopOpError;
-/** Build Time Series Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`. */
+/** Build Time Series Builds a time series of the metric in the path and any `additional_metrics`. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/{metric}/reports`. */
 export const buildTimeSeries: API.OperationMethod<
   BuildTimeSeriesRequest,
   BuildTimeSeriesResponse,
@@ -1225,7 +1251,7 @@ export const getPlatformTrendsReport: API.OperationMethod<
 }));
 
 export type ListMetricsError = WhopOpError;
-/** List Metrics Lists the metrics that `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each. */
+/** List Metrics Lists the metrics that `GET /stats/{metric}/time_series`, `GET /stats/{metric}/reports` and `GET /stats/{metric}/cohorts` read, with the unit, intervals, aggregations, properties, modes and cohort anchors of each. */
 export const listMetrics: API.OperationMethod<
   ListMetricsRequest,
   ListMetricsResponse,
@@ -1266,7 +1292,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.String.pipe(T.Query()),
+          metric: S.String.pipe(T.Label()),
+          additional_metrics: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
           account_id: S.optional(S.String.pipe(T.Query())),
           user_id: S.optional(S.String.pipe(T.Query())),
@@ -1276,7 +1303,7 @@ function __c1(j: number): any {
           anchor: S.String.pipe(T.Query()),
           interval: S.String.pipe(T.Query()),
           ages: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/stats/cohorts", code: 200 })),
+        }).pipe(T.Http({ method: "GET", uri: "/stats/{metric}/cohorts", code: 200 })),
       ).annotate({ identifier: "BuildCohortsRequest" });
     case 1:
       return S.suspend(() =>
@@ -1297,6 +1324,7 @@ function __c1(j: number): any {
         S.Struct({
           cohort: S.String,
           points: __S(18, __c1, 2),
+          size: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "StatsCohortsCohortsItem" });
     case 4:
@@ -1339,7 +1367,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.String.pipe(T.Query()),
+          metric: S.String.pipe(T.Label()),
+          additional_metrics: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
           account_id: S.optional(S.String.pipe(T.Query())),
           account_ids: S.optional(S.String.pipe(T.Query())),
@@ -1349,6 +1378,7 @@ function __c3(j: number): any {
           to: S.optional(S.String.pipe(T.Query())),
           compare_to: S.optional(S.String.pipe(T.Query())),
           breakdown_by: S.optional(S.String.pipe(T.Query())),
+          breakdown_limit: S.optional(S.Number.pipe(T.Query())),
           window: S.optional(S.String.pipe(T.Query())),
           aggregation: S.optional(S.String.pipe(T.Query())),
           interval: S.optional(S.String.pipe(T.Query())),
@@ -1356,7 +1386,7 @@ function __c3(j: number): any {
           direction: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/stats/reports", code: 200 })),
+        }).pipe(T.Http({ method: "GET", uri: "/stats/{metric}/reports", code: 200 })),
       ).annotate({ identifier: "BuildReportRequest" });
     case 1:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
@@ -1420,7 +1450,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.String.pipe(T.Query()),
+          metric: S.String.pipe(T.Label()),
+          additional_metrics: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String.pipe(T.Query())),
           account_id: S.optional(S.String.pipe(T.Query())),
           account_ids: S.optional(S.String.pipe(T.Query())),
@@ -1430,9 +1461,10 @@ function __c6(j: number): any {
           to: S.optional(S.String.pipe(T.Query())),
           compare_to: S.optional(S.String.pipe(T.Query())),
           breakdown_by: S.optional(S.String.pipe(T.Query())),
+          breakdown_limit: S.optional(S.Number.pipe(T.Query())),
           window: S.optional(S.String.pipe(T.Query())),
           interval: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/stats/time_series", code: 200 })),
+        }).pipe(T.Http({ method: "GET", uri: "/stats/{metric}/time_series", code: 200 })),
       ).annotate({ identifier: "BuildTimeSeriesRequest" });
     case 1:
       return S.suspend(() =>
@@ -1896,7 +1928,10 @@ function __c12(j: number): any {
         S.Struct({
           anchor: S.String,
           intervals: __S(128, __c8, 0),
+          is_overlapping: S.Boolean,
           mode: S.String,
+          one_value_properties: __S(128, __c8, 0),
+          properties: __S(128, __c8, 0),
         }),
       ).annotate({ identifier: "ListMetricsResponseDataItemCohortAnchorsItem" });
     case 3:

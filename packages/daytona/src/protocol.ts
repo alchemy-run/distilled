@@ -1,7 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { setOwnKey } from "@distilled.cloud/core/plain-values";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * DaytonaProtocol -- the shared bearer-REST protocol instantiated for Daytona.
  *
@@ -25,6 +21,11 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * column as `null` (`domainAllowList`, `entrypoint`, ...), which the spec
  * declares as optional.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { setOwnKey } from "@distilled.cloud/core/plain-values";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

@@ -282,8 +282,8 @@ export interface FileStorage {
   Content?: string | undefined;
 }
 export interface CreateFileRequest {
-  WorkspaceId?: string | undefined;
-  FileName?: string | undefined;
+  WorkspaceId: string;
+  FileName: string;
   ParentFolderPath?: string | undefined;
   FileType?: string | undefined;
   FileConfig?: FileConfig | undefined;
@@ -901,7 +901,6 @@ export interface DeleteCatalogResponse {
 export interface DeleteComputeRequest {
   WorkspaceId: string;
   ComputeResourceId?: string | undefined;
-  ResourceId?: string | undefined;
   ForceDelete?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -925,8 +924,8 @@ export interface DeleteConsoleGroupsResponse {
   RequestId?: string | undefined;
 }
 export interface DeleteFileRequest {
-  WorkspaceId?: string | undefined;
-  FileId?: string | undefined;
+  WorkspaceId: string;
+  FileId: string;
   FileType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1492,11 +1491,12 @@ export interface GetQueryRunRsp {
   Content?: string | undefined;
   CostTime?: string | undefined;
   CreateTime?: string | undefined;
-  DashBoardConf?: string | undefined;
+  DashBoardConf?: string | null | undefined;
   Data?: string | undefined;
   ResultFilePath?: string | undefined;
   ResultSchema?: QueryResultColumnList | undefined;
   TotalCount?: string | undefined;
+  DashboardConf?: string | null | undefined;
 }
 export interface GetQueryRunResponse {
   Data?: GetQueryRunRsp | undefined;
@@ -2306,6 +2306,7 @@ export interface AnalysisSpaceListItem {
   Health?: AnalysisAgentHealth | undefined;
   PrepareStatus?: string | undefined;
   PrepareError?: string | undefined;
+  KbId?: string | null | undefined;
 }
 export type AnalysisSpaceListItemList = Array<AnalysisSpaceListItem>;
 export interface ListAnalysisSpacesRsp {
@@ -2829,6 +2830,7 @@ export interface ListSemanticModelsRequest {
   WorkspaceId: string;
   IdList?: StringList | undefined;
   KeyWord?: string | undefined;
+  Keyword?: string | undefined;
   OwnerList?: StringList | undefined;
   UpdateUserList?: StringList | undefined;
   StartUpdateTime?: string | undefined;
@@ -2842,6 +2844,7 @@ export interface ListSemanticModelsRequest {
   CatalogSource?: string | undefined;
   OrphanOnly?: boolean | undefined;
   DomainIdList?: LongList | undefined;
+  OrderBys?: OrderByList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2854,6 +2857,7 @@ export interface ListSemanticModelsRsp {
   PublishTotalCount?: number | null | undefined;
   DisableTotalCount?: number | null | undefined;
   TotalPageNumber?: number | null | undefined;
+  Items?: SemanticModelVOList | null | undefined;
 }
 export interface ListSemanticModelsResponse {
   Data?: ListSemanticModelsRsp | undefined;
@@ -2909,6 +2913,7 @@ export interface ListTagsRequest {
   Shared?: boolean | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
+  Keyword?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3578,7 +3583,6 @@ export interface SearchAssetResponse {
 export interface StartComputeRequest {
   WorkspaceId: string;
   ComputeResourceId?: string | undefined;
-  ResourceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3590,7 +3594,6 @@ export interface StartComputeResponse {
 export interface StopComputeRequest {
   WorkspaceId: string;
   ComputeResourceId?: string | undefined;
-  ResourceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -7227,7 +7230,6 @@ function __c30(j: number): any {
         S.Struct({
           WorkspaceId: S.String,
           ComputeResourceId: S.optional(S.String),
-          ResourceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "StartCompute" })),
       ).annotate({ identifier: "StartComputeRequest" });
@@ -7240,7 +7242,6 @@ function __c31(j: number): any {
         S.Struct({
           WorkspaceId: S.String,
           ComputeResourceId: S.optional(S.String),
-          ResourceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "StopCompute" })),
       ).annotate({ identifier: "StopComputeRequest" });
@@ -8714,7 +8715,6 @@ function __c89(j: number): any {
         S.Struct({
           WorkspaceId: S.String,
           ComputeResourceId: S.optional(S.String),
-          ResourceId: S.optional(S.String),
           ForceDelete: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteCompute" })),
@@ -8753,8 +8753,8 @@ function __c91(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          WorkspaceId: S.optional(S.String),
-          FileId: S.optional(S.String),
+          WorkspaceId: S.String,
+          FileId: S.String,
           FileType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "DeleteFile" })),
@@ -9825,11 +9825,12 @@ function __c134(j: number): any {
           Content: S.optional(S.String),
           CostTime: S.optional(S.String),
           CreateTime: S.optional(S.String),
-          DashBoardConf: S.optional(S.String),
+          DashBoardConf: S.optional(S.NullOr(S.String)),
           Data: S.optional(S.String),
           ResultFilePath: S.optional(S.String),
           ResultSchema: S.optional(__S(4290, __c134, 2)),
           TotalCount: S.optional(S.String),
+          DashboardConf: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetQueryRunRsp" });
     case 4:
@@ -11077,6 +11078,7 @@ function __c162(j: number): any {
           Health: S.optional(__S(5185, __c162, 1)),
           PrepareStatus: S.optional(S.String),
           PrepareError: S.optional(S.String),
+          KbId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AnalysisSpaceListItem" });
     case 3:
@@ -11739,8 +11741,8 @@ function __c181(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          WorkspaceId: S.optional(S.String),
-          FileName: S.optional(S.String),
+          WorkspaceId: S.String,
+          FileName: S.String,
           ParentFolderPath: S.optional(S.String),
           FileType: S.optional(S.String),
           FileConfig: S.optional(__S(5826, __c182, 2)),
@@ -12160,6 +12162,7 @@ function __c192(j: number): any {
           WorkspaceId: S.String,
           IdList: S.optional(__S(32, __c1, 0)),
           KeyWord: S.optional(S.String),
+          Keyword: S.optional(S.String),
           OwnerList: S.optional(__S(32, __c1, 0)),
           UpdateUserList: S.optional(__S(32, __c1, 0)),
           StartUpdateTime: S.optional(S.String),
@@ -12173,6 +12176,7 @@ function __c192(j: number): any {
           CatalogSource: S.optional(S.String),
           OrphanOnly: S.optional(S.Boolean),
           DomainIdList: S.optional(__S(4128, __c129, 0)),
+          OrderBys: S.optional(__S(5409, __c169, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "ListSemanticModels" }),
@@ -12190,6 +12194,7 @@ function __c192(j: number): any {
           PublishTotalCount: S.optional(S.NullOr(S.Number)),
           DisableTotalCount: S.optional(S.NullOr(S.Number)),
           TotalPageNumber: S.optional(S.NullOr(S.Number)),
+          Items: S.optional(S.NullOr(__S(6145, __c192, 1))),
         }),
       ).annotate({ identifier: "ListSemanticModelsRsp" });
     case 3:
@@ -12330,6 +12335,7 @@ function __c198(j: number): any {
           Shared: S.optional(S.Boolean),
           PageNumber: S.optional(S.Number),
           PageSize: S.optional(S.Number),
+          Keyword: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "databuddy", version: "2026-07-15", action: "ListTags" })),
       ).annotate({ identifier: "ListTagsRequest" });

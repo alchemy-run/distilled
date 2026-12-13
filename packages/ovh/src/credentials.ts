@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * OVH credentials -- hand-written.
  *
@@ -9,6 +8,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * already-fetched token. Application-key request signing is not modelled
  * here -- `restProtocol` injects static headers only.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -21,6 +21,7 @@
  * `Socket.WebSocketConstructor` (`Socket.layerWebSocketConstructorGlobal` on
  * any runtime with a global `WebSocket`).
  */
+
 import * as Category from "@distilled.cloud/core/category";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -904,6 +905,7 @@ const PERCENT_ENCODED = /^(?:[^%]|%[0-9A-Fa-f]{2})*$/;
 
 const dispositionParam = (disposition: string, name: string): string | undefined => {
   // RFC 5987 `name*=utf-8''...` wins over the plain parameter.
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `name` is a parameter name this file writes out ("name", "filename"), never the provider's value
   const extended = new RegExp(`(?:^|;)\\s*${name}\\*=([^']*)'[^']*'([^;]+)`, "i").exec(disposition);
   const encoded = extended?.[2]?.trim();
   if (encoded !== undefined && PERCENT_ENCODED.test(encoded)) {
@@ -911,6 +913,7 @@ const dispositionParam = (disposition: string, name: string): string | undefined
     if (decoded !== undefined) return decoded;
   }
   // A quoted value may hold `\"` and `\\` (RFC 9110 quoted-string).
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `name` is a parameter name this file writes out ("name", "filename"), never the provider's value
   const plain = new RegExp(
     `(?:^|;)\\s*${name}="((?:\\\\.|[^"\\\\])*)"|(?:^|;)\\s*${name}=([^;]+)`,
     "i",

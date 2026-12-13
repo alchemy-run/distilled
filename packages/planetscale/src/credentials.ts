@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * PlanetScale credentials -- hand-written.
  *
@@ -10,6 +9,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * refresh tokens (e.g. alchemy's AuthProvider) Just Work -- the protocol
  * resolves it per request.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

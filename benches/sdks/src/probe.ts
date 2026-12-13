@@ -18,6 +18,7 @@
  *
  * Usage: node --expose-gc src/probe.ts '<ProbeRequest json>' — prints one JSON line.
  */
+
 import { PerformanceObserver } from "node:perf_hooks";
 import { queryObjects } from "node:v8";
 import type { CannedResponse, ResolvedImport } from "./targets.ts";

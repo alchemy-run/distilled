@@ -738,8 +738,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-dev-to.git
 	ignore = dirty
 	shallow = true
-[submodule "packages/reddit-ads/specs/spec-mirror-reddit-ads"]
-	path = packages/reddit-ads/specs/spec-mirror-reddit-ads
+[submodule "packages/reddit/specs/spec-mirror-reddit-ads"]
+	path = packages/reddit/specs/spec-mirror-reddit-ads
 	url = https://github.com/distilled-mirror/spec-mirror-reddit-ads.git
 	ignore = dirty
 	shallow = true
@@ -756,6 +756,31 @@ shallow = true
 [submodule "packages/mcp-registry/specs/spec-mirror-mcp-registry"]
 	path = packages/mcp-registry/specs/spec-mirror-mcp-registry
 	url = https://github.com/distilled-mirror/spec-mirror-mcp-registry.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/grafana-cloud/specs/spec-mirror-grafana-cloud"]
+	path = packages/grafana-cloud/specs/spec-mirror-grafana-cloud
+	url = https://github.com/distilled-mirror/spec-mirror-grafana-cloud.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/attio/specs/spec-mirror-attio"]
+	path = packages/attio/specs/spec-mirror-attio
+	url = https://github.com/distilled-mirror/spec-mirror-attio.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/braintrust/specs/spec-mirror-braintrust"]
+	path = packages/braintrust/specs/spec-mirror-braintrust
+	url = https://github.com/distilled-mirror/spec-mirror-braintrust.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/circleci/specs/spec-mirror-circleci"]
+	path = packages/circleci/specs/spec-mirror-circleci
+	url = https://github.com/distilled-mirror/spec-mirror-circleci.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/clowder/specs/spec-mirror-clowder"]
+	path = packages/clowder/specs/spec-mirror-clowder
+	url = https://github.com/distilled-mirror/spec-mirror-clowder.git
 	ignore = dirty
 	shallow = true
 [submodule "packages/agent37/specs/spec-mirror-agent37"]

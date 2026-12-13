@@ -12,6 +12,7 @@
  * those responses, and `binaryTypes` turns `format: binary` downloads into
  * streaming `BinaryStream` outputs.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

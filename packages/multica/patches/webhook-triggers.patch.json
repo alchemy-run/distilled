@@ -1,0 +1,139 @@
+{
+  "description": "Webhook trigger fields Multica's typed client leaves out (server/internal/handler/autopilot.go in multica-ai/multica@6a42e75, observed live on 2026-12-07). CreateAutopilotTrigger takes `provider` (`generic`, the default, or `github`): POST /api/autopilots/{id}/triggers with `{\"kind\":\"webhook\",\"provider\":\"github\"}` returned 201 with `\"provider\":\"github\"`. Every trigger response also carries `provider`, `has_signing_secret` and `signing_secret_hint` (`AutopilotTriggerResponse`). `webhook_path` and `webhook_url` embed the webhook token (`webhook_path` is computed from `webhook_token`, which is already sensitive), so they are marked sensitive too. PUT /api/autopilots/{id}/triggers/{triggerId}/signing-secret, which the client does not call, sets or (with an empty string) clears the trigger's HMAC signing secret and returns the trigger: both returned 200 live, flipping `has_signing_secret`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#CreateAutopilotTriggerRequest/members/provider",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Webhook signing and dedupe convention: `generic` (the default) or `github`. Webhook triggers only."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#AutopilotTrigger/members/webhook_path/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#AutopilotTrigger/members/webhook_url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#AutopilotTrigger/members/provider",
+      "before": "label",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {},
+          "smithy.api#documentation": "`generic` or `github` for a webhook trigger; absent or null otherwise."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#AutopilotTrigger/members/has_signing_secret",
+      "before": "label",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether a signing secret is set. Always false for non-webhook triggers."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#AutopilotTrigger/members/signing_secret_hint",
+      "before": "label",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {},
+          "smithy.api#documentation": "The last 4 characters of the signing secret, or null when none is set."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#Multica/operations/-",
+      "value": {
+        "target": "ai.multica.api#SetAutopilotTriggerSigningSecret"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#SetAutopilotTriggerSigningSecretRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "autopilotId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.autopilot_id"
+                }
+              ]
+            }
+          },
+          "triggerId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "com.distilled.telemetry#attributes": [
+                {
+                  "name": "multica.trigger_id"
+                }
+              ]
+            }
+          },
+          "xWorkspaceID": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Workspace-ID",
+              "smithy.api#documentation": "The workspace this call acts on. Defaults to the credentials' workspace (MULTICA_WORKSPACE_ID)."
+            }
+          },
+          "signing_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The HMAC key, at least 16 characters. An empty string clears it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#SetAutopilotTriggerSigningSecret",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "ai.multica.api#SetAutopilotTriggerSigningSecretRequest"
+        },
+        "output": {
+          "target": "ai.multica.api#AutopilotTrigger"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "PUT",
+            "uri": "/api/autopilots/{autopilotId}/triggers/{triggerId}/signing-secret",
+            "code": 200
+          },
+          "smithy.api#documentation": "Sets or clears a webhook trigger's signing secret."
+        }
+      }
+    }
+  ]
+}

@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,82 +105,90 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
-export interface PackageVersion {
-  name?: string | undefined;
-  /** The licenses associated with this package. Note that this has to go on the PackageVersion level, because we can have cases with images with the same source having different licences. E.g. in Alpine, musl and musl-utils both have the same origin musl, but have different sets of licenses. */
-  licenses?: StringList | undefined;
-  version?: string | undefined;
+export type IngestionSourceSourceEnum = "SOURCE_UNSPECIFIED" | "DOCKER_IMAGE" | "SBOM_ATTACHMENT";
+/** Indicates where an extracted package originates from. */
+export interface IngestionSource {
+  /** The attachment URI that this package was extracted from. */
+  attachmentUri?: string | undefined;
+  source?: IngestionSourceSourceEnum | (string & {}) | undefined;
+  /** The resource URL of the resource that was scanned to find this package. */
+  resourceUrl?: string | undefined;
 }
+export type IngestionSourceList = Array<IngestionSource>;
 /** An attribute attached to a layer by a plugin. */
 export interface LayerAttribute {
-  /** The value of the attribute, with a meaning defined by the plugin. */
-  value?: string | undefined;
   /** The name of the plugin that generated this attribute. */
   plugin?: string | undefined;
+  /** The value of the attribute, with a meaning defined by the plugin. */
+  value?: string | undefined;
 }
 export type LayerAttributeList = Array<LayerAttribute>;
 /** BaseImage describes a base image of a container image. */
 export interface BaseImage {
-  /** The registry in which the base image is from. */
-  registry?: string | undefined;
-  /** The number of layers that the base image is composed of. */
-  layerCount?: number | undefined;
   /** The name of the base image. */
   name?: string | undefined;
   /** The repository name in which the base image is from. */
   repository?: string | undefined;
+  /** The number of layers that the base image is composed of. */
+  layerCount?: number | undefined;
+  /** The registry in which the base image is from. */
+  registry?: string | undefined;
 }
 export type BaseImageList = Array<BaseImage>;
 /** Details about the layer a package was found in. */
 export interface LayerDetails {
-  /** The index of the layer in the container image. */
-  index?: number | undefined;
   /** Attributes attached to this layer by plugins. */
   attributes?: LayerAttributeList | undefined;
   /** The layer build command that was used to build the layer. This may not be found in all layers depending on how the container image is built. */
   command?: string | undefined;
-  /** The base images the layer is found within. */
-  baseImages?: BaseImageList | undefined;
-  /** The layer chain ID (sha256 hash) of the layer in the container image. https://github.com/opencontainers/image-spec/blob/main/config.md#layer-chainid */
-  chainId?: string | undefined;
   /** The diff ID (sha256 hash) of the layer in the container image. */
   diffId?: string | undefined;
+  /** The base images the layer is found within. */
+  baseImages?: BaseImageList | undefined;
+  /** The index of the layer in the container image. */
+  index?: number | undefined;
+  /** The layer chain ID (sha256 hash) of the layer in the container image. https://github.com/opencontainers/image-spec/blob/main/config.md#layer-chainid */
+  chainId?: string | undefined;
 }
-export type IngestionSourceSourceEnum = "SOURCE_UNSPECIFIED" | "DOCKER_IMAGE" | "SBOM_ATTACHMENT";
-/** Indicates where an extracted package originates from. */
-export interface IngestionSource {
-  source?: IngestionSourceSourceEnum | (string & {}) | undefined;
-  /** The resource URL of the resource that was scanned to find this package. */
-  resourceUrl?: string | undefined;
-  /** The attachment URI that this package was extracted from. */
-  attachmentUri?: string | undefined;
-}
-export type IngestionSourceList = Array<IngestionSource>;
-export interface Maintainer {
-  url?: string | undefined;
-  email?: string | undefined;
-  kind?: string | undefined;
-  name?: string | undefined;
-}
-export interface BinarySourceInfo {
-  /** The binary package. This is significant when the source is different than the binary itself. Historically if they've differed, we've stored the name of the source and its version in the package/version fields, but we should also store the binary package info, as that's what's actually installed. */
-  binaryVersion?: PackageVersion | undefined;
-  /** The source package. Similar to the above, this is significant when the source is different than the binary itself. Since the top-level package/version fields are based on an if/else, we need a separate field for both binary and source if we want to know definitively where the data is coming from. */
-  sourceVersion?: PackageVersion | undefined;
-}
-export type BinarySourceInfoList = Array<BinarySourceInfo>;
 /** Indicates the location at which a package was found. */
 export interface FileLocation {
-  /** For jars that are contained inside .war files, this filepath can indicate the path to war file combined with the path to jar file. */
-  filePath?: string | undefined;
   layerDetails?: LayerDetails | undefined;
   /** Line number in the file where the package is found. Applies only to source repository scanning. Note: this field is marked as `optional` in other corresponding protos, but in edition 2023, the "optional" keyword is redundant. */
   lineNumber?: number | undefined;
+  /** For jars that are contained inside .war files, this filepath can indicate the path to war file combined with the path to jar file. */
+  filePath?: string | undefined;
 }
 export type FileLocationList = Array<FileLocation>;
+export interface PackageVersion {
+  name?: string | undefined;
+  version?: string | undefined;
+  /** The licenses associated with this package. Note that this has to go on the PackageVersion level, because we can have cases with images with the same source having different licences. E.g. in Alpine, musl and musl-utils both have the same origin musl, but have different sets of licenses. */
+  licenses?: StringList | undefined;
+}
+export interface BinarySourceInfo {
+  /** The source package. Similar to the above, this is significant when the source is different than the binary itself. Since the top-level package/version fields are based on an if/else, we need a separate field for both binary and source if we want to know definitively where the data is coming from. */
+  sourceVersion?: PackageVersion | undefined;
+  /** The binary package. This is significant when the source is different than the binary itself. Historically if they've differed, we've stored the name of the source and its version in the package/version fields, but we should also store the binary package info, as that's what's actually installed. */
+  binaryVersion?: PackageVersion | undefined;
+}
+export type BinarySourceInfoList = Array<BinarySourceInfo>;
+export interface Maintainer {
+  kind?: string | undefined;
+  name?: string | undefined;
+  email?: string | undefined;
+  url?: string | undefined;
+}
 export type PackageDataPackageTypeEnum =
   | "PACKAGE_TYPE_UNSPECIFIED"
   | "OS"
@@ -172,60 +204,64 @@ export type PackageDataPackageTypeEnum =
   | "SWIFT";
 /** Indicates a language package available between this package and the customer's resource artifact. */
 export interface LanguagePackageDependency {
-  version?: string | undefined;
   package?: string | undefined;
+  version?: string | undefined;
 }
 export type LanguagePackageDependencyList = Array<LanguagePackageDependency>;
 export interface PackageData {
-  /** DEPRECATED */
-  binaryVersion?: PackageVersion | undefined;
-  /** The version of the package being analysed */
-  version?: string | undefined;
-  /** Deprecated: Layer details are captured per file location in FileLocation.layer_details. Top-level layer details is not persisted. */
-  layerDetails?: LayerDetails | undefined;
-  /** The OS affected by a vulnerability Used to generate the cpe_uri for OS packages */
-  os?: string | undefined;
-  /** The list of sources that were scanned to find this package. This can be a Docker image, an SBOM attachment, or both, for example. */
-  ingestionSources?: IngestionSourceList | undefined;
   /** The architecture of the package. */
   architecture?: string | undefined;
-  /** The maintainer of the package. */
-  maintainer?: Maintainer | undefined;
-  unused?: string | undefined;
   /** Deprecated: Top-level licenses is not persisted in the legacy Packages table. Licenses are captured in BinarySourceInfo or PackagesV2. */
   licenses?: StringList | undefined;
-  /** CVEs that this package is no longer vulnerable to */
-  patchedCve?: StringList | undefined;
-  /** A bundle containing the binary and source information. */
-  binarySourceInfo?: BinarySourceInfoList | undefined;
+  /** The vendor of the package, used to disambiguate CPE matches. */
+  vendor?: string | undefined;
+  /** The list of sources that were scanned to find this package. This can be a Docker image, an SBOM attachment, or both, for example. */
+  ingestionSources?: IngestionSourceList | undefined;
+  /** The path to the jar file / go binary file. */
+  fileLocation?: FileLocationList | undefined;
+  /** The cpe_uri in [cpe format] (https://cpe.mitre.org/specification/) in which the vulnerability may manifest. Examples include distro or storage location for vulnerable jar. */
+  cpeUri?: string | undefined;
+  /** Deprecated: Layer details are captured per file location in FileLocation.layer_details. Top-level layer details is not persisted. */
+  layerDetails?: LayerDetails | undefined;
   /** HashDigest stores the SHA512 hash digest of the jar file if the package is of type Maven. This field will be unset for non Maven packages. */
   hashDigest?: string | undefined;
+  /** The version of the OS Used to generate the cpe_uri for OS packages */
+  osVersion?: string | undefined;
+  /** A bundle containing the binary and source information. */
+  binarySourceInfo?: BinarySourceInfoList | undefined;
+  /** CVEs that this package is no longer vulnerable to */
+  patchedCve?: StringList | undefined;
+  /** The OS affected by a vulnerability Used to generate the cpe_uri for OS packages */
+  os?: string | undefined;
+  /** The maintainer of the package. */
+  maintainer?: Maintainer | undefined;
   /** DEPRECATED */
   sourceVersion?: PackageVersion | undefined;
   /** The package being analysed for vulnerabilities */
   package?: string | undefined;
-  /** The path to the jar file / go binary file. */
-  fileLocation?: FileLocationList | undefined;
-  /** The version of the OS Used to generate the cpe_uri for OS packages */
-  osVersion?: string | undefined;
+  /** The version of the package being analysed */
+  version?: string | undefined;
   /** The type of package: os, maven, go, etc. */
   packageType?: PackageDataPackageTypeEnum | (string & {}) | undefined;
   /** The dependency chain between this package and the user's artifact. List in order from the customer's package under review first, to the current package last. Inclusive of the original package and the current package. */
   dependencyChain?: LanguagePackageDependencyList | undefined;
-  /** The cpe_uri in [cpe format] (https://cpe.mitre.org/specification/) in which the vulnerability may manifest. Examples include distro or storage location for vulnerable jar. */
-  cpeUri?: string | undefined;
+  /** DEPRECATED */
+  binaryVersion?: PackageVersion | undefined;
+  unused?: string | undefined;
 }
 export type PackageDataList = Array<PackageData>;
 /** AnalyzePackagesRequest is the request to analyze a list of packages and create Vulnerability Occurrences for it. */
 export interface AnalyzePackagesRequestV1 {
   /** Required. The resource URI of the container image being scanned. */
   resourceUri?: string | undefined;
-  /** [DEPRECATED] Whether to include OSV data in the scan. For backwards compatibility reasons, this field can be neither removed nor renamed. */
-  includeOsvData?: boolean | undefined;
   /** The packages to analyze. */
   packages?: PackageDataList | undefined;
+  /** [DEPRECATED] Whether to include OSV data in the scan. For backwards compatibility reasons, this field can be neither removed nor renamed. */
+  includeOsvData?: boolean | undefined;
 }
 export interface AnalyzePackagesProjectsLocationsScansRequest extends AnalyzePackagesRequestV1 {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent of the resource for which analysis is requested. Format: projects/[project_name]/locations/[location] */
   parent: string;
 }
@@ -233,197 +269,117 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
 }
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface ListProjectsLocationsOperationsRequest {
-  /** The standard list page size. */
-  pageSize?: number | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsScansVulnerabilitiesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The page token, resulting from a previous call to ListVulnerabilities. */
+  pageToken?: string | undefined;
   /** The number of vulnerabilities to retrieve. */
   pageSize?: number | undefined;
   /** Required. The parent of the collection of Vulnerabilities being requested. Format: projects/[project_name]/locations/[location]/scans/[scan_id] */
   parent: string;
-  /** The page token, resulting from a previous call to ListVulnerabilities. */
-  pageToken?: string | undefined;
 }
-export type PackageOccurrenceArchitectureEnum = "ARCHITECTURE_UNSPECIFIED" | "X86" | "X64";
-/** License information. */
-export interface License {
-  /** Comments */
-  comments?: string | undefined;
-  /** Often a single license can be used to represent the licensing terms. Sometimes it is necessary to include a choice of one or more licenses or some combination of license identifiers. Examples: "LGPL-2.1-only OR MIT", "LGPL-2.1-only AND MIT", "GPL-2.0-or-later WITH Bison-exception-2.2". */
-  expression?: string | undefined;
-}
-export type VersionKindEnum = "VERSION_KIND_UNSPECIFIED" | "NORMAL" | "MINIMUM" | "MAXIMUM";
-/** Version contains structured information about the version of a package. */
-export interface Version {
-  /** Required. Distinguishes between sentinel MIN/MAX versions and normal versions. */
-  kind?: VersionKindEnum | undefined;
-  /** Required only when version kind is NORMAL. The main part of the version name. */
-  name?: string | undefined;
-  /** Whether this version is specifying part of an inclusive range. Grafeas does not have the capability to specify version ranges; instead we have fields that specify start version and end versions. At times this is insufficient - we also need to specify whether the version is included in the range or is excluded from the range. This boolean is expected to be set to true when the version is included in a range. */
-  inclusive?: boolean | undefined;
-  /** Human readable version string. This string is of the form :- and is only set when kind is NORMAL. */
-  fullName?: string | undefined;
-  /** The iteration of the package build from the above version. */
-  revision?: string | undefined;
-  /** Used to correct mistakes in the version numbering scheme. */
-  epoch?: number | undefined;
-}
-/** An occurrence of a particular package installation found within a system's filesystem. E.g., glibc was found in `/var/lib/dpkg/status`. */
-export interface Location {
-  /** Deprecated. The CPE URI in [CPE format](https://cpe.mitre.org/specification/) */
+/** Describes the CIS benchmark version that is applicable to a given OS and os version. */
+export interface ComplianceVersion {
+  /** The version of the benchmark. This is set to the version of the OS-specific CIS document the benchmark is defined in. */
+  version?: string | undefined;
+  /** The name of the document that defines this benchmark, e.g. "CIS Container-Optimized OS". */
+  benchmarkDocument?: string | undefined;
+  /** The CPE URI (https://cpe.mitre.org/specification/) this benchmark is applicable to. */
   cpeUri?: string | undefined;
-  /** The path from which we gathered that this package/version is installed. */
+}
+/** Details about files that caused a compliance check to fail. display_command is a single command that can be used to display a list of non compliant files. When there is no such command, we can also iterate a list of non compliant file using 'path'. */
+export interface NonCompliantFile {
+  /** Empty if `display_command` is set. */
   path?: string | undefined;
-  /** Deprecated. The version installed at this location. */
-  version?: Version | undefined;
+  /** Explains why a file is non compliant for a CIS check. */
+  reason?: string | undefined;
+  /** Command to display the non-compliant files. */
+  displayCommand?: string | undefined;
 }
-export type LocationList = Array<Location>;
-/** Details on how a particular software package was installed on a system. */
-export interface PackageOccurrence {
-  /** Output only. The cpe_uri in [CPE format](https://cpe.mitre.org/specification/) denoting the package manager version distributing a package. The cpe_uri will be blank for language packages. */
-  cpeUri?: string | undefined;
-  /** Output only. The CPU architecture for which packages in this distribution channel were built. Architecture will be blank for language packages. */
-  architecture?: PackageOccurrenceArchitectureEnum | undefined;
-  /** Licenses that have been declared by the authors of the package. */
-  license?: License | undefined;
-  /** Output only. The version of the package. */
-  version?: Version | undefined;
-  /** Output only. The type of package; whether native or non native (e.g., ruby gems, node.js packages, etc.). */
-  packageType?: string | undefined;
-  /** All of the places within the filesystem versions of this package have been found. */
-  location?: LocationList | undefined;
-  /** Required. Output only. The name of the installed package. */
-  name?: string | undefined;
-}
-/** Layer holds metadata specific to a layer of a Docker image. */
-export interface Layer {
-  /** Required. The recovered Dockerfile directive used to construct this layer. See https://docs.docker.com/engine/reference/builder/ for more information. */
-  directive?: string | undefined;
-  /** The recovered arguments to the Dockerfile directive. */
-  arguments?: string | undefined;
-}
-export type LayerList = Array<Layer>;
-/** A set of properties that uniquely identify a given Docker image. */
-export interface Fingerprint {
-  /** Required. The layer ID of the final layer in the Docker image's v1 representation. */
-  v1Name?: string | undefined;
-  /** Required. The ordered list of v2 blobs that represent a given image. */
-  v2Blob?: StringList | undefined;
-  /** Output only. The name of the image's v2 blobs computed via: [bottom] := v2_blobbottom := sha256(v2_blob[N] + " " + v2_name[N+1]) Only the name of the final blob is kept. */
-  v2Name?: string | undefined;
-}
-/** Details of the derived image portion of the DockerImage relationship. This image would be produced from a Dockerfile with FROM . */
-export interface ImageOccurrence {
-  /** This contains layer-specific metadata, if populated it has length "distance" and is ordered with [distance] being the layer immediately following the base image and [1] being the final layer. */
-  layerInfo?: LayerList | undefined;
-  /** Required. The fingerprint of the derived image. */
-  fingerprint?: Fingerprint | undefined;
-  /** Output only. The number of layers by which this image differs from the associated image basis. */
-  distance?: number | undefined;
-  /** Output only. This contains the base image URL for the derived image occurrence. */
-  baseResourceUrl?: string | undefined;
-}
-export type StringMap = { [key: string]: string | undefined };
-export interface Subject {
-  /** `"": ""` Algorithms can be e.g. sha256, sha512 See https://github.com/in-toto/attestation/blob/main/spec/field_types.md#DigestSet */
-  digest?: StringMap | undefined;
-  name?: string | undefined;
-}
-export type SubjectList = Array<Subject>;
-/** A predicate which describes the SBOM being referenced. */
-export interface SbomReferenceIntotoPredicate {
-  /** The location of the SBOM. */
-  location?: string | undefined;
-  /** A map of algorithm to digest of the contents of the SBOM. */
-  digest?: StringMap | undefined;
-  /** The mime type of the SBOM. */
-  mimeType?: string | undefined;
-  /** The person or system referring this predicate to the consumer. */
-  referrerId?: string | undefined;
-}
-/** The actual payload that contains the SBOM Reference data. The payload follows the intoto statement specification. See https://github.com/in-toto/attestation/blob/main/spec/v1.0/statement.md for more details. */
-export interface SbomReferenceIntotoPayload {
-  /** Identifier for the schema of the Statement. */
-  _type?: string | undefined;
-  /** URI identifying the type of the Predicate. */
-  predicateType?: string | undefined;
-  /** Set of software artifacts that the attestation applies to. Each element represents a single software artifact. */
-  subject?: SubjectList | undefined;
-  /** Additional parameters of the Predicate. Includes the actual data about the SBOM. */
-  predicate?: SbomReferenceIntotoPredicate | undefined;
+export type NonCompliantFileList = Array<NonCompliantFile>;
+/** An indication that the compliance checks in the associated ComplianceNote were not satisfied for particular resources or a specified reason. */
+export interface ComplianceOccurrence {
+  /** The OS and config version the benchmark was run on. */
+  version?: ComplianceVersion | undefined;
+  nonComplianceReason?: string | undefined;
+  nonCompliantFiles?: NonCompliantFileList | undefined;
 }
 export interface EnvelopeSignature {
-  sig?: string | undefined;
   keyid?: string | undefined;
+  sig?: string | undefined;
 }
 export type EnvelopeSignatureList = Array<EnvelopeSignature>;
-/** The occurrence representing an SBOM reference as applied to a specific resource. The occurrence follows the DSSE specification. See https://github.com/secure-systems-lab/dsse/blob/master/envelope.md for more details. */
-export interface SBOMReferenceOccurrence {
-  /** The actual payload that contains the SBOM reference data. */
-  payload?: SbomReferenceIntotoPayload | undefined;
-  /** The signatures over the payload. */
+/** MUST match https://github.com/secure-systems-lab/dsse/blob/master/envelope.proto. An authenticated message of arbitrary type. */
+export interface Envelope {
   signatures?: EnvelopeSignatureList | undefined;
-  /** The kind of payload that SbomReferenceIntotoPayload takes. Since it's in the intoto format, this value is expected to be 'application/vnd.in-toto+json'. */
   payloadType?: string | undefined;
+  payload?: string | undefined;
 }
-export type VulnerabilityOccurrenceCvssVersionEnum =
-  | "CVSS_VERSION_UNSPECIFIED"
-  | "CVSS_VERSION_2"
-  | "CVSS_VERSION_3"
-  | "CVSS_VERSION_4";
 export type VulnerabilityOccurrenceSeverityEnum =
   | "SEVERITY_UNSPECIFIED"
   | "MINIMAL"
@@ -431,6 +387,156 @@ export type VulnerabilityOccurrenceSeverityEnum =
   | "MEDIUM"
   | "HIGH"
   | "CRITICAL";
+export type CVSSPrivilegesRequiredEnum =
+  | "PRIVILEGES_REQUIRED_UNSPECIFIED"
+  | "PRIVILEGES_REQUIRED_NONE"
+  | "PRIVILEGES_REQUIRED_LOW"
+  | "PRIVILEGES_REQUIRED_HIGH";
+export type CVSSSubsequentSystemIntegrityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+export type CVSSAttackRequirementsEnum =
+  | "ATTACK_REQUIREMENTS_UNSPECIFIED"
+  | "ATTACK_REQUIREMENTS_NONE"
+  | "ATTACK_REQUIREMENTS_PRESENT";
+export type CVSSSubsequentSystemAvailabilityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+export type CVSSAttackComplexityEnum =
+  | "ATTACK_COMPLEXITY_UNSPECIFIED"
+  | "ATTACK_COMPLEXITY_LOW"
+  | "ATTACK_COMPLEXITY_HIGH"
+  | "ATTACK_COMPLEXITY_MEDIUM";
+export type CVSSExploitMaturityEnum =
+  | "EXPLOIT_MATURITY_UNSPECIFIED"
+  | "EXPLOIT_MATURITY_NOT_DEFINED"
+  | "EXPLOIT_MATURITY_ATTACKED"
+  | "EXPLOIT_MATURITY_POC"
+  | "EXPLOIT_MATURITY_UNREPORTED";
+export type CVSSIntegrityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+export type CVSSAttackVectorEnum =
+  | "ATTACK_VECTOR_UNSPECIFIED"
+  | "ATTACK_VECTOR_NETWORK"
+  | "ATTACK_VECTOR_ADJACENT"
+  | "ATTACK_VECTOR_LOCAL"
+  | "ATTACK_VECTOR_PHYSICAL";
+export type CVSSVulnerableSystemConfidentialityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+export type CVSSScopeEnum = "SCOPE_UNSPECIFIED" | "SCOPE_UNCHANGED" | "SCOPE_CHANGED";
+export type CVSSVulnerableSystemIntegrityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+export type CVSSAvailabilityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+export type CVSSConfidentialityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+export type CVSSSubsequentSystemConfidentialityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+export type CVSSUserInteractionEnum =
+  | "USER_INTERACTION_UNSPECIFIED"
+  | "USER_INTERACTION_NONE"
+  | "USER_INTERACTION_REQUIRED"
+  | "USER_INTERACTION_PASSIVE"
+  | "USER_INTERACTION_ACTIVE";
+export type CVSSAuthenticationEnum =
+  | "AUTHENTICATION_UNSPECIFIED"
+  | "AUTHENTICATION_MULTIPLE"
+  | "AUTHENTICATION_SINGLE"
+  | "AUTHENTICATION_NONE";
+export type CVSSVulnerableSystemAvailabilityImpactEnum =
+  | "IMPACT_UNSPECIFIED"
+  | "IMPACT_HIGH"
+  | "IMPACT_LOW"
+  | "IMPACT_NONE"
+  | "IMPACT_PARTIAL"
+  | "IMPACT_COMPLETE";
+/** Common Vulnerability Scoring System. For details, see https://www.first.org/cvss/specification-document This is a message we will try to use for storing various versions of CVSS rather than making a separate proto for storing a specific version. */
+export interface CVSS {
+  impactScore?: number | undefined;
+  /** Privileges Required (PR). Defined in CVSS v3, v4. */
+  privilegesRequired?: CVSSPrivilegesRequiredEnum | undefined;
+  /** Subsequent System Integrity Impact (SI). Defined in CVSS v4. */
+  subsequentSystemIntegrityImpact?: CVSSSubsequentSystemIntegrityImpactEnum | undefined;
+  /** Attack Requirements (AT). Defined in CVSS v4. */
+  attackRequirements?: CVSSAttackRequirementsEnum | undefined;
+  /** Subsequent System Availability Impact (SA). Defined in CVSS v4. */
+  subsequentSystemAvailabilityImpact?: CVSSSubsequentSystemAvailabilityImpactEnum | undefined;
+  /** Attack Complexity (AC). Defined in CVSS v2, v3, v4. */
+  attackComplexity?: CVSSAttackComplexityEnum | undefined;
+  /** Exploit Maturity (E). Defined in CVSS v4. */
+  exploitMaturity?: CVSSExploitMaturityEnum | undefined;
+  /** Integrity Impact (I). Defined in CVSS v2, v3. */
+  integrityImpact?: CVSSIntegrityImpactEnum | undefined;
+  /** Attack Vector (AV). Defined in CVSS v2, v3, v4. */
+  attackVector?: CVSSAttackVectorEnum | undefined;
+  /** Vulnerable System Confidentiality Impact (VC). Defined in CVSS v4. */
+  vulnerableSystemConfidentialityImpact?: CVSSVulnerableSystemConfidentialityImpactEnum | undefined;
+  /** Scope (S). Defined in CVSS v3. */
+  scope?: CVSSScopeEnum | undefined;
+  /** Vulnerable System Integrity Impact (VI). Defined in CVSS v4. */
+  vulnerableSystemIntegrityImpact?: CVSSVulnerableSystemIntegrityImpactEnum | undefined;
+  /** Availability Impact (A). Defined in CVSS v2, v3. */
+  availabilityImpact?: CVSSAvailabilityImpactEnum | undefined;
+  /** Confidentiality Impact (C). Defined in CVSS v2, v3. */
+  confidentialityImpact?: CVSSConfidentialityImpactEnum | undefined;
+  /** Subsequent System Confidentiality Impact (SC). Defined in CVSS v4. */
+  subsequentSystemConfidentialityImpact?: CVSSSubsequentSystemConfidentialityImpactEnum | undefined;
+  /** User Interaction (UI). Defined in CVSS v3, v4. */
+  userInteraction?: CVSSUserInteractionEnum | undefined;
+  exploitabilityScore?: number | undefined;
+  /** Authentication (Au). Defined in CVSS v2. */
+  authentication?: CVSSAuthenticationEnum | undefined;
+  /** The base score is a function of the base metric scores. */
+  baseScore?: number | undefined;
+  /** Vulnerable System Availability Impact (VA). Defined in CVSS v4. */
+  vulnerableSystemAvailabilityImpact?: CVSSVulnerableSystemAvailabilityImpactEnum | undefined;
+}
+/** Metadata for any related URL information. */
+export interface RelatedUrl {
+  /** Label to describe usage of the URL. */
+  label?: string | undefined;
+  /** Specific URL associated with the resource. */
+  url?: string | undefined;
+}
+export type RelatedUrlList = Array<RelatedUrl>;
 export type VulnerabilityOccurrenceEffectiveSeverityEnum =
   | "SEVERITY_UNSPECIFIED"
   | "MINIMAL"
@@ -438,31 +544,22 @@ export type VulnerabilityOccurrenceEffectiveSeverityEnum =
   | "MEDIUM"
   | "HIGH"
   | "CRITICAL";
-export type ExploitabilitySignalVexStatusEnum =
-  | "STATE_UNSPECIFIED"
-  | "AFFECTED"
-  | "NOT_AFFECTED"
-  | "FIXED"
-  | "UNDER_INVESTIGATION";
-export type ExploitabilitySignalVexJustificationEnum =
-  | "JUSTIFICATION_TYPE_UNSPECIFIED"
-  | "COMPONENT_NOT_PRESENT"
-  | "VULNERABLE_CODE_NOT_PRESENT"
-  | "VULNERABLE_CODE_NOT_IN_EXECUTE_PATH"
-  | "VULNERABLE_CODE_CANNOT_BE_CONTROLLED_BY_ADVERSARY"
-  | "INLINE_MITIGATIONS_ALREADY_EXIST";
-/** A single exploitability signal from a specific source (e.g., an upstream advisory, a customer VEX document, or an internal build analysis). */
-export interface ExploitabilitySignal {
-  /** Human-readable explanation of this signal. */
-  rationale?: string | undefined;
-  /** The VEX status asserted by this signal. */
-  vexStatus?: ExploitabilitySignalVexStatusEnum | undefined;
-  /** Identifier of the signal source. */
-  source?: string | undefined;
-  /** Justification for why the vulnerability is not exploitable. */
-  vexJustification?: ExploitabilitySignalVexJustificationEnum | undefined;
+export interface ExploitPredictionScoringSystem {
+  /** The EPSS score representing the probability [0-1] of exploitation in the wild in the next 30 days */
+  score?: number | undefined;
+  /** The percentile of the current score, the proportion of all scored vulnerabilities with the same or a lower EPSS score */
+  percentile?: number | undefined;
 }
-export type ExploitabilitySignalList = Array<ExploitabilitySignal>;
+export interface CISAKnownExploitedVulnerabilities {
+  /** Whether the vulnerability is known to have been leveraged as part of a ransomware campaign. */
+  knownRansomwareCampaignUse?: string | undefined;
+}
+export interface Risk {
+  /** The Exploit Prediction Scoring System (EPSS) estimates the likelihood (probability) that a software vulnerability will be exploited in the wild. */
+  epss?: ExploitPredictionScoringSystem | undefined;
+  /** CISA maintains the authoritative source of vulnerabilities that have been exploited in the wild. */
+  cisaKev?: CISAKnownExploitedVulnerabilities | undefined;
+}
 export type ExploitabilitySummaryVexStatusEnum =
   | "STATE_UNSPECIFIED"
   | "AFFECTED"
@@ -471,56 +568,91 @@ export type ExploitabilitySummaryVexStatusEnum =
   | "UNDER_INVESTIGATION";
 /** Rollup summary of exploitability across signals. */
 export interface ExploitabilitySummary {
-  /** Human-readable explanation of the summary. */
-  rationale?: string | undefined;
   /** The rolled-up VEX status. Usually, this should result in an AFFECTED or NOT_AFFECTED vex status. */
   vexStatus?: ExploitabilitySummaryVexStatusEnum | undefined;
+  /** Human-readable explanation of the summary. */
+  rationale?: string | undefined;
 }
+export type ExploitabilitySignalVexJustificationEnum =
+  | "JUSTIFICATION_TYPE_UNSPECIFIED"
+  | "COMPONENT_NOT_PRESENT"
+  | "VULNERABLE_CODE_NOT_PRESENT"
+  | "VULNERABLE_CODE_NOT_IN_EXECUTE_PATH"
+  | "VULNERABLE_CODE_CANNOT_BE_CONTROLLED_BY_ADVERSARY"
+  | "INLINE_MITIGATIONS_ALREADY_EXIST";
+export type ExploitabilitySignalVexStatusEnum =
+  | "STATE_UNSPECIFIED"
+  | "AFFECTED"
+  | "NOT_AFFECTED"
+  | "FIXED"
+  | "UNDER_INVESTIGATION";
+/** A single exploitability signal from a specific source (e.g., an upstream advisory, a customer VEX document, or an internal build analysis). */
+export interface ExploitabilitySignal {
+  /** Identifier of the signal source. */
+  source?: string | undefined;
+  /** Justification for why the vulnerability is not exploitable. */
+  vexJustification?: ExploitabilitySignalVexJustificationEnum | undefined;
+  /** The VEX status asserted by this signal. */
+  vexStatus?: ExploitabilitySignalVexStatusEnum | undefined;
+  /** Human-readable explanation of this signal. */
+  rationale?: string | undefined;
+}
+export type ExploitabilitySignalList = Array<ExploitabilitySignal>;
 /** Exploitability information for a vulnerability. This data can be used across multiple sources, including, but not limited to a top-level vulnerability, a package occurrence, or a package file location. */
 export interface Exploitability {
-  /** Individual exploitability signals from various sources. */
-  signals?: ExploitabilitySignalList | undefined;
   /** Rollup summary of the exploitability signals. */
   summary?: ExploitabilitySummary | undefined;
+  /** Individual exploitability signals from various sources. */
+  signals?: ExploitabilitySignalList | undefined;
 }
+export type VulnerabilityOccurrenceCvssVersionEnum =
+  | "CVSS_VERSION_UNSPECIFIED"
+  | "CVSS_VERSION_2"
+  | "CVSS_VERSION_3"
+  | "CVSS_VERSION_4";
 /** LayerAttribute represents a single attribute (such as a tag) that applies to a layer, along with the plugin that generated it. */
-export type GrafeasV1LayerAttribute = LayerAttribute;
-export type GrafeasV1LayerAttributeList = Array<LayerAttribute>;
+export interface GrafeasV1LayerAttribute {
+  /** The value of the attribute, with a meaning defined by the plugin. */
+  value?: string | undefined;
+  /** The name of the plugin that generated this attribute. */
+  plugin?: string | undefined;
+}
+export type GrafeasV1LayerAttributeList = Array<GrafeasV1LayerAttribute>;
 /** BaseImage describes a base image of a container image. */
 export interface GrafeasV1BaseImage {
-  /** The name of the base image. */
-  name?: string | undefined;
   /** The repository name in which the base image is from. */
   repository?: string | undefined;
-  /** The registry in which the base image is from. */
-  registry?: string | undefined;
   /** The number of layers that the base image is composed of. */
   layerCount?: number | undefined;
+  /** The name of the base image. */
+  name?: string | undefined;
+  /** The registry in which the base image is from. */
+  registry?: string | undefined;
 }
 export type GrafeasV1BaseImageList = Array<GrafeasV1BaseImage>;
 /** Details about the layer a package was found in. */
 export interface GrafeasV1LayerDetails {
-  /** The layer chain ID (sha256 hash) of the layer in the container image. https://github.com/opencontainers/image-spec/blob/main/config.md#layer-chainid */
-  chainId?: string | undefined;
   /** The index of the layer in the container image. */
   index?: number | undefined;
-  /** Attributes that apply to the layer, such as buildpacks metadata. */
-  attributes?: GrafeasV1LayerAttributeList | undefined;
-  /** The base images the layer is found within. */
-  baseImages?: GrafeasV1BaseImageList | undefined;
-  /** The diff ID (typically a sha256 hash) of the layer in the container image. */
-  diffId?: string | undefined;
   /** The layer build command that was used to build the layer. This may not be found in all layers depending on how the container image is built. */
   command?: string | undefined;
+  /** Attributes that apply to the layer, such as buildpacks metadata. */
+  attributes?: GrafeasV1LayerAttributeList | undefined;
+  /** The layer chain ID (sha256 hash) of the layer in the container image. https://github.com/opencontainers/image-spec/blob/main/config.md#layer-chainid */
+  chainId?: string | undefined;
+  /** The diff ID (typically a sha256 hash) of the layer in the container image. */
+  diffId?: string | undefined;
+  /** The base images the layer is found within. */
+  baseImages?: GrafeasV1BaseImageList | undefined;
 }
 /** Indicates the location at which a package was found. */
 export interface GrafeasV1FileLocation {
   /** For jars that are contained inside .war files, this filepath can indicate the path to war file combined with the path to jar file. */
   filePath?: string | undefined;
-  /** Each package found in a file should have its own layer metadata (that is, information from the origin layer of the package). */
-  layerDetails?: GrafeasV1LayerDetails | undefined;
   /** Line number in the file where the package was found. Optional field that only applies to source repository scanning. */
   lineNumber?: number | undefined;
+  /** Each package found in a file should have its own layer metadata (that is, information from the origin layer of the package). */
+  layerDetails?: GrafeasV1LayerDetails | undefined;
 }
 export type GrafeasV1FileLocationList = Array<GrafeasV1FileLocation>;
 export type PackageIssueEffectiveSeverityEnum =
@@ -530,54 +662,48 @@ export type PackageIssueEffectiveSeverityEnum =
   | "MEDIUM"
   | "HIGH"
   | "CRITICAL";
+export type VersionKindEnum = "VERSION_KIND_UNSPECIFIED" | "NORMAL" | "MINIMUM" | "MAXIMUM";
+/** Version contains structured information about the version of a package. */
+export interface Version {
+  /** Used to correct mistakes in the version numbering scheme. */
+  epoch?: number | undefined;
+  /** Required only when version kind is NORMAL. The main part of the version name. */
+  name?: string | undefined;
+  /** Whether this version is specifying part of an inclusive range. Grafeas does not have the capability to specify version ranges; instead we have fields that specify start version and end versions. At times this is insufficient - we also need to specify whether the version is included in the range or is excluded from the range. This boolean is expected to be set to true when the version is included in a range. */
+  inclusive?: boolean | undefined;
+  /** The iteration of the package build from the above version. */
+  revision?: string | undefined;
+  /** Required. Distinguishes between sentinel MIN/MAX versions and normal versions. */
+  kind?: VersionKindEnum | undefined;
+  /** Human readable version string. This string is of the form :- and is only set when kind is NORMAL. */
+  fullName?: string | undefined;
+}
 /** A detail for a distro and package this vulnerability occurrence was found in and its associated fix (if one is available). */
 export interface PackageIssue {
-  /** Output only. Exploitability signals and summary for this package issue. */
-  exploitability?: Exploitability | undefined;
-  /** The [CPE URI](https://cpe.mitre.org/specification/) this vulnerability was fixed in. It is possible for this to be different from the affected_cpe_uri. */
-  fixedCpeUri?: string | undefined;
-  /** Required. The version of the package that is installed on the resource affected by this vulnerability. */
-  affectedVersion?: Version | undefined;
-  /** Output only. Whether a fix is available for this package. */
-  fixAvailable?: boolean | undefined;
-  /** The type of package (e.g. OS, MAVEN, GO). */
-  packageType?: string | undefined;
   /** The location at which this package was found. */
   fileLocation?: GrafeasV1FileLocationList | undefined;
-  /** Required. The version of the package this vulnerability was fixed in. Setting this to VersionKind.MAXIMUM means no fix is yet available. */
-  fixedVersion?: Version | undefined;
-  /** The package this vulnerability was fixed in. It is possible for this to be different from the affected_package. */
-  fixedPackage?: string | undefined;
-  /** Output only. The distro or language system assigned severity for this vulnerability when that is available and note provider assigned severity when it is not available. */
-  effectiveSeverity?: PackageIssueEffectiveSeverityEnum | undefined;
+  /** The [CPE URI](https://cpe.mitre.org/specification/) this vulnerability was fixed in. It is possible for this to be different from the affected_cpe_uri. */
+  fixedCpeUri?: string | undefined;
+  /** Output only. Exploitability signals and summary for this package issue. */
+  exploitability?: Exploitability | undefined;
   /** Required. The package this vulnerability was found in. */
   affectedPackage?: string | undefined;
   /** Required. The [CPE URI](https://cpe.mitre.org/specification/) this vulnerability was found in. */
   affectedCpeUri?: string | undefined;
+  /** The type of package (e.g. OS, MAVEN, GO). */
+  packageType?: string | undefined;
+  /** The package this vulnerability was fixed in. It is possible for this to be different from the affected_package. */
+  fixedPackage?: string | undefined;
+  /** Output only. The distro or language system assigned severity for this vulnerability when that is available and note provider assigned severity when it is not available. */
+  effectiveSeverity?: PackageIssueEffectiveSeverityEnum | undefined;
+  /** Required. The version of the package that is installed on the resource affected by this vulnerability. */
+  affectedVersion?: Version | undefined;
+  /** Output only. Whether a fix is available for this package. */
+  fixAvailable?: boolean | undefined;
+  /** Required. The version of the package this vulnerability was fixed in. Setting this to VersionKind.MAXIMUM means no fix is yet available. */
+  fixedVersion?: Version | undefined;
 }
 export type PackageIssueList = Array<PackageIssue>;
-export type JustificationJustificationTypeEnum =
-  | "JUSTIFICATION_TYPE_UNSPECIFIED"
-  | "COMPONENT_NOT_PRESENT"
-  | "VULNERABLE_CODE_NOT_PRESENT"
-  | "VULNERABLE_CODE_NOT_IN_EXECUTE_PATH"
-  | "VULNERABLE_CODE_CANNOT_BE_CONTROLLED_BY_ADVERSARY"
-  | "INLINE_MITIGATIONS_ALREADY_EXIST";
-/** Justification provides the justification when the state of the assessment if NOT_AFFECTED. */
-export interface Justification {
-  /** Additional details on why this justification was chosen. */
-  details?: string | undefined;
-  /** The justification type for this vulnerability. */
-  justificationType?: JustificationJustificationTypeEnum | undefined;
-}
-/** Metadata for any related URL information. */
-export interface RelatedUrl {
-  /** Specific URL associated with the resource. */
-  url?: string | undefined;
-  /** Label to describe usage of the URL. */
-  label?: string | undefined;
-}
-export type RelatedUrlList = Array<RelatedUrl>;
 export type RemediationRemediationTypeEnum =
   | "REMEDIATION_TYPE_UNSPECIFIED"
   | "MITIGATION"
@@ -595,6 +721,20 @@ export interface Remediation {
   remediationType?: RemediationRemediationTypeEnum | undefined;
 }
 export type RemediationList = Array<Remediation>;
+export type JustificationJustificationTypeEnum =
+  | "JUSTIFICATION_TYPE_UNSPECIFIED"
+  | "COMPONENT_NOT_PRESENT"
+  | "VULNERABLE_CODE_NOT_PRESENT"
+  | "VULNERABLE_CODE_NOT_IN_EXECUTE_PATH"
+  | "VULNERABLE_CODE_CANNOT_BE_CONTROLLED_BY_ADVERSARY"
+  | "INLINE_MITIGATIONS_ALREADY_EXIST";
+/** Justification provides the justification when the state of the assessment if NOT_AFFECTED. */
+export interface Justification {
+  /** The justification type for this vulnerability. */
+  justificationType?: JustificationJustificationTypeEnum | undefined;
+  /** Additional details on why this justification was chosen. */
+  details?: string | undefined;
+}
 export type VexAssessmentStateEnum =
   | "STATE_UNSPECIFIED"
   | "AFFECTED"
@@ -603,508 +743,58 @@ export type VexAssessmentStateEnum =
   | "UNDER_INVESTIGATION";
 /** VexAssessment provides all publisher provided Vex information that is related to this vulnerability. */
 export interface VexAssessment {
-  /** The vulnerability identifier for this Assessment. Will hold one of common identifiers e.g. CVE, GHSA etc. */
-  vulnerabilityId?: string | undefined;
-  /** Justification provides the justification when the state of the assessment if NOT_AFFECTED. */
-  justification?: Justification | undefined;
-  /** The VulnerabilityAssessment note from which this VexAssessment was generated. This will be of the form: `projects/[PROJECT_ID]/notes/[NOTE_ID]`. */
-  noteName?: string | undefined;
   /** Holds a list of references associated with this vulnerability item and assessment. */
   relatedUris?: RelatedUrlList | undefined;
-  /** Contains information about the impact of this vulnerability, this will change with time. */
-  impacts?: StringList | undefined;
-  /** Holds the MITRE standard Common Vulnerabilities and Exposures (CVE) tracking number for the vulnerability. Deprecated: Use vulnerability_id instead to denote CVEs. */
-  cve?: string | undefined;
+  /** The VulnerabilityAssessment note from which this VexAssessment was generated. This will be of the form: `projects/[PROJECT_ID]/notes/[NOTE_ID]`. */
+  noteName?: string | undefined;
   /** Specifies details on how to handle (and presumably, fix) a vulnerability. */
   remediations?: RemediationList | undefined;
+  /** Justification provides the justification when the state of the assessment if NOT_AFFECTED. */
+  justification?: Justification | undefined;
+  /** Contains information about the impact of this vulnerability, this will change with time. */
+  impacts?: StringList | undefined;
   /** Provides the state of this Vulnerability assessment. */
   state?: VexAssessmentStateEnum | undefined;
-}
-export type CVSSExploitMaturityEnum =
-  | "EXPLOIT_MATURITY_UNSPECIFIED"
-  | "EXPLOIT_MATURITY_NOT_DEFINED"
-  | "EXPLOIT_MATURITY_ATTACKED"
-  | "EXPLOIT_MATURITY_POC"
-  | "EXPLOIT_MATURITY_UNREPORTED";
-export type CVSSSubsequentSystemIntegrityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-export type CVSSSubsequentSystemAvailabilityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-export type CVSSVulnerableSystemConfidentialityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-export type CVSSPrivilegesRequiredEnum =
-  | "PRIVILEGES_REQUIRED_UNSPECIFIED"
-  | "PRIVILEGES_REQUIRED_NONE"
-  | "PRIVILEGES_REQUIRED_LOW"
-  | "PRIVILEGES_REQUIRED_HIGH";
-export type CVSSAvailabilityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-export type CVSSIntegrityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-export type CVSSUserInteractionEnum =
-  | "USER_INTERACTION_UNSPECIFIED"
-  | "USER_INTERACTION_NONE"
-  | "USER_INTERACTION_REQUIRED"
-  | "USER_INTERACTION_PASSIVE"
-  | "USER_INTERACTION_ACTIVE";
-export type CVSSVulnerableSystemAvailabilityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-export type CVSSSubsequentSystemConfidentialityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-export type CVSSAuthenticationEnum =
-  | "AUTHENTICATION_UNSPECIFIED"
-  | "AUTHENTICATION_MULTIPLE"
-  | "AUTHENTICATION_SINGLE"
-  | "AUTHENTICATION_NONE";
-export type CVSSAttackComplexityEnum =
-  | "ATTACK_COMPLEXITY_UNSPECIFIED"
-  | "ATTACK_COMPLEXITY_LOW"
-  | "ATTACK_COMPLEXITY_HIGH"
-  | "ATTACK_COMPLEXITY_MEDIUM";
-export type CVSSAttackVectorEnum =
-  | "ATTACK_VECTOR_UNSPECIFIED"
-  | "ATTACK_VECTOR_NETWORK"
-  | "ATTACK_VECTOR_ADJACENT"
-  | "ATTACK_VECTOR_LOCAL"
-  | "ATTACK_VECTOR_PHYSICAL";
-export type CVSSAttackRequirementsEnum =
-  | "ATTACK_REQUIREMENTS_UNSPECIFIED"
-  | "ATTACK_REQUIREMENTS_NONE"
-  | "ATTACK_REQUIREMENTS_PRESENT";
-export type CVSSScopeEnum = "SCOPE_UNSPECIFIED" | "SCOPE_UNCHANGED" | "SCOPE_CHANGED";
-export type CVSSConfidentialityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-export type CVSSVulnerableSystemIntegrityImpactEnum =
-  | "IMPACT_UNSPECIFIED"
-  | "IMPACT_HIGH"
-  | "IMPACT_LOW"
-  | "IMPACT_NONE"
-  | "IMPACT_PARTIAL"
-  | "IMPACT_COMPLETE";
-/** Common Vulnerability Scoring System. For details, see https://www.first.org/cvss/specification-document This is a message we will try to use for storing various versions of CVSS rather than making a separate proto for storing a specific version. */
-export interface CVSS {
-  /** Exploit Maturity (E). Defined in CVSS v4. */
-  exploitMaturity?: CVSSExploitMaturityEnum | undefined;
-  /** Subsequent System Integrity Impact (SI). Defined in CVSS v4. */
-  subsequentSystemIntegrityImpact?: CVSSSubsequentSystemIntegrityImpactEnum | undefined;
-  exploitabilityScore?: number | undefined;
-  /** Subsequent System Availability Impact (SA). Defined in CVSS v4. */
-  subsequentSystemAvailabilityImpact?: CVSSSubsequentSystemAvailabilityImpactEnum | undefined;
-  /** Vulnerable System Confidentiality Impact (VC). Defined in CVSS v4. */
-  vulnerableSystemConfidentialityImpact?: CVSSVulnerableSystemConfidentialityImpactEnum | undefined;
-  /** Privileges Required (PR). Defined in CVSS v3, v4. */
-  privilegesRequired?: CVSSPrivilegesRequiredEnum | undefined;
-  impactScore?: number | undefined;
-  /** Availability Impact (A). Defined in CVSS v2, v3. */
-  availabilityImpact?: CVSSAvailabilityImpactEnum | undefined;
-  /** Integrity Impact (I). Defined in CVSS v2, v3. */
-  integrityImpact?: CVSSIntegrityImpactEnum | undefined;
-  /** User Interaction (UI). Defined in CVSS v3, v4. */
-  userInteraction?: CVSSUserInteractionEnum | undefined;
-  /** Vulnerable System Availability Impact (VA). Defined in CVSS v4. */
-  vulnerableSystemAvailabilityImpact?: CVSSVulnerableSystemAvailabilityImpactEnum | undefined;
-  /** Subsequent System Confidentiality Impact (SC). Defined in CVSS v4. */
-  subsequentSystemConfidentialityImpact?: CVSSSubsequentSystemConfidentialityImpactEnum | undefined;
-  /** Authentication (Au). Defined in CVSS v2. */
-  authentication?: CVSSAuthenticationEnum | undefined;
-  /** Attack Complexity (AC). Defined in CVSS v2, v3, v4. */
-  attackComplexity?: CVSSAttackComplexityEnum | undefined;
-  /** The base score is a function of the base metric scores. */
-  baseScore?: number | undefined;
-  /** Attack Vector (AV). Defined in CVSS v2, v3, v4. */
-  attackVector?: CVSSAttackVectorEnum | undefined;
-  /** Attack Requirements (AT). Defined in CVSS v4. */
-  attackRequirements?: CVSSAttackRequirementsEnum | undefined;
-  /** Scope (S). Defined in CVSS v3. */
-  scope?: CVSSScopeEnum | undefined;
-  /** Confidentiality Impact (C). Defined in CVSS v2, v3. */
-  confidentialityImpact?: CVSSConfidentialityImpactEnum | undefined;
-  /** Vulnerable System Integrity Impact (VI). Defined in CVSS v4. */
-  vulnerableSystemIntegrityImpact?: CVSSVulnerableSystemIntegrityImpactEnum | undefined;
-}
-export interface CISAKnownExploitedVulnerabilities {
-  /** Whether the vulnerability is known to have been leveraged as part of a ransomware campaign. */
-  knownRansomwareCampaignUse?: string | undefined;
-}
-export interface ExploitPredictionScoringSystem {
-  /** The percentile of the current score, the proportion of all scored vulnerabilities with the same or a lower EPSS score */
-  percentile?: number | undefined;
-  /** The EPSS score representing the probability [0-1] of exploitation in the wild in the next 30 days */
-  score?: number | undefined;
-}
-export interface Risk {
-  /** CISA maintains the authoritative source of vulnerabilities that have been exploited in the wild. */
-  cisaKev?: CISAKnownExploitedVulnerabilities | undefined;
-  /** The Exploit Prediction Scoring System (EPSS) estimates the likelihood (probability) that a software vulnerability will be exploited in the wild. */
-  epss?: ExploitPredictionScoringSystem | undefined;
+  /** The vulnerability identifier for this Assessment. Will hold one of common identifiers e.g. CVE, GHSA etc. */
+  vulnerabilityId?: string | undefined;
+  /** Holds the MITRE standard Common Vulnerabilities and Exposures (CVE) tracking number for the vulnerability. Deprecated: Use vulnerability_id instead to denote CVEs. */
+  cve?: string | undefined;
 }
 /** An occurrence of a severity vulnerability on a resource. */
 export interface VulnerabilityOccurrence {
-  /** Output only. CVSS version used to populate cvss_score and severity. */
-  cvssVersion?: VulnerabilityOccurrenceCvssVersionEnum | undefined;
   /** Output only. The note provider assigned severity of this vulnerability. */
   severity?: VulnerabilityOccurrenceSeverityEnum | undefined;
-  /** Output only. A one sentence description of this vulnerability. */
-  shortDescription?: string | undefined;
-  /** The type of package; whether native or non native (e.g., ruby gems, node.js packages, etc.). */
-  type?: string | undefined;
-  /** The distro assigned severity for this vulnerability when it is available, otherwise this is the note provider assigned severity. When there are multiple PackageIssues for this vulnerability, they can have different effective severities because some might be provided by the distro while others are provided by the language ecosystem for a language pack. For this reason, it is advised to use the effective severity on the PackageIssue level. In the case where multiple PackageIssues have differing effective severities, this field should be the highest severity for any of the PackageIssues. */
-  effectiveSeverity?: VulnerabilityOccurrenceEffectiveSeverityEnum | undefined;
-  /** Required. The set of affected locations and their fixes (if available) within the associated resource. */
-  packageIssue?: PackageIssueList | undefined;
-  vexAssessment?: VexAssessment | undefined;
-  /** Occurrence-specific extra details about the vulnerability. */
-  extraDetails?: string | undefined;
-  /** Output only. Whether at least one of the affected packages has a fix available. */
-  fixAvailable?: boolean | undefined;
-  /** The cvss v3 score for the vulnerability. */
-  cvssv3?: CVSS | undefined;
-  /** Output only. The CVSS score of this vulnerability. CVSS score is on a scale of 0 - 10 where 0 indicates low severity and 10 indicates high severity. */
-  cvssScore?: number | undefined;
-  /** Output only. Rollup of exploitability across all PackageIssues in this occurrence. */
-  exploitability?: Exploitability | undefined;
-  /** Output only. A detailed description of this vulnerability. */
-  longDescription?: string | undefined;
-  /** The cvss v2 score for the vulnerability. */
-  cvssV2?: CVSS | undefined;
-  /** Risk information about the vulnerability, such as CISA, EPSS, etc. */
-  risk?: Risk | undefined;
-  /** Output only. URLs related to this vulnerability. */
-  relatedUrls?: RelatedUrlList | undefined;
   /** The cvss v4 score for the vulnerability. */
   cvssV4?: CVSS | undefined;
-}
-export type DeploymentOccurrencePlatformEnum = "PLATFORM_UNSPECIFIED" | "GKE" | "FLEX" | "CUSTOM";
-/** The period during which some deployable was active in a runtime. */
-export interface DeploymentOccurrence {
-  /** End of the lifetime of this deployment. */
-  undeployTime?: string | undefined;
-  /** Output only. Resource URI for the artifact being deployed taken from the deployable field with the same name. */
-  resourceUri?: StringList | undefined;
-  /** Address of the runtime element hosting this deployment. */
-  address?: string | undefined;
-  /** Configuration used to create this deployment. */
-  config?: string | undefined;
-  /** Platform hosting this deployment. */
-  platform?: DeploymentOccurrencePlatformEnum | undefined;
-  /** Required. Beginning of the lifetime of this deployment. */
-  deployTime?: string | undefined;
-  /** Identity of the user that triggered this deployment. */
-  userEmail?: string | undefined;
-}
-export type OccurrenceKindEnum =
-  | "NOTE_KIND_UNSPECIFIED"
-  | "VULNERABILITY"
-  | "BUILD"
-  | "IMAGE"
-  | "PACKAGE"
-  | "DEPLOYMENT"
-  | "DISCOVERY"
-  | "ATTESTATION"
-  | "UPGRADE"
-  | "COMPLIANCE"
-  | "DSSE_ATTESTATION"
-  | "VULNERABILITY_ASSESSMENT"
-  | "SBOM_REFERENCE"
-  | "SECRET"
-  | "AI_SKILL_ANALYSIS";
-/** The Upgrade Distribution represents metadata about the Upgrade for each operating system (CPE). Some distributions have additional metadata around updates, classifying them into various categories and severities. */
-export interface UpgradeDistribution {
-  /** Required - The specific operating system this metadata applies to. See https://cpe.mitre.org/specification/. */
-  cpeUri?: string | undefined;
-  /** The severity as specified by the upstream operating system. */
-  severity?: string | undefined;
-  /** The operating system classification of this Upgrade, as specified by the upstream operating system upgrade feed. For Windows the classification is one of the category_ids listed at https://docs.microsoft.com/en-us/previous-versions/windows/desktop/ff357803(v=vs.85) */
-  classification?: string | undefined;
-  /** The cve tied to this Upgrade. */
-  cve?: StringList | undefined;
-}
-/** The unique identifier of the update. */
-export interface Identity {
-  /** The revision independent identifier of the update. */
-  updateId?: string | undefined;
-  /** The revision number of the update. */
-  revision?: number | undefined;
-}
-/** The category to which the update belongs. */
-export interface Category {
-  /** The identifier of the category. */
-  categoryId?: string | undefined;
-  /** The localized name of the category. */
-  name?: string | undefined;
-}
-export type CategoryList = Array<Category>;
-/** Windows Update represents the metadata about the update for the Windows operating system. The fields in this message come from the Windows Update API documented at https://docs.microsoft.com/en-us/windows/win32/api/wuapi/nn-wuapi-iupdate. */
-export interface WindowsUpdate {
-  /** Required - The unique identifier for the update. */
-  identity?: Identity | undefined;
-  /** The localized description of the update. */
-  description?: string | undefined;
-  /** The hyperlink to the support information for the update. */
-  supportUrl?: string | undefined;
-  /** The localized title of the update. */
-  title?: string | undefined;
-  /** The list of categories to which the update belongs. */
-  categories?: CategoryList | undefined;
-  /** The last published timestamp of the update. */
-  lastPublishedTimestamp?: string | undefined;
-  /** The Microsoft Knowledge Base article IDs that are associated with the update. */
-  kbArticleIds?: StringList | undefined;
-}
-/** An Upgrade Occurrence represents that a specific resource_url could install a specific upgrade. This presence is supplied via local sources (i.e. it is present in the mirror and the running system has noticed its availability). For Windows, both distribution and windows_update contain information for the Windows update. */
-export interface UpgradeOccurrence {
-  /** Metadata about the upgrade for available for the specific operating system for the resource_url. This allows efficient filtering, as well as making it easier to use the occurrence. */
-  distribution?: UpgradeDistribution | undefined;
-  /** Required for non-Windows OS. The package this Upgrade is for. */
-  package?: string | undefined;
-  /** Required for non-Windows OS. The version of the package in a machine + human readable form. */
-  parsedVersion?: Version | undefined;
-  /** Required for Windows OS. Represents the metadata about the Windows update. */
-  windowsUpdate?: WindowsUpdate | undefined;
-}
-/** Location details with file path and line number. */
-export interface FindingLocation {
-  /** Line number (1-based), or 0 if whole File / unknown. */
-  lineNumber?: string | undefined;
-  /** Relative path of the file containing the finding. */
-  filePath?: string | undefined;
-}
-export type FindingScannerEnum =
-  | "SCANNER_UNSPECIFIED"
-  | "STATIC"
-  | "LLM"
-  | "WS_POLICY"
-  | "GOOGLE_ANTIVIRUS";
-export type FindingSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
-/** Finding provides details for a single finding within an AISkillAnalysisOccurrence. */
-export interface Finding {
-  /** Category of the finding. */
-  category?: string | undefined;
-  /** Location (path and line) where the finding was detected. */
-  location?: FindingLocation | undefined;
-  /** Scanner determines which engine (e.g. static, llm) emitted the finding. */
-  scanner?: FindingScannerEnum | undefined;
-  /** Description of the finding category. */
-  details?: string | undefined;
-  /** Severity of the finding. */
-  severity?: FindingSeverityEnum | undefined;
-}
-export type FindingList = Array<Finding>;
-export type MaliciousContentStaticResultMaxSeverityEnum =
-  | "SEVERITY_UNSPECIFIED"
-  | "CRITICAL"
-  | "HIGH";
-export type MaliciousContentStaticResultScanStatusEnum =
-  | "SCAN_STATUS_UNSPECIFIED"
-  | "PERFORMED"
-  | "NOT_PERFORMED";
-/** Result of Malicious Content Static scan. */
-export interface MaliciousContentStaticResult {
-  /** Tracks max severity found. */
-  maxSeverity?: MaliciousContentStaticResultMaxSeverityEnum | undefined;
-  /** Status of the scan. */
-  scanStatus?: MaliciousContentStaticResultScanStatusEnum | undefined;
-}
-export type MalwareScanResultScanStatusEnum =
-  | "SCAN_STATUS_UNSPECIFIED"
-  | "PERFORMED"
-  | "NOT_PERFORMED";
-export type MalwareScanResultVerdictEnum = "VERDICT_UNSPECIFIED" | "PASSED" | "FAILED";
-/** Result of Malware scan. */
-export interface MalwareScanResult {
-  /** Status of the scan. */
-  scanStatus?: MalwareScanResultScanStatusEnum | undefined;
-  /** Verdict of the scan. */
-  verdict?: MalwareScanResultVerdictEnum | undefined;
-}
-export type WorkspacePolicyResultVerdictEnum = "VERDICT_UNSPECIFIED" | "PASSED" | "FAILED";
-export type WorkspacePolicyResultScanStatusEnum =
-  | "SCAN_STATUS_UNSPECIFIED"
-  | "PERFORMED"
-  | "NOT_PERFORMED";
-/** Result of Workspace Policy scan. */
-export interface WorkspacePolicyResult {
-  /** Verdict of the scan. */
-  verdict?: WorkspacePolicyResultVerdictEnum | undefined;
-  /** Status of the scan. */
-  scanStatus?: WorkspacePolicyResultScanStatusEnum | undefined;
-}
-export type MaliciousContentLLMResultMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
-/** Token usage associated with an AI scan. */
-export interface TokenUsage {
-  /** Prompt tokens for using tools. */
-  toolUsePromptCount?: string | undefined;
-  /** Tokens in the user request. */
-  promptCount?: string | undefined;
-  /** Tokens in the model response. */
-  candidateCount?: string | undefined;
-  /** Tokens in the thinking output. */
-  thinkingCount?: string | undefined;
-  /** Cache matched tokens for implicit cache. */
-  cacheCount?: string | undefined;
-}
-export type MaliciousContentLLMResultScanStatusEnum =
-  | "SCAN_STATUS_UNSPECIFIED"
-  | "PERFORMED"
-  | "NOT_PERFORMED";
-/** Result of Malicious Content LLM scan. */
-export interface MaliciousContentLLMResult {
-  /** Tracks max severity found. */
-  maxSeverity?: MaliciousContentLLMResultMaxSeverityEnum | undefined;
-  /** Telemetry metrics tracking token usage for the AI scan. */
-  tokenUsage?: TokenUsage | undefined;
-  /** Status of the scan. */
-  scanStatus?: MaliciousContentLLMResultScanStatusEnum | undefined;
-  /** The base name of the model that performed the scan. */
-  modelId?: string | undefined;
-}
-export interface PerScannerVerdict {
-  /** Malicious Content Static scan result. */
-  maliciousContentStaticResult?: MaliciousContentStaticResult | undefined;
-  /** Malware scan result. */
-  malwareScan?: MalwareScanResult | undefined;
-  /** Workspace Policy scan result. */
-  workspacePolicy?: WorkspacePolicyResult | undefined;
-  /** Malicious Content LLM scan result. */
-  maliciousContentLlmResult?: MaliciousContentLLMResult | undefined;
-}
-export type AISkillAnalysisOccurrenceMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
-/** AISkillAnalysisOccurrence provides the results of an AI-based skill analysis. */
-export interface AISkillAnalysisOccurrence {
-  /** Name of the skill that produced this analysis. */
-  skillName?: string | undefined;
-  /** Findings produced by the analysis. */
-  findings?: FindingList | undefined;
-  /** Per scanner verdict. */
-  perScannerVerdict?: PerScannerVerdict | undefined;
-  /** Maximum severity found among findings. Per scanner verdict details. */
-  maxSeverity?: AISkillAnalysisOccurrenceMaxSeverityEnum | undefined;
-}
-/** Details about files that caused a compliance check to fail. display_command is a single command that can be used to display a list of non compliant files. When there is no such command, we can also iterate a list of non compliant file using 'path'. */
-export interface NonCompliantFile {
-  /** Explains why a file is non compliant for a CIS check. */
-  reason?: string | undefined;
-  /** Command to display the non-compliant files. */
-  displayCommand?: string | undefined;
-  /** Empty if `display_command` is set. */
-  path?: string | undefined;
-}
-export type NonCompliantFileList = Array<NonCompliantFile>;
-/** Describes the CIS benchmark version that is applicable to a given OS and os version. */
-export interface ComplianceVersion {
-  /** The CPE URI (https://cpe.mitre.org/specification/) this benchmark is applicable to. */
-  cpeUri?: string | undefined;
-  /** The name of the document that defines this benchmark, e.g. "CIS Container-Optimized OS". */
-  benchmarkDocument?: string | undefined;
-  /** The version of the benchmark. This is set to the version of the OS-specific CIS document the benchmark is defined in. */
-  version?: string | undefined;
-}
-/** An indication that the compliance checks in the associated ComplianceNote were not satisfied for particular resources or a specified reason. */
-export interface ComplianceOccurrence {
-  nonCompliantFiles?: NonCompliantFileList | undefined;
-  nonComplianceReason?: string | undefined;
-  /** The OS and config version the benchmark was run on. */
-  version?: ComplianceVersion | undefined;
-}
-/** Indicates which analysis completed successfully. Multiple types of analysis can be performed on a single resource. */
-export interface AnalysisCompleted {
-  analysisType?: StringList | undefined;
-}
-export type SBOMStatusSbomStateEnum = "SBOM_STATE_UNSPECIFIED" | "PENDING" | "COMPLETE";
-/** The status of an SBOM generation. */
-export interface SBOMStatus {
-  /** If there was an error generating an SBOM, this will indicate what that error was. */
-  error?: string | undefined;
-  /** The progress of the SBOM generation. */
-  sbomState?: SBOMStatusSbomStateEnum | undefined;
-}
-export interface File {
-  name?: string | undefined;
-  digest?: StringMap | undefined;
-}
-export type FileList = Array<File>;
-export type StatusList = Array<Status>;
-export type DiscoveryOccurrenceAnalysisStatusEnum =
-  | "ANALYSIS_STATUS_UNSPECIFIED"
-  | "PENDING"
-  | "SCANNING"
-  | "FINISHED_SUCCESS"
-  | "COMPLETE"
-  | "FINISHED_FAILED"
-  | "FINISHED_UNSUPPORTED";
-export type DiscoveryOccurrenceContinuousAnalysisEnum =
-  | "CONTINUOUS_ANALYSIS_UNSPECIFIED"
-  | "ACTIVE"
-  | "INACTIVE";
-/** Provides information about the analysis status of a discovered resource. */
-export interface DiscoveryOccurrence {
-  /** The CPE of the resource being scanned. */
-  cpe?: string | undefined;
-  /** The last time vulnerability scan results changed. */
-  lastVulnerabilityUpdateTime?: string | undefined;
-  analysisCompleted?: AnalysisCompleted | undefined;
-  /** The status of an SBOM generation. */
-  sbomStatus?: SBOMStatus | undefined;
-  /** Output only. The time occurrences related to this discovery occurrence were archived. */
-  archiveTime?: string | undefined;
-  /** Files that make up the resource described by the occurrence. */
-  files?: FileList | undefined;
-  /** Indicates any errors encountered during analysis of a resource. There could be 0 or more of these errors. */
-  analysisError?: StatusList | undefined;
-  /** When an error is encountered this will contain a LocalizedMessage under details to show to the user. The LocalizedMessage is output only and populated by the API. */
-  analysisStatusError?: Status | undefined;
-  /** The last time this resource was scanned. */
-  lastScanTime?: string | undefined;
-  /** The status of discovery for the resource. */
-  analysisStatus?: DiscoveryOccurrenceAnalysisStatusEnum | undefined;
-  /** Whether the resource is continuously analyzed. */
-  continuousAnalysis?: DiscoveryOccurrenceContinuousAnalysisEnum | undefined;
-}
-/** MUST match https://github.com/secure-systems-lab/dsse/blob/master/envelope.proto. An authenticated message of arbitrary type. */
-export interface Envelope {
-  signatures?: EnvelopeSignatureList | undefined;
-  payloadType?: string | undefined;
-  payload?: string | undefined;
+  /** Output only. URLs related to this vulnerability. */
+  relatedUrls?: RelatedUrlList | undefined;
+  /** Output only. The CVSS score of this vulnerability. CVSS score is on a scale of 0 - 10 where 0 indicates low severity and 10 indicates high severity. */
+  cvssScore?: number | undefined;
+  /** The distro assigned severity for this vulnerability when it is available, otherwise this is the note provider assigned severity. When there are multiple PackageIssues for this vulnerability, they can have different effective severities because some might be provided by the distro while others are provided by the language ecosystem for a language pack. For this reason, it is advised to use the effective severity on the PackageIssue level. In the case where multiple PackageIssues have differing effective severities, this field should be the highest severity for any of the PackageIssues. */
+  effectiveSeverity?: VulnerabilityOccurrenceEffectiveSeverityEnum | undefined;
+  /** Occurrence-specific extra details about the vulnerability. */
+  extraDetails?: string | undefined;
+  /** Risk information about the vulnerability, such as CISA, EPSS, etc. */
+  risk?: Risk | undefined;
+  /** Output only. A one sentence description of this vulnerability. */
+  shortDescription?: string | undefined;
+  /** The cvss v3 score for the vulnerability. */
+  cvssv3?: CVSS | undefined;
+  /** Output only. Rollup of exploitability across all PackageIssues in this occurrence. */
+  exploitability?: Exploitability | undefined;
+  /** The cvss v2 score for the vulnerability. */
+  cvssV2?: CVSS | undefined;
+  /** The type of package; whether native or non native (e.g., ruby gems, node.js packages, etc.). */
+  type?: string | undefined;
+  /** Output only. CVSS version used to populate cvss_score and severity. */
+  cvssVersion?: VulnerabilityOccurrenceCvssVersionEnum | undefined;
+  /** Output only. Whether at least one of the affected packages has a fix available. */
+  fixAvailable?: boolean | undefined;
+  /** Required. The set of affected locations and their fixes (if available) within the associated resource. */
+  packageIssue?: PackageIssueList | undefined;
+  /** Output only. A detailed description of this vulnerability. */
+  longDescription?: string | undefined;
+  vexAssessment?: VexAssessment | undefined;
 }
 export interface Jwt {
   /** The compact encoding of a JWS, which is always three base64 encoded strings joined by periods. For details, see: https://tools.ietf.org/html/rfc7515.html#section-3.1 */
@@ -1128,67 +818,84 @@ export interface AttestationOccurrence {
   /** Required. The serialized payload that is verified by one or more `signatures`. */
   serializedPayload?: string | undefined;
 }
-export interface ResourceDescriptor {
-  annotations?: DocumentMap | undefined;
-  uri?: string | undefined;
-  mediaType?: string | undefined;
-  content?: string | undefined;
-  digest?: StringMap | undefined;
-  name?: string | undefined;
-  downloadLocation?: string | undefined;
-}
-export type ResourceDescriptorList = Array<ResourceDescriptor>;
-export interface BuildDefinition {
-  externalParameters?: DocumentMap | undefined;
-  internalParameters?: DocumentMap | undefined;
-  buildType?: string | undefined;
-  resolvedDependencies?: ResourceDescriptorList | undefined;
-}
-export interface ProvenanceBuilder {
-  version?: StringMap | undefined;
-  id?: string | undefined;
-  builderDependencies?: ResourceDescriptorList | undefined;
-}
-export interface BuildMetadata {
-  finishedOn?: string | undefined;
-  invocationId?: string | undefined;
-  startedOn?: string | undefined;
-}
-export interface RunDetails {
-  builder?: ProvenanceBuilder | undefined;
-  metadata?: BuildMetadata | undefined;
-  byproducts?: ResourceDescriptorList | undefined;
-}
-/** Keep in sync with schema at https://github.com/slsa-framework/slsa/blob/main/docs/provenance/schema/v1/provenance.proto Builder renamed to ProvenanceBuilder because of Java conflicts. */
-export interface SlsaProvenanceV1 {
-  buildDefinition?: BuildDefinition | undefined;
-  runDetails?: RunDetails | undefined;
-}
-export interface InTotoSlsaProvenanceV1 {
-  /** InToto spec defined at https://github.com/in-toto/attestation/tree/main/spec#statement */
-  _type?: string | undefined;
-  predicate?: SlsaProvenanceV1 | undefined;
-  predicateType?: string | undefined;
-  subject?: SubjectList | undefined;
-}
-export interface BuilderConfig {
+export type OccurrenceKindEnum =
+  | "NOTE_KIND_UNSPECIFIED"
+  | "VULNERABILITY"
+  | "BUILD"
+  | "IMAGE"
+  | "PACKAGE"
+  | "DEPLOYMENT"
+  | "DISCOVERY"
+  | "ATTESTATION"
+  | "UPGRADE"
+  | "COMPLIANCE"
+  | "DSSE_ATTESTATION"
+  | "VULNERABILITY_ASSESSMENT"
+  | "SBOM_REFERENCE"
+  | "SECRET"
+  | "AI_SKILL_ANALYSIS";
+/** Identifies the entity that executed the recipe, which is trusted to have correctly performed the operation and populated this provenance. */
+export interface GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder {
   id?: string | undefined;
 }
 /** Indicates that the builder claims certain fields in this message to be complete. */
-export interface Completeness {
-  /** If true, the builder claims that recipe.environment is claimed to be complete. */
+export interface GrafeasV1SlsaProvenanceZeroTwoSlsaCompleteness {
   environment?: boolean | undefined;
-  /** If true, the builder claims that materials are complete, usually through some controls to prevent network access. Sometimes called "hermetic". */
   materials?: boolean | undefined;
+  parameters?: boolean | undefined;
+}
+/** Other properties of the build. */
+export interface GrafeasV1SlsaProvenanceZeroTwoSlsaMetadata {
+  buildStartedOn?: string | undefined;
+  reproducible?: boolean | undefined;
+  completeness?: GrafeasV1SlsaProvenanceZeroTwoSlsaCompleteness | undefined;
+  buildInvocationId?: string | undefined;
+  buildFinishedOn?: string | undefined;
+}
+export type StringMap = { [key: string]: string | undefined };
+/** Describes where the config file that kicked off the build came from. This is effectively a pointer to the source where buildConfig came from. */
+export interface GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource {
+  entryPoint?: string | undefined;
+  uri?: string | undefined;
+  digest?: StringMap | undefined;
+}
+/** Identifies the event that kicked off the build. */
+export interface GrafeasV1SlsaProvenanceZeroTwoSlsaInvocation {
+  configSource?: GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource | undefined;
+  parameters?: DocumentMap | undefined;
+  environment?: DocumentMap | undefined;
+}
+/** The collection of artifacts that influenced the build including sources, dependencies, build tools, base images, and so on. */
+export interface GrafeasV1SlsaProvenanceZeroTwoSlsaMaterial {
+  digest?: StringMap | undefined;
+  uri?: string | undefined;
+}
+export type GrafeasV1SlsaProvenanceZeroTwoSlsaMaterialList =
+  Array<GrafeasV1SlsaProvenanceZeroTwoSlsaMaterial>;
+/** See full explanation of fields at slsa.dev/provenance/v0.2. */
+export interface SlsaProvenanceZeroTwo {
+  buildConfig?: DocumentMap | undefined;
+  buildType?: string | undefined;
+  builder?: GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder | undefined;
+  metadata?: GrafeasV1SlsaProvenanceZeroTwoSlsaMetadata | undefined;
+  invocation?: GrafeasV1SlsaProvenanceZeroTwoSlsaInvocation | undefined;
+  materials?: GrafeasV1SlsaProvenanceZeroTwoSlsaMaterialList | undefined;
+}
+/** Indicates that the builder claims certain fields in this message to be complete. */
+export interface Completeness {
   /** If true, the builder claims that recipe.arguments is complete, meaning that all external inputs are properly captured in the recipe. */
   arguments?: boolean | undefined;
+  /** If true, the builder claims that materials are complete, usually through some controls to prevent network access. Sometimes called "hermetic". */
+  materials?: boolean | undefined;
+  /** If true, the builder claims that recipe.environment is claimed to be complete. */
+  environment?: boolean | undefined;
 }
 /** Other properties of the build. */
 export interface Metadata {
-  /** The timestamp of when the build started. */
-  buildStartedOn?: string | undefined;
   /** The timestamp of when the build completed. */
   buildFinishedOn?: string | undefined;
+  /** The timestamp of when the build started. */
+  buildStartedOn?: string | undefined;
   /** Identifies the particular build invocation, which can be useful for finding associated logs or other ad-hoc analysis. The value SHOULD be globally unique, per in-toto Provenance spec. */
   buildInvocationId?: string | undefined;
   /** Indicates that the builder claims certain fields in this message to be complete. */
@@ -1198,175 +905,426 @@ export interface Metadata {
 }
 /** Steps taken to build the artifact. For a TaskRun, typically each container corresponds to one step in the recipe. */
 export interface Recipe {
-  /** String identifying the entry point into the build. This is often a path to a configuration file and/or a target label within that file. The syntax and meaning are defined by recipe.type. For example, if the recipe type were "make", then this would reference the directory in which to run make as well as which target to use. */
-  entryPoint?: string | undefined;
+  /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
+  definedInMaterial?: string | undefined;
   /** URI indicating what type of recipe was performed. It determines the meaning of recipe.entryPoint, recipe.arguments, recipe.environment, and materials. */
   type?: string | undefined;
   /** Collection of all external inputs that influenced the build on top of recipe.definedInMaterial and recipe.entryPoint. For example, if the recipe type were "make", then this might be the flags passed to make aside from the target, which is captured in recipe.entryPoint. Since the arguments field can greatly vary in structure, depending on the builder and recipe type, this is of form "Any". */
   arguments?: DocumentMapList | undefined;
-  /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
-  definedInMaterial?: string | undefined;
+  /** String identifying the entry point into the build. This is often a path to a configuration file and/or a target label within that file. The syntax and meaning are defined by recipe.type. For example, if the recipe type were "make", then this would reference the directory in which to run make as well as which target to use. */
+  entryPoint?: string | undefined;
   /** Any other builder-controlled inputs necessary for correctly evaluating the recipe. Usually only needed for reproducing the build but not evaluated as part of policy. Since the environment field can greatly vary in structure, depending on the builder and recipe type, this is of form "Any". */
   environment?: DocumentMapList | undefined;
 }
+export type BuilderConfig = GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder;
 export interface InTotoProvenance {
-  /** required */
-  builderConfig?: BuilderConfig | undefined;
-  /** The collection of artifacts that influenced the build including sources, dependencies, build tools, base images, and so on. This is considered to be incomplete unless metadata.completeness.materials is true. Unset or null is equivalent to empty. */
-  materials?: StringList | undefined;
   metadata?: Metadata | undefined;
   /** Identifies the configuration used for the build. When combined with materials, this SHOULD fully describe the build, such that re-running this recipe results in bit-for-bit identical output (if the build is reproducible). required */
   recipe?: Recipe | undefined;
+  /** required */
+  builderConfig?: GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder | undefined;
+  /** The collection of artifacts that influenced the build including sources, dependencies, build tools, base images, and so on. This is considered to be incomplete unless metadata.completeness.materials is true. Unset or null is equivalent to empty. */
+  materials?: StringList | undefined;
 }
-/** Describes where the config file that kicked off the build came from. This is effectively a pointer to the source where buildConfig came from. */
-export interface GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource {
+/** Steps taken to build the artifact. For a TaskRun, typically each container corresponds to one step in the recipe. */
+export interface SlsaRecipe {
+  /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
+  definedInMaterial?: string | undefined;
+  /** String identifying the entry point into the build. This is often a path to a configuration file and/or a target label within that file. The syntax and meaning are defined by recipe.type. For example, if the recipe type were "make", then this would reference the directory in which to run make as well as which target to use. */
   entryPoint?: string | undefined;
-  uri?: string | undefined;
-  digest?: StringMap | undefined;
-}
-/** Identifies the event that kicked off the build. */
-export interface GrafeasV1SlsaProvenanceZeroTwoSlsaInvocation {
+  /** Collection of all external inputs that influenced the build on top of recipe.definedInMaterial and recipe.entryPoint. For example, if the recipe type were "make", then this might be the flags passed to make aside from the target, which is captured in recipe.entryPoint. Depending on the recipe Type, the structure may be different. */
+  arguments?: DocumentMap | undefined;
+  /** Any other builder-controlled inputs necessary for correctly evaluating the recipe. Usually only needed for reproducing the build but not evaluated as part of policy. Depending on the recipe Type, the structure may be different. */
   environment?: DocumentMap | undefined;
-  parameters?: DocumentMap | undefined;
-  configSource?: GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource | undefined;
+  /** URI indicating what type of recipe was performed. It determines the meaning of recipe.entryPoint, recipe.arguments, recipe.environment, and materials. */
+  type?: string | undefined;
 }
-/** The collection of artifacts that influenced the build including sources, dependencies, build tools, base images, and so on. */
-export interface GrafeasV1SlsaProvenanceZeroTwoSlsaMaterial {
-  uri?: string | undefined;
-  digest?: StringMap | undefined;
-}
-export type GrafeasV1SlsaProvenanceZeroTwoSlsaMaterialList =
-  Array<GrafeasV1SlsaProvenanceZeroTwoSlsaMaterial>;
-/** Identifies the entity that executed the recipe, which is trusted to have correctly performed the operation and populated this provenance. */
-export type GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder = BuilderConfig;
+export type SlsaBuilder = GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder;
 /** Indicates that the builder claims certain fields in this message to be complete. */
-export interface GrafeasV1SlsaProvenanceZeroTwoSlsaCompleteness {
-  environment?: boolean | undefined;
-  materials?: boolean | undefined;
-  parameters?: boolean | undefined;
-}
-/** Other properties of the build. */
-export interface GrafeasV1SlsaProvenanceZeroTwoSlsaMetadata {
-  reproducible?: boolean | undefined;
-  buildStartedOn?: string | undefined;
-  buildInvocationId?: string | undefined;
-  completeness?: GrafeasV1SlsaProvenanceZeroTwoSlsaCompleteness | undefined;
-  buildFinishedOn?: string | undefined;
-}
-/** See full explanation of fields at slsa.dev/provenance/v0.2. */
-export interface SlsaProvenanceZeroTwo {
-  invocation?: GrafeasV1SlsaProvenanceZeroTwoSlsaInvocation | undefined;
-  materials?: GrafeasV1SlsaProvenanceZeroTwoSlsaMaterialList | undefined;
-  builder?: BuilderConfig | undefined;
-  buildConfig?: DocumentMap | undefined;
-  buildType?: string | undefined;
-  metadata?: GrafeasV1SlsaProvenanceZeroTwoSlsaMetadata | undefined;
-}
-export interface Material {
-  digest?: StringMap | undefined;
-  uri?: string | undefined;
-}
-export type MaterialList = Array<Material>;
-/** Indicates that the builder claims certain fields in this message to be complete. */
-export interface SlsaCompleteness {
-  /** If true, the builder claims that materials are complete, usually through some controls to prevent network access. Sometimes called "hermetic". */
-  materials?: boolean | undefined;
-  /** If true, the builder claims that recipe.arguments is complete, meaning that all external inputs are properly captured in the recipe. */
-  arguments?: boolean | undefined;
-  /** If true, the builder claims that recipe.environment is claimed to be complete. */
-  environment?: boolean | undefined;
-}
+export type SlsaCompleteness = Completeness;
 /** Other properties of the build. */
 export interface SlsaMetadata {
   /** If true, the builder claims that running the recipe on materials will produce bit-for-bit identical output. */
   reproducible?: boolean | undefined;
   /** The timestamp of when the build started. */
   buildStartedOn?: string | undefined;
-  /** The timestamp of when the build completed. */
-  buildFinishedOn?: string | undefined;
-  /** Indicates that the builder claims certain fields in this message to be complete. */
-  completeness?: SlsaCompleteness | undefined;
   /** Identifies the particular build invocation, which can be useful for finding associated logs or other ad-hoc analysis. The value SHOULD be globally unique, per in-toto Provenance spec. */
   buildInvocationId?: string | undefined;
+  /** Indicates that the builder claims certain fields in this message to be complete. */
+  completeness?: Completeness | undefined;
+  /** The timestamp of when the build completed. */
+  buildFinishedOn?: string | undefined;
 }
-export type SlsaBuilder = BuilderConfig;
-/** Steps taken to build the artifact. For a TaskRun, typically each container corresponds to one step in the recipe. */
-export interface SlsaRecipe {
-  /** Any other builder-controlled inputs necessary for correctly evaluating the recipe. Usually only needed for reproducing the build but not evaluated as part of policy. Depending on the recipe Type, the structure may be different. */
-  environment?: DocumentMap | undefined;
-  /** Index in materials containing the recipe steps that are not implied by recipe.type. For example, if the recipe type were "make", then this would point to the source containing the Makefile, not the make program itself. Set to -1 if the recipe doesn't come from a material, as zero is default unset value for int64. */
-  definedInMaterial?: string | undefined;
-  /** URI indicating what type of recipe was performed. It determines the meaning of recipe.entryPoint, recipe.arguments, recipe.environment, and materials. */
-  type?: string | undefined;
-  /** Collection of all external inputs that influenced the build on top of recipe.definedInMaterial and recipe.entryPoint. For example, if the recipe type were "make", then this might be the flags passed to make aside from the target, which is captured in recipe.entryPoint. Depending on the recipe Type, the structure may be different. */
-  arguments?: DocumentMap | undefined;
-  /** String identifying the entry point into the build. This is often a path to a configuration file and/or a target label within that file. The syntax and meaning are defined by recipe.type. For example, if the recipe type were "make", then this would reference the directory in which to run make as well as which target to use. */
-  entryPoint?: string | undefined;
+export interface Material {
+  uri?: string | undefined;
+  digest?: StringMap | undefined;
 }
+export type MaterialList = Array<Material>;
 export interface SlsaProvenance {
-  /** The collection of artifacts that influenced the build including sources, dependencies, build tools, base images, and so on. This is considered to be incomplete unless metadata.completeness.materials is true. Unset or null is equivalent to empty. */
-  materials?: MaterialList | undefined;
-  metadata?: SlsaMetadata | undefined;
-  /** required */
-  builder?: BuilderConfig | undefined;
   /** Identifies the configuration used for the build. When combined with materials, this SHOULD fully describe the build, such that re-running this recipe results in bit-for-bit identical output (if the build is reproducible). required */
   recipe?: SlsaRecipe | undefined;
+  /** required */
+  builder?: GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder | undefined;
+  metadata?: SlsaMetadata | undefined;
+  /** The collection of artifacts that influenced the build including sources, dependencies, build tools, base images, and so on. This is considered to be incomplete unless metadata.completeness.materials is true. Unset or null is equivalent to empty. */
+  materials?: MaterialList | undefined;
 }
+export interface Subject {
+  /** `"": ""` Algorithms can be e.g. sha256, sha512 See https://github.com/in-toto/attestation/blob/main/spec/field_types.md#DigestSet */
+  digest?: StringMap | undefined;
+  name?: string | undefined;
+}
+export type SubjectList = Array<Subject>;
 /** Spec defined at https://github.com/in-toto/attestation/tree/main/spec#statement The serialized InTotoStatement will be stored as Envelope.payload. Envelope.payloadType is always "application/vnd.in-toto+json". */
 export interface InTotoStatement {
-  provenance?: InTotoProvenance | undefined;
-  slsaProvenanceZeroTwo?: SlsaProvenanceZeroTwo | undefined;
   /** `https://slsa.dev/provenance/v0.1` for SlsaProvenance. */
   predicateType?: string | undefined;
+  slsaProvenanceZeroTwo?: SlsaProvenanceZeroTwo | undefined;
   /** Always `https://in-toto.io/Statement/v0.1`. */
   _type?: string | undefined;
-  subject?: SubjectList | undefined;
+  provenance?: InTotoProvenance | undefined;
   slsaProvenance?: SlsaProvenance | undefined;
+  subject?: SubjectList | undefined;
+}
+/** Deprecated. Prefer to use a regular Occurrence, and populate the Envelope at the top level of the Occurrence. */
+export interface DSSEAttestationOccurrence {
+  /** If doing something security critical, make sure to verify the signatures in this metadata. */
+  envelope?: Envelope | undefined;
+  statement?: InTotoStatement | undefined;
+}
+/** License information. */
+export interface License {
+  /** Often a single license can be used to represent the licensing terms. Sometimes it is necessary to include a choice of one or more licenses or some combination of license identifiers. Examples: "LGPL-2.1-only OR MIT", "LGPL-2.1-only AND MIT", "GPL-2.0-or-later WITH Bison-exception-2.2". */
+  expression?: string | undefined;
+  /** Comments */
+  comments?: string | undefined;
+}
+export type PackageOccurrenceArchitectureEnum = "ARCHITECTURE_UNSPECIFIED" | "X86" | "X64";
+/** An occurrence of a particular package installation found within a system's filesystem. E.g., glibc was found in `/var/lib/dpkg/status`. */
+export interface Location {
+  /** Deprecated. The version installed at this location. */
+  version?: Version | undefined;
+  /** Deprecated. The CPE URI in [CPE format](https://cpe.mitre.org/specification/) */
+  cpeUri?: string | undefined;
+  /** The path from which we gathered that this package/version is installed. */
+  path?: string | undefined;
+}
+export type LocationList = Array<Location>;
+/** Details on how a particular software package was installed on a system. */
+export interface PackageOccurrence {
+  /** Output only. The type of package; whether native or non native (e.g., ruby gems, node.js packages, etc.). */
+  packageType?: string | undefined;
+  /** Licenses that have been declared by the authors of the package. */
+  license?: License | undefined;
+  /** Required. Output only. The name of the installed package. */
+  name?: string | undefined;
+  /** Output only. The CPU architecture for which packages in this distribution channel were built. Architecture will be blank for language packages. */
+  architecture?: PackageOccurrenceArchitectureEnum | undefined;
+  /** All of the places within the filesystem versions of this package have been found. */
+  location?: LocationList | undefined;
+  /** Output only. The version of the package. */
+  version?: Version | undefined;
+  /** Output only. The cpe_uri in [CPE format](https://cpe.mitre.org/specification/) denoting the package manager version distributing a package. The cpe_uri will be blank for language packages. */
+  cpeUri?: string | undefined;
+}
+/** A predicate which describes the SBOM being referenced. */
+export interface SbomReferenceIntotoPredicate {
+  /** The person or system referring this predicate to the consumer. */
+  referrerId?: string | undefined;
+  /** The location of the SBOM. */
+  location?: string | undefined;
+  /** The mime type of the SBOM. */
+  mimeType?: string | undefined;
+  /** A map of algorithm to digest of the contents of the SBOM. */
+  digest?: StringMap | undefined;
+}
+/** The actual payload that contains the SBOM Reference data. The payload follows the intoto statement specification. See https://github.com/in-toto/attestation/blob/main/spec/v1.0/statement.md for more details. */
+export interface SbomReferenceIntotoPayload {
+  /** Additional parameters of the Predicate. Includes the actual data about the SBOM. */
+  predicate?: SbomReferenceIntotoPredicate | undefined;
+  /** URI identifying the type of the Predicate. */
+  predicateType?: string | undefined;
+  /** Set of software artifacts that the attestation applies to. Each element represents a single software artifact. */
+  subject?: SubjectList | undefined;
+  /** Identifier for the schema of the Statement. */
+  _type?: string | undefined;
+}
+/** The occurrence representing an SBOM reference as applied to a specific resource. The occurrence follows the DSSE specification. See https://github.com/secure-systems-lab/dsse/blob/master/envelope.md for more details. */
+export interface SBOMReferenceOccurrence {
+  /** The signatures over the payload. */
+  signatures?: EnvelopeSignatureList | undefined;
+  /** The actual payload that contains the SBOM reference data. */
+  payload?: SbomReferenceIntotoPayload | undefined;
+  /** The kind of payload that SbomReferenceIntotoPayload takes. Since it's in the intoto format, this value is expected to be 'application/vnd.in-toto+json'. */
+  payloadType?: string | undefined;
+}
+/** Layer holds metadata specific to a layer of a Docker image. */
+export interface Layer {
+  /** Required. The recovered Dockerfile directive used to construct this layer. See https://docs.docker.com/engine/reference/builder/ for more information. */
+  directive?: string | undefined;
+  /** The recovered arguments to the Dockerfile directive. */
+  arguments?: string | undefined;
+}
+export type LayerList = Array<Layer>;
+/** A set of properties that uniquely identify a given Docker image. */
+export interface Fingerprint {
+  /** Required. The ordered list of v2 blobs that represent a given image. */
+  v2Blob?: StringList | undefined;
+  /** Output only. The name of the image's v2 blobs computed via: [bottom] := v2_blobbottom := sha256(v2_blob[N] + " " + v2_name[N+1]) Only the name of the final blob is kept. */
+  v2Name?: string | undefined;
+  /** Required. The layer ID of the final layer in the Docker image's v1 representation. */
+  v1Name?: string | undefined;
+}
+/** Details of the derived image portion of the DockerImage relationship. This image would be produced from a Dockerfile with FROM . */
+export interface ImageOccurrence {
+  /** This contains layer-specific metadata, if populated it has length "distance" and is ordered with [distance] being the layer immediately following the base image and [1] being the final layer. */
+  layerInfo?: LayerList | undefined;
+  /** Output only. The number of layers by which this image differs from the associated image basis. */
+  distance?: number | undefined;
+  /** Required. The fingerprint of the derived image. */
+  fingerprint?: Fingerprint | undefined;
+  /** Output only. This contains the base image URL for the derived image occurrence. */
+  baseResourceUrl?: string | undefined;
+}
+export type WorkspacePolicyResultScanStatusEnum =
+  | "SCAN_STATUS_UNSPECIFIED"
+  | "PERFORMED"
+  | "NOT_PERFORMED";
+export type WorkspacePolicyResultVerdictEnum = "VERDICT_UNSPECIFIED" | "PASSED" | "FAILED";
+/** Result of Workspace Policy scan. */
+export interface WorkspacePolicyResult {
+  /** Status of the scan. */
+  scanStatus?: WorkspacePolicyResultScanStatusEnum | undefined;
+  /** Verdict of the scan. */
+  verdict?: WorkspacePolicyResultVerdictEnum | undefined;
+}
+export type MalwareScanResultVerdictEnum = "VERDICT_UNSPECIFIED" | "PASSED" | "FAILED";
+export type MalwareScanResultScanStatusEnum =
+  | "SCAN_STATUS_UNSPECIFIED"
+  | "PERFORMED"
+  | "NOT_PERFORMED";
+/** Result of Malware scan. */
+export interface MalwareScanResult {
+  /** Verdict of the scan. */
+  verdict?: MalwareScanResultVerdictEnum | undefined;
+  /** Status of the scan. */
+  scanStatus?: MalwareScanResultScanStatusEnum | undefined;
+}
+export type MaliciousContentLLMResultScanStatusEnum =
+  | "SCAN_STATUS_UNSPECIFIED"
+  | "PERFORMED"
+  | "NOT_PERFORMED";
+export type MaliciousContentLLMResultMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
+/** Token usage associated with an AI scan. */
+export interface TokenUsage {
+  /** Prompt tokens for using tools. */
+  toolUsePromptCount?: string | undefined;
+  /** Tokens in the model response. */
+  candidateCount?: string | undefined;
+  /** Tokens in the user request. */
+  promptCount?: string | undefined;
+  /** Tokens in the thinking output. */
+  thinkingCount?: string | undefined;
+  /** Cache matched tokens for implicit cache. */
+  cacheCount?: string | undefined;
+}
+/** Result of Malicious Content LLM scan. */
+export interface MaliciousContentLLMResult {
+  /** Status of the scan. */
+  scanStatus?: MaliciousContentLLMResultScanStatusEnum | undefined;
+  /** The base name of the model that performed the scan. */
+  modelId?: string | undefined;
+  /** Tracks max severity found. */
+  maxSeverity?: MaliciousContentLLMResultMaxSeverityEnum | undefined;
+  /** Telemetry metrics tracking token usage for the AI scan. */
+  tokenUsage?: TokenUsage | undefined;
+}
+export type MaliciousContentStaticResultMaxSeverityEnum =
+  | "SEVERITY_UNSPECIFIED"
+  | "CRITICAL"
+  | "HIGH";
+export type MaliciousContentStaticResultScanStatusEnum =
+  | "SCAN_STATUS_UNSPECIFIED"
+  | "PERFORMED"
+  | "NOT_PERFORMED";
+/** Result of Malicious Content Static scan. */
+export interface MaliciousContentStaticResult {
+  /** Tracks max severity found. */
+  maxSeverity?: MaliciousContentStaticResultMaxSeverityEnum | undefined;
+  /** Status of the scan. */
+  scanStatus?: MaliciousContentStaticResultScanStatusEnum | undefined;
+}
+export interface PerScannerVerdict {
+  /** Workspace Policy scan result. */
+  workspacePolicy?: WorkspacePolicyResult | undefined;
+  /** Malware scan result. */
+  malwareScan?: MalwareScanResult | undefined;
+  /** Malicious Content LLM scan result. */
+  maliciousContentLlmResult?: MaliciousContentLLMResult | undefined;
+  /** Malicious Content Static scan result. */
+  maliciousContentStaticResult?: MaliciousContentStaticResult | undefined;
+}
+export type AISkillAnalysisOccurrenceMaxSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
+export type FindingScannerEnum =
+  | "SCANNER_UNSPECIFIED"
+  | "STATIC"
+  | "LLM"
+  | "WS_POLICY"
+  | "GOOGLE_ANTIVIRUS";
+export type FindingSeverityEnum = "SEVERITY_UNSPECIFIED" | "CRITICAL" | "HIGH";
+/** Location details with file path and line number. */
+export interface FindingLocation {
+  /** Relative path of the file containing the finding. */
+  filePath?: string | undefined;
+  /** Line number (1-based), or 0 if whole File / unknown. */
+  lineNumber?: string | undefined;
+}
+/** Finding provides details for a single finding within an AISkillAnalysisOccurrence. */
+export interface Finding {
+  /** Scanner determines which engine (e.g. static, llm) emitted the finding. */
+  scanner?: FindingScannerEnum | undefined;
+  /** Description of the finding category. */
+  details?: string | undefined;
+  /** Severity of the finding. */
+  severity?: FindingSeverityEnum | undefined;
+  /** Location (path and line) where the finding was detected. */
+  location?: FindingLocation | undefined;
+  /** Category of the finding. */
+  category?: string | undefined;
+}
+export type FindingList = Array<Finding>;
+/** AISkillAnalysisOccurrence provides the results of an AI-based skill analysis. */
+export interface AISkillAnalysisOccurrence {
+  /** Per scanner verdict. */
+  perScannerVerdict?: PerScannerVerdict | undefined;
+  /** Maximum severity found among findings. Per scanner verdict details. */
+  maxSeverity?: AISkillAnalysisOccurrenceMaxSeverityEnum | undefined;
+  /** Findings produced by the analysis. */
+  findings?: FindingList | undefined;
+  /** Name of the skill that produced this analysis. */
+  skillName?: string | undefined;
+}
+export type StatusList = Array<Status>;
+export type DiscoveryOccurrenceContinuousAnalysisEnum =
+  | "CONTINUOUS_ANALYSIS_UNSPECIFIED"
+  | "ACTIVE"
+  | "INACTIVE";
+export type SBOMStatusSbomStateEnum = "SBOM_STATE_UNSPECIFIED" | "PENDING" | "COMPLETE";
+/** The status of an SBOM generation. */
+export interface SBOMStatus {
+  /** The progress of the SBOM generation. */
+  sbomState?: SBOMStatusSbomStateEnum | undefined;
+  /** If there was an error generating an SBOM, this will indicate what that error was. */
+  error?: string | undefined;
+}
+export interface File {
+  digest?: StringMap | undefined;
+  name?: string | undefined;
+}
+export type FileList = Array<File>;
+export type DiscoveryOccurrenceAnalysisStatusEnum =
+  | "ANALYSIS_STATUS_UNSPECIFIED"
+  | "PENDING"
+  | "SCANNING"
+  | "FINISHED_SUCCESS"
+  | "COMPLETE"
+  | "FINISHED_FAILED"
+  | "FINISHED_UNSUPPORTED";
+/** Indicates which analysis completed successfully. Multiple types of analysis can be performed on a single resource. */
+export interface AnalysisCompleted {
+  analysisType?: StringList | undefined;
+}
+/** Provides information about the analysis status of a discovered resource. */
+export interface DiscoveryOccurrence {
+  /** Indicates any errors encountered during analysis of a resource. There could be 0 or more of these errors. */
+  analysisError?: StatusList | undefined;
+  /** Whether the resource is continuously analyzed. */
+  continuousAnalysis?: DiscoveryOccurrenceContinuousAnalysisEnum | undefined;
+  /** When an error is encountered this will contain a LocalizedMessage under details to show to the user. The LocalizedMessage is output only and populated by the API. */
+  analysisStatusError?: Status | undefined;
+  /** The status of an SBOM generation. */
+  sbomStatus?: SBOMStatus | undefined;
+  /** The last time vulnerability scan results changed. */
+  lastVulnerabilityUpdateTime?: string | undefined;
+  /** Files that make up the resource described by the occurrence. */
+  files?: FileList | undefined;
+  /** The status of discovery for the resource. */
+  analysisStatus?: DiscoveryOccurrenceAnalysisStatusEnum | undefined;
+  analysisCompleted?: AnalysisCompleted | undefined;
+  /** Output only. The time occurrences related to this discovery occurrence were archived. */
+  archiveTime?: string | undefined;
+  /** The CPE of the resource being scanned. */
+  cpe?: string | undefined;
+  /** The last time this resource was scanned. */
+  lastScanTime?: string | undefined;
+}
+export interface ResourceDescriptor {
+  content?: string | undefined;
+  downloadLocation?: string | undefined;
+  uri?: string | undefined;
+  name?: string | undefined;
+  annotations?: DocumentMap | undefined;
+  digest?: StringMap | undefined;
+  mediaType?: string | undefined;
+}
+export type ResourceDescriptorList = Array<ResourceDescriptor>;
+export interface ProvenanceBuilder {
+  builderDependencies?: ResourceDescriptorList | undefined;
+  version?: StringMap | undefined;
+  id?: string | undefined;
+}
+export interface BuildMetadata {
+  invocationId?: string | undefined;
+  finishedOn?: string | undefined;
+  startedOn?: string | undefined;
+}
+export interface RunDetails {
+  byproducts?: ResourceDescriptorList | undefined;
+  builder?: ProvenanceBuilder | undefined;
+  metadata?: BuildMetadata | undefined;
+}
+export interface BuildDefinition {
+  externalParameters?: DocumentMap | undefined;
+  internalParameters?: DocumentMap | undefined;
+  buildType?: string | undefined;
+  resolvedDependencies?: ResourceDescriptorList | undefined;
+}
+/** Keep in sync with schema at https://github.com/slsa-framework/slsa/blob/main/docs/provenance/schema/v1/provenance.proto Builder renamed to ProvenanceBuilder because of Java conflicts. */
+export interface SlsaProvenanceV1 {
+  runDetails?: RunDetails | undefined;
+  buildDefinition?: BuildDefinition | undefined;
+}
+export interface InTotoSlsaProvenanceV1 {
+  /** InToto spec defined at https://github.com/in-toto/attestation/tree/main/spec#statement */
+  _type?: string | undefined;
+  predicate?: SlsaProvenanceV1 | undefined;
+  subject?: SubjectList | undefined;
+  predicateType?: string | undefined;
 }
 /** Artifact describes a build product. */
 export interface Artifact {
-  /** Artifact ID, if any; for container images, this will be a URL by digest like `gcr.io/projectID/imagename@sha256:123456`. */
-  id?: string | undefined;
   /** Hash or checksum value of a binary, or Docker Registry 2.0 digest of a container. */
   checksum?: string | undefined;
   /** Related artifact names. This may be the path to a binary or jar file, or in the case of a container build, the name used to push the container image to Google Container Registry, as presented to `docker push`. Note that a single Artifact ID can have multiple names, for example if two tags are applied to one image. */
   names?: StringList | undefined;
+  /** Artifact ID, if any; for container images, this will be a URL by digest like `gcr.io/projectID/imagename@sha256:123456`. */
+  id?: string | undefined;
 }
 export type ArtifactList = Array<Artifact>;
-/** Command describes a step performed as part of the build pipeline. */
-export interface Command {
-  /** Optional unique identifier for this command, used in wait_for to reference this command as a dependency. */
-  id?: string | undefined;
-  /** The ID(s) of the command(s) that this command depends on. */
-  waitFor?: StringList | undefined;
-  /** Required. Name of the command, as presented on the command line, or if the command is packaged as a Docker container, as presented to `docker pull`. */
-  name?: string | undefined;
-  /** Environment variables set before running this command. */
-  env?: StringList | undefined;
-  /** Working directory (relative to project source root) used when running this command. */
-  dir?: string | undefined;
-  /** Command-line arguments used when executing this command. */
-  args?: StringList | undefined;
+/** A GitSourceContext denotes a particular revision in a third party Git repository (e.g., GitHub). */
+export interface GitSourceContext {
+  /** Git commit hash. */
+  revisionId?: string | undefined;
+  /** Git repository URL. */
+  url?: string | undefined;
 }
-export type CommandList = Array<Command>;
 export type AliasContextKindEnum = "KIND_UNSPECIFIED" | "FIXED" | "MOVABLE" | "OTHER";
 /** An alias to a repo revision. */
 export interface AliasContext {
-  /** The alias kind. */
-  kind?: AliasContextKindEnum | undefined;
   /** The alias name. */
   name?: string | undefined;
-}
-/** A SourceContext referring to a Gerrit project. */
-export interface GerritSourceContext {
-  /** The full project name within the host. Projects may be nested, so "project/subproject" is a valid project name. The "repo name" is the hostURI/project. */
-  gerritProject?: string | undefined;
-  /** The URI of a running Gerrit instance. */
-  hostUri?: string | undefined;
-  /** A revision (commit) ID. */
-  revisionId?: string | undefined;
-  /** An alias, which may be a branch or tag. */
-  aliasContext?: AliasContext | undefined;
+  /** The alias kind. */
+  kind?: AliasContextKindEnum | undefined;
 }
 /** Selects a repo using a Google Cloud Platform project ID (e.g., winged-cargo-31) and a repo name within that project. */
 export interface ProjectRepoId {
@@ -1377,10 +1335,10 @@ export interface ProjectRepoId {
 }
 /** A unique identifier for a Cloud Repo. */
 export interface RepoId {
-  /** A server-assigned, globally unique identifier. */
-  uid?: string | undefined;
   /** A combination of a project ID and a repo name. */
   projectRepoId?: ProjectRepoId | undefined;
+  /** A server-assigned, globally unique identifier. */
+  uid?: string | undefined;
 }
 /** A CloudRepoSourceContext denotes a particular revision in a Google Cloud Source Repo. */
 export interface CloudRepoSourceContext {
@@ -1391,23 +1349,27 @@ export interface CloudRepoSourceContext {
   /** The ID of the repo. */
   repoId?: RepoId | undefined;
 }
-/** A GitSourceContext denotes a particular revision in a third party Git repository (e.g., GitHub). */
-export interface GitSourceContext {
-  /** Git commit hash. */
+/** A SourceContext referring to a Gerrit project. */
+export interface GerritSourceContext {
+  /** A revision (commit) ID. */
   revisionId?: string | undefined;
-  /** Git repository URL. */
-  url?: string | undefined;
+  /** The URI of a running Gerrit instance. */
+  hostUri?: string | undefined;
+  /** An alias, which may be a branch or tag. */
+  aliasContext?: AliasContext | undefined;
+  /** The full project name within the host. Projects may be nested, so "project/subproject" is a valid project name. The "repo name" is the hostURI/project. */
+  gerritProject?: string | undefined;
 }
 /** A SourceContext is a reference to a tree of files. A SourceContext together with a path point to a unique revision of a single file or directory. */
 export interface SourceContext {
-  /** A SourceContext referring to a Gerrit project. */
-  gerrit?: GerritSourceContext | undefined;
-  /** A SourceContext referring to a revision in a Google Cloud Source Repo. */
-  cloudRepo?: CloudRepoSourceContext | undefined;
-  /** Labels with user defined metadata. */
-  labels?: StringMap | undefined;
   /** A SourceContext referring to any third party Git repo (e.g., GitHub). */
   git?: GitSourceContext | undefined;
+  /** A SourceContext referring to a revision in a Google Cloud Source Repo. */
+  cloudRepo?: CloudRepoSourceContext | undefined;
+  /** A SourceContext referring to a Gerrit project. */
+  gerrit?: GerritSourceContext | undefined;
+  /** Labels with user defined metadata. */
+  labels?: StringMap | undefined;
 }
 export type SourceContextList = Array<SourceContext>;
 /** Container message for hash values. */
@@ -1426,68 +1388,90 @@ export interface FileHashes {
 export type FileHashesMap = { [key: string]: FileHashes | undefined };
 /** Source describes the location of the source used for the build. */
 export interface Source {
-  /** If provided, the source code used for the build came from this location. */
-  context?: SourceContext | undefined;
   /** If provided, some of the source code used for the build may be found in these locations, in the case where the source repository had multiple remotes or submodules. This list will not include the context specified in the context field. */
   additionalContexts?: SourceContextList | undefined;
+  /** If provided, the source code used for the build came from this location. */
+  context?: SourceContext | undefined;
   /** If provided, the input binary artifacts for the build came from this location. */
   artifactStorageSourceUri?: string | undefined;
   /** Hash(es) of the build source, which can be used to verify that the original source integrity was maintained in the build. The keys to this map are file paths used as build source and the values contain the hash values for those files. If the build source came in a single package such as a gzipped tarfile (.tar.gz), the FileHash will be for the single path to that file. */
   fileHashes?: FileHashesMap | undefined;
 }
+/** Command describes a step performed as part of the build pipeline. */
+export interface Command {
+  /** The ID(s) of the command(s) that this command depends on. */
+  waitFor?: StringList | undefined;
+  /** Optional unique identifier for this command, used in wait_for to reference this command as a dependency. */
+  id?: string | undefined;
+  /** Environment variables set before running this command. */
+  env?: StringList | undefined;
+  /** Working directory (relative to project source root) used when running this command. */
+  dir?: string | undefined;
+  /** Command-line arguments used when executing this command. */
+  args?: StringList | undefined;
+  /** Required. Name of the command, as presented on the command line, or if the command is packaged as a Docker container, as presented to `docker pull`. */
+  name?: string | undefined;
+}
+export type CommandList = Array<Command>;
 /** Provenance of a build. Contains all information needed to verify the full details about the build from source to completion. */
 export interface BuildProvenance {
-  /** E-mail address of the user who initiated this build. Note that this was the user's e-mail address at the time the build was initiated; this address may not represent the same end-user for all time. */
-  creator?: string | undefined;
-  /** Output of the build. */
-  builtArtifacts?: ArtifactList | undefined;
   /** Time at which execution of the build was finished. */
   endTime?: string | undefined;
+  /** URI where any logs for this provenance were written. */
+  logsUri?: string | undefined;
+  /** Special options applied to this build. This is a catch-all field where build providers can enter any desired additional details. */
+  buildOptions?: StringMap | undefined;
+  /** ID of the project. */
+  projectId?: string | undefined;
+  /** Version string of the builder at the time this build was executed. */
+  builderVersion?: string | undefined;
+  /** E-mail address of the user who initiated this build. Note that this was the user's e-mail address at the time the build was initiated; this address may not represent the same end-user for all time. */
+  creator?: string | undefined;
+  /** Time at which execution of the build was started. */
+  startTime?: string | undefined;
+  /** Output of the build. */
+  builtArtifacts?: ArtifactList | undefined;
   /** Required. Unique identifier of the build. */
   id?: string | undefined;
+  /** Details of the Source input to the build. */
+  sourceProvenance?: Source | undefined;
   /** Trigger identifier if the build was triggered automatically; empty if not. */
   triggerId?: string | undefined;
   /** Commands requested by the build. */
   commands?: CommandList | undefined;
-  /** Special options applied to this build. This is a catch-all field where build providers can enter any desired additional details. */
-  buildOptions?: StringMap | undefined;
-  /** URI where any logs for this provenance were written. */
-  logsUri?: string | undefined;
   /** Time at which the build was created. */
   createTime?: string | undefined;
-  /** Details of the Source input to the build. */
-  sourceProvenance?: Source | undefined;
-  /** Time at which execution of the build was started. */
-  startTime?: string | undefined;
-  /** Version string of the builder at the time this build was executed. */
-  builderVersion?: string | undefined;
-  /** ID of the project. */
-  projectId?: string | undefined;
 }
 /** Details of a build occurrence. */
 export interface BuildOccurrence {
-  /** In-Toto Slsa Provenance V1 represents a slsa provenance meeting the slsa spec, wrapped in an in-toto statement. This allows for direct jsonification of a to-spec in-toto slsa statement with a to-spec slsa provenance. */
-  inTotoSlsaProvenanceV1?: InTotoSlsaProvenanceV1 | undefined;
-  /** In-toto Statement representation as defined in spec. The intoto_statement can contain any type of provenance. The serialized payload of the statement can be stored and signed in the Occurrence's envelope. */
-  intotoStatement?: InTotoStatement | undefined;
-  /** Serialized JSON representation of the provenance, used in generating the build signature in the corresponding build note. After verifying the signature, `provenance_bytes` can be unmarshalled and compared to the provenance to confirm that it is unchanged. A base64-encoded string representation of the provenance bytes is used for the signature in order to interoperate with openssl which expects this format for signature verification. The serialized form is captured both to avoid ambiguity in how the provenance is marshalled to json as well to prevent incompatibilities with future changes. */
-  provenanceBytes?: string | undefined;
-  /** The actual provenance for the build. */
-  provenance?: BuildProvenance | undefined;
   /** Deprecated. See InTotoStatement for the replacement. In-toto Provenance representation as defined in spec. */
   intotoProvenance?: InTotoProvenance | undefined;
+  /** In-toto Statement representation as defined in spec. The intoto_statement can contain any type of provenance. The serialized payload of the statement can be stored and signed in the Occurrence's envelope. */
+  intotoStatement?: InTotoStatement | undefined;
+  /** In-Toto Slsa Provenance V1 represents a slsa provenance meeting the slsa spec, wrapped in an in-toto statement. This allows for direct jsonification of a to-spec in-toto slsa statement with a to-spec slsa provenance. */
+  inTotoSlsaProvenanceV1?: InTotoSlsaProvenanceV1 | undefined;
+  /** The actual provenance for the build. */
+  provenance?: BuildProvenance | undefined;
+  /** Serialized JSON representation of the provenance, used in generating the build signature in the corresponding build note. After verifying the signature, `provenance_bytes` can be unmarshalled and compared to the provenance to confirm that it is unchanged. A base64-encoded string representation of the provenance bytes is used for the signature in order to interoperate with openssl which expects this format for signature verification. The serialized form is captured both to avoid ambiguity in how the provenance is marshalled to json as well to prevent incompatibilities with future changes. */
+  provenanceBytes?: string | undefined;
 }
 export type SecretStatusStatusEnum = "STATUS_UNSPECIFIED" | "UNKNOWN" | "VALID" | "INVALID";
 /** The status of the secret with a timestamp. */
 export interface SecretStatus {
   /** Optional. The status of the secret. */
   status?: SecretStatusStatusEnum | undefined;
-  /** Optional. The time the secret status was last updated. */
-  updateTime?: string | undefined;
   /** Optional. Optional message about the status code. */
   message?: string | undefined;
+  /** Optional. The time the secret status was last updated. */
+  updateTime?: string | undefined;
 }
 export type SecretStatusList = Array<SecretStatus>;
+/** The location of the secret. */
+export interface SecretLocation {
+  /** The secret is found from a file. */
+  fileLocation?: GrafeasV1FileLocation | undefined;
+}
+export type SecretLocationList = Array<SecretLocation>;
 export type SecretOccurrenceKindEnum =
   | "SECRET_KIND_UNSPECIFIED"
   | "SECRET_KIND_UNKNOWN"
@@ -1512,87 +1496,149 @@ export type SecretOccurrenceKindEnum =
   | "SECRET_KIND_STRIPE_SECRET_KEY"
   | "SECRET_KIND_STRIPE_RESTRICTED_KEY"
   | "SECRET_KIND_STRIPE_WEBHOOK_SECRET";
-/** The location of the secret. */
-export interface SecretLocation {
-  /** The secret is found from a file. */
-  fileLocation?: GrafeasV1FileLocation | undefined;
-}
-export type SecretLocationList = Array<SecretLocation>;
 /** The occurrence provides details of a secret. */
 export interface SecretOccurrence {
   /** Optional. Status of the secret. */
   statuses?: SecretStatusList | undefined;
-  /** Required. Type of secret. */
-  kind?: SecretOccurrenceKindEnum | undefined;
   /** Optional. Locations where the secret is detected. */
   locations?: SecretLocationList | undefined;
+  /** Required. Type of secret. */
+  kind?: SecretOccurrenceKindEnum | undefined;
 }
-/** Deprecated. Prefer to use a regular Occurrence, and populate the Envelope at the top level of the Occurrence. */
-export interface DSSEAttestationOccurrence {
-  statement?: InTotoStatement | undefined;
-  /** If doing something security critical, make sure to verify the signatures in this metadata. */
-  envelope?: Envelope | undefined;
+/** The Upgrade Distribution represents metadata about the Upgrade for each operating system (CPE). Some distributions have additional metadata around updates, classifying them into various categories and severities. */
+export interface UpgradeDistribution {
+  /** The cve tied to this Upgrade. */
+  cve?: StringList | undefined;
+  /** Required - The specific operating system this metadata applies to. See https://cpe.mitre.org/specification/. */
+  cpeUri?: string | undefined;
+  /** The operating system classification of this Upgrade, as specified by the upstream operating system upgrade feed. For Windows the classification is one of the category_ids listed at https://docs.microsoft.com/en-us/previous-versions/windows/desktop/ff357803(v=vs.85) */
+  classification?: string | undefined;
+  /** The severity as specified by the upstream operating system. */
+  severity?: string | undefined;
+}
+/** The unique identifier of the update. */
+export interface Identity {
+  /** The revision number of the update. */
+  revision?: number | undefined;
+  /** The revision independent identifier of the update. */
+  updateId?: string | undefined;
+}
+/** The category to which the update belongs. */
+export interface Category {
+  /** The identifier of the category. */
+  categoryId?: string | undefined;
+  /** The localized name of the category. */
+  name?: string | undefined;
+}
+export type CategoryList = Array<Category>;
+/** Windows Update represents the metadata about the update for the Windows operating system. The fields in this message come from the Windows Update API documented at https://docs.microsoft.com/en-us/windows/win32/api/wuapi/nn-wuapi-iupdate. */
+export interface WindowsUpdate {
+  /** Required - The unique identifier for the update. */
+  identity?: Identity | undefined;
+  /** The list of categories to which the update belongs. */
+  categories?: CategoryList | undefined;
+  /** The localized title of the update. */
+  title?: string | undefined;
+  /** The localized description of the update. */
+  description?: string | undefined;
+  /** The last published timestamp of the update. */
+  lastPublishedTimestamp?: string | undefined;
+  /** The Microsoft Knowledge Base article IDs that are associated with the update. */
+  kbArticleIds?: StringList | undefined;
+  /** The hyperlink to the support information for the update. */
+  supportUrl?: string | undefined;
+}
+/** An Upgrade Occurrence represents that a specific resource_url could install a specific upgrade. This presence is supplied via local sources (i.e. it is present in the mirror and the running system has noticed its availability). For Windows, both distribution and windows_update contain information for the Windows update. */
+export interface UpgradeOccurrence {
+  /** Metadata about the upgrade for available for the specific operating system for the resource_url. This allows efficient filtering, as well as making it easier to use the occurrence. */
+  distribution?: UpgradeDistribution | undefined;
+  /** Required for Windows OS. Represents the metadata about the Windows update. */
+  windowsUpdate?: WindowsUpdate | undefined;
+  /** Required for non-Windows OS. The package this Upgrade is for. */
+  package?: string | undefined;
+  /** Required for non-Windows OS. The version of the package in a machine + human readable form. */
+  parsedVersion?: Version | undefined;
+}
+export type DeploymentOccurrencePlatformEnum = "PLATFORM_UNSPECIFIED" | "GKE" | "FLEX" | "CUSTOM";
+/** The period during which some deployable was active in a runtime. */
+export interface DeploymentOccurrence {
+  /** Platform hosting this deployment. */
+  platform?: DeploymentOccurrencePlatformEnum | undefined;
+  /** Output only. Resource URI for the artifact being deployed taken from the deployable field with the same name. */
+  resourceUri?: StringList | undefined;
+  /** Address of the runtime element hosting this deployment. */
+  address?: string | undefined;
+  /** Required. Beginning of the lifetime of this deployment. */
+  deployTime?: string | undefined;
+  /** Identity of the user that triggered this deployment. */
+  userEmail?: string | undefined;
+  /** Configuration used to create this deployment. */
+  config?: string | undefined;
+  /** End of the lifetime of this deployment. */
+  undeployTime?: string | undefined;
 }
 /** An instance of an analysis type that has been found on a resource. */
 export interface Occurrence {
-  /** Describes the installation of a package on the linked resource. */
-  package?: PackageOccurrence | undefined;
-  /** A description of actions that can be taken to remedy the note. */
-  remediation?: string | undefined;
-  /** Describes how this resource derives from the basis in the associated note. */
-  image?: ImageOccurrence | undefined;
-  /** Describes a specific SBOM reference occurrences. */
-  sbomReference?: SBOMReferenceOccurrence | undefined;
-  /** Describes a security vulnerability. */
-  vulnerability?: VulnerabilityOccurrence | undefined;
-  /** Output only. The time this occurrence was created. */
-  createTime?: string | undefined;
-  /** Describes the deployment of an artifact on a runtime. */
-  deployment?: DeploymentOccurrence | undefined;
-  /** Output only. This explicitly denotes which of the occurrence details are specified. This field can be used as a filter in list requests. */
-  kind?: OccurrenceKindEnum | undefined;
-  /** Describes an available package upgrade on the linked resource. */
-  upgrade?: UpgradeOccurrence | undefined;
-  /** Describes an AI skill analysis. */
-  aiSkillAnalysis?: AISkillAnalysisOccurrence | undefined;
   /** Describes a compliance violation on a linked resource. */
   compliance?: ComplianceOccurrence | undefined;
-  /** Output only. The name of the occurrence in the form of `projects/[PROJECT_ID]/occurrences/[OCCURRENCE_ID]`. */
-  name?: string | undefined;
-  /** Required. Immutable. A URI that represents the resource for which the occurrence applies. For example, `https://gcr.io/project/image@sha256:123abc` for a Docker image. */
-  resourceUri?: string | undefined;
-  /** Output only. The time this occurrence was last updated. */
-  updateTime?: string | undefined;
   /** The time this advisory was published by the source. */
   advisoryPublishTime?: string | undefined;
-  /** Describes when a resource was discovered. */
-  discovery?: DiscoveryOccurrence | undefined;
   /** https://github.com/secure-systems-lab/dsse */
   envelope?: Envelope | undefined;
-  /** Describes an attestation of an artifact. */
-  attestation?: AttestationOccurrence | undefined;
   /** Required. Immutable. The analysis note associated with this occurrence, in the form of `projects/[PROVIDER_ID]/notes/[NOTE_ID]`. This field can be used as a filter in list requests. */
   noteName?: string | undefined;
+  /** A description of actions that can be taken to remedy the note. */
+  remediation?: string | undefined;
+  /** Describes a security vulnerability. */
+  vulnerability?: VulnerabilityOccurrence | undefined;
+  /** Describes an attestation of an artifact. */
+  attestation?: AttestationOccurrence | undefined;
+  /** Output only. This explicitly denotes which of the occurrence details are specified. This field can be used as a filter in list requests. */
+  kind?: OccurrenceKindEnum | undefined;
+  /** Describes an attestation of an artifact using dsse. */
+  dsseAttestation?: DSSEAttestationOccurrence | undefined;
+  /** Describes the installation of a package on the linked resource. */
+  package?: PackageOccurrence | undefined;
+  /** Describes a specific SBOM reference occurrences. */
+  sbomReference?: SBOMReferenceOccurrence | undefined;
+  /** Describes how this resource derives from the basis in the associated note. */
+  image?: ImageOccurrence | undefined;
+  /** Describes an AI skill analysis. */
+  aiSkillAnalysis?: AISkillAnalysisOccurrence | undefined;
+  /** Describes when a resource was discovered. */
+  discovery?: DiscoveryOccurrence | undefined;
   /** Describes a verifiable build. */
   build?: BuildOccurrence | undefined;
   /** Describes a secret. */
   secret?: SecretOccurrence | undefined;
-  /** Describes an attestation of an artifact using dsse. */
-  dsseAttestation?: DSSEAttestationOccurrence | undefined;
+  /** Output only. The time this occurrence was created. */
+  createTime?: string | undefined;
+  /** Describes an available package upgrade on the linked resource. */
+  upgrade?: UpgradeOccurrence | undefined;
+  /** Output only. The name of the occurrence in the form of `projects/[PROJECT_ID]/occurrences/[OCCURRENCE_ID]`. */
+  name?: string | undefined;
+  /** Output only. The time this occurrence was last updated. */
+  updateTime?: string | undefined;
+  /** Describes the deployment of an artifact on a runtime. */
+  deployment?: DeploymentOccurrence | undefined;
+  /** Required. Immutable. A URI that represents the resource for which the occurrence applies. For example, `https://gcr.io/project/image@sha256:123abc` for a Docker image. */
+  resourceUri?: string | undefined;
 }
 export type OccurrenceList = Array<Occurrence>;
 /** ListVulnerabilitiesResponse contains a single page of vulnerabilities resulting from a scan. */
 export interface ListVulnerabilitiesResponseV1 {
-  /** The list of Vulnerability Occurrences resulting from a scan. */
-  occurrences?: OccurrenceList | undefined;
   /** A page token that can be used in a subsequent call to ListVulnerabilities to continue retrieving results. */
   nextPageToken?: string | undefined;
+  /** The list of Vulnerability Occurrences resulting from a scan. */
+  occurrences?: OccurrenceList | undefined;
 }
 export interface WaitProjectsLocationsOperationsRequest {
-  /** The name of the operation resource to wait on. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum duration to wait before timing out. If left blank, the wait will be at most the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the shorter one will be used. */
   timeout?: string | undefined;
+  /** The name of the operation resource to wait on. */
+  name: string;
 }
 export type AnalyzePackagesProjectsLocationsScansError =
   | NotFound
@@ -1607,7 +1653,7 @@ export const analyzePackagesProjectsLocationsScans: API.OperationMethod<
   AnalyzePackagesProjectsLocationsScansError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c1, 16) as any as S.Schema<AnalyzePackagesProjectsLocationsScansRequest>,
+  input: __S(50, __c1, 18) as any as S.Schema<AnalyzePackagesProjectsLocationsScansRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -1630,8 +1676,8 @@ export const cancelProjectsLocationsOperations: API.OperationMethod<
   CancelProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<Empty>,
+  input: __S(160, __c5, 0) as any as S.Schema<CancelProjectsLocationsOperationsRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1653,8 +1699,8 @@ export const deleteProjectsLocationsOperations: API.OperationMethod<
   DeleteProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<Empty>,
+  input: __S(224, __c7, 0) as any as S.Schema<DeleteProjectsLocationsOperationsRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1671,7 +1717,7 @@ export const getProjectsLocationsOperations: API.OperationMethod<
   GetProjectsLocationsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetProjectsLocationsOperationsRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -1690,8 +1736,8 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<ListOperationsResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1710,8 +1756,8 @@ export const listProjectsLocationsScansVulnerabilities: API.PaginatedOperationMe
   GcpOpContext,
   ListVulnerabilitiesResponseV1
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListProjectsLocationsScansVulnerabilitiesRequest>,
-  output: __S(479, __c14, 31) as any as S.Schema<ListVulnerabilitiesResponseV1>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListProjectsLocationsScansVulnerabilitiesRequest>,
+  output: __S(446, __c13, 30) as any as S.Schema<ListVulnerabilitiesResponseV1>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1750,8 +1796,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           timeout: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1767,119 +1814,130 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          licenses: S.optional(__S(128, __c4, 0)),
-          version: S.optional(S.String),
+          attachmentUri: S.optional(S.String),
+          source: S.optional(S.String),
+          resourceUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PackageVersion" });
+      ).annotate({ identifier: "IngestionSource" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          registry: S.optional(S.String),
-          layerCount: S.optional(S.Number),
-          name: S.optional(S.String),
-          repository: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BaseImage" });
+      return S.Array(__S(32, __c1, 0));
     case 2:
-      return S.Array(__S(33, __c1, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          index: S.optional(S.Number),
-          attributes: S.optional(__S(161, __c5, 1)),
-          command: S.optional(S.String),
-          baseImages: S.optional(__S(34, __c1, 2)),
-          chainId: S.optional(S.String),
-          diffId: S.optional(S.String),
+          plugin: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "LayerDetails" });
+      ).annotate({ identifier: "LayerAttribute" });
+    case 3:
+      return S.Array(__S(34, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(S.String),
-          resourceUrl: S.optional(S.String),
-          attachmentUri: S.optional(S.String),
+          name: S.optional(S.String),
+          repository: S.optional(S.String),
+          layerCount: S.optional(S.Number),
+          registry: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IngestionSource" });
+      ).annotate({ identifier: "BaseImage" });
     case 5:
       return S.Array(__S(36, __c1, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          email: S.optional(S.String),
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
+          attributes: S.optional(__S(35, __c1, 3)),
+          command: S.optional(S.String),
+          diffId: S.optional(S.String),
+          baseImages: S.optional(__S(37, __c1, 5)),
+          index: S.optional(S.Number),
+          chainId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Maintainer" });
+      ).annotate({ identifier: "LayerDetails" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          binaryVersion: S.optional(__S(32, __c1, 0)),
-          sourceVersion: S.optional(__S(32, __c1, 0)),
+          layerDetails: S.optional(__S(38, __c1, 6)),
+          lineNumber: S.optional(S.Number),
+          filePath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BinarySourceInfo" });
+      ).annotate({ identifier: "FileLocation" });
     case 8:
       return S.Array(__S(39, __c1, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          filePath: S.optional(S.String),
-          layerDetails: S.optional(__S(35, __c1, 3)),
-          lineNumber: S.optional(S.Number),
+          name: S.optional(S.String),
+          version: S.optional(S.String),
+          licenses: S.optional(__S(128, __c4, 0)),
         }),
-      ).annotate({ identifier: "FileLocation" });
+      ).annotate({ identifier: "PackageVersion" });
     case 10:
-      return S.Array(__S(41, __c1, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          package: S.optional(S.String),
+          sourceVersion: S.optional(__S(41, __c1, 9)),
+          binaryVersion: S.optional(__S(41, __c1, 9)),
         }),
-      ).annotate({ identifier: "LanguagePackageDependency" });
+      ).annotate({ identifier: "BinarySourceInfo" });
+    case 11:
+      return S.Array(__S(42, __c1, 10));
     case 12:
-      return S.Array(__S(43, __c1, 11));
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          name: S.optional(S.String),
+          email: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Maintainer" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          binaryVersion: S.optional(__S(32, __c1, 0)),
-          version: S.optional(S.String),
-          layerDetails: S.optional(__S(35, __c1, 3)),
-          os: S.optional(S.String),
-          ingestionSources: S.optional(__S(37, __c1, 5)),
-          architecture: S.optional(S.String),
-          maintainer: S.optional(__S(38, __c1, 6)),
-          unused: S.optional(S.String),
-          licenses: S.optional(__S(128, __c4, 0)),
-          patchedCve: S.optional(__S(128, __c4, 0)),
-          binarySourceInfo: S.optional(__S(40, __c1, 8)),
-          hashDigest: S.optional(S.String),
-          sourceVersion: S.optional(__S(32, __c1, 0)),
           package: S.optional(S.String),
-          fileLocation: S.optional(__S(42, __c1, 10)),
-          osVersion: S.optional(S.String),
-          packageType: S.optional(S.String),
-          dependencyChain: S.optional(__S(44, __c1, 12)),
-          cpeUri: S.optional(S.String),
+          version: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PackageData" });
+      ).annotate({ identifier: "LanguagePackageDependency" });
     case 14:
       return S.Array(__S(45, __c1, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
+          architecture: S.optional(S.String),
+          licenses: S.optional(__S(128, __c4, 0)),
+          vendor: S.optional(S.String),
+          ingestionSources: S.optional(__S(33, __c1, 1)),
+          fileLocation: S.optional(__S(40, __c1, 8)),
+          cpeUri: S.optional(S.String),
+          layerDetails: S.optional(__S(38, __c1, 6)),
+          hashDigest: S.optional(S.String),
+          osVersion: S.optional(S.String),
+          binarySourceInfo: S.optional(__S(43, __c1, 11)),
+          patchedCve: S.optional(__S(128, __c4, 0)),
+          os: S.optional(S.String),
+          maintainer: S.optional(__S(44, __c1, 12)),
+          sourceVersion: S.optional(__S(41, __c1, 9)),
+          package: S.optional(S.String),
+          version: S.optional(S.String),
+          packageType: S.optional(S.String),
+          dependencyChain: S.optional(__S(46, __c1, 14)),
+          binaryVersion: S.optional(__S(41, __c1, 9)),
+          unused: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PackageData" });
+    case 16:
+      return S.Array(__S(47, __c1, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
           resourceUri: S.optional(S.String),
+          packages: S.optional(__S(48, __c1, 16)),
           includeOsvData: S.optional(S.Boolean),
-          packages: S.optional(__S(46, __c1, 14)),
         }),
       ).annotate({ identifier: "AnalyzePackagesRequestV1" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Extend(
-          __S(47, __c1, 15),
+          __S(49, __c1, 17),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1897,10 +1955,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(98, __c3, 2)),
           metadata: S.optional(__S(96, __c3, 0)),
-          done: S.optional(S.Boolean),
           response: S.optional(__S(96, __c3, 0)),
+          error: S.optional(__S(98, __c3, 2)),
+          done: S.optional(S.Boolean),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
@@ -1915,9 +1973,9 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(97, __c3, 1)),
-          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Status" });
   }
@@ -1933,19 +1991,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          plugin: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LayerAttribute" });
-    case 1:
-      return S.Array(__S(160, __c5, 0));
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1957,17 +2003,18 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsOperationsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "Empty" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1979,11 +2026,12 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsOperationsRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1995,16 +2043,17 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsOperationsRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2018,21 +2067,22 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: S.optional(__S(321, __c10, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(128, __c4, 0)),
+          operations: S.optional(__S(289, __c9, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2044,670 +2094,283 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          comments: S.optional(S.String),
-          expression: S.optional(S.String),
+          version: S.optional(S.String),
+          benchmarkDocument: S.optional(S.String),
+          cpeUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "License" });
+      ).annotate({ identifier: "ComplianceVersion" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
-          inclusive: S.optional(S.Boolean),
-          fullName: S.optional(S.String),
-          revision: S.optional(S.String),
-          epoch: S.optional(S.Number),
+          path: S.optional(S.String),
+          reason: S.optional(S.String),
+          displayCommand: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Version" });
+      ).annotate({ identifier: "NonCompliantFile" });
     case 3:
+      return S.Array(__S(322, __c10, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          cpeUri: S.optional(S.String),
-          path: S.optional(S.String),
-          version: S.optional(__S(354, __c11, 2)),
+          version: S.optional(__S(321, __c10, 1)),
+          nonComplianceReason: S.optional(S.String),
+          nonCompliantFiles: S.optional(__S(323, __c10, 3)),
         }),
-      ).annotate({ identifier: "Location" });
-    case 4:
-      return S.Array(__S(355, __c11, 3));
+      ).annotate({ identifier: "ComplianceOccurrence" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cpeUri: S.optional(S.String),
-          architecture: S.optional(S.String),
-          license: S.optional(__S(353, __c11, 1)),
-          version: S.optional(__S(354, __c11, 2)),
-          packageType: S.optional(S.String),
-          location: S.optional(__S(356, __c11, 4)),
-          name: S.optional(S.String),
+          keyid: S.optional(S.String),
+          sig: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PackageOccurrence" });
+      ).annotate({ identifier: "EnvelopeSignature" });
     case 6:
+      return S.Array(__S(325, __c10, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          directive: S.optional(S.String),
-          arguments: S.optional(S.String),
+          signatures: S.optional(__S(326, __c10, 6)),
+          payloadType: S.optional(S.String),
+          payload: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Layer" });
-    case 7:
-      return S.Array(__S(358, __c11, 6));
+      ).annotate({ identifier: "Envelope" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          v1Name: S.optional(S.String),
-          v2Blob: S.optional(__S(128, __c4, 0)),
-          v2Name: S.optional(S.String),
+          impactScore: S.optional(S.Number),
+          privilegesRequired: S.optional(S.String),
+          subsequentSystemIntegrityImpact: S.optional(S.String),
+          attackRequirements: S.optional(S.String),
+          subsequentSystemAvailabilityImpact: S.optional(S.String),
+          attackComplexity: S.optional(S.String),
+          exploitMaturity: S.optional(S.String),
+          integrityImpact: S.optional(S.String),
+          attackVector: S.optional(S.String),
+          vulnerableSystemConfidentialityImpact: S.optional(S.String),
+          scope: S.optional(S.String),
+          vulnerableSystemIntegrityImpact: S.optional(S.String),
+          availabilityImpact: S.optional(S.String),
+          confidentialityImpact: S.optional(S.String),
+          subsequentSystemConfidentialityImpact: S.optional(S.String),
+          userInteraction: S.optional(S.String),
+          exploitabilityScore: S.optional(S.Number),
+          authentication: S.optional(S.String),
+          baseScore: S.optional(S.Number),
+          vulnerableSystemAvailabilityImpact: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Fingerprint" });
+      ).annotate({ identifier: "CVSS" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          layerInfo: S.optional(__S(359, __c11, 7)),
-          fingerprint: S.optional(__S(360, __c11, 8)),
-          distance: S.optional(S.Number),
-          baseResourceUrl: S.optional(S.String),
+          label: S.optional(S.String),
+          url: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ImageOccurrence" });
+      ).annotate({ identifier: "RelatedUrl" });
     case 10:
-      return S.Record(S.String, S.String);
+      return S.Array(__S(329, __c10, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          digest: S.optional(__S(362, __c11, 10)),
-          name: S.optional(S.String),
+          score: S.optional(S.Number),
+          percentile: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Subject" });
+      ).annotate({ identifier: "ExploitPredictionScoringSystem" });
     case 12:
-      return S.Array(__S(363, __c11, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-          digest: S.optional(__S(362, __c11, 10)),
-          mimeType: S.optional(S.String),
-          referrerId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SbomReferenceIntotoPredicate" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          _type: S.optional(S.String),
-          predicateType: S.optional(S.String),
-          subject: S.optional(__S(364, __c11, 12)),
-          predicate: S.optional(__S(365, __c11, 13)),
-        }),
-      ).annotate({ identifier: "SbomReferenceIntotoPayload" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          sig: S.optional(S.String),
-          keyid: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EnvelopeSignature" });
-    case 16:
-      return S.Array(__S(367, __c11, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          payload: S.optional(__S(366, __c11, 14)),
-          signatures: S.optional(__S(368, __c11, 16)),
-          payloadType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SBOMReferenceOccurrence" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          rationale: S.optional(S.String),
-          vexStatus: S.optional(S.String),
-          source: S.optional(S.String),
-          vexJustification: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExploitabilitySignal" });
-    case 19:
-      return S.Array(__S(370, __c11, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          rationale: S.optional(S.String),
-          vexStatus: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExploitabilitySummary" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          signals: S.optional(__S(371, __c11, 19)),
-          summary: S.optional(__S(372, __c11, 20)),
-        }),
-      ).annotate({ identifier: "Exploitability" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          repository: S.optional(S.String),
-          registry: S.optional(S.String),
-          layerCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GrafeasV1BaseImage" });
-    case 23:
-      return S.Array(__S(374, __c11, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          chainId: S.optional(S.String),
-          index: S.optional(S.Number),
-          attributes: S.optional(__S(161, __c5, 1)),
-          baseImages: S.optional(__S(375, __c11, 23)),
-          diffId: S.optional(S.String),
-          command: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GrafeasV1LayerDetails" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          filePath: S.optional(S.String),
-          layerDetails: S.optional(__S(376, __c11, 24)),
-          lineNumber: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GrafeasV1FileLocation" });
-    case 26:
-      return S.Array(__S(377, __c11, 25));
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          exploitability: S.optional(__S(373, __c11, 21)),
-          fixedCpeUri: S.optional(S.String),
-          affectedVersion: S.optional(__S(354, __c11, 2)),
-          fixAvailable: S.optional(S.Boolean),
-          packageType: S.optional(S.String),
-          fileLocation: S.optional(__S(378, __c11, 26)),
-          fixedVersion: S.optional(__S(354, __c11, 2)),
-          fixedPackage: S.optional(S.String),
-          effectiveSeverity: S.optional(S.String),
-          affectedPackage: S.optional(S.String),
-          affectedCpeUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PackageIssue" });
-    case 28:
-      return S.Array(__S(379, __c11, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          details: S.optional(S.String),
-          justificationType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Justification" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RelatedUrl" });
-    case 31:
-      return S.Array(__S(382, __c11, 30));
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          remediationUri: S.optional(__S(382, __c11, 30)),
-          details: S.optional(S.String),
-          remediationType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Remediation" });
-    case 1:
-      return S.Array(__S(384, __c12, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          vulnerabilityId: S.optional(S.String),
-          justification: S.optional(__S(381, __c11, 29)),
-          noteName: S.optional(S.String),
-          relatedUris: S.optional(__S(383, __c11, 31)),
-          impacts: S.optional(__S(128, __c4, 0)),
-          cve: S.optional(S.String),
-          remediations: S.optional(__S(385, __c12, 1)),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VexAssessment" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          exploitMaturity: S.optional(S.String),
-          subsequentSystemIntegrityImpact: S.optional(S.String),
-          exploitabilityScore: S.optional(S.Number),
-          subsequentSystemAvailabilityImpact: S.optional(S.String),
-          vulnerableSystemConfidentialityImpact: S.optional(S.String),
-          privilegesRequired: S.optional(S.String),
-          impactScore: S.optional(S.Number),
-          availabilityImpact: S.optional(S.String),
-          integrityImpact: S.optional(S.String),
-          userInteraction: S.optional(S.String),
-          vulnerableSystemAvailabilityImpact: S.optional(S.String),
-          subsequentSystemConfidentialityImpact: S.optional(S.String),
-          authentication: S.optional(S.String),
-          attackComplexity: S.optional(S.String),
-          baseScore: S.optional(S.Number),
-          attackVector: S.optional(S.String),
-          attackRequirements: S.optional(S.String),
-          scope: S.optional(S.String),
-          confidentialityImpact: S.optional(S.String),
-          vulnerableSystemIntegrityImpact: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CVSS" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           knownRansomwareCampaignUse: S.optional(S.String),
         }),
       ).annotate({ identifier: "CISAKnownExploitedVulnerabilities" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          percentile: S.optional(S.Number),
-          score: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ExploitPredictionScoringSystem" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          cisaKev: S.optional(__S(388, __c12, 4)),
-          epss: S.optional(__S(389, __c12, 5)),
-        }),
-      ).annotate({ identifier: "Risk" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          cvssVersion: S.optional(S.String),
-          severity: S.optional(S.String),
-          shortDescription: S.optional(S.String),
-          type: S.optional(S.String),
-          effectiveSeverity: S.optional(S.String),
-          packageIssue: S.optional(__S(380, __c11, 28)),
-          vexAssessment: S.optional(__S(386, __c12, 2)),
-          extraDetails: S.optional(S.String),
-          fixAvailable: S.optional(S.Boolean),
-          cvssv3: S.optional(__S(387, __c12, 3)),
-          cvssScore: S.optional(S.Number),
-          exploitability: S.optional(__S(373, __c11, 21)),
-          longDescription: S.optional(S.String),
-          cvssV2: S.optional(__S(387, __c12, 3)),
-          risk: S.optional(__S(390, __c12, 6)),
-          relatedUrls: S.optional(__S(383, __c11, 31)),
-          cvssV4: S.optional(__S(387, __c12, 3)),
-        }),
-      ).annotate({ identifier: "VulnerabilityOccurrence" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          undeployTime: S.optional(S.String),
-          resourceUri: S.optional(__S(128, __c4, 0)),
-          address: S.optional(S.String),
-          config: S.optional(S.String),
-          platform: S.optional(S.String),
-          deployTime: S.optional(S.String),
-          userEmail: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeploymentOccurrence" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          cpeUri: S.optional(S.String),
-          severity: S.optional(S.String),
-          classification: S.optional(S.String),
-          cve: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "UpgradeDistribution" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          updateId: S.optional(S.String),
-          revision: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Identity" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          categoryId: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Category" });
-    case 12:
-      return S.Array(__S(395, __c12, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          identity: S.optional(__S(394, __c12, 10)),
-          description: S.optional(S.String),
-          supportUrl: S.optional(S.String),
-          title: S.optional(S.String),
-          categories: S.optional(__S(396, __c12, 12)),
-          lastPublishedTimestamp: S.optional(S.String),
-          kbArticleIds: S.optional(__S(128, __c4, 0)),
+          epss: S.optional(__S(331, __c10, 11)),
+          cisaKev: S.optional(__S(332, __c10, 12)),
         }),
-      ).annotate({ identifier: "WindowsUpdate" });
+      ).annotate({ identifier: "Risk" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          distribution: S.optional(__S(393, __c12, 9)),
-          package: S.optional(S.String),
-          parsedVersion: S.optional(__S(354, __c11, 2)),
-          windowsUpdate: S.optional(__S(397, __c12, 13)),
+          vexStatus: S.optional(S.String),
+          rationale: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UpgradeOccurrence" });
+      ).annotate({ identifier: "ExploitabilitySummary" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          lineNumber: S.optional(S.String),
-          filePath: S.optional(S.String),
+          source: S.optional(S.String),
+          vexJustification: S.optional(S.String),
+          vexStatus: S.optional(S.String),
+          rationale: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FindingLocation" });
+      ).annotate({ identifier: "ExploitabilitySignal" });
     case 16:
+      return S.Array(__S(335, __c10, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
-          location: S.optional(__S(399, __c12, 15)),
-          scanner: S.optional(S.String),
-          details: S.optional(S.String),
-          severity: S.optional(S.String),
+          summary: S.optional(__S(334, __c10, 14)),
+          signals: S.optional(__S(336, __c10, 16)),
         }),
-      ).annotate({ identifier: "Finding" });
-    case 17:
-      return S.Array(__S(400, __c12, 16));
+      ).annotate({ identifier: "Exploitability" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          maxSeverity: S.optional(S.String),
-          scanStatus: S.optional(S.String),
+          value: S.optional(S.String),
+          plugin: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MaliciousContentStaticResult" });
+      ).annotate({ identifier: "GrafeasV1LayerAttribute" });
     case 19:
-      return S.suspend(() =>
-        S.Struct({
-          scanStatus: S.optional(S.String),
-          verdict: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MalwareScanResult" });
+      return S.Array(__S(338, __c10, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          verdict: S.optional(S.String),
-          scanStatus: S.optional(S.String),
+          repository: S.optional(S.String),
+          layerCount: S.optional(S.Number),
+          name: S.optional(S.String),
+          registry: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkspacePolicyResult" });
+      ).annotate({ identifier: "GrafeasV1BaseImage" });
     case 21:
-      return S.suspend(() =>
-        S.Struct({
-          toolUsePromptCount: S.optional(S.String),
-          promptCount: S.optional(S.String),
-          candidateCount: S.optional(S.String),
-          thinkingCount: S.optional(S.String),
-          cacheCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TokenUsage" });
+      return S.Array(__S(340, __c10, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          maxSeverity: S.optional(S.String),
-          tokenUsage: S.optional(__S(405, __c12, 21)),
-          scanStatus: S.optional(S.String),
-          modelId: S.optional(S.String),
+          index: S.optional(S.Number),
+          command: S.optional(S.String),
+          attributes: S.optional(__S(339, __c10, 19)),
+          chainId: S.optional(S.String),
+          diffId: S.optional(S.String),
+          baseImages: S.optional(__S(341, __c10, 21)),
         }),
-      ).annotate({ identifier: "MaliciousContentLLMResult" });
+      ).annotate({ identifier: "GrafeasV1LayerDetails" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          maliciousContentStaticResult: S.optional(__S(402, __c12, 18)),
-          malwareScan: S.optional(__S(403, __c12, 19)),
-          workspacePolicy: S.optional(__S(404, __c12, 20)),
-          maliciousContentLlmResult: S.optional(__S(406, __c12, 22)),
+          filePath: S.optional(S.String),
+          lineNumber: S.optional(S.Number),
+          layerDetails: S.optional(__S(342, __c10, 22)),
         }),
-      ).annotate({ identifier: "PerScannerVerdict" });
+      ).annotate({ identifier: "GrafeasV1FileLocation" });
     case 24:
-      return S.suspend(() =>
-        S.Struct({
-          skillName: S.optional(S.String),
-          findings: S.optional(__S(401, __c12, 17)),
-          perScannerVerdict: S.optional(__S(407, __c12, 23)),
-          maxSeverity: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AISkillAnalysisOccurrence" });
+      return S.Array(__S(343, __c10, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          reason: S.optional(S.String),
-          displayCommand: S.optional(S.String),
-          path: S.optional(S.String),
+          epoch: S.optional(S.Number),
+          name: S.optional(S.String),
+          inclusive: S.optional(S.Boolean),
+          revision: S.optional(S.String),
+          kind: S.optional(S.String),
+          fullName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NonCompliantFile" });
+      ).annotate({ identifier: "Version" });
     case 26:
-      return S.Array(__S(409, __c12, 25));
-    case 27:
       return S.suspend(() =>
         S.Struct({
-          cpeUri: S.optional(S.String),
-          benchmarkDocument: S.optional(S.String),
-          version: S.optional(S.String),
+          fileLocation: S.optional(__S(344, __c10, 24)),
+          fixedCpeUri: S.optional(S.String),
+          exploitability: S.optional(__S(337, __c10, 17)),
+          affectedPackage: S.optional(S.String),
+          affectedCpeUri: S.optional(S.String),
+          packageType: S.optional(S.String),
+          fixedPackage: S.optional(S.String),
+          effectiveSeverity: S.optional(S.String),
+          affectedVersion: S.optional(__S(345, __c10, 25)),
+          fixAvailable: S.optional(S.Boolean),
+          fixedVersion: S.optional(__S(345, __c10, 25)),
         }),
-      ).annotate({ identifier: "ComplianceVersion" });
+      ).annotate({ identifier: "PackageIssue" });
+    case 27:
+      return S.Array(__S(346, __c10, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          nonCompliantFiles: S.optional(__S(410, __c12, 26)),
-          nonComplianceReason: S.optional(S.String),
-          version: S.optional(__S(411, __c12, 27)),
+          remediationUri: S.optional(__S(329, __c10, 9)),
+          details: S.optional(S.String),
+          remediationType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ComplianceOccurrence" });
+      ).annotate({ identifier: "Remediation" });
     case 29:
-      return S.suspend(() =>
-        S.Struct({
-          analysisType: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "AnalysisCompleted" });
+      return S.Array(__S(348, __c10, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(S.String),
-          sbomState: S.optional(S.String),
+          justificationType: S.optional(S.String),
+          details: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SBOMStatus" });
+      ).annotate({ identifier: "Justification" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          digest: S.optional(__S(362, __c11, 10)),
+          relatedUris: S.optional(__S(330, __c10, 10)),
+          noteName: S.optional(S.String),
+          remediations: S.optional(__S(349, __c10, 29)),
+          justification: S.optional(__S(350, __c10, 30)),
+          impacts: S.optional(__S(128, __c4, 0)),
+          state: S.optional(S.String),
+          vulnerabilityId: S.optional(S.String),
+          cve: S.optional(S.String),
         }),
-      ).annotate({ identifier: "File" });
+      ).annotate({ identifier: "VexAssessment" });
   }
 }
-function __c13(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(415, __c12, 31));
+      return S.suspend(() =>
+        S.Struct({
+          severity: S.optional(S.String),
+          cvssV4: S.optional(__S(328, __c10, 8)),
+          relatedUrls: S.optional(__S(330, __c10, 10)),
+          cvssScore: S.optional(S.Number),
+          effectiveSeverity: S.optional(S.String),
+          extraDetails: S.optional(S.String),
+          risk: S.optional(__S(333, __c10, 13)),
+          shortDescription: S.optional(S.String),
+          cvssv3: S.optional(__S(328, __c10, 8)),
+          exploitability: S.optional(__S(337, __c10, 17)),
+          cvssV2: S.optional(__S(328, __c10, 8)),
+          type: S.optional(S.String),
+          cvssVersion: S.optional(S.String),
+          fixAvailable: S.optional(S.Boolean),
+          packageIssue: S.optional(__S(347, __c10, 27)),
+          longDescription: S.optional(S.String),
+          vexAssessment: S.optional(__S(351, __c10, 31)),
+        }),
+      ).annotate({ identifier: "VulnerabilityOccurrence" });
     case 1:
-      return S.Array(__S(98, __c3, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cpe: S.optional(S.String),
-          lastVulnerabilityUpdateTime: S.optional(S.String),
-          analysisCompleted: S.optional(__S(413, __c12, 29)),
-          sbomStatus: S.optional(__S(414, __c12, 30)),
-          archiveTime: S.optional(S.String),
-          files: S.optional(__S(416, __c13, 0)),
-          analysisError: S.optional(__S(417, __c13, 1)),
-          analysisStatusError: S.optional(__S(98, __c3, 2)),
-          lastScanTime: S.optional(S.String),
-          analysisStatus: S.optional(S.String),
-          continuousAnalysis: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiscoveryOccurrence" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          signatures: S.optional(__S(368, __c11, 16)),
-          payloadType: S.optional(S.String),
-          payload: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Envelope" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           compactJwt: S.optional(S.String),
         }),
       ).annotate({ identifier: "Jwt" });
-    case 5:
-      return S.Array(__S(420, __c13, 4));
-    case 6:
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           signature: S.optional(S.String),
           publicKeyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Signature" });
-    case 7:
-      return S.Array(__S(422, __c13, 6));
-    case 8:
+    case 4:
+      return S.Array(__S(355, __c11, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          jwts: S.optional(__S(421, __c13, 5)),
-          signatures: S.optional(__S(423, __c13, 7)),
+          jwts: S.optional(__S(354, __c11, 2)),
+          signatures: S.optional(__S(356, __c11, 4)),
           serializedPayload: S.optional(S.String),
         }),
       ).annotate({ identifier: "AttestationOccurrence" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          annotations: S.optional(__S(96, __c3, 0)),
-          uri: S.optional(S.String),
-          mediaType: S.optional(S.String),
-          content: S.optional(S.String),
-          digest: S.optional(__S(362, __c11, 10)),
-          name: S.optional(S.String),
-          downloadLocation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResourceDescriptor" });
-    case 10:
-      return S.Array(__S(425, __c13, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          externalParameters: S.optional(__S(96, __c3, 0)),
-          internalParameters: S.optional(__S(96, __c3, 0)),
-          buildType: S.optional(S.String),
-          resolvedDependencies: S.optional(__S(426, __c13, 10)),
-        }),
-      ).annotate({ identifier: "BuildDefinition" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.optional(__S(362, __c11, 10)),
-          id: S.optional(S.String),
-          builderDependencies: S.optional(__S(426, __c13, 10)),
-        }),
-      ).annotate({ identifier: "ProvenanceBuilder" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          finishedOn: S.optional(S.String),
-          invocationId: S.optional(S.String),
-          startedOn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BuildMetadata" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          builder: S.optional(__S(428, __c13, 12)),
-          metadata: S.optional(__S(429, __c13, 13)),
-          byproducts: S.optional(__S(426, __c13, 10)),
-        }),
-      ).annotate({ identifier: "RunDetails" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          buildDefinition: S.optional(__S(427, __c13, 11)),
-          runDetails: S.optional(__S(430, __c13, 14)),
-        }),
-      ).annotate({ identifier: "SlsaProvenanceV1" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          _type: S.optional(S.String),
-          predicate: S.optional(__S(431, __c13, 15)),
-          predicateType: S.optional(S.String),
-          subject: S.optional(__S(364, __c11, 12)),
-        }),
-      ).annotate({ identifier: "InTotoSlsaProvenanceV1" });
-    case 17:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BuilderConfig" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          environment: S.optional(S.Boolean),
-          materials: S.optional(S.Boolean),
-          arguments: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Completeness" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          buildStartedOn: S.optional(S.String),
-          buildFinishedOn: S.optional(S.String),
-          buildInvocationId: S.optional(S.String),
-          completeness: S.optional(__S(434, __c13, 18)),
-          reproducible: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Metadata" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          entryPoint: S.optional(S.String),
-          type: S.optional(S.String),
-          arguments: S.optional(__S(97, __c3, 1)),
-          definedInMaterial: S.optional(S.String),
-          environment: S.optional(__S(97, __c3, 1)),
-        }),
-      ).annotate({ identifier: "Recipe" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          builderConfig: S.optional(__S(433, __c13, 17)),
-          materials: S.optional(__S(128, __c4, 0)),
-          metadata: S.optional(__S(435, __c13, 19)),
-          recipe: S.optional(__S(436, __c13, 20)),
-        }),
-      ).annotate({ identifier: "InTotoProvenance" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          entryPoint: S.optional(S.String),
-          uri: S.optional(S.String),
-          digest: S.optional(__S(362, __c11, 10)),
-        }),
-      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          environment: S.optional(__S(96, __c3, 0)),
-          parameters: S.optional(__S(96, __c3, 0)),
-          configSource: S.optional(__S(438, __c13, 22)),
-        }),
-      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaInvocation" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-          digest: S.optional(__S(362, __c11, 10)),
-        }),
-      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaMaterial" });
-    case 25:
-      return S.Array(__S(440, __c13, 24));
-    case 26:
+      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaBuilder" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           environment: S.optional(S.Boolean),
@@ -2715,288 +2378,667 @@ function __c13(j: number): any {
           parameters: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaCompleteness" });
-    case 27:
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          buildStartedOn: S.optional(S.String),
+          reproducible: S.optional(S.Boolean),
+          completeness: S.optional(__S(359, __c11, 7)),
+          buildInvocationId: S.optional(S.String),
+          buildFinishedOn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaMetadata" });
+    case 9:
+      return S.Record(S.String, S.String);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          entryPoint: S.optional(S.String),
+          uri: S.optional(S.String),
+          digest: S.optional(__S(361, __c11, 9)),
+        }),
+      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          configSource: S.optional(__S(362, __c11, 10)),
+          parameters: S.optional(__S(96, __c3, 0)),
+          environment: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaInvocation" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          digest: S.optional(__S(361, __c11, 9)),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaMaterial" });
+    case 13:
+      return S.Array(__S(364, __c11, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          buildConfig: S.optional(__S(96, __c3, 0)),
+          buildType: S.optional(S.String),
+          builder: S.optional(__S(358, __c11, 6)),
+          metadata: S.optional(__S(360, __c11, 8)),
+          invocation: S.optional(__S(363, __c11, 11)),
+          materials: S.optional(__S(365, __c11, 13)),
+        }),
+      ).annotate({ identifier: "SlsaProvenanceZeroTwo" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          arguments: S.optional(S.Boolean),
+          materials: S.optional(S.Boolean),
+          environment: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Completeness" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          buildFinishedOn: S.optional(S.String),
+          buildStartedOn: S.optional(S.String),
+          buildInvocationId: S.optional(S.String),
+          completeness: S.optional(__S(367, __c11, 15)),
+          reproducible: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Metadata" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          definedInMaterial: S.optional(S.String),
+          type: S.optional(S.String),
+          arguments: S.optional(__S(97, __c3, 1)),
+          entryPoint: S.optional(S.String),
+          environment: S.optional(__S(97, __c3, 1)),
+        }),
+      ).annotate({ identifier: "Recipe" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: S.optional(__S(368, __c11, 16)),
+          recipe: S.optional(__S(369, __c11, 17)),
+          builderConfig: S.optional(__S(358, __c11, 6)),
+          materials: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "InTotoProvenance" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          definedInMaterial: S.optional(S.String),
+          entryPoint: S.optional(S.String),
+          arguments: S.optional(__S(96, __c3, 0)),
+          environment: S.optional(__S(96, __c3, 0)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SlsaRecipe" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
           reproducible: S.optional(S.Boolean),
           buildStartedOn: S.optional(S.String),
           buildInvocationId: S.optional(S.String),
-          completeness: S.optional(__S(442, __c13, 26)),
+          completeness: S.optional(__S(367, __c11, 15)),
           buildFinishedOn: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GrafeasV1SlsaProvenanceZeroTwoSlsaMetadata" });
+      ).annotate({ identifier: "SlsaMetadata" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          digest: S.optional(__S(361, __c11, 9)),
+        }),
+      ).annotate({ identifier: "Material" });
+    case 22:
+      return S.Array(__S(373, __c11, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          recipe: S.optional(__S(371, __c11, 19)),
+          builder: S.optional(__S(358, __c11, 6)),
+          metadata: S.optional(__S(372, __c11, 20)),
+          materials: S.optional(__S(374, __c11, 22)),
+        }),
+      ).annotate({ identifier: "SlsaProvenance" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          digest: S.optional(__S(361, __c11, 9)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Subject" });
+    case 25:
+      return S.Array(__S(376, __c11, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          predicateType: S.optional(S.String),
+          slsaProvenanceZeroTwo: S.optional(__S(366, __c11, 14)),
+          _type: S.optional(S.String),
+          provenance: S.optional(__S(370, __c11, 18)),
+          slsaProvenance: S.optional(__S(375, __c11, 23)),
+          subject: S.optional(__S(377, __c11, 25)),
+        }),
+      ).annotate({ identifier: "InTotoStatement" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          envelope: S.optional(__S(327, __c10, 7)),
+          statement: S.optional(__S(378, __c11, 26)),
+        }),
+      ).annotate({ identifier: "DSSEAttestationOccurrence" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          invocation: S.optional(__S(439, __c13, 23)),
-          materials: S.optional(__S(441, __c13, 25)),
-          builder: S.optional(__S(433, __c13, 17)),
-          buildConfig: S.optional(__S(96, __c3, 0)),
-          buildType: S.optional(S.String),
-          metadata: S.optional(__S(443, __c13, 27)),
+          expression: S.optional(S.String),
+          comments: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SlsaProvenanceZeroTwo" });
+      ).annotate({ identifier: "License" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          digest: S.optional(__S(362, __c11, 10)),
-          uri: S.optional(S.String),
+          version: S.optional(__S(345, __c10, 25)),
+          cpeUri: S.optional(S.String),
+          path: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Material" });
+      ).annotate({ identifier: "Location" });
     case 30:
-      return S.Array(__S(445, __c13, 29));
+      return S.Array(__S(381, __c11, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
-          materials: S.optional(S.Boolean),
-          arguments: S.optional(S.Boolean),
-          environment: S.optional(S.Boolean),
+          packageType: S.optional(S.String),
+          license: S.optional(__S(380, __c11, 28)),
+          name: S.optional(S.String),
+          architecture: S.optional(S.String),
+          location: S.optional(__S(382, __c11, 30)),
+          version: S.optional(__S(345, __c10, 25)),
+          cpeUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SlsaCompleteness" });
+      ).annotate({ identifier: "PackageOccurrence" });
   }
 }
-function __c14(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reproducible: S.optional(S.Boolean),
-          buildStartedOn: S.optional(S.String),
-          buildFinishedOn: S.optional(S.String),
-          completeness: S.optional(__S(447, __c13, 31)),
-          buildInvocationId: S.optional(S.String),
+          referrerId: S.optional(S.String),
+          location: S.optional(S.String),
+          mimeType: S.optional(S.String),
+          digest: S.optional(__S(361, __c11, 9)),
         }),
-      ).annotate({ identifier: "SlsaMetadata" });
+      ).annotate({ identifier: "SbomReferenceIntotoPredicate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(__S(96, __c3, 0)),
-          definedInMaterial: S.optional(S.String),
-          type: S.optional(S.String),
-          arguments: S.optional(__S(96, __c3, 0)),
-          entryPoint: S.optional(S.String),
+          predicate: S.optional(__S(384, __c12, 0)),
+          predicateType: S.optional(S.String),
+          subject: S.optional(__S(377, __c11, 25)),
+          _type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SlsaRecipe" });
+      ).annotate({ identifier: "SbomReferenceIntotoPayload" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          materials: S.optional(__S(446, __c13, 30)),
-          metadata: S.optional(__S(448, __c14, 0)),
-          builder: S.optional(__S(433, __c13, 17)),
-          recipe: S.optional(__S(449, __c14, 1)),
+          signatures: S.optional(__S(326, __c10, 6)),
+          payload: S.optional(__S(385, __c12, 1)),
+          payloadType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SlsaProvenance" });
+      ).annotate({ identifier: "SBOMReferenceOccurrence" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          provenance: S.optional(__S(437, __c13, 21)),
-          slsaProvenanceZeroTwo: S.optional(__S(444, __c13, 28)),
-          predicateType: S.optional(S.String),
-          _type: S.optional(S.String),
-          subject: S.optional(__S(364, __c11, 12)),
-          slsaProvenance: S.optional(__S(450, __c14, 2)),
+          directive: S.optional(S.String),
+          arguments: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InTotoStatement" });
+      ).annotate({ identifier: "Layer" });
     case 4:
+      return S.Array(__S(387, __c12, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          checksum: S.optional(S.String),
-          names: S.optional(__S(128, __c4, 0)),
+          v2Blob: S.optional(__S(128, __c4, 0)),
+          v2Name: S.optional(S.String),
+          v1Name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Artifact" });
-    case 5:
-      return S.Array(__S(452, __c14, 4));
+      ).annotate({ identifier: "Fingerprint" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          waitFor: S.optional(__S(128, __c4, 0)),
-          name: S.optional(S.String),
-          env: S.optional(__S(128, __c4, 0)),
-          dir: S.optional(S.String),
-          args: S.optional(__S(128, __c4, 0)),
+          layerInfo: S.optional(__S(388, __c12, 4)),
+          distance: S.optional(S.Number),
+          fingerprint: S.optional(__S(389, __c12, 5)),
+          baseResourceUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Command" });
+      ).annotate({ identifier: "ImageOccurrence" });
     case 7:
-      return S.Array(__S(454, __c14, 6));
+      return S.suspend(() =>
+        S.Struct({
+          scanStatus: S.optional(S.String),
+          verdict: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkspacePolicyResult" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
+          verdict: S.optional(S.String),
+          scanStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AliasContext" });
+      ).annotate({ identifier: "MalwareScanResult" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          gerritProject: S.optional(S.String),
-          hostUri: S.optional(S.String),
-          revisionId: S.optional(S.String),
-          aliasContext: S.optional(__S(456, __c14, 8)),
+          toolUsePromptCount: S.optional(S.String),
+          candidateCount: S.optional(S.String),
+          promptCount: S.optional(S.String),
+          thinkingCount: S.optional(S.String),
+          cacheCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GerritSourceContext" });
+      ).annotate({ identifier: "TokenUsage" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          repoName: S.optional(S.String),
-          projectId: S.optional(S.String),
+          scanStatus: S.optional(S.String),
+          modelId: S.optional(S.String),
+          maxSeverity: S.optional(S.String),
+          tokenUsage: S.optional(__S(393, __c12, 9)),
         }),
-      ).annotate({ identifier: "ProjectRepoId" });
+      ).annotate({ identifier: "MaliciousContentLLMResult" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
-          projectRepoId: S.optional(__S(458, __c14, 10)),
+          maxSeverity: S.optional(S.String),
+          scanStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RepoId" });
+      ).annotate({ identifier: "MaliciousContentStaticResult" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          revisionId: S.optional(S.String),
-          aliasContext: S.optional(__S(456, __c14, 8)),
-          repoId: S.optional(__S(459, __c14, 11)),
+          workspacePolicy: S.optional(__S(391, __c12, 7)),
+          malwareScan: S.optional(__S(392, __c12, 8)),
+          maliciousContentLlmResult: S.optional(__S(394, __c12, 10)),
+          maliciousContentStaticResult: S.optional(__S(395, __c12, 11)),
         }),
-      ).annotate({ identifier: "CloudRepoSourceContext" });
+      ).annotate({ identifier: "PerScannerVerdict" });
     case 13:
+      return S.suspend(() =>
+        S.Struct({
+          filePath: S.optional(S.String),
+          lineNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FindingLocation" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          scanner: S.optional(S.String),
+          details: S.optional(S.String),
+          severity: S.optional(S.String),
+          location: S.optional(__S(397, __c12, 13)),
+          category: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Finding" });
+    case 15:
+      return S.Array(__S(398, __c12, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          perScannerVerdict: S.optional(__S(396, __c12, 12)),
+          maxSeverity: S.optional(S.String),
+          findings: S.optional(__S(399, __c12, 15)),
+          skillName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AISkillAnalysisOccurrence" });
+    case 17:
+      return S.Array(__S(98, __c3, 2));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          sbomState: S.optional(S.String),
+          error: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SBOMStatus" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          analysisType: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "AnalysisCompleted" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          analysisError: S.optional(__S(401, __c12, 17)),
+          continuousAnalysis: S.optional(S.String),
+          analysisStatusError: S.optional(__S(98, __c3, 2)),
+          sbomStatus: S.optional(__S(402, __c12, 18)),
+          lastVulnerabilityUpdateTime: S.optional(S.String),
+          files: S.optional(__S(377, __c11, 25)),
+          analysisStatus: S.optional(S.String),
+          analysisCompleted: S.optional(__S(403, __c12, 19)),
+          archiveTime: S.optional(S.String),
+          cpe: S.optional(S.String),
+          lastScanTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiscoveryOccurrence" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.String),
+          downloadLocation: S.optional(S.String),
+          uri: S.optional(S.String),
+          name: S.optional(S.String),
+          annotations: S.optional(__S(96, __c3, 0)),
+          digest: S.optional(__S(361, __c11, 9)),
+          mediaType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResourceDescriptor" });
+    case 22:
+      return S.Array(__S(405, __c12, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          builderDependencies: S.optional(__S(406, __c12, 22)),
+          version: S.optional(__S(361, __c11, 9)),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProvenanceBuilder" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.optional(S.String),
+          finishedOn: S.optional(S.String),
+          startedOn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BuildMetadata" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          byproducts: S.optional(__S(406, __c12, 22)),
+          builder: S.optional(__S(407, __c12, 23)),
+          metadata: S.optional(__S(408, __c12, 24)),
+        }),
+      ).annotate({ identifier: "RunDetails" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          externalParameters: S.optional(__S(96, __c3, 0)),
+          internalParameters: S.optional(__S(96, __c3, 0)),
+          buildType: S.optional(S.String),
+          resolvedDependencies: S.optional(__S(406, __c12, 22)),
+        }),
+      ).annotate({ identifier: "BuildDefinition" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          runDetails: S.optional(__S(409, __c12, 25)),
+          buildDefinition: S.optional(__S(410, __c12, 26)),
+        }),
+      ).annotate({ identifier: "SlsaProvenanceV1" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          _type: S.optional(S.String),
+          predicate: S.optional(__S(411, __c12, 27)),
+          subject: S.optional(__S(377, __c11, 25)),
+          predicateType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InTotoSlsaProvenanceV1" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          checksum: S.optional(S.String),
+          names: S.optional(__S(128, __c4, 0)),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Artifact" });
+    case 30:
+      return S.Array(__S(413, __c12, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           revisionId: S.optional(S.String),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "GitSourceContext" });
-    case 14:
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          gerrit: S.optional(__S(457, __c14, 9)),
-          cloudRepo: S.optional(__S(460, __c14, 12)),
-          labels: S.optional(__S(362, __c11, 10)),
-          git: S.optional(__S(461, __c14, 13)),
+          name: S.optional(S.String),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AliasContext" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repoName: S.optional(S.String),
+          projectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProjectRepoId" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          projectRepoId: S.optional(__S(417, __c13, 1)),
+          uid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RepoId" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          revisionId: S.optional(S.String),
+          aliasContext: S.optional(__S(416, __c13, 0)),
+          repoId: S.optional(__S(418, __c13, 2)),
+        }),
+      ).annotate({ identifier: "CloudRepoSourceContext" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          revisionId: S.optional(S.String),
+          hostUri: S.optional(S.String),
+          aliasContext: S.optional(__S(416, __c13, 0)),
+          gerritProject: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GerritSourceContext" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          git: S.optional(__S(415, __c12, 31)),
+          cloudRepo: S.optional(__S(419, __c13, 3)),
+          gerrit: S.optional(__S(420, __c13, 4)),
+          labels: S.optional(__S(361, __c11, 9)),
         }),
       ).annotate({ identifier: "SourceContext" });
-    case 15:
-      return S.Array(__S(462, __c14, 14));
-    case 16:
+    case 6:
+      return S.Array(__S(421, __c13, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Hash" });
-    case 17:
-      return S.Array(__S(464, __c14, 16));
-    case 18:
+    case 8:
+      return S.Array(__S(423, __c13, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          fileHash: S.optional(__S(465, __c14, 17)),
+          fileHash: S.optional(__S(424, __c13, 8)),
         }),
       ).annotate({ identifier: "FileHashes" });
-    case 19:
-      return S.Record(S.String, __S(466, __c14, 18));
-    case 20:
+    case 10:
+      return S.Record(S.String, __S(425, __c13, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          context: S.optional(__S(462, __c14, 14)),
-          additionalContexts: S.optional(__S(463, __c14, 15)),
+          additionalContexts: S.optional(__S(422, __c13, 6)),
+          context: S.optional(__S(421, __c13, 5)),
           artifactStorageSourceUri: S.optional(S.String),
-          fileHashes: S.optional(__S(467, __c14, 19)),
+          fileHashes: S.optional(__S(426, __c13, 10)),
         }),
       ).annotate({ identifier: "Source" });
-    case 21:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          creator: S.optional(S.String),
-          builtArtifacts: S.optional(__S(453, __c14, 5)),
-          endTime: S.optional(S.String),
+          waitFor: S.optional(__S(128, __c4, 0)),
           id: S.optional(S.String),
-          triggerId: S.optional(S.String),
-          commands: S.optional(__S(455, __c14, 7)),
-          buildOptions: S.optional(__S(362, __c11, 10)),
+          env: S.optional(__S(128, __c4, 0)),
+          dir: S.optional(S.String),
+          args: S.optional(__S(128, __c4, 0)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Command" });
+    case 13:
+      return S.Array(__S(428, __c13, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
           logsUri: S.optional(S.String),
-          createTime: S.optional(S.String),
-          sourceProvenance: S.optional(__S(468, __c14, 20)),
-          startTime: S.optional(S.String),
-          builderVersion: S.optional(S.String),
+          buildOptions: S.optional(__S(361, __c11, 9)),
           projectId: S.optional(S.String),
+          builderVersion: S.optional(S.String),
+          creator: S.optional(S.String),
+          startTime: S.optional(S.String),
+          builtArtifacts: S.optional(__S(414, __c12, 30)),
+          id: S.optional(S.String),
+          sourceProvenance: S.optional(__S(427, __c13, 11)),
+          triggerId: S.optional(S.String),
+          commands: S.optional(__S(429, __c13, 13)),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "BuildProvenance" });
-    case 22:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          inTotoSlsaProvenanceV1: S.optional(__S(432, __c13, 16)),
-          intotoStatement: S.optional(__S(451, __c14, 3)),
+          intotoProvenance: S.optional(__S(370, __c11, 18)),
+          intotoStatement: S.optional(__S(378, __c11, 26)),
+          inTotoSlsaProvenanceV1: S.optional(__S(412, __c12, 28)),
+          provenance: S.optional(__S(430, __c13, 14)),
           provenanceBytes: S.optional(S.String),
-          provenance: S.optional(__S(469, __c14, 21)),
-          intotoProvenance: S.optional(__S(437, __c13, 21)),
         }),
       ).annotate({ identifier: "BuildOccurrence" });
-    case 23:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
-          updateTime: S.optional(S.String),
           message: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "SecretStatus" });
+    case 17:
+      return S.Array(__S(432, __c13, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          fileLocation: S.optional(__S(343, __c10, 23)),
+        }),
+      ).annotate({ identifier: "SecretLocation" });
+    case 19:
+      return S.Array(__S(434, __c13, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          statuses: S.optional(__S(433, __c13, 17)),
+          locations: S.optional(__S(435, __c13, 19)),
+          kind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecretOccurrence" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          cve: S.optional(__S(128, __c4, 0)),
+          cpeUri: S.optional(S.String),
+          classification: S.optional(S.String),
+          severity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpgradeDistribution" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          revision: S.optional(S.Number),
+          updateId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Identity" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          categoryId: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Category" });
     case 24:
-      return S.Array(__S(471, __c14, 23));
+      return S.Array(__S(439, __c13, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          fileLocation: S.optional(__S(377, __c11, 25)),
+          identity: S.optional(__S(438, __c13, 22)),
+          categories: S.optional(__S(440, __c13, 24)),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          lastPublishedTimestamp: S.optional(S.String),
+          kbArticleIds: S.optional(__S(128, __c4, 0)),
+          supportUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SecretLocation" });
+      ).annotate({ identifier: "WindowsUpdate" });
     case 26:
-      return S.Array(__S(473, __c14, 25));
+      return S.suspend(() =>
+        S.Struct({
+          distribution: S.optional(__S(437, __c13, 21)),
+          windowsUpdate: S.optional(__S(441, __c13, 25)),
+          package: S.optional(S.String),
+          parsedVersion: S.optional(__S(345, __c10, 25)),
+        }),
+      ).annotate({ identifier: "UpgradeOccurrence" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          statuses: S.optional(__S(472, __c14, 24)),
-          kind: S.optional(S.String),
-          locations: S.optional(__S(474, __c14, 26)),
+          platform: S.optional(S.String),
+          resourceUri: S.optional(__S(128, __c4, 0)),
+          address: S.optional(S.String),
+          deployTime: S.optional(S.String),
+          userEmail: S.optional(S.String),
+          config: S.optional(S.String),
+          undeployTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SecretOccurrence" });
+      ).annotate({ identifier: "DeploymentOccurrence" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          statement: S.optional(__S(451, __c14, 3)),
-          envelope: S.optional(__S(419, __c13, 3)),
-        }),
-      ).annotate({ identifier: "DSSEAttestationOccurrence" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          package: S.optional(__S(357, __c11, 5)),
-          remediation: S.optional(S.String),
-          image: S.optional(__S(361, __c11, 9)),
-          sbomReference: S.optional(__S(369, __c11, 17)),
-          vulnerability: S.optional(__S(391, __c12, 7)),
-          createTime: S.optional(S.String),
-          deployment: S.optional(__S(392, __c12, 8)),
-          kind: S.optional(S.String),
-          upgrade: S.optional(__S(398, __c12, 14)),
-          aiSkillAnalysis: S.optional(__S(408, __c12, 24)),
-          compliance: S.optional(__S(412, __c12, 28)),
-          name: S.optional(S.String),
-          resourceUri: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          compliance: S.optional(__S(324, __c10, 4)),
           advisoryPublishTime: S.optional(S.String),
-          discovery: S.optional(__S(418, __c13, 2)),
-          envelope: S.optional(__S(419, __c13, 3)),
-          attestation: S.optional(__S(424, __c13, 8)),
+          envelope: S.optional(__S(327, __c10, 7)),
           noteName: S.optional(S.String),
-          build: S.optional(__S(470, __c14, 22)),
-          secret: S.optional(__S(475, __c14, 27)),
-          dsseAttestation: S.optional(__S(476, __c14, 28)),
+          remediation: S.optional(S.String),
+          vulnerability: S.optional(__S(352, __c11, 0)),
+          attestation: S.optional(__S(357, __c11, 5)),
+          kind: S.optional(S.String),
+          dsseAttestation: S.optional(__S(379, __c11, 27)),
+          package: S.optional(__S(383, __c11, 31)),
+          sbomReference: S.optional(__S(386, __c12, 2)),
+          image: S.optional(__S(390, __c12, 6)),
+          aiSkillAnalysis: S.optional(__S(400, __c12, 16)),
+          discovery: S.optional(__S(404, __c12, 20)),
+          build: S.optional(__S(431, __c13, 15)),
+          secret: S.optional(__S(436, __c13, 20)),
+          createTime: S.optional(S.String),
+          upgrade: S.optional(__S(442, __c13, 26)),
+          name: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          deployment: S.optional(__S(443, __c13, 27)),
+          resourceUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Occurrence" });
+    case 29:
+      return S.Array(__S(444, __c13, 28));
     case 30:
-      return S.Array(__S(477, __c14, 29));
-    case 31:
       return S.suspend(() =>
         S.Struct({
-          occurrences: S.optional(__S(478, __c14, 30)),
           nextPageToken: S.optional(S.String),
+          occurrences: S.optional(__S(445, __c13, 29)),
         }),
       ).annotate({ identifier: "ListVulnerabilitiesResponseV1" });
   }

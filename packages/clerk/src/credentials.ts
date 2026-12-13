@@ -1,5 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Clerk credentials -- hand-written.
  *
@@ -9,6 +7,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * secret key as `Authorization: Bearer <secret>` and versions the API with
  * the `Clerk-API-Version` header.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

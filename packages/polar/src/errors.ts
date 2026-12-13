@@ -52,3 +52,17 @@ export class PolarParseError
  */
 export const PolarServiceErrors = API_ERRORS;
 export type PolarServiceError = InstanceType<(typeof PolarServiceErrors)[number]>;
+
+/** A webhook delivery whose `webhook-signature` doesn't match the payload, or is too old. */
+export class PolarWebhookSignatureError
+  extends /*@__PURE__*/ Schema.TaggedError<PolarWebhookSignatureError>()(
+    "PolarWebhookSignatureError",
+    { message: Schema.String },
+  ) {}
+
+/** A signed webhook delivery whose body isn't a JSON event. */
+export class PolarWebhookPayloadParseError
+  extends /*@__PURE__*/ Schema.TaggedError<PolarWebhookPayloadParseError>()(
+    "PolarWebhookPayloadParseError",
+    { message: Schema.String },
+  ) {}

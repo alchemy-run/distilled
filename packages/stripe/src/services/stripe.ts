@@ -37,7 +37,13 @@ export class EventDestinationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "not_found" } }],
-  ) {}
+  )
+{
+  declare readonly code: string;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The product cannot be deleted because it has one or more user-created prices (Stripe `invalid_request_error`, HTTP 400). */
 export class ProductHasPrices
@@ -49,7 +55,13 @@ export class ProductHasPrices
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "user-created prices" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The applicant's gross annual revenue for its preceding fiscal year. */
 export interface CreateAccountRequestBusinessProfileAnnualRevenue {
@@ -11066,7 +11078,7 @@ export interface LineItem {
   quantity: number | null;
   /** Non-negative decimal with at most 12 decimal places. The quantity of units for the line item. */
   quantity_decimal: string | null;
-  subscription: LineItemSubscription | null;
+  subscription?: LineItemSubscription | null | undefined;
   /** The subtotal of the line item, in cents (or local equivalent), before any discounts or taxes. */
   subtotal: number;
   /** The tax information of the line item. */
@@ -154893,7 +154905,7 @@ function __c985(j: number): any {
           pricing: S.NullOr(__S(31075, __c971, 3)),
           quantity: S.NullOr(S.Number),
           quantity_decimal: S.NullOr(S.String),
-          subscription: S.NullOr(S.Unknown),
+          subscription: S.optional(S.NullOr(S.Unknown)),
           subtotal: S.Number,
           taxes: S.NullOr(__S(28834, __c901, 2)),
         }),

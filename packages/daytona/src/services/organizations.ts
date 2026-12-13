@@ -35,7 +35,12 @@ export class CustomRegionsUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Cannot POST" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** This Daytona deployment does not serve the default-queue-timeout route (HTTP 404). */
 export class DefaultQueueTimeoutUnavailable
@@ -49,7 +54,12 @@ export class DefaultQueueTimeoutUnavailable
       },
     ).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Cannot PATCH" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization's default region is set once and cannot change (HTTP 409). */
 export class DefaultRegionAlreadySet
@@ -60,7 +70,12 @@ export class DefaultRegionAlreadySet
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already has a default region set" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The identity provider does not exist (HTTP 404). */
 export class IdentityProviderNotFound
@@ -71,7 +86,12 @@ export class IdentityProviderNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization invitation does not exist (HTTP 404). */
 export class OrganizationInvitationNotFound
@@ -85,7 +105,12 @@ export class OrganizationInvitationNotFound
       },
     ).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization member does not exist (HTTP 404). */
 export class OrganizationMemberNotFound
@@ -96,7 +121,12 @@ export class OrganizationMemberNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization does not exist (HTTP 404). */
 export class OrganizationNotFound
@@ -107,7 +137,12 @@ export class OrganizationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A organization role with that name already exists (HTTP 409). */
 export class OrganizationRoleAlreadyExists
@@ -118,7 +153,12 @@ export class OrganizationRoleAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization role does not exist (HTTP 404). */
 export class OrganizationRoleNotFound
@@ -129,7 +169,12 @@ export class OrganizationRoleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A region with that name already exists (HTTP 409). */
 export class RegionAlreadyExists
@@ -140,7 +185,12 @@ export class RegionAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The region does not exist (HTTP 404). */
 export class RegionNotFound
@@ -151,7 +201,12 @@ export class RegionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** SSO is not enabled for this organization; Daytona enables it on request (HTTP 403). */
 export class SsoNotEnabled
@@ -162,7 +217,12 @@ export class SsoNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "SSO is not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptOrganizationInvitationRequest {
   /** Invitation ID */

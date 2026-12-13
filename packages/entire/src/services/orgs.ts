@@ -39,7 +39,9 @@ export class OrgCreationLimitReached
     [{ status: 409, message: { includes: "organization creation limit reached" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The name is not a valid org name: lowercase letters, digits, `.` and `-` (HTTP 400). */
@@ -55,7 +57,9 @@ export class OrgNameInvalid
     [{ status: 400, message: { includes: "invalid org name" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorModel | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AcceptInvitationRequest {
@@ -145,6 +149,8 @@ export type CreatedOrgProvider = "github";
 export interface CreatedOrg {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** Whether an organization that enforces single sign-on still admits accounts by invitation. */
+  allow_external_invitations: boolean;
   capabilities: OrgCapabilities;
   /** Deprecated: read the X-Entire-Commit-Token response header instead. */
   commitToken?: string | undefined;
@@ -247,6 +253,8 @@ export type OrgProvider = "github";
 export interface Org {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** Whether an organization that enforces single sign-on still admits accounts by invitation. */
+  allow_external_invitations: boolean;
   capabilities: OrgCapabilities;
   createdAt: string;
   id: string;
@@ -287,6 +295,17 @@ export type OrgPersonGrantRole =
   | "mirror_source_admin";
 /** Origin at this resource level; inherited access is not included. */
 export type OrgPersonGrantSource = "membership" | "direct" | "team" | "github";
+export interface PersonGrantTeamCaps {
+  /** Whether the caller can view the team. */
+  can_view: boolean;
+  [key: string]: unknown;
+}
+export interface PersonGrantTeam {
+  capabilities: PersonGrantTeamCaps;
+  name: string;
+  team_id: string;
+  [key: string]: unknown;
+}
 export interface OrgPersonGrant {
   capabilities: OrgPersonGrantCapabilities;
   /** Organization ID, project ID, or logical repo-group ID (not a placement ID). */
@@ -296,6 +315,8 @@ export interface OrgPersonGrant {
   role: OrgPersonGrantRole;
   /** Origin at this resource level; inherited access is not included. */
   source: OrgPersonGrantSource;
+  /** The team that holds the grant. Present only when source is team. Each team that gives the same role on the same resource has its own grant. */
+  team?: PersonGrantTeam | undefined;
   [key: string]: unknown;
 }
 export type OrgPersonGrantsList = Array<OrgPersonGrant>;
@@ -320,6 +341,52 @@ export interface OrgPerson {
   provider?: string | undefined;
   /** The account's Entire username. Omitted until claimed. */
   username?: string | undefined;
+  [key: string]: unknown;
+}
+/** Only grants at this resource level. A bare value means an exact match. */
+export type GetOrgTeamAccessRequestResourceType = "project" | "repository";
+export interface GetOrgTeamAccessRequest {
+  orgId: string;
+  team_id: string;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the same resource type filter. */
+  cursor?: string | undefined;
+  /** Grants per page. */
+  per_page?: number | undefined;
+  /** Only grants at this resource level. A bare value means an exact match. */
+  resource_type?: GetOrgTeamAccessRequestResourceType | (string & {}) | undefined;
+}
+export type TeamAccessGrantCapabilitiesAllowedRolesItem = "admin" | "writer" | "reader";
+/** Roles the caller may request. An empty array means read-only. */
+export type TeamAccessGrantCapabilitiesAllowedRolesList =
+  Array<TeamAccessGrantCapabilitiesAllowedRolesItem>;
+export interface TeamAccessGrantCapabilities {
+  /** Roles the caller may request. An empty array means read-only. */
+  allowed_roles: TeamAccessGrantCapabilitiesAllowedRolesList;
+  /** ID used by the existing role mutation. Present only when roles are editable. */
+  target_id?: string | undefined;
+  [key: string]: unknown;
+}
+export type TeamGrantResourceType = "project" | "repository";
+export type TeamGrantRole = "reader" | "writer" | "admin" | "mirror_source_admin";
+export type TeamGrantSource = "direct";
+export interface TeamGrant {
+  capabilities: TeamAccessGrantCapabilities;
+  /** Project ID or logical repository group ID. */
+  resource_id: string;
+  resource_name: string;
+  resource_type: TeamGrantResourceType;
+  role: TeamGrantRole;
+  source: TeamGrantSource;
+  [key: string]: unknown;
+}
+export type TeamAccessGrantsOutputBodyItemsList = Array<TeamGrant>;
+export interface TeamAccessGrantsOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  items: TeamAccessGrantsOutputBodyItemsList;
+  /** Present only when more grants remain. */
+  next_cursor?: string | undefined;
+  total_count: number;
   [key: string]: unknown;
 }
 export interface GetTeamRequest {
@@ -416,6 +483,8 @@ export type ListOrgPeopleRequestRole =
   | "reader"
   | "writer"
   | "mirror_source_admin";
+/** Organization membership role of the person: owner, admin, or member. People without a membership never match; select them with membership=collaborator. Unlike role, weaker project and repository grants do not match. */
+export type ListOrgPeopleRequestMembershipRole = "owner" | "admin" | "member";
 export interface ListOrgPeopleRequest {
   orgId: string;
   /** Maximum entries to return; server may cap further. */
@@ -436,6 +505,10 @@ export interface ListOrgPeopleRequest {
   status?: ListOrgPeopleRequestStatus | (string & {}) | undefined;
   /** Exact recorded grant role, including organization membership and weaker independent grants. */
   role?: ListOrgPeopleRequestRole | (string & {}) | undefined;
+  /** Organization membership role of the person: owner, admin, or member. People without a membership never match; select them with membership=collaborator. Unlike role, weaker project and repository grants do not match. */
+  membership_role?: ListOrgPeopleRequestMembershipRole | (string & {}) | undefined;
+  /** With role=admin, also match mirror_source_admin, the admin role that GitHub gives on a repository. Ignored for any other role. */
+  include_source_admin?: boolean | undefined;
 }
 /** Outstanding (open and expired) invitations, only on the first page of an unfiltered request. They are never joined to an account. */
 export type ListOrgPeopleOutputBodyInvitationsList = Array<Invitation>;
@@ -488,10 +561,53 @@ export interface ListOrgsOutputBody {
   orgs: ListOrgsOutputBodyOrgsList;
   [key: string]: unknown;
 }
+/** Teams with a recorded grant at this level. A bare value means an exact match. */
+export type ListOrgTeamAccessRequestScope = "project" | "repository";
+export interface ListOrgTeamAccessRequest {
+  orgId: string;
+  /** Case-insensitive substring of the team ID or name. */
+  q?: string | undefined;
+  /** Teams with a recorded grant at this level. A bare value means an exact match. */
+  scope?: ListOrgTeamAccessRequestScope | (string & {}) | undefined;
+  /** Comma-separated sort keys, each key or key:asc or key:desc. Keys: name, access. Name sorts by team name. Access sorts by recorded grant levels. Team name and ID break ties. Name ascending by default. */
+  sort?: string | undefined;
+  /** Opaque cursor that continues the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Teams per page. */
+  per_page?: number | undefined;
+}
+export type OrgTeamAccessSummaryAccessScopesItem = "project" | "repository";
+/** Recorded grant levels. */
+export type OrgTeamAccessSummaryAccessScopesList = Array<OrgTeamAccessSummaryAccessScopesItem>;
+export interface OrgTeamAccessSummary {
+  /** Recorded grant levels. */
+  access_scopes: OrgTeamAccessSummaryAccessScopesList;
+  name: string;
+  team_id: string;
+  [key: string]: unknown;
+}
+export type ListOrgTeamAccessOutputBodyItemsList = Array<OrgTeamAccessSummary>;
+export interface ListOrgTeamAccessOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  items: ListOrgTeamAccessOutputBodyItemsList;
+  /** Present only when more teams remain. */
+  next_cursor?: string | undefined;
+  total_count: number;
+  [key: string]: unknown;
+}
+/** Organization membership status. */
+export type ListTeamMembersRequestStatus = "active" | "inactive" | "pending";
 export interface ListTeamMembersRequest {
   orgId: string;
   team_id: string;
-  /** Opaque cursor from a previous response's next_cursor. */
+  /** Case-insensitive substring of the public display name, the username, or the GitHub handle. */
+  q?: string | undefined;
+  /** Organization membership status. */
+  status?: ListTeamMembersRequestStatus | (string & {}) | undefined;
+  /** Comma-separated sort keys, each key or key:asc or key:desc, a bare key meaning asc. Keys: name, status, joined. name orders by public display name, else GitHub handle, ignoring case; members without either come last. status orders active, pending, inactive. joined orders by when the member joined the organization. Name, status, and joined break ties. joined ascending when omitted. A continuation may omit it, and a value that differs from the cursor's is rejected. */
+  sort?: string | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the sort and filters that issued it. */
   cursor?: string | undefined;
   /** Members per page. */
   per_page?: number | undefined;
@@ -519,11 +635,19 @@ export interface ListTeamMembersOutputBody {
   members: ListTeamMembersOutputBodyMembersList;
   /** Present only when more members remain. */
   next_cursor?: string | undefined;
+  /** Members matching the filters, independent of the cursor. */
+  total_count: number;
   [key: string]: unknown;
 }
 export interface ListTeamsRequest {
   orgId: string;
-  /** Opaque cursor from a previous response's next_cursor. */
+  /** Case-insensitive substring of the team name. */
+  q?: string | undefined;
+  /** true lists only directory-sync teams, false only the others. Omitted lists both. */
+  directory_managed?: boolean | undefined;
+  /** Comma-separated sort keys, each key or key:asc or key:desc, a bare key meaning asc. Keys: name, ignoring case. Team ID breaks ties. Name ascending when omitted. A continuation may omit it, and a value that differs from the cursor's is rejected. */
+  sort?: string | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the sort and filters that issued it. */
   cursor?: string | undefined;
   /** Teams per page. */
   per_page?: number | undefined;
@@ -535,6 +659,8 @@ export interface ListTeamsOutputBody {
   /** Present only when more teams remain. */
   next_cursor?: string | undefined;
   teams: ListTeamsOutputBodyTeamsList;
+  /** Teams matching the filters that the caller can view, independent of the cursor. */
+  total_count: number;
   [key: string]: unknown;
 }
 export interface PreviewInvitationRequest {
@@ -583,6 +709,12 @@ export interface RevokeOrgInvitationRequest {
   id: string;
 }
 export interface RevokeOrgInvitationResponse {}
+export interface UpdateOrgRequest {
+  orgId: string;
+  /** Whether an organization that enforces single sign-on still admits accounts by invitation. Omitted or null keeps the value. */
+  allow_external_invitations?: boolean | undefined;
+}
+export interface UpdateOrgResponse {}
 /** Replacement organization role. */
 export type UpdateOrgMemberRoleRequestRole = "owner" | "admin" | "member";
 export interface UpdateOrgMemberRoleRequest {
@@ -633,8 +765,8 @@ export const acceptInvitation: API.OperationMethod<
   AcceptInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<AcceptInvitationRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<AcceptInvitationResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<AcceptInvitationRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<AcceptInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -644,15 +776,15 @@ export const acceptInvitation: API.OperationMethod<
 }));
 
 export type AddOrgMemberError = EntireOpError;
-/** Add a member to an organization, or invite the account The add is direct, and answers 201, when no invitation is needed. On /api/v1 no add to an organization is direct. Any other account is outside this organization and joins only by an invitation that it accepts. Set allow_invitation to create that invitation: the add then answers 202 with invitation_id and expires_at, and the account holds no access until it accepts. Without allow_invitation, that add answers 409 with type https://entire.com/errors/invitation/required and writes nothing. The add checks allow_invitation before the refusals that apply only to an invitation. A retry with allow_invitation therefore invites the account unless this organization refuses invitations; the sentences below name those refusals. 201 never carries an invitation. A repeat add reuses an open invitation for the same role and sends no second mail; another role answers 409 with type https://entire.com/errors/invitation/role-mismatch until the invitation is revoked. An organization that enforces single sign-on admits no account by invitation: an add that would invite into it answers 403 with type https://entire.com/errors/invitation/sso-required, and the account joins by signing in through that single sign-on. Invitation mail to one account is limited: 429 carries Retry-After. The invitation is created on the organization's home core: another core answers 421. */
+/** Add a member to an organization, or invite the account The add is direct, and answers 201, when no invitation is needed. On /api/v1 no add to an organization is direct. Any other account is outside this organization and joins only by an invitation that it accepts. Set allow_invitation to create that invitation: the add then answers 202 with invitation_id and expires_at, and the account holds no access until it accepts. Without allow_invitation, that add answers 409 with type https://entire.com/errors/invitation/required and writes nothing. The add checks allow_invitation before the refusals that apply only to an invitation. A retry with allow_invitation therefore invites the account unless this organization refuses invitations; the sentences below name those refusals. 201 never carries an invitation. A repeat add reuses an open invitation for the same role and sends no second mail; another role answers 409 with type https://entire.com/errors/invitation/role-mismatch until the invitation is revoked. An organization that enforces single sign-on admits no account by invitation unless its allow_external_invitations setting is true: an add that would invite into it answers 403 with type https://entire.com/errors/invitation/sso-required, and the account joins by signing in through that single sign-on. Invitation mail to one account is limited: 429 carries Retry-After. The invitation is created on the organization's home core: another core answers 421. */
 export const addOrgMember: API.OperationMethod<
   AddOrgMemberRequest,
   Membership,
   AddOrgMemberError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<AddOrgMemberRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<Membership>,
+  input: __S(216, __c27, 0) as any as S.Schema<AddOrgMemberRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<Membership>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -669,8 +801,8 @@ export const addTeamMember: API.OperationMethod<
   AddTeamMemberError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<AddTeamMemberRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<AddTeamMemberResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<AddTeamMemberRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<AddTeamMemberResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -687,8 +819,8 @@ export const createOrg: API.OperationMethod<
   CreateOrgError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<CreateOrgRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<CreatedOrg>,
+  input: __S(240, __c30, 0) as any as S.Schema<CreateOrgRequest>,
+  output: __S(241, __c30, 1) as any as S.Schema<CreatedOrg>,
   errors: [OrgCreationLimitReached, OrgNameInvalid],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -705,8 +837,8 @@ export const createOrgInvitation: API.OperationMethod<
   CreateOrgInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<CreateOrgInvitationRequest>,
-  output: __S(235, __c29, 3) as any as S.Schema<Invitation>,
+  input: __S(256, __c32, 0) as any as S.Schema<CreateOrgInvitationRequest>,
+  output: __S(267, __c33, 3) as any as S.Schema<Invitation>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -723,8 +855,8 @@ export const createTeam: API.OperationMethod<
   CreateTeamError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<CreateTeamRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<Team>,
+  input: __S(272, __c34, 0) as any as S.Schema<CreateTeamRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<Team>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -741,8 +873,8 @@ export const declineInvitation: API.OperationMethod<
   DeclineInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DeclineInvitationRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<DeclineInvitationResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<DeclineInvitationRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeclineInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -759,8 +891,8 @@ export const deleteOrg: API.OperationMethod<
   DeleteOrgError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<DeleteOrgRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<DeleteOrgResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<DeleteOrgRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteOrgResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -778,7 +910,7 @@ export const deleteTeam: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<DeleteTeamRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<DeleteTeamResponse>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteTeamResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -810,7 +942,7 @@ export const getOrgPersonAccess: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetOrgPersonAccessRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<OrgPerson>,
+  output: __S(38, __c4, 6) as any as S.Schema<OrgPerson>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -819,12 +951,40 @@ export const getOrgPersonAccess: API.OperationMethod<
   span: "GetOrgPersonAccess",
 }));
 
+export type GetOrgTeamAccessError = EntireOpError;
+/** Get a team's organization grants Requires organization management permission. Returns the team's direct grants on projects and repositories in the organization, with caller-specific editing capabilities. A team outside the organization returns 404. */
+export const getOrgTeamAccess: API.PaginatedOperationMethod<
+  GetOrgTeamAccessRequest,
+  TeamAccessGrantsOutputBody,
+  GetOrgTeamAccessError,
+  EntireOpContext,
+  TeamGrant
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(56, __c7, 0) as any as S.Schema<GetOrgTeamAccessRequest>,
+    output: __S(60, __c7, 4) as any as S.Schema<TeamAccessGrantsOutputBody>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCoreProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetOrgTeamAccess",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "items",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type GetTeamError = EntireOpError;
 /** Get a team Requires team view permission, or organization view permission. A team of another organization answers 404. */
 export const getTeam: API.OperationMethod<GetTeamRequest, Team, GetTeamError, EntireOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(48, __c6, 0) as any as S.Schema<GetTeamRequest>,
-    output: __S(248, __c31, 0) as any as S.Schema<Team>,
+    input: __S(64, __c8, 0) as any as S.Schema<GetTeamRequest>,
+    output: __S(280, __c35, 0) as any as S.Schema<Team>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -843,8 +1003,8 @@ export const listOrgInvitations: API.PaginatedOperationMethod<
   Invitation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListOrgInvitationsRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<ListOrgInvitationsOutputBody>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListOrgInvitationsRequest>,
+    output: __S(73, __c9, 1) as any as S.Schema<ListOrgInvitationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -871,8 +1031,8 @@ export const listOrgMembers: API.PaginatedOperationMethod<
   OrgMemberListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListOrgMembersRequest>,
-    output: __S(75, __c9, 3) as any as S.Schema<ListOrgMembersOutputBody>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListOrgMembersRequest>,
+    output: __S(91, __c11, 3) as any as S.Schema<ListOrgMembersOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -899,8 +1059,8 @@ export const listOrgPeople: API.PaginatedOperationMethod<
   OrgPersonSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<ListOrgPeopleRequest>,
-    output: __S(83, __c10, 3) as any as S.Schema<ListOrgPeopleOutputBody>,
+    input: __S(96, __c12, 0) as any as S.Schema<ListOrgPeopleRequest>,
+    output: __S(99, __c12, 3) as any as S.Schema<ListOrgPeopleOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -927,8 +1087,8 @@ export const listOrgs: API.PaginatedOperationMethod<
   Org
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(88, __c11, 0) as any as S.Schema<ListOrgsRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<ListOrgsOutputBody>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListOrgsRequest>,
+    output: __S(106, __c13, 2) as any as S.Schema<ListOrgsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -945,8 +1105,36 @@ export const listOrgs: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListOrgTeamAccessError = EntireOpError;
+/** List team access in an organization Requires organization management permission and serves only from the organization's home core. Returns every team, including teams with no grants. Access scopes list recorded grants on projects and repositories. Filters and total_count apply before cursor pagination. */
+export const listOrgTeamAccess: API.PaginatedOperationMethod<
+  ListOrgTeamAccessRequest,
+  ListOrgTeamAccessOutputBody,
+  ListOrgTeamAccessError,
+  EntireOpContext,
+  OrgTeamAccessSummary
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(112, __c14, 0) as any as S.Schema<ListOrgTeamAccessRequest>,
+    output: __S(115, __c14, 3) as any as S.Schema<ListOrgTeamAccessOutputBody>,
+    errors: [],
+    serviceErrors: EntireServiceErrors,
+    protocol: EntireCoreProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListOrgTeamAccess",
+    pagination: {
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "items",
+      pageSize: "per_page",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type ListTeamMembersError = EntireOpError;
-/** List members of a team Requires team view permission, or organization view permission. Returns members with their global public profile. Each member carries the status of its organization membership: a pending or inactive member stays listed and can be removed. */
+/** List members of a team Requires team view permission, or organization view permission. Returns members with their global public profile, in the order they joined the organization unless sort says otherwise. Each member carries the status of its organization membership: a pending or inactive member stays listed and can be removed. */
 export const listTeamMembers: API.PaginatedOperationMethod<
   ListTeamMembersRequest,
   ListTeamMembersOutputBody,
@@ -955,8 +1143,8 @@ export const listTeamMembers: API.PaginatedOperationMethod<
   TeamMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListTeamMembersRequest>,
-    output: __S(99, __c12, 3) as any as S.Schema<ListTeamMembersOutputBody>,
+    input: __S(136, __c17, 0) as any as S.Schema<ListTeamMembersRequest>,
+    output: __S(139, __c17, 3) as any as S.Schema<ListTeamMembersOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -974,7 +1162,7 @@ export const listTeamMembers: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListTeamsError = EntireOpError;
-/** List teams of an organization Returns teams in name order, directory-sync teams included. A caller with organization view permission sees every team. Any other caller sees the teams it belongs to and receives 403 when there are none. */
+/** List teams of an organization Returns teams, directory-sync teams included. A caller with organization view permission sees every team. Any other caller sees the teams it belongs to and receives 403 when there are none. */
 export const listTeams: API.PaginatedOperationMethod<
   ListTeamsRequest,
   ListTeamsOutputBody,
@@ -983,8 +1171,8 @@ export const listTeams: API.PaginatedOperationMethod<
   Team
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c13, 0) as any as S.Schema<ListTeamsRequest>,
-    output: __S(106, __c13, 2) as any as S.Schema<ListTeamsOutputBody>,
+    input: __S(144, __c18, 0) as any as S.Schema<ListTeamsRequest>,
+    output: __S(146, __c18, 2) as any as S.Schema<ListTeamsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1009,8 +1197,8 @@ export const previewInvitation: API.OperationMethod<
   PreviewInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<PreviewInvitationRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<PreviewInvitationResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<PreviewInvitationRequest>,
+  output: __S(153, __c19, 1) as any as S.Schema<PreviewInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1027,8 +1215,8 @@ export const removeOrgMember: API.OperationMethod<
   RemoveOrgMemberError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<RemoveOrgMemberRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<RemoveOrgMemberResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<RemoveOrgMemberRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<RemoveOrgMemberResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1045,8 +1233,8 @@ export const removeOrgMemberByMembershipID: API.OperationMethod<
   RemoveOrgMemberByMembershipIDError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<RemoveOrgMemberByMembershipIDRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<RemoveOrgMemberByMembershipIDResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<RemoveOrgMemberByMembershipIDRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<RemoveOrgMemberByMembershipIDResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1063,8 +1251,8 @@ export const removeTeamMember: API.OperationMethod<
   RemoveTeamMemberError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<RemoveTeamMemberRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<RemoveTeamMemberResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<RemoveTeamMemberRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<RemoveTeamMemberResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1081,14 +1269,32 @@ export const revokeOrgInvitation: API.OperationMethod<
   RevokeOrgInvitationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<RevokeOrgInvitationRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<RevokeOrgInvitationResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<RevokeOrgInvitationRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<RevokeOrgInvitationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeOrgInvitation",
+}));
+
+export type UpdateOrgError = EntireOpError;
+/** Update an organization's settings An organization that enforces single sign-on refuses every invitation unless allow_external_invitations is true. The setting has no effect on an organization without single sign-on. The caller must manage the organization. */
+export const updateOrg: API.OperationMethod<
+  UpdateOrgRequest,
+  UpdateOrgResponse,
+  UpdateOrgError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c24, 0) as any as S.Schema<UpdateOrgRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<UpdateOrgResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCoreProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateOrg",
 }));
 
 export type UpdateOrgMemberRoleError = EntireOpError;
@@ -1099,8 +1305,8 @@ export const updateOrgMemberRole: API.OperationMethod<
   UpdateOrgMemberRoleError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<UpdateOrgMemberRoleRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<Membership>,
+  input: __S(200, __c25, 0) as any as S.Schema<UpdateOrgMemberRoleRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<Membership>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1117,8 +1323,8 @@ export const updateTeam: API.OperationMethod<
   UpdateTeamError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<UpdateTeamRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<Team>,
+  input: __S(208, __c26, 0) as any as S.Schema<UpdateTeamRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<Team>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1190,7 +1396,8 @@ function __c3(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            capabilities: __S(216, __c27, 0),
+            allow_external_invitations: S.Boolean,
+            capabilities: __S(248, __c31, 0),
             createdAt: S.String,
             id: S.String,
             name: S.String,
@@ -1232,19 +1439,40 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            can_view: S.Boolean,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PersonGrantTeamCaps" });
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            capabilities: __S(34, __c4, 2),
+            name: S.String,
+            team_id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PersonGrantTeam" });
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
             capabilities: __S(33, __c4, 1),
             resourceId: S.String,
             resourceName: S.String,
             resourceType: S.String,
             role: S.String,
             source: S.String,
+            team: S.optional(__S(35, __c4, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "OrgPersonGrant" });
-    case 3:
-      return S.Array(__S(34, __c4, 2));
-    case 4:
+    case 5:
+      return S.Array(__S(36, __c4, 4));
+    case 6:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -1252,9 +1480,9 @@ function __c4(j: number): any {
             accountId: S.String,
             avatarUrl: S.optional(S.String),
             displayName: S.optional(S.String),
-            grants: __S(35, __c4, 3),
+            grants: __S(37, __c4, 5),
             handle: S.optional(S.String),
-            membership: __S(41, __c5, 1),
+            membership: __S(48, __c6, 0),
             provider: S.optional(S.String),
             username: S.optional(S.String),
           }),
@@ -1267,7 +1495,11 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-    case 1:
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -1282,7 +1514,61 @@ function __c5(j: number): any {
       ).annotate({ identifier: "OrgPersonMembership" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          orgId: S.String.pipe(T.Label()),
+          team_id: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          resource_type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/v1/orgs/{orgId}/teams/{team_id}/access", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetOrgTeamAccessRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            allowed_roles: __S(40, __c5, 0),
+            target_id: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TeamAccessGrantCapabilities" });
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            capabilities: __S(57, __c7, 1),
+            resource_id: S.String,
+            resource_name: S.String,
+            resource_type: S.String,
+            role: S.String,
+            source: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TeamGrant" });
+    case 3:
+      return S.Array(__S(58, __c7, 2));
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            items: __S(59, __c7, 3),
+            next_cursor: S.optional(S.String),
+            total_count: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TeamAccessGrantsOutputBody" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1293,7 +1579,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetTeamRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1309,7 +1595,7 @@ function __c7(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            invitations: __S(64, __c8, 0),
+            invitations: __S(80, __c10, 0),
             nextPageToken: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1317,13 +1603,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListOrgInvitationsOutputBody" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(235, __c29, 3));
+      return S.Array(__S(267, __c33, 3));
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1356,13 +1642,13 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "OrgMemberListItem" });
     case 2:
-      return S.Array(__S(73, __c9, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            members: __S(74, __c9, 2),
+            members: __S(90, __c11, 2),
             nextPageToken: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1370,7 +1656,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListOrgMembersOutputBody" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1385,6 +1671,8 @@ function __c10(j: number): any {
           membership: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           role: S.optional(S.String.pipe(T.Query())),
+          membership_role: S.optional(S.String.pipe(T.Query())),
+          include_source_admin: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/orgs/{orgId}/people", code: 200 })),
       ).annotate({ identifier: "ListOrgPeopleRequest" });
     case 1:
@@ -1396,7 +1684,7 @@ function __c10(j: number): any {
             avatarUrl: S.optional(S.String),
             displayName: S.optional(S.String),
             handle: S.optional(S.String),
-            membership: __S(41, __c5, 1),
+            membership: __S(48, __c6, 0),
             provider: S.optional(S.String),
             username: S.optional(S.String),
           }),
@@ -1404,14 +1692,14 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "OrgPersonSummary" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(97, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            invitations: S.optional(__S(64, __c8, 0)),
-            items: __S(82, __c10, 2),
+            invitations: S.optional(__S(80, __c10, 0)),
+            items: __S(98, __c12, 2),
             nextPageToken: S.optional(S.String),
             totalCount: S.Number,
           }),
@@ -1420,7 +1708,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ListOrgPeopleOutputBody" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1441,82 +1729,54 @@ function __c11(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             nextPageToken: S.optional(S.String),
             org: S.optional(__S(24, __c3, 0)),
-            orgs: __S(89, __c11, 1),
+            orgs: __S(105, __c13, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListOrgsOutputBody" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           orgId: S.String.pipe(T.Label()),
-          team_id: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
+          scope: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/v1/orgs/{orgId}/teams/{team_id}/members", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListTeamMembersRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/orgs/{orgId}/team-access", code: 200 })),
+      ).annotate({ identifier: "ListOrgTeamAccessRequest" });
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            account_id: S.String,
-            avatar_url: S.optional(S.String),
-            display_name: S.optional(S.String),
-            handle: S.optional(S.String),
-            provider: S.optional(S.String),
-            status: S.String,
-            username: S.optional(S.String),
+            access_scopes: __S(40, __c5, 0),
+            name: S.String,
+            team_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
-      ).annotate({ identifier: "TeamMember" });
+      ).annotate({ identifier: "OrgTeamAccessSummary" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            members: __S(98, __c12, 2),
+            items: __S(114, __c14, 2),
             next_cursor: S.optional(S.String),
+            total_count: S.Number,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
-      ).annotate({ identifier: "ListTeamMembersOutputBody" });
+      ).annotate({ identifier: "ListOrgTeamAccessOutputBody" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          orgId: S.String.pipe(T.Label()),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/orgs/{orgId}/teams", code: 200 })),
-      ).annotate({ identifier: "ListTeamsRequest" });
-    case 1:
-      return S.Array(__S(248, __c31, 0));
-    case 2:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            next_cursor: S.optional(S.String),
-            teams: __S(105, __c13, 1),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ListTeamsOutputBody" });
-  }
-}
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1538,12 +1798,12 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          membership: S.optional(__S(120, __c15, 0)),
+          membership: S.optional(__S(128, __c16, 0)),
           orgId: S.String,
           orgName: S.String,
           projectId: S.optional(S.String),
           projectName: S.optional(S.String),
-          reference: S.optional(__S(113, __c14, 1)),
+          reference: S.optional(__S(121, __c15, 1)),
           repoId: S.optional(S.String),
           repoName: S.optional(S.String),
           role: S.String,
@@ -1552,7 +1812,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "AcceptInvitationResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1575,7 +1835,83 @@ function __c15(j: number): any {
       ).annotate({ identifier: "Membership" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          orgId: S.String.pipe(T.Label()),
+          team_id: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/v1/orgs/{orgId}/teams/{team_id}/members", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListTeamMembersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            account_id: S.String,
+            avatar_url: S.optional(S.String),
+            display_name: S.optional(S.String),
+            handle: S.optional(S.String),
+            provider: S.optional(S.String),
+            status: S.String,
+            username: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "TeamMember" });
+    case 2:
+      return S.Array(__S(137, __c17, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            members: __S(138, __c17, 2),
+            next_cursor: S.optional(S.String),
+            total_count: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListTeamMembersOutputBody" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          orgId: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
+          directory_managed: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/orgs/{orgId}/teams", code: 200 })),
+      ).annotate({ identifier: "ListTeamsRequest" });
+    case 1:
+      return S.Array(__S(280, __c35, 0));
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            next_cursor: S.optional(S.String),
+            teams: __S(145, __c18, 1),
+            total_count: S.Number,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ListTeamsOutputBody" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1603,7 +1939,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "PreviewInvitationResponse" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1621,7 +1957,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "RemoveOrgMemberRequest" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1638,7 +1974,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "RemoveOrgMemberByMembershipIDRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1656,7 +1992,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "RemoveTeamMemberRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1669,7 +2005,18 @@ function __c20(j: number): any {
       ).annotate({ identifier: "RevokeOrgInvitationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          orgId: S.String.pipe(T.Label()),
+          allow_external_invitations: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "PATCH", uri: "/api/v1/orgs/{orgId}", code: 200 })),
+      ).annotate({ identifier: "UpdateOrgRequest" });
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1687,7 +2034,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UpdateOrgMemberRoleRequest" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1701,7 +2048,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "UpdateTeamRequest" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1715,7 +2062,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "AddOrgMemberRequest" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1733,13 +2080,13 @@ function __c24(j: number): any {
       ).annotate({ identifier: "AddTeamMemberRequest" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "AddTeamMemberResponse" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1753,7 +2100,8 @@ function __c26(j: number): any {
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            capabilities: __S(216, __c27, 0),
+            allow_external_invitations: S.Boolean,
+            capabilities: __S(248, __c31, 0),
             commitToken: S.optional(S.String),
             createdAt: S.String,
             id: S.String,
@@ -1767,7 +2115,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreatedOrg" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1786,7 +2134,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "OrgCapabilities" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1798,7 +2146,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateOrgInvitationRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1812,14 +2160,14 @@ function __c29(j: number): any {
         ),
       ).annotate({ identifier: "AccountProfileHandle" });
     case 1:
-      return S.Array(__S(232, __c29, 0));
+      return S.Array(__S(264, __c33, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             avatarUrl: S.optional(S.String),
             displayName: S.optional(S.String),
-            handles: __S(233, __c29, 1),
+            handles: __S(265, __c33, 1),
             username: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1832,16 +2180,16 @@ function __c29(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             acceptedAt: S.optional(S.String),
             acceptedBy: S.optional(S.String),
-            acceptedByIdentity: S.optional(__S(234, __c29, 2)),
+            acceptedByIdentity: S.optional(__S(266, __c33, 2)),
             createdAt: S.String,
             declinedAt: S.optional(S.String),
             email: S.optional(S.String),
             expiresAt: S.String,
             id: S.String,
             invitedBy: S.String,
-            invitedByIdentity: S.optional(__S(234, __c29, 2)),
+            invitedByIdentity: S.optional(__S(266, __c33, 2)),
             inviteeAccountId: S.optional(S.String),
-            inviteeIdentity: S.optional(__S(234, __c29, 2)),
+            inviteeIdentity: S.optional(__S(266, __c33, 2)),
             revokedAt: S.optional(S.String),
             role: S.String,
             status: S.String,
@@ -1851,7 +2199,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "Invitation" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1862,7 +2210,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "CreateTeamRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1881,7 +2229,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "Team" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1891,7 +2239,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeclineInvitationRequest" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

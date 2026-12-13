@@ -1,0 +1,25 @@
+{
+  "description": "Type putDomain's 409 for a hostname that already has DNS records Workers doesn't manage (A, AAAA, CNAME). Live response from PUT /accounts/{account_id}/workers/domains: {\"code\": 100117, \"message\": \"Hostname '<hostname>' already has externally managed DNS records (A, CNAME, etc). Delete them first or try a different hostname.\"}.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#HostnameHasExternalDnsRecords",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": { "target": "smithy.api#Integer" },
+          "message": { "target": "smithy.api#String" }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [{ "code": 100117 }]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#PutDomain/errors/-",
+      "value": { "target": "com.cloudflare.workers#HostnameHasExternalDnsRecords" }
+    }
+  ]
+}

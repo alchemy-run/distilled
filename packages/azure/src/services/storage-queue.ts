@@ -42,7 +42,13 @@ export class MessageNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "MessageNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the pop receipt does not match the message's current one. Code `PopReceiptMismatch`. */
 export class PopReceiptMismatch
@@ -54,7 +60,13 @@ export class PopReceiptMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ headers: { "x-ms-error-code": "PopReceiptMismatch" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: a queue with other metadata already exists. Code `QueueAlreadyExists`. */
 export class QueueAlreadyExists
@@ -66,7 +78,13 @@ export class QueueAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "QueueAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the request carries no valid credential (missing, malformed or expired token, bad SAS signature). Codes `AuthenticationFailed`, `NoAuthenticationInformation`, `InvalidAuthenticationInfo`. / */
 export class StorageAuthenticationFailed
@@ -82,7 +100,13 @@ export class StorageAuthenticationFailed
       { headers: { "x-ms-error-code": "NoAuthenticationInformation" } },
       { headers: { "x-ms-error-code": "InvalidAuthenticationInfo" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the account refuses the request regardless of role (network rules, disabled shared-key or SAS access). Codes `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted`. / */
 export class StorageAuthorizationFailure
@@ -97,7 +121,13 @@ export class StorageAuthorizationFailure
       { headers: { "x-ms-error-code": "AuthorizationFailure" } },
       { headers: { "x-ms-error-code": "KeyBasedAuthenticationNotPermitted" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the container, queue, share or filesystem is still being deleted, so a create with the same name fails; retry after a delay. Codes `ContainerBeingDeleted`, `QueueBeingDeleted`, `ShareBeingDeleted`, `FilesystemBeingDeleted`. / */
 export class StorageBeingDeleted
@@ -114,7 +144,13 @@ export class StorageBeingDeleted
       { headers: { "x-ms-error-code": "ShareBeingDeleted" } },
       { headers: { "x-ms-error-code": "FilesystemBeingDeleted" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage (File): the directory or file already exists. Code `ResourceAlreadyExists`. */
 export class StorageResourceAlreadyExists
@@ -126,7 +162,13 @@ export class StorageResourceAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "ResourceAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface ClearMessageRequest {
   /** The URL of the service account, queue or message that is the target of the desired operation. */

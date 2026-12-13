@@ -7,6 +7,7 @@
  * reflects the current list. `data/alchemy-providers.json` is the fallback
  * when the network is unavailable (and a record of the last known answer).
  */
+
 import { readFile } from "node:fs/promises";
 
 const ALCHEMY_PACKAGE_JSON =

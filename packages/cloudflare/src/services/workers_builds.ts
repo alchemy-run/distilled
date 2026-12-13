@@ -39,7 +39,13 @@ export class RepositoryConfigNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, code: 12000 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CancelBuildRequest {
   /** Account identifier. */
@@ -2180,7 +2186,7 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "GetBuildsLogRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
+      return S.Union([S.String, S.Number]);
     case 2:
       return S.Array(__S(89, __c11, 1));
     case 3:

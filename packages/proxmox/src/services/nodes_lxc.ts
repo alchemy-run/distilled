@@ -42,7 +42,13 @@ export class GuestNotFound
         },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface DeleteNodesByNodeLxcByVmidRequest {
   "destroy-unreferenced-disks"?: boolean | 0 | 1 | undefined;

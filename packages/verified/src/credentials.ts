@@ -19,6 +19,7 @@
  * and no call fails for it (`AGENTS.md` rule 18). A login that fails at run
  * time fails the call with {@link TokenRequestFailed}.
  */
+
 import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
@@ -68,13 +69,13 @@ export class Credentials
 export const invalidNamespace = (namespace: string): string | undefined =>
   /^\/[^\s/][^\s]*$/.test(namespace)
     ? undefined
-    : `Verified namespace must be a path such as /companies/<id>, got ${JSON.stringify(namespace)}`;
+    : `Verified namespace must be a path such as /companies/<id>, got ${JSON.stringify(String(namespace))}`;
 
 const invalidBaseUrl = (baseUrl: string): string | undefined => {
   const url = URL.parse(baseUrl);
   return url !== null && (url.protocol === "https:" || url.protocol === "http:")
     ? undefined
-    : `Verified base URL must be an http(s) URL, got ${JSON.stringify(baseUrl)}`;
+    : `Verified base URL must be an http(s) URL, got ${JSON.stringify(String(baseUrl))}`;
 };
 
 /**
@@ -255,7 +256,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
         const withoutIpLock = Option.getOrUndefined(env.withoutIpLock);
         if (withoutIpLock !== undefined && !/^(1|true|0|false|)$/i.test(withoutIpLock)) {
           return yield* new ConfigError({
-            message: `VERIFIED_WITHOUT_IP_LOCK must be 1, true, 0 or false, got ${JSON.stringify(withoutIpLock)}`,
+            message: `VERIFIED_WITHOUT_IP_LOCK must be 1, true, 0 or false, got ${JSON.stringify(String(withoutIpLock))}`,
           });
         }
         return yield* makePasswordCredentials({

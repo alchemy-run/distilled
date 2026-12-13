@@ -1,0 +1,44 @@
+{
+  "description": "Type `parent` on the create and update requests for pull request and commit comments as `{ id }`. The spec points it at `comment`, which extends `object` and so requires `type`, but Bitbucket refuses a body whose parent has a `type`: `400 parent.type: extra keys not allowed` (issue #2618, live call on 2026-12-09). The spec's own description of creating a commit comment replies with `\"parent\": {\"id\": 5728901}`. Responses keep `parent` as the full `Comment`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/org.bitbucket#CommentParent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The ID of the comment this comment replies to.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The comment that a new comment replies to. Bitbucket accepts only its `id`."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/org.bitbucket#PostRepositoriesWorkspaceRepoSlugPullrequestsPullRequestIdCommentsRequest/members/parent/target",
+      "value": "org.bitbucket#CommentParent"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/org.bitbucket#PutRepositoriesWorkspaceRepoSlugPullrequestsPullRequestIdCommentsCommentIdRequest/members/parent/target",
+      "value": "org.bitbucket#CommentParent"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/org.bitbucket#PostRepositoriesWorkspaceRepoSlugCommitCommitCommentsRequest/members/parent/target",
+      "value": "org.bitbucket#CommentParent"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/org.bitbucket#PutRepositoriesWorkspaceRepoSlugCommitCommitCommentsCommentIdRequest/members/parent/target",
+      "value": "org.bitbucket#CommentParent"
+    }
+  ]
+}

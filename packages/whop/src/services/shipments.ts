@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,14 +96,25 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface CreateShipmentRequestLineItemsItem {
+  /** The payment line item to ship, prefixed `li_`. */
+  line_item_id: string;
+  /** How many units of the line to ship. Defaults to the line's units that are not yet in a shipment or refunded. */
+  quantity?: number | null | undefined;
+}
+/** The payment lines this box carries. The payments come from these lines. */
+export type CreateShipmentRequestLineItemsList = Array<CreateShipmentRequestLineItemsItem>;
 export interface CreateShipmentRequest {
   /** The unique identifier of the account, prefixed `biz_`. */
   account_id?: string | undefined;
-  /** The payment to attach the shipment to, prefixed `pay_`. */
-  payment_id: string;
+  /** The payment lines this box carries. The payments come from these lines. */
+  line_items: CreateShipmentRequestLineItemsList;
   /** The carrier-assigned tracking number. */
   tracking_number: string;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
@@ -123,6 +143,24 @@ export interface ShipmentCheckpoint {
   timestamp: string | null;
 }
 export type ShipmentCheckpointsList = Array<ShipmentCheckpoint>;
+export interface ShipmentLineItem {
+  /** Shipment line item ID, prefixed `li_`. */
+  id: string;
+  /** The item's name as shown at checkout. */
+  label: string | null;
+  /** The product the variant belongs to, prefixed `prod_`. Null for a variant with no product. */
+  product_id: string | null;
+  /** The product's current title, or `null` when the item has no product. */
+  product_title: string | null;
+  /** How many units of the line this parcel carries. */
+  quantity: number;
+  /** The variant this parcel carries, prefixed `plan_`. It names the line of the shipment's payment that this parcel fulfills. Null when the variant has since been deleted. */
+  variant_id: string | null;
+  /** The variant's current title, or `null` when the variant has been deleted or has no title. */
+  variant_title: string | null;
+}
+export type ShipmentLineItemsList = Array<ShipmentLineItem>;
+export type ShipmentPaymentIdsList = Array<string>;
 export interface ShipmentProduct {
   /** Product ID, prefixed `prod_`. */
   id: string;
@@ -153,8 +191,10 @@ export interface Shipment {
   created_at: string;
   /** Shipment ID, prefixed `ship_`. */
   id: string;
-  /** The payment this shipment fulfills, prefixed `pay_`. */
-  payment_id: string;
+  line_items: ShipmentLineItemsList;
+  /** The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership. */
+  membership_id: string | null;
+  payment_ids: ShipmentPaymentIdsList;
   /** The product bought with the payment this shipment fulfills. `null` when the payment has no product. */
   product: ShipmentProduct | null;
   /** The current delivery status of this shipment. */
@@ -191,6 +231,8 @@ export interface ListShipmentsRequest {
   status?: ListShipmentsRequestStatus | (string & {}) | undefined;
   /** Only shipments fulfilling these payments, each prefixed `pay_`. Repeat the parameter to pass several, up to 100 per request -- one paginated list covers all of them. */
   payment_id?: ListShipmentsRequestPaymentIdList | undefined;
+  /** Only shipments for this membership's order, prefixed `mem_`. */
+  membership_id?: string | undefined;
   /** `me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments. */
   user_id?: string | undefined;
   /** Return shipments created before this ISO 8601 timestamp. */
@@ -239,11 +281,16 @@ export interface ShipmentLookup {
   /** The payment's latest shipment, or `null` when a paid physical purchase has no tracking yet. */
   shipment: Shipment | null;
 }
+export type UpdateShipmentRequestLineItemsItem = CreateShipmentRequestLineItemsItem;
+/** The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order. */
+export type UpdateShipmentRequestLineItemsList = Array<CreateShipmentRequestLineItemsItem>;
 export interface UpdateShipmentRequest {
   /** The shipment id (`ship_`), or the payment id (`pay_`) it fulfills. */
   id: string;
+  /** The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order. */
+  line_items?: UpdateShipmentRequestLineItemsList | undefined;
   /** The new carrier-assigned tracking number. */
-  tracking_number: string;
+  tracking_number?: string | undefined;
 }
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
@@ -257,7 +304,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateShipmentError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Create Shipment Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number. */
+/** Create Shipment Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped. */
 export const createShipment: API.OperationMethod<
   CreateShipmentRequest,
   Shipment,
@@ -265,7 +312,7 @@ export const createShipment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<CreateShipmentRequest>,
-  output: __S(19, __c2, 3) as any as S.Schema<Shipment>,
+  output: __S(22, __c2, 6) as any as S.Schema<Shipment>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -282,8 +329,8 @@ export const getShipment: API.OperationMethod<
   GetShipmentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetShipmentRequest>,
-  output: __S(19, __c2, 3) as any as S.Schema<Shipment>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetShipmentRequest>,
+  output: __S(22, __c2, 6) as any as S.Schema<Shipment>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -302,8 +349,8 @@ export const listShipments: API.PaginatedOperationMethod<
   Shipment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(33, __c4, 1) as any as S.Schema<ListShipmentsRequest>,
-    output: __S(36, __c4, 4) as any as S.Schema<ListShipmentsResponse>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListShipmentsRequest>,
+    output: __S(43, __c5, 3) as any as S.Schema<ListShipmentsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -330,8 +377,8 @@ export const lookupShipment: API.OperationMethod<
   LookupShipmentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<LookupShipmentRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<ShipmentLookup>,
+  input: __S(48, __c6, 0) as any as S.Schema<LookupShipmentRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<ShipmentLookup>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -340,17 +387,17 @@ export const lookupShipment: API.OperationMethod<
   span: "LookupShipment",
 }));
 
-export type UpdateShipmentError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Update Shipment Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number. */
+export type UpdateShipmentError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
+/** Update Shipment Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries. */
 export const updateShipment: API.OperationMethod<
   UpdateShipmentRequest,
   Shipment,
   UpdateShipmentError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<UpdateShipmentRequest>,
-  output: __S(19, __c2, 3) as any as S.Schema<Shipment>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateShipmentRequest>,
+  output: __S(22, __c2, 6) as any as S.Schema<Shipment>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -383,7 +430,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
-          payment_id: S.String,
+          line_items: __S(25, __c3, 1),
           tracking_number: S.String,
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
@@ -409,11 +456,27 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          label: S.NullOr(S.String),
+          product_id: S.NullOr(S.String),
+          product_title: S.NullOr(S.String),
+          quantity: S.Number,
+          variant_id: S.NullOr(S.String),
+          variant_title: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ShipmentLineItem" });
+    case 3:
+      return S.Array(__S(18, __c2, 2));
+    case 4:
+      return S.Array(S.String);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
           image_url: S.NullOr(S.String),
           title: S.String,
         }),
       ).annotate({ identifier: "ShipmentProduct" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
@@ -421,8 +484,10 @@ function __c2(j: number): any {
           checkpoints: __S(17, __c2, 1),
           created_at: S.String,
           id: S.String,
-          payment_id: S.String,
-          product: S.NullOr(__S(18, __c2, 2)),
+          line_items: __S(19, __c2, 3),
+          membership_id: S.NullOr(S.String),
+          payment_ids: __S(20, __c2, 4),
+          product: S.NullOr(__S(21, __c2, 5)),
           status: S.String,
           tracking_number: S.String,
           tracking_url: S.String,
@@ -436,21 +501,33 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/shipments/{id}", code: 200 })),
-      ).annotate({ identifier: "GetShipmentRequest" });
+          line_item_id: S.String,
+          quantity: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreateShipmentRequestLineItemsItem" });
+    case 1:
+      return S.Array(__S(24, __c3, 0));
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/shipments/{id}", code: 200 })),
+      ).annotate({ identifier: "GetShipmentRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          payment_id: S.optional(__S(32, __c4, 0).pipe(T.Query())),
+          payment_id: S.optional(__S(20, __c2, 4).pipe(T.Query())),
+          membership_id: S.optional(S.String.pipe(T.Query())),
           user_id: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
@@ -462,9 +539,9 @@ function __c4(j: number): any {
           before: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/shipments", code: 200 })),
       ).annotate({ identifier: "ListShipmentsRequest" });
+    case 1:
+      return S.Array(__S(22, __c2, 6));
     case 2:
-      return S.Array(__S(19, __c2, 3));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           end_cursor: S.NullOr(S.String),
@@ -473,16 +550,16 @@ function __c4(j: number): any {
           start_cursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListShipmentsResponsePageInfo" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(34, __c4, 2),
-          page_info: __S(35, __c4, 3),
+          data: __S(41, __c5, 1),
+          page_info: __S(42, __c5, 2),
         }),
       ).annotate({ identifier: "ListShipmentsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -500,18 +577,19 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           payment_id: S.String,
-          shipment: S.NullOr(__S(19, __c2, 3)),
+          shipment: S.NullOr(__S(22, __c2, 6)),
         }),
       ).annotate({ identifier: "ShipmentLookup" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          tracking_number: S.String,
+          line_items: S.optional(__S(25, __c3, 1)),
+          tracking_number: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/shipments/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateShipmentRequest" });
   }

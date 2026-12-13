@@ -31,6 +31,7 @@
  * `DAYTONA_API_KEY`, `DAYTONA_JWT_TOKEN` + `DAYTONA_PROJECT_ID`, and
  * `DAYTONA_V2_API_URL` (`DAYTONA_API_URL` belongs to the v0 API).
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -121,7 +122,7 @@ const SANDBOX_ID_PLACEHOLDERS = ["{sandboxId}", "{sandbox_id}"] as const;
  * so a sandbox called `toolbox` gets `.../toolbox/toolbox`.
  */
 export const resolveToolboxBaseUrl = (toolboxBaseUrl: string, sandboxId: string): string => {
-  const encoded = encodeURIComponent(sandboxId);
+  const encoded = encodeURIComponent(sandboxId.toWellFormed());
   if (SANDBOX_ID_PLACEHOLDERS.some((p) => toolboxBaseUrl.includes(p))) {
     return SANDBOX_ID_PLACEHOLDERS.reduce((url, p) => url.split(p).join(encoded), toolboxBaseUrl);
   }
@@ -191,7 +192,7 @@ const checkSandboxId = (sandboxId: string | undefined): Effect.Effect<void, Conf
         hasControl(sandboxId) ||
         invalidLabel("sandboxId", sandboxId) !== undefined
       ? invalid(
-          `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(sandboxId)}`,
+          `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(String(sandboxId))}`,
         )
       : Effect.void;
 
@@ -199,7 +200,9 @@ const checkSandboxId = (sandboxId: string | undefined): Effect.Effect<void, Conf
 const checkRegion = (region: string | undefined): Effect.Effect<void, ConfigError> =>
   region === undefined || /^[\x21-\x7e]+$/.test(region)
     ? Effect.void
-    : invalid(`Daytona region must be a non-empty header value, got ${JSON.stringify(region)}`);
+    : invalid(
+        `Daytona region must be a non-empty header value, got ${JSON.stringify(String(region))}`,
+      );
 
 /**
  * Check `config`: fails with `ConfigError` for an empty token, an API or

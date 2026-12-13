@@ -1,6 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * WhatsAppProtocol -- hand-written.
  *
@@ -15,6 +12,10 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * mapped by status; `code` becomes the error's `code` and `message` its
  * `message`.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -54,6 +55,7 @@ const graphError = (body: unknown): { code?: number; message?: string } | undefi
  * credentials layer is built (`check` in ./credentials.ts).
  */
 const baseUrlFor = (creds: Checked<Config>): string =>
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `check` (./credentials.ts) refused such a version when the layer was built
   `${creds.apiBaseUrl}/${encodeURIComponent(creds.apiVersion)}`;
 
 export const WhatsAppProtocol = /*@__PURE__*/ restProtocol({

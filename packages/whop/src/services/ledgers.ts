@@ -37,7 +37,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -53,7 +56,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -69,7 +75,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type GetFinancialReportRequestReportType =
@@ -448,6 +457,7 @@ export type GetFinancialReportResponseRowsItemLineCategory =
   | "capital_withholding_reversal"
   | "card_interchange"
   | "card_interchange_receivable"
+  | "card_issuing_fee"
   | "card_load_deposit"
   | "card_load_transfer"
   | "card_spend_authorization"
@@ -489,6 +499,8 @@ export type GetFinancialReportResponseRowsItemLineCategory =
   | "dispute_settlement_reversal"
   | "dispute_unreconciled_clearing"
   | "dispute_unreconciled_reversal"
+  | "economic_intelligence_income_expense"
+  | "economic_intelligence_income_receipt"
   | "economic_intelligence_percentage_fee"
   | "external_account_connection_fee"
   | "external_card_load_deposit"
@@ -633,6 +645,7 @@ export type GetFinancialReportResponseRowsItemLineCategory =
   | "psp_bank_pull_clearing"
   | "psp_bank_pull_settlement"
   | "psp_billing_fee"
+  | "psp_card_issuing_fee"
   | "psp_clawback_fee"
   | "psp_clawback_settlement"
   | "psp_clawback_settlement_reversal"
@@ -1183,6 +1196,8 @@ export type LedgerActivityLineType =
   | "three_ds_fixed_fee"
   | "whop_processing_fee"
   | "economic_intelligence_percentage_fee"
+  | "economic_intelligence_income_expense"
+  | "economic_intelligence_income_receipt"
   | "high_risk_merchant_fee"
   | "dispute_insurance_fee"
   | "fraud_prevention_fee"
@@ -1306,6 +1321,8 @@ export type LedgerActivityLineType =
   | "card_interchange"
   | "platform_interchange_share_expense"
   | "platform_interchange_share_payable"
+  | "card_issuing_fee"
+  | "psp_card_issuing_fee"
   | "account_settlement"
   | "currency_conversion_outgoing"
   | "currency_conversion_incoming"
@@ -1800,7 +1817,7 @@ export interface LedgerActivitySource {
   payout_destination?: LedgerActivitySourcePayoutDestination | null | undefined;
   /** Saved payout destination nickname (payout sources only). */
   payout_token_nickname?: string | null | undefined;
-  /** Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read); null while the payout is progressing normally. */
+  /** Why the activity happened. On transfer sources this is the transfer reason, for example pool_top_up or bounty_return. A capital_transfer reason marks Capital funding, whose counterparty resource is null. On payout sources it explains why the payout was canceled, denied, or failed (requires payout:withdrawal:read), and it is null while the payout is progressing normally. */
   reason?: string | null | undefined;
   /** Whether this payout is currently held for manual risk review (payout sources only; requires payout:withdrawal:read). */
   risk_review_hold?: boolean | null | undefined;

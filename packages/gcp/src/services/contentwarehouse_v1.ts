@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +105,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Document AI Warehouse API is not enabled for the calling project (HTTP 403 SERVICE_DISABLED). */
 export class ServiceDisabled
@@ -95,7 +127,15 @@ export class ServiceDisabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "has not been used in project" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringMap = { [key: string]: string | undefined };
 /** Request Option for processing Cloud AI Document in CW Document. */
@@ -1151,6 +1191,8 @@ export interface GoogleCloudContentwarehouseV1CreateDocumentRequest {
   document?: GoogleCloudContentwarehouseV1Document | undefined;
 }
 export interface CreateProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1CreateDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent name. Format: projects/{project_number}/locations/{location}. */
   parent: string;
 }
@@ -1437,6 +1479,8 @@ export interface GoogleCloudContentwarehouseV1DocumentSchema {
   documentIsFolder?: boolean | undefined;
 }
 export interface CreateProjectsLocationsDocumentSchemasRequest extends GoogleCloudContentwarehouseV1DocumentSchema {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent name. */
   parent: string;
 }
@@ -1490,6 +1534,8 @@ export interface GoogleCloudContentwarehouseV1CreateDocumentLinkRequest {
   requestMetadata?: GoogleCloudContentwarehouseV1RequestMetadata | undefined;
 }
 export interface CreateProjectsLocationsDocumentsDocumentLinksRequest extends GoogleCloudContentwarehouseV1CreateDocumentLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Parent of the document-link to be created. parent of document-link should be a document. Format: projects/{project_number}/locations/{location}/documents/{source_document_id}. */
   parent: string;
 }
@@ -1505,6 +1551,8 @@ export interface GoogleCloudContentwarehouseV1RuleSet {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsRuleSetsRequest extends GoogleCloudContentwarehouseV1RuleSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent name. Format: projects/{project_number}/locations/{location}. */
   parent: string;
 }
@@ -1525,6 +1573,8 @@ export interface GoogleCloudContentwarehouseV1SynonymSet {
   name?: string | undefined;
 }
 export interface CreateProjectsLocationsSynonymSetsRequest extends GoogleCloudContentwarehouseV1SynonymSet {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent name. Format: projects/{project_number}/locations/{location}. */
   parent: string;
 }
@@ -1534,12 +1584,16 @@ export interface GoogleCloudContentwarehouseV1DeleteDocumentRequest {
   requestMetadata?: GoogleCloudContentwarehouseV1RequestMetadata | undefined;
 }
 export interface DeleteProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1DeleteDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document to delete. Format: projects/{project_number}/locations/{location}/documents/{document_id} or projects/{project_number}/locations/{location}/documents/referenceId/{reference_id}. */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface GoogleProtobufEmpty {}
 export interface DeleteProjectsLocationsDocumentSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document schema to delete. */
   name: string;
 }
@@ -1549,18 +1603,26 @@ export interface GoogleCloudContentwarehouseV1DeleteDocumentLinkRequest {
   requestMetadata?: GoogleCloudContentwarehouseV1RequestMetadata | undefined;
 }
 export interface DeleteProjectsLocationsDocumentsDocumentLinksRequest extends GoogleCloudContentwarehouseV1DeleteDocumentLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document-link to be deleted. Format: projects/{project_number}/locations/{location}/documents/{source_document_id}/documentLinks/{document_link_id}. */
   name: string;
 }
 export interface DeleteProjectsLocationsDocumentsReferenceIdRequest extends GoogleCloudContentwarehouseV1DeleteDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document to delete. Format: projects/{project_number}/locations/{location}/documents/{document_id} or projects/{project_number}/locations/{location}/documents/referenceId/{reference_id}. */
   name: string;
 }
 export interface DeleteProjectsLocationsRuleSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the rule set to delete. Format: projects/{project_number}/locations/{location}/ruleSets/{rule_set_id}. */
   name: string;
 }
 export interface DeleteProjectsLocationsSynonymSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the synonymSet to delete Format: projects/{project_number}/locations/{location}/synonymSets/{context}. */
   name: string;
 }
@@ -1572,6 +1634,8 @@ export interface GoogleCloudContentwarehouseV1FetchAclRequest {
   requestMetadata?: GoogleCloudContentwarehouseV1RequestMetadata | undefined;
 }
 export interface FetchAclProjectsRequest extends GoogleCloudContentwarehouseV1FetchAclRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. REQUIRED: The resource for which the policy is being requested. Format for document: projects/{project_number}/locations/{location}/documents/{document_id}. Format for collection: projects/{project_number}/locations/{location}/collections/{collection_id}. Format for project: projects/{project_number}. */
   resource: string;
 }
@@ -1583,6 +1647,8 @@ export interface GoogleCloudContentwarehouseV1FetchAclResponse {
   metadata?: GoogleCloudContentwarehouseV1ResponseMetadata | undefined;
 }
 export interface FetchAclProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1FetchAclRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. REQUIRED: The resource for which the policy is being requested. Format for document: projects/{project_number}/locations/{location}/documents/{document_id}. Format for collection: projects/{project_number}/locations/{location}/collections/{collection_id}. Format for project: projects/{project_number}. */
   resource: string;
 }
@@ -1590,30 +1656,44 @@ export interface FetchAclProjectsLocationsDocumentsRequest extends GoogleCloudCo
 export type GoogleCloudContentwarehouseV1GetDocumentRequest =
   GoogleCloudContentwarehouseV1DeleteDocumentRequest;
 export interface GetProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1DeleteDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document to retrieve. Format: projects/{project_number}/locations/{location}/documents/{document_id} or projects/{project_number}/locations/{location}/documents/referenceId/{reference_id}. */
   name: string;
 }
 export interface GetProjectsLocationsDocumentSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document schema to retrieve. */
   name: string;
 }
 export interface GetProjectsLocationsDocumentsReferenceIdRequest extends GoogleCloudContentwarehouseV1DeleteDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document to retrieve. Format: projects/{project_number}/locations/{location}/documents/{document_id} or projects/{project_number}/locations/{location}/documents/referenceId/{reference_id}. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsRuleSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the rule set to retrieve. Format: projects/{project_number}/locations/{location}/ruleSets/{rule_set_id}. */
   name: string;
 }
 export interface GetProjectsLocationsSynonymSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the synonymSet to retrieve Format: projects/{project_number}/locations/{location}/synonymSets/{context}. */
   name: string;
 }
 export interface GetStatusProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location to be queried Format: projects/{project_number}/locations/{location}. */
   location: string;
 }
@@ -1687,6 +1767,8 @@ export interface GoogleCloudContentwarehouseV1InitializeProjectRequest {
   kmsKey?: string | undefined;
 }
 export interface InitializeProjectsLocationsRequest extends GoogleCloudContentwarehouseV1InitializeProjectRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The location to be initialized Format: projects/{project_number}/locations/{location}. */
   location: string;
 }
@@ -1700,6 +1782,8 @@ export interface GoogleCloudContentwarehouseV1ListLinkedSourcesRequest {
   pageSize?: number | undefined;
 }
 export interface LinkedSourcesProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1ListLinkedSourcesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document, for which all source links are returned. Format: projects/{project_number}/locations/{location}/documents/{source_document_id}. */
   parent: string;
 }
@@ -1716,6 +1800,8 @@ export interface GoogleCloudContentwarehouseV1ListLinkedSourcesResponse {
 export type GoogleCloudContentwarehouseV1ListLinkedTargetsRequest =
   GoogleCloudContentwarehouseV1DeleteDocumentLinkRequest;
 export interface LinkedTargetsProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1DeleteDocumentLinkRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document, for which all target links are returned. Format: projects/{project_number}/locations/{location}/documents/{target_document_id}. */
   parent: string;
 }
@@ -1727,6 +1813,8 @@ export interface GoogleCloudContentwarehouseV1ListLinkedTargetsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsDocumentSchemasRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of document schemas to return. The service may return fewer than this value. If unspecified, at most 50 document schemas will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListDocumentSchemas` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDocumentSchemas` must match the call that provided the page token. */
@@ -1744,6 +1832,8 @@ export interface GoogleCloudContentwarehouseV1ListDocumentSchemasResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRuleSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** A page token, received from a previous `ListRuleSets` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListRuleSets` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** The maximum number of rule sets to return. The service may return fewer than this value. If unspecified, at most 50 rule sets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
@@ -1760,6 +1850,8 @@ export interface GoogleCloudContentwarehouseV1ListRuleSetsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsSynonymSetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of synonymSets to return. The service may return fewer than this value. If unspecified, at most 50 rule sets will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
   /** Required. The parent name. Format: projects/{project_number}/locations/{location}. */
@@ -1784,6 +1876,8 @@ export interface GoogleCloudContentwarehouseV1LockDocumentRequest {
   collectionId?: string | undefined;
 }
 export interface LockProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1LockDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document to lock. Format: projects/{project_number}/locations/{location}/documents/{document}. */
   name: string;
 }
@@ -1823,6 +1917,8 @@ export interface GoogleCloudContentwarehouseV1UpdateDocumentRequest {
   updateOptions?: GoogleCloudContentwarehouseV1UpdateOptions | undefined;
 }
 export interface PatchProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1UpdateDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document to update. Format: projects/{project_number}/locations/{location}/documents/{document_id} or projects/{project_number}/locations/{location}/documents/referenceId/{reference_id}. */
   name: string;
 }
@@ -1841,10 +1937,14 @@ export interface GoogleCloudContentwarehouseV1UpdateDocumentSchemaRequest {
   documentSchema?: GoogleCloudContentwarehouseV1DocumentSchema | undefined;
 }
 export interface PatchProjectsLocationsDocumentSchemasRequest extends GoogleCloudContentwarehouseV1UpdateDocumentSchemaRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document schema to update. Format: projects/{project_number}/locations/{location}/documentSchemas/{document_schema_id}. */
   name: string;
 }
 export interface PatchProjectsLocationsDocumentsReferenceIdRequest extends GoogleCloudContentwarehouseV1UpdateDocumentRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the document to update. Format: projects/{project_number}/locations/{location}/documents/{document_id} or projects/{project_number}/locations/{location}/documents/referenceId/{reference_id}. */
   name: string;
 }
@@ -1854,6 +1954,8 @@ export interface GoogleCloudContentwarehouseV1UpdateRuleSetRequest {
   ruleSet?: GoogleCloudContentwarehouseV1RuleSet | undefined;
 }
 export interface PatchProjectsLocationsRuleSetsRequest extends GoogleCloudContentwarehouseV1UpdateRuleSetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the rule set to update. Format: projects/{project_number}/locations/{location}/ruleSets/{rule_set_id}. */
   name: string;
 }
@@ -1861,6 +1963,8 @@ export interface PatchProjectsLocationsSynonymSetsRequest extends Omit<
   GoogleCloudContentwarehouseV1SynonymSet,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The name of the synonymSet to update Format: projects/{project_number}/locations/{location}/synonymSets/{context}. */
   name: string;
 }
@@ -1952,6 +2056,8 @@ export interface GoogleCloudContentwarehouseV1RunPipelineRequest {
   exportCdwPipeline?: GoogleCloudContentwarehouseV1ExportToCdwPipeline | undefined;
 }
 export interface RunPipelineProjectsLocationsRequest extends GoogleCloudContentwarehouseV1RunPipelineRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The resource name which owns the resources of the pipeline. Format: projects/{project_number}/locations/{location}. */
   name: string;
 }
@@ -2090,6 +2196,8 @@ export interface GoogleCloudContentwarehouseV1SearchDocumentsRequest {
   offset?: number | undefined;
 }
 export interface SearchProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1SearchDocumentsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent, which owns this collection of documents. Format: projects/{project_number}/locations/{location}. */
   parent: string;
 }
@@ -2158,6 +2266,8 @@ export interface GoogleCloudContentwarehouseV1SetAclRequest {
   requestMetadata?: GoogleCloudContentwarehouseV1RequestMetadata | undefined;
 }
 export interface SetAclProjectsRequest extends GoogleCloudContentwarehouseV1SetAclRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. REQUIRED: The resource for which the policy is being requested. Format for document: projects/{project_number}/locations/{location}/documents/{document_id}. Format for collection: projects/{project_number}/locations/{location}/collections/{collection_id}. Format for project: projects/{project_number}. */
   resource: string;
 }
@@ -2169,6 +2279,8 @@ export interface GoogleCloudContentwarehouseV1SetAclResponse {
   policy?: GoogleIamV1Policy | undefined;
 }
 export interface SetAclProjectsLocationsDocumentsRequest extends GoogleCloudContentwarehouseV1SetAclRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. REQUIRED: The resource for which the policy is being requested. Format for document: projects/{project_number}/locations/{location}/documents/{document_id}. Format for collection: projects/{project_number}/locations/{location}/collections/{collection_id}. Format for project: projects/{project_number}. */
   resource: string;
 }
@@ -3083,6 +3195,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3110,6 +3223,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3128,6 +3242,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3147,6 +3262,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3164,6 +3280,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3180,6 +3297,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3198,6 +3316,7 @@ function __c7(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3235,6 +3354,7 @@ function __c9(j: number): any {
         S.Extend(
           __S(256, __c8, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3254,6 +3374,7 @@ function __c10(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3271,6 +3392,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3289,6 +3411,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3306,6 +3429,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3322,6 +3446,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3338,6 +3463,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3354,6 +3480,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           location: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3393,6 +3520,7 @@ function __c17(j: number): any {
         S.Extend(
           __S(544, __c17, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             location: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3420,6 +3548,7 @@ function __c18(j: number): any {
         S.Extend(
           __S(576, __c18, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3452,6 +3581,7 @@ function __c20(j: number): any {
         S.Extend(
           __S(32, __c1, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3476,6 +3606,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3503,6 +3634,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
@@ -3530,6 +3662,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
@@ -3566,6 +3699,7 @@ function __c24(j: number): any {
         S.Extend(
           __S(768, __c24, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3585,6 +3719,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(834, __c26, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3646,6 +3781,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(864, __c27, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3665,6 +3801,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(834, __c26, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3690,6 +3827,7 @@ function __c29(j: number): any {
         S.Extend(
           __S(928, __c29, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3709,6 +3847,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(1890, __c59, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3798,6 +3937,7 @@ function __c31(j: number): any {
         S.Extend(
           __S(999, __c31, 7),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3913,6 +4053,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1037, __c32, 13),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3981,6 +4122,7 @@ function __c33(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4019,6 +4161,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1088, __c34, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -4048,6 +4191,7 @@ function __c36(j: number): any {
         S.Extend(
           __S(1152, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5102,6 +5246,7 @@ function __c51(j: number): any {
         S.Extend(
           __S(1702, __c53, 6),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5198,6 +5343,7 @@ function __c54(j: number): any {
         S.Extend(
           __S(1728, __c54, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5247,6 +5393,7 @@ function __c56(j: number): any {
         S.Extend(
           __S(1824, __c57, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5279,6 +5426,7 @@ function __c58(j: number): any {
         S.Extend(
           __S(1890, __c59, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(

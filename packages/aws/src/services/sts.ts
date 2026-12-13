@@ -534,7 +534,7 @@ export type ClientTokenType = string | redacted.Redacted<string>;
 export type UrlType = string;
 export interface AssumeRoleWithWebIdentityRequest {
   RoleArn: string;
-  RoleSessionName: string;
+  RoleSessionName?: string | undefined;
   WebIdentityToken: string | redacted.Redacted<string>;
   ProviderId?: string | undefined;
   PolicyArns?: PolicyDescriptorType[] | undefined;
@@ -1953,7 +1953,9 @@ function __c7(j: number): any {
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "AssumeRoleWithSAMLRequest" });
     case 1:
       return S.suspend(() =>
@@ -2006,14 +2008,16 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RoleArn: S.String,
-          RoleSessionName: S.String,
+          RoleSessionName: S.optional(S.String),
           WebIdentityToken: SensitiveString,
           ProviderId: S.optional(S.String),
           PolicyArns: S.optional(__S(16, __c4, 0)),
           Policy: S.optional(S.String),
           DurationSeconds: S.optional(S.Number),
           MinimumSessionTokenSize: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "AssumeRoleWithWebIdentityRequest" });
     case 1:
       return S.suspend(() =>

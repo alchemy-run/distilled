@@ -11,6 +11,7 @@
  * this script is UniFi's pipeline config. `scripts/generate.ts` compiles the
  * models into src/services.
  */
+
 import * as path from "node:path";
 import type { OpenApiConvertOptions } from "@distilled.cloud/dev/codegen/openapi";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";

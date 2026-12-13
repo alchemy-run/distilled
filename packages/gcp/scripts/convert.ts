@@ -209,12 +209,12 @@ const RESERVED_SCHEMA_NAMES = new Set([
 ]);
 
 /**
- * Global discovery parameters present on every method — never emitted
- * (identical filter list to the v0 driver).
+ * Global discovery parameters present on every method — never emitted: the
+ * protocol owns them (`alt`, auth, upload). `fields` (partial response) is
+ * kept: some methods return a field only when the caller names it.
  */
 const GLOBAL_PARAMS = new Set([
   "alt",
-  "fields",
   "key",
   "oauth_token",
   "prettyPrint",
@@ -597,7 +597,14 @@ const convertDoc = (doc: DiscoveryDoc, retryOf: RetryLookup): object => {
     const opBase = capitalize(op.functionName);
     const opLocal = allocOp(opBase);
 
-    const opParams = Object.entries(op.parameters).filter(([name]) => !GLOBAL_PARAMS.has(name));
+    // A request body with its own top-level `fields` (a Firestore document's
+    // data) keeps it: the partial-response `fields` would hide that member.
+    const bodyHasFields =
+      op.requestRef !== undefined &&
+      Object.hasOwn(doc.schemas?.[op.requestRef]?.properties ?? {}, "fields");
+    const opParams = Object.entries(op.parameters).filter(
+      ([name]) => !GLOBAL_PARAMS.has(name) && !(name === "fields" && bodyHasFields),
+    );
 
     // Input shape (named from the collision-free base so the Request type
     // matches v0's `<Fn>Request` even when the op shape carries a suffix).

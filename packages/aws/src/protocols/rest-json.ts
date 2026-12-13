@@ -185,6 +185,7 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
   // members (AWS SDK v3; Smithy RestJsonHttpWithEmptyStructurePayload).
   const payloadIsStructure = payloadMember !== undefined && isStructure(payloadMember.type);
 
+  /* oxlint-disable distilled/no-unguarded-throwing-builtin -- serialize runs under the plain try of the request builder's callers (encodeWith, serializeEffect): what throws here fails the call with InvalidInput */
   const serialize = (input: unknown): Serialized => {
     const encoded = encodeInput(input);
 
@@ -286,6 +287,7 @@ export const restJson1Protocol: ProtocolImpl = (operation: Operation): ProtocolH
     const built = request;
     return eventBody === undefined ? built : Effect.map(eventBody, (body) => ({ ...built, body }));
   };
+  /* oxlint-enable distilled/no-unguarded-throwing-builtin */
 
   /**
    * The members bound to the status code and headers, or {@link Unreadable}

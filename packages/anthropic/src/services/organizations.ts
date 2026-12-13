@@ -324,7 +324,7 @@ export interface ArchiveFederationRuleRequest {
 }
 export type FederationRuleAttributesMap = { [key: string]: string | undefined };
 export type RuleMatchClaimsMap = { [key: string]: string | undefined };
-/** Does the incoming JWT qualify? All populated fields must pass; omitted fields are skipped. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient. */
+/** Does the incoming JWT qualify? All populated fields must pass; omitted fields are skipped. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`, which narrows nothing. */
 export interface RuleMatch {
   /** Exact match against the `aud` claim (any element if array). When omitted, the JWT's `aud` must still equal Anthropic's expected audience for the issuer; setting this field overrides that default. */
   audience?: string | null | undefined;
@@ -393,7 +393,7 @@ export interface ArchiveServiceAccountRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
 }
-/** Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console. */
+/** Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console. */
 export type ServiceAccountOrganizationRole = "admin" | "developer";
 /** Named non-human identity within the caller's organization. A service account is a pure identity: name + org. Authorization lives on whatever references it (federation rules). */
 export interface ServiceAccount {
@@ -411,7 +411,7 @@ export interface ServiceAccount {
   id: string;
   /** Admin-chosen slug identifier. */
   name: string;
-  /** Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console. */
+  /** Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console. */
   organization_role: ServiceAccountOrganizationRole;
   type: string;
   /** When this service account was last updated. */
@@ -469,7 +469,7 @@ export interface AwsExternalKeyConfig {
   kms_arn: string;
   /** AWS region. Derived from `kms_arn` if omitted. */
   region?: string | null | undefined;
-  /** IAM role ARN. Deprecated; this field is ignored. */
+  /** IAM role ARN. This field is ignored. */
   role_arn?: string | null | undefined;
   type: string;
 }
@@ -563,7 +563,7 @@ export interface CreateFederationRuleRequest {
   description?: string | null | undefined;
   /** Tagged ID of the federation issuer. */
   issuer_id: string;
-  /** Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient. */
+  /** Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`. */
   match: RuleMatch;
   /** Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409. */
   name: string;
@@ -704,7 +704,7 @@ export interface CreateWorkspaceRequest {
   name: string;
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags?: CreateWorkspaceRequestTagsMap | null | undefined;
-  /** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it. */
+  /** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived. */
   user_profile_id?: string | null | undefined;
 }
 export interface CreateWorkspaceMemberRequest {
@@ -870,7 +870,7 @@ export type AnalyticsOrder = "asc" | "desc";
 export interface GetAnalyticsChatProjectsRequest {
   /** UTC date in YYYY-MM-DD format. The day to get project activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   date?: string | undefined;
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | undefined;
   /** UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with `starting_date`. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today -- which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after `starting_date`. */
   ending_date?: string | undefined;
@@ -882,7 +882,7 @@ export interface GetAnalyticsChatProjectsRequest {
   group_by__?: GetAnalyticsChatProjectsRequestGroupByList | undefined;
   /** Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a tagged project id (`claude_proj_...`); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. */
   filter__?: GetAnalyticsChatProjectsRequestFilterList | undefined;
-  /** Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set). */
+  /** Sort field. Supported on this endpoint: `project_id`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`. */
   order_by?: string | undefined;
   /** Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to `order_by`, or to the endpoint's default sort field when `order_by` is omitted. */
   order?: AnalyticsOrder | (string & {}) | undefined;
@@ -906,7 +906,7 @@ export interface AnalyticsProjectActivity {
   created_by: AnalyticsUser | null;
   /** Number of distinct conversations in the project. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
   /** Number of messages sent in the project on the requested day */
   message_count: number;
@@ -937,7 +937,7 @@ export type GetAnalyticsConnectorsRequestFilterList = Array<string>;
 export interface GetAnalyticsConnectorsRequest {
   /** UTC date in YYYY-MM-DD format. The day to get connector usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   date?: string | undefined;
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | undefined;
   /** UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with `starting_date`. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today -- which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after `starting_date`. */
   ending_date?: string | undefined;
@@ -949,7 +949,7 @@ export interface GetAnalyticsConnectorsRequest {
   group_by__?: GetAnalyticsConnectorsRequestGroupByList | undefined;
   /** Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `connector_name`, `product`, `rbac_group_id`, `user_id`. Value forms: `connector_name` matches case-insensitively, a display name such as 'GitHub MCP' also matches its normalized stored form ('github'), and for rows whose `connector_name` is an opaque connector id the connector's display name (`connector_display_name`) also matches; `product` is one of `chat_cowork_unified`, `chat`, `claude_code`, `cowork`, or `office_agent`; `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. `chat_cowork_unified` is accepted as a `product` value only where Chat and Cowork unified is available. */
   filter__?: GetAnalyticsConnectorsRequestFilterList | undefined;
-  /** Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set). */
+  /** Sort field. Supported on this endpoint: `connector_name`, `distinct_user_count`, `read_call_count`, `unclassified_call_count`, `write_call_count`. An unsupported value returns 400. The default is `connector_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`. `read_call_count`, `write_call_count`, and `unclassified_call_count` return 400 when the requested dates include a day before 2026-05-29. */
   order_by?: string | undefined;
   /** Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to `order_by`, or to the endpoint's default sort field when `order_by` is omitted. */
   order?: AnalyticsOrder | (string & {}) | undefined;
@@ -958,12 +958,12 @@ export interface GetAnalyticsConnectorsRequest {
 }
 /** A connector's use in chat conversations recorded while members had Chat and Cowork unified turned on. */
 export interface AnalyticsConnectorChatCoworkUnifiedChatMetrics {
-  /** Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_connector_used_count: number | null;
 }
 /** A connector's use in Cowork sessions recorded while members had Chat and Cowork unified turned on. */
 export interface AnalyticsConnectorChatCoworkUnifiedSessionsMetrics {
-  /** Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 /** A connector's use in Chat and Cowork unified on one day: `chat` holds its use in chat conversations and `sessions` its use in Cowork sessions. */
@@ -973,22 +973,22 @@ export interface AnalyticsConnectorChatCoworkUnifiedMetrics {
 }
 /** Claude.ai activity metrics for a single connector on a given day. */
 export interface AnalyticsConnectorChatMetrics {
-  /** Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_connector_used_count: number | null;
 }
 /** Claude Code activity metrics for a single connector on a given day. */
 export interface AnalyticsConnectorClaudeCodeMetrics {
-  /** Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 /** Cowork activity metrics for a single connector on a given day. */
 export interface AnalyticsConnectorCoworkMetrics {
-  /** Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 /** Office Agent activity metrics for a single connector on a given day within one Office product. */
 export interface AnalyticsConnectorOfficeProductMetrics {
-  /** Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 /** Office Agent activity metrics for a single connector on a given day, broken out by Office product. */
@@ -1009,7 +1009,7 @@ export interface AnalyticsConnectorActivity {
   /** Name of the connector. Some rows carry an opaque connector id here instead of a readable name; `connector_display_name` holds the resolved name for those rows. */
   connector_name: string;
   cowork_metrics: AnalyticsConnectorCoworkMetrics;
-  /** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
   /** Number of distinct users whose use of this connector on the requested day ran on their own individual credential, connected through their own consent flow. Companion bucket to `managed_auth_distinct_user_count`, which carries the measurement, attribution, and null rules. Users whose requests used no stored credential count in neither bucket. */
   individual_auth_distinct_user_count: number | null;
@@ -1045,7 +1045,7 @@ export type GetAnalyticsPluginsRequestFilterList = Array<string>;
 export interface GetAnalyticsPluginsRequest {
   /** UTC date in YYYY-MM-DD format. The day to get plugin usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   date?: string | undefined;
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | undefined;
   /** UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with `starting_date`. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today -- which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after `starting_date`. */
   ending_date?: string | undefined;
@@ -1057,7 +1057,7 @@ export interface GetAnalyticsPluginsRequest {
   group_by__?: GetAnalyticsPluginsRequestGroupByList | undefined;
   /** Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `plugin_name`, `product`, `rbac_group_id`, `user_id`. Value forms: `plugin_name` matches case-insensitively; `product` is `chat_cowork_unified`, `claude_code`, or `cowork` (the only surfaces with plugin attribution); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. `chat_cowork_unified` is accepted as a `product` value only where Chat and Cowork unified is available. */
   filter__?: GetAnalyticsPluginsRequestFilterList | undefined;
-  /** Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set). */
+  /** Sort field. Supported on this endpoint: `plugin_name`, `distinct_user_count`, `install_count`, `invocation_count`. An unsupported value returns 400. The default is `plugin_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`. */
   order_by?: string | undefined;
   /** Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to `order_by`, or to the endpoint's default sort field when `order_by` is omitted. */
   order?: AnalyticsOrder | (string & {}) | undefined;
@@ -1085,9 +1085,9 @@ export interface AnalyticsPluginActivity {
   chat_cowork_unified_metrics?: AnalyticsPluginChatCoworkUnifiedMetrics | null | undefined;
   claude_code_metrics: AnalyticsPluginClaudeCodeMetrics;
   cowork_metrics: AnalyticsPluginCoworkMetrics;
-  /** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
-  /** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window, never a sum of per-day values. */
   install_count: number | null;
   /** Number of plugin invocations on the requested day */
   invocation_count: number;
@@ -1118,7 +1118,7 @@ export type GetAnalyticsSkillsRequestFilterList = Array<string>;
 export interface GetAnalyticsSkillsRequest {
   /** UTC date in YYYY-MM-DD format. The day to get skill usage for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   date?: string | undefined;
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | undefined;
   /** UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with `starting_date`. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today -- which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after `starting_date`. */
   ending_date?: string | undefined;
@@ -1130,7 +1130,7 @@ export interface GetAnalyticsSkillsRequest {
   group_by__?: GetAnalyticsSkillsRequestGroupByList | undefined;
   /** Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `product`, `rbac_group_id`, `share_status`, `skill_name`, `user_id`. Value forms: `product` is one of `chat_cowork_unified`, `chat`, `claude_code`, `cowork`, or `office_agent`; `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `share_status` is one of `organization`, `private`, or `public`; `skill_name` matches case-insensitively; `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. `chat_cowork_unified` is accepted as a `product` value only where Chat and Cowork unified is available. */
   filter__?: GetAnalyticsSkillsRequestFilterList | undefined;
-  /** Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set). */
+  /** Sort field. Supported on this endpoint: `skill_name`, `attributed_list_price`, `distinct_user_count`, `estimated_overage_spend`, `invocation_count`. An unsupported value returns 400. The default is `skill_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`. */
   order_by?: string | undefined;
   /** Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to `order_by`, or to the endpoint's default sort field when `order_by` is omitted. */
   order?: AnalyticsOrder | (string & {}) | undefined;
@@ -1139,12 +1139,12 @@ export interface GetAnalyticsSkillsRequest {
 }
 /** A skill's use in chat conversations recorded while members had Chat and Cowork unified turned on. */
 export interface AnalyticsSkillChatCoworkUnifiedChatMetrics {
-  /** Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_skill_used_count: number | null;
 }
 /** A skill's use in Cowork sessions recorded while members had Chat and Cowork unified turned on. */
 export interface AnalyticsSkillChatCoworkUnifiedSessionsMetrics {
-  /** Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 /** A skill's use in Chat and Cowork unified on one day: `chat` holds its use in chat conversations and `sessions` its use in Cowork sessions. */
@@ -1154,22 +1154,22 @@ export interface AnalyticsSkillChatCoworkUnifiedMetrics {
 }
 /** Claude.ai activity metrics for a single skill on a given day. */
 export interface AnalyticsSkillChatMetrics {
-  /** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_skill_used_count: number | null;
 }
 /** Claude Code activity metrics for a single skill on a given day. */
 export interface AnalyticsSkillClaudeCodeMetrics {
-  /** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 /** Cowork activity metrics for a single skill on a given day. */
 export interface AnalyticsSkillCoworkMetrics {
-  /** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 /** Office Agent activity metrics for a single skill on a given day within one Office product. */
 export interface AnalyticsSkillOfficeProductMetrics {
-  /** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 /** Office Agent activity metrics for a single skill on a given day, broken out by Office product. */
@@ -1191,7 +1191,7 @@ export interface AnalyticsSkillActivity {
   cowork_metrics: AnalyticsSkillCoworkMetrics;
   /** Currency for this row's monetary fields (`estimated_overage_spend` and `attributed_list_price`), as an uppercase ISO-4217 code. Always "USD" when either amount is populated; null whenever both amounts are null. */
   currency: string | null;
-  /** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. */
+  /** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window -- recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. */
   distinct_user_count: number;
   /** Distinct accounts that enabled this skill on the requested day (claude.ai only -- the skill analog of plugin `install_count`). The count is org-wide: null when enable reporting is not enabled for this organization, or when the request scopes to `user_id` / `rbac_group_id` / `product` via `group_by[]` or `filter[]` (an org-wide count would be misleading on per-cut rows). A distinct count, not an event count: summing across days double-counts members who enable the skill on more than one day, so it is also null in date-range rollup mode (`starting_date`/`ending_date`). */
   enable_count: number | null;
@@ -1200,6 +1200,8 @@ export interface AnalyticsSkillActivity {
   /** Total number of times this skill was invoked on the requested day (the skill analog of plugin `invocation_count`). Unlike `distinct_user_count` -- which answers '# of users' -- this is the true '# of uses'. A skill counts as used only when it is explicitly activated -- the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Null when invocation reporting is not enabled for this organization. Sum across a date range for total uses in the window -- date-range rollup mode (`starting_date`/`ending_date`) returns this sum directly. */
   invocation_count: number | null;
   office_metrics: AnalyticsSkillOfficeMetrics;
+  /** ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier. */
+  plugin_id: string | null;
   /** Product that produced this row's activity: one of `chat`, `claude_code`, `cowork`, `office_agent`, or `chat_cowork_unified` (Chat and Cowork unified). These are the canonical Cost & Usage product names; an `office_agent` row's per-surface breakdown is in its `office_metrics`. On `/plugins` only `cowork`, `claude_code` and `chat_cowork_unified` occur (the only surfaces with plugin attribution); on `/artifacts` only `chat`, `claude_code`, `cowork` and `chat_cowork_unified` occur (the surfaces that create artifacts); `/apps/chat/projects` does not support the product dimension (a `product` entry in `group_by[]` or `filter[]` there is rejected). Present only when the request grouped by `product`. */
   product?: string | null | undefined;
   /** Tagged RBAC group identifier (`rbac_group_...`), matching the spend-limits API spelling. Present only when the request grouped by `rbac_group_id`. */
@@ -1326,7 +1328,7 @@ export type GetAnalyticsUsersRequestFilterList = Array<string>;
 export interface GetAnalyticsUsersRequest {
   /** UTC date in YYYY-MM-DD format. The day to get user activity for. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   date?: string | undefined;
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range -- addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or -- for the creation-event counts, whose per-day values cannot overlap -- a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | undefined;
   /** UTC date in YYYY-MM-DD format. End of the date range (exclusive); only valid with `starting_date`. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day), so this can be at most today -- which is also the default when omitted, resolved once when the first page is served and reused for the rest of the pagination sequence. At most 366 days after `starting_date`. */
   ending_date?: string | undefined;
@@ -1338,7 +1340,7 @@ export interface GetAnalyticsUsersRequest {
   group_by__?: GetAnalyticsUsersRequestGroupByList | undefined;
   /** Filters as `dimension:value`, e.g. `filter[]=rbac_group_id:{id}`. Repeat the param for OR within a dimension and across dimensions for AND. Supported dimensions on this endpoint: `project_id`, `rbac_group_id`, `user_id`. Value forms: `project_id` takes a tagged project id (`claude_proj_...`); `rbac_group_id` takes the tagged id (`rbac_group_...`, as emitted in responses and by the spend-limits API) or a bare group UUID, and matches users who held the group at any point during each covered UTC day (time-of-usage attribution); `user_id` takes a tagged user id (`user_...`), as emitted in responses. An unsupported dimension returns 400. At most 100 entries. A `project_id` filter limits each member's row to their claude.ai chat activity in that project and cannot be combined with `group_by[]` or an `rbac_group_id` filter. On these rows, every count in `chat_cowork_unified_metrics.sessions` is 0, because sessions are not measured per project. On any day a member sent a chat message in Chat and Cowork unified, all of that member's project activity for the day is counted in `chat_cowork_unified_metrics.chat` instead of `chat_metrics`. */
   filter__?: GetAnalyticsUsersRequestFilterList | undefined;
-  /** Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set). */
+  /** Sort field. Supported on this endpoint: `email_address`, `chat_cowork_unified_metrics.chat.message_count`, `chat_cowork_unified_metrics.sessions.action_count`, `chat_cowork_unified_metrics.sessions.artifacts_created_count`, `chat_cowork_unified_metrics.sessions.file_edit_count`, `chat_cowork_unified_metrics.sessions.message_count`, `chat_metrics.distinct_skills_used_count`, `chat_metrics.message_count`, `claude_code_metrics.core_metrics.artifacts_created_count`, `claude_code_metrics.core_metrics.commit_count`, `claude_code_metrics.core_metrics.distinct_session_count`, `claude_code_metrics.core_metrics.lines_of_code.added_count`, `claude_code_metrics.core_metrics.lines_of_code.removed_count`, `claude_code_metrics.core_metrics.pull_request_count`, `cowork_metrics.action_count`, `cowork_metrics.artifacts_created_count`, `cowork_metrics.distinct_connectors_used_count`, `cowork_metrics.distinct_plugins_used_count`, `cowork_metrics.distinct_session_count`, `cowork_metrics.file_edit_count`, `cowork_metrics.message_count`, `design_metrics.distinct_projects_used_count`, `design_metrics.distinct_session_count`, `design_metrics.message_count`, `last_activity_date`, `office_metrics.excel.distinct_session_count`, `office_metrics.excel.message_count`, `office_metrics.outlook.distinct_session_count`, `office_metrics.outlook.message_count`, `office_metrics.powerpoint.distinct_session_count`, `office_metrics.powerpoint.message_count`, `office_metrics.word.distinct_session_count`, `office_metrics.word.message_count`, `web_search_count`. An unsupported value returns 400. The default is `email_address`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]`. `last_activity_date` can be used only with `starting_date`. The `chat_cowork_unified_metrics` values can be used only where Chat and Cowork unified is available. With a `project_id` filter, the only metrics supported are `chat_metrics.message_count`, `chat_cowork_unified_metrics.chat.message_count`, and `last_activity_date`. */
   order_by?: string | undefined;
   /** Sort direction: `asc` or `desc`. Defaults to `asc` for the endpoint's sort column and to `desc` when `order_by` names a metric (a top-N ranking). Applies to `order_by`, or to the endpoint's default sort field when `order_by` is omitted. */
   order?: AnalyticsOrder | (string & {}) | undefined;
@@ -1351,25 +1353,25 @@ export interface AnalyticsChatCoworkUnifiedChatMetrics {
   connectors_used_count: number;
   /** Same measure as `chat_metrics.distinct_artifacts_created_count`, for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_artifacts_created_count: number;
-  /** Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Same measure as `chat_metrics.distinct_conversation_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Same measure as `chat_metrics.distinct_files_uploaded_count`, for activity recorded while members had Chat and Cowork unified turned on. It counts uploaded files as well as files Claude created and images returned by Claude's tools, such as screenshots. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_files_uploaded_count: number | null;
   /** Same measure as `chat_metrics.distinct_projects_created_count`, for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
   /** Always null: shared-artifact views are not currently measured. */
   distinct_shared_artifacts_viewed_count: number | null;
-  /** Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
-  /** Same measure as `chat_metrics.message_count`, for activity recorded while members had Chat and Cowork unified turned on. */
+  /** Number of chat messages sent while members had Chat and Cowork unified turned on. A chat can start counting as a Cowork session, for example when Claude runs code or edits a file in it. Later messages in that chat can then count in `sessions.message_count` instead of here. So don't compare this count directly with `chat_metrics.message_count`. */
   message_count: number;
   /** Same measure as `chat_metrics.shared_conversations_viewed_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   shared_conversations_viewed_count: number;
-  /** Same measure as `chat_metrics.thinking_message_count`, for activity recorded while members had Chat and Cowork unified turned on. */
+  /** Number of chat messages that used extended thinking while members had Chat and Cowork unified turned on. It leaves out messages that count in `sessions.message_count`, and `sessions` has no thinking count. */
   thinking_message_count: number;
 }
 /** Cowork session activity recorded while members had Chat and Cowork unified turned on. */
@@ -1382,13 +1384,13 @@ export interface AnalyticsChatCoworkUnifiedSessionsMetrics {
   connectors_used_count: number;
   /** Same measure as `cowork_metrics.dispatch_turn_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   dispatch_turn_count: number;
-  /** Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_plugins_used_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Same measure as `cowork_metrics.edit_tool_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   edit_tool_count: number | null;
@@ -1402,7 +1404,7 @@ export interface AnalyticsChatCoworkUnifiedSessionsMetrics {
   notebook_edit_tool_count: number | null;
   /** Same measure as `cowork_metrics.plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   plugins_used_count: number | null;
-  /** Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   sessions_with_file_edits_count: number | null;
   /** Same measure as `cowork_metrics.skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   skills_used_count: number;
@@ -1420,19 +1422,19 @@ export interface AnalyticsChatMetrics {
   connectors_used_count: number;
   /** Number of distinct artifacts created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_artifacts_created_count: number;
-  /** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct conversations the user participated in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations the user participated in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Number of distinct files uploaded. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_files_uploaded_count: number | null;
   /** Number of distinct projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Number of distinct projects used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct projects used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
-  /** Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct shared artifacts the user viewed. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_shared_artifacts_viewed_count: number | null;
-  /** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of messages sent */
   message_count: number;
@@ -1496,13 +1498,13 @@ export interface AnalyticsCoworkMetrics {
   connectors_used_count: number;
   /** Number of Dispatch (background agent) turns completed */
   dispatch_turn_count: number;
-  /** Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct connectors used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_plugins_used_count: number | null;
-  /** Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of successful Edit tool calls in Cowork sessions. Null while the file-edit metrics are not enabled for this organization. */
   edit_tool_count: number | null;
@@ -1516,7 +1518,7 @@ export interface AnalyticsCoworkMetrics {
   notebook_edit_tool_count: number | null;
   /** Total number of plugin invocations in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. */
   plugins_used_count: number | null;
-  /** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   sessions_with_file_edits_count: number | null;
   /** Total number of skill invocations in Cowork sessions */
   skills_used_count: number;
@@ -1527,9 +1529,9 @@ export interface AnalyticsCoworkMetrics {
 export interface AnalyticsDesignMetrics {
   /** Number of distinct Claude Design projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Design projects the user worked in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
-  /** Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Design sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
   /** Number of messages sent in Claude Design sessions */
   message_count: number;
@@ -1538,11 +1540,11 @@ export interface AnalyticsDesignMetrics {
 export interface AnalyticsOfficeProductMetrics {
   /** Number of MCP connector invocations */
   connectors_used_count: number;
-  /** Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct MCP connectors used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of messages sent */
   message_count: number;
@@ -1560,7 +1562,7 @@ export interface AnalyticsOfficeMetrics {
 export interface AnalyticsScienceMetrics {
   /** Number of delegations (handoffs to a specialized agent) in Claude Science sessions */
   delegation_count: number;
-  /** Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Science sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
   /** Number of messages sent in Claude Science sessions */
   message_count: number;
@@ -2329,6 +2331,8 @@ export interface ListResponseWorkspaceMemberSchema {
   /** Last ID in the `data` list. Can be used as the `after_id` for the next page. */
   last_id: string | null;
 }
+/** Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`. */
+export type ListWorkspacesRequestUserProfileIdsList = Array<string>;
 /** Only the Workspaces with these IDs, at most 100. `include_archived` and `include_default` still apply, and IDs of Workspaces the caller can't list are left out. */
 export type ListWorkspacesRequestIdsList = Array<string>;
 export interface ListWorkspacesRequest {
@@ -2336,6 +2340,8 @@ export interface ListWorkspacesRequest {
   include_archived?: boolean | undefined;
   /** Whether to include the organization's default Workspace in the response */
   include_default?: boolean | undefined;
+  /** Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`. */
+  user_profile_ids__?: ListWorkspacesRequestUserProfileIdsList | undefined;
   /** Only the Workspaces with these IDs, at most 100. `include_archived` and `include_default` still apply, and IDs of Workspaces the caller can't list are left out. */
   ids__?: ListWorkspacesRequestIdsList | undefined;
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */
@@ -2574,7 +2580,7 @@ export interface UpdateWorkspaceRequest {
   name?: string | undefined;
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags?: UpdateWorkspaceRequestTagsMap | null | undefined;
-  /** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. Once set, it can't be replaced or removed (sending the same ID again changes nothing); only deleting the user profile clears it. It can't be set on a Workspace whose External Key isn't bound to this user profile. The default Workspace can't have a user profile. */
+  /** ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. Once set, it can't be replaced or removed (sending the same ID again changes nothing), and the user profile can't be deleted until every Workspace that has it is archived. It can't be set on a Workspace whose External Key isn't bound to this user profile. The default Workspace can't have a user profile. */
   user_profile_id?: string | undefined;
 }
 export interface UpdateWorkspaceMemberRequest {
@@ -2651,7 +2657,7 @@ export const addFederationRuleWorkspace: API.OperationMethod<
 }));
 
 export type AddRbacGroupMemberError = AnthropicOpError;
-/** Add RBAC Group Member Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude Enterprise organizations only. */
+/** Add RBAC Group Member Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API. The RBAC Groups API is available to Claude Enterprise organizations only. */
 export const addRbacGroupMember: API.OperationMethod<
   AddRbacGroupMemberRequest,
   RbacGroupMember,
@@ -2867,7 +2873,7 @@ export const createRbacGroup: API.OperationMethod<
 }));
 
 export type CreateServiceAccountError = AnthropicOpError;
-/** Create Service Account **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](/docs/en/manage-claude/wif-admin-api). Create a service account. A service account is a named workload identity that federation rules target. `organization_role` is `developer` (default) or `admin`; a rule may only be created or retargeted to grant `org:admin` scope when the target's `organization_role` is `admin`. Creating an `admin`-role service account requires an interactive credential (a user OAuth token or a Console session) -- a workload may only create `developer`-role service accounts. */
+/** Create Service Account **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload identity federation rule; Admin API keys are not accepted. See [Manage WIF with the Admin API](/docs/en/manage-claude/wif-admin-api). Create a service account. A service account is a named workload identity that federation rules target. `organization_role` is `developer` (default) or `admin`. A token with `org:admin` scope can do only what the service account's roles allow. Creating an `admin`-role service account requires an interactive credential (a user OAuth token or a Console session) -- a workload may only create `developer`-role service accounts. */
 export const createServiceAccount: API.OperationMethod<
   CreateServiceAccountRequest,
   ServiceAccount,
@@ -2975,7 +2981,7 @@ export const deleteInvite: API.OperationMethod<
 }));
 
 export type DeleteRbacGroupError = AnthropicOpError;
-/** Delete RBAC Group Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude Enterprise organizations only. */
+/** Delete RBAC Group Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected. The RBAC Groups API is available to Claude Enterprise organizations only. */
 export const deleteRbacGroup: API.OperationMethod<
   DeleteRbacGroupRequest,
   DeleteRbacGroupResponse,
@@ -3134,7 +3140,7 @@ export const getAnalyticsConnectors: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetAnalyticsPluginsError = AnthropicOpError;
-/** Get Plugin Usage Get per-plugin install + invocation usage for a given day, with pagination. Returns plugin usage metrics for the organization across Cowork and Claude Code, sorted by plugin name. The `plugin_name` value `third-party` is an aggregate bucket, not a plugin: it collects plugin activity, from either surface, for which the reporting client did not provide a plugin name -- so an organization's own plugins can contribute both to their own named rows and to this bucket. Use `group_by[]` to break usage out per member, per RBAC group, or per product surface (Cowork / Claude Code), and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Requires an API key with the `read:analytics` scope. `starting_date` / `ending_date` select range-rollup mode like `/skills`. */
+/** Get Plugin Usage Get per-plugin install + invocation usage for a given day, with pagination. Returns plugin usage metrics for the organization across Claude Code, Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai chat), sorted by plugin name. The `plugin_name` value `third-party` is an aggregate bucket, not a plugin: it collects plugin activity, from any surface, for which the reporting client did not provide a plugin name -- so an organization's own plugins can contribute both to their own named rows and to this bucket. The `plugin_name` value `anthropic-skills` is usually not a plugin that members installed. It collects use of skills that the Claude desktop app adds to some of the Cowork and Claude Code sessions it runs, such as Anthropic's built-in skills and skills enabled on a member's account. Skills used in chat or in cloud sessions almost never add to this row. So it can fall even when skill use does not, for example when work moves to chat or cloud sessions after Chat and Cowork unified is turned on. Skill use recorded without any plugin is in no `/plugins` row. `third-party` does not collect it, because that row is for plugins whose name was not provided. Outside those desktop sessions, this can include skills enabled on a member's account. Use `/skills` to track skill use. Use `group_by[]` to break usage out per member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Requires an API key with the `read:analytics` scope. `starting_date` / `ending_date` select range-rollup mode like `/skills`. */
 export const getAnalyticsPlugins: API.PaginatedOperationMethod<
   GetAnalyticsPluginsRequest,
   AnalyticsPluginsResponse,
@@ -4119,7 +4125,7 @@ export const removeFederationRuleWorkspace: API.OperationMethod<
 }));
 
 export type RemoveRbacGroupMemberError = AnthropicOpError;
-/** Remove RBAC Group Member Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude Enterprise organizations only. */
+/** Remove RBAC Group Member Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API. The RBAC Groups API is available to Claude Enterprise organizations only. */
 export const removeRbacGroupMember: API.OperationMethod<
   RemoveRbacGroupMemberRequest,
   DeleteRbacGroupMemberResponse,
@@ -4191,7 +4197,7 @@ export const updateApiKey: API.OperationMethod<
 }));
 
 export type UpdateComplianceSettingsError = AnthropicOpError;
-/** Update Compliance Settings Update your organization's Compliance Settings. Setting `state` to `enabled` turns on the Compliance API and begins capturing organization activity events. Setting it to `disabled` turns both off. Access Transparency events are an exception: they are still captured while the Compliance API is disabled, and the Compliance API activity feed returns them once it is enabled again. `state` reflects whether the Compliance API is enabled. A request that sets `state` to its current value succeeds and leaves the resource unchanged. A `disabled` request stays in effect until a later `enabled` request or the organization's next provisioning action that enables Access Transparency: enabling Access Transparency also enables the Compliance API, which serves its activity events, so such provisioning (including re-runs) re-enables the Compliance API even after a `disabled` request. Automated provisioning never disables compliance settings. */
+/** Update Compliance Settings Update your organization's Compliance Settings. Setting `state` to `enabled` turns on the Compliance API and begins capturing organization activity events. Setting it to `disabled` turns both off. Access Transparency events are an exception: they are still captured while the Compliance API is disabled, and the Compliance API activity feed returns them once it is enabled again. `state` reflects whether the Compliance API is enabled. A request that sets `state` to its current value succeeds and leaves the resource unchanged. Automated provisioning never disables compliance settings. A `disabled` request that would turn the Compliance API off can be refused with a 400 error (`error_code` `compliance_api_in_use`) if the organization has a feature that requires it. The error message says which feature. */
 export const updateComplianceSettings: API.OperationMethod<
   UpdateComplianceSettingsRequest,
   ComplianceSettings,
@@ -4263,7 +4269,7 @@ export const updateFederationRule: API.OperationMethod<
 }));
 
 export type UpdateRbacGroupError = AnthropicOpError;
-/** Update RBAC Group Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude Enterprise organizations only. */
+/** Update RBAC Group Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API. The RBAC Groups API is available to Claude Enterprise organizations only. */
 export const updateRbacGroup: API.OperationMethod<
   UpdateRbacGroupRequest,
   RbacGroup,
@@ -5117,6 +5123,7 @@ function __c31(j: number): any {
           estimated_overage_spend: S.NullOr(S.String),
           invocation_count: S.NullOr(S.Number),
           office_metrics: __S(996, __c31, 4),
+          plugin_id: S.NullOr(S.String),
           product: S.optional(S.NullOr(S.String)),
           rbac_group_id: S.optional(S.NullOr(S.String)),
           rbac_group_name: S.optional(S.NullOr(S.String)),
@@ -6429,6 +6436,7 @@ function __c83(j: number): any {
         S.Struct({
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           include_default: S.optional(S.Boolean.pipe(T.Query())),
+          user_profile_ids__: S.optional(__S(2048, __c64, 0).pipe(T.Query("user_profile_ids[]"))),
           ids__: S.optional(__S(2048, __c64, 0).pipe(T.Query("ids[]"))),
           before_id: S.optional(S.String.pipe(T.Query())),
           after_id: S.optional(S.String.pipe(T.Query())),

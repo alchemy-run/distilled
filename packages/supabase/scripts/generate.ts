@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into an Effect
  * SDK.
@@ -14,6 +13,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * sensitive / error matchers) and the protocol/retry names. Supabase's wire
  * is plain JSON with no envelope and no pagination, so the spec stays small.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";

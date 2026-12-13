@@ -25,6 +25,7 @@
  * error, `success` being a boolean, the HMAC key being a secret) is in
  * `patches/`.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { writeModel } from "@distilled.cloud/dev/codegen/models";

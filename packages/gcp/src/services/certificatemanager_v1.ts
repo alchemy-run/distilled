@@ -43,7 +43,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +64,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +85,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,11 +106,21 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The request message for Operations.CancelOperation. */
 export interface CancelOperationRequest {}
 export interface CancelProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be cancelled. */
   name: string;
   /** Request body */
@@ -94,11 +128,6 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-export type StringMap = { [key: string]: string | undefined };
-export type CertificateIssuanceConfigKeyAlgorithmEnum =
-  | "KEY_ALGORITHM_UNSPECIFIED"
-  | "RSA_2048"
-  | "ECDSA_P256";
 /** Contains information required to contact CA service. */
 export interface CertificateAuthorityServiceConfig {
   /** Required. A CA pool resource used to issue a certificate. The CA pool string has a relative resource path following the form "projects/{project}/locations/{location}/caPools/{ca_pool}". */
@@ -109,30 +138,37 @@ export interface CertificateAuthorityConfig {
   /** Defines a CertificateAuthorityServiceConfig. */
   certificateAuthorityServiceConfig?: CertificateAuthorityServiceConfig | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
+export type CertificateIssuanceConfigKeyAlgorithmEnum =
+  | "KEY_ALGORITHM_UNSPECIFIED"
+  | "RSA_2048"
+  | "ECDSA_P256";
 /** CertificateIssuanceConfig specifies how to issue and manage a certificate. */
 export interface CertificateIssuanceConfig {
   /** Required. Workload certificate lifetime requested. */
   lifetime?: string | undefined;
-  /** Optional. One or more paragraphs of text description of a CertificateIssuanceConfig. */
-  description?: string | undefined;
-  /** Required. Specifies the percentage of elapsed time of the certificate lifetime to wait before renewing the certificate. Must be a number between 1-99, inclusive. */
-  rotationWindowPercentage?: number | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
-  tags?: StringMap | undefined;
-  /** Output only. The creation timestamp of a CertificateIssuanceConfig. */
-  createTime?: string | undefined;
   /** Output only. The last update timestamp of a CertificateIssuanceConfig. */
   updateTime?: string | undefined;
-  /** Required. The key algorithm to use when generating the private key. */
-  keyAlgorithm?: CertificateIssuanceConfigKeyAlgorithmEnum | (string & {}) | undefined;
-  /** Identifier. A user-defined name of the certificate issuance config. CertificateIssuanceConfig names must be unique globally and match pattern `projects/*\/locations/*\/certificateIssuanceConfigs/*`. */
-  name?: string | undefined;
   /** Required. The CA that issues the workload certificate. It includes the CA address, type, authentication to CA service, etc. */
   certificateAuthorityConfig?: CertificateAuthorityConfig | undefined;
+  /** Optional. One or more paragraphs of text description of a CertificateIssuanceConfig. */
+  description?: string | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
+  tags?: StringMap | undefined;
+  /** Identifier. A user-defined name of the certificate issuance config. CertificateIssuanceConfig names must be unique globally and match pattern `projects/*\/locations/*\/certificateIssuanceConfigs/*`. */
+  name?: string | undefined;
+  /** Output only. The creation timestamp of a CertificateIssuanceConfig. */
+  createTime?: string | undefined;
+  /** Required. Specifies the percentage of elapsed time of the certificate lifetime to wait before renewing the certificate. Must be a number between 1-99, inclusive. */
+  rotationWindowPercentage?: number | undefined;
+  /** Required. The key algorithm to use when generating the private key. */
+  keyAlgorithm?: CertificateIssuanceConfigKeyAlgorithmEnum | (string & {}) | undefined;
   /** Optional. Set of labels associated with a CertificateIssuanceConfig. */
   labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsCertificateIssuanceConfigsRequest extends CertificateIssuanceConfig {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the certificate issuance config. Must be in the format `projects/*\/locations/*`. */
   parent: string;
   /** Required. A user-provided name of the certificate config. */
@@ -142,136 +178,116 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
 }
 export type IntegerList = Array<number>;
 /** Defines IP configuration where this Certificate Map is serving. */
 export interface IpConfig {
-  /** Output only. Ports. */
-  ports?: IntegerList | undefined;
   /** Output only. An external IP address. */
   ipAddress?: string | undefined;
+  /** Output only. Ports. */
+  ports?: IntegerList | undefined;
 }
 export type IpConfigList = Array<IpConfig>;
 /** Describes a Target Proxy that uses this Certificate Map. */
 export interface GclbTarget {
-  /** Output only. IP configurations for this Target Proxy where the Certificate Map is serving. */
-  ipConfigs?: IpConfigList | undefined;
   /** Output only. This field returns the resource name in the following format: `//compute.googleapis.com/projects/*\/global/targetSslProxies/*`. */
   targetSslProxy?: string | undefined;
+  /** Output only. IP configurations for this Target Proxy where the Certificate Map is serving. */
+  ipConfigs?: IpConfigList | undefined;
   /** Output only. This field returns the resource name in the following format: `//compute.googleapis.com/projects/*\/global/targetHttpsProxies/*`. */
   targetHttpsProxy?: string | undefined;
 }
 export type GclbTargetList = Array<GclbTarget>;
 /** Defines a collection of certificate configurations. */
 export interface CertificateMap {
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
-  tags?: StringMap | undefined;
-  /** Output only. The creation timestamp of a Certificate Map. */
-  createTime?: string | undefined;
-  /** Output only. The update timestamp of a Certificate Map. */
-  updateTime?: string | undefined;
   /** Identifier. A user-defined name of the Certificate Map. Certificate Map names must be unique globally and match pattern `projects/*\/locations/*\/certificateMaps/*`. */
   name?: string | undefined;
-  /** Output only. A list of GCLB targets that use this Certificate Map. A Target Proxy is only present on this list if it's attached to a Forwarding Rule. */
-  gclbTargets?: GclbTargetList | undefined;
-  /** Optional. Set of labels associated with a Certificate Map. */
-  labels?: StringMap | undefined;
   /** Optional. One or more paragraphs of text description of a certificate map. */
   description?: string | undefined;
+  /** Output only. The update timestamp of a Certificate Map. */
+  updateTime?: string | undefined;
+  /** Output only. A list of GCLB targets that use this Certificate Map. A Target Proxy is only present on this list if it's attached to a Forwarding Rule. */
+  gclbTargets?: GclbTargetList | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
+  tags?: StringMap | undefined;
+  /** Optional. Set of labels associated with a Certificate Map. */
+  labels?: StringMap | undefined;
+  /** Output only. The creation timestamp of a Certificate Map. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsCertificateMapsRequest extends CertificateMap {
-  /** Required. The parent resource of the certificate map. Must be in the format `projects/*\/locations/*`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A user-provided name of the certificate map. */
   certificateMapId?: string | undefined;
+  /** Required. The parent resource of the certificate map. Must be in the format `projects/*\/locations/*`. */
+  parent: string;
 }
 export type CertificateMapEntryMatcherEnum = "MATCHER_UNSPECIFIED" | "PRIMARY";
-export type CertificateMapEntryStateEnum = "SERVING_STATE_UNSPECIFIED" | "ACTIVE" | "PENDING";
 export type StringList = Array<string>;
+export type CertificateMapEntryStateEnum = "SERVING_STATE_UNSPECIFIED" | "ACTIVE" | "PENDING";
 /** Defines a certificate map entry. */
 export interface CertificateMapEntry {
-  /** A predefined matcher for particular cases, other than SNI selection. */
-  matcher?: CertificateMapEntryMatcherEnum | (string & {}) | undefined;
   /** A Hostname (FQDN, e.g. `example.com`) or a wildcard hostname expression (`*.example.com`) for a set of hostnames with common suffix. Used as Server Name Indication (SNI) for selecting a proper certificate. */
   hostname?: string | undefined;
-  /** Output only. The creation timestamp of a Certificate Map Entry. */
-  createTime?: string | undefined;
-  /** Output only. The update timestamp of a Certificate Map Entry. */
-  updateTime?: string | undefined;
-  /** Output only. A serving state of this Certificate Map Entry. */
-  state?: CertificateMapEntryStateEnum | (string & {}) | undefined;
-  /** Optional. Set of labels associated with a Certificate Map Entry. */
-  labels?: StringMap | undefined;
-  /** Optional. One or more paragraphs of text description of a certificate map entry. */
-  description?: string | undefined;
+  /** A predefined matcher for particular cases, other than SNI selection. */
+  matcher?: CertificateMapEntryMatcherEnum | (string & {}) | undefined;
   /** Identifier. A user-defined name of the Certificate Map Entry. Certificate Map Entry names must be unique globally and match pattern `projects/*\/locations/*\/certificateMaps/*\/certificateMapEntries/*`. */
   name?: string | undefined;
   /** Optional. A set of Certificates defines for the given `hostname`. There can be defined up to four certificates in each Certificate Map Entry. Each certificate must match pattern `projects/*\/locations/*\/certificates/*`. */
   certificates?: StringList | undefined;
+  /** Output only. A serving state of this Certificate Map Entry. */
+  state?: CertificateMapEntryStateEnum | (string & {}) | undefined;
+  /** Optional. Set of labels associated with a Certificate Map Entry. */
+  labels?: StringMap | undefined;
+  /** Output only. The creation timestamp of a Certificate Map Entry. */
+  createTime?: string | undefined;
+  /** Optional. One or more paragraphs of text description of a certificate map entry. */
+  description?: string | undefined;
+  /** Output only. The update timestamp of a Certificate Map Entry. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsCertificateMapsCertificateMapEntriesRequest extends CertificateMapEntry {
-  /** Required. The parent resource of the certificate map entry. Must be in the format `projects/*\/locations/*\/certificateMaps/*`. */
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A user-provided name of the certificate map entry. */
   certificateMapEntryId?: string | undefined;
+  /** Required. The parent resource of the certificate map entry. Must be in the format `projects/*\/locations/*\/certificateMaps/*`. */
+  parent: string;
 }
-export type ManagedIdentityCertificateStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "PROVISIONING"
-  | "FAILED"
-  | "ACTIVE";
-export type ProvisioningIssueReasonEnum =
-  | "REASON_UNSPECIFIED"
-  | "AUTHORIZATION_ISSUE"
-  | "RATE_LIMITED";
-/** Information about issues with provisioning a Managed Certificate. */
-export interface ProvisioningIssue {
-  /** Output only. Human readable explanation about the issue. Provided to help address the configuration issues. Not guaranteed to be stable. For programmatic access use Reason enum. */
-  details?: string | undefined;
-  /** Output only. Reason for provisioning failures. */
-  reason?: ProvisioningIssueReasonEnum | (string & {}) | undefined;
+/** Defines a resource that uses the certificate. */
+export interface UsedBy {
+  /** Output only. Full name of the resource https://google.aip.dev/122#full-resource-names, e.g. `//certificatemanager.googleapis.com/projects/*\/locations/*\/certificateMaps/*\/certificateMapEntries/*` or `//compute.googleapis.com/projects/*\/locations/*\/targetHttpsProxies/*`. */
+  name?: string | undefined;
 }
-/** Configuration and state of a Managed Identity Certificate. Certificate Manager provisions and renews Managed Identity Certificates automatically, for as long as it's authorized to do so. */
-export interface ManagedIdentityCertificate {
-  /** Required. Immutable. SPIFFE ID of the Managed Identity used for this certificate. */
-  identity?: string | undefined;
-  /** Output only. State of the managed certificate resource. */
-  state?: ManagedIdentityCertificateStateEnum | (string & {}) | undefined;
-  /** Output only. Information about issues with provisioning a managed certificate. */
-  provisioningIssue?: ProvisioningIssue | undefined;
-}
-export type AuthorizationAttemptInfoFailureReasonEnum =
-  | "FAILURE_REASON_UNSPECIFIED"
-  | "CONFIG"
-  | "CAA"
-  | "RATE_LIMITED";
+export type UsedByList = Array<UsedBy>;
 /** IPs troubleshooting information. */
 export interface IPs {
-  /** Output only. The list of IP addresses, where the certificate is attached, but port 443 is not open. */
-  servingOnAltPorts?: StringList | undefined;
   /** Output only. The list of IP addresses, where the certificate is attached and port 443 is open. */
   serving?: StringList | undefined;
   /** Output only. The list of IP addresses resolved from the domain's A/AAAA records. Can contain both ipv4 and ipv6 addresses. */
   resolved?: StringList | undefined;
+  /** Output only. The list of IP addresses, where the certificate is attached, but port 443 is not open. */
+  servingOnAltPorts?: StringList | undefined;
 }
 export type TroubleshootingIssuesItemEnum =
   | "ISSUE_UNSPECIFIED"
@@ -285,12 +301,12 @@ export type TroubleshootingIssuesItemEnumList = Array<
 >;
 /** CNAME troubleshooting information. */
 export interface CNAME {
-  /** Output only. The expected value of the CNAME record for the domain, equals to `dns_resource_record.data` in the corresponding `DnsAuthorization`. */
-  expectedData?: string | undefined;
   /** Output only. The resolved CNAME chain. Empty list if the CNAME record for `CNAME.name` is not found. Otherwise the first item is the value of the CNAME record for `CNAME.name`. If the CNAME chain is longer, the second item is the value of the CNAME record for the first item, and so on. */
   resolvedData?: StringList | undefined;
   /** Output only. The name of the CNAME record for the domain, equals to `dns_resource_record.name` in the corresponding `DnsAuthorization`. */
   name?: string | undefined;
+  /** Output only. The expected value of the CNAME record for the domain, equals to `dns_resource_record.data` in the corresponding `DnsAuthorization`. */
+  expectedData?: string | undefined;
 }
 /** Troubleshooting information for the authorization attempt. */
 export interface Troubleshooting {
@@ -301,6 +317,11 @@ export interface Troubleshooting {
   /** Output only. CNAME troubleshooting information. */
   cname?: CNAME | undefined;
 }
+export type AuthorizationAttemptInfoFailureReasonEnum =
+  | "FAILURE_REASON_UNSPECIFIED"
+  | "CONFIG"
+  | "CAA"
+  | "RATE_LIMITED";
 export type AuthorizationAttemptInfoStateEnum =
   | "STATE_UNSPECIFIED"
   | "AUTHORIZING"
@@ -308,20 +329,31 @@ export type AuthorizationAttemptInfoStateEnum =
   | "FAILED";
 /** State of the latest attempt to authorize a domain for certificate issuance. */
 export interface AuthorizationAttemptInfo {
-  /** Output only. Reason for failure of the authorization attempt for the domain. */
-  failureReason?: AuthorizationAttemptInfoFailureReasonEnum | (string & {}) | undefined;
-  /** Output only. Troubleshooting information for the authorization attempt. This field is only populated if the authorization attempt failed. */
-  troubleshooting?: Troubleshooting | undefined;
-  /** Output only. The timestamp, when the authorization attempt was made. */
-  attemptTime?: string | undefined;
-  /** Output only. State of the domain for managed certificate issuance. */
-  state?: AuthorizationAttemptInfoStateEnum | (string & {}) | undefined;
   /** Output only. Human readable explanation for reaching the state. Provided to help address the configuration issues. Not guaranteed to be stable. For programmatic access use FailureReason enum. */
   details?: string | undefined;
   /** Output only. Domain name of the authorization attempt. */
   domain?: string | undefined;
+  /** Output only. Troubleshooting information for the authorization attempt. This field is only populated if the authorization attempt failed. */
+  troubleshooting?: Troubleshooting | undefined;
+  /** Output only. Reason for failure of the authorization attempt for the domain. */
+  failureReason?: AuthorizationAttemptInfoFailureReasonEnum | (string & {}) | undefined;
+  /** Output only. State of the domain for managed certificate issuance. */
+  state?: AuthorizationAttemptInfoStateEnum | (string & {}) | undefined;
+  /** Output only. The timestamp, when the authorization attempt was made. */
+  attemptTime?: string | undefined;
 }
 export type AuthorizationAttemptInfoList = Array<AuthorizationAttemptInfo>;
+export type ProvisioningIssueReasonEnum =
+  | "REASON_UNSPECIFIED"
+  | "AUTHORIZATION_ISSUE"
+  | "RATE_LIMITED";
+/** Information about issues with provisioning a Managed Certificate. */
+export interface ProvisioningIssue {
+  /** Output only. Reason for provisioning failures. */
+  reason?: ProvisioningIssueReasonEnum | (string & {}) | undefined;
+  /** Output only. Human readable explanation about the issue. Provided to help address the configuration issues. Not guaranteed to be stable. For programmatic access use Reason enum. */
+  details?: string | undefined;
+}
 export type ManagedCertificateStateEnum =
   | "STATE_UNSPECIFIED"
   | "PROVISIONING"
@@ -331,63 +363,73 @@ export type ManagedCertificateStateEnum =
 export interface ManagedCertificate {
   /** Output only. Detailed state of the latest authorization attempt for each domain specified for managed certificate resource. */
   authorizationAttemptInfo?: AuthorizationAttemptInfoList | undefined;
-  /** Output only. Information about issues with provisioning a Managed Certificate. */
-  provisioningIssue?: ProvisioningIssue | undefined;
   /** Optional. Immutable. Authorizations that will be used for performing domain authorization. */
   dnsAuthorizations?: StringList | undefined;
   /** Optional. Immutable. The resource name for a CertificateIssuanceConfig used to configure private PKI certificates in the format `projects/*\/locations/*\/certificateIssuanceConfigs/*`. If this field is not set, the certificates will instead be publicly signed as documented at https://cloud.google.com/load-balancing/docs/ssl-certificates/google-managed-certs#caa. */
   issuanceConfig?: string | undefined;
-  /** Output only. State of the managed certificate resource. */
-  state?: ManagedCertificateStateEnum | (string & {}) | undefined;
+  /** Output only. Information about issues with provisioning a Managed Certificate. */
+  provisioningIssue?: ProvisioningIssue | undefined;
   /** Optional. Immutable. The domains for which a managed SSL certificate will be generated. Wildcard domains are only supported with DNS challenge resolution. */
   domains?: StringList | undefined;
+  /** Output only. State of the managed certificate resource. */
+  state?: ManagedCertificateStateEnum | (string & {}) | undefined;
 }
-/** Defines a resource that uses the certificate. */
-export interface UsedBy {
-  /** Output only. Full name of the resource https://google.aip.dev/122#full-resource-names, e.g. `//certificatemanager.googleapis.com/projects/*\/locations/*\/certificateMaps/*\/certificateMapEntries/*` or `//compute.googleapis.com/projects/*\/locations/*\/targetHttpsProxies/*`. */
-  name?: string | undefined;
+export type ManagedIdentityCertificateStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "PROVISIONING"
+  | "FAILED"
+  | "ACTIVE";
+/** Configuration and state of a Managed Identity Certificate. Certificate Manager provisions and renews Managed Identity Certificates automatically, for as long as it's authorized to do so. */
+export interface ManagedIdentityCertificate {
+  /** Output only. State of the managed certificate resource. */
+  state?: ManagedIdentityCertificateStateEnum | (string & {}) | undefined;
+  /** Required. Immutable. SPIFFE ID of the Managed Identity used for this certificate. */
+  identity?: string | undefined;
+  /** Output only. Information about issues with provisioning a managed certificate. */
+  provisioningIssue?: ProvisioningIssue | undefined;
 }
-export type UsedByList = Array<UsedBy>;
 export type CertificateScopeEnum = "DEFAULT" | "EDGE_CACHE" | "ALL_REGIONS" | "CLIENT_AUTH";
 /** Certificate data for a SelfManaged Certificate. SelfManaged Certificates are uploaded by the user. Updating such certificates before they expire remains the user's responsibility. */
 export interface SelfManagedCertificate {
-  /** Optional. Input only. The PEM-encoded certificate chain. Leaf certificate comes first, followed by intermediate ones if any. */
-  pemCertificate?: string | undefined;
   /** Optional. Input only. The PEM-encoded private key of the leaf certificate. */
   pemPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  /** Optional. Input only. The PEM-encoded certificate chain. Leaf certificate comes first, followed by intermediate ones if any. */
+  pemCertificate?: string | undefined;
 }
 /** Defines TLS certificate. */
 export interface Certificate {
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
-  tags?: StringMap | undefined;
-  /** Output only. The list of Subject Alternative Names of dnsName type defined in the certificate (see RFC 5280 4.2.1.6). Managed certificates that haven't been provisioned yet have this field populated with a value of the managed.domains field. */
-  sanDnsnames?: StringList | undefined;
-  /** Output only. The creation timestamp of a Certificate. */
-  createTime?: string | undefined;
-  /** Output only. The last update timestamp of a Certificate. */
-  updateTime?: string | undefined;
-  /** Output only. The expiry timestamp of a Certificate. */
-  expireTime?: string | undefined;
-  /** If set, contains configuration and state of a managed identity certificate. */
-  managedIdentity?: ManagedIdentityCertificate | undefined;
-  /** If set, contains configuration and state of a managed certificate. */
-  managed?: ManagedCertificate | undefined;
-  /** Output only. The list of resources that use this Certificate. */
-  usedBy?: UsedByList | undefined;
-  /** Optional. Immutable. The scope of the certificate. */
-  scope?: CertificateScopeEnum | (string & {}) | undefined;
-  /** If set, defines data of a self-managed certificate. */
-  selfManaged?: SelfManagedCertificate | undefined;
   /** Output only. The PEM-encoded certificate chain. */
   pemCertificate?: string | undefined;
   /** Optional. Set of labels associated with a Certificate. */
   labels?: StringMap | undefined;
-  /** Optional. One or more paragraphs of text description of a certificate. */
-  description?: string | undefined;
+  /** Output only. The expiry timestamp of a Certificate. */
+  expireTime?: string | undefined;
+  /** Output only. The list of resources that use this Certificate. */
+  usedBy?: UsedByList | undefined;
   /** Identifier. A user-defined name of the certificate. Certificate names must be unique globally and match pattern `projects/*\/locations/*\/certificates/*`. */
   name?: string | undefined;
+  /** Output only. The list of Subject Alternative Names of dnsName type defined in the certificate (see RFC 5280 4.2.1.6). Managed certificates that haven't been provisioned yet have this field populated with a value of the managed.domains field. */
+  sanDnsnames?: StringList | undefined;
+  /** If set, contains configuration and state of a managed certificate. */
+  managed?: ManagedCertificate | undefined;
+  /** Output only. The last update timestamp of a Certificate. */
+  updateTime?: string | undefined;
+  /** Optional. One or more paragraphs of text description of a certificate. */
+  description?: string | undefined;
+  /** If set, contains configuration and state of a managed identity certificate. */
+  managedIdentity?: ManagedIdentityCertificate | undefined;
+  /** Optional. Immutable. The scope of the certificate. */
+  scope?: CertificateScopeEnum | (string & {}) | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
+  tags?: StringMap | undefined;
+  /** If set, defines data of a self-managed certificate. */
+  selfManaged?: SelfManagedCertificate | undefined;
+  /** Output only. The creation timestamp of a Certificate. */
+  createTime?: string | undefined;
 }
 export interface CreateProjectsLocationsCertificatesRequest extends Certificate {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A user-provided name of the certificate. */
   certificateId?: string | undefined;
   /** Required. The parent resource of the certificate. Must be in the format `projects/*\/locations/*`. */
@@ -405,167 +447,203 @@ export interface DnsResourceRecord {
 export type DnsAuthorizationTypeEnum = "TYPE_UNSPECIFIED" | "FIXED_RECORD" | "PER_PROJECT_RECORD";
 /** A DnsAuthorization resource describes a way to perform domain authorization for certificate issuance. */
 export interface DnsAuthorization {
-  /** Output only. DNS Resource Record that needs to be added to DNS configuration. */
-  dnsResourceRecord?: DnsResourceRecord | undefined;
-  /** Optional. Set of labels associated with a DnsAuthorization. */
-  labels?: StringMap | undefined;
-  /** Optional. One or more paragraphs of text description of a DnsAuthorization. */
-  description?: string | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
-  tags?: StringMap | undefined;
-  /** Required. Immutable. A domain that is being authorized. A DnsAuthorization resource covers a single domain and its wildcard, e.g. authorization for `example.com` can be used to issue certificates for `example.com` and `*.example.com`. */
-  domain?: string | undefined;
   /** Output only. The creation timestamp of a DnsAuthorization. */
   createTime?: string | undefined;
   /** Output only. The last update timestamp of a DnsAuthorization. */
   updateTime?: string | undefined;
+  /** Output only. DNS Resource Record that needs to be added to DNS configuration. */
+  dnsResourceRecord?: DnsResourceRecord | undefined;
+  /** Required. Immutable. A domain that is being authorized. A DnsAuthorization resource covers a single domain and its wildcard, e.g. authorization for `example.com` can be used to issue certificates for `example.com` and `*.example.com`. */
+  domain?: string | undefined;
   /** Optional. Immutable. Type of DnsAuthorization. If unset during resource creation the following default will be used: - in location `global`: FIXED_RECORD, - in other locations: PER_PROJECT_RECORD. */
   type?: DnsAuthorizationTypeEnum | (string & {}) | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
+  tags?: StringMap | undefined;
+  /** Optional. Set of labels associated with a DnsAuthorization. */
+  labels?: StringMap | undefined;
   /** Identifier. A user-defined name of the dns authorization. DnsAuthorization names must be unique globally and match pattern `projects/*\/locations/*\/dnsAuthorizations/*`. */
   name?: string | undefined;
+  /** Optional. One or more paragraphs of text description of a DnsAuthorization. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsDnsAuthorizationsRequest extends DnsAuthorization {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A user-provided name of the dns authorization. */
   dnsAuthorizationId?: string | undefined;
   /** Required. The parent resource of the dns authorization. Must be in the format `projects/*\/locations/*`. */
   parent: string;
 }
-/** Defines an intermediate CA. */
-export interface IntermediateCA {
-  /** PEM intermediate certificate used for building up paths for validation. Each certificate provided in PEM format may occupy up to 5kB. */
-  pemCertificate?: string | undefined;
-}
-export type IntermediateCAList = Array<IntermediateCA>;
 /** Defines a trust anchor. */
 export interface TrustAnchor {
   /** PEM root certificate of the PKI used for validation. Each certificate provided in PEM format may occupy up to 5kB. */
   pemCertificate?: string | undefined;
 }
 export type TrustAnchorList = Array<TrustAnchor>;
+/** Defines an intermediate CA. */
+export interface IntermediateCA {
+  /** PEM intermediate certificate used for building up paths for validation. Each certificate provided in PEM format may occupy up to 5kB. */
+  pemCertificate?: string | undefined;
+}
+export type IntermediateCAList = Array<IntermediateCA>;
 /** Defines a trust store. */
 export interface TrustStore {
-  /** Optional. Set of intermediate CA certificates used for the path building phase of chain validation. The field is currently not supported if TrustConfig is used for the workload certificate feature. */
-  intermediateCas?: IntermediateCAList | undefined;
   /** Optional. List of Trust Anchors to be used while performing validation against a given TrustStore. */
   trustAnchors?: TrustAnchorList | undefined;
+  /** Optional. Set of intermediate CA certificates used for the path building phase of chain validation. The field is currently not supported if TrustConfig is used for the workload certificate feature. */
+  intermediateCas?: IntermediateCAList | undefined;
 }
 export type TrustStoreList = Array<TrustStore>;
+export type TrustStoreMap = { [key: string]: TrustStore | undefined };
 /** Defines an allowlisted certificate. */
 export interface AllowlistedCertificate {
   /** Required. PEM certificate that is allowlisted. The certificate can be up to 5k bytes, and must be a parseable X.509 certificate. */
   pemCertificate?: string | undefined;
 }
 export type AllowlistedCertificateList = Array<AllowlistedCertificate>;
-export type TrustStoreMap = { [key: string]: TrustStore | undefined };
 /** Defines a trust config. */
 export interface TrustConfig {
-  /** Optional. Set of trust stores to perform validation against. This field is supported when TrustConfig is configured with Load Balancers, currently not supported for SPIFFE certificate validation. Only one TrustStore specified is currently allowed. */
-  trustStores?: TrustStoreList | undefined;
-  /** Optional. A certificate matching an allowlisted certificate is always considered valid as long as the certificate is parseable, proof of private key possession is established, and constraints on the certificate's SAN field are met. */
-  allowlistedCertificates?: AllowlistedCertificateList | undefined;
   /** Optional. Set of labels associated with a TrustConfig. */
   labels?: StringMap | undefined;
-  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
-  tags?: StringMap | undefined;
+  /** Optional. Set of trust stores to perform validation against. This field is supported when TrustConfig is configured with Load Balancers, currently not supported for SPIFFE certificate validation. Only one TrustStore specified is currently allowed. */
+  trustStores?: TrustStoreList | undefined;
   /** Optional. One or more paragraphs of text description of a TrustConfig. */
   description?: string | undefined;
-  /** Output only. The creation timestamp of a TrustConfig. */
-  createTime?: string | undefined;
   /** Output only. The last update timestamp of a TrustConfig. */
   updateTime?: string | undefined;
+  /** Output only. The creation timestamp of a TrustConfig. */
+  createTime?: string | undefined;
   /** Optional. Defines a mapping from a trust domain to a TrustStore. This is used for SPIFFE certificate validation. */
   spiffeTrustStores?: TrustStoreMap | undefined;
   /** Identifier. A user-defined name of the trust config. TrustConfig names must be unique globally and match pattern `projects/*\/locations/*\/trustConfigs/*`. */
   name?: string | undefined;
+  /** This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing" */
+  tags?: StringMap | undefined;
+  /** Optional. A certificate matching an allowlisted certificate is always considered valid as long as the certificate is parseable, proof of private key possession is established, and constraints on the certificate's SAN field are met. */
+  allowlistedCertificates?: AllowlistedCertificateList | undefined;
 }
 export interface CreateProjectsLocationsTrustConfigsRequest extends TrustConfig {
-  /** Required. A user-provided name of the TrustConfig. Must match the regexp `[a-z0-9-]{1,63}`. */
-  trustConfigId?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The parent resource of the TrustConfig. Must be in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Required. A user-provided name of the TrustConfig. Must match the regexp `[a-z0-9-]{1,63}`. */
+  trustConfigId?: string | undefined;
 }
 export interface DeleteProjectsLocationsCertificateIssuanceConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the certificate issuance config to delete. Must be in the format `projects/*\/locations/*\/certificateIssuanceConfigs/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsCertificateMapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the certificate map to delete. Must be in the format `projects/*\/locations/*\/certificateMaps/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsCertificateMapsCertificateMapEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the certificate map entry to delete. Must be in the format `projects/*\/locations/*\/certificateMaps/*\/certificateMapEntries/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the certificate to delete. Must be in the format `projects/*\/locations/*\/certificates/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsDnsAuthorizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the dns authorization to delete. Must be in the format `projects/*\/locations/*\/dnsAuthorizations/*`. */
   name: string;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource to be deleted. */
   name: string;
 }
 export interface DeleteProjectsLocationsTrustConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the TrustConfig to delete. Must be in the format `projects/*\/locations/*\/trustConfigs/*`. */
   name: string;
   /** Optional. The current etag of the TrustConfig. If an etag is provided and does not match the current etag of the resource, deletion will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Resource name for the location. */
   name: string;
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Service-specific metadata. For example the available capacity at the given location. */
-  metadata?: DocumentMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Service-specific metadata. For example the available capacity at the given location. */
+  metadata?: DocumentMap | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
 }
 export interface GetProjectsLocationsCertificateIssuanceConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the certificate issuance config to describe. Must be in the format `projects/*\/locations/*\/certificateIssuanceConfigs/*`. */
   name: string;
 }
 export interface GetProjectsLocationsCertificateMapsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the certificate map to describe. Must be in the format `projects/*\/locations/*\/certificateMaps/*`. */
   name: string;
 }
 export interface GetProjectsLocationsCertificateMapsCertificateMapEntriesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the certificate map entry to describe. Must be in the format `projects/*\/locations/*\/certificateMaps/*\/certificateMapEntries/*`. */
   name: string;
 }
 export interface GetProjectsLocationsCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the certificate to describe. Must be in the format `projects/*\/locations/*\/certificates/*`. */
   name: string;
 }
 export interface GetProjectsLocationsDnsAuthorizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the dns authorization to describe. Must be in the format `projects/*\/locations/*\/dnsAuthorizations/*`. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The name of the operation resource. */
   name: string;
 }
 export interface GetProjectsLocationsTrustConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. A name of the TrustConfig to describe. Must be in the format `projects/*\/locations/*\/trustConfigs/*`. */
   name: string;
 }
 export interface ListProjectsLocationsRequest {
-  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
-  filter?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
+  filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
@@ -576,42 +654,46 @@ export interface ListProjectsLocationsRequest {
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsCertificateIssuanceConfigsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. The value returned by the last `ListCertificateIssuanceConfigsResponse`. Indicates that this is a continuation of a prior `ListCertificateIssuanceConfigs` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
   /** Optional. Filter expression to restrict the Certificates Configs returned. */
   filter?: string | undefined;
-  /** Optional. A list of Certificate Config field names used to specify the order of the returned results. The default sorting order is ascending. To specify descending order for a field, add a suffix `" desc"`. */
-  orderBy?: string | undefined;
   /** Required. The project and location from which the certificate should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
   /** Optional. Maximum number of certificate configs to return per call. */
   pageSize?: number | undefined;
+  /** Optional. A list of Certificate Config field names used to specify the order of the returned results. The default sorting order is ascending. To specify descending order for a field, add a suffix `" desc"`. */
+  orderBy?: string | undefined;
 }
 export type CertificateIssuanceConfigList = Array<CertificateIssuanceConfig>;
 /** Response for the `ListCertificateIssuanceConfigs` method. */
 export interface ListCertificateIssuanceConfigsResponse {
+  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
+  nextPageToken?: string | undefined;
   /** A list of certificate configs for the parent resource. */
   certificateIssuanceConfigs?: CertificateIssuanceConfigList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
-  /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCertificateMapsRequest {
-  /** Optional. Maximum number of certificate maps to return per call. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Filter expression to restrict the Certificates Maps returned. */
   filter?: string | undefined;
-  /** Required. The project and location from which the certificate maps should be listed, specified in the format `projects/*\/locations/*`. */
-  parent: string;
   /** Optional. A list of Certificate Map field names used to specify the order of the returned results. The default sorting order is ascending. To specify descending order for a field, add a suffix `" desc"`. */
   orderBy?: string | undefined;
+  /** Optional. Maximum number of certificate maps to return per call. */
+  pageSize?: number | undefined;
+  /** Required. The project and location from which the certificate maps should be listed, specified in the format `projects/*\/locations/*`. */
+  parent: string;
   /** Optional. The value returned by the last `ListCertificateMapsResponse`. Indicates that this is a continuation of a prior `ListCertificateMaps` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
 }
@@ -626,60 +708,66 @@ export interface ListCertificateMapsResponse {
   certificateMaps?: CertificateMapList | undefined;
 }
 export interface ListProjectsLocationsCertificateMapsCertificateMapEntriesRequest {
-  /** Optional. Filter expression to restrict the returned Certificate Map Entries. */
-  filter?: string | undefined;
-  /** Optional. The value returned by the last `ListCertificateMapEntriesResponse`. Indicates that this is a continuation of a prior `ListCertificateMapEntries` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. The project, location and certificate map from which the certificate map entries should be listed, specified in the format `projects/*\/locations/*\/certificateMaps/*`. */
+  parent: string;
   /** Optional. A list of Certificate Map Entry field names used to specify the order of the returned results. The default sorting order is ascending. To specify descending order for a field, add a suffix `" desc"`. */
   orderBy?: string | undefined;
   /** Optional. Maximum number of certificate map entries to return. The service may return fewer than this value. If unspecified, at most 50 certificate map entries will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
-  /** Required. The project, location and certificate map from which the certificate map entries should be listed, specified in the format `projects/*\/locations/*\/certificateMaps/*`. */
-  parent: string;
+  /** Optional. The value returned by the last `ListCertificateMapEntriesResponse`. Indicates that this is a continuation of a prior `ListCertificateMapEntries` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
+  /** Optional. Filter expression to restrict the returned Certificate Map Entries. */
+  filter?: string | undefined;
 }
 export type CertificateMapEntryList = Array<CertificateMapEntry>;
 /** Response for the `ListCertificateMapEntries` method. */
 export interface ListCertificateMapEntriesResponse {
-  /** A list of certificate map entries for the parent resource. */
-  certificateMapEntries?: CertificateMapEntryList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A list of certificate map entries for the parent resource. */
+  certificateMapEntries?: CertificateMapEntryList | undefined;
 }
 export interface ListProjectsLocationsCertificatesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. A list of Certificate field names used to specify the order of the returned results. The default sorting order is ascending. To specify descending order for a field, add a suffix `" desc"`. */
   orderBy?: string | undefined;
-  /** Optional. Maximum number of certificates to return per call. */
-  pageSize?: number | undefined;
   /** Optional. Filter expression to restrict the Certificates returned. */
   filter?: string | undefined;
-  /** Optional. The value returned by the last `ListCertificatesResponse`. Indicates that this is a continuation of a prior `ListCertificates` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** Required. The project and location from which the certificate should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Optional. The value returned by the last `ListCertificatesResponse`. Indicates that this is a continuation of a prior `ListCertificates` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
+  /** Optional. Maximum number of certificates to return per call. */
+  pageSize?: number | undefined;
 }
 export type CertificateList = Array<Certificate>;
 /** Response for the `ListCertificates` method. */
 export interface ListCertificatesResponse {
   /** A list of certificates for the parent resource. */
   certificates?: CertificateList | undefined;
-  /** A list of locations that could not be reached. */
-  unreachable?: StringList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
+  /** A list of locations that could not be reached. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsDnsAuthorizationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Optional. The value returned by the last `ListDnsAuthorizationsResponse`. Indicates that this is a continuation of a prior `ListDnsAuthorizations` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
   /** Optional. Maximum number of dns authorizations to return per call. */
   pageSize?: number | undefined;
   /** Optional. A list of Dns Authorization field names used to specify the order of the returned results. The default sorting order is ascending. To specify descending order for a field, add a suffix `" desc"`. */
   orderBy?: string | undefined;
-  /** Optional. The value returned by the last `ListDnsAuthorizationsResponse`. Indicates that this is a continuation of a prior `ListDnsAuthorizations` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
-  /** Required. The project and location from which the dns authorizations should be listed, specified in the format `projects/*\/locations/*`. */
-  parent: string;
   /** Optional. Filter expression to restrict the Dns Authorizations returned. */
   filter?: string | undefined;
+  /** Required. The project and location from which the dns authorizations should be listed, specified in the format `projects/*\/locations/*`. */
+  parent: string;
 }
 export type DnsAuthorizationList = Array<DnsAuthorization>;
 /** Response for the `ListDnsAuthorizations` method. */
@@ -692,6 +780,10 @@ export interface ListDnsAuthorizationsResponse {
   dnsAuthorizations?: DnsAuthorizationList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
   /** The standard list page token. */
@@ -700,38 +792,38 @@ export interface ListProjectsLocationsOperationsRequest {
   returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsTrustConfigsRequest {
-  /** Optional. A list of TrustConfig field names used to specify the order of the returned results. The default sorting order is ascending. To specify descending order for a field, add a suffix `" desc"`. */
-  orderBy?: string | undefined;
-  /** Optional. Filter expression to restrict the TrustConfigs returned. */
-  filter?: string | undefined;
-  /** Optional. The value returned by the last `ListTrustConfigsResponse`. Indicates that this is a continuation of a prior `ListTrustConfigs` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
-  /** Optional. Maximum number of TrustConfigs to return per call. */
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The project and location from which the TrustConfigs should be listed, specified in the format `projects/*\/locations/*`. */
   parent: string;
+  /** Optional. A list of TrustConfig field names used to specify the order of the returned results. The default sorting order is ascending. To specify descending order for a field, add a suffix `" desc"`. */
+  orderBy?: string | undefined;
+  /** Optional. Maximum number of TrustConfigs to return per call. */
+  pageSize?: number | undefined;
+  /** Optional. The value returned by the last `ListTrustConfigsResponse`. Indicates that this is a continuation of a prior `ListTrustConfigs` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
+  /** Optional. Filter expression to restrict the TrustConfigs returned. */
+  filter?: string | undefined;
 }
 export type TrustConfigList = Array<TrustConfig>;
 /** Response for the `ListTrustConfigs` method. */
 export interface ListTrustConfigsResponse {
-  /** A list of TrustConfigs for the parent resource. */
-  trustConfigs?: TrustConfigList | undefined;
   /** If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`. */
   nextPageToken?: string | undefined;
+  /** A list of TrustConfigs for the parent resource. */
+  trustConfigs?: TrustConfigList | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
 }
@@ -739,12 +831,16 @@ export interface PatchProjectsLocationsCertificateIssuanceConfigsRequest extends
   CertificateIssuanceConfig,
   "name"
 > {
-  /** Identifier. A user-defined name of the certificate issuance config. CertificateIssuanceConfig names must be unique globally and match pattern `projects/*\/locations/*\/certificateIssuanceConfigs/*`. */
-  name: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. */
   updateMask?: string | undefined;
+  /** Identifier. A user-defined name of the certificate issuance config. CertificateIssuanceConfig names must be unique globally and match pattern `projects/*\/locations/*\/certificateIssuanceConfigs/*`. */
+  name: string;
 }
 export interface PatchProjectsLocationsCertificateMapsRequest extends Omit<CertificateMap, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. */
   updateMask?: string | undefined;
   /** Identifier. A user-defined name of the Certificate Map. Certificate Map names must be unique globally and match pattern `projects/*\/locations/*\/certificateMaps/*`. */
@@ -754,31 +850,39 @@ export interface PatchProjectsLocationsCertificateMapsCertificateMapEntriesReque
   CertificateMapEntry,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. */
   updateMask?: string | undefined;
   /** Identifier. A user-defined name of the Certificate Map Entry. Certificate Map Entry names must be unique globally and match pattern `projects/*\/locations/*\/certificateMaps/*\/certificateMapEntries/*`. */
   name: string;
 }
 export interface PatchProjectsLocationsCertificatesRequest extends Omit<Certificate, "name"> {
-  /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. A user-defined name of the certificate. Certificate names must be unique globally and match pattern `projects/*\/locations/*\/certificates/*`. */
   name: string;
+  /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsDnsAuthorizationsRequest extends Omit<
   DnsAuthorization,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. */
   updateMask?: string | undefined;
   /** Identifier. A user-defined name of the dns authorization. DnsAuthorization names must be unique globally and match pattern `projects/*\/locations/*\/dnsAuthorizations/*`. */
   name: string;
 }
 export interface PatchProjectsLocationsTrustConfigsRequest extends Omit<TrustConfig, "name"> {
-  /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. */
-  updateMask?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Identifier. A user-defined name of the trust config. TrustConfig names must be unique globally and match pattern `projects/*\/locations/*\/trustConfigs/*`. */
   name: string;
+  /** Required. The update mask applies to the resource. For the `FieldMask` definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask. */
+  updateMask?: string | undefined;
 }
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -1601,8 +1705,9 @@ function __c0(j: number): any {
         S.Extend(
           __S(21, __c1, 5),
           S.Struct({
-            trustConfigId: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            trustConfigId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1621,14 +1726,14 @@ function __c1(j: number): any {
         S.Struct({
           pemCertificate: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IntermediateCA" });
+      ).annotate({ identifier: "TrustAnchor" });
     case 1:
       return S.Array(__S(16, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          intermediateCas: S.optional(__S(17, __c1, 1)),
           trustAnchors: S.optional(__S(17, __c1, 1)),
+          intermediateCas: S.optional(__S(17, __c1, 1)),
         }),
       ).annotate({ identifier: "TrustStore" });
     case 3:
@@ -1638,16 +1743,16 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          trustStores: S.optional(__S(19, __c1, 3)),
-          allowlistedCertificates: S.optional(__S(17, __c1, 1)),
           labels: S.optional(__S(608, __c38, 0)),
-          etag: S.optional(S.String),
-          tags: S.optional(__S(608, __c38, 0)),
+          trustStores: S.optional(__S(19, __c1, 3)),
           description: S.optional(S.String),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
           spiffeTrustStores: S.optional(__S(20, __c1, 4)),
           name: S.optional(S.String),
+          etag: S.optional(S.String),
+          tags: S.optional(__S(608, __c38, 0)),
+          allowlistedCertificates: S.optional(__S(17, __c1, 1)),
         }),
       ).annotate({ identifier: "TrustConfig" });
   }
@@ -1657,6 +1762,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1673,6 +1779,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1689,6 +1796,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1707,6 +1815,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1723,6 +1832,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1739,6 +1849,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1755,6 +1866,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1772,6 +1884,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1788,11 +1901,11 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(576, __c36, 0)),
-          locationId: S.optional(S.String),
-          labels: S.optional(__S(608, __c38, 0)),
-          displayName: S.optional(S.String),
           name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          locationId: S.optional(S.String),
+          metadata: S.optional(__S(576, __c36, 0)),
+          labels: S.optional(__S(608, __c38, 0)),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -1802,6 +1915,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1818,6 +1932,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1834,6 +1949,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1850,6 +1966,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1866,6 +1983,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1882,6 +2000,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1898,6 +2017,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1914,8 +2034,9 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           extraLocationTypes: S.optional(__S(688, __c43, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -1932,8 +2053,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(289, __c18, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(289, __c18, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -1943,11 +2064,12 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1961,9 +2083,9 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           certificateIssuanceConfigs: S.optional(__S(305, __c19, 1)),
           unreachable: S.optional(__S(688, __c43, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCertificateIssuanceConfigsResponse" });
   }
@@ -1973,10 +2095,11 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2003,11 +2126,12 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2023,9 +2147,9 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          certificateMapEntries: S.optional(__S(337, __c21, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(688, __c43, 0)),
+          certificateMapEntries: S.optional(__S(337, __c21, 1)),
         }),
       ).annotate({ identifier: "ListCertificateMapEntriesResponse" });
   }
@@ -2035,11 +2159,12 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2054,8 +2179,8 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           certificates: S.optional(__S(353, __c22, 1)),
-          unreachable: S.optional(__S(688, __c43, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(688, __c43, 0)),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
@@ -2065,11 +2190,12 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2095,11 +2221,12 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2114,8 +2241,8 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(688, __c43, 0)),
           operations: S.optional(__S(385, __c24, 1)),
+          unreachable: S.optional(__S(688, __c43, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2125,11 +2252,12 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2143,8 +2271,8 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trustConfigs: S.optional(__S(401, __c25, 1)),
           nextPageToken: S.optional(S.String),
+          trustConfigs: S.optional(__S(401, __c25, 1)),
           unreachable: S.optional(__S(688, __c43, 0)),
         }),
       ).annotate({ identifier: "ListTrustConfigsResponse" });
@@ -2157,8 +2285,9 @@ function __c26(j: number): any {
         S.Extend(
           __S(562, __c35, 2),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2177,6 +2306,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(645, __c40, 5),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2197,6 +2327,7 @@ function __c28(j: number): any {
         S.Extend(
           __S(672, __c42, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2219,8 +2350,9 @@ function __c29(j: number): any {
         S.Extend(
           __S(732, __c45, 12),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2239,6 +2371,7 @@ function __c30(j: number): any {
         S.Extend(
           __S(753, __c47, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -2259,8 +2392,9 @@ function __c31(j: number): any {
         S.Extend(
           __S(21, __c1, 5),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2277,6 +2411,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           body: S.optional(__S(528, __c33, 0).pipe(T.HttpBody())),
         }).pipe(
@@ -2302,6 +2437,7 @@ function __c34(j: number): any {
         S.Extend(
           __S(562, __c35, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             certificateIssuanceConfigId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -2333,14 +2469,14 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lifetime: S.optional(S.String),
-          description: S.optional(S.String),
-          rotationWindowPercentage: S.optional(S.Number),
-          tags: S.optional(__S(608, __c38, 0)),
-          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          keyAlgorithm: S.optional(S.String),
-          name: S.optional(S.String),
           certificateAuthorityConfig: S.optional(__S(561, __c35, 1)),
+          description: S.optional(S.String),
+          tags: S.optional(__S(608, __c38, 0)),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          rotationWindowPercentage: S.optional(S.Number),
+          keyAlgorithm: S.optional(S.String),
           labels: S.optional(__S(608, __c38, 0)),
         }),
       ).annotate({ identifier: "CertificateIssuanceConfig" });
@@ -2359,18 +2495,18 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
           details: S.optional(__S(592, __c37, 0)),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          error: S.optional(__S(593, __c37, 1)),
+          response: S.optional(__S(576, __c36, 0)),
           done: S.optional(S.Boolean),
           name: S.optional(S.String),
-          response: S.optional(__S(576, __c36, 0)),
-          error: S.optional(__S(593, __c37, 1)),
           metadata: S.optional(__S(576, __c36, 0)),
         }),
       ).annotate({ identifier: "Operation" });
@@ -2389,8 +2525,9 @@ function __c39(j: number): any {
         S.Extend(
           __S(645, __c40, 5),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             certificateMapId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2409,8 +2546,8 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ports: S.optional(__S(640, __c40, 0)),
           ipAddress: S.optional(S.String),
+          ports: S.optional(__S(640, __c40, 0)),
         }),
       ).annotate({ identifier: "IpConfig" });
     case 2:
@@ -2418,8 +2555,8 @@ function __c40(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ipConfigs: S.optional(__S(642, __c40, 2)),
           targetSslProxy: S.optional(S.String),
+          ipConfigs: S.optional(__S(642, __c40, 2)),
           targetHttpsProxy: S.optional(S.String),
         }),
       ).annotate({ identifier: "GclbTarget" });
@@ -2428,13 +2565,13 @@ function __c40(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(608, __c38, 0)),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
-          gclbTargets: S.optional(__S(644, __c40, 4)),
-          labels: S.optional(__S(608, __c38, 0)),
           description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          gclbTargets: S.optional(__S(644, __c40, 4)),
+          tags: S.optional(__S(608, __c38, 0)),
+          labels: S.optional(__S(608, __c38, 0)),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "CertificateMap" });
   }
@@ -2446,8 +2583,9 @@ function __c41(j: number): any {
         S.Extend(
           __S(672, __c42, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             certificateMapEntryId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2466,15 +2604,15 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matcher: S.optional(S.String),
           hostname: S.optional(S.String),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          state: S.optional(S.String),
-          labels: S.optional(__S(608, __c38, 0)),
-          description: S.optional(S.String),
+          matcher: S.optional(S.String),
           name: S.optional(S.String),
           certificates: S.optional(__S(688, __c43, 0)),
+          state: S.optional(S.String),
+          labels: S.optional(__S(608, __c38, 0)),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "CertificateMapEntry" });
   }
@@ -2492,6 +2630,7 @@ function __c44(j: number): any {
         S.Extend(
           __S(732, __c45, 12),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             certificateId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2510,24 +2649,17 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(S.String),
-          reason: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ProvisioningIssue" });
+      ).annotate({ identifier: "UsedBy" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          identity: S.optional(S.String),
-          state: S.optional(S.String),
-          provisioningIssue: S.optional(__S(720, __c45, 0)),
-        }),
-      ).annotate({ identifier: "ManagedIdentityCertificate" });
+      return S.Array(__S(720, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          servingOnAltPorts: S.optional(__S(688, __c43, 0)),
           serving: S.optional(__S(688, __c43, 0)),
           resolved: S.optional(__S(688, __c43, 0)),
+          servingOnAltPorts: S.optional(__S(688, __c43, 0)),
         }),
       ).annotate({ identifier: "IPs" });
     case 3:
@@ -2535,9 +2667,9 @@ function __c45(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          expectedData: S.optional(S.String),
           resolvedData: S.optional(__S(688, __c43, 0)),
           name: S.optional(S.String),
+          expectedData: S.optional(S.String),
         }),
       ).annotate({ identifier: "CNAME" });
     case 5:
@@ -2551,12 +2683,12 @@ function __c45(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          failureReason: S.optional(S.String),
-          troubleshooting: S.optional(__S(725, __c45, 5)),
-          attemptTime: S.optional(S.String),
-          state: S.optional(S.String),
           details: S.optional(S.String),
           domain: S.optional(S.String),
+          troubleshooting: S.optional(__S(725, __c45, 5)),
+          failureReason: S.optional(S.String),
+          state: S.optional(S.String),
+          attemptTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthorizationAttemptInfo" });
     case 7:
@@ -2564,46 +2696,53 @@ function __c45(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          authorizationAttemptInfo: S.optional(__S(727, __c45, 7)),
-          provisioningIssue: S.optional(__S(720, __c45, 0)),
-          dnsAuthorizations: S.optional(__S(688, __c43, 0)),
-          issuanceConfig: S.optional(S.String),
-          state: S.optional(S.String),
-          domains: S.optional(__S(688, __c43, 0)),
+          reason: S.optional(S.String),
+          details: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ManagedCertificate" });
+      ).annotate({ identifier: "ProvisioningIssue" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          authorizationAttemptInfo: S.optional(__S(727, __c45, 7)),
+          dnsAuthorizations: S.optional(__S(688, __c43, 0)),
+          issuanceConfig: S.optional(S.String),
+          provisioningIssue: S.optional(__S(728, __c45, 8)),
+          domains: S.optional(__S(688, __c43, 0)),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UsedBy" });
+      ).annotate({ identifier: "ManagedCertificate" });
     case 10:
-      return S.Array(__S(729, __c45, 9));
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          identity: S.optional(S.String),
+          provisioningIssue: S.optional(__S(728, __c45, 8)),
+        }),
+      ).annotate({ identifier: "ManagedIdentityCertificate" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          pemCertificate: S.optional(S.String),
           pemPrivateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          pemCertificate: S.optional(S.String),
         }),
       ).annotate({ identifier: "SelfManagedCertificate" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(608, __c38, 0)),
-          sanDnsnames: S.optional(__S(688, __c43, 0)),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          managedIdentity: S.optional(__S(721, __c45, 1)),
-          managed: S.optional(__S(728, __c45, 8)),
-          usedBy: S.optional(__S(730, __c45, 10)),
-          scope: S.optional(S.String),
-          selfManaged: S.optional(__S(731, __c45, 11)),
           pemCertificate: S.optional(S.String),
           labels: S.optional(__S(608, __c38, 0)),
-          description: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          usedBy: S.optional(__S(721, __c45, 1)),
           name: S.optional(S.String),
+          sanDnsnames: S.optional(__S(688, __c43, 0)),
+          managed: S.optional(__S(729, __c45, 9)),
+          updateTime: S.optional(S.String),
+          description: S.optional(S.String),
+          managedIdentity: S.optional(__S(730, __c45, 10)),
+          scope: S.optional(S.String),
+          tags: S.optional(__S(608, __c38, 0)),
+          selfManaged: S.optional(__S(731, __c45, 11)),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Certificate" });
   }
@@ -2615,6 +2754,7 @@ function __c46(j: number): any {
         S.Extend(
           __S(753, __c47, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             dnsAuthorizationId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
@@ -2641,15 +2781,15 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dnsResourceRecord: S.optional(__S(752, __c47, 0)),
-          labels: S.optional(__S(608, __c38, 0)),
-          description: S.optional(S.String),
-          tags: S.optional(__S(608, __c38, 0)),
-          domain: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
+          dnsResourceRecord: S.optional(__S(752, __c47, 0)),
+          domain: S.optional(S.String),
           type: S.optional(S.String),
+          tags: S.optional(__S(608, __c38, 0)),
+          labels: S.optional(__S(608, __c38, 0)),
           name: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsAuthorization" });
   }

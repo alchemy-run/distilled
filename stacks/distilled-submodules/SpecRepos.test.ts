@@ -31,8 +31,15 @@ describe("mirror identity", () => {
     expect(SPEC_REPOS.some((r) => r.package === "wechat-official-account")).toBe(false);
   });
 
+  test("Reddit keeps its existing mirror and logical IDs", () => {
+    const reddit = SPEC_REPOS.find((r) => r.package === "reddit")!;
+    expect(reddit).toEqual({ package: "reddit", mirror: "reddit-ads" });
+    expect(repositoryName(reddit)).toBe("spec-mirror-reddit-ads");
+    expect(SPEC_REPOS.some((r) => r.package === "reddit-ads")).toBe(false);
+  });
+
   test("all other providers retain their package-based identity", () => {
-    const renamed = new Set(["prisma", "wechat"]);
+    const renamed = new Set(["prisma", "wechat", "reddit"]);
     for (const specRepo of SPEC_REPOS) {
       if (renamed.has(specRepo.package)) continue;
       expect(specRepo.mirror).toBeUndefined();

@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,11 +97,15 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateWebhookRequestEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -173,6 +186,8 @@ export type CreateWebhookRequestEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -218,11 +233,12 @@ export interface CreateWebhookRequest {
 }
 /** The API version used to format payloads sent to this webhook endpoint. */
 export type WebhookApiVersion = "v1" | "v2" | "v5";
-/** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
-export type WebhookDisabledReason = "delivery_failures";
+/** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
+export type WebhookDisabledReason = "delivery_failures" | "blocked_destination";
 /** Event types this webhook is subscribed to, in dot form (for example `payment.succeeded`). */
 export type WebhookEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -306,6 +322,8 @@ export type WebhookEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -349,6 +367,7 @@ export type WebhookEventsList = Array<WebhookEventsItem>;
 /** The subset of subscribed event types that support sending test payloads, in dot form. */
 export type WebhookTestableEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -432,6 +451,8 @@ export type WebhookTestableEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -485,7 +506,7 @@ export interface Webhook {
   created_at: string;
   /** When Whop automatically disabled this webhook, as an ISO 8601 timestamp. `null` unless the webhook was disabled by Whop; a webhook you disabled yourself has `enabled: false` and a `null` `disabled_at`. */
   disabled_at: string | null;
-  /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
+  /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
   disabled_reason: WebhookDisabledReason | null;
   /** Whether this webhook endpoint is currently active and receiving events. */
   enabled: boolean;
@@ -522,6 +543,7 @@ export interface GetWebhookRequest {
 }
 export type ListWebhookDeliveriesRequestEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -605,6 +627,8 @@ export type ListWebhookDeliveriesRequestEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -723,11 +747,12 @@ export interface ListWebhooksRequest {
 }
 /** The API version used to format payloads sent to this webhook endpoint. */
 export type WebhookListItemApiVersion = "v1" | "v2" | "v5";
-/** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
-export type WebhookListItemDisabledReason = "delivery_failures";
+/** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
+export type WebhookListItemDisabledReason = "delivery_failures" | "blocked_destination";
 /** Event types this webhook is subscribed to, in dot form (for example `payment.succeeded`). */
 export type WebhookListItemEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -811,6 +836,8 @@ export type WebhookListItemEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"
@@ -864,7 +891,7 @@ export interface WebhookListItem {
   created_at: string;
   /** When Whop automatically disabled this webhook, as an ISO 8601 timestamp. `null` unless the webhook was disabled by Whop; a webhook you disabled yourself has `enabled: false` and a `null` `disabled_at`. */
   disabled_at: string | null;
-  /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`. */
+  /** Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`. */
   disabled_reason: WebhookListItemDisabledReason | null;
   /** Whether this webhook endpoint is currently active and receiving events. */
   enabled: boolean;
@@ -948,6 +975,7 @@ export interface TestWebhookResponse {
 }
 export type UpdateWebhookRequestEventsItem =
   | "account.updated"
+  | "account.deleted"
   | "account.financing_approved"
   | "account.financing_denied"
   | "account.financing_disabled"
@@ -1028,6 +1056,8 @@ export type UpdateWebhookRequestEventsItem =
   | "ad_campaign.events"
   | "ad_campaign.deleted"
   | "ad_campaign.claim_ended"
+  | "ad_campaign.claim_ending"
+  | "ad_campaign.changes_suggested"
   | "ad_group.created"
   | "ad_group.updated"
   | "ad_group.deleted"

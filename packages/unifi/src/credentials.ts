@@ -1,6 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import { invalidLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * UniFi credentials -- hand-written.
  *
@@ -33,6 +30,10 @@ import { invalidLabel, originFromConfig } from "@distilled.cloud/core/protocol-h
  * a console is fine until a console-hosted call needs one: only that call
  * fails.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
+import { invalidLabel, originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -102,7 +103,7 @@ const checked = (location: ConsoleLocation): Checked<ConsoleLocation> | ConfigEr
   return invalidLabel("consoleId", location.consoleId) === undefined
     ? (location as Checked<ConsoleLocation>)
     : new ConfigError({
-        message: `The configured UniFi console ID ${JSON.stringify(location.consoleId)} cannot be a URL path segment`,
+        message: `The configured UniFi console ID ${JSON.stringify(String(location.consoleId))} cannot be a URL path segment`,
       });
 };
 
@@ -132,6 +133,7 @@ export const consoleBaseUrl = (
 ): string => {
   if (location._tag === "Local") return `${location.host}/proxy/${app}/integration`;
   // `:` is legal in a path segment, and console IDs are `<hex>:<number>`.
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `check` refused such a console ID (`Checked<ConsoleLocation>`)
   const id = encodeURIComponent(location.consoleId).replace(/%3A/gi, ":");
   return `${cloudBaseUrl}/v1/connector/consoles/${id}/proxy/${app}/integration`;
 };

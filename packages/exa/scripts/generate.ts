@@ -14,6 +14,7 @@
  * RFC-6902 patches in patches/<module>/*.json apply to the Smithy models via
  * finalizeConvert in scripts/convert.ts — never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {

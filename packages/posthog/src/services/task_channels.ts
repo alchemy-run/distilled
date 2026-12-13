@@ -43,7 +43,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: TaskRunErrorResponse | ChannelDeleteConflict | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** * `public` - public * `private` - private */

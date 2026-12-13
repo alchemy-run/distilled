@@ -1,17 +1,3 @@
-import * as API from "@distilled.cloud/core/api";
-import type {
-  DeclaredError,
-  DeclaredErrorClass,
-  DecodeArgs,
-  EncodeArgs,
-  Operation as ProtocolOperation,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import { invalidHostLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
-import * as Send from "@distilled.cloud/core/send";
-import * as Telemetry from "@distilled.cloud/core/telemetry";
 /**
  * AwsProtocol -- AWS's implementation of `@distilled.cloud/core`'s Protocol.
  *
@@ -44,6 +30,21 @@ import * as Telemetry from "@distilled.cloud/core/telemetry";
  * rules) is keyed off the operation config's identity, which `API.make`
  * memoizes -- so it runs once per operation per process.
  */
+
+import * as API from "@distilled.cloud/core/api";
+import type {
+  DeclaredError,
+  DeclaredErrorClass,
+  DecodeArgs,
+  EncodeArgs,
+  Operation as ProtocolOperation,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import { invalidHostLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
+import * as Send from "@distilled.cloud/core/send";
+import * as Telemetry from "@distilled.cloud/core/telemetry";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -88,6 +89,7 @@ import {
   getAwsAuthSigv4,
   getProtocol,
   hasHttpPayload,
+  hasNoAuth,
   isStreamingType,
   type ProtocolAnnotationValue,
   protocolSymbol,
@@ -132,6 +134,8 @@ interface Prepared {
   readonly sigv4: { name: string } | undefined;
   /** Legacy SigV2 (SimpleDB only) -- signs via body parameters, no header. */
   readonly sigv2: AwsAuthSigv2Trait | undefined;
+  /** The model lists no auth scheme for the operation: it is sent unsigned. */
+  readonly noAuth: boolean;
   readonly serviceSdkId: string | undefined;
   readonly resolveEndpoint: ReturnType<typeof makeEndpointResolver>;
   /**
@@ -182,6 +186,7 @@ const prepare = (config: API.ProtocolOperationConfig): Prepared => {
     ownErrors: config.errors?.length ?? 0,
     sigv4: getAwsAuthSigv4(inputAst),
     sigv2: getAwsAuthSigv2(inputAst),
+    noAuth: hasNoAuth(inputAst),
     serviceSdkId,
     resolveEndpoint: makeEndpointResolver(op),
     textBody:
@@ -360,15 +365,16 @@ const toHttpRequest = (
     }
   }
 
-  // A query name or value with a lone UTF-16 surrogate (`"\ud800"`) can't be
-  // percent-encoded: `encodeURIComponent` throws `URIError` on it. The `=`
-  // keeps a surrogate at the end of the name from pairing with the value's.
+  // A query name or value that holds half of a character such as an emoji (a
+  // lone UTF-16 surrogate, `"\ud800"`) can't be percent-encoded:
+  // `encodeURIComponent` throws `URIError` on it. The `=` keeps a half at the
+  // end of the name from pairing with one at the start of the value.
   for (const [name, value] of Object.entries(resolvedRequest.query)) {
     if (!`${name}=${value}`.isWellFormed()) {
       return Effect.fail(
         new InvalidInput({
           member: name,
-          message: `Query parameter ${name} has a lone UTF-16 surrogate, which a URL cannot carry`,
+          message: `Query parameter ${name}: a URL cannot carry half of a character such as an emoji`,
         }),
       );
     }
@@ -381,9 +387,11 @@ const toHttpRequest = (
       // Handle arrays as repeated query parameters (e.g., tagKeys=A&tagKeys=B)
       if (Array.isArray(v)) {
         return v.map((item) =>
+          // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The loop above refused such a name or value
           item ? `${encodeURIComponent(k)}=${encodeURIComponent(item)}` : encodeURIComponent(k),
         );
       }
+      // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). The loop above refused such a name or value
       return v ? `${encodeURIComponent(k)}=${encodeURIComponent(v)}` : encodeURIComponent(k);
     })
     .join("&");
@@ -407,21 +415,24 @@ const toHttpRequest = (
     );
   }
 
-  if (sigv2) {
-    // The SigV2 signer parses this URL synchronously; fail an unparseable
-    // one (e.g. a malformed custom endpoint) as SigV4 does.
-    const url = `${endpoint}${fullPath}`;
-    try {
-      void new URL(url);
-    } catch (cause) {
-      return Effect.fail(new SigV4.InvalidSigningUrl({ url, cause }));
-    }
-    return sigv2.sign(resolvedRequest, endpoint, fullPath, credentials);
-  }
+  if (sigv2) return sigv2.sign(resolvedRequest, endpoint, fullPath, credentials);
 
   // For streaming bodies, we can't compute a hash
   // so we use UNSIGNED-PAYLOAD and don't pass the body to the signer
   const isStreamingBody = isStreamBody(resolvedRequest.body);
+  if (prepared.noAuth) {
+    // Lower-case names, as the signer returns them: `httpRequestOf` reads
+    // `content-type` and `content-length` by that name.
+    const headers: Record<string, string> = {};
+    for (const name of Object.keys(resolvedRequest.headers)) {
+      headers[name.toLowerCase()] = resolvedRequest.headers[name]!;
+    }
+    return httpRequestOf(
+      { method: resolvedRequest.method, url: `${endpoint}${fullPath}`, headers },
+      resolvedRequest.body,
+      isStreamingBody,
+    );
+  }
   // Check if content-sha256 header is already set (e.g., by checksum middleware)
   // Check if service provides its own checksum (e.g., EBS x-amz-Checksum header)
   // In this case, the body should not be included in SigV4 signing

@@ -537,3 +537,137 @@ describe("error categories trait", () => {
     );
   });
 });
+
+describe("error class member declarations", () => {
+  const model = () => ({
+    smithy: "2.0",
+    shapes: {
+      "com.example.err#Example": {
+        type: "service",
+        version: "2024-01-01",
+        operations: [{ target: "com.example.err#GetThing" }],
+      },
+      "com.example.err#GetThing": {
+        type: "operation",
+        input: { target: "smithy.api#Unit" },
+        output: { target: "smithy.api#Unit" },
+        errors: [
+          { target: "com.example.err#BadRequest" },
+          { target: "com.example.err#TooManyRequests" },
+          { target: "com.example.err#Conflict" },
+        ],
+        traits: {
+          "smithy.api#http": { method: "GET", uri: "/thing" },
+          "distilled.errors#bodies": [{ status: 409, target: "com.example.err#ConflictBody" }],
+        },
+      },
+      "com.example.err#ConflictBody": {
+        type: "structure",
+        members: { reason: { target: "smithy.api#String", traits: { "smithy.api#required": {} } } },
+      },
+      "com.example.err#BadRequest": {
+        type: "structure",
+        members: {},
+        traits: { "smithy.api#error": "client", "smithy.api#httpError": 400 },
+      },
+      "com.example.err#TooManyRequests": {
+        type: "structure",
+        members: {},
+        traits: { "smithy.api#error": "client", "smithy.api#httpError": 429 },
+      },
+      "com.example.err#Conflict": {
+        type: "structure",
+        members: {},
+        traits: { "smithy.api#error": "client", "smithy.api#httpError": 409 },
+      },
+    },
+  });
+
+  test("emits declare readonly types for default, response, documented-body, and retryAfter fields", () => {
+    const { code } = generateService(model(), spec);
+    expect(code).toContain('import type * as Duration from "effect/Duration";');
+    expect(code).toContain(
+      "  declare readonly code: number;\n" +
+        "  declare readonly message: string;\n" +
+        "  declare readonly body?: unknown;\n" +
+        "  declare readonly headers?: { readonly [key: string]: string };",
+    );
+    expect(code).toContain("  declare readonly retryAfter?: Duration.Duration;");
+    expect(code).toContain("  declare readonly body?: ConflictBody | string;");
+  });
+
+  test("omits effect/Duration import when no error declares retryAfter", () => {
+    const single = model();
+    single.shapes["com.example.err#GetThing"].errors = [{ target: "com.example.err#BadRequest" }];
+    const { code } = generateService(single, spec);
+    expect(code).not.toContain('from "effect/Duration"');
+  });
+
+  test("emits declare readonly types for custom defaultFields", () => {
+    const single = model();
+    single.shapes["com.example.err#GetThing"].errors = [{ target: "com.example.err#BadRequest" }];
+    const { code } = generateService(single, {
+      ...spec,
+      errors: {
+        defaultFields: () => [
+          `  code: S.optional(S.Number),`,
+          `  message: S.String,`,
+          `  status: S.optional(S.String),`,
+          `  details: S.optional(S.Array(S.Unknown)),`,
+        ],
+      },
+    });
+    expect(code).toContain(
+      "  declare readonly code?: number;\n" +
+        "  declare readonly message: string;\n" +
+        "  declare readonly status?: string;\n" +
+        "  declare readonly details?: readonly unknown[];\n" +
+        "  declare readonly body?: unknown;\n" +
+        "  declare readonly headers?: { readonly [key: string]: string };",
+    );
+  });
+
+  test("handles quoted property names and errors.field overrides without referencing unemitted shapes", () => {
+    const customModel = {
+      smithy: "2.0",
+      shapes: {
+        "com.example.err#Example": {
+          type: "service",
+          version: "2024-01-01",
+          operations: [{ target: "com.example.err#GetThing" }],
+        },
+        "com.example.err#GetThing": {
+          type: "operation",
+          input: { target: "smithy.api#Unit" },
+          output: { target: "smithy.api#Unit" },
+          errors: [{ target: "com.example.err#CustomError" }],
+          traits: { "smithy.api#http": { method: "GET", uri: "/thing" } },
+        },
+        "com.example.err#Mode": {
+          type: "enum",
+          members: {
+            OK: { target: "smithy.api#Unit", traits: { "smithy.api#enumValue": "ok" } },
+          },
+        },
+        "com.example.err#CustomError": {
+          type: "structure",
+          members: {
+            mode: { target: "com.example.err#Mode" },
+            "x.y": { target: "smithy.api#String" },
+          },
+          traits: { "smithy.api#error": "client", "smithy.api#httpError": 400 },
+        },
+      },
+    };
+    const { code } = generateService(customModel, {
+      ...spec,
+      errors: {
+        field: (name) =>
+          name === "mode" ? `  mode: S.Literal("ok"),` : `  ${JSON.stringify(name)}: S.String,`,
+      },
+    });
+    expect(code).toContain('  declare readonly mode: "ok";');
+    expect(code).toContain('  declare readonly "x.y": string;');
+    expect(code).not.toContain("declare readonly mode: Mode");
+  });
+});

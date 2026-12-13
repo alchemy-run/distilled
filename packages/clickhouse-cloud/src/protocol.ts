@@ -1,6 +1,3 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * ClickHouseCloudProtocol -- the shared REST protocol instantiated for the
  * ClickHouse Cloud API.
@@ -25,6 +22,10 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *           picks the class (core's `HTTP_STATUS_MAP`, then
  *           {@link UnknownClickHouseCloudError}).
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

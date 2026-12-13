@@ -47,6 +47,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | PeopleBatchConflictError
     | UnprocessableEntityErrorObject
@@ -55,6 +57,7 @@ export class Conflict
     | ConflictErrorObject
     | NotFoundErrorObject
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +73,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ForbiddenErrorObject | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,7 +92,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: NotFoundErrorObject | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -108,12 +117,15 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | UnprocessableEntityErrorObject
     | NotFoundErrorObject
     | PayrollBlockersError
     | Error422BodyList
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type BulkReportCustomReportItemColumnsItem =

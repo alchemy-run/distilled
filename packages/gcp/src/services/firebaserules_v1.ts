@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +105,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A release still refers to the ruleset (HTTP 400 INVALID_ARGUMENT). */
 export class RulesetInUse
@@ -95,29 +127,45 @@ export class RulesetInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "there are releases referring to this ruleset" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** `Release` is a named reference to a `Ruleset`. Once a `Release` refers to a `Ruleset`, rules-enabled services will be able to enforce the `Ruleset`. */
 export interface Release {
+  /** Output only. Time the release was updated. */
+  updateTime?: string | undefined;
   /** Required. Name of the `Ruleset` referred to by this `Release`. The `Ruleset` must exist for the `Release` to be created. */
   rulesetName?: string | undefined;
   /** Output only. Time the release was created. */
   createTime?: string | undefined;
-  /** Output only. Time the release was updated. */
-  updateTime?: string | undefined;
   /** Required. Format: `projects/{project_id}/releases/{release_id}` */
   name?: string | undefined;
 }
 export interface CreateProjectsReleasesRequest extends Release {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name for the project which owns this `Release`. Format: `projects/{project_id}` */
   parent: string;
 }
+export type StringList = Array<string>;
+/** Metadata for a Ruleset. */
+export interface Metadata {
+  /** Services that this ruleset has declarations for (e.g., "cloud.firestore"). There may be 0+ of these. */
+  services?: StringList | undefined;
+}
 /** `File` containing source content. */
 export interface File {
-  /** Required. File name. */
-  name?: string | undefined;
   /** Required. Textual Content. */
   content?: string | undefined;
+  /** Required. File name. */
+  name?: string | undefined;
   /** Fingerprint (e.g. github sha) associated with the `File`. */
   fingerprint?: string | undefined;
 }
@@ -127,36 +175,36 @@ export interface Source {
   /** Required. `File` set constituting the `Source` bundle. */
   files?: FileList | undefined;
 }
-export type StringList = Array<string>;
-/** Metadata for a Ruleset. */
-export interface Metadata {
-  /** Services that this ruleset has declarations for (e.g., "cloud.firestore"). There may be 0+ of these. */
-  services?: StringList | undefined;
-}
 /** `Ruleset` is an immutable copy of `Source` with a globally unique identifier and a creation time. */
 export interface Ruleset {
+  /** Output only. The metadata for this ruleset. */
+  metadata?: Metadata | undefined;
+  /** Immutable. Intended resource to which this Ruleset should be released. May be left blank to signify the resource associated with the default release. Expected format: firestore.googleapis.com/projects//databases/ */
+  attachmentPoint?: string | undefined;
   /** Required. `Source` for the `Ruleset`. */
   source?: Source | undefined;
   /** Output only. Name of the `Ruleset`. The ruleset_id is auto generated by the service. Format: `projects/{project_id}/rulesets/{ruleset_id}` */
   name?: string | undefined;
   /** Output only. Time the `Ruleset` was created. */
   createTime?: string | undefined;
-  /** Output only. The metadata for this ruleset. */
-  metadata?: Metadata | undefined;
-  /** Immutable. Intended resource to which this Ruleset should be released. May be left blank to signify the resource associated with the default release. Expected format: firestore.googleapis.com/projects//databases/ */
-  attachmentPoint?: string | undefined;
 }
 export interface CreateProjectsRulesetsRequest extends Omit<Ruleset, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name for Project which owns this `Ruleset`. Format: `projects/{project_id}` */
   name: string;
 }
 export interface DeleteProjectsReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name for the `Release` to delete. Format: `projects/{project_id}/releases/{release_id}` */
   name: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
 export interface DeleteProjectsRulesetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name for the ruleset to delete. Format: `projects/{project_id}/rulesets/{ruleset_id}` */
   name: string;
 }
@@ -165,13 +213,15 @@ export type GetExecutableProjectsReleasesExecutableVersionEnum =
   | "FIREBASE_RULES_EXECUTABLE_V1"
   | "FIREBASE_RULES_EXECUTABLE_V2";
 export interface GetExecutableProjectsReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+  /** Required. Resource name of the `Release`. Format: `projects/{project_id}/releases/{release_id}` */
+  name: string;
   /** Optional. The requested runtime executable version. Defaults to FIREBASE_RULES_EXECUTABLE_V1. */
   executableVersion?:
     | GetExecutableProjectsReleasesExecutableVersionEnum
     | (string & {})
     | undefined;
-  /** Required. Resource name of the `Release`. Format: `projects/{project_id}/releases/{release_id}` */
-  name: string;
 }
 export type GetReleaseExecutableResponseLanguageEnum =
   | "LANGUAGE_UNSPECIFIED"
@@ -183,28 +233,34 @@ export type GetReleaseExecutableResponseExecutableVersionEnum =
   | "FIREBASE_RULES_EXECUTABLE_V2";
 /** The response for FirebaseRulesService.GetReleaseExecutable */
 export interface GetReleaseExecutableResponse {
-  /** `Language` used to generate the executable bytes. */
-  language?: GetReleaseExecutableResponseLanguageEnum | undefined;
   /** `Ruleset` name associated with the `Release` executable. */
   rulesetName?: string | undefined;
+  /** Executable view of the `Ruleset` referenced by the `Release`. */
+  executable?: string | undefined;
   /** Timestamp for the most recent `Release.update_time`. */
   updateTime?: string | undefined;
+  /** `Language` used to generate the executable bytes. */
+  language?: GetReleaseExecutableResponseLanguageEnum | undefined;
   /** Optional, indicates the freshness of the result. The response is guaranteed to be the latest within an interval up to the sync_time (inclusive). */
   syncTime?: string | undefined;
   /** The Rules runtime version of the executable. */
   executableVersion?: GetReleaseExecutableResponseExecutableVersionEnum | undefined;
-  /** Executable view of the `Ruleset` referenced by the `Release`. */
-  executable?: string | undefined;
 }
 export interface GetProjectsReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name of the `Release`. Format: `projects/{project_id}/releases/{release_id}` */
   name: string;
 }
 export interface GetProjectsRulesetsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name for the ruleset to get. Format: `projects/{project_id}/rulesets/{ruleset_id}` */
   name: string;
 }
 export interface ListProjectsReleasesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page size to load. Maximum of 100. Defaults to 10. Note: `page_size` is just a hint and the service may choose to load fewer than `page_size` results due to the size of the output. To traverse all of the releases, the caller should iterate until the `page_token` on the response is empty. */
   pageSize?: number | undefined;
   /** Optional. Next page token for the next batch of `Release` instances. */
@@ -223,22 +279,24 @@ export interface ListReleasesResponse {
   releases?: ReleaseList | undefined;
 }
 export interface ListProjectsRulesetsRequest {
-  /** Optional. Next page token for loading the next batch of `Ruleset` instances. */
-  pageToken?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Optional. Page size to load. Maximum of 100. Defaults to 10. Note: `page_size` is just a hint and the service may choose to load less than `page_size` due to the size of the output. To traverse all of the releases, caller should iterate until the `page_token` is empty. */
   pageSize?: number | undefined;
-  /** Optional. `Ruleset` filter. The list method supports filters with restrictions on `Ruleset.name`. Filters on `Ruleset.create_time` should use the `date` function which parses strings that conform to the RFC 3339 date/time specifications. Example: `create_time > date("2017-01-01T00:00:00Z") AND name=UUID-*` */
-  filter?: string | undefined;
   /** Required. Resource name for the project. Format: `projects/{project_id}` */
   name: string;
+  /** Optional. `Ruleset` filter. The list method supports filters with restrictions on `Ruleset.name`. Filters on `Ruleset.create_time` should use the `date` function which parses strings that conform to the RFC 3339 date/time specifications. Example: `create_time > date("2017-01-01T00:00:00Z") AND name=UUID-*` */
+  filter?: string | undefined;
+  /** Optional. Next page token for loading the next batch of `Ruleset` instances. */
+  pageToken?: string | undefined;
 }
 export type RulesetList = Array<Ruleset>;
 /** The response for FirebaseRulesService.ListRulesets. */
 export interface ListRulesetsResponse {
-  /** The pagination token to retrieve the next page of results. If the value is empty, no further results remain. */
-  nextPageToken?: string | undefined;
   /** List of `Ruleset` instances. */
   rulesets?: RulesetList | undefined;
+  /** The pagination token to retrieve the next page of results. If the value is empty, no further results remain. */
+  nextPageToken?: string | undefined;
 }
 /** The request for FirebaseRulesService.UpdateRelease. */
 export interface UpdateReleaseRequest {
@@ -248,12 +306,11 @@ export interface UpdateReleaseRequest {
   release?: Release | undefined;
 }
 export interface PatchProjectsReleasesRequest extends UpdateReleaseRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Resource name for the project which owns this `Release`. Format: `projects/{project_id}` */
   name: string;
 }
-export type TestCasePathEncodingEnum = "ENCODING_UNSPECIFIED" | "URL_ENCODED" | "PLAIN";
-export type TestCaseExpressionReportLevelEnum = "LEVEL_UNSPECIFIED" | "NONE" | "FULL" | "VISITED";
-export type TestCaseExpectationEnum = "EXPECTATION_UNSPECIFIED" | "ALLOW" | "DENY";
 /** Arg matchers for the mock function. */
 export interface Arg {
   /** Argument matches any value provided. */
@@ -264,10 +321,10 @@ export interface Arg {
 export type ArgList = Array<Arg>;
 /** Possible result values from the function mock invocation. */
 export interface Result {
-  /** The result is undefined, meaning the result could not be computed. */
-  undefined?: Empty | undefined;
   /** The result is an actual value. The type of the value must match that of the type declared by the service. */
   value?: unknown | undefined;
+  /** The result is undefined, meaning the result could not be computed. */
+  undefined?: Empty | undefined;
 }
 /** Mock function definition. Mocks must refer to a function declared by the target service. The type of the function args and result will be inferred at test time. If either the arg or result values are not compatible with function type declaration, the request will be considered invalid. More than one `FunctionMock` may be provided for a given function name so long as the `Arg` matchers are distinct. There may be only one function for a given overload where all `Arg` values are `Arg.any_value`. */
 export interface FunctionMock {
@@ -279,20 +336,23 @@ export interface FunctionMock {
   result?: Result | undefined;
 }
 export type FunctionMockList = Array<FunctionMock>;
+export type TestCaseExpressionReportLevelEnum = "LEVEL_UNSPECIFIED" | "NONE" | "FULL" | "VISITED";
+export type TestCasePathEncodingEnum = "ENCODING_UNSPECIFIED" | "URL_ENCODED" | "PLAIN";
+export type TestCaseExpectationEnum = "EXPECTATION_UNSPECIFIED" | "ALLOW" | "DENY";
 /** `TestCase` messages provide the request context and an expectation as to whether the given context will be allowed or denied. Test cases may specify the `request`, `resource`, and `function_mocks` to mock a function call to a service-provided function. The `request` object represents context present at request-time. The `resource` is the value of the target resource as it appears in persistent storage before the request is executed. */
 export interface TestCase {
-  /** Specifies whether paths (such as request.path) are encoded and how. */
-  pathEncoding?: TestCasePathEncodingEnum | (string & {}) | undefined;
-  /** Specifies what should be included in the response. */
-  expressionReportLevel?: TestCaseExpressionReportLevelEnum | (string & {}) | undefined;
-  /** Optional resource value as it appears in persistent storage before the request is fulfilled. The resource type depends on the `request.path` value. */
-  resource?: unknown | undefined;
-  /** Test expectation. */
-  expectation?: TestCaseExpectationEnum | (string & {}) | undefined;
   /** Optional function mocks for service-defined functions. If not set, any service defined function is expected to return an error, which may or may not influence the test outcome. */
   functionMocks?: FunctionMockList | undefined;
+  /** Optional resource value as it appears in persistent storage before the request is fulfilled. The resource type depends on the `request.path` value. */
+  resource?: unknown | undefined;
   /** Request context. The exact format of the request context is service-dependent. See the appropriate service documentation for information about the supported fields and types on the request. Minimally, all services support the following fields and types: Request field | Type ---------------|----------------- auth.uid | `string` auth.token | `map` headers | `map` method | `string` params | `map` path | `string` time | `google.protobuf.Timestamp` If the request value is not well-formed for the service, the request will be rejected as an invalid argument. */
   request?: unknown | undefined;
+  /** Specifies what should be included in the response. */
+  expressionReportLevel?: TestCaseExpressionReportLevelEnum | (string & {}) | undefined;
+  /** Specifies whether paths (such as request.path) are encoded and how. */
+  pathEncoding?: TestCasePathEncodingEnum | (string & {}) | undefined;
+  /** Test expectation. */
+  expectation?: TestCaseExpectationEnum | (string & {}) | undefined;
 }
 export type TestCaseList = Array<TestCase>;
 /** `TestSuite` is a collection of `TestCase` instances that validate the logical correctness of a `Ruleset`. The `TestSuite` may be referenced in-line within a `TestRuleset` invocation or as part of a `Release` object as a pre-release check. */
@@ -302,28 +362,41 @@ export interface TestSuite {
 }
 /** The request for FirebaseRulesService.TestRuleset. */
 export interface TestRulesetRequest {
-  /** Required. The tests to execute against the `Source`. When `Source` is provided inline, the test cases will only be run if the `Source` is syntactically and semantically valid. Inline `TestSuite` to run. */
-  testSuite?: TestSuite | undefined;
   /** Optional. Optional `Source` to be checked for correctness. This field must not be set when the resource name refers to a `Ruleset`. */
   source?: Source | undefined;
+  /** Required. The tests to execute against the `Source`. When `Source` is provided inline, the test cases will only be run if the `Source` is syntactically and semantically valid. Inline `TestSuite` to run. */
+  testSuite?: TestSuite | undefined;
 }
 export interface TestProjectsRequest extends TestRulesetRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. Tests may either provide `source` or a `Ruleset` resource name. For tests against `source`, the resource name must refer to the project: Format: `projects/{project_id}` For tests against a `Ruleset`, this must be the `Ruleset` resource name: Format: `projects/{project_id}/rulesets/{ruleset_id}` */
   name: string;
 }
+export type IssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "DEPRECATION" | "WARNING" | "ERROR";
 /** Position in the `Source` content including its line, column number, and an index of the `File` in the `Source` message. Used for debug purposes. */
 export interface SourcePosition {
-  /** First column on the source line associated with the source fragment. */
-  column?: number | undefined;
   /** Line number of the source fragment. 1-based. */
   line?: number | undefined;
   /** Start position relative to the beginning of the file. */
   currentOffset?: number | undefined;
-  /** End position relative to the beginning of the file. */
-  endOffset?: number | undefined;
   /** Name of the `File`. */
   fileName?: string | undefined;
+  /** First column on the source line associated with the source fragment. */
+  column?: number | undefined;
+  /** End position relative to the beginning of the file. */
+  endOffset?: number | undefined;
 }
+/** Issues include warnings, errors, and deprecation notices. */
+export interface Issue {
+  /** The severity of the issue. */
+  severity?: IssueSeverityEnum | undefined;
+  /** Position of the issue in the `Source`. */
+  sourcePosition?: SourcePosition | undefined;
+  /** Short error description. */
+  description?: string | undefined;
+}
+export type IssueList = Array<Issue>;
 export type DocumentList = Array<unknown>;
 /** Represents a service-defined function call that was invoked during test execution. */
 export interface FunctionCall {
@@ -333,14 +406,6 @@ export interface FunctionCall {
   function?: string | undefined;
 }
 export type FunctionCallList = Array<FunctionCall>;
-/** Store the position and access outcome for an expression visited in rules. */
-export interface VisitedExpression {
-  /** Position in the `Source` or `Ruleset` where an expression was visited. */
-  sourcePosition?: SourcePosition | undefined;
-  /** The evaluated value for the visited expression, e.g. true/false */
-  value?: unknown | undefined;
-}
-export type VisitedExpressionList = Array<VisitedExpression>;
 /** Tuple for how many times an Expression was evaluated to a particular ExpressionValue. */
 export interface ValueCount {
   /** The return value of the expression */
@@ -351,48 +416,45 @@ export interface ValueCount {
 export type ValueCountList = Array<ValueCount>;
 /** Describes where in a file an expression is found and what it was evaluated to over the course of its use. */
 export interface ExpressionReport {
-  /** Values that this expression evaluated to when encountered. */
-  values?: ValueCountList | undefined;
   /** Subexpressions */
   children?: ExpressionReportList | undefined;
   /** Position of expression in original rules source. */
   sourcePosition?: SourcePosition | undefined;
+  /** Values that this expression evaluated to when encountered. */
+  values?: ValueCountList | undefined;
 }
 export type ExpressionReportList = Array<ExpressionReport>;
 export type TestResultStateEnum = "STATE_UNSPECIFIED" | "SUCCESS" | "FAILURE";
+/** Store the position and access outcome for an expression visited in rules. */
+export interface VisitedExpression {
+  /** Position in the `Source` or `Ruleset` where an expression was visited. */
+  sourcePosition?: SourcePosition | undefined;
+  /** The evaluated value for the visited expression, e.g. true/false */
+  value?: unknown | undefined;
+}
+export type VisitedExpressionList = Array<VisitedExpression>;
 /** Test result message containing the state of the test as well as a description and source position for test failures. */
 export interface TestResult {
   /** Position in the `Source` or `Ruleset` where the principle runtime error occurs. Evaluation of an expression may result in an error. Rules are deny by default, so a `DENY` expectation when an error is generated is valid. When there is a `DENY` with an error, the `SourcePosition` is returned. E.g. `error_position { line: 19 column: 37 }` */
   errorPosition?: SourcePosition | undefined;
-  /** Debug messages related to test execution issues encountered during evaluation. Debug messages may be related to too many or too few invocations of function mocks or to runtime errors that occur during evaluation. For example: ```Unable to read variable [name: "resource"]``` */
-  debugMessages?: StringList | undefined;
   /** The set of function calls made to service-defined methods. Function calls are included in the order in which they are encountered during evaluation, are provided for both mocked and unmocked functions, and included on the response regardless of the test `state`. */
   functionCalls?: FunctionCallList | undefined;
-  /** The set of visited permission expressions for a given test. This returns the positions and evaluation results of all visited permission expressions which were relevant to the test case, e.g. ``` match /path { allow read if: } ``` For a detailed report of the intermediate evaluation states, see the `expression_reports` field */
-  visitedExpressions?: VisitedExpressionList | undefined;
   /** The mapping from expression in the ruleset AST to the values they were evaluated to. Partially-nested to mirror AST structure. Note that this field is actually tracking expressions and not permission statements in contrast to the "visited_expressions" field above. Literal expressions are omitted. */
   expressionReports?: ExpressionReportList | undefined;
+  /** Debug messages related to test execution issues encountered during evaluation. Debug messages may be related to too many or too few invocations of function mocks or to runtime errors that occur during evaluation. For example: ```Unable to read variable [name: "resource"]``` */
+  debugMessages?: StringList | undefined;
   /** State of the test. */
   state?: TestResultStateEnum | undefined;
+  /** The set of visited permission expressions for a given test. This returns the positions and evaluation results of all visited permission expressions which were relevant to the test case, e.g. ``` match /path { allow read if: } ``` For a detailed report of the intermediate evaluation states, see the `expression_reports` field */
+  visitedExpressions?: VisitedExpressionList | undefined;
 }
 export type TestResultList = Array<TestResult>;
-export type IssueSeverityEnum = "SEVERITY_UNSPECIFIED" | "DEPRECATION" | "WARNING" | "ERROR";
-/** Issues include warnings, errors, and deprecation notices. */
-export interface Issue {
-  /** Position of the issue in the `Source`. */
-  sourcePosition?: SourcePosition | undefined;
-  /** The severity of the issue. */
-  severity?: IssueSeverityEnum | undefined;
-  /** Short error description. */
-  description?: string | undefined;
-}
-export type IssueList = Array<Issue>;
 /** The response for FirebaseRulesService.TestRuleset. */
 export interface TestRulesetResponse {
-  /** The set of test results given the test cases in the `TestSuite`. The results will appear in the same order as the test cases appear in the `TestSuite`. */
-  testResults?: TestResultList | undefined;
   /** Syntactic and semantic `Source` issues of varying severity. Issues of `ERROR` severity will prevent tests from executing. */
   issues?: IssueList | undefined;
+  /** The set of test results given the test cases in the `TestSuite`. The results will appear in the same order as the test cases appear in the `TestSuite`. */
+  testResults?: TestResultList | undefined;
 }
 export type CreateProjectsReleasesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Create a `Release`. Release names should reflect the developer's deployment practices. For example, the release name may include the environment name, application name, application version, or any other name meaningful to the developer. Once a `Release` refers to a `Ruleset`, the rules can be enforced by Firebase Rules-enabled services. More than one `Release` may be 'live' concurrently. Consider the following three `Release` names for `projects/foo` and the `Ruleset` to which they refer. Release Name -> Ruleset Name * projects/foo/releases/prod -> projects/foo/rulesets/uuid123 * projects/foo/releases/prod/beta -> projects/foo/rulesets/uuid123 * projects/foo/releases/prod/v23 -> projects/foo/rulesets/uuid456 The relationships reflect a `Ruleset` rollout in progress. The `prod` and `prod/beta` releases refer to the same `Ruleset`. However, `prod/v23` refers to a new `Ruleset`. The `Ruleset` reference for a `Release` may be updated using the UpdateRelease method. */
@@ -608,6 +670,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -624,6 +687,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -640,6 +704,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
@@ -668,10 +733,11 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -685,8 +751,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           rulesets: S.optional(__S(97, __c3, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRulesetsResponse" });
   }
@@ -705,6 +771,7 @@ function __c4(j: number): any {
         S.Extend(
           __S(128, __c4, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -731,8 +798,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          undefined: S.optional(__S(384, __c12, 0)),
           value: S.optional(S.Unknown),
+          undefined: S.optional(__S(384, __c12, 0)),
         }),
       ).annotate({ identifier: "Result" });
     case 3:
@@ -748,12 +815,12 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          pathEncoding: S.optional(S.String),
-          expressionReportLevel: S.optional(S.String),
-          resource: S.optional(S.Unknown),
-          expectation: S.optional(S.String),
           functionMocks: S.optional(__S(164, __c5, 4)),
+          resource: S.optional(S.Unknown),
           request: S.optional(S.Unknown),
+          expressionReportLevel: S.optional(S.String),
+          pathEncoding: S.optional(S.String),
+          expectation: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestCase" });
     case 6:
@@ -767,8 +834,8 @@ function __c5(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          source: S.optional(__S(323, __c10, 3)),
           testSuite: S.optional(__S(167, __c5, 7)),
-          source: S.optional(__S(322, __c10, 2)),
         }),
       ).annotate({ identifier: "TestRulesetRequest" });
     case 9:
@@ -776,6 +843,7 @@ function __c5(j: number): any {
         S.Extend(
           __S(168, __c5, 8),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -789,31 +857,32 @@ function __c5(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          column: S.optional(S.Number),
           line: S.optional(S.Number),
           currentOffset: S.optional(S.Number),
-          endOffset: S.optional(S.Number),
           fileName: S.optional(S.String),
+          column: S.optional(S.Number),
+          endOffset: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SourcePosition" });
     case 11:
-      return S.Array(S.Unknown);
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(171, __c5, 11)),
-          function: S.optional(S.String),
+          severity: S.optional(S.String),
+          sourcePosition: S.optional(__S(170, __c5, 10)),
+          description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FunctionCall" });
+      ).annotate({ identifier: "Issue" });
+    case 12:
+      return S.Array(__S(171, __c5, 11));
     case 13:
-      return S.Array(__S(172, __c5, 12));
+      return S.Array(S.Unknown);
     case 14:
       return S.suspend(() =>
         S.Struct({
-          sourcePosition: S.optional(__S(170, __c5, 10)),
-          value: S.optional(S.Unknown),
+          args: S.optional(__S(173, __c5, 13)),
+          function: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VisitedExpression" });
+      ).annotate({ identifier: "FunctionCall" });
     case 15:
       return S.Array(__S(174, __c5, 14));
     case 16:
@@ -828,9 +897,9 @@ function __c5(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(177, __c5, 17)),
           children: S.optional(S.suspend(() => __S(179, __c5, 19))),
           sourcePosition: S.optional(__S(170, __c5, 10)),
+          values: S.optional(__S(177, __c5, 17)),
         }),
       ).annotate({ identifier: "ExpressionReport" });
     case 19:
@@ -838,31 +907,30 @@ function __c5(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          errorPosition: S.optional(__S(170, __c5, 10)),
-          debugMessages: S.optional(__S(323, __c10, 3)),
-          functionCalls: S.optional(__S(173, __c5, 13)),
-          visitedExpressions: S.optional(__S(175, __c5, 15)),
-          expressionReports: S.optional(__S(179, __c5, 19)),
-          state: S.optional(S.String),
+          sourcePosition: S.optional(__S(170, __c5, 10)),
+          value: S.optional(S.Unknown),
         }),
-      ).annotate({ identifier: "TestResult" });
+      ).annotate({ identifier: "VisitedExpression" });
     case 21:
       return S.Array(__S(180, __c5, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          sourcePosition: S.optional(__S(170, __c5, 10)),
-          severity: S.optional(S.String),
-          description: S.optional(S.String),
+          errorPosition: S.optional(__S(170, __c5, 10)),
+          functionCalls: S.optional(__S(175, __c5, 15)),
+          expressionReports: S.optional(__S(179, __c5, 19)),
+          debugMessages: S.optional(__S(320, __c10, 0)),
+          state: S.optional(S.String),
+          visitedExpressions: S.optional(__S(181, __c5, 21)),
         }),
-      ).annotate({ identifier: "Issue" });
+      ).annotate({ identifier: "TestResult" });
     case 23:
       return S.Array(__S(182, __c5, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          testResults: S.optional(__S(181, __c5, 21)),
-          issues: S.optional(__S(183, __c5, 23)),
+          issues: S.optional(__S(172, __c5, 12)),
+          testResults: S.optional(__S(183, __c5, 23)),
         }),
       ).annotate({ identifier: "TestRulesetResponse" });
   }
@@ -874,6 +942,7 @@ function __c6(j: number): any {
         S.Extend(
           __S(224, __c7, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -891,9 +960,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          updateTime: S.optional(S.String),
           rulesetName: S.optional(S.String),
           createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Release" });
@@ -906,6 +975,7 @@ function __c8(j: number): any {
         S.Extend(
           __S(289, __c9, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -923,17 +993,17 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          services: S.optional(__S(323, __c10, 3)),
+          services: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "Metadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(322, __c10, 2)),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
           metadata: S.optional(__S(288, __c9, 0)),
           attachmentPoint: S.optional(S.String),
+          source: S.optional(__S(323, __c10, 3)),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Ruleset" });
   }
@@ -941,23 +1011,23 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           content: S.optional(S.String),
+          name: S.optional(S.String),
           fingerprint: S.optional(S.String),
         }),
       ).annotate({ identifier: "File" });
-    case 1:
-      return S.Array(__S(320, __c10, 0));
     case 2:
+      return S.Array(__S(321, __c10, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          files: S.optional(__S(321, __c10, 1)),
+          files: S.optional(__S(322, __c10, 2)),
         }),
       ).annotate({ identifier: "Source" });
-    case 3:
-      return S.Array(S.String);
   }
 }
 function __c11(j: number): any {
@@ -965,6 +1035,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -987,6 +1058,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1003,8 +1075,9 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          executableVersion: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          executableVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1016,12 +1089,12 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          language: S.optional(S.String),
           rulesetName: S.optional(S.String),
+          executable: S.optional(S.String),
           updateTime: S.optional(S.String),
+          language: S.optional(S.String),
           syncTime: S.optional(S.String),
           executableVersion: S.optional(S.String),
-          executable: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetReleaseExecutableResponse" });
   }

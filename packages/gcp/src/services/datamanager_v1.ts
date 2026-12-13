@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The access token lacks the Data Manager OAuth scope (`https://www.googleapis.com/auth/datamanager`) (HTTP 403 PERMISSION_DENIED, reason ACCESS_TOKEN_SCOPE_INSUFFICIENT: 'Request had insufficient authentication scopes.'). A `cloud-platform` token is not enough. Not retryable. */
 export class DataManagerScopeInsufficient
@@ -69,7 +85,15 @@ export class DataManagerScopeInsufficient
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "insufficient authentication scopes" } }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +106,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -95,7 +127,15 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type PartnerLinkFeatureSetEnum =
   | "FEATURE_SET_UNSPECIFIED"
@@ -118,13 +158,13 @@ export type ProductAccountAccountTypeEnum =
   | "FLOODLIGHT_CONFIG"
   | "GOOGLE_AD_MANAGER";
 export interface ProductAccount {
-  product?: ProductAccountProductEnum | (string & {}) | undefined;
   accountId?: string | undefined;
+  product?: ProductAccountProductEnum | (string & {}) | undefined;
   accountType?: ProductAccountAccountTypeEnum | (string & {}) | undefined;
 }
 export interface PartnerCustomerAccount {
-  accountName?: string | undefined;
   accountType?: string | undefined;
+  accountName?: string | undefined;
   accountId?: string | undefined;
 }
 export type PartnerCustomerAccountList = Array<PartnerCustomerAccount>;
@@ -132,16 +172,31 @@ export interface PartnerLinkMetadata {
   implicitAccounts?: PartnerCustomerAccountList | undefined;
 }
 export interface PartnerLink {
-  name?: string | undefined;
-  featureSet?: PartnerLinkFeatureSetEnum | (string & {}) | undefined;
-  partnerAccount?: ProductAccount | undefined;
   partnerLinkId?: string | undefined;
+  featureSet?: PartnerLinkFeatureSetEnum | (string & {}) | undefined;
+  name?: string | undefined;
   owningAccount?: ProductAccount | undefined;
-  partnerLinkMetadata?: PartnerLinkMetadata | undefined;
+  partnerAccount?: ProductAccount | undefined;
   partnerCustomerAccount?: PartnerCustomerAccount | undefined;
+  partnerLinkMetadata?: PartnerLinkMetadata | undefined;
 }
 export interface CreateAccountTypesAccountsPartnerLinksRequest extends PartnerLink {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
+}
+export type UserListDirectLicenseClientAccountTypeEnum =
+  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_UNKNOWN"
+  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_ADS"
+  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_PARTNER"
+  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_ADVERTISER"
+  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_AD_MANAGER_AUDIENCE_LINK";
+export interface UserListLicenseMetrics {
+  endDate?: string | undefined;
+  impressionCount?: string | undefined;
+  revenueUsdMicros?: string | undefined;
+  clickCount?: string | undefined;
+  startDate?: string | undefined;
 }
 export type UserListLicensePricingCostTypeEnum =
   | "USER_LIST_PRICING_COST_TYPE_UNSPECIFIED"
@@ -154,75 +209,61 @@ export type UserListLicensePricingBuyerApprovalStateEnum =
   | "APPROVED"
   | "REJECTED";
 export interface UserListLicensePricing {
-  pricingActive?: boolean | undefined;
-  startTime?: string | undefined;
   currencyCode?: string | undefined;
-  costType?: UserListLicensePricingCostTypeEnum | (string & {}) | undefined;
-  endTime?: string | undefined;
   costMicros?: string | undefined;
+  costType?: UserListLicensePricingCostTypeEnum | (string & {}) | undefined;
+  startTime?: string | undefined;
+  pricingId?: string | undefined;
   buyerApprovalState?: UserListLicensePricingBuyerApprovalStateEnum | (string & {}) | undefined;
   maxCostMicros?: string | undefined;
-  pricingId?: string | undefined;
+  pricingActive?: boolean | undefined;
+  endTime?: string | undefined;
 }
 export type UserListLicensePricingList = Array<UserListLicensePricing>;
 export type UserListDirectLicenseStatusEnum =
   | "USER_LIST_LICENSE_STATUS_UNSPECIFIED"
   | "USER_LIST_LICENSE_STATUS_ENABLED"
   | "USER_LIST_LICENSE_STATUS_DISABLED";
-export interface UserListLicenseMetrics {
-  revenueUsdMicros?: string | undefined;
-  clickCount?: string | undefined;
-  endDate?: string | undefined;
-  startDate?: string | undefined;
-  impressionCount?: string | undefined;
-}
-export type UserListDirectLicenseClientAccountTypeEnum =
-  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_UNKNOWN"
-  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_ADS"
-  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_PARTNER"
-  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_ADVERTISER"
-  | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_AD_MANAGER_AUDIENCE_LINK";
 export interface UserListDirectLicense {
+  name?: string | undefined;
+  clientAccountType?: UserListDirectLicenseClientAccountTypeEnum | (string & {}) | undefined;
+  clientAccountDisplayName?: string | undefined;
+  userListId?: string | undefined;
+  userListDisplayName?: string | undefined;
+  metrics?: UserListLicenseMetrics | undefined;
+  pricing?: UserListLicensePricing | undefined;
   historicalPricings?: UserListLicensePricingList | undefined;
   status?: UserListDirectLicenseStatusEnum | (string & {}) | undefined;
-  pricing?: UserListLicensePricing | undefined;
-  name?: string | undefined;
-  clientAccountDisplayName?: string | undefined;
-  userListDisplayName?: string | undefined;
   clientAccountId?: string | undefined;
-  metrics?: UserListLicenseMetrics | undefined;
-  userListId?: string | undefined;
-  clientAccountType?: UserListDirectLicenseClientAccountTypeEnum | (string & {}) | undefined;
 }
 export interface CreateAccountTypesAccountsUserListDirectLicensesRequest extends UserListDirectLicense {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
-export type UserListGlobalLicenseStatusEnum =
-  | "USER_LIST_LICENSE_STATUS_UNSPECIFIED"
-  | "USER_LIST_LICENSE_STATUS_ENABLED"
-  | "USER_LIST_LICENSE_STATUS_DISABLED";
 export type UserListGlobalLicenseLicenseTypeEnum =
   | "USER_LIST_GLOBAL_LICENSE_TYPE_UNSPECIFIED"
   | "USER_LIST_GLOBAL_LICENSE_TYPE_RESELLER"
   | "USER_LIST_GLOBAL_LICENSE_TYPE_DATA_MART_SELL_SIDE"
   | "USER_LIST_GLOBAL_LICENSE_TYPE_DATA_MART_BUY_SIDE";
+export type UserListGlobalLicenseStatusEnum =
+  | "USER_LIST_LICENSE_STATUS_UNSPECIFIED"
+  | "USER_LIST_LICENSE_STATUS_ENABLED"
+  | "USER_LIST_LICENSE_STATUS_DISABLED";
 export interface UserListGlobalLicense {
   metrics?: UserListLicenseMetrics | undefined;
-  status?: UserListGlobalLicenseStatusEnum | (string & {}) | undefined;
-  licenseType?: UserListGlobalLicenseLicenseTypeEnum | (string & {}) | undefined;
+  name?: string | undefined;
+  pricing?: UserListLicensePricing | undefined;
   historicalPricings?: UserListLicensePricingList | undefined;
   userListId?: string | undefined;
-  pricing?: UserListLicensePricing | undefined;
-  name?: string | undefined;
+  licenseType?: UserListGlobalLicenseLicenseTypeEnum | (string & {}) | undefined;
   userListDisplayName?: string | undefined;
+  status?: UserListGlobalLicenseStatusEnum | (string & {}) | undefined;
 }
 export interface CreateAccountTypesAccountsUserListGlobalLicensesRequest extends UserListGlobalLicense {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
-}
-export type UserListClosingReasonEnum = "CLOSING_REASON_UNSPECIFIED" | "UNUSED";
-export interface TargetNetworkInfo {
-  eligibleForSearch?: boolean | undefined;
-  eligibleForDisplay?: boolean | undefined;
 }
 export type PseudonymousIdInfoSyncStatusEnum =
   | "SYNC_STATUS_UNSPECIFIED"
@@ -230,8 +271,34 @@ export type PseudonymousIdInfoSyncStatusEnum =
   | "READY_FOR_USE"
   | "FAILED";
 export interface PseudonymousIdInfo {
-  syncStatus?: PseudonymousIdInfoSyncStatusEnum | (string & {}) | undefined;
   billableRecordCount?: string | undefined;
+  syncStatus?: PseudonymousIdInfoSyncStatusEnum | (string & {}) | undefined;
+}
+export type IngestedUserListInfoUploadKeyTypesItemEnum =
+  | "UPLOAD_KEY_TYPE_UNSPECIFIED"
+  | "CONTACT_ID"
+  | "MOBILE_ID"
+  | "USER_ID"
+  | "PAIR_ID"
+  | "PSEUDONYMOUS_ID";
+export type IngestedUserListInfoUploadKeyTypesItemEnumList = Array<
+  IngestedUserListInfoUploadKeyTypesItemEnum | (string & {})
+>;
+export type PartnerAudienceInfoPartnerAudienceSourceEnum =
+  | "PARTNER_AUDIENCE_SOURCE_UNSPECIFIED"
+  | "COMMERCE_AUDIENCE"
+  | "LINEAR_TV_AUDIENCE"
+  | "AGENCY_PROVIDER_AUDIENCE";
+export interface PartnerAudienceInfo {
+  commercePartner?: string | undefined;
+  partnerAudienceSource?: PartnerAudienceInfoPartnerAudienceSourceEnum | (string & {}) | undefined;
+}
+export interface PairIdInfo {
+  matchRatePercentage?: number | undefined;
+  advertiserIdentifierCount?: string | undefined;
+  publisherName?: string | undefined;
+  cleanRoomIdentifier?: string | undefined;
+  publisherId?: string | undefined;
 }
 export type ContactIdInfoDataSourceTypeEnum =
   | "DATA_SOURCE_TYPE_UNSPECIFIED"
@@ -251,16 +318,9 @@ export type MobileIdInfoDataSourceTypeEnum =
   | "DATA_SOURCE_TYPE_THIRD_PARTY_PARTNER_DATA";
 export type MobileIdInfoKeySpaceEnum = "KEY_SPACE_UNSPECIFIED" | "IOS" | "ANDROID";
 export interface MobileIdInfo {
+  appId?: string | undefined;
   dataSourceType?: MobileIdInfoDataSourceTypeEnum | (string & {}) | undefined;
   keySpace?: MobileIdInfoKeySpaceEnum | (string & {}) | undefined;
-  appId?: string | undefined;
-}
-export interface PairIdInfo {
-  publisherId?: string | undefined;
-  publisherName?: string | undefined;
-  cleanRoomIdentifier?: string | undefined;
-  advertiserIdentifierCount?: string | undefined;
-  matchRatePercentage?: number | undefined;
 }
 export type UserIdInfoDataSourceTypeEnum =
   | "DATA_SOURCE_TYPE_UNSPECIFIED"
@@ -271,36 +331,15 @@ export type UserIdInfoDataSourceTypeEnum =
 export interface UserIdInfo {
   dataSourceType?: UserIdInfoDataSourceTypeEnum | (string & {}) | undefined;
 }
-export type PartnerAudienceInfoPartnerAudienceSourceEnum =
-  | "PARTNER_AUDIENCE_SOURCE_UNSPECIFIED"
-  | "COMMERCE_AUDIENCE"
-  | "LINEAR_TV_AUDIENCE"
-  | "AGENCY_PROVIDER_AUDIENCE";
-export interface PartnerAudienceInfo {
-  commercePartner?: string | undefined;
-  partnerAudienceSource?: PartnerAudienceInfoPartnerAudienceSourceEnum | (string & {}) | undefined;
-}
-export type IngestedUserListInfoUploadKeyTypesItemEnum =
-  | "UPLOAD_KEY_TYPE_UNSPECIFIED"
-  | "CONTACT_ID"
-  | "MOBILE_ID"
-  | "USER_ID"
-  | "PAIR_ID"
-  | "PSEUDONYMOUS_ID";
-export type IngestedUserListInfoUploadKeyTypesItemEnumList = Array<
-  IngestedUserListInfoUploadKeyTypesItemEnum | (string & {})
->;
 export interface IngestedUserListInfo {
   pseudonymousIdInfo?: PseudonymousIdInfo | undefined;
+  uploadKeyTypes?: IngestedUserListInfoUploadKeyTypesItemEnumList | undefined;
+  partnerAudienceInfo?: PartnerAudienceInfo | undefined;
+  pairIdInfo?: PairIdInfo | undefined;
   contactIdInfo?: ContactIdInfo | undefined;
   mobileIdInfo?: MobileIdInfo | undefined;
-  pairIdInfo?: PairIdInfo | undefined;
   userIdInfo?: UserIdInfo | undefined;
-  partnerAudienceInfo?: PartnerAudienceInfo | undefined;
-  uploadKeyTypes?: IngestedUserListInfoUploadKeyTypesItemEnumList | undefined;
 }
-export type UserListMembershipStatusEnum = "MEMBERSHIP_STATUS_UNSPECIFIED" | "OPEN" | "CLOSED";
-export type UserListAccountAccessStatusEnum = "ACCESS_STATUS_UNSPECIFIED" | "ENABLED" | "DISABLED";
 export type UserListAccessReasonEnum =
   | "ACCESS_REASON_UNSPECIFIED"
   | "OWNED"
@@ -308,37 +347,50 @@ export type UserListAccessReasonEnum =
   | "LICENSED"
   | "SUBSCRIBED"
   | "AFFILIATED";
+export interface TargetNetworkInfo {
+  eligibleForSearch?: boolean | undefined;
+  eligibleForDisplay?: boolean | undefined;
+}
+export type UserListMembershipStatusEnum = "MEMBERSHIP_STATUS_UNSPECIFIED" | "OPEN" | "CLOSED";
 export interface SizeInfo {
-  searchNetworkMembersCount?: string | undefined;
   gmailMembersCount?: string | undefined;
   youtubeMembersCount?: string | undefined;
   displayNetworkMembersCount?: string | undefined;
+  searchNetworkMembersCount?: string | undefined;
 }
+export type UserListClosingReasonEnum = "CLOSING_REASON_UNSPECIFIED" | "UNUSED";
+export type UserListAccountAccessStatusEnum = "ACCESS_STATUS_UNSPECIFIED" | "ENABLED" | "DISABLED";
 export interface UserList {
-  id?: string | undefined;
-  closingReason?: UserListClosingReasonEnum | (string & {}) | undefined;
   displayName?: string | undefined;
-  targetNetworkInfo?: TargetNetworkInfo | undefined;
   readOnly?: boolean | undefined;
   ingestedUserListInfo?: IngestedUserListInfo | undefined;
-  integrationCode?: string | undefined;
-  membershipStatus?: UserListMembershipStatusEnum | (string & {}) | undefined;
-  membershipDuration?: string | undefined;
-  name?: string | undefined;
-  description?: string | undefined;
-  accountAccessStatus?: UserListAccountAccessStatusEnum | (string & {}) | undefined;
   accessReason?: UserListAccessReasonEnum | (string & {}) | undefined;
+  integrationCode?: string | undefined;
+  targetNetworkInfo?: TargetNetworkInfo | undefined;
+  membershipDuration?: string | undefined;
+  id?: string | undefined;
+  description?: string | undefined;
+  membershipStatus?: UserListMembershipStatusEnum | (string & {}) | undefined;
   sizeInfo?: SizeInfo | undefined;
+  closingReason?: UserListClosingReasonEnum | (string & {}) | undefined;
+  name?: string | undefined;
+  accountAccessStatus?: UserListAccountAccessStatusEnum | (string & {}) | undefined;
 }
 export interface CreateAccountTypesAccountsUserListsRequest extends UserList {
-  parent: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   validateOnly?: boolean | undefined;
+  parent: string;
 }
 export interface DeleteAccountTypesAccountsPartnerLinksRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface Empty {}
 export interface DeleteAccountTypesAccountsUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
   validateOnly?: boolean | undefined;
 }
@@ -355,6 +407,8 @@ export interface RetrieveInsightsRequest {
   baseline?: Baseline | undefined;
 }
 export interface GetAccountTypesAccountsInsightsRequest extends RetrieveInsightsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   parent: string;
 }
 export type MarketingDataInsightsAttributeAgeRangeEnum =
@@ -372,10 +426,10 @@ export type MarketingDataInsightsAttributeGenderEnum =
   | "GENDER_MALE"
   | "GENDER_FEMALE";
 export interface MarketingDataInsightsAttribute {
-  userInterestId?: string | undefined;
   ageRange?: MarketingDataInsightsAttributeAgeRangeEnum | undefined;
-  lift?: number | undefined;
   gender?: MarketingDataInsightsAttributeGenderEnum | undefined;
+  lift?: number | undefined;
+  userInterestId?: string | undefined;
 }
 export type MarketingDataInsightsAttributeList = Array<MarketingDataInsightsAttribute>;
 export type MarketingDataInsightDimensionEnum =
@@ -394,44 +448,52 @@ export interface RetrieveInsightsResponse {
   marketingDataInsights?: MarketingDataInsightList | undefined;
 }
 export interface GetAccountTypesAccountsUserListDirectLicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetAccountTypesAccountsUserListGlobalLicensesRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetAccountTypesAccountsUserListsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   name: string;
 }
 export interface GetPartnerMatchReportAccountTypesAccountsReportsRequest {
-  parent: string;
-  pageToken?: string | undefined;
-  endDate?: string | undefined;
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   currencyCode?: string | undefined;
-  startDate?: string | undefined;
+  parent: string;
+  pageSize?: number | undefined;
   filter?: string | undefined;
+  endDate?: string | undefined;
+  startDate?: string | undefined;
+  pageToken?: string | undefined;
 }
 export interface PartnerMatchAdGroup {
   displayName?: string | undefined;
   adGroupId?: string | undefined;
 }
+export interface PartnerMatchAdvertiserAccount {
+  accountType?: string | undefined;
+  accountId?: string | undefined;
+  displayName?: string | undefined;
+}
 export interface Money {
+  nanos?: number | undefined;
   units?: string | undefined;
   currencyCode?: string | undefined;
-  nanos?: number | undefined;
-}
-export interface PartnerMatchLineItem {
-  lineItemId?: string | undefined;
-  displayName?: string | undefined;
-}
-export interface PartnerMatchAdvertiserAccount {
-  accountId?: string | undefined;
-  accountType?: string | undefined;
-  displayName?: string | undefined;
 }
 export interface PartnerMatchCampaign {
   campaignId?: string | undefined;
   displayName?: string | undefined;
+}
+export interface PartnerMatchLineItem {
+  displayName?: string | undefined;
+  lineItemId?: string | undefined;
 }
 export interface PartnerMatchUserList {
   displayName?: string | undefined;
@@ -439,109 +501,31 @@ export interface PartnerMatchUserList {
 }
 export interface PartnerMatchReportEntry {
   adGroup?: PartnerMatchAdGroup | undefined;
-  impressionCount?: string | undefined;
-  dataFees?: Money | undefined;
-  lineItem?: PartnerMatchLineItem | undefined;
   advertiserAccount?: PartnerMatchAdvertiserAccount | undefined;
+  impressionCount?: string | undefined;
   mediaCost?: Money | undefined;
   campaign?: PartnerMatchCampaign | undefined;
+  lineItem?: PartnerMatchLineItem | undefined;
   userList?: PartnerMatchUserList | undefined;
+  dataFees?: Money | undefined;
 }
 export type PartnerMatchReportEntryList = Array<PartnerMatchReportEntry>;
 export interface RetrievePartnerMatchReportResponse {
-  partnerMatchReportEntries?: PartnerMatchReportEntryList | undefined;
   nextPageToken?: string | undefined;
+  partnerMatchReportEntries?: PartnerMatchReportEntryList | undefined;
 }
 export interface GetRequestStatusRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   requestId?: string | undefined;
 }
-export interface Destination {
-  operatingAccount?: ProductAccount | undefined;
-  productDestinationId?: string | undefined;
-  reference?: string | undefined;
-  loginAccount?: ProductAccount | undefined;
-  linkedAccount?: ProductAccount | undefined;
-}
+export type RequestStatusPerDestinationRequestStatusEnum =
+  | "REQUEST_STATUS_UNKNOWN"
+  | "SUCCESS"
+  | "PROCESSING"
+  | "FAILED"
+  | "PARTIAL_SUCCESS";
 export interface RemoveAllAudienceMembersStatus {}
-export interface RemoveUserIdDataStatus {
-  userIdCount?: string | undefined;
-  recordCount?: string | undefined;
-}
-export interface RemoveUserDataStatus {
-  userIdentifierCount?: string | undefined;
-  recordCount?: string | undefined;
-}
-export interface RemoveMobileDataStatus {
-  mobileIdCount?: string | undefined;
-  recordCount?: string | undefined;
-}
-export interface RemovePartnerProvidedIdDataStatus {
-  recordCount?: string | undefined;
-  partnerProvidedIdCount?: string | undefined;
-}
-export interface RemoveGoogleUserIdDataStatus {
-  recordCount?: string | undefined;
-  googleUserIdCount?: string | undefined;
-}
-export interface RemovePpidDataStatus {
-  recordCount?: string | undefined;
-  ppidCount?: string | undefined;
-}
-export type DataTypeCountTypeEnum =
-  | "DATA_TYPE_UNSPECIFIED"
-  | "EMAIL"
-  | "PHONE_NUMBER"
-  | "ADDRESS"
-  | "IP_ADDRESS";
-export interface DataTypeCount {
-  count?: string | undefined;
-  type?: DataTypeCountTypeEnum | undefined;
-}
-export type DataTypeCountList = Array<DataTypeCount>;
-export interface RemoveCompositeDataStatus {
-  recordCount?: string | undefined;
-  dataTypeCounts?: DataTypeCountList | undefined;
-}
-export interface RemovePairDataStatus {
-  recordCount?: string | undefined;
-  pairIdCount?: string | undefined;
-}
-export interface RemoveAudienceMembersStatus {
-  userIdDataRemovalStatus?: RemoveUserIdDataStatus | undefined;
-  userDataRemovalStatus?: RemoveUserDataStatus | undefined;
-  mobileDataRemovalStatus?: RemoveMobileDataStatus | undefined;
-  partnerProvidedIdDataRemovalStatus?: RemovePartnerProvidedIdDataStatus | undefined;
-  googleUserIdDataRemovalStatus?: RemoveGoogleUserIdDataStatus | undefined;
-  ppidDataRemovalStatus?: RemovePpidDataStatus | undefined;
-  compositeDataRemovalStatus?: RemoveCompositeDataStatus | undefined;
-  pairDataRemovalStatus?: RemovePairDataStatus | undefined;
-}
-export type IntegerList = Array<number>;
-export type WarningCountReasonEnum =
-  | "PROCESSING_WARNING_REASON_UNSPECIFIED"
-  | "PROCESSING_WARNING_REASON_KEK_PERMISSION_DENIED"
-  | "PROCESSING_WARNING_REASON_DEK_DECRYPTION_ERROR"
-  | "PROCESSING_WARNING_REASON_DECRYPTION_ERROR"
-  | "PROCESSING_WARNING_REASON_WIP_AUTH_FAILED"
-  | "PROCESSING_WARNING_REASON_INVALID_WIP"
-  | "PROCESSING_WARNING_REASON_INVALID_KEK"
-  | "PROCESSING_WARNING_REASON_USER_IDENTIFIER_DECRYPTION_ERROR"
-  | "PROCESSING_WARNING_REASON_INTERNAL_ERROR"
-  | "PROCESSING_WARNING_REASON_AWS_AUTH_FAILED"
-  | "PROCESSING_WARNING_REASON_CUSTOM_VARIABLE_NOT_ENABLED"
-  | "PROCESSING_WARNING_REASON_CUSTOM_VARIABLE_NOT_PREDEFINED";
-export interface WarningCount {
-  recordIndices?: IntegerList | undefined;
-  recordCount?: string | undefined;
-  reason?: WarningCountReasonEnum | undefined;
-}
-export type WarningCountList = Array<WarningCount>;
-export interface WarningInfo {
-  warningCounts?: WarningCountList | undefined;
-}
-export interface IngestEventsStatus {
-  recordCount?: string | undefined;
-}
 export type ErrorCountReasonEnum =
   | "PROCESSING_ERROR_REASON_UNSPECIFIED"
   | "PROCESSING_ERROR_REASON_INVALID_CUSTOM_VARIABLE"
@@ -593,46 +577,53 @@ export type ErrorCountReasonEnum =
   | "PROCESSING_ERROR_REASON_TOO_RECENT_CALL"
   | "PROCESSING_ERROR_REASON_EXPIRED_CALL"
   | "PROCESSING_ERROR_REASON_INVALID_CALL";
+export type IntegerList = Array<number>;
 export interface ErrorCount {
+  reason?: ErrorCountReasonEnum | undefined;
   recordIndices?: IntegerList | undefined;
   recordCount?: string | undefined;
-  reason?: ErrorCountReasonEnum | undefined;
 }
 export type ErrorCountList = Array<ErrorCount>;
 export interface ErrorInfo {
   errorCounts?: ErrorCountList | undefined;
 }
-export type RequestStatusPerDestinationRequestStatusEnum =
-  | "REQUEST_STATUS_UNKNOWN"
-  | "SUCCESS"
-  | "PROCESSING"
-  | "FAILED"
-  | "PARTIAL_SUCCESS";
-export interface IngestPpidDataStatus {
-  ppidCount?: string | undefined;
+export type WarningCountReasonEnum =
+  | "PROCESSING_WARNING_REASON_UNSPECIFIED"
+  | "PROCESSING_WARNING_REASON_KEK_PERMISSION_DENIED"
+  | "PROCESSING_WARNING_REASON_DEK_DECRYPTION_ERROR"
+  | "PROCESSING_WARNING_REASON_DECRYPTION_ERROR"
+  | "PROCESSING_WARNING_REASON_WIP_AUTH_FAILED"
+  | "PROCESSING_WARNING_REASON_INVALID_WIP"
+  | "PROCESSING_WARNING_REASON_INVALID_KEK"
+  | "PROCESSING_WARNING_REASON_USER_IDENTIFIER_DECRYPTION_ERROR"
+  | "PROCESSING_WARNING_REASON_INTERNAL_ERROR"
+  | "PROCESSING_WARNING_REASON_AWS_AUTH_FAILED"
+  | "PROCESSING_WARNING_REASON_CUSTOM_VARIABLE_NOT_ENABLED"
+  | "PROCESSING_WARNING_REASON_CUSTOM_VARIABLE_NOT_PREDEFINED";
+export interface WarningCount {
+  recordIndices?: IntegerList | undefined;
+  recordCount?: string | undefined;
+  reason?: WarningCountReasonEnum | undefined;
+}
+export type WarningCountList = Array<WarningCount>;
+export interface WarningInfo {
+  warningCounts?: WarningCountList | undefined;
+}
+export interface IngestUserIdDataStatus {
+  userIdCount?: string | undefined;
   recordCount?: string | undefined;
 }
-export type IngestPairDataStatus = RemovePairDataStatus;
-export type IngestMobileDataStatus = RemoveMobileDataStatus;
-export type IngestUserIdDataStatus = RemoveUserIdDataStatus;
-export type IngestUserDataStatusUploadMatchRateRangeEnum =
-  | "MATCH_RATE_RANGE_UNKNOWN"
-  | "MATCH_RATE_RANGE_NOT_ELIGIBLE"
-  | "MATCH_RATE_RANGE_LESS_THAN_20"
-  | "MATCH_RATE_RANGE_20_TO_30"
-  | "MATCH_RATE_RANGE_31_TO_40"
-  | "MATCH_RATE_RANGE_41_TO_50"
-  | "MATCH_RATE_RANGE_51_TO_60"
-  | "MATCH_RATE_RANGE_61_TO_70"
-  | "MATCH_RATE_RANGE_71_TO_80"
-  | "MATCH_RATE_RANGE_81_TO_90"
-  | "MATCH_RATE_RANGE_91_TO_100";
-export interface IngestUserDataStatus {
-  userIdentifierCount?: string | undefined;
-  recordCount?: string | undefined;
-  uploadMatchRateRange?: IngestUserDataStatusUploadMatchRateRangeEnum | undefined;
+export type DataTypeCountTypeEnum =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "EMAIL"
+  | "PHONE_NUMBER"
+  | "ADDRESS"
+  | "IP_ADDRESS";
+export interface DataTypeCount {
+  type?: DataTypeCountTypeEnum | undefined;
+  count?: string | undefined;
 }
-export type IngestGoogleUserIdDataStatus = RemoveGoogleUserIdDataStatus;
+export type DataTypeCountList = Array<DataTypeCount>;
 export type IngestCompositeDataStatusUploadMatchRateRangeEnum =
   | "MATCH_RATE_RANGE_UNKNOWN"
   | "MATCH_RATE_RANGE_NOT_ELIGIBLE"
@@ -650,72 +641,135 @@ export interface IngestCompositeDataStatus {
   dataTypeCounts?: DataTypeCountList | undefined;
   uploadMatchRateRange?: IngestCompositeDataStatusUploadMatchRateRangeEnum | undefined;
 }
-export type IngestPartnerProvidedIdDataStatus = RemovePartnerProvidedIdDataStatus;
+export interface IngestMobileDataStatus {
+  mobileIdCount?: string | undefined;
+  recordCount?: string | undefined;
+}
+export interface IngestGoogleUserIdDataStatus {
+  googleUserIdCount?: string | undefined;
+  recordCount?: string | undefined;
+}
+export type IngestUserDataStatusUploadMatchRateRangeEnum =
+  | "MATCH_RATE_RANGE_UNKNOWN"
+  | "MATCH_RATE_RANGE_NOT_ELIGIBLE"
+  | "MATCH_RATE_RANGE_LESS_THAN_20"
+  | "MATCH_RATE_RANGE_20_TO_30"
+  | "MATCH_RATE_RANGE_31_TO_40"
+  | "MATCH_RATE_RANGE_41_TO_50"
+  | "MATCH_RATE_RANGE_51_TO_60"
+  | "MATCH_RATE_RANGE_61_TO_70"
+  | "MATCH_RATE_RANGE_71_TO_80"
+  | "MATCH_RATE_RANGE_81_TO_90"
+  | "MATCH_RATE_RANGE_91_TO_100";
+export interface IngestUserDataStatus {
+  recordCount?: string | undefined;
+  uploadMatchRateRange?: IngestUserDataStatusUploadMatchRateRangeEnum | undefined;
+  userIdentifierCount?: string | undefined;
+}
+export interface IngestPairDataStatus {
+  pairIdCount?: string | undefined;
+  recordCount?: string | undefined;
+}
+export interface IngestPpidDataStatus {
+  ppidCount?: string | undefined;
+  recordCount?: string | undefined;
+}
+export interface IngestPartnerProvidedIdDataStatus {
+  partnerProvidedIdCount?: string | undefined;
+  recordCount?: string | undefined;
+}
 export interface IngestAudienceMembersStatus {
-  ppidDataIngestionStatus?: IngestPpidDataStatus | undefined;
-  pairDataIngestionStatus?: RemovePairDataStatus | undefined;
-  mobileDataIngestionStatus?: RemoveMobileDataStatus | undefined;
-  userIdDataIngestionStatus?: RemoveUserIdDataStatus | undefined;
-  userDataIngestionStatus?: IngestUserDataStatus | undefined;
-  googleUserIdDataIngestionStatus?: RemoveGoogleUserIdDataStatus | undefined;
+  userIdDataIngestionStatus?: IngestUserIdDataStatus | undefined;
   compositeDataIngestionStatus?: IngestCompositeDataStatus | undefined;
-  partnerProvidedIdDataIngestionStatus?: RemovePartnerProvidedIdDataStatus | undefined;
+  mobileDataIngestionStatus?: IngestMobileDataStatus | undefined;
+  googleUserIdDataIngestionStatus?: IngestGoogleUserIdDataStatus | undefined;
+  userDataIngestionStatus?: IngestUserDataStatus | undefined;
+  pairDataIngestionStatus?: IngestPairDataStatus | undefined;
+  ppidDataIngestionStatus?: IngestPpidDataStatus | undefined;
+  partnerProvidedIdDataIngestionStatus?: IngestPartnerProvidedIdDataStatus | undefined;
+}
+export type RemoveUserIdDataStatus = IngestUserIdDataStatus;
+export interface RemovePairDataStatus {
+  recordCount?: string | undefined;
+  pairIdCount?: string | undefined;
+}
+export interface RemovePpidDataStatus {
+  recordCount?: string | undefined;
+  ppidCount?: string | undefined;
+}
+export interface RemoveCompositeDataStatus {
+  dataTypeCounts?: DataTypeCountList | undefined;
+  recordCount?: string | undefined;
+}
+export interface RemovePartnerProvidedIdDataStatus {
+  recordCount?: string | undefined;
+  partnerProvidedIdCount?: string | undefined;
+}
+export interface RemoveMobileDataStatus {
+  recordCount?: string | undefined;
+  mobileIdCount?: string | undefined;
+}
+export type RemoveGoogleUserIdDataStatus = IngestGoogleUserIdDataStatus;
+export interface RemoveUserDataStatus {
+  userIdentifierCount?: string | undefined;
+  recordCount?: string | undefined;
+}
+export interface RemoveAudienceMembersStatus {
+  userIdDataRemovalStatus?: IngestUserIdDataStatus | undefined;
+  pairDataRemovalStatus?: RemovePairDataStatus | undefined;
+  ppidDataRemovalStatus?: RemovePpidDataStatus | undefined;
+  compositeDataRemovalStatus?: RemoveCompositeDataStatus | undefined;
+  partnerProvidedIdDataRemovalStatus?: RemovePartnerProvidedIdDataStatus | undefined;
+  mobileDataRemovalStatus?: RemoveMobileDataStatus | undefined;
+  googleUserIdDataRemovalStatus?: IngestGoogleUserIdDataStatus | undefined;
+  userDataRemovalStatus?: RemoveUserDataStatus | undefined;
+}
+export interface IngestEventsStatus {
+  recordCount?: string | undefined;
+}
+export interface Destination {
+  operatingAccount?: ProductAccount | undefined;
+  linkedAccount?: ProductAccount | undefined;
+  reference?: string | undefined;
+  loginAccount?: ProductAccount | undefined;
+  productDestinationId?: string | undefined;
 }
 export interface RequestStatusPerDestination {
-  destination?: Destination | undefined;
-  removeAllAudienceMembersStatus?: RemoveAllAudienceMembersStatus | undefined;
-  audienceMembersRemovalStatus?: RemoveAudienceMembersStatus | undefined;
-  warningInfo?: WarningInfo | undefined;
-  eventsIngestionStatus?: IngestEventsStatus | undefined;
-  errorInfo?: ErrorInfo | undefined;
   requestStatus?: RequestStatusPerDestinationRequestStatusEnum | undefined;
+  removeAllAudienceMembersStatus?: RemoveAllAudienceMembersStatus | undefined;
+  errorInfo?: ErrorInfo | undefined;
+  warningInfo?: WarningInfo | undefined;
   audienceMembersIngestionStatus?: IngestAudienceMembersStatus | undefined;
+  audienceMembersRemovalStatus?: RemoveAudienceMembersStatus | undefined;
+  eventsIngestionStatus?: IngestEventsStatus | undefined;
+  destination?: Destination | undefined;
 }
 export type RequestStatusPerDestinationList = Array<RequestStatusPerDestination>;
 export interface GetRequestStatusResponse {
   requestStatusPerDestination?: RequestStatusPerDestinationList | undefined;
 }
-export type AdEventEventSubtypeEnum =
-  | "EVENT_SUBTYPE_UNSPECIFIED"
-  | "EVENT_SUBTYPE_IMPRESSION"
-  | "EVENT_SUBTYPE_ENGAGED_VIEW"
-  | "EVENT_SUBTYPE_ONSITE_CLICK"
-  | "EVENT_SUBTYPE_OUTBOUND_CLICK";
-export type AdEventTargetingTypeEnum =
-  | "TARGETING_TYPE_UNSPECIFIED"
-  | "TARGETING_TYPE_AUDIENCE"
-  | "TARGETING_TYPE_CONTEXTUAL"
-  | "TARGETING_TYPE_DEMOGRAPHIC"
-  | "TARGETING_TYPE_DEVICE"
-  | "TARGETING_TYPE_GEO"
-  | "TARGETING_TYPE_INTEREST"
-  | "TARGETING_TYPE_PURCHASE_INTENT"
-  | "TARGETING_TYPE_REMARKETING";
-export type AdEventPlatformTypeEnum =
-  | "PLATFORM_TYPE_UNSPECIFIED"
-  | "PLATFORM_TYPE_MOBILE"
-  | "PLATFORM_TYPE_DESKTOP"
-  | "PLATFORM_TYPE_CTV"
-  | "PLATFORM_TYPE_PHONE"
-  | "PLATFORM_TYPE_TABLET";
-export interface DeviceInfo {
-  userAgent?: string | undefined;
-  category?: string | undefined;
-  screenHeight?: number | undefined;
-  operatingSystemVersion?: string | undefined;
-  browser?: string | undefined;
-  operatingSystem?: string | undefined;
-  languageCode?: string | undefined;
-  browserVersion?: string | undefined;
-  ipAddress?: string | undefined;
-  screenWidth?: number | undefined;
-  model?: string | undefined;
-  brand?: string | undefined;
+export type AwsWrappedKeyInfoKeyTypeEnum = "KEY_TYPE_UNSPECIFIED" | "XCHACHA20_POLY1305";
+export interface AwsWrappedKeyInfo {
+  encryptedDek?: string | undefined;
+  roleArn?: string | undefined;
+  kekUri?: string | undefined;
+  keyType?: AwsWrappedKeyInfoKeyTypeEnum | (string & {}) | undefined;
 }
-export type AdEventAttributionHintEnum =
-  | "ATTRIBUTION_HINT_UNSPECIFIED"
-  | "ATTRIBUTION_HINT_CONVERTED"
-  | "ATTRIBUTION_HINT_NOT_CONVERTED";
+export interface CoordinatorKeyInfo {
+  keyId?: string | undefined;
+}
+export type GcpWrappedKeyInfoKeyTypeEnum = "KEY_TYPE_UNSPECIFIED" | "XCHACHA20_POLY1305";
+export interface GcpWrappedKeyInfo {
+  encryptedDek?: string | undefined;
+  wipProvider?: string | undefined;
+  kekUri?: string | undefined;
+  keyType?: GcpWrappedKeyInfoKeyTypeEnum | (string & {}) | undefined;
+}
+export interface EncryptionInfo {
+  awsWrappedKeyInfo?: AwsWrappedKeyInfo | undefined;
+  coordinatorKeyInfo?: CoordinatorKeyInfo | undefined;
+  gcpWrappedKeyInfo?: GcpWrappedKeyInfo | undefined;
+}
 export type AdEventAdFormatEnum =
   | "AD_FORMAT_UNSPECIFIED"
   | "AD_FORMAT_AR"
@@ -736,17 +790,38 @@ export type AdEventAdFormatEnum =
   | "AD_FORMAT_STORY"
   | "AD_FORMAT_SPONSORED"
   | "AD_FORMAT_VIDEO";
-export type AdEventAdPlacementEnum =
-  | "AD_PLACEMENT_UNSPECIFIED"
-  | "AD_PLACEMENT_DISCOVER"
-  | "AD_PLACEMENT_FEED"
-  | "AD_PLACEMENT_FOOTER"
-  | "AD_PLACEMENT_HEADER"
-  | "AD_PLACEMENT_HOME"
-  | "AD_PLACEMENT_IN_CONTENT"
-  | "AD_PLACEMENT_PROMOTED"
-  | "AD_PLACEMENT_SEARCH"
-  | "AD_PLACEMENT_STORY";
+export type AdEventPlatformTypeEnum =
+  | "PLATFORM_TYPE_UNSPECIFIED"
+  | "PLATFORM_TYPE_MOBILE"
+  | "PLATFORM_TYPE_DESKTOP"
+  | "PLATFORM_TYPE_CTV"
+  | "PLATFORM_TYPE_PHONE"
+  | "PLATFORM_TYPE_TABLET";
+export type AdEventEventTypeEnum =
+  | "EVENT_TYPE_UNSPECIFIED"
+  | "EVENT_TYPE_VIEW"
+  | "EVENT_TYPE_CLICK";
+export type ViewabilityInfoViewTypeEnum =
+  | "VIEW_TYPE_UNSPECIFIED"
+  | "VIEW_TYPE_MRC_VIEWED"
+  | "VIEW_TYPE_MRC_RENDERED";
+export type ViewabilityInfoMediaQuartileEnum =
+  | "MEDIA_QUARTILE_UNSPECIFIED"
+  | "MEDIA_QUARTILE_START"
+  | "MEDIA_QUARTILE_FIRST_QUARTILE"
+  | "MEDIA_QUARTILE_MIDPOINT"
+  | "MEDIA_QUARTILE_THIRD_QUARTILE"
+  | "MEDIA_QUARTILE_COMPLETE";
+export interface ViewabilityInfo {
+  mediaSkippable?: boolean | undefined;
+  mediaDuration?: string | undefined;
+  playbackDuration?: string | undefined;
+  mediaVolumePercent?: number | undefined;
+  viewablePercent?: number | undefined;
+  viewableDuration?: string | undefined;
+  viewType?: ViewabilityInfoViewTypeEnum | (string & {}) | undefined;
+  mediaQuartile?: ViewabilityInfoMediaQuartileEnum | (string & {}) | undefined;
+}
 export type AdEventPlatformEnum =
   | "PLATFORM_UNSPECIFIED"
   | "PLATFORM_IOS"
@@ -761,147 +836,137 @@ export type AdEventAdTypeEnum =
   | "AD_TYPE_HTML"
   | "AD_TYPE_AUDIO"
   | "AD_TYPE_VIDEO";
-export type AdEventEventTypeEnum =
-  | "EVENT_TYPE_UNSPECIFIED"
-  | "EVENT_TYPE_VIEW"
-  | "EVENT_TYPE_CLICK";
+export type AdEventAdPlacementEnum =
+  | "AD_PLACEMENT_UNSPECIFIED"
+  | "AD_PLACEMENT_DISCOVER"
+  | "AD_PLACEMENT_FEED"
+  | "AD_PLACEMENT_FOOTER"
+  | "AD_PLACEMENT_HEADER"
+  | "AD_PLACEMENT_HOME"
+  | "AD_PLACEMENT_IN_CONTENT"
+  | "AD_PLACEMENT_PROMOTED"
+  | "AD_PLACEMENT_SEARCH"
+  | "AD_PLACEMENT_STORY";
 export interface AddressInfo {
   regionCode?: string | undefined;
   administrativeArea?: string | undefined;
   familyName?: string | undefined;
+  givenName?: string | undefined;
   addressLine?: string | undefined;
   city?: string | undefined;
   postalCode?: string | undefined;
-  givenName?: string | undefined;
 }
 export interface UserIdentifier {
-  address?: AddressInfo | undefined;
   emailAddress?: string | undefined;
   phoneNumber?: string | undefined;
+  address?: AddressInfo | undefined;
 }
 export type UserIdentifierList = Array<UserIdentifier>;
 export interface UserData {
   userIdentifiers?: UserIdentifierList | undefined;
 }
-export type ViewabilityInfoMediaQuartileEnum =
-  | "MEDIA_QUARTILE_UNSPECIFIED"
-  | "MEDIA_QUARTILE_START"
-  | "MEDIA_QUARTILE_FIRST_QUARTILE"
-  | "MEDIA_QUARTILE_MIDPOINT"
-  | "MEDIA_QUARTILE_THIRD_QUARTILE"
-  | "MEDIA_QUARTILE_COMPLETE";
-export type ViewabilityInfoViewTypeEnum =
-  | "VIEW_TYPE_UNSPECIFIED"
-  | "VIEW_TYPE_MRC_VIEWED"
-  | "VIEW_TYPE_MRC_RENDERED";
-export interface ViewabilityInfo {
-  viewableDuration?: string | undefined;
-  mediaQuartile?: ViewabilityInfoMediaQuartileEnum | (string & {}) | undefined;
-  viewablePercent?: number | undefined;
-  playbackDuration?: string | undefined;
-  mediaSkippable?: boolean | undefined;
-  viewType?: ViewabilityInfoViewTypeEnum | (string & {}) | undefined;
-  mediaDuration?: string | undefined;
-  mediaVolumePercent?: number | undefined;
-}
-export interface AdEvent {
-  eventSubtype?: AdEventEventSubtypeEnum | (string & {}) | undefined;
-  eventSubtypeString?: string | undefined;
-  regionCode?: string | undefined;
-  eventId?: string | undefined;
-  targetingType?: AdEventTargetingTypeEnum | (string & {}) | undefined;
-  adHeight?: number | undefined;
-  platformType?: AdEventPlatformTypeEnum | (string & {}) | undefined;
-  platformTypeString?: string | undefined;
-  adGroupId?: string | undefined;
-  medium?: string | undefined;
-  timestamp?: string | undefined;
-  deviceInfo?: DeviceInfo | undefined;
-  attributionHint?: AdEventAttributionHintEnum | (string & {}) | undefined;
-  adTypeString?: string | undefined;
-  adPlacementString?: string | undefined;
-  targetingTypeString?: string | undefined;
-  source?: string | undefined;
-  adWidth?: number | undefined;
-  platformString?: string | undefined;
-  campaignName?: string | undefined;
-  measurementAllowed?: boolean | undefined;
-  adFormat?: AdEventAdFormatEnum | (string & {}) | undefined;
-  adPlacement?: AdEventAdPlacementEnum | (string & {}) | undefined;
-  advertiserId?: string | undefined;
-  platform?: AdEventPlatformEnum | (string & {}) | undefined;
-  adFormatString?: string | undefined;
-  adType?: AdEventAdTypeEnum | (string & {}) | undefined;
-  adId?: string | undefined;
+export interface DeviceInfo {
+  languageCode?: string | undefined;
+  screenHeight?: number | undefined;
+  userAgent?: string | undefined;
+  screenWidth?: number | undefined;
+  operatingSystem?: string | undefined;
+  browserVersion?: string | undefined;
+  brand?: string | undefined;
+  category?: string | undefined;
+  browser?: string | undefined;
+  operatingSystemVersion?: string | undefined;
   ipAddress?: string | undefined;
-  mobileDeviceId?: string | undefined;
+  model?: string | undefined;
+}
+export type AdEventTargetingTypeEnum =
+  | "TARGETING_TYPE_UNSPECIFIED"
+  | "TARGETING_TYPE_AUDIENCE"
+  | "TARGETING_TYPE_CONTEXTUAL"
+  | "TARGETING_TYPE_DEMOGRAPHIC"
+  | "TARGETING_TYPE_DEVICE"
+  | "TARGETING_TYPE_GEO"
+  | "TARGETING_TYPE_INTEREST"
+  | "TARGETING_TYPE_PURCHASE_INTENT"
+  | "TARGETING_TYPE_REMARKETING";
+export type AdEventEventSubtypeEnum =
+  | "EVENT_SUBTYPE_UNSPECIFIED"
+  | "EVENT_SUBTYPE_IMPRESSION"
+  | "EVENT_SUBTYPE_ENGAGED_VIEW"
+  | "EVENT_SUBTYPE_ONSITE_CLICK"
+  | "EVENT_SUBTYPE_OUTBOUND_CLICK";
+export type AdEventAttributionHintEnum =
+  | "ATTRIBUTION_HINT_UNSPECIFIED"
+  | "ATTRIBUTION_HINT_CONVERTED"
+  | "ATTRIBUTION_HINT_NOT_CONVERTED";
+export interface AdEvent {
+  medium?: string | undefined;
+  adFormat?: AdEventAdFormatEnum | (string & {}) | undefined;
+  adWidth?: number | undefined;
+  ipAddress?: string | undefined;
+  platformType?: AdEventPlatformTypeEnum | (string & {}) | undefined;
+  advertiserId?: string | undefined;
+  measurementAllowed?: boolean | undefined;
+  source?: string | undefined;
   eventType?: AdEventEventTypeEnum | (string & {}) | undefined;
-  campaignId?: string | undefined;
-  userData?: UserData | undefined;
+  eventSubtypeString?: string | undefined;
+  mobileDeviceId?: string | undefined;
+  adId?: string | undefined;
+  platformString?: string | undefined;
   viewabilityInfo?: ViewabilityInfo | undefined;
+  campaignName?: string | undefined;
+  platform?: AdEventPlatformEnum | (string & {}) | undefined;
+  timestamp?: string | undefined;
+  adPlacementString?: string | undefined;
+  adType?: AdEventAdTypeEnum | (string & {}) | undefined;
+  adHeight?: number | undefined;
+  targetingTypeString?: string | undefined;
+  adPlacement?: AdEventAdPlacementEnum | (string & {}) | undefined;
+  userData?: UserData | undefined;
+  deviceInfo?: DeviceInfo | undefined;
+  regionCode?: string | undefined;
+  targetingType?: AdEventTargetingTypeEnum | (string & {}) | undefined;
+  campaignId?: string | undefined;
+  platformTypeString?: string | undefined;
+  eventSubtype?: AdEventEventSubtypeEnum | (string & {}) | undefined;
+  adFormatString?: string | undefined;
+  eventId?: string | undefined;
+  attributionHint?: AdEventAttributionHintEnum | (string & {}) | undefined;
+  adGroupId?: string | undefined;
+  adTypeString?: string | undefined;
 }
 export type AdEventList = Array<AdEvent>;
-export interface CoordinatorKeyInfo {
-  keyId?: string | undefined;
-}
-export type GcpWrappedKeyInfoKeyTypeEnum = "KEY_TYPE_UNSPECIFIED" | "XCHACHA20_POLY1305";
-export interface GcpWrappedKeyInfo {
-  kekUri?: string | undefined;
-  encryptedDek?: string | undefined;
-  wipProvider?: string | undefined;
-  keyType?: GcpWrappedKeyInfoKeyTypeEnum | (string & {}) | undefined;
-}
-export type AwsWrappedKeyInfoKeyTypeEnum = "KEY_TYPE_UNSPECIFIED" | "XCHACHA20_POLY1305";
-export interface AwsWrappedKeyInfo {
-  kekUri?: string | undefined;
-  encryptedDek?: string | undefined;
-  keyType?: AwsWrappedKeyInfoKeyTypeEnum | (string & {}) | undefined;
-  roleArn?: string | undefined;
-}
-export interface EncryptionInfo {
-  coordinatorKeyInfo?: CoordinatorKeyInfo | undefined;
-  gcpWrappedKeyInfo?: GcpWrappedKeyInfo | undefined;
-  awsWrappedKeyInfo?: AwsWrappedKeyInfo | undefined;
-}
 export interface IngestAdEventsRequest {
+  encryptionInfo?: EncryptionInfo | undefined;
   adEvents?: AdEventList | undefined;
   validateOnly?: boolean | undefined;
-  encryptionInfo?: EncryptionInfo | undefined;
 }
-export interface IngestAdEventsRequest_ extends IngestAdEventsRequest {}
+export interface IngestAdEventsRequest_ extends IngestAdEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface IngestAdEventsResponse {}
-export type IngestAudienceMembersRequestEncodingEnum = "ENCODING_UNSPECIFIED" | "HEX" | "BASE64";
-export type DestinationList = Array<Destination>;
-export type ConsentAdUserDataEnum =
-  | "CONSENT_STATUS_UNSPECIFIED"
-  | "CONSENT_GRANTED"
-  | "CONSENT_DENIED";
 export type ConsentAdPersonalizationEnum =
   | "CONSENT_STATUS_UNSPECIFIED"
   | "CONSENT_GRANTED"
   | "CONSENT_DENIED";
+export type ConsentAdUserDataEnum =
+  | "CONSENT_STATUS_UNSPECIFIED"
+  | "CONSENT_GRANTED"
+  | "CONSENT_DENIED";
 export interface Consent {
-  adUserData?: ConsentAdUserDataEnum | (string & {}) | undefined;
   adPersonalization?: ConsentAdPersonalizationEnum | (string & {}) | undefined;
-}
-export interface PairData {
-  pairIds?: StringList | undefined;
-}
-export interface UserIdData {
-  userId?: string | undefined;
-}
-export interface PartnerProvidedIdData {
-  partnerProvidedIds?: StringList | undefined;
+  adUserData?: ConsentAdUserDataEnum | (string & {}) | undefined;
 }
 export interface GoogleUserIdData {
   googleUserIds?: StringList | undefined;
 }
-export interface PpidData {
-  ppids?: StringList | undefined;
+export interface PartnerProvidedIdData {
+  partnerProvidedIds?: StringList | undefined;
 }
 export interface IpData {
-  observeStartTime?: string | undefined;
   ipAddress?: string | undefined;
+  observeStartTime?: string | undefined;
   observeEndTime?: string | undefined;
 }
 export type IpDataList = Array<IpData>;
@@ -909,22 +974,33 @@ export interface CompositeData {
   ipData?: IpDataList | undefined;
   userData?: UserData | undefined;
 }
+export interface PairData {
+  pairIds?: StringList | undefined;
+}
+export interface PpidData {
+  ppids?: StringList | undefined;
+}
 export interface MobileData {
   mobileIds?: StringList | undefined;
 }
+export interface UserIdData {
+  userId?: string | undefined;
+}
 export interface AudienceMember {
-  pairData?: PairData | undefined;
-  userIdData?: UserIdData | undefined;
-  partnerProvidedIdData?: PartnerProvidedIdData | undefined;
   destinationReferences?: StringList | undefined;
+  consent?: Consent | undefined;
   googleUserIdData?: GoogleUserIdData | undefined;
-  ppidData?: PpidData | undefined;
+  partnerProvidedIdData?: PartnerProvidedIdData | undefined;
   compositeData?: CompositeData | undefined;
   userData?: UserData | undefined;
+  pairData?: PairData | undefined;
+  ppidData?: PpidData | undefined;
   mobileData?: MobileData | undefined;
-  consent?: Consent | undefined;
+  userIdData?: UserIdData | undefined;
 }
 export type AudienceMemberList = Array<AudienceMember>;
+export type DestinationList = Array<Destination>;
+export type IngestAudienceMembersRequestEncodingEnum = "ENCODING_UNSPECIFIED" | "HEX" | "BASE64";
 export type TermsOfServiceCustomerMatchTermsOfServiceStatusEnum =
   | "TERMS_OF_SERVICE_STATUS_UNSPECIFIED"
   | "ACCEPTED"
@@ -936,15 +1012,18 @@ export interface TermsOfService {
     | undefined;
 }
 export interface IngestAudienceMembersRequest {
-  encoding?: IngestAudienceMembersRequestEncodingEnum | (string & {}) | undefined;
-  destinations?: DestinationList | undefined;
-  encryptionInfo?: EncryptionInfo | undefined;
-  consent?: Consent | undefined;
   audienceMembers?: AudienceMemberList | undefined;
-  validateOnly?: boolean | undefined;
+  destinations?: DestinationList | undefined;
+  consent?: Consent | undefined;
+  encoding?: IngestAudienceMembersRequestEncodingEnum | (string & {}) | undefined;
+  encryptionInfo?: EncryptionInfo | undefined;
   termsOfService?: TermsOfService | undefined;
+  validateOnly?: boolean | undefined;
 }
-export interface IngestAudienceMembersRequest_ extends IngestAudienceMembersRequest {}
+export interface IngestAudienceMembersRequest_ extends IngestAudienceMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export type FieldWarningReasonEnum =
   | "WARNING_REASON_UNSPECIFIED"
   | "WARNING_REASON_CUSTOM_VARIABLE_NOT_ENABLED"
@@ -973,9 +1052,9 @@ export type FieldWarningReasonEnum =
   | "WARNING_REASON_CUSTOM_VARIABLES_NOT_SUPPORTED_WITH_GBRAID_OR_WBRAID"
   | "WARNING_REASON_ADIDENTIFIER_NOT_USED";
 export interface FieldWarning {
-  description?: string | undefined;
   field?: string | undefined;
   reason?: FieldWarningReasonEnum | undefined;
+  description?: string | undefined;
 }
 export type FieldWarningList = Array<FieldWarning>;
 export interface IngestAudienceMembersResponse {
@@ -983,42 +1062,6 @@ export interface IngestAudienceMembersResponse {
   requestId?: string | undefined;
 }
 export type IngestEventsRequestEncodingEnum = "ENCODING_UNSPECIFIED" | "HEX" | "BASE64";
-export type UserPropertiesCustomerTypeEnum =
-  | "CUSTOMER_TYPE_UNSPECIFIED"
-  | "NEW"
-  | "RETURNING"
-  | "REENGAGED";
-export interface UserProperty {
-  propertyName?: string | undefined;
-  value?: string | undefined;
-}
-export type UserPropertyList = Array<UserProperty>;
-export type UserPropertiesCustomerValueBucketEnum =
-  | "CUSTOMER_VALUE_BUCKET_UNSPECIFIED"
-  | "LOW"
-  | "MEDIUM"
-  | "HIGH";
-export interface UserProperties {
-  customerType?: UserPropertiesCustomerTypeEnum | (string & {}) | undefined;
-  additionalUserProperties?: UserPropertyList | undefined;
-  customerValueBucket?: UserPropertiesCustomerValueBucketEnum | (string & {}) | undefined;
-}
-export interface CallInfo {
-  startTimestamp?: string | undefined;
-}
-export interface EventLocation {
-  storeId?: string | undefined;
-  subcontinentCode?: string | undefined;
-  subdivisionCode?: string | undefined;
-  city?: string | undefined;
-  regionCode?: string | undefined;
-  continentCode?: string | undefined;
-}
-export interface ExperimentalField {
-  field?: string | undefined;
-  value?: string | undefined;
-}
-export type ExperimentalFieldList = Array<ExperimentalField>;
 export type EncryptedUserIdSourceEnum =
   | "ENCRYPTION_SOURCE_UNSPECIFIED"
   | "AD_SERVING"
@@ -1032,26 +1075,105 @@ export type EncryptedUserIdEntityTypeEnum =
   | "GOOGLE_ADS_CUSTOMER"
   | "GOOGLE_AD_MANAGER_NETWORK_CODE";
 export interface EncryptedUserId {
-  entityId?: string | undefined;
-  encryptedId?: string | undefined;
   source?: EncryptedUserIdSourceEnum | (string & {}) | undefined;
+  encryptedId?: string | undefined;
+  entityId?: string | undefined;
   entityType?: EncryptedUserIdEntityTypeEnum | (string & {}) | undefined;
 }
 export type EncryptedUserIdList = Array<EncryptedUserId>;
 export interface AdIdentifiers {
   ppid?: string | undefined;
-  visitorPpid?: string | undefined;
   gbraid?: string | undefined;
-  wbraid?: string | undefined;
-  matchId?: string | undefined;
-  gclid?: string | undefined;
   dclid?: string | undefined;
-  sessionAttributes?: string | undefined;
-  encryptedUserIds?: EncryptedUserIdList | undefined;
-  leadId?: string | undefined;
-  landingPageDeviceInfo?: DeviceInfo | undefined;
-  mobileDeviceId?: string | undefined;
   impressionId?: string | undefined;
+  landingPageDeviceInfo?: DeviceInfo | undefined;
+  leadId?: string | undefined;
+  gclid?: string | undefined;
+  matchId?: string | undefined;
+  visitorPpid?: string | undefined;
+  sessionAttributes?: string | undefined;
+  wbraid?: string | undefined;
+  encryptedUserIds?: EncryptedUserIdList | undefined;
+  mobileDeviceId?: string | undefined;
+}
+export interface ExperimentalField {
+  field?: string | undefined;
+  value?: string | undefined;
+}
+export type ExperimentalFieldList = Array<ExperimentalField>;
+export interface EventParameter {
+  parameterName?: string | undefined;
+  value?: string | undefined;
+}
+export type EventParameterList = Array<EventParameter>;
+export interface EventLocation {
+  subcontinentCode?: string | undefined;
+  city?: string | undefined;
+  continentCode?: string | undefined;
+  regionCode?: string | undefined;
+  storeId?: string | undefined;
+  subdivisionCode?: string | undefined;
+}
+export interface CustomVariable {
+  value?: string | undefined;
+  destinationReferences?: StringList | undefined;
+  variable?: string | undefined;
+}
+export type CustomVariableList = Array<CustomVariable>;
+export interface CallInfo {
+  startTimestamp?: string | undefined;
+}
+export interface ItemParameter {
+  value?: string | undefined;
+  parameterName?: string | undefined;
+}
+export type ItemParameterList = Array<ItemParameter>;
+export interface ItemCustomVariable {
+  destinationReferences?: StringList | undefined;
+  value?: string | undefined;
+  variable?: string | undefined;
+}
+export type ItemCustomVariableList = Array<ItemCustomVariable>;
+export interface Item {
+  additionalItemParameters?: ItemParameterList | undefined;
+  merchantFeedLanguageCode?: string | undefined;
+  customVariables?: ItemCustomVariableList | undefined;
+  conversionValue?: number | undefined;
+  merchantId?: string | undefined;
+  itemId?: string | undefined;
+  unitPrice?: number | undefined;
+  merchantFeedLabel?: string | undefined;
+  quantity?: string | undefined;
+  merchantProductId?: string | undefined;
+}
+export type ItemList = Array<Item>;
+export interface CartData {
+  merchantFeedLabel?: string | undefined;
+  merchantFeedLanguageCode?: string | undefined;
+  couponCodes?: StringList | undefined;
+  items?: ItemList | undefined;
+  merchantId?: string | undefined;
+  transactionDiscount?: number | undefined;
+}
+export interface UserProperty {
+  propertyName?: string | undefined;
+  value?: string | undefined;
+}
+export type UserPropertyList = Array<UserProperty>;
+export type UserPropertiesCustomerTypeEnum =
+  | "CUSTOMER_TYPE_UNSPECIFIED"
+  | "NEW"
+  | "RETURNING"
+  | "REENGAGED";
+export type UserPropertiesCustomerValueBucketEnum =
+  | "CUSTOMER_VALUE_BUCKET_UNSPECIFIED"
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH";
+export interface UserProperties {
+  additionalUserProperties?: UserPropertyList | undefined;
+  customerType?: UserPropertiesCustomerTypeEnum | (string & {}) | undefined;
+  customerValueBucket?: UserPropertiesCustomerValueBucketEnum | (string & {}) | undefined;
 }
 export type EventEventSourceEnum =
   | "EVENT_SOURCE_UNSPECIFIED"
@@ -1061,111 +1183,76 @@ export type EventEventSourceEnum =
   | "PHONE"
   | "MESSAGE"
   | "OTHER";
-export interface CustomVariable {
-  value?: string | undefined;
-  variable?: string | undefined;
-  destinationReferences?: StringList | undefined;
-}
-export type CustomVariableList = Array<CustomVariable>;
-export interface EventParameter {
-  parameterName?: string | undefined;
-  value?: string | undefined;
-}
-export type EventParameterList = Array<EventParameter>;
-export interface ItemCustomVariable {
-  destinationReferences?: StringList | undefined;
-  variable?: string | undefined;
-  value?: string | undefined;
-}
-export type ItemCustomVariableList = Array<ItemCustomVariable>;
-export interface ItemParameter {
-  value?: string | undefined;
-  parameterName?: string | undefined;
-}
-export type ItemParameterList = Array<ItemParameter>;
-export interface Item {
-  quantity?: string | undefined;
-  merchantProductId?: string | undefined;
-  merchantId?: string | undefined;
-  merchantFeedLanguageCode?: string | undefined;
-  itemId?: string | undefined;
-  unitPrice?: number | undefined;
-  customVariables?: ItemCustomVariableList | undefined;
-  additionalItemParameters?: ItemParameterList | undefined;
-  merchantFeedLabel?: string | undefined;
-  conversionValue?: number | undefined;
-}
-export type ItemList = Array<Item>;
-export interface CartData {
-  transactionDiscount?: number | undefined;
-  merchantId?: string | undefined;
-  merchantFeedLanguageCode?: string | undefined;
-  merchantFeedLabel?: string | undefined;
-  items?: ItemList | undefined;
-  couponCodes?: StringList | undefined;
-}
 export interface Event {
-  userProperties?: UserProperties | undefined;
-  callInfo?: CallInfo | undefined;
-  eventLocation?: EventLocation | undefined;
-  clientId?: string | undefined;
-  experimentalFields?: ExperimentalFieldList | undefined;
-  thirdPartyUserData?: UserData | undefined;
-  lastUpdatedTimestamp?: string | undefined;
-  eventDeviceInfo?: DeviceInfo | undefined;
-  adIdentifiers?: AdIdentifiers | undefined;
-  eventName?: string | undefined;
-  consent?: Consent | undefined;
-  conversionCount?: number | undefined;
   currency?: string | undefined;
+  conversionValue?: number | undefined;
+  eventDeviceInfo?: DeviceInfo | undefined;
+  lastUpdatedTimestamp?: string | undefined;
+  conversionCount?: number | undefined;
+  eventName?: string | undefined;
+  adIdentifiers?: AdIdentifiers | undefined;
+  destinationReferences?: StringList | undefined;
+  consent?: Consent | undefined;
+  experimentalFields?: ExperimentalFieldList | undefined;
+  additionalEventParameters?: EventParameterList | undefined;
+  clientId?: string | undefined;
+  eventLocation?: EventLocation | undefined;
+  transactionId?: string | undefined;
+  customVariables?: CustomVariableList | undefined;
   appInstanceId?: string | undefined;
+  eventTimestamp?: string | undefined;
+  callInfo?: CallInfo | undefined;
+  cartData?: CartData | undefined;
+  thirdPartyUserData?: UserData | undefined;
+  userProperties?: UserProperties | undefined;
   userData?: UserData | undefined;
   userId?: string | undefined;
-  transactionId?: string | undefined;
   eventSource?: EventEventSourceEnum | (string & {}) | undefined;
-  eventTimestamp?: string | undefined;
-  customVariables?: CustomVariableList | undefined;
-  destinationReferences?: StringList | undefined;
-  additionalEventParameters?: EventParameterList | undefined;
-  conversionValue?: number | undefined;
-  cartData?: CartData | undefined;
 }
 export type EventList = Array<Event>;
 export interface IngestEventsRequest {
   destinations?: DestinationList | undefined;
   encoding?: IngestEventsRequestEncodingEnum | (string & {}) | undefined;
-  encryptionInfo?: EncryptionInfo | undefined;
   events?: EventList | undefined;
   consent?: Consent | undefined;
+  encryptionInfo?: EncryptionInfo | undefined;
   validateOnly?: boolean | undefined;
 }
-export interface IngestEventsRequest_ extends IngestEventsRequest {}
+export interface IngestEventsRequest_ extends IngestEventsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface IngestEventsResponse {
   requestId?: string | undefined;
   fieldWarnings?: FieldWarningList | undefined;
 }
+export type IngestUsersRequestEncodingEnum = "ENCODING_UNSPECIFIED" | "HEX" | "BASE64";
 export interface User {
   userData?: UserData | undefined;
   mobileData?: MobileData | undefined;
 }
 export type UserList_ = Array<User>;
-export type IngestUsersRequestEncodingEnum = "ENCODING_UNSPECIFIED" | "HEX" | "BASE64";
 export interface IngestUsersRequest {
+  encoding?: IngestUsersRequestEncodingEnum | (string & {}) | undefined;
   validateOnly?: boolean | undefined;
+  encryptionInfo?: EncryptionInfo | undefined;
   users?: UserList_ | undefined;
   destinations?: DestinationList | undefined;
-  encoding?: IngestUsersRequestEncodingEnum | (string & {}) | undefined;
-  encryptionInfo?: EncryptionInfo | undefined;
 }
-export interface IngestUsersRequest_ extends IngestUsersRequest {}
+export interface IngestUsersRequest_ extends IngestUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface IngestUsersResponse {
   requestId?: string | undefined;
 }
 export interface ListAccountTypesAccountsUserListDirectLicensesRequest {
-  pageToken?: string | undefined;
-  parent: string;
-  filter?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageSize?: number | undefined;
+  filter?: string | undefined;
+  parent: string;
+  pageToken?: string | undefined;
 }
 export type UserListDirectLicenseList = Array<UserListDirectLicense>;
 export interface ListUserListDirectLicensesResponse {
@@ -1173,70 +1260,78 @@ export interface ListUserListDirectLicensesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListAccountTypesAccountsUserListGlobalLicensesRequest {
-  filter?: string | undefined;
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
   parent: string;
+  filter?: string | undefined;
 }
 export type UserListGlobalLicenseList = Array<UserListGlobalLicense>;
 export interface ListUserListGlobalLicensesResponse {
-  nextPageToken?: string | undefined;
   userListGlobalLicenses?: UserListGlobalLicenseList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicenseCustomerInfosRequest {
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
-  parent: string;
   filter?: string | undefined;
+  pageSize?: number | undefined;
+  parent: string;
 }
-export type UserListGlobalLicenseCustomerInfoStatusEnum =
-  | "USER_LIST_LICENSE_STATUS_UNSPECIFIED"
-  | "USER_LIST_LICENSE_STATUS_ENABLED"
-  | "USER_LIST_LICENSE_STATUS_DISABLED";
 export type UserListGlobalLicenseCustomerInfoClientAccountTypeEnum =
   | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_UNKNOWN"
   | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_ADS"
   | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_PARTNER"
   | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_DISPLAY_VIDEO_ADVERTISER"
   | "USER_LIST_LICENSE_CLIENT_ACCOUNT_TYPE_GOOGLE_AD_MANAGER_AUDIENCE_LINK";
+export type UserListGlobalLicenseCustomerInfoStatusEnum =
+  | "USER_LIST_LICENSE_STATUS_UNSPECIFIED"
+  | "USER_LIST_LICENSE_STATUS_ENABLED"
+  | "USER_LIST_LICENSE_STATUS_DISABLED";
 export type UserListGlobalLicenseCustomerInfoLicenseTypeEnum =
   | "USER_LIST_GLOBAL_LICENSE_TYPE_UNSPECIFIED"
   | "USER_LIST_GLOBAL_LICENSE_TYPE_RESELLER"
   | "USER_LIST_GLOBAL_LICENSE_TYPE_DATA_MART_SELL_SIDE"
   | "USER_LIST_GLOBAL_LICENSE_TYPE_DATA_MART_BUY_SIDE";
 export interface UserListGlobalLicenseCustomerInfo {
-  metrics?: UserListLicenseMetrics | undefined;
-  status?: UserListGlobalLicenseCustomerInfoStatusEnum | undefined;
   clientAccountType?: UserListGlobalLicenseCustomerInfoClientAccountTypeEnum | undefined;
+  userListId?: string | undefined;
+  status?: UserListGlobalLicenseCustomerInfoStatusEnum | undefined;
   userListDisplayName?: string | undefined;
+  metrics?: UserListLicenseMetrics | undefined;
+  clientAccountDisplayName?: string | undefined;
   pricing?: UserListLicensePricing | undefined;
   clientAccountId?: string | undefined;
-  clientAccountDisplayName?: string | undefined;
-  licenseType?: UserListGlobalLicenseCustomerInfoLicenseTypeEnum | undefined;
-  userListId?: string | undefined;
   historicalPricings?: UserListLicensePricingList | undefined;
+  licenseType?: UserListGlobalLicenseCustomerInfoLicenseTypeEnum | undefined;
   name?: string | undefined;
 }
 export type UserListGlobalLicenseCustomerInfoList = Array<UserListGlobalLicenseCustomerInfo>;
 export interface ListUserListGlobalLicenseCustomerInfosResponse {
-  nextPageToken?: string | undefined;
   userListGlobalLicenseCustomerInfos?: UserListGlobalLicenseCustomerInfoList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountTypesAccountsUserListsRequest {
-  filter?: string | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
+  parent: string;
+  filter?: string | undefined;
 }
 export type UserListList = Array<UserList>;
 export interface ListUserListsResponse {
-  userLists?: UserListList | undefined;
   nextPageToken?: string | undefined;
+  userLists?: UserListList | undefined;
 }
 export interface PatchAccountTypesAccountsUserListDirectLicensesRequest extends Omit<
   UserListDirectLicense,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
@@ -1244,53 +1339,68 @@ export interface PatchAccountTypesAccountsUserListGlobalLicensesRequest extends 
   UserListGlobalLicense,
   "name"
 > {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
 }
 export interface PatchAccountTypesAccountsUserListsRequest extends Omit<UserList, "name"> {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   updateMask?: string | undefined;
   name: string;
   validateOnly?: boolean | undefined;
 }
 export interface RemoveAllAudienceMembersRequest {
-  validateOnly?: boolean | undefined;
-  removeAsOfTime?: string | undefined;
   destinations?: DestinationList | undefined;
+  removeAsOfTime?: string | undefined;
+  validateOnly?: boolean | undefined;
 }
-export interface RemoveAllAudienceMembersRequest_ extends RemoveAllAudienceMembersRequest {}
+export interface RemoveAllAudienceMembersRequest_ extends RemoveAllAudienceMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface RemoveAllAudienceMembersResponse {
   requestId?: string | undefined;
 }
 export type RemoveAudienceMembersRequestEncodingEnum = "ENCODING_UNSPECIFIED" | "HEX" | "BASE64";
 export interface RemoveAudienceMembersRequest {
+  encoding?: RemoveAudienceMembersRequestEncodingEnum | (string & {}) | undefined;
+  validateOnly?: boolean | undefined;
   audienceMembers?: AudienceMemberList | undefined;
   encryptionInfo?: EncryptionInfo | undefined;
-  encoding?: RemoveAudienceMembersRequestEncodingEnum | (string & {}) | undefined;
   destinations?: DestinationList | undefined;
-  validateOnly?: boolean | undefined;
 }
-export interface RemoveAudienceMembersRequest_ extends RemoveAudienceMembersRequest {}
+export interface RemoveAudienceMembersRequest_ extends RemoveAudienceMembersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface RemoveAudienceMembersResponse {
   requestId?: string | undefined;
 }
 export type UserDataList = Array<UserData>;
 export type RemoveUsersRequestEncodingEnum = "ENCODING_UNSPECIFIED" | "HEX" | "BASE64";
 export interface RemoveUsersRequest {
-  encryptionInfo?: EncryptionInfo | undefined;
-  destinations?: DestinationList | undefined;
   userData?: UserDataList | undefined;
   encoding?: RemoveUsersRequestEncodingEnum | (string & {}) | undefined;
+  destinations?: DestinationList | undefined;
+  encryptionInfo?: EncryptionInfo | undefined;
   validateOnly?: boolean | undefined;
 }
-export interface RemoveUsersRequest_ extends RemoveUsersRequest {}
+export interface RemoveUsersRequest_ extends RemoveUsersRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
+}
 export interface RemoveUsersResponse {
   requestId?: string | undefined;
 }
 export interface SearchAccountTypesAccountsPartnerLinksRequest {
-  filter?: string | undefined;
-  pageSize?: number | undefined;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   pageToken?: string | undefined;
+  filter?: string | undefined;
   parent: string;
+  pageSize?: number | undefined;
 }
 export type PartnerLinkList = Array<PartnerLink>;
 export interface SearchPartnerLinksResponse {
@@ -1550,7 +1660,7 @@ export const getRequestStatus: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<GetRequestStatusRequest>,
-  output: __S(248, __c7, 24) as any as S.Schema<GetRequestStatusResponse>,
+  output: __S(253, __c7, 29) as any as S.Schema<GetRequestStatusResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1884,6 +1994,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           validateOnly: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -1923,6 +2034,7 @@ function __c1(j: number): any {
         S.Extend(
           __S(34, __c1, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -1936,10 +2048,10 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          userInterestId: S.optional(S.String),
           ageRange: S.optional(S.String),
-          lift: S.optional(S.Number),
           gender: S.optional(S.String),
+          lift: S.optional(S.Number),
+          userInterestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MarketingDataInsightsAttribute" });
     case 5:
@@ -1972,6 +2084,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1988,6 +2101,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2004,6 +2118,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2020,13 +2135,14 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          endDate: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           currencyCode: S.optional(S.String.pipe(T.Query())),
-          startDate: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          endDate: S.optional(S.String.pipe(T.Query())),
+          startDate: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2045,33 +2161,33 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          units: S.optional(S.String),
-          currencyCode: S.optional(S.String),
-          nanos: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Money" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          lineItemId: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PartnerMatchLineItem" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.String),
           accountType: S.optional(S.String),
+          accountId: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartnerMatchAdvertiserAccount" });
-    case 5:
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          nanos: S.optional(S.Number),
+          units: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Money" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           campaignId: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartnerMatchCampaign" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          lineItemId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PartnerMatchLineItem" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2083,13 +2199,13 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adGroup: S.optional(__S(193, __c6, 1)),
+          advertiserAccount: S.optional(__S(194, __c6, 2)),
           impressionCount: S.optional(S.String),
-          dataFees: S.optional(__S(194, __c6, 2)),
-          lineItem: S.optional(__S(195, __c6, 3)),
-          advertiserAccount: S.optional(__S(196, __c6, 4)),
-          mediaCost: S.optional(__S(194, __c6, 2)),
-          campaign: S.optional(__S(197, __c6, 5)),
+          mediaCost: S.optional(__S(195, __c6, 3)),
+          campaign: S.optional(__S(196, __c6, 4)),
+          lineItem: S.optional(__S(197, __c6, 5)),
           userList: S.optional(__S(198, __c6, 6)),
+          dataFees: S.optional(__S(195, __c6, 3)),
         }),
       ).annotate({ identifier: "PartnerMatchReportEntry" });
     case 8:
@@ -2097,8 +2213,8 @@ function __c6(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          partnerMatchReportEntries: S.optional(__S(200, __c6, 8)),
           nextPageToken: S.optional(S.String),
+          partnerMatchReportEntries: S.optional(__S(200, __c6, 8)),
         }),
       ).annotate({ identifier: "RetrievePartnerMatchReportResponse" });
   }
@@ -2108,6 +2224,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2118,168 +2235,199 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "GetRequestStatusRequest" });
     case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.String),
+          recordIndices: S.optional(__S(225, __c7, 1)),
+          recordCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ErrorCount" });
+    case 3:
+      return S.Array(__S(226, __c7, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          errorCounts: S.optional(__S(227, __c7, 3)),
+        }),
+      ).annotate({ identifier: "ErrorInfo" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          recordIndices: S.optional(__S(225, __c7, 1)),
+          recordCount: S.optional(S.String),
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WarningCount" });
+    case 6:
+      return S.Array(__S(229, __c7, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          warningCounts: S.optional(__S(230, __c7, 6)),
+        }),
+      ).annotate({ identifier: "WarningInfo" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           userIdCount: S.optional(S.String),
           recordCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RemoveUserIdDataStatus" });
-    case 2:
+      ).annotate({ identifier: "IngestUserIdDataStatus" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          userIdentifierCount: S.optional(S.String),
-          recordCount: S.optional(S.String),
+          type: S.optional(S.String),
+          count: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RemoveUserDataStatus" });
-    case 3:
+      ).annotate({ identifier: "DataTypeCount" });
+    case 10:
+      return S.Array(__S(233, __c7, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          recordCount: S.optional(S.String),
+          dataTypeCounts: S.optional(__S(234, __c7, 10)),
+          uploadMatchRateRange: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IngestCompositeDataStatus" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           mobileIdCount: S.optional(S.String),
           recordCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RemoveMobileDataStatus" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          recordCount: S.optional(S.String),
-          partnerProvidedIdCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemovePartnerProvidedIdDataStatus" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          recordCount: S.optional(S.String),
-          googleUserIdCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemoveGoogleUserIdDataStatus" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          recordCount: S.optional(S.String),
-          ppidCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemovePpidDataStatus" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataTypeCount" });
-    case 8:
-      return S.Array(__S(231, __c7, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          recordCount: S.optional(S.String),
-          dataTypeCounts: S.optional(__S(232, __c7, 8)),
-        }),
-      ).annotate({ identifier: "RemoveCompositeDataStatus" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          recordCount: S.optional(S.String),
-          pairIdCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemovePairDataStatus" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          userIdDataRemovalStatus: S.optional(__S(225, __c7, 1)),
-          userDataRemovalStatus: S.optional(__S(226, __c7, 2)),
-          mobileDataRemovalStatus: S.optional(__S(227, __c7, 3)),
-          partnerProvidedIdDataRemovalStatus: S.optional(__S(228, __c7, 4)),
-          googleUserIdDataRemovalStatus: S.optional(__S(229, __c7, 5)),
-          ppidDataRemovalStatus: S.optional(__S(230, __c7, 6)),
-          compositeDataRemovalStatus: S.optional(__S(233, __c7, 9)),
-          pairDataRemovalStatus: S.optional(__S(234, __c7, 10)),
-        }),
-      ).annotate({ identifier: "RemoveAudienceMembersStatus" });
-    case 12:
-      return S.Array(S.Number);
+      ).annotate({ identifier: "IngestMobileDataStatus" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          recordIndices: S.optional(__S(236, __c7, 12)),
+          googleUserIdCount: S.optional(S.String),
           recordCount: S.optional(S.String),
-          reason: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WarningCount" });
+      ).annotate({ identifier: "IngestGoogleUserIdDataStatus" });
     case 14:
-      return S.Array(__S(237, __c7, 13));
+      return S.suspend(() =>
+        S.Struct({
+          recordCount: S.optional(S.String),
+          uploadMatchRateRange: S.optional(S.String),
+          userIdentifierCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IngestUserDataStatus" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          warningCounts: S.optional(__S(238, __c7, 14)),
-        }),
-      ).annotate({ identifier: "WarningInfo" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
+          pairIdCount: S.optional(S.String),
           recordCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IngestEventsStatus" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          errorCounts: S.optional(__S(238, __c7, 14)),
-        }),
-      ).annotate({ identifier: "ErrorInfo" });
-    case 18:
+      ).annotate({ identifier: "IngestPairDataStatus" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           ppidCount: S.optional(S.String),
           recordCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "IngestPpidDataStatus" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          partnerProvidedIdCount: S.optional(S.String),
+          recordCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IngestPartnerProvidedIdDataStatus" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          userIdDataIngestionStatus: S.optional(__S(232, __c7, 8)),
+          compositeDataIngestionStatus: S.optional(__S(235, __c7, 11)),
+          mobileDataIngestionStatus: S.optional(__S(236, __c7, 12)),
+          googleUserIdDataIngestionStatus: S.optional(__S(237, __c7, 13)),
+          userDataIngestionStatus: S.optional(__S(238, __c7, 14)),
+          pairDataIngestionStatus: S.optional(__S(239, __c7, 15)),
+          ppidDataIngestionStatus: S.optional(__S(240, __c7, 16)),
+          partnerProvidedIdDataIngestionStatus: S.optional(__S(241, __c7, 17)),
+        }),
+      ).annotate({ identifier: "IngestAudienceMembersStatus" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          userIdentifierCount: S.optional(S.String),
           recordCount: S.optional(S.String),
-          uploadMatchRateRange: S.optional(S.String),
+          pairIdCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IngestUserDataStatus" });
+      ).annotate({ identifier: "RemovePairDataStatus" });
     case 20:
       return S.suspend(() =>
         S.Struct({
           recordCount: S.optional(S.String),
-          dataTypeCounts: S.optional(__S(232, __c7, 8)),
-          uploadMatchRateRange: S.optional(S.String),
+          ppidCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IngestCompositeDataStatus" });
+      ).annotate({ identifier: "RemovePpidDataStatus" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          ppidDataIngestionStatus: S.optional(__S(242, __c7, 18)),
-          pairDataIngestionStatus: S.optional(__S(234, __c7, 10)),
-          mobileDataIngestionStatus: S.optional(__S(227, __c7, 3)),
-          userIdDataIngestionStatus: S.optional(__S(225, __c7, 1)),
-          userDataIngestionStatus: S.optional(__S(243, __c7, 19)),
-          googleUserIdDataIngestionStatus: S.optional(__S(229, __c7, 5)),
-          compositeDataIngestionStatus: S.optional(__S(244, __c7, 20)),
-          partnerProvidedIdDataIngestionStatus: S.optional(__S(228, __c7, 4)),
+          dataTypeCounts: S.optional(__S(234, __c7, 10)),
+          recordCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IngestAudienceMembersStatus" });
+      ).annotate({ identifier: "RemoveCompositeDataStatus" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(__S(256, __c8, 0)),
-          removeAllAudienceMembersStatus: S.optional(__S(1376, __c43, 0)),
-          audienceMembersRemovalStatus: S.optional(__S(235, __c7, 11)),
-          warningInfo: S.optional(__S(239, __c7, 15)),
-          eventsIngestionStatus: S.optional(__S(240, __c7, 16)),
-          errorInfo: S.optional(__S(241, __c7, 17)),
-          requestStatus: S.optional(S.String),
-          audienceMembersIngestionStatus: S.optional(__S(245, __c7, 21)),
+          recordCount: S.optional(S.String),
+          partnerProvidedIdCount: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RequestStatusPerDestination" });
+      ).annotate({ identifier: "RemovePartnerProvidedIdDataStatus" });
     case 23:
-      return S.Array(__S(246, __c7, 22));
+      return S.suspend(() =>
+        S.Struct({
+          recordCount: S.optional(S.String),
+          mobileIdCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RemoveMobileDataStatus" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          requestStatusPerDestination: S.optional(__S(247, __c7, 23)),
+          userIdentifierCount: S.optional(S.String),
+          recordCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RemoveUserDataStatus" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          userIdDataRemovalStatus: S.optional(__S(232, __c7, 8)),
+          pairDataRemovalStatus: S.optional(__S(243, __c7, 19)),
+          ppidDataRemovalStatus: S.optional(__S(244, __c7, 20)),
+          compositeDataRemovalStatus: S.optional(__S(245, __c7, 21)),
+          partnerProvidedIdDataRemovalStatus: S.optional(__S(246, __c7, 22)),
+          mobileDataRemovalStatus: S.optional(__S(247, __c7, 23)),
+          googleUserIdDataRemovalStatus: S.optional(__S(237, __c7, 13)),
+          userDataRemovalStatus: S.optional(__S(248, __c7, 24)),
+        }),
+      ).annotate({ identifier: "RemoveAudienceMembersStatus" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          recordCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IngestEventsStatus" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          requestStatus: S.optional(S.String),
+          removeAllAudienceMembersStatus: S.optional(__S(1376, __c43, 0)),
+          errorInfo: S.optional(__S(228, __c7, 4)),
+          warningInfo: S.optional(__S(231, __c7, 7)),
+          audienceMembersIngestionStatus: S.optional(__S(242, __c7, 18)),
+          audienceMembersRemovalStatus: S.optional(__S(249, __c7, 25)),
+          eventsIngestionStatus: S.optional(__S(250, __c7, 26)),
+          destination: S.optional(__S(256, __c8, 0)),
+        }),
+      ).annotate({ identifier: "RequestStatusPerDestination" });
+    case 28:
+      return S.Array(__S(251, __c7, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          requestStatusPerDestination: S.optional(__S(252, __c7, 28)),
         }),
       ).annotate({ identifier: "GetRequestStatusResponse" });
   }
@@ -2290,10 +2438,10 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operatingAccount: S.optional(__S(1056, __c33, 0)),
-          productDestinationId: S.optional(S.String),
+          linkedAccount: S.optional(__S(1056, __c33, 0)),
           reference: S.optional(S.String),
           loginAccount: S.optional(__S(1056, __c33, 0)),
-          linkedAccount: S.optional(__S(1056, __c33, 0)),
+          productDestinationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Destination" });
   }
@@ -2303,53 +2451,53 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          viewableDuration: S.optional(S.String),
-          mediaQuartile: S.optional(S.String),
-          viewablePercent: S.optional(S.Number),
-          playbackDuration: S.optional(S.String),
           mediaSkippable: S.optional(S.Boolean),
-          viewType: S.optional(S.String),
           mediaDuration: S.optional(S.String),
+          playbackDuration: S.optional(S.String),
           mediaVolumePercent: S.optional(S.Number),
+          viewablePercent: S.optional(S.Number),
+          viewableDuration: S.optional(S.String),
+          viewType: S.optional(S.String),
+          mediaQuartile: S.optional(S.String),
         }),
       ).annotate({ identifier: "ViewabilityInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          eventSubtype: S.optional(S.String),
-          eventSubtypeString: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          eventId: S.optional(S.String),
-          targetingType: S.optional(S.String),
-          adHeight: S.optional(S.Number),
-          platformType: S.optional(S.String),
-          platformTypeString: S.optional(S.String),
-          adGroupId: S.optional(S.String),
           medium: S.optional(S.String),
-          timestamp: S.optional(S.String),
-          deviceInfo: S.optional(__S(352, __c11, 0)),
-          attributionHint: S.optional(S.String),
-          adTypeString: S.optional(S.String),
-          adPlacementString: S.optional(S.String),
-          targetingTypeString: S.optional(S.String),
-          source: S.optional(S.String),
-          adWidth: S.optional(S.Number),
-          platformString: S.optional(S.String),
-          campaignName: S.optional(S.String),
-          measurementAllowed: S.optional(S.Boolean),
           adFormat: S.optional(S.String),
-          adPlacement: S.optional(S.String),
-          advertiserId: S.optional(S.String),
-          platform: S.optional(S.String),
-          adFormatString: S.optional(S.String),
-          adType: S.optional(S.String),
-          adId: S.optional(S.String),
+          adWidth: S.optional(S.Number),
           ipAddress: S.optional(S.String),
-          mobileDeviceId: S.optional(S.String),
+          platformType: S.optional(S.String),
+          advertiserId: S.optional(S.String),
+          measurementAllowed: S.optional(S.Boolean),
+          source: S.optional(S.String),
           eventType: S.optional(S.String),
-          campaignId: S.optional(S.String),
-          userData: S.optional(__S(323, __c10, 3)),
+          eventSubtypeString: S.optional(S.String),
+          mobileDeviceId: S.optional(S.String),
+          adId: S.optional(S.String),
+          platformString: S.optional(S.String),
           viewabilityInfo: S.optional(__S(288, __c9, 0)),
+          campaignName: S.optional(S.String),
+          platform: S.optional(S.String),
+          timestamp: S.optional(S.String),
+          adPlacementString: S.optional(S.String),
+          adType: S.optional(S.String),
+          adHeight: S.optional(S.Number),
+          targetingTypeString: S.optional(S.String),
+          adPlacement: S.optional(S.String),
+          userData: S.optional(__S(327, __c10, 7)),
+          deviceInfo: S.optional(__S(352, __c11, 0)),
+          regionCode: S.optional(S.String),
+          targetingType: S.optional(S.String),
+          campaignId: S.optional(S.String),
+          platformTypeString: S.optional(S.String),
+          eventSubtype: S.optional(S.String),
+          adFormatString: S.optional(S.String),
+          eventId: S.optional(S.String),
+          attributionHint: S.optional(S.String),
+          adGroupId: S.optional(S.String),
+          adTypeString: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdEvent" });
     case 2:
@@ -2357,14 +2505,19 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          encryptionInfo: S.optional(__S(323, __c10, 3)),
           adEvents: S.optional(__S(290, __c9, 2)),
           validateOnly: S.optional(S.Boolean),
-          encryptionInfo: S.optional(__S(327, __c10, 7)),
         }),
       ).annotate({ identifier: "IngestAdEventsRequest" });
     case 4:
       return S.suspend(() =>
-        S.Extend(__S(291, __c9, 3), S.Struct({})).pipe(
+        S.Extend(
+          __S(291, __c9, 3),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/adEvents:ingest",
@@ -2379,63 +2532,63 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regionCode: S.optional(S.String),
-          administrativeArea: S.optional(S.String),
-          familyName: S.optional(S.String),
-          addressLine: S.optional(S.String),
-          city: S.optional(S.String),
-          postalCode: S.optional(S.String),
-          givenName: S.optional(S.String),
+          encryptedDek: S.optional(S.String),
+          roleArn: S.optional(S.String),
+          kekUri: S.optional(S.String),
+          keyType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AddressInfo" });
+      ).annotate({ identifier: "AwsWrappedKeyInfo" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.optional(__S(320, __c10, 0)),
-          emailAddress: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserIdentifier" });
-    case 2:
-      return S.Array(__S(321, __c10, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          userIdentifiers: S.optional(__S(322, __c10, 2)),
-        }),
-      ).annotate({ identifier: "UserData" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           keyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CoordinatorKeyInfo" });
-    case 5:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          kekUri: S.optional(S.String),
           encryptedDek: S.optional(S.String),
           wipProvider: S.optional(S.String),
+          kekUri: S.optional(S.String),
           keyType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GcpWrappedKeyInfo" });
-    case 6:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          kekUri: S.optional(S.String),
-          encryptedDek: S.optional(S.String),
-          keyType: S.optional(S.String),
-          roleArn: S.optional(S.String),
+          awsWrappedKeyInfo: S.optional(__S(320, __c10, 0)),
+          coordinatorKeyInfo: S.optional(__S(321, __c10, 1)),
+          gcpWrappedKeyInfo: S.optional(__S(322, __c10, 2)),
         }),
-      ).annotate({ identifier: "AwsWrappedKeyInfo" });
+      ).annotate({ identifier: "EncryptionInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          regionCode: S.optional(S.String),
+          administrativeArea: S.optional(S.String),
+          familyName: S.optional(S.String),
+          givenName: S.optional(S.String),
+          addressLine: S.optional(S.String),
+          city: S.optional(S.String),
+          postalCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AddressInfo" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          emailAddress: S.optional(S.String),
+          phoneNumber: S.optional(S.String),
+          address: S.optional(__S(324, __c10, 4)),
+        }),
+      ).annotate({ identifier: "UserIdentifier" });
+    case 6:
+      return S.Array(__S(325, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          coordinatorKeyInfo: S.optional(__S(324, __c10, 4)),
-          gcpWrappedKeyInfo: S.optional(__S(325, __c10, 5)),
-          awsWrappedKeyInfo: S.optional(__S(326, __c10, 6)),
+          userIdentifiers: S.optional(__S(326, __c10, 6)),
         }),
-      ).annotate({ identifier: "EncryptionInfo" });
+      ).annotate({ identifier: "UserData" });
   }
 }
 function __c11(j: number): any {
@@ -2443,18 +2596,18 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userAgent: S.optional(S.String),
-          category: S.optional(S.String),
-          screenHeight: S.optional(S.Number),
-          operatingSystemVersion: S.optional(S.String),
-          browser: S.optional(S.String),
-          operatingSystem: S.optional(S.String),
           languageCode: S.optional(S.String),
-          browserVersion: S.optional(S.String),
-          ipAddress: S.optional(S.String),
+          screenHeight: S.optional(S.Number),
+          userAgent: S.optional(S.String),
           screenWidth: S.optional(S.Number),
-          model: S.optional(S.String),
+          operatingSystem: S.optional(S.String),
+          browserVersion: S.optional(S.String),
           brand: S.optional(S.String),
+          category: S.optional(S.String),
+          browser: S.optional(S.String),
+          operatingSystemVersion: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          model: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceInfo" });
   }
@@ -2470,18 +2623,23 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          encoding: S.optional(S.String),
-          destinations: S.optional(__S(448, __c14, 0)),
-          encryptionInfo: S.optional(__S(327, __c10, 7)),
-          consent: S.optional(__S(480, __c15, 0)),
           audienceMembers: S.optional(__S(553, __c17, 9)),
-          validateOnly: S.optional(S.Boolean),
+          destinations: S.optional(__S(448, __c14, 0)),
+          consent: S.optional(__S(480, __c15, 0)),
+          encoding: S.optional(S.String),
+          encryptionInfo: S.optional(__S(323, __c10, 3)),
           termsOfService: S.optional(__S(384, __c12, 0)),
+          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IngestAudienceMembersRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(385, __c12, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(385, __c12, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/audienceMembers:ingest",
@@ -2503,9 +2661,9 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
           field: S.optional(S.String),
           reason: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "FieldWarning" });
     case 1:
@@ -2523,8 +2681,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          adUserData: S.optional(S.String),
           adPersonalization: S.optional(S.String),
+          adUserData: S.optional(S.String),
         }),
       ).annotate({ identifier: "Consent" });
   }
@@ -2544,63 +2702,63 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pairIds: S.optional(__S(64, __c2, 0)),
+          googleUserIds: S.optional(__S(64, __c2, 0)),
         }),
-      ).annotate({ identifier: "PairData" });
+      ).annotate({ identifier: "GoogleUserIdData" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserIdData" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           partnerProvidedIds: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "PartnerProvidedIdData" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          googleUserIds: S.optional(__S(64, __c2, 0)),
+          ipAddress: S.optional(S.String),
+          observeStartTime: S.optional(S.String),
+          observeEndTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleUserIdData" });
+      ).annotate({ identifier: "IpData" });
+    case 3:
+      return S.Array(__S(546, __c17, 2));
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ipData: S.optional(__S(547, __c17, 3)),
+          userData: S.optional(__S(327, __c10, 7)),
+        }),
+      ).annotate({ identifier: "CompositeData" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          pairIds: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "PairData" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           ppids: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "PpidData" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          observeStartTime: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          observeEndTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IpData" });
-    case 6:
-      return S.Array(__S(549, __c17, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          ipData: S.optional(__S(550, __c17, 6)),
-          userData: S.optional(__S(323, __c10, 3)),
+          userId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CompositeData" });
+      ).annotate({ identifier: "UserIdData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          pairData: S.optional(__S(544, __c17, 0)),
-          userIdData: S.optional(__S(545, __c17, 1)),
-          partnerProvidedIdData: S.optional(__S(546, __c17, 2)),
           destinationReferences: S.optional(__S(64, __c2, 0)),
-          googleUserIdData: S.optional(__S(547, __c17, 3)),
-          ppidData: S.optional(__S(548, __c17, 4)),
-          compositeData: S.optional(__S(551, __c17, 7)),
-          userData: S.optional(__S(323, __c10, 3)),
-          mobileData: S.optional(__S(512, __c16, 0)),
           consent: S.optional(__S(480, __c15, 0)),
+          googleUserIdData: S.optional(__S(544, __c17, 0)),
+          partnerProvidedIdData: S.optional(__S(545, __c17, 1)),
+          compositeData: S.optional(__S(548, __c17, 4)),
+          userData: S.optional(__S(327, __c10, 7)),
+          pairData: S.optional(__S(549, __c17, 5)),
+          ppidData: S.optional(__S(550, __c17, 6)),
+          mobileData: S.optional(__S(512, __c16, 0)),
+          userIdData: S.optional(__S(551, __c17, 7)),
         }),
       ).annotate({ identifier: "AudienceMember" });
     case 9:
@@ -2612,168 +2770,168 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          propertyName: S.optional(S.String),
-          value: S.optional(S.String),
+          source: S.optional(S.String),
+          encryptedId: S.optional(S.String),
+          entityId: S.optional(S.String),
+          entityType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UserProperty" });
+      ).annotate({ identifier: "EncryptedUserId" });
     case 1:
       return S.Array(__S(576, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customerType: S.optional(S.String),
-          additionalUserProperties: S.optional(__S(577, __c18, 1)),
-          customerValueBucket: S.optional(S.String),
+          ppid: S.optional(S.String),
+          gbraid: S.optional(S.String),
+          dclid: S.optional(S.String),
+          impressionId: S.optional(S.String),
+          landingPageDeviceInfo: S.optional(__S(352, __c11, 0)),
+          leadId: S.optional(S.String),
+          gclid: S.optional(S.String),
+          matchId: S.optional(S.String),
+          visitorPpid: S.optional(S.String),
+          sessionAttributes: S.optional(S.String),
+          wbraid: S.optional(S.String),
+          encryptedUserIds: S.optional(__S(577, __c18, 1)),
+          mobileDeviceId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UserProperties" });
+      ).annotate({ identifier: "AdIdentifiers" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          startTimestamp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CallInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          storeId: S.optional(S.String),
-          subcontinentCode: S.optional(S.String),
-          subdivisionCode: S.optional(S.String),
-          city: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          continentCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EventLocation" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExperimentalField" });
-    case 6:
-      return S.Array(__S(581, __c18, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          entityId: S.optional(S.String),
-          encryptedId: S.optional(S.String),
-          source: S.optional(S.String),
-          entityType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EncryptedUserId" });
-    case 8:
-      return S.Array(__S(583, __c18, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          ppid: S.optional(S.String),
-          visitorPpid: S.optional(S.String),
-          gbraid: S.optional(S.String),
-          wbraid: S.optional(S.String),
-          matchId: S.optional(S.String),
-          gclid: S.optional(S.String),
-          dclid: S.optional(S.String),
-          sessionAttributes: S.optional(S.String),
-          encryptedUserIds: S.optional(__S(584, __c18, 8)),
-          leadId: S.optional(S.String),
-          landingPageDeviceInfo: S.optional(__S(352, __c11, 0)),
-          mobileDeviceId: S.optional(S.String),
-          impressionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AdIdentifiers" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          variable: S.optional(S.String),
-          destinationReferences: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "CustomVariable" });
-    case 11:
-      return S.Array(__S(586, __c18, 10));
-    case 12:
+    case 4:
+      return S.Array(__S(579, __c18, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           parameterName: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventParameter" });
-    case 13:
-      return S.Array(__S(588, __c18, 12));
-    case 14:
+    case 6:
+      return S.Array(__S(581, __c18, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
+          subcontinentCode: S.optional(S.String),
+          city: S.optional(S.String),
+          continentCode: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          storeId: S.optional(S.String),
+          subdivisionCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EventLocation" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
           destinationReferences: S.optional(__S(64, __c2, 0)),
           variable: S.optional(S.String),
-          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ItemCustomVariable" });
-    case 15:
-      return S.Array(__S(590, __c18, 14));
-    case 16:
+      ).annotate({ identifier: "CustomVariable" });
+    case 9:
+      return S.Array(__S(584, __c18, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          startTimestamp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CallInfo" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.String),
           parameterName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ItemParameter" });
+    case 12:
+      return S.Array(__S(587, __c18, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          destinationReferences: S.optional(__S(64, __c2, 0)),
+          value: S.optional(S.String),
+          variable: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ItemCustomVariable" });
+    case 14:
+      return S.Array(__S(589, __c18, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          additionalItemParameters: S.optional(__S(588, __c18, 12)),
+          merchantFeedLanguageCode: S.optional(S.String),
+          customVariables: S.optional(__S(590, __c18, 14)),
+          conversionValue: S.optional(S.Number),
+          merchantId: S.optional(S.String),
+          itemId: S.optional(S.String),
+          unitPrice: S.optional(S.Number),
+          merchantFeedLabel: S.optional(S.String),
+          quantity: S.optional(S.String),
+          merchantProductId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Item" });
+    case 16:
+      return S.Array(__S(591, __c18, 15));
     case 17:
-      return S.Array(__S(592, __c18, 16));
+      return S.suspend(() =>
+        S.Struct({
+          merchantFeedLabel: S.optional(S.String),
+          merchantFeedLanguageCode: S.optional(S.String),
+          couponCodes: S.optional(__S(64, __c2, 0)),
+          items: S.optional(__S(592, __c18, 16)),
+          merchantId: S.optional(S.String),
+          transactionDiscount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CartData" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          quantity: S.optional(S.String),
-          merchantProductId: S.optional(S.String),
-          merchantId: S.optional(S.String),
-          merchantFeedLanguageCode: S.optional(S.String),
-          itemId: S.optional(S.String),
-          unitPrice: S.optional(S.Number),
-          customVariables: S.optional(__S(591, __c18, 15)),
-          additionalItemParameters: S.optional(__S(593, __c18, 17)),
-          merchantFeedLabel: S.optional(S.String),
-          conversionValue: S.optional(S.Number),
+          propertyName: S.optional(S.String),
+          value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Item" });
+      ).annotate({ identifier: "UserProperty" });
     case 19:
       return S.Array(__S(594, __c18, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          transactionDiscount: S.optional(S.Number),
-          merchantId: S.optional(S.String),
-          merchantFeedLanguageCode: S.optional(S.String),
-          merchantFeedLabel: S.optional(S.String),
-          items: S.optional(__S(595, __c18, 19)),
-          couponCodes: S.optional(__S(64, __c2, 0)),
+          additionalUserProperties: S.optional(__S(595, __c18, 19)),
+          customerType: S.optional(S.String),
+          customerValueBucket: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CartData" });
+      ).annotate({ identifier: "UserProperties" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          userProperties: S.optional(__S(578, __c18, 2)),
-          callInfo: S.optional(__S(579, __c18, 3)),
-          eventLocation: S.optional(__S(580, __c18, 4)),
-          clientId: S.optional(S.String),
-          experimentalFields: S.optional(__S(582, __c18, 6)),
-          thirdPartyUserData: S.optional(__S(323, __c10, 3)),
-          lastUpdatedTimestamp: S.optional(S.String),
-          eventDeviceInfo: S.optional(__S(352, __c11, 0)),
-          adIdentifiers: S.optional(__S(585, __c18, 9)),
-          eventName: S.optional(S.String),
-          consent: S.optional(__S(480, __c15, 0)),
-          conversionCount: S.optional(S.Number),
           currency: S.optional(S.String),
-          appInstanceId: S.optional(S.String),
-          userData: S.optional(__S(323, __c10, 3)),
-          userId: S.optional(S.String),
-          transactionId: S.optional(S.String),
-          eventSource: S.optional(S.String),
-          eventTimestamp: S.optional(S.String),
-          customVariables: S.optional(__S(587, __c18, 11)),
-          destinationReferences: S.optional(__S(64, __c2, 0)),
-          additionalEventParameters: S.optional(__S(589, __c18, 13)),
           conversionValue: S.optional(S.Number),
-          cartData: S.optional(__S(596, __c18, 20)),
+          eventDeviceInfo: S.optional(__S(352, __c11, 0)),
+          lastUpdatedTimestamp: S.optional(S.String),
+          conversionCount: S.optional(S.Number),
+          eventName: S.optional(S.String),
+          adIdentifiers: S.optional(__S(578, __c18, 2)),
+          destinationReferences: S.optional(__S(64, __c2, 0)),
+          consent: S.optional(__S(480, __c15, 0)),
+          experimentalFields: S.optional(__S(580, __c18, 4)),
+          additionalEventParameters: S.optional(__S(582, __c18, 6)),
+          clientId: S.optional(S.String),
+          eventLocation: S.optional(__S(583, __c18, 7)),
+          transactionId: S.optional(S.String),
+          customVariables: S.optional(__S(585, __c18, 9)),
+          appInstanceId: S.optional(S.String),
+          eventTimestamp: S.optional(S.String),
+          callInfo: S.optional(__S(586, __c18, 10)),
+          cartData: S.optional(__S(593, __c18, 17)),
+          thirdPartyUserData: S.optional(__S(327, __c10, 7)),
+          userProperties: S.optional(__S(596, __c18, 20)),
+          userData: S.optional(__S(327, __c10, 7)),
+          userId: S.optional(S.String),
+          eventSource: S.optional(S.String),
         }),
       ).annotate({ identifier: "Event" });
     case 22:
@@ -2783,15 +2941,20 @@ function __c18(j: number): any {
         S.Struct({
           destinations: S.optional(__S(448, __c14, 0)),
           encoding: S.optional(S.String),
-          encryptionInfo: S.optional(__S(327, __c10, 7)),
           events: S.optional(__S(598, __c18, 22)),
           consent: S.optional(__S(480, __c15, 0)),
+          encryptionInfo: S.optional(__S(323, __c10, 3)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IngestEventsRequest" });
     case 24:
       return S.suspend(() =>
-        S.Extend(__S(599, __c18, 23), S.Struct({})).pipe(
+        S.Extend(
+          __S(599, __c18, 23),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/events:ingest",
@@ -2813,7 +2976,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userData: S.optional(__S(323, __c10, 3)),
+          userData: S.optional(__S(327, __c10, 7)),
           mobileData: S.optional(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "User" });
@@ -2822,16 +2985,21 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          encoding: S.optional(S.String),
           validateOnly: S.optional(S.Boolean),
+          encryptionInfo: S.optional(__S(323, __c10, 3)),
           users: S.optional(__S(609, __c19, 1)),
           destinations: S.optional(__S(448, __c14, 0)),
-          encoding: S.optional(S.String),
-          encryptionInfo: S.optional(__S(327, __c10, 7)),
         }),
       ).annotate({ identifier: "IngestUsersRequest" });
     case 3:
       return S.suspend(() =>
-        S.Extend(__S(610, __c19, 2), S.Struct({})).pipe(
+        S.Extend(
+          __S(610, __c19, 2),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/users:ingest",
@@ -2856,10 +3024,11 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2884,10 +3053,11 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2901,8 +3071,8 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           userListGlobalLicenses: S.optional(__S(705, __c22, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUserListGlobalLicensesResponse" });
   }
@@ -2912,10 +3082,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2930,16 +3101,16 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(1186, __c37, 2)),
-          status: S.optional(S.String),
           clientAccountType: S.optional(S.String),
-          userListDisplayName: S.optional(S.String),
-          pricing: S.optional(__S(1184, __c37, 0)),
-          clientAccountId: S.optional(S.String),
-          clientAccountDisplayName: S.optional(S.String),
-          licenseType: S.optional(S.String),
           userListId: S.optional(S.String),
-          historicalPricings: S.optional(__S(1185, __c37, 1)),
+          status: S.optional(S.String),
+          userListDisplayName: S.optional(S.String),
+          metrics: S.optional(__S(1184, __c37, 0)),
+          clientAccountDisplayName: S.optional(S.String),
+          pricing: S.optional(__S(1185, __c37, 1)),
+          clientAccountId: S.optional(S.String),
+          historicalPricings: S.optional(__S(1186, __c37, 2)),
+          licenseType: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserListGlobalLicenseCustomerInfo" });
@@ -2948,8 +3119,8 @@ function __c23(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           userListGlobalLicenseCustomerInfos: S.optional(__S(738, __c23, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUserListGlobalLicenseCustomerInfosResponse" });
   }
@@ -2959,10 +3130,11 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2976,8 +3148,8 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          userLists: S.optional(__S(769, __c24, 1)),
           nextPageToken: S.optional(S.String),
+          userLists: S.optional(__S(769, __c24, 1)),
         }),
       ).annotate({ identifier: "ListUserListsResponse" });
   }
@@ -2989,6 +3161,7 @@ function __c25(j: number): any {
         S.Extend(
           __S(1152, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3009,6 +3182,7 @@ function __c26(j: number): any {
         S.Extend(
           __S(1248, __c39, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
           }),
@@ -3029,6 +3203,7 @@ function __c27(j: number): any {
         S.Extend(
           __S(1322, __c41, 10),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
@@ -3048,14 +3223,19 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean),
-          removeAsOfTime: S.optional(S.String),
           destinations: S.optional(__S(448, __c14, 0)),
+          removeAsOfTime: S.optional(S.String),
+          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RemoveAllAudienceMembersRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(896, __c28, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(896, __c28, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/audienceMembers:removeAll",
@@ -3070,16 +3250,21 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          audienceMembers: S.optional(__S(553, __c17, 9)),
-          encryptionInfo: S.optional(__S(327, __c10, 7)),
           encoding: S.optional(S.String),
-          destinations: S.optional(__S(448, __c14, 0)),
           validateOnly: S.optional(S.Boolean),
+          audienceMembers: S.optional(__S(553, __c17, 9)),
+          encryptionInfo: S.optional(__S(323, __c10, 3)),
+          destinations: S.optional(__S(448, __c14, 0)),
         }),
       ).annotate({ identifier: "RemoveAudienceMembersRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(928, __c29, 0), S.Struct({})).pipe(
+        S.Extend(
+          __S(928, __c29, 0),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/audienceMembers:remove",
@@ -3092,20 +3277,25 @@ function __c29(j: number): any {
 function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(323, __c10, 3));
+      return S.Array(__S(327, __c10, 7));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          encryptionInfo: S.optional(__S(327, __c10, 7)),
-          destinations: S.optional(__S(448, __c14, 0)),
           userData: S.optional(__S(960, __c30, 0)),
           encoding: S.optional(S.String),
+          destinations: S.optional(__S(448, __c14, 0)),
+          encryptionInfo: S.optional(__S(323, __c10, 3)),
           validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RemoveUsersRequest" });
     case 2:
       return S.suspend(() =>
-        S.Extend(__S(961, __c30, 1), S.Struct({})).pipe(
+        S.Extend(
+          __S(961, __c30, 1),
+          S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
           T.Http({
             method: "POST",
             uri: "v1/users:remove",
@@ -3120,10 +3310,11 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3150,6 +3341,7 @@ function __c32(j: number): any {
         S.Extend(
           __S(1091, __c34, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3167,8 +3359,8 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          product: S.optional(S.String),
           accountId: S.optional(S.String),
+          product: S.optional(S.String),
           accountType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductAccount" });
@@ -3179,8 +3371,8 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountName: S.optional(S.String),
           accountType: S.optional(S.String),
+          accountName: S.optional(S.String),
           accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartnerCustomerAccount" });
@@ -3195,13 +3387,13 @@ function __c34(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          featureSet: S.optional(S.String),
-          partnerAccount: S.optional(__S(1056, __c33, 0)),
           partnerLinkId: S.optional(S.String),
+          featureSet: S.optional(S.String),
+          name: S.optional(S.String),
           owningAccount: S.optional(__S(1056, __c33, 0)),
-          partnerLinkMetadata: S.optional(__S(1090, __c34, 2)),
+          partnerAccount: S.optional(__S(1056, __c33, 0)),
           partnerCustomerAccount: S.optional(__S(1088, __c34, 0)),
+          partnerLinkMetadata: S.optional(__S(1090, __c34, 2)),
         }),
       ).annotate({ identifier: "PartnerLink" });
   }
@@ -3213,6 +3405,7 @@ function __c35(j: number): any {
         S.Extend(
           __S(1152, __c36, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3230,16 +3423,16 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          historicalPricings: S.optional(__S(1185, __c37, 1)),
-          status: S.optional(S.String),
-          pricing: S.optional(__S(1184, __c37, 0)),
           name: S.optional(S.String),
-          clientAccountDisplayName: S.optional(S.String),
-          userListDisplayName: S.optional(S.String),
-          clientAccountId: S.optional(S.String),
-          metrics: S.optional(__S(1186, __c37, 2)),
-          userListId: S.optional(S.String),
           clientAccountType: S.optional(S.String),
+          clientAccountDisplayName: S.optional(S.String),
+          userListId: S.optional(S.String),
+          userListDisplayName: S.optional(S.String),
+          metrics: S.optional(__S(1184, __c37, 0)),
+          pricing: S.optional(__S(1185, __c37, 1)),
+          historicalPricings: S.optional(__S(1186, __c37, 2)),
+          status: S.optional(S.String),
+          clientAccountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserListDirectLicense" });
   }
@@ -3249,29 +3442,29 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pricingActive: S.optional(S.Boolean),
-          startTime: S.optional(S.String),
-          currencyCode: S.optional(S.String),
-          costType: S.optional(S.String),
-          endTime: S.optional(S.String),
-          costMicros: S.optional(S.String),
-          buyerApprovalState: S.optional(S.String),
-          maxCostMicros: S.optional(S.String),
-          pricingId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserListLicensePricing" });
-    case 1:
-      return S.Array(__S(1184, __c37, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
+          endDate: S.optional(S.String),
+          impressionCount: S.optional(S.String),
           revenueUsdMicros: S.optional(S.String),
           clickCount: S.optional(S.String),
-          endDate: S.optional(S.String),
           startDate: S.optional(S.String),
-          impressionCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserListLicenseMetrics" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          currencyCode: S.optional(S.String),
+          costMicros: S.optional(S.String),
+          costType: S.optional(S.String),
+          startTime: S.optional(S.String),
+          pricingId: S.optional(S.String),
+          buyerApprovalState: S.optional(S.String),
+          maxCostMicros: S.optional(S.String),
+          pricingActive: S.optional(S.Boolean),
+          endTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserListLicensePricing" });
+    case 2:
+      return S.Array(__S(1185, __c37, 1));
   }
 }
 function __c38(j: number): any {
@@ -3281,6 +3474,7 @@ function __c38(j: number): any {
         S.Extend(
           __S(1248, __c39, 0),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -3298,14 +3492,14 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(__S(1186, __c37, 2)),
-          status: S.optional(S.String),
-          licenseType: S.optional(S.String),
-          historicalPricings: S.optional(__S(1185, __c37, 1)),
-          userListId: S.optional(S.String),
-          pricing: S.optional(__S(1184, __c37, 0)),
+          metrics: S.optional(__S(1184, __c37, 0)),
           name: S.optional(S.String),
+          pricing: S.optional(__S(1185, __c37, 1)),
+          historicalPricings: S.optional(__S(1186, __c37, 2)),
+          userListId: S.optional(S.String),
+          licenseType: S.optional(S.String),
           userListDisplayName: S.optional(S.String),
+          status: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserListGlobalLicense" });
   }
@@ -3317,8 +3511,9 @@ function __c40(j: number): any {
         S.Extend(
           __S(1322, __c41, 10),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3335,95 +3530,95 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eligibleForSearch: S.optional(S.Boolean),
-          eligibleForDisplay: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "TargetNetworkInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          syncStatus: S.optional(S.String),
           billableRecordCount: S.optional(S.String),
+          syncStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "PseudonymousIdInfo" });
+    case 1:
+      return S.Array(S.String);
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceType: S.optional(S.String),
-          matchRatePercentage: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ContactIdInfo" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceType: S.optional(S.String),
-          keySpace: S.optional(S.String),
-          appId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MobileIdInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          publisherId: S.optional(S.String),
-          publisherName: S.optional(S.String),
-          cleanRoomIdentifier: S.optional(S.String),
-          advertiserIdentifierCount: S.optional(S.String),
-          matchRatePercentage: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PairIdInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          dataSourceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserIdInfo" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           commercePartner: S.optional(S.String),
           partnerAudienceSource: S.optional(S.String),
         }),
       ).annotate({ identifier: "PartnerAudienceInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          matchRatePercentage: S.optional(S.Number),
+          advertiserIdentifierCount: S.optional(S.String),
+          publisherName: S.optional(S.String),
+          cleanRoomIdentifier: S.optional(S.String),
+          publisherId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PairIdInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          dataSourceType: S.optional(S.String),
+          matchRatePercentage: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ContactIdInfo" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          dataSourceType: S.optional(S.String),
+          keySpace: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MobileIdInfo" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          dataSourceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserIdInfo" });
     case 7:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          pseudonymousIdInfo: S.optional(__S(1312, __c41, 0)),
+          uploadKeyTypes: S.optional(__S(1313, __c41, 1)),
+          partnerAudienceInfo: S.optional(__S(1314, __c41, 2)),
+          pairIdInfo: S.optional(__S(1315, __c41, 3)),
+          contactIdInfo: S.optional(__S(1316, __c41, 4)),
+          mobileIdInfo: S.optional(__S(1317, __c41, 5)),
+          userIdInfo: S.optional(__S(1318, __c41, 6)),
+        }),
+      ).annotate({ identifier: "IngestedUserListInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          pseudonymousIdInfo: S.optional(__S(1313, __c41, 1)),
-          contactIdInfo: S.optional(__S(1314, __c41, 2)),
-          mobileIdInfo: S.optional(__S(1315, __c41, 3)),
-          pairIdInfo: S.optional(__S(1316, __c41, 4)),
-          userIdInfo: S.optional(__S(1317, __c41, 5)),
-          partnerAudienceInfo: S.optional(__S(1318, __c41, 6)),
-          uploadKeyTypes: S.optional(__S(1319, __c41, 7)),
+          eligibleForSearch: S.optional(S.Boolean),
+          eligibleForDisplay: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "IngestedUserListInfo" });
+      ).annotate({ identifier: "TargetNetworkInfo" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          searchNetworkMembersCount: S.optional(S.String),
           gmailMembersCount: S.optional(S.String),
           youtubeMembersCount: S.optional(S.String),
           displayNetworkMembersCount: S.optional(S.String),
+          searchNetworkMembersCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "SizeInfo" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          closingReason: S.optional(S.String),
           displayName: S.optional(S.String),
-          targetNetworkInfo: S.optional(__S(1312, __c41, 0)),
           readOnly: S.optional(S.Boolean),
-          ingestedUserListInfo: S.optional(__S(1320, __c41, 8)),
-          integrationCode: S.optional(S.String),
-          membershipStatus: S.optional(S.String),
-          membershipDuration: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          accountAccessStatus: S.optional(S.String),
+          ingestedUserListInfo: S.optional(__S(1319, __c41, 7)),
           accessReason: S.optional(S.String),
+          integrationCode: S.optional(S.String),
+          targetNetworkInfo: S.optional(__S(1320, __c41, 8)),
+          membershipDuration: S.optional(S.String),
+          id: S.optional(S.String),
+          description: S.optional(S.String),
+          membershipStatus: S.optional(S.String),
           sizeInfo: S.optional(__S(1321, __c41, 9)),
+          closingReason: S.optional(S.String),
+          name: S.optional(S.String),
+          accountAccessStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserList" });
   }
@@ -3433,6 +3628,7 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({

@@ -214,35 +214,6 @@ export interface BalanceAllowanceResponse {
   /** Map of spender addresses to allowance amounts */
   allowances: BalanceAllowanceResponseAllowancesMap;
 }
-/** List of market asset ids to query. Maximum 20. */
-export type GetBatchPricesHistoryRequestMarketsList = Array<string>;
-/** Time interval for data aggregation. */
-export type GetBatchPricesHistoryRequestInterval = "max" | "all" | "1m" | "1w" | "1d" | "6h" | "1h";
-export interface GetBatchPricesHistoryRequest {
-  /** List of market asset ids to query. Maximum 20. */
-  markets: GetBatchPricesHistoryRequestMarketsList;
-  /** Filter by items after this unix timestamp (seconds). */
-  start_ts?: number | undefined;
-  /** Filter by items before this unix timestamp (seconds). */
-  end_ts?: number | undefined;
-  /** Time interval for data aggregation. */
-  interval?: GetBatchPricesHistoryRequestInterval | (string & {}) | undefined;
-  /** Accuracy of the data expressed in minutes. Default is 1 minute. */
-  fidelity?: number | undefined;
-}
-export interface MarketPrice {
-  t?: number | undefined;
-  p?: number | undefined;
-}
-export type BatchPricesHistoryResponseHistoryValueList = Array<MarketPrice>;
-/** Map of market asset id to array of price data points. */
-export type BatchPricesHistoryResponseHistoryMap = {
-  [key: string]: BatchPricesHistoryResponseHistoryValueList | undefined;
-};
-export interface BatchPricesHistoryResponse {
-  /** Map of market asset id to array of price data points. */
-  history?: BatchPricesHistoryResponseHistoryMap | undefined;
-}
 export interface GetBookRequest {
   /** Token ID (asset ID) */
   token_id: string;
@@ -418,9 +389,9 @@ export interface ClobMarketDetails {
   mos?: number | undefined;
   /** Minimum tick size (price increment) */
   mts?: number | undefined;
-  /** Maker base fee in basis points */
+  /** Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; use `fd`, which is present only when the market charges fees. */
   mbf?: number | undefined;
-  /** Taker base fee in basis points */
+  /** Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; use `fd`, which is present only when the market charges fees. */
   tbf?: number | undefined;
   /** Whether RFQ (Request for Quote) is enabled for this market */
   rfqe?: boolean | undefined;
@@ -548,18 +519,6 @@ export interface PaginatedUserEarnings {
   /** Cursor for the next page. "LTE=" indicates the last page. */
   next_cursor: string;
   data: PaginatedUserEarningsDataList;
-}
-export interface GetFeeRateRequest {
-  /** Token ID (asset ID) */
-  token_id?: string | undefined;
-}
-export interface FeeRate {
-  /** Base fee in basis points */
-  base_fee: number;
-}
-export interface GetFeeRateByPathRequest {
-  /** Token ID (asset ID) */
-  token_id: string;
 }
 export interface GetLastTradePriceRequest {
   /** Token ID (asset ID) */
@@ -943,23 +902,6 @@ export type GetPricesGetResponseBodyMap = {
   [key: string]: GetPricesGetResponseBodyValueMap | undefined;
 };
 export type GetPricesGetResponse = GetPricesGetResponseBodyMap;
-export type GetPricesHistoryRequestInterval = "max" | "all" | "1m" | "1w" | "1d" | "6h" | "1h";
-export interface GetPricesHistoryRequest {
-  /** The market (asset id) to query. */
-  market: string;
-  /** Filter by items after this unix timestamp. */
-  startTs?: number | undefined;
-  /** Filter by items before this unix timestamp. */
-  endTs?: number | undefined;
-  /** Time interval for data aggregation. */
-  interval?: GetPricesHistoryRequestInterval | (string & {}) | undefined;
-  /** Accuracy of the data expressed in minutes. Default is 1 minute. */
-  fidelity?: number | undefined;
-}
-export type PricesHistoryResponseHistoryList = Array<MarketPrice>;
-export interface PricesHistoryResponse {
-  history?: PricesHistoryResponseHistoryList | undefined;
-}
 export type GetPricesPostRequestBodyList = Array<BookRequest>;
 export interface GetPricesPostRequest {
   body: GetPricesPostRequestBodyList;
@@ -988,6 +930,17 @@ export interface RateLimitTierDetails {
   /** Whether the cancel bucket can carry a negative balance */
   allow_negative?: boolean | undefined;
 }
+/** Your tier's limits after the rate-limit multiplier. These are the limits enforced on your signer */
+export interface RateLimitEffectiveLimits {
+  /** Order bucket refill rate, in tokens per second, after the multiplier */
+  order_rate_per_sec?: number | undefined;
+  /** Order bucket burst capacity, in tokens, after the multiplier */
+  order_burst?: number | undefined;
+  /** Cancel bucket refill rate, in tokens per second, after the multiplier */
+  cancel_rate_per_sec?: number | undefined;
+  /** Cancel bucket burst capacity, in tokens. Not scaled by the multiplier */
+  cancel_burst?: number | undefined;
+}
 /** Trading rate limit tier currently applied to the signer */
 export interface RateLimitTierResponse {
   /** Tier currently applied to your signer */
@@ -999,6 +952,9 @@ export interface RateLimitTierResponse {
   /** Length of the volume window, in days */
   period: number;
   tier_details: RateLimitTierDetails;
+  /** Global multiplier applied to every tier's limits, greater than 0 and at most 1. See [Rate-Limit Multiplier](/api-reference/trading-rate-limits#rate-limit-multiplier) */
+  rate_limit_multiplier?: number | undefined;
+  effective_limits?: RateLimitEffectiveLimits | undefined;
 }
 export interface GetRawRewardsForMarketRequest {
   /** The condition ID of the market */
@@ -1091,7 +1047,9 @@ export interface Market {
   game_start_time?: string | undefined;
   seconds_delay?: number | undefined;
   fpmm?: string | undefined;
+  /** Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; read the market's fee schedule instead. */
   maker_base_fee?: number | undefined;
+  /** Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; read the market's fee schedule instead. */
   taker_base_fee?: number | undefined;
   notifications_enabled?: boolean | undefined;
   neg_risk?: boolean | undefined;
@@ -1230,7 +1188,7 @@ export interface TradeMakerOrdersItem {
   matched_amount?: string | undefined;
   /** Price */
   price?: string | undefined;
-  /** Fee rate in basis points */
+  /** Deprecated. Empty or `0`; it does not show the fee charged. Fees are set at match time from the market's fee schedule. */
   fee_rate_bps?: string | undefined;
   /** Asset ID */
   asset_id?: string | undefined;
@@ -1256,7 +1214,7 @@ export interface Trade {
   side: TradeSide;
   /** Trade size */
   size: string;
-  /** Fee rate in basis points */
+  /** Deprecated. Always `0`; it does not show the fee charged. Fees are set at match time from the market's fee schedule. */
   fee_rate_bps?: string | undefined;
   /** Trade price */
   price: string;
@@ -1264,8 +1222,8 @@ export interface Trade {
   status: TradeStatus;
   /** Match time (Unix timestamp) */
   match_time: string;
-  /** Match time in nanoseconds */
-  match_time_nano?: string | undefined;
+  /** Match time as a Unix timestamp in microseconds. Omitted for older trades without a stored match timestamp. */
+  match_time_micro?: string | undefined;
   /** Last update time (Unix timestamp) */
   last_update: string;
   /** Market outcome */
@@ -1541,7 +1499,7 @@ export const cancelOrder: API.OperationMethod<
   CancelOrderError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<CancelOrderRequest>,
+  input: __S(160, __c20, 0) as any as S.Schema<CancelOrderRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CancelOrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
@@ -1559,7 +1517,7 @@ export const cancelOrders: API.OperationMethod<
   CancelOrdersError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<CancelOrdersRequest>,
+  input: __S(280, __c35, 0) as any as S.Schema<CancelOrdersRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CancelOrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
@@ -1577,7 +1535,7 @@ export const cancelWalletOrders: API.OperationMethod<
   CancelWalletOrdersError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<CancelWalletOrdersRequest>,
+  input: __S(408, __c51, 0) as any as S.Schema<CancelWalletOrdersRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<CancelOrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
@@ -1613,8 +1571,8 @@ export const createBuilderApiKey: API.OperationMethod<
   CreateBuilderApiKeyError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<CreateBuilderApiKeyRequest>,
-  output: __S(649, __c81, 1) as any as S.Schema<BuilderApiKeyResponse>,
+  input: __S(632, __c79, 0) as any as S.Schema<CreateBuilderApiKeyRequest>,
+  output: __S(633, __c79, 1) as any as S.Schema<BuilderApiKeyResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1631,8 +1589,8 @@ export const createOrder: API.OperationMethod<
   CreateOrderError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<CreateOrderRequest>,
-  output: __S(737, __c92, 1) as any as S.Schema<SendOrderResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<CreateOrderRequest>,
+  output: __S(689, __c86, 1) as any as S.Schema<SendOrderResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1649,8 +1607,8 @@ export const createOrders: API.OperationMethod<
   CreateOrdersError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(746, __c93, 2) as any as S.Schema<CreateOrdersRequest>,
-  output: __S(748, __c93, 4) as any as S.Schema<CreateOrdersResponse>,
+  input: __S(698, __c87, 2) as any as S.Schema<CreateOrdersRequest>,
+  output: __S(700, __c87, 4) as any as S.Schema<CreateOrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1667,8 +1625,8 @@ export const createOrdersScoring: API.OperationMethod<
   CreateOrdersScoringError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<CreateOrdersScoringRequest>,
-  output: __S(761, __c95, 1) as any as S.Schema<CreateOrdersScoringResponse>,
+  input: __S(704, __c88, 0) as any as S.Schema<CreateOrdersScoringRequest>,
+  output: __S(713, __c89, 1) as any as S.Schema<CreateOrdersScoringResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1767,24 +1725,6 @@ export const getBalanceAllowance: API.OperationMethod<
   span: "GetBalanceAllowance",
 }));
 
-export type GetBatchPricesHistoryError = PolymarketOpError;
-/** Get batch prices history Retrieve historical price data for multiple markets in a single request. */
-export const getBatchPricesHistory: API.OperationMethod<
-  GetBatchPricesHistoryRequest,
-  BatchPricesHistoryResponse,
-  GetBatchPricesHistoryError,
-  PolymarketOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetBatchPricesHistoryRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<BatchPricesHistoryResponse>,
-  errors: [],
-  serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetBatchPricesHistory",
-}));
-
 export type GetBookError = PolymarketOpError;
 /** Get order book Retrieves the order book summary for a specific token ID. Includes bids, asks, market details, and last trade price. */
 export const getBook: API.OperationMethod<
@@ -1793,8 +1733,8 @@ export const getBook: API.OperationMethod<
   GetBookError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetBookRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<OrderBookSummary>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetBookRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<OrderBookSummary>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1811,8 +1751,8 @@ export const getBooksGet: API.OperationMethod<
   GetBooksGetError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetBooksGetRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<GetBooksGetResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetBooksGetRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<GetBooksGetResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1829,8 +1769,8 @@ export const getBooksPost: API.OperationMethod<
   GetBooksPostError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetBooksPostRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<GetBooksPostResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetBooksPostRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<GetBooksPostResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1847,8 +1787,8 @@ export const getBuilderApiKeys: API.OperationMethod<
   GetBuilderApiKeysError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetBuilderApiKeysRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<GetBuilderApiKeysResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetBuilderApiKeysRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<GetBuilderApiKeysResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1865,8 +1805,8 @@ export const getBuilderTrades: API.OperationMethod<
   GetBuilderTradesError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetBuilderTradesRequest>,
-  output: __S(179, __c22, 3) as any as S.Schema<BuilderTradesResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetBuilderTradesRequest>,
+  output: __S(155, __c19, 3) as any as S.Schema<BuilderTradesResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1883,8 +1823,8 @@ export const getClobMarketInfo: API.OperationMethod<
   GetClobMarketInfoError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetClobMarketInfoRequest>,
-  output: __S(188, __c23, 4) as any as S.Schema<ClobMarketDetails>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetClobMarketInfoRequest>,
+  output: __S(172, __c21, 4) as any as S.Schema<ClobMarketDetails>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1901,8 +1841,8 @@ export const getClosedOnlyMode: API.OperationMethod<
   GetClosedOnlyModeError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetClosedOnlyModeRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<ClosedOnlyResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<GetClosedOnlyModeRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<ClosedOnlyResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1919,8 +1859,8 @@ export const getCurrentRebatedFees: API.OperationMethod<
   GetCurrentRebatedFeesError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetCurrentRebatedFeesRequest>,
-  output: __S(211, __c26, 3) as any as S.Schema<GetCurrentRebatedFeesResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetCurrentRebatedFeesRequest>,
+  output: __S(195, __c24, 3) as any as S.Schema<GetCurrentRebatedFeesResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1937,8 +1877,8 @@ export const getCurrentRewards: API.OperationMethod<
   GetCurrentRewardsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetCurrentRewardsRequest>,
-  output: __S(219, __c27, 3) as any as S.Schema<PaginatedCurrentReward>,
+  input: __S(200, __c25, 0) as any as S.Schema<GetCurrentRewardsRequest>,
+  output: __S(203, __c25, 3) as any as S.Schema<PaginatedCurrentReward>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -1955,50 +1895,14 @@ export const getEarningsForUserForDay: API.OperationMethod<
   GetEarningsForUserForDayError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetEarningsForUserForDayRequest>,
-  output: __S(235, __c29, 3) as any as S.Schema<PaginatedUserEarnings>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetEarningsForUserForDayRequest>,
+  output: __S(219, __c27, 3) as any as S.Schema<PaginatedUserEarnings>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEarningsForUserForDay",
-}));
-
-export type GetFeeRateError = PolymarketOpError;
-/** Get fee rate Retrieves the base fee rate for a specific token ID. The fee rate can be provided either as a query parameter or as a path parameter. */
-export const getFeeRate: API.OperationMethod<
-  GetFeeRateRequest,
-  FeeRate,
-  GetFeeRateError,
-  PolymarketOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetFeeRateRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<FeeRate>,
-  errors: [],
-  serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetFeeRate",
-}));
-
-export type GetFeeRateByPathError = PolymarketOpError;
-/** Get fee rate by path parameter Retrieves the base fee rate for a specific token ID using the token ID as a path parameter. */
-export const getFeeRateByPath: API.OperationMethod<
-  GetFeeRateByPathRequest,
-  FeeRate,
-  GetFeeRateByPathError,
-  PolymarketOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetFeeRateByPathRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<FeeRate>,
-  errors: [],
-  serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetFeeRateByPath",
 }));
 
 export type GetLastTradePriceError = PolymarketOpError;
@@ -2009,8 +1913,8 @@ export const getLastTradePrice: API.OperationMethod<
   GetLastTradePriceError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetLastTradePriceRequest>,
-  output: __S(265, __c33, 1) as any as S.Schema<GetLastTradePriceResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<GetLastTradePriceRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<GetLastTradePriceResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2027,8 +1931,8 @@ export const getLastTradesPricesGet: API.OperationMethod<
   GetLastTradesPricesGetError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetLastTradesPricesGetRequest>,
-  output: __S(282, __c35, 2) as any as S.Schema<GetLastTradesPricesGetResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<GetLastTradesPricesGetRequest>,
+  output: __S(242, __c30, 2) as any as S.Schema<GetLastTradesPricesGetResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2045,8 +1949,8 @@ export const getLastTradesPricesPost: API.OperationMethod<
   GetLastTradesPricesPostError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetLastTradesPricesPostRequest>,
-  output: __S(282, __c35, 2) as any as S.Schema<GetLastTradesPricesPostResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetLastTradesPricesPostRequest>,
+  output: __S(242, __c30, 2) as any as S.Schema<GetLastTradesPricesPostResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2063,8 +1967,8 @@ export const getMarketByToken: API.OperationMethod<
   GetMarketByTokenError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<GetMarketByTokenRequest>,
-  output: __S(305, __c38, 1) as any as S.Schema<MarketByTokenResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetMarketByTokenRequest>,
+  output: __S(257, __c32, 1) as any as S.Schema<MarketByTokenResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2081,8 +1985,8 @@ export const getMarketLiveActivity: API.OperationMethod<
   GetMarketLiveActivityError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetMarketLiveActivityRequest>,
-  output: __S(320, __c40, 0) as any as S.Schema<LiveActivityMarket>,
+  input: __S(264, __c33, 0) as any as S.Schema<GetMarketLiveActivityRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<LiveActivityMarket>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2099,8 +2003,8 @@ export const getMarketsLiveActivity: API.OperationMethod<
   GetMarketsLiveActivityError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<GetMarketsLiveActivityRequest>,
-  output: __S(330, __c41, 2) as any as S.Schema<GetMarketsLiveActivityResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetMarketsLiveActivityRequest>,
+  output: __S(290, __c36, 2) as any as S.Schema<GetMarketsLiveActivityResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2117,8 +2021,8 @@ export const getMidpoint: API.OperationMethod<
   GetMidpointError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<GetMidpointRequest>,
-  output: __S(337, __c42, 1) as any as S.Schema<GetMidpointResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<GetMidpointRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<GetMidpointResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2135,8 +2039,8 @@ export const getMidpointsGet: API.OperationMethod<
   GetMidpointsGetError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<GetMidpointsGetRequest>,
-  output: __S(352, __c44, 0) as any as S.Schema<GetMidpointsGetResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetMidpointsGetRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<GetMidpointsGetResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2153,8 +2057,8 @@ export const getMidpointsPost: API.OperationMethod<
   GetMidpointsPostError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<GetMidpointsPostRequest>,
-  output: __S(352, __c44, 0) as any as S.Schema<GetMidpointsPostResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<GetMidpointsPostRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<GetMidpointsPostResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2171,8 +2075,8 @@ export const getMultiMarkets: API.OperationMethod<
   GetMultiMarketsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<GetMultiMarketsRequest>,
-  output: __S(371, __c46, 3) as any as S.Schema<PaginatedMultiMarketInfo>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetMultiMarketsRequest>,
+  output: __S(331, __c41, 3) as any as S.Schema<PaginatedMultiMarketInfo>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2189,8 +2093,8 @@ export const getNegRisk: API.OperationMethod<
   GetNegRiskError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<GetNegRiskRequest>,
-  output: __S(400, __c50, 0) as any as S.Schema<NegRisk>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetNegRiskRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<NegRisk>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2207,8 +2111,8 @@ export const getNegRiskByPath: API.OperationMethod<
   GetNegRiskByPathError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<GetNegRiskByPathRequest>,
-  output: __S(400, __c50, 0) as any as S.Schema<NegRisk>,
+  input: __S(368, __c46, 0) as any as S.Schema<GetNegRiskByPathRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<NegRisk>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2225,8 +2129,8 @@ export const getNotifications: API.OperationMethod<
   GetNotificationsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<GetNotificationsRequest>,
-  output: __S(427, __c53, 3) as any as S.Schema<GetNotificationsResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<GetNotificationsRequest>,
+  output: __S(379, __c47, 3) as any as S.Schema<GetNotificationsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2243,8 +2147,8 @@ export const getOrder: API.OperationMethod<
   GetOrderError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<GetOrderRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<OpenOrder>,
+  input: __S(384, __c48, 0) as any as S.Schema<GetOrderRequest>,
+  output: __S(392, __c49, 0) as any as S.Schema<OpenOrder>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2261,8 +2165,8 @@ export const getOrders: API.OperationMethod<
   GetOrdersError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<GetOrdersRequest>,
-  output: __S(450, __c56, 2) as any as S.Schema<OrdersResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<GetOrdersRequest>,
+  output: __S(402, __c50, 2) as any as S.Schema<OrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2279,8 +2183,8 @@ export const getOrderScoring: API.OperationMethod<
   GetOrderScoringError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<GetOrderScoringRequest>,
-  output: __S(457, __c57, 1) as any as S.Schema<OrderScoringResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<GetOrderScoringRequest>,
+  output: __S(417, __c52, 1) as any as S.Schema<OrderScoringResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2297,8 +2201,8 @@ export const getOrdersScoring: API.OperationMethod<
   GetOrdersScoringError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<GetOrdersScoringRequest>,
-  output: __S(761, __c95, 1) as any as S.Schema<GetOrdersScoringResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetOrdersScoringRequest>,
+  output: __S(713, __c89, 1) as any as S.Schema<GetOrdersScoringResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2315,8 +2219,8 @@ export const getPrice: API.OperationMethod<
   GetPriceError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<GetPriceRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<GetPriceResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<GetPriceRequest>,
+  output: __S(433, __c54, 1) as any as S.Schema<GetPriceResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2333,32 +2237,14 @@ export const getPricesGet: API.OperationMethod<
   GetPricesGetError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<GetPricesGetRequest>,
-  output: __S(489, __c61, 1) as any as S.Schema<GetPricesGetResponse>,
+  input: __S(440, __c55, 0) as any as S.Schema<GetPricesGetRequest>,
+  output: __S(449, __c56, 1) as any as S.Schema<GetPricesGetResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPricesGet",
-}));
-
-export type GetPricesHistoryError = PolymarketOpError;
-/** Get prices history Retrieve historical price data for a market. */
-export const getPricesHistory: API.OperationMethod<
-  GetPricesHistoryRequest,
-  PricesHistoryResponse,
-  GetPricesHistoryError,
-  PolymarketOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<GetPricesHistoryRequest>,
-  output: __S(505, __c63, 1) as any as S.Schema<PricesHistoryResponse>,
-  errors: [],
-  serviceErrors: PolymarketServiceErrors,
-  protocol: ClobProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetPricesHistory",
 }));
 
 export type GetPricesPostError = PolymarketOpError;
@@ -2369,8 +2255,8 @@ export const getPricesPost: API.OperationMethod<
   GetPricesPostError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<GetPricesPostRequest>,
-  output: __S(489, __c61, 1) as any as S.Schema<GetPricesPostResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<GetPricesPostRequest>,
+  output: __S(449, __c56, 1) as any as S.Schema<GetPricesPostResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2387,8 +2273,8 @@ export const getRateLimitTier: API.OperationMethod<
   GetRateLimitTierError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<GetRateLimitTierRequest>,
-  output: __S(522, __c65, 2) as any as S.Schema<RateLimitTierResponse>,
+  input: __S(472, __c59, 0) as any as S.Schema<GetRateLimitTierRequest>,
+  output: __S(475, __c59, 3) as any as S.Schema<RateLimitTierResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2405,8 +2291,8 @@ export const getRawRewardsForMarket: API.OperationMethod<
   GetRawRewardsForMarketError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<GetRawRewardsForMarketRequest>,
-  output: __S(547, __c68, 3) as any as S.Schema<PaginatedMarketReward>,
+  input: __S(480, __c60, 0) as any as S.Schema<GetRawRewardsForMarketRequest>,
+  output: __S(483, __c60, 3) as any as S.Schema<PaginatedMarketReward>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2423,8 +2309,8 @@ export const getRewardPercentagesForUser: API.OperationMethod<
   GetRewardPercentagesForUserError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<GetRewardPercentagesForUserRequest>,
-  output: __S(553, __c69, 1) as any as S.Schema<GetRewardPercentagesForUserResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<GetRewardPercentagesForUserRequest>,
+  output: __S(489, __c61, 1) as any as S.Schema<GetRewardPercentagesForUserResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2441,8 +2327,8 @@ export const getSamplingMarkets: API.OperationMethod<
   GetSamplingMarketsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<GetSamplingMarketsRequest>,
-  output: __S(563, __c70, 3) as any as S.Schema<PaginatedMarkets>,
+  input: __S(496, __c62, 0) as any as S.Schema<GetSamplingMarketsRequest>,
+  output: __S(499, __c62, 3) as any as S.Schema<PaginatedMarkets>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2459,8 +2345,8 @@ export const getSamplingSimplifiedMarkets: API.OperationMethod<
   GetSamplingSimplifiedMarketsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<GetSamplingSimplifiedMarketsRequest>,
-  output: __S(586, __c73, 2) as any as S.Schema<PaginatedSimplifiedMarkets>,
+  input: __S(512, __c64, 0) as any as S.Schema<GetSamplingSimplifiedMarketsRequest>,
+  output: __S(522, __c65, 2) as any as S.Schema<PaginatedSimplifiedMarkets>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2477,8 +2363,8 @@ export const getSimplifiedMarkets: API.OperationMethod<
   GetSimplifiedMarketsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<GetSimplifiedMarketsRequest>,
-  output: __S(586, __c73, 2) as any as S.Schema<PaginatedSimplifiedMarkets>,
+  input: __S(544, __c68, 0) as any as S.Schema<GetSimplifiedMarketsRequest>,
+  output: __S(522, __c65, 2) as any as S.Schema<PaginatedSimplifiedMarkets>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2495,8 +2381,8 @@ export const getSpread: API.OperationMethod<
   GetSpreadError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<GetSpreadRequest>,
-  output: __S(601, __c75, 1) as any as S.Schema<GetSpreadResponse>,
+  input: __S(552, __c69, 0) as any as S.Schema<GetSpreadRequest>,
+  output: __S(553, __c69, 1) as any as S.Schema<GetSpreadResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2513,8 +2399,8 @@ export const getSpreads: API.OperationMethod<
   GetSpreadsError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<GetSpreadsRequest>,
-  output: __S(352, __c44, 0) as any as S.Schema<GetSpreadsResponse>,
+  input: __S(560, __c70, 0) as any as S.Schema<GetSpreadsRequest>,
+  output: __S(312, __c39, 0) as any as S.Schema<GetSpreadsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2531,8 +2417,8 @@ export const getTickSize: API.OperationMethod<
   GetTickSizeError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<GetTickSizeRequest>,
-  output: __S(624, __c78, 0) as any as S.Schema<TickSize>,
+  input: __S(568, __c71, 0) as any as S.Schema<GetTickSizeRequest>,
+  output: __S(576, __c72, 0) as any as S.Schema<TickSize>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2549,8 +2435,8 @@ export const getTickSizeByPath: API.OperationMethod<
   GetTickSizeByPathError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<GetTickSizeByPathRequest>,
-  output: __S(624, __c78, 0) as any as S.Schema<TickSize>,
+  input: __S(584, __c73, 0) as any as S.Schema<GetTickSizeByPathRequest>,
+  output: __S(576, __c72, 0) as any as S.Schema<TickSize>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2567,8 +2453,8 @@ export const getTime: API.OperationMethod<
   GetTimeError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<GetTimeRequest>,
-  output: __S(641, __c80, 1) as any as S.Schema<GetTimeResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<GetTimeRequest>,
+  output: __S(593, __c74, 1) as any as S.Schema<GetTimeResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2585,8 +2471,8 @@ export const getTotalEarningsForUserForDay: API.OperationMethod<
   GetTotalEarningsForUserForDayError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<GetTotalEarningsForUserForDayRequest>,
-  output: __S(659, __c82, 3) as any as S.Schema<GetTotalEarningsForUserForDayResponse>,
+  input: __S(600, __c75, 0) as any as S.Schema<GetTotalEarningsForUserForDayRequest>,
+  output: __S(603, __c75, 3) as any as S.Schema<GetTotalEarningsForUserForDayResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2603,8 +2489,8 @@ export const getTrades: API.OperationMethod<
   GetTradesError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<GetTradesRequest>,
-  output: __S(669, __c83, 5) as any as S.Schema<TradesResponse>,
+  input: __S(608, __c76, 0) as any as S.Schema<GetTradesRequest>,
+  output: __S(613, __c76, 5) as any as S.Schema<TradesResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2621,7 +2507,7 @@ export const getUpdateBalanceAllowance: API.OperationMethod<
   GetUpdateBalanceAllowanceError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<GetUpdateBalanceAllowanceRequest>,
+  input: __S(616, __c77, 0) as any as S.Schema<GetUpdateBalanceAllowanceRequest>,
   output: __S(88, __c11, 0) as any as S.Schema<BalanceAllowanceResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
@@ -2639,8 +2525,8 @@ export const getUserEarningsAndMarketsConfig: API.OperationMethod<
   GetUserEarningsAndMarketsConfigError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<GetUserEarningsAndMarketsConfigRequest>,
-  output: __S(685, __c85, 5) as any as S.Schema<PaginatedUserRewardsMarkets>,
+  input: __S(624, __c78, 0) as any as S.Schema<GetUserEarningsAndMarketsConfigRequest>,
+  output: __S(629, __c78, 5) as any as S.Schema<PaginatedUserRewardsMarkets>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2657,8 +2543,8 @@ export const getWalletOpenOrders: API.OperationMethod<
   GetWalletOpenOrdersError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<GetWalletOpenOrdersRequest>,
-  output: __S(691, __c86, 3) as any as S.Schema<WalletOpenOrdersResponse>,
+  input: __S(640, __c80, 0) as any as S.Schema<GetWalletOpenOrdersRequest>,
+  output: __S(643, __c80, 3) as any as S.Schema<WalletOpenOrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2675,7 +2561,7 @@ export const revokeBuilderApiKey: API.OperationMethod<
   RevokeBuilderApiKeyError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<RevokeBuilderApiKeyRequest>,
+  input: __S(648, __c81, 0) as any as S.Schema<RevokeBuilderApiKeyRequest>,
   output: __S(48, __c6, 0) as any as S.Schema<RevokeBuilderApiKeyResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
@@ -2693,8 +2579,8 @@ export const sendHeartbeat: API.OperationMethod<
   SendHeartbeatError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<SendHeartbeatRequest>,
-  output: __S(705, __c88, 1) as any as S.Schema<HeartbeatResponse>,
+  input: __S(656, __c82, 0) as any as S.Schema<SendHeartbeatRequest>,
+  output: __S(657, __c82, 1) as any as S.Schema<HeartbeatResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2711,8 +2597,8 @@ export const sendHeartbeatV1: API.OperationMethod<
   SendHeartbeatV1Error,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<SendHeartbeatV1Request>,
-  output: __S(713, __c89, 1) as any as S.Schema<HeartbeatV1Response>,
+  input: __S(664, __c83, 0) as any as S.Schema<SendHeartbeatV1Request>,
+  output: __S(665, __c83, 1) as any as S.Schema<HeartbeatV1Response>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2729,8 +2615,8 @@ export const updateBalanceAllowance: API.OperationMethod<
   UpdateBalanceAllowanceError,
   PolymarketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<UpdateBalanceAllowanceRequest>,
-  output: __S(721, __c90, 1) as any as S.Schema<UpdateBalanceAllowanceResponse>,
+  input: __S(672, __c84, 0) as any as S.Schema<UpdateBalanceAllowanceRequest>,
+  output: __S(673, __c84, 1) as any as S.Schema<UpdateBalanceAllowanceResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
   protocol: ClobProtocol,
@@ -2858,47 +2744,12 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          markets: __S(24, __c3, 0),
-          start_ts: S.optional(S.Number),
-          end_ts: S.optional(S.Number),
-          interval: S.optional(S.String),
-          fidelity: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/batch-prices-history", code: 200 })),
-      ).annotate({ identifier: "GetBatchPricesHistoryRequest" });
-    case 1:
-      return S.Record(S.String, __S(105, __c13, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          history: S.optional(__S(97, __c12, 1)),
-        }),
-      ).annotate({ identifier: "BatchPricesHistoryResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          t: S.optional(S.Number),
-          p: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "MarketPrice" });
-    case 1:
-      return S.Array(__S(104, __c13, 0));
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           token_id: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/book", code: 200 })),
       ).annotate({ identifier: "GetBookRequest" });
   }
 }
-function __c15(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2908,7 +2759,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "OrderSummary" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(104, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2916,8 +2767,8 @@ function __c15(j: number): any {
           asset_id: S.String,
           timestamp: S.String,
           hash: S.String,
-          bids: __S(121, __c15, 1),
-          asks: __S(121, __c15, 1),
+          bids: __S(105, __c13, 1),
+          asks: __S(105, __c13, 1),
           min_order_size: S.String,
           tick_size: S.String,
           neg_risk: S.Boolean,
@@ -2926,7 +2777,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "OrderBookSummary" });
   }
 }
-function __c16(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2936,27 +2787,27 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetBooksGetRequest" });
   }
 }
-function __c17(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(122, __c15, 2));
+      return S.Array(__S(106, __c13, 2));
     case 1:
-      return S.suspend(() => __S(136, __c17, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(120, __c15, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetBooksGetResponse",
       });
   }
 }
-function __c18(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: __S(153, __c19, 1).pipe(T.HttpBody()),
+          body: __S(137, __c17, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/books", code: 200 })),
       ).annotate({ identifier: "GetBooksPostRequest" });
   }
 }
-function __c19(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2966,10 +2817,10 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "BookRequest" });
     case 1:
-      return S.Array(__S(152, __c19, 0));
+      return S.Array(__S(136, __c17, 0));
   }
 }
-function __c20(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2981,17 +2832,7 @@ function __c20(j: number): any {
       });
   }
 }
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          orderID: S.String,
-        }).pipe(T.Http({ method: "DELETE", uri: "/order", code: 200 })),
-      ).annotate({ identifier: "CancelOrderRequest" });
-  }
-}
-function __c22(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3034,19 +2875,29 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "BuilderTrade" });
     case 2:
-      return S.Array(__S(177, __c22, 1));
+      return S.Array(__S(153, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           next_cursor: S.String,
           count: S.Number,
-          data: __S(178, __c22, 2),
+          data: __S(154, __c19, 2),
         }),
       ).annotate({ identifier: "BuilderTradesResponse" });
   }
 }
-function __c23(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          orderID: S.String,
+        }).pipe(T.Http({ method: "DELETE", uri: "/order", code: 200 })),
+      ).annotate({ identifier: "CancelOrderRequest" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3062,7 +2913,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ClobToken" });
     case 2:
-      return S.Array(__S(185, __c23, 1));
+      return S.Array(__S(169, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3075,8 +2926,8 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           gst: S.optional(S.NullOr(S.String)),
-          r: S.optional(__S(192, __c24, 0)),
-          t: S.optional(__S(186, __c23, 2)),
+          r: S.optional(__S(176, __c22, 0)),
+          t: S.optional(__S(170, __c21, 2)),
           mos: S.optional(S.Number),
           mts: S.optional(S.Number),
           mbf: S.optional(S.Number),
@@ -3084,19 +2935,19 @@ function __c23(j: number): any {
           rfqe: S.optional(S.Boolean),
           itode: S.optional(S.Boolean),
           ibce: S.optional(S.Boolean),
-          fd: S.optional(__S(187, __c23, 3)),
+          fd: S.optional(__S(171, __c21, 3)),
           oas: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClobMarketDetails" });
   }
 }
-function __c24(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c25(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3112,7 +2963,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ClosedOnlyResponse" });
   }
 }
-function __c26(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3132,14 +2983,14 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "RebatedFees" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(193, __c24, 1));
     case 3:
-      return S.suspend(() => S.NullOr(__S(210, __c26, 2)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(194, __c24, 2)).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetCurrentRebatedFeesResponse",
       });
   }
 }
-function __c27(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3154,7 +3005,7 @@ function __c27(j: number): any {
           condition_id: S.String,
           rewards_max_spread: S.optional(S.Number),
           rewards_min_size: S.optional(S.Number),
-          rewards_config: S.optional(__S(225, __c28, 1)),
+          rewards_config: S.optional(__S(209, __c26, 1)),
           sponsored_daily_rate: S.optional(S.Number),
           sponsors_count: S.optional(S.Number),
           native_daily_rate: S.optional(S.Number),
@@ -3162,19 +3013,19 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "CurrentReward" });
     case 2:
-      return S.Array(__S(217, __c27, 1));
+      return S.Array(__S(201, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           count: S.Number,
           next_cursor: S.String,
-          data: __S(218, __c27, 2),
+          data: __S(202, __c25, 2),
         }),
       ).annotate({ identifier: "PaginatedCurrentReward" });
   }
 }
-function __c28(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3188,10 +3039,10 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "CurrentRewardConfig" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(208, __c26, 0));
   }
 }
-function __c29(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3215,49 +3066,19 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "UserEarning" });
     case 2:
-      return S.Array(__S(233, __c29, 1));
+      return S.Array(__S(217, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           count: S.Number,
           next_cursor: S.String,
-          data: __S(234, __c29, 2),
+          data: __S(218, __c27, 2),
         }),
       ).annotate({ identifier: "PaginatedUserEarnings" });
   }
 }
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          token_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/fee-rate", code: 200 })),
-      ).annotate({ identifier: "GetFeeRateRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          base_fee: S.Number,
-        }),
-      ).annotate({ identifier: "FeeRate" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          token_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/fee-rate/{token_id}", code: 200 })),
-      ).annotate({ identifier: "GetFeeRateByPathRequest" });
-  }
-}
-function __c33(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3274,7 +3095,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetLastTradePriceResponse" });
   }
 }
-function __c34(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3284,7 +3105,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetLastTradesPricesGetRequest" });
   }
 }
-function __c35(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3295,34 +3116,24 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "GetLastTradesPricesGetResponseBodyItem" });
     case 1:
-      return S.Array(__S(280, __c35, 0));
+      return S.Array(__S(240, __c30, 0));
     case 2:
-      return S.suspend(() => __S(281, __c35, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(241, __c30, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetLastTradesPricesGetResponse",
       });
   }
 }
-function __c36(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: __S(24, __c3, 0).pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/orders", code: 200 })),
-      ).annotate({ identifier: "CancelOrdersRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: __S(153, __c19, 1).pipe(T.HttpBody()),
+          body: __S(137, __c17, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/last-trades-prices", code: 200 })),
       ).annotate({ identifier: "GetLastTradesPricesPostRequest" });
   }
 }
-function __c38(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3340,7 +3151,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "MarketByTokenResponse" });
   }
 }
-function __c39(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3350,7 +3161,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetMarketLiveActivityRequest" });
   }
 }
-function __c40(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3368,7 +3179,17 @@ function __c40(j: number): any {
       ).annotate({ identifier: "LiveActivityMarket" });
   }
 }
-function __c41(j: number): any {
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: __S(24, __c3, 0).pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/orders", code: 200 })),
+      ).annotate({ identifier: "CancelOrdersRequest" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3377,14 +3198,14 @@ function __c41(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/markets/live-activity", code: 200 })),
       ).annotate({ identifier: "GetMarketsLiveActivityRequest" });
     case 1:
-      return S.Array(__S(320, __c40, 0));
+      return S.Array(__S(272, __c34, 0));
     case 2:
-      return S.suspend(() => __S(329, __c41, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(289, __c36, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetMarketsLiveActivityResponse",
       });
   }
 }
-function __c42(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3400,7 +3221,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetMidpointResponse" });
   }
 }
-function __c43(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3410,7 +3231,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetMidpointsGetRequest" });
   }
 }
-function __c44(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => __S(16, __c2, 0).pipe(T.RawResponseRoot())).annotate({
@@ -3418,17 +3239,17 @@ function __c44(j: number): any {
       });
   }
 }
-function __c45(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: __S(153, __c19, 1).pipe(T.HttpBody()),
+          body: __S(137, __c17, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/midpoints", code: 200 })),
       ).annotate({ identifier: "GetMidpointsPostRequest" });
   }
 }
-function __c46(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3467,25 +3288,25 @@ function __c46(j: number): any {
           rewards_min_size: S.optional(S.Number),
           spread: S.optional(S.Number),
           end_date: S.optional(S.String),
-          tokens: __S(385, __c48, 1),
+          tokens: __S(345, __c43, 1),
           volume_24hr: S.optional(S.Number),
-          rewards_config: S.optional(__S(377, __c47, 1)),
+          rewards_config: S.optional(__S(337, __c42, 1)),
         }),
       ).annotate({ identifier: "MultiMarketInfo" });
     case 2:
-      return S.Array(__S(369, __c46, 1));
+      return S.Array(__S(329, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           count: S.Number,
           next_cursor: S.String,
-          data: __S(370, __c46, 2),
+          data: __S(330, __c41, 2),
         }),
       ).annotate({ identifier: "PaginatedMultiMarketInfo" });
   }
 }
-function __c47(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3501,10 +3322,10 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "RewardsConfig" });
     case 1:
-      return S.Array(__S(376, __c47, 0));
+      return S.Array(__S(336, __c42, 0));
   }
 }
-function __c48(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3515,10 +3336,10 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "RewardsToken" });
     case 1:
-      return S.Array(__S(384, __c48, 0));
+      return S.Array(__S(344, __c43, 0));
   }
 }
-function __c49(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3528,7 +3349,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetNegRiskRequest" });
   }
 }
-function __c50(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3538,7 +3359,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "NegRisk" });
   }
 }
-function __c51(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3548,17 +3369,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetNegRiskByPathRequest" });
   }
 }
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/cancel-wallet-orders", code: 200 })),
-      ).annotate({ identifier: "CancelWalletOrdersRequest" });
-  }
-}
-function __c53(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3572,19 +3383,19 @@ function __c53(j: number): any {
           id: S.Number,
           owner: S.optional(S.String),
           type: S.Number,
-          payload: __S(192, __c24, 0),
+          payload: __S(176, __c22, 0),
           timestamp: S.Number,
         }),
       ).annotate({ identifier: "Notification" });
     case 2:
-      return S.Array(__S(425, __c53, 1));
+      return S.Array(__S(377, __c47, 1));
     case 3:
-      return S.suspend(() => __S(426, __c53, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(378, __c47, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetNotificationsResponse",
       });
   }
 }
-function __c54(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3594,7 +3405,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetOrderRequest" });
   }
 }
-function __c55(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3618,7 +3429,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "OpenOrder" });
   }
 }
-function __c56(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3630,19 +3441,29 @@ function __c56(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/data/orders", code: 200 })),
       ).annotate({ identifier: "GetOrdersRequest" });
     case 1:
-      return S.Array(__S(440, __c55, 0));
+      return S.Array(__S(392, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           next_cursor: S.String,
           count: S.Number,
-          data: __S(449, __c56, 1),
+          data: __S(401, __c50, 1),
         }),
       ).annotate({ identifier: "OrdersResponse" });
   }
 }
-function __c57(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/cancel-wallet-orders", code: 200 })),
+      ).annotate({ identifier: "CancelWalletOrdersRequest" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3658,7 +3479,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "OrderScoringResponse" });
   }
 }
-function __c58(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3668,7 +3489,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetOrdersScoringRequest" });
   }
 }
-function __c59(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3685,7 +3506,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetPriceResponse" });
   }
 }
-function __c60(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3696,53 +3517,33 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetPricesGetRequest" });
   }
 }
-function __c61(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(496, __c62, 0));
+      return S.Record(S.String, __S(456, __c57, 0));
     case 1:
-      return S.suspend(() => __S(488, __c61, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(448, __c56, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetPricesGetResponse",
       });
   }
 }
-function __c62(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c63(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          market: S.String.pipe(T.Query()),
-          startTs: S.optional(S.Number.pipe(T.Query())),
-          endTs: S.optional(S.Number.pipe(T.Query())),
-          interval: S.optional(S.String.pipe(T.Query())),
-          fidelity: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/prices-history", code: 200 })),
-      ).annotate({ identifier: "GetPricesHistoryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          history: S.optional(__S(105, __c13, 1)),
-        }),
-      ).annotate({ identifier: "PricesHistoryResponse" });
-  }
-}
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: __S(153, __c19, 1).pipe(T.HttpBody()),
+          body: __S(137, __c17, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/prices", code: 200 })),
       ).annotate({ identifier: "GetPricesPostRequest" });
   }
 }
-function __c65(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3763,36 +3564,27 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          order_rate_per_sec: S.optional(S.Number),
+          order_burst: S.optional(S.Number),
+          cancel_rate_per_sec: S.optional(S.Number),
+          cancel_burst: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RateLimitEffectiveLimits" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           tier: S.String,
           usdc_volume: S.optional(S.String),
           next_tier_threshold: S.optional(S.Number),
           period: S.Number,
-          tier_details: __S(521, __c65, 1),
+          tier_details: __S(473, __c59, 1),
+          rate_limit_multiplier: S.optional(S.Number),
+          effective_limits: S.optional(__S(474, __c59, 2)),
         }),
       ).annotate({ identifier: "RateLimitTierResponse" });
   }
 }
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/auth/api-key", code: 200 })),
-      ).annotate({ identifier: "CreateApiKeyRequest" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          apiKey: S.String.pipe(T.SensitiveValue({})),
-          secret: S.String.pipe(T.SensitiveValue({})),
-          passphrase: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "ApiKeyResponse" });
-  }
-}
-function __c68(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3813,24 +3605,24 @@ function __c68(j: number): any {
           rewards_max_spread: S.optional(S.Number),
           rewards_min_size: S.optional(S.Number),
           market_competitiveness: S.optional(S.Number),
-          tokens: __S(385, __c48, 1),
-          rewards_config: S.optional(__S(377, __c47, 1)),
+          tokens: __S(345, __c43, 1),
+          rewards_config: S.optional(__S(337, __c42, 1)),
         }),
       ).annotate({ identifier: "MarketReward" });
     case 2:
-      return S.Array(__S(545, __c68, 1));
+      return S.Array(__S(481, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           count: S.Number,
           next_cursor: S.String,
-          data: __S(546, __c68, 2),
+          data: __S(482, __c60, 2),
         }),
       ).annotate({ identifier: "PaginatedMarketReward" });
   }
 }
-function __c69(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3840,12 +3632,12 @@ function __c69(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/rewards/user/percentages", code: 200 })),
       ).annotate({ identifier: "GetRewardPercentagesForUserRequest" });
     case 1:
-      return S.suspend(() => __S(496, __c62, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(456, __c57, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetRewardPercentagesForUserResponse",
       });
   }
 }
-function __c70(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3881,26 +3673,26 @@ function __c70(j: number): any {
           neg_risk_request_id: S.optional(S.String),
           icon: S.optional(S.String),
           image: S.optional(S.String),
-          rewards: S.optional(__S(570, __c71, 2)),
+          rewards: S.optional(__S(506, __c63, 2)),
           is_50_50_outcome: S.optional(S.Boolean),
-          tokens: S.optional(__S(572, __c71, 4)),
+          tokens: S.optional(__S(508, __c63, 4)),
           tags: S.optional(__S(24, __c3, 0)),
         }),
       ).annotate({ identifier: "Market" });
     case 2:
-      return S.Array(__S(561, __c70, 1));
+      return S.Array(__S(497, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number),
           next_cursor: S.optional(S.String),
           count: S.optional(S.Number),
-          data: S.optional(__S(562, __c70, 2)),
+          data: S.optional(__S(498, __c62, 2)),
         }),
       ).annotate({ identifier: "PaginatedMarkets" });
   }
 }
-function __c71(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3910,11 +3702,11 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "RewardsRatesItem" });
     case 1:
-      return S.Array(__S(568, __c71, 0));
+      return S.Array(__S(504, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rates: S.optional(__S(569, __c71, 1)),
+          rates: S.optional(__S(505, __c63, 1)),
           min_size: S.optional(S.Number),
           max_spread: S.optional(S.Number),
         }),
@@ -3929,10 +3721,10 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "Token" });
     case 4:
-      return S.Array(__S(571, __c71, 3));
+      return S.Array(__S(507, __c63, 3));
   }
 }
-function __c72(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3942,14 +3734,14 @@ function __c72(j: number): any {
       ).annotate({ identifier: "GetSamplingSimplifiedMarketsRequest" });
   }
 }
-function __c73(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           condition_id: S.optional(S.String),
-          rewards: S.optional(__S(570, __c71, 2)),
-          tokens: S.optional(__S(572, __c71, 4)),
+          rewards: S.optional(__S(506, __c63, 2)),
+          tokens: S.optional(__S(508, __c63, 4)),
           active: S.optional(S.Boolean),
           closed: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
@@ -3957,19 +3749,39 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "SimplifiedMarket" });
     case 1:
-      return S.Array(__S(584, __c73, 0));
+      return S.Array(__S(520, __c65, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number),
           next_cursor: S.optional(S.String),
           count: S.optional(S.Number),
-          data: S.optional(__S(585, __c73, 1)),
+          data: S.optional(__S(521, __c65, 1)),
         }),
       ).annotate({ identifier: "PaginatedSimplifiedMarkets" });
   }
 }
-function __c74(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/auth/api-key", code: 200 })),
+      ).annotate({ identifier: "CreateApiKeyRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          apiKey: S.String.pipe(T.SensitiveValue({})),
+          secret: S.String.pipe(T.SensitiveValue({})),
+          passphrase: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ApiKeyResponse" });
+  }
+}
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3979,7 +3791,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetSimplifiedMarketsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3995,17 +3807,17 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetSpreadResponse" });
   }
 }
-function __c76(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: __S(153, __c19, 1).pipe(T.HttpBody()),
+          body: __S(137, __c17, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/spreads", code: 200 })),
       ).annotate({ identifier: "GetSpreadsRequest" });
   }
 }
-function __c77(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4015,7 +3827,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetTickSizeRequest" });
   }
 }
-function __c78(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4025,7 +3837,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "TickSize" });
   }
 }
-function __c79(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4035,7 +3847,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "GetTickSizeByPathRequest" });
   }
 }
-function __c80(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4047,23 +3859,7 @@ function __c80(j: number): any {
       });
   }
 }
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/auth/builder-api-key", code: 200 })),
-      ).annotate({ identifier: "CreateBuilderApiKeyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          secret: S.String.pipe(T.SensitiveValue({})),
-          passphrase: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "BuilderApiKeyResponse" });
-  }
-}
-function __c82(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4087,14 +3883,14 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "TotalUserEarning" });
     case 2:
-      return S.Array(__S(657, __c82, 1));
+      return S.Array(__S(601, __c75, 1));
     case 3:
-      return S.suspend(() => __S(658, __c82, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(602, __c75, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetTotalEarningsForUserForDayResponse",
       });
   }
 }
-function __c83(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4123,7 +3919,7 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "TradeMakerOrdersItem" });
     case 2:
-      return S.Array(__S(665, __c83, 1));
+      return S.Array(__S(609, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4137,7 +3933,7 @@ function __c83(j: number): any {
           price: S.String,
           status: S.String,
           match_time: S.String,
-          match_time_nano: S.optional(S.String),
+          match_time_micro: S.optional(S.String),
           last_update: S.String,
           outcome: S.String,
           bucket_index: S.Number,
@@ -4145,24 +3941,24 @@ function __c83(j: number): any {
           maker_address: S.String,
           transaction_hash: S.optional(S.String),
           err_msg: S.optional(S.NullOr(S.String)),
-          maker_orders: S.optional(__S(666, __c83, 2)),
+          maker_orders: S.optional(__S(610, __c76, 2)),
           trader_side: S.String,
         }),
       ).annotate({ identifier: "Trade" });
     case 4:
-      return S.Array(__S(667, __c83, 3));
+      return S.Array(__S(611, __c76, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           next_cursor: S.String,
           count: S.Number,
-          data: __S(668, __c83, 4),
+          data: __S(612, __c76, 4),
         }),
       ).annotate({ identifier: "TradesResponse" });
   }
 }
-function __c84(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4174,7 +3970,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetUpdateBalanceAllowanceRequest" });
   }
 }
-function __c85(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4205,7 +4001,7 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "AssetEarning" });
     case 2:
-      return S.Array(__S(681, __c85, 1));
+      return S.Array(__S(625, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4221,15 +4017,15 @@ function __c85(j: number): any {
           volume_24hr: S.optional(S.Number),
           spread: S.optional(S.Number),
           market_competitiveness: S.optional(S.Number),
-          tokens: __S(385, __c48, 1),
-          rewards_config: S.optional(__S(225, __c28, 1)),
+          tokens: __S(345, __c43, 1),
+          rewards_config: S.optional(__S(209, __c26, 1)),
           maker_address: S.optional(S.String),
           earning_percentage: S.optional(S.Number),
-          earnings: S.optional(__S(682, __c85, 2)),
+          earnings: S.optional(__S(626, __c78, 2)),
         }),
       ).annotate({ identifier: "UserRewardsMarket" });
     case 4:
-      return S.Array(__S(683, __c85, 3));
+      return S.Array(__S(627, __c78, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4237,12 +4033,28 @@ function __c85(j: number): any {
           count: S.Number,
           total_count: S.optional(S.Number),
           next_cursor: S.String,
-          data: __S(684, __c85, 4),
+          data: __S(628, __c78, 4),
         }),
       ).annotate({ identifier: "PaginatedUserRewardsMarkets" });
   }
 }
-function __c86(j: number): any {
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/auth/builder-api-key", code: 200 })),
+      ).annotate({ identifier: "CreateBuilderApiKeyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          secret: S.String.pipe(T.SensitiveValue({})),
+          passphrase: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "BuilderApiKeyResponse" });
+  }
+}
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4274,17 +4086,17 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "WalletOpenOrder" });
     case 2:
-      return S.Array(__S(689, __c86, 1));
+      return S.Array(__S(641, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(690, __c86, 2),
+          data: __S(642, __c80, 2),
           next_cursor: S.String,
         }),
       ).annotate({ identifier: "WalletOpenOrdersResponse" });
   }
 }
-function __c87(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4292,7 +4104,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "RevokeBuilderApiKeyRequest" });
   }
 }
-function __c88(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4306,7 +4118,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "HeartbeatResponse" });
   }
 }
-function __c89(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4322,7 +4134,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "HeartbeatV1Response" });
   }
 }
-function __c90(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4338,12 +4150,12 @@ function __c90(j: number): any {
       });
   }
 }
-function __c91(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          order: __S(736, __c92, 0),
+          order: __S(688, __c86, 0),
           owner: S.String,
           orderType: S.optional(S.String),
           deferExec: S.optional(S.Boolean),
@@ -4352,7 +4164,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "CreateOrderRequest" });
   }
 }
-function __c92(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4387,12 +4199,12 @@ function __c92(j: number): any {
       ).annotate({ identifier: "SendOrderResponse" });
   }
 }
-function __c93(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          order: __S(736, __c92, 0),
+          order: __S(688, __c86, 0),
           owner: S.String,
           orderType: S.optional(S.String),
           deferExec: S.optional(S.Boolean),
@@ -4400,22 +4212,22 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "SendOrder" });
     case 1:
-      return S.Array(__S(744, __c93, 0));
+      return S.Array(__S(696, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          body: __S(745, __c93, 1).pipe(T.HttpBody()),
+          body: __S(697, __c87, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/orders", code: 200 })),
       ).annotate({ identifier: "CreateOrdersRequest" });
     case 3:
-      return S.Array(__S(737, __c92, 1));
+      return S.Array(__S(689, __c86, 1));
     case 4:
-      return S.suspend(() => __S(747, __c93, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(699, __c87, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateOrdersResponse",
       });
   }
 }
-function __c94(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4425,12 +4237,12 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CreateOrdersScoringRequest" });
   }
 }
-function __c95(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Boolean);
     case 1:
-      return S.suspend(() => __S(760, __c95, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(712, __c89, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateOrdersScoringResponse",
       });
   }

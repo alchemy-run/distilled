@@ -29,6 +29,7 @@
  *
  * `../specs/_manifest.json` lists every page with its file.
  */
+
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 

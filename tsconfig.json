@@ -71,6 +71,12 @@
       "path": "./packages/bluesky/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/braintrust/tsconfig.json"
+    },
+    {
+      "path": "./packages/braintrust/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/coinbase/tsconfig.json"
     },
     { "path": "./packages/coinbase/tsconfig.test.json" },
@@ -314,10 +320,10 @@
       "path": "./packages/redis-cloud/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/reddit-ads/tsconfig.json"
+      "path": "./packages/reddit/tsconfig.json"
     },
     {
-      "path": "./packages/reddit-ads/tsconfig.scripts.json"
+      "path": "./packages/reddit/tsconfig.scripts.json"
     },
     {
       "path": "./packages/xata/tsconfig.json"
@@ -348,6 +354,12 @@
     },
     {
       "path": "./packages/grafana/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/grafana-cloud/tsconfig.json"
+    },
+    {
+      "path": "./packages/grafana-cloud/tsconfig.scripts.json"
     },
     {
       "path": "./packages/okta/tsconfig.json"
@@ -402,6 +414,12 @@
     },
     {
       "path": "./packages/chronosphere/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/circleci/tsconfig.json"
+    },
+    {
+      "path": "./packages/circleci/tsconfig.scripts.json"
     },
     {
       "path": "./packages/clawhub/tsconfig.json"
@@ -860,6 +878,12 @@
       "path": "./packages/anthropic/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/attio/tsconfig.json"
+    },
+    {
+      "path": "./packages/attio/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/entire/tsconfig.json"
     },
     {
@@ -878,6 +902,8 @@
     { "path": "./packages/unifi/tsconfig.json" },
     { "path": "./packages/unifi/tsconfig.scripts.json" },
     { "path": "./packages/mcp-registry/tsconfig.json" },
-    { "path": "./packages/mcp-registry/tsconfig.scripts.json" }
+    { "path": "./packages/mcp-registry/tsconfig.scripts.json" },
+    { "path": "./packages/clowder/tsconfig.json" },
+    { "path": "./packages/clowder/tsconfig.scripts.json" }
   ]
 }

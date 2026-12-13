@@ -1,0 +1,13 @@
+{
+  "description": "POST /v1/meters/ and PATCH /v1/meters/{id} with aggregation {\"func\":\"unique\",\"property\":\"user_id\"} return 422 `body.aggregation: Unique aggregations aren't supported.` (sandbox-api.polar.sh, 2026-12-09), so the request unions accept only count and property aggregations. Meter responses keep UniqueAggregation for meters that already have one.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.polar.api#MetersCreateRequestAggregation/members/UniqueAggregation"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.polar.api#MetersUpdateRequestAggregation/members/UniqueAggregation"
+    }
+  ]
+}

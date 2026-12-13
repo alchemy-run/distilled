@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,20 +105,28 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A tag is associated with exactly one package name and user. */
 export interface Tag {
-  /** A boolean value of the tag. */
-  booleanValue?: boolean | undefined;
-  /** Required. Key for the tag. */
-  key?: string | undefined;
-  /** A signed 64-bit integer value of the tag. */
-  int64Value?: string | undefined;
-  /** A time value of the tag. */
-  timeValue?: string | undefined;
   /** A string value of the tag. */
   stringValue?: string | undefined;
+  /** A signed 64-bit integer value of the tag. */
+  int64Value?: string | undefined;
+  /** A boolean value of the tag. */
+  booleanValue?: boolean | undefined;
+  /** A time value of the tag. */
+  timeValue?: string | undefined;
+  /** Required. Key for the tag. */
+  key?: string | undefined;
 }
 export type TagList = Array<Tag>;
 /** Request message for CreateOrUpdateTags. VerifyToken. */
@@ -103,6 +135,8 @@ export interface CreateOrUpdateTagsRequest {
   tags?: TagList | undefined;
 }
 export interface CreateOrUpdateAppsTokensTagsRequest extends CreateOrUpdateTagsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. App whose tags are being manipulated. Format: apps/{package_name} */
   appPackage: string;
   /** Required. Token for which the tags are being inserted or updated. Format: tokens/{token} */
@@ -119,10 +153,12 @@ export interface VerifyTokenRequest {
   persona?: string | undefined;
 }
 export interface VerifyAppsTokensRequest extends VerifyTokenRequest {
-  /** Required. App the token belongs to. Format: apps/{package_name} */
-  appPackage: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** Required. The token to be verified. Format: tokens/{token} */
   token: string;
+  /** Required. App the token belongs to. Format: apps/{package_name} */
+  appPackage: string;
 }
 /** Response message for VerifyToken. */
 export interface VerifyTokenResponse {}
@@ -173,11 +209,11 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          booleanValue: S.optional(S.Boolean),
-          key: S.optional(S.String),
-          int64Value: S.optional(S.String),
-          timeValue: S.optional(S.String),
           stringValue: S.optional(S.String),
+          int64Value: S.optional(S.String),
+          booleanValue: S.optional(S.Boolean),
+          timeValue: S.optional(S.String),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "Tag" });
     case 1:
@@ -193,6 +229,7 @@ function __c0(j: number): any {
         S.Extend(
           __S(2, __c0, 2),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             appPackage: S.String.pipe(T.Label()),
             token: S.String.pipe(T.Label()),
           }),
@@ -219,8 +256,9 @@ function __c1(j: number): any {
         S.Extend(
           __S(4, __c1, 0),
           S.Struct({
-            appPackage: S.String.pipe(T.Label()),
+            fields: S.optional(S.String.pipe(T.Query())),
             token: S.String.pipe(T.Label()),
+            appPackage: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({

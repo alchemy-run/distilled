@@ -5,6 +5,7 @@
  *
  *   node --conditions=bun --expose-gc aot.ts <corpus> [--dedupe]
  */
+
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as S from "effect/Schema";

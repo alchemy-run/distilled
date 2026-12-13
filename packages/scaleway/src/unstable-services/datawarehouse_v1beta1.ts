@@ -106,7 +106,8 @@ export type DeploymentStatus =
   | "deploying"
   | "stopping"
   | "starting"
-  | "stopped";
+  | "stopped"
+  | "encryption_key_error";
 /** List of tags applied to the deployment. */
 export type DeploymentTagsList = Array<string>;
 export type EndpointServiceProtocol = "unknown_protocol" | "tcp" | "https" | "mysql";

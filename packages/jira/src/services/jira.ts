@@ -48,6 +48,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorCollection
     | CreatedIssues
@@ -56,6 +58,7 @@ export class BadRequest
     | ErrorMessage
     | JqlFunctionPrecomputationUpdateErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -75,7 +78,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorCollection | OperationMessage | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -97,12 +103,15 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorCollection
     | OperationMessage
     | BulkOperationErrorResponse
     | JqlFunctionPrecomputationUpdateErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -125,6 +134,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorCollection
     | DetailedErrorCollection
@@ -132,6 +143,7 @@ export class NotFound
     | BulkOperationErrorResponse
     | JqlFunctionPrecomputationUpdateErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -151,7 +163,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: LimitExceededResponseBean | ErrorCollection | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The name of the group to add. This parameter cannot be used with the `groupId` parameter. As a group's name can change, use of `groupId` is recommended. */
@@ -2729,7 +2744,6 @@ export type CreateProjectRequestProjectTemplateKey =
   | "com.pyxis.greenhopper.jira:gh-cross-team-planning-template"
   | "com.atlassian.servicedesk:simplified-it-service-management"
   | "com.atlassian.servicedesk:simplified-it-service-management-basic"
-  | "com.atlassian.servicedesk:simplified-it-service-management-operations"
   | "com.atlassian.servicedesk:simplified-internal-service-desk"
   | "com.atlassian.servicedesk:simplified-external-service-desk"
   | "com.atlassian.servicedesk:simplified-hr-service-desk"
@@ -4323,8 +4337,6 @@ export interface DeleteWorkflowSchemeIssueTypeRequest {
 }
 /** Properties that identify a workflow. */
 export interface WorkflowId {
-  /** **Deprecated:** Whether the workflow is in the draft state. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147). */
-  draft?: boolean | undefined;
   /** The name of the workflow. */
   name: string;
 }
@@ -9306,8 +9318,6 @@ export interface GetWorkflowTransitionRuleConfigurationsRequest {
   workflowNames?: GetWorkflowTransitionRuleConfigurationsRequestWorkflowNamesList | undefined;
   /** The list of `tags` to filter by. */
   withTags?: GetWorkflowTransitionRuleConfigurationsRequestWithTagsList | undefined;
-  /** **Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147). */
-  draft?: boolean | undefined;
   /** Use [expand](#expansion) to include additional information in the response. This parameter accepts `transition`, which, for each rule, returns information about the transition the rule is assigned to. */
   expand?: string | undefined;
 }
@@ -12679,7 +12689,7 @@ export type AddIssueTypesToContextError =
   | NotFound
   | Conflict
   | JiraOpError;
-/** Add issue types to context Adds issue types to a custom field context, appending the issue types to the issue types list. A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \{@code isAnyIssueType\} is true. Specific IDs and \{@code isAnyIssueType=true\} are mutually exclusive. If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting \{@code isAnyIssueType=true\} when the context already applies to all issue types also returns HTTP 400. This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019) **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
+/** Add issue types to context Adds issue types to a custom field context, appending the issue types to the issue types list. A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. Specific IDs and `isAnyIssueType=true` are mutually exclusive. If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting `isAnyIssueType=true` when the context already applies to all issue types also returns HTTP 400. This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019) **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
 export const addIssueTypesToContext: API.OperationMethod<
   AddIssueTypesToContextRequest,
   AddIssueTypesToContextResponse,
@@ -12841,7 +12851,7 @@ export const addVote: API.OperationMethod<
 }));
 
 export type AddWatcherError = BadRequest | Forbidden | NotFound | JiraOpError;
-/** Add watcher Adds a user as a watcher of an issue by passing the account ID of the user. For example, `"5b10ac8d82e05b22cc7d4ef5"`. If no user is specified the calling user is added. This operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details. **[Permissions](#permissions) required:** * *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in. * If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue. * To add users other than themselves to the watchlist, *Manage watcher list* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in. */
+/** Add watcher Adds a user as a watcher of an issue by passing the account ID of the user. For example, `"5b10ac8d82e05b22cc7d4ef5"`. If no user is specified the calling user is added. This operation is idempotent. If the user is already a watcher of the issue, the request succeeds and makes no change, so there is no need to check the watcher list before calling it. This operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details. **[Permissions](#permissions) required:** * *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in. * If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue. * To add users other than themselves to the watchlist, *Manage watcher list* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in. */
 export const addWatcher: API.OperationMethod<
   AddWatcherRequest,
   AddWatcherResponse,
@@ -13499,7 +13509,7 @@ export const createOrUpdateRemoteIssueLink: API.OperationMethod<
 }));
 
 export type CreatePermissionGrantError = BadRequest | Forbidden | UnprocessableEntity | JiraOpError;
-/** Create permission grant Creates a permission grant in a permission scheme. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
+/** Create permission grant Creates a permission grant in a permission scheme. For a group custom field grant, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
 export const createPermissionGrant: API.OperationMethod<
   CreatePermissionGrantRequest,
   PermissionGrant,
@@ -13521,7 +13531,7 @@ export type CreatePermissionSchemeError =
   | Forbidden
   | UnprocessableEntity
   | JiraOpError;
-/** Create permission scheme Creates a new permission scheme. You can create a permission scheme with or without defining a set of permission grants. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
+/** Create permission scheme Creates a new permission scheme. You can create a permission scheme with or without defining a set of permission grants. For group custom field grants, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
 export const createPermissionScheme: API.OperationMethod<
   CreatePermissionSchemeRequest,
   PermissionScheme,
@@ -14709,7 +14719,7 @@ export const deleteWorkflowSchemeIssueType: API.OperationMethod<
 }));
 
 export type DeleteWorkflowTransitionRuleConfigurationsError = BadRequest | Forbidden | JiraOpError;
-/** Delete workflow transition rule configurations Deletes workflow transition rules from one or more workflows. These rule types are supported: * [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/) * [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/) * [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/) Only rules created by the calling Connect app can be deleted. **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147). **[Permissions](#permissions) required:** Only Connect apps can use this operation. */
+/** Delete workflow transition rule configurations Deletes workflow transition rules from one or more workflows. These rule types are supported: * [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/) * [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/) * [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/) Only rules created by the calling Connect app can be deleted. **[Permissions](#permissions) required:** Only Connect apps can use this operation. */
 export const deleteWorkflowTransitionRuleConfigurations: API.OperationMethod<
   DeleteWorkflowTransitionRuleConfigurationsRequest,
   WorkflowTransitionRulesUpdateErrors,
@@ -14810,7 +14820,7 @@ export const editIssue: API.OperationMethod<
 }));
 
 export type EvaluateJSISJiraExpressionError = BadRequest | NotFound | JiraOpError;
-/** Evaluate Jira expression using enhanced search API Evaluates a Jira expression and returns its value. The difference between this and `eval` is that this endpoint uses the enhanced search API when evaluating JQL queries. This API is eventually consistent, unlike the strongly consistent `eval` API. This allows for better performance and scalability. In addition, this API's response for JQL evaluation is based on a scrolling view (backed by a `nextPageToken`) instead of a paginated view (backed by `startAt` and `totalCount`). This resource can be used to test Jira expressions that you plan to use elsewhere, or to fetch data in a flexible way. Consult the [Jira expressions documentation](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/) for more details. #### Context variables #### The following context variables are available to Jira expressions evaluated by this resource. Their presence depends on various factors; usually you need to manually request them in the context object sent in the payload, but some of them are added automatically under certain conditions. * `user` ([User](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user)): The current user. Always available and equal to `null` if the request is anonymous. * `app` ([App](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#app)): The [Connect app](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) that made the request. Available only for authenticated requests made by Connect apps (read more here: [Authentication for Connect apps](https://developer.atlassian.com/cloud/jira/platform/security-for-connect-apps/)). * `issue` ([Issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): The current issue. Available only when the issue is provided in the request context object. * `issues` ([List](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#list) of [Issues](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): A collection of issues matching a JQL query. Available only when JQL is provided in the request context object. * `project` ([Project](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#project)): The current project. Available only when the project is provided in the request context object. * `sprint` ([Sprint](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#sprint)): The current sprint. Available only when the sprint is provided in the request context object. * `board` ([Board](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#board)): The current board. Available only when the board is provided in the request context object. * `serviceDesk` ([ServiceDesk](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#servicedesk)): The current service desk. Available only when the service desk is provided in the request context object. * `customerRequest` ([CustomerRequest](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#customerrequest)): The current customer request. Available only when the customer request is provided in the request context object. In addition, you can pass custom context variables along with their types. You can then access them from the Jira expression by key. You can use the following variables in a custom context: * `user`: A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID. * `issue`: An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression. * `json`: A JSON object containing custom content. * `list`: A JSON list of `user`, `issue`, or `json` variable types. This operation can be accessed anonymously. **[Permissions](#permissions) required**: None. However, an expression may return different results for different users depending on their permissions. For example, different users may see different comments on the same issue. Permission to access Jira Software is required to access Jira Software context variables (`board` and `sprint`) or fields (for example, `issue.sprint`). */
+/** Evaluate Jira expression using enhanced search API Evaluates a Jira expression and returns its value. The difference between this and `eval` is that this endpoint uses the enhanced search API when evaluating JQL queries. This API is eventually consistent, unlike the strongly consistent `eval` API. This allows for better performance and scalability. In addition, this API's response for JQL evaluation is based on a scrolling view (backed by a `nextPageToken`) instead of a paginated view (backed by `startAt` and `totalCount`). This resource can be used to test Jira expressions that you plan to use elsewhere, or to fetch data in a flexible way. Consult the [Jira expressions documentation](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/) for more details. #### Context variables #### The following context variables are available to Jira expressions evaluated by this resource. Their presence depends on various factors; usually you need to manually request them in the context object sent in the payload, but some of them are added automatically under certain conditions. * `user` ([User](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user)): The current user. Always available and equal to `null` if the request is anonymous. * `app` ([App](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#app)): The [Connect app](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) that made the request. Available only for authenticated requests made by Connect apps (read more here: [Authentication for Connect apps](https://developer.atlassian.com/cloud/jira/platform/security-for-connect-apps/)). * `issue` ([Issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): The current issue. Available only when the issue is provided in the request context object. * `issues` ([List](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#list) of [Issues](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): A collection of issues matching a JQL query. Available only when JQL is provided in the request context object. * `project` ([Project](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#project)): The current project. Available only when the project is provided in the request context object. * `sprint` ([Sprint](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#sprint)): The current sprint. Available only when the sprint is provided in the request context object. * `board` ([Board](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#board)): The current board. Available only when the board is provided in the request context object. * `serviceDesk` ([ServiceDesk](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#servicedesk)): The current service desk. Available only when the service desk is provided in the request context object. * `customerRequest` ([CustomerRequest](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#customerrequest)): The current customer request. Available only when the customer request is provided in the request context object. In addition, you can pass custom context variables along with their types. You can then access them from the Jira expression by key. You can use the following variables in a custom context: * `user`: A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID. * `issue`: An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression. * `json`: A JSON object containing custom content. * `list`: A JSON list of `user`, `issue`, or `json` variable types. This operation can be accessed anonymously. **Anonymous access is deprecated and will be removed on 7 June 2027.** After that date, anonymous requests will be rejected and requests must be authenticated. Until then, anonymous responses include `Deprecation`, `Sunset`, and `Link` headers. [More details](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3612) **[Permissions](#permissions) required**: None. However, an expression may return different results for different users depending on their permissions. For example, different users may see different comments on the same issue. Permission to access Jira Software is required to access Jira Software context variables (`board` and `sprint`) or fields (for example, `issue.sprint`). */
 export const evaluateJSISJiraExpression: API.OperationMethod<
   EvaluateJSISJiraExpressionRequest,
   JExpEvaluateJiraExpressionResultBean,
@@ -15307,7 +15317,7 @@ export const getAllPermissions: API.OperationMethod<
 }));
 
 export type GetAllPermissionSchemesError = JiraOpError;
-/** Get all permission schemes Returns all permission schemes. ### About permission schemes and grants ### A permission scheme is a collection of permission grants. A permission grant consists of a `holder` and a `permission`. #### Holder object #### The `holder` object contains information about the user or group being granted the permission. For example, the *Administer projects* permission is granted to a group named *Teams in space administrators*. In this case, the type is `"type": "group"`, and the parameter is the group name, `"parameter": "Teams in space administrators"` and the value is group ID, `"value": "ca85fac0-d974-40ca-a615-7af99c48d24f"`. The `holder` object is defined by the following properties: * `type` Identifies the user or group (see the list of types below). * `parameter` As a group's name can change, use of `value` is recommended. The value of this property depends on the `type`. For example, if the `type` is a group, then you need to specify the group name. * `value` The value of this property depends on the `type`. If the `type` is a group, then you need to specify the group ID. For other `type` it has the same value as `parameter` The following `types` are available. The expected values for `parameter` and `value` are given in parentheses (some types may not have a `parameter` or `value`): * `anyone` Grant for anonymous users. * `applicationRole` Grant for users with access to the specified application (application name, application name). See [Update product access settings](https://confluence.atlassian.com/x/3YxjL) for more information. * `assignee` Grant for the user currently assigned to an issue. * `group` Grant for the specified group (`parameter` : group name, `value` : group ID). * `groupCustomField` Grant for a user in the group selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID). * `projectLead` Grant for a project lead. * `projectRole` Grant for the specified project role (`parameter` :project role ID, `value` : project role ID). * `reporter` Grant for the user who reported the issue. * `sd.customer.portal.only` Jira Service Desk only. Grants customers permission to access the customer portal but not Jira. See [Customizing Jira Service Desk permissions](https://confluence.atlassian.com/x/24dKLg) for more information. * `user` Grant for the specified user (`parameter` : user ID - historically this was the userkey but that is deprecated and the account ID should be used, `value` : user ID). * `userCustomField` Grant for a user selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID). #### Built-in permissions #### The [built-in Jira permissions](https://confluence.atlassian.com/x/yodKLg) are listed below. Apps can also define custom permissions. See the [project permission](https://developer.atlassian.com/cloud/jira/platform/modules/project-permission/) and [global permission](https://developer.atlassian.com/cloud/jira/platform/modules/global-permission/) module documentation for more information. **Administration permissions** * `ADMINISTER_PROJECTS` * `EDIT_WORKFLOW` * `EDIT_ISSUE_LAYOUT` **Project permissions** * `BROWSE_PROJECTS` * `MANAGE_SPRINTS_PERMISSION` (Jira Software only) * `SERVICEDESK_AGENT` (Jira Service Desk only) * `VIEW_DEV_TOOLS` (Jira Software only) * `VIEW_READONLY_WORKFLOW` **Issue permissions** * `ASSIGNABLE_USER` * `ASSIGN_ISSUES` * `CLOSE_ISSUES` * `CREATE_ISSUES` * `DELETE_ISSUES` * `EDIT_ISSUES` * `LINK_ISSUES` * `MODIFY_REPORTER` * `MOVE_ISSUES` * `RESOLVE_ISSUES` * `SCHEDULE_ISSUES` * `SET_ISSUE_SECURITY` * `TRANSITION_ISSUES` **Voters and watchers permissions** * `MANAGE_WATCHERS` * `VIEW_VOTERS_AND_WATCHERS` **Comments permissions** * `ADD_COMMENTS` * `DELETE_ALL_COMMENTS` * `DELETE_OWN_COMMENTS` * `EDIT_ALL_COMMENTS` * `EDIT_OWN_COMMENTS` **Attachments permissions** * `CREATE_ATTACHMENTS` * `DELETE_ALL_ATTACHMENTS` * `DELETE_OWN_ATTACHMENTS` **Time tracking permissions** * `DELETE_ALL_WORKLOGS` * `DELETE_OWN_WORKLOGS` * `EDIT_ALL_WORKLOGS` * `EDIT_OWN_WORKLOGS` * `WORK_ON_ISSUES` **[Permissions](#permissions) required:** Permission to access Jira. */
+/** Get all permission schemes Returns all permission schemes. ### About permission schemes and grants ### A permission scheme is a collection of permission grants. A permission grant consists of a `holder` and a `permission`. #### Holder object #### The `holder` object contains information about the user or group being granted the permission. For example, the *Administer projects* permission is granted to a group named *Teams in space administrators*. In this case, the type is `"type": "group"`, and the parameter is the group name, `"parameter": "Teams in space administrators"` and the value is group ID, `"value": "ca85fac0-d974-40ca-a615-7af99c48d24f"`. The `holder` object is defined by the following properties: * `type` Identifies the user or group (see the list of types below). * `parameter` As a group's name can change, use of `value` is recommended. The value of this property depends on the `type`. For example, if the `type` is a group, then you need to specify the group name. * `value` The value of this property depends on the `type`. If the `type` is a group, then you need to specify the group ID. For other `type` it has the same value as `parameter` The following `types` are available. The expected values for `parameter` and `value` are given in parentheses (some types may not have a `parameter` or `value`): * `anyone` Grant for anonymous users. * `applicationRole` Grant for users with access to the specified application (application name, application name). See [Update product access settings](https://confluence.atlassian.com/x/3YxjL) for more information. * `assignee` Grant for the user currently assigned to an issue. * `group` Grant for the specified group (`parameter` : group name, `value` : group ID). * `groupCustomField` Grant for a user in the group selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID). * `projectLead` Grant for a project lead. * `projectRole` Grant for the specified project role (`parameter` :project role ID, `value` : project role ID). * `reporter` Grant for the user who reported the issue. * `sd.customer.portal.only` Jira Service Desk only. Grants customers permission to access the customer portal but not Jira. See [Customizing Jira Service Desk permissions](https://confluence.atlassian.com/x/24dKLg) for more information. * `user` Grant for the specified user (`parameter` : user ID - historically this was the userkey but that is deprecated and the account ID should be used, `value` : user ID). * `userCustomField` Grant for a user selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID). #### Group custom field grants #### For new `groupCustomField` grants, use a Group Picker (single group) or Group Picker (multiple groups) custom field. The following custom field types are deprecated for group grants: * Select List (single choice) * Select List (multiple choices) * Radio Buttons * Checkboxes * Date Time Picker * Short text (plain text only), previously Text Field (single line) * Category * Epic Status Requests that create group custom field grants referencing these types return `400 Bad Request`. This restriction also applies to `groupCF` members added to issue security levels. It does not deprecate these field types for other uses or change user custom field grants. This validation does not remove existing grants or prevent their retrieval or deletion. #### Built-in permissions #### The [built-in Jira permissions](https://confluence.atlassian.com/x/yodKLg) are listed below. Apps can also define custom permissions. See the [project permission](https://developer.atlassian.com/cloud/jira/platform/modules/project-permission/) and [global permission](https://developer.atlassian.com/cloud/jira/platform/modules/global-permission/) module documentation for more information. **Administration permissions** * `ADMINISTER_PROJECTS` * `EDIT_WORKFLOW` * `EDIT_ISSUE_LAYOUT` **Project permissions** * `BROWSE_PROJECTS` * `MANAGE_SPRINTS_PERMISSION` (Jira Software only) * `SERVICEDESK_AGENT` (Jira Service Desk only) * `VIEW_DEV_TOOLS` (Jira Software only) * `VIEW_READONLY_WORKFLOW` **Issue permissions** * `ASSIGNABLE_USER` * `ASSIGN_ISSUES` * `CLOSE_ISSUES` * `CREATE_ISSUES` * `DELETE_ISSUES` * `EDIT_ISSUES` * `LINK_ISSUES` * `MODIFY_REPORTER` * `MOVE_ISSUES` * `RESOLVE_ISSUES` * `SCHEDULE_ISSUES` * `SET_ISSUE_SECURITY` * `TRANSITION_ISSUES` **Voters and watchers permissions** * `MANAGE_WATCHERS` * `VIEW_VOTERS_AND_WATCHERS` **Comments permissions** * `ADD_COMMENTS` * `DELETE_ALL_COMMENTS` * `DELETE_OWN_COMMENTS` * `EDIT_ALL_COMMENTS` * `EDIT_OWN_COMMENTS` **Attachments permissions** * `CREATE_ATTACHMENTS` * `DELETE_ALL_ATTACHMENTS` * `DELETE_OWN_ATTACHMENTS` **Time tracking permissions** * `DELETE_ALL_WORKLOGS` * `DELETE_OWN_WORKLOGS` * `EDIT_ALL_WORKLOGS` * `EDIT_OWN_WORKLOGS` * `WORK_ON_ISSUES` **[Permissions](#permissions) required:** Permission to access Jira. */
 export const getAllPermissionSchemes: API.OperationMethod<
   GetAllPermissionSchemesRequest,
   PermissionSchemes,
@@ -19403,7 +19413,7 @@ export const linkIssues: API.OperationMethod<
 }));
 
 export type ListWorkflowHistoryError = BadRequest | JiraOpError;
-/** List workflow history entries Returns a list of workflow history entries for a specified workflow id. **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available. **[Permissions](#permissions) required:** * *Administer Jira* global permission to access all, including project-scoped, workflows * At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows */
+/** List workflow history entries Returns a list of workflow history entries for a specified workflow id. **Note:** Stored workflow data expires after 365 days. **[Permissions](#permissions) required:** * *Administer Jira* global permission to access all, including project-scoped, workflows * At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows */
 export const listWorkflowHistory: API.OperationMethod<
   ListWorkflowHistoryRequest,
   WorkflowHistoryListResponseDTO,
@@ -19655,7 +19665,7 @@ export const putForgeAppProperty: API.OperationMethod<
 }));
 
 export type ReadWorkflowFromHistoryError = BadRequest | JiraOpError;
-/** Read workflow version from history Returns a workflow and related statuses for a specified workflow id and version number. **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available. **[Permissions](#permissions) required:** * *Administer Jira* global permission to access all, including project-scoped, workflows * At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows */
+/** Read workflow version from history Returns a workflow and related statuses for a specified workflow id and version number. **Note:** Stored workflow data expires after 365 days. **[Permissions](#permissions) required:** * *Administer Jira* global permission to access all, including project-scoped, workflows * At least one of the *Administer projects* and *View (read-only) workflow* project permissions to access project-scoped workflows */
 export const readWorkflowFromHistory: API.OperationMethod<
   ReadWorkflowFromHistoryRequest,
   WorkflowHistoryReadResponseDTO,
@@ -20864,7 +20874,7 @@ export const submitBulkEdit: API.OperationMethod<
   SubmitBulkEditError,
   JiraOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15514, __c484, 26) as any as S.Schema<SubmitBulkEditRequest>,
+  input: __S(15513, __c484, 25) as any as S.Schema<SubmitBulkEditRequest>,
   output: __S(15424, __c482, 0) as any as S.Schema<SubmittedBulkOperation>,
   errors: [BadRequest],
   serviceErrors: JiraServiceErrors,
@@ -21360,8 +21370,13 @@ export const updateMultipleCustomFieldValues: API.OperationMethod<
   span: "UpdateMultipleCustomFieldValues",
 }));
 
-export type UpdatePermissionSchemeError = Forbidden | NotFound | UnprocessableEntity | JiraOpError;
-/** Update permission scheme Updates a permission scheme. Below are some important things to note when using this resource: * If a permissions list is present in the request, then it is set in the permission scheme, overwriting *all existing* grants. * If you want to update only the name and description, then do not send a permissions list in the request. * Sending an empty list will remove all permission grants from the permission scheme. If you want to add or delete a permission grant instead of updating the whole list, see [Create permission grant](#api-rest-api-3-permissionscheme-schemeId-permission-post) or [Delete permission scheme entity](#api-rest-api-3-permissionscheme-schemeId-permission-permissionId-delete). See [About permission schemes and grants](../api-group-permission-schemes/#about-permission-schemes-and-grants) for more details. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
+export type UpdatePermissionSchemeError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | JiraOpError;
+/** Update permission scheme Updates a permission scheme. Below are some important things to note when using this resource: * If a permissions list is present in the request, then it is set in the permission scheme, overwriting *all existing* grants. * If you want to update only the name and description, then do not send a permissions list in the request. * Sending an empty list will remove all permission grants from the permission scheme. * New group custom field grants referencing deprecated field types return `400 Bad Request`. Use Group Picker (single group) or Group Picker (multiple groups) custom fields. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types. Existing grants that are unchanged in the request are not rejected by this validation. If you want to add or delete a permission grant instead of updating the whole list, see [Create permission grant](#api-rest-api-3-permissionscheme-schemeId-permission-post) or [Delete permission scheme entity](#api-rest-api-3-permissionscheme-schemeId-permission-permissionId-delete). See [About permission schemes and grants](../api-group-permission-schemes/#about-permission-schemes-and-grants) for more details. **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). */
 export const updatePermissionScheme: API.OperationMethod<
   UpdatePermissionSchemeRequest,
   PermissionScheme,
@@ -21370,7 +21385,7 @@ export const updatePermissionScheme: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16576, __c518, 0) as any as S.Schema<UpdatePermissionSchemeRequest>,
   output: __S(8128, __c254, 0) as any as S.Schema<PermissionScheme>,
-  errors: [Forbidden, NotFound, UnprocessableEntity],
+  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: JiraServiceErrors,
   protocol: JiraProtocol,
   retry: Retry.Retry,
@@ -21685,7 +21700,7 @@ export const updateWorkflowSchemeDraft: API.OperationMethod<
 }));
 
 export type UpdateWorkflowTransitionRuleConfigurationsError = BadRequest | Forbidden | JiraOpError;
-/** Update workflow transition rule configurations Updates configuration of workflow transition rules. The following rule types are supported: * [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/) * [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/) * [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/) Only rules created by the calling [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) app can be updated. To assist with app migration, this operation can be used to: * Disable a rule. * Add a `tag`. Use this to filter rules in the [Get workflow transition rule configurations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-transition-rules/#api-rest-api-3-workflow-rule-config-get). Rules are enabled if the `disabled` parameter is not provided. **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147). **[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation. */
+/** Update workflow transition rule configurations Updates configuration of workflow transition rules. The following rule types are supported: * [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/) * [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/) * [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/) Only rules created by the calling [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) app can be updated. To assist with app migration, this operation can be used to: * Disable a rule. * Add a `tag`. Use this to filter rules in the [Get workflow transition rule configurations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-transition-rules/#api-rest-api-3-workflow-rule-config-get). Rules are enabled if the `disabled` parameter is not provided. **[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation. */
 export const updateWorkflowTransitionRuleConfigurations: API.OperationMethod<
   UpdateWorkflowTransitionRuleConfigurationsRequest,
   WorkflowTransitionRulesUpdateErrors,
@@ -22310,7 +22325,6 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          draft: S.optional(S.Boolean),
           name: S.String,
         }),
       ).annotate({ identifier: "WorkflowId" });
@@ -29060,7 +29074,6 @@ function __c369(j: number): any {
           keys: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           workflowNames: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           withTags: S.optional(__S(0, __c0, 0).pipe(T.Query())),
-          draft: S.optional(S.Boolean.pipe(T.Query())),
           expand: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/api/3/workflow/rule/config", code: 200 })),
       ).annotate({ identifier: "GetWorkflowTransitionRuleConfigurationsRequest" });
@@ -31480,284 +31493,278 @@ function __c483(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "JiraColorInput" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          color: __S(15461, __c483, 5),
+          color: __S(1024, __c32, 0),
           fieldId: S.String,
         }),
       ).annotate({ identifier: "JiraColorField" });
+    case 6:
+      return S.Array(__S(15461, __c483, 5));
     case 7:
-      return S.Array(__S(15462, __c483, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           formattedDate: S.String,
         }),
       ).annotate({ identifier: "JiraDateInput" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(15464, __c483, 8)),
+          date: S.optional(__S(15463, __c483, 7)),
           fieldId: S.String,
         }),
       ).annotate({ identifier: "JiraDateField" });
+    case 9:
+      return S.Array(__S(15464, __c483, 8));
     case 10:
-      return S.Array(__S(15465, __c483, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           formattedDateTime: S.String,
         }),
       ).annotate({ identifier: "JiraDateTimeInput" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          dateTime: __S(15467, __c483, 11),
+          dateTime: __S(15466, __c483, 10),
           fieldId: S.String,
         }),
       ).annotate({ identifier: "JiraDateTimeField" });
+    case 12:
+      return S.Array(__S(15467, __c483, 11));
     case 13:
-      return S.Array(__S(15468, __c483, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           issueTypeId: S.String,
         }),
       ).annotate({ identifier: "JiraIssueTypeField" });
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           color: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "JiraLabelPropertiesInputJackson1" });
+    case 15:
+      return S.Array(__S(15470, __c483, 14));
     case 16:
-      return S.Array(__S(15471, __c483, 15));
+      return S.Array(__S(1024, __c32, 0));
     case 17:
-      return S.Array(__S(15461, __c483, 5));
-    case 18:
       return S.suspend(() =>
         S.Struct({
           bulkEditMultiSelectFieldOption: S.String,
           fieldId: S.String,
-          labelProperties: S.optional(__S(15472, __c483, 16)),
-          labels: __S(15473, __c483, 17),
+          labelProperties: S.optional(__S(15471, __c483, 15)),
+          labels: __S(15472, __c483, 16),
         }),
       ).annotate({ identifier: "JiraLabelsField" });
+    case 18:
+      return S.Array(__S(15473, __c483, 17));
     case 19:
-      return S.Array(__S(15474, __c483, 18));
-    case 20:
       return S.suspend(() =>
         S.Struct({
           groupName: S.String,
         }),
       ).annotate({ identifier: "JiraGroupInput" });
+    case 20:
+      return S.Array(__S(15475, __c483, 19));
     case 21:
-      return S.Array(__S(15476, __c483, 20));
-    case 22:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
-          groups: __S(15477, __c483, 21),
+          groups: __S(15476, __c483, 20),
         }),
       ).annotate({ identifier: "JiraMultipleGroupPickerField" });
+    case 22:
+      return S.Array(__S(15477, __c483, 21));
     case 23:
-      return S.Array(__S(15478, __c483, 22));
-    case 24:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String,
         }),
       ).annotate({ identifier: "JiraUserField" });
+    case 24:
+      return S.Array(__S(15479, __c483, 23));
     case 25:
-      return S.Array(__S(15480, __c483, 24));
-    case 26:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
-          users: S.optional(__S(15481, __c483, 25)),
+          users: S.optional(__S(15480, __c483, 24)),
         }),
       ).annotate({ identifier: "JiraMultipleSelectUserPickerField" });
+    case 26:
+      return S.Array(__S(15481, __c483, 25));
     case 27:
-      return S.Array(__S(15482, __c483, 26));
-    case 28:
       return S.Array(__S(15456, __c483, 0));
-    case 29:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
-          options: __S(15484, __c483, 28),
+          options: __S(15483, __c483, 27),
         }),
       ).annotate({ identifier: "JiraMultipleSelectField" });
+    case 29:
+      return S.Array(__S(15484, __c483, 28));
     case 30:
-      return S.Array(__S(15485, __c483, 29));
-    case 31:
       return S.suspend(() =>
         S.Struct({
           versionId: S.optional(S.String),
         }),
       ).annotate({ identifier: "JiraVersionField" });
+    case 31:
+      return S.Array(__S(15486, __c483, 30));
   }
 }
 function __c484(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(15487, __c483, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           bulkEditMultiSelectFieldOption: S.String,
           fieldId: S.String,
-          versions: __S(15488, __c484, 0),
+          versions: __S(15487, __c483, 31),
         }),
       ).annotate({ identifier: "JiraMultipleVersionPickerField" });
+    case 1:
+      return S.Array(__S(15488, __c484, 0));
     case 2:
-      return S.Array(__S(15489, __c484, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           componentId: S.Number,
         }),
       ).annotate({ identifier: "JiraComponentField" });
+    case 3:
+      return S.Array(__S(15490, __c484, 2));
     case 4:
-      return S.Array(__S(15491, __c484, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           bulkEditMultiSelectFieldOption: S.String,
-          components: __S(15492, __c484, 4),
+          components: __S(15491, __c484, 3),
           fieldId: S.String,
         }),
       ).annotate({ identifier: "JiraMultiSelectComponentField" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           originalEstimateField: S.String,
         }),
       ).annotate({ identifier: "JiraDurationField" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           priorityId: S.String,
         }),
       ).annotate({ identifier: "JiraPriorityField" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           adfValue: S.optional(__S(9728, __c304, 0)),
         }),
       ).annotate({ identifier: "JiraRichTextInput" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
-          richText: __S(15496, __c484, 8),
+          richText: __S(15495, __c484, 7),
         }),
       ).annotate({ identifier: "JiraRichTextField" });
+    case 9:
+      return S.Array(__S(15496, __c484, 8));
     case 10:
-      return S.Array(__S(15497, __c484, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
-          group: __S(15476, __c483, 20),
+          group: __S(15475, __c483, 19),
         }),
       ).annotate({ identifier: "JiraSingleGroupPickerField" });
+    case 11:
+      return S.Array(__S(15498, __c484, 10));
     case 12:
-      return S.Array(__S(15499, __c484, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
           text: S.String,
         }),
       ).annotate({ identifier: "JiraSingleLineTextField" });
+    case 13:
+      return S.Array(__S(15500, __c484, 12));
     case 14:
-      return S.Array(__S(15501, __c484, 13));
-    case 15:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
-          user: S.optional(__S(15480, __c483, 24)),
+          user: S.optional(__S(15479, __c483, 23)),
         }),
       ).annotate({ identifier: "JiraSingleSelectUserPickerField" });
+    case 15:
+      return S.Array(__S(15502, __c484, 14));
     case 16:
-      return S.Array(__S(15503, __c484, 15));
-    case 17:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
           option: __S(15456, __c483, 0),
         }),
       ).annotate({ identifier: "JiraSingleSelectField" });
+    case 17:
+      return S.Array(__S(15504, __c484, 16));
     case 18:
-      return S.Array(__S(15505, __c484, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
-          version: __S(15487, __c483, 31),
+          version: __S(15486, __c483, 30),
         }),
       ).annotate({ identifier: "JiraSingleVersionPickerField" });
+    case 19:
+      return S.Array(__S(15506, __c484, 18));
     case 20:
-      return S.Array(__S(15507, __c484, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
           statusId: S.String,
         }),
       ).annotate({ identifier: "JiraStatusInput" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           timeRemaining: S.String,
         }),
       ).annotate({ identifier: "JiraTimeTrackingField" });
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           fieldId: S.String,
           url: S.String,
         }),
       ).annotate({ identifier: "JiraUrlField" });
+    case 23:
+      return S.Array(__S(15510, __c484, 22));
     case 24:
-      return S.Array(__S(15511, __c484, 23));
-    case 25:
       return S.suspend(() =>
         S.Struct({
           cascadingSelectFields: S.optional(__S(15458, __c483, 2)),
           clearableNumberFields: S.optional(__S(15460, __c483, 4)),
-          colorFields: S.optional(__S(15463, __c483, 7)),
-          datePickerFields: S.optional(__S(15466, __c483, 10)),
-          dateTimePickerFields: S.optional(__S(15469, __c483, 13)),
-          issueType: S.optional(__S(15470, __c483, 14)),
-          labelsFields: S.optional(__S(15475, __c483, 19)),
-          multipleGroupPickerFields: S.optional(__S(15479, __c483, 23)),
-          multipleSelectClearableUserPickerFields: S.optional(__S(15483, __c483, 27)),
-          multipleSelectFields: S.optional(__S(15486, __c483, 30)),
-          multipleVersionPickerFields: S.optional(__S(15490, __c484, 2)),
-          multiselectComponents: S.optional(__S(15493, __c484, 5)),
-          originalEstimateField: S.optional(__S(15494, __c484, 6)),
-          priority: S.optional(__S(15495, __c484, 7)),
-          richTextFields: S.optional(__S(15498, __c484, 10)),
-          singleGroupPickerFields: S.optional(__S(15500, __c484, 12)),
-          singleLineTextFields: S.optional(__S(15502, __c484, 14)),
-          singleSelectClearableUserPickerFields: S.optional(__S(15504, __c484, 16)),
-          singleSelectFields: S.optional(__S(15506, __c484, 18)),
-          singleVersionPickerFields: S.optional(__S(15508, __c484, 20)),
-          status: S.optional(__S(15509, __c484, 21)),
-          timeTrackingField: S.optional(__S(15510, __c484, 22)),
-          urlFields: S.optional(__S(15512, __c484, 24)),
+          colorFields: S.optional(__S(15462, __c483, 6)),
+          datePickerFields: S.optional(__S(15465, __c483, 9)),
+          dateTimePickerFields: S.optional(__S(15468, __c483, 12)),
+          issueType: S.optional(__S(15469, __c483, 13)),
+          labelsFields: S.optional(__S(15474, __c483, 18)),
+          multipleGroupPickerFields: S.optional(__S(15478, __c483, 22)),
+          multipleSelectClearableUserPickerFields: S.optional(__S(15482, __c483, 26)),
+          multipleSelectFields: S.optional(__S(15485, __c483, 29)),
+          multipleVersionPickerFields: S.optional(__S(15489, __c484, 1)),
+          multiselectComponents: S.optional(__S(15492, __c484, 4)),
+          originalEstimateField: S.optional(__S(15493, __c484, 5)),
+          priority: S.optional(__S(15494, __c484, 6)),
+          richTextFields: S.optional(__S(15497, __c484, 9)),
+          singleGroupPickerFields: S.optional(__S(15499, __c484, 11)),
+          singleLineTextFields: S.optional(__S(15501, __c484, 13)),
+          singleSelectClearableUserPickerFields: S.optional(__S(15503, __c484, 15)),
+          singleSelectFields: S.optional(__S(15505, __c484, 17)),
+          singleVersionPickerFields: S.optional(__S(15507, __c484, 19)),
+          status: S.optional(__S(15508, __c484, 20)),
+          timeTrackingField: S.optional(__S(15509, __c484, 21)),
+          urlFields: S.optional(__S(15511, __c484, 23)),
         }),
       ).annotate({ identifier: "JiraIssueFields" });
-    case 26:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          editedFieldsInput: __S(15513, __c484, 25),
+          editedFieldsInput: __S(15512, __c484, 24),
           selectedActions: __S(0, __c0, 0),
           selectedIssueIdsOrKeys: __S(0, __c0, 0),
           sendBulkNotification: S.optional(S.NullOr(S.Boolean)),

@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** * `llm_judge` - LLM as a judge * `hog` - Hog * `sentiment` - Sentiment analysis */
 export type EvaluationTypeEnum = "llm_judge" | "hog" | "sentiment";
@@ -890,6 +896,8 @@ export interface EvaluationResultTrend {
   values: EvaluationResultTrendValuesList;
   /** Graded runs per bucket. */
   volume: EvaluationResultTrendVolumeList;
+  /** The value the change was computed against, on the trend's scale, null whenever `change` is null. */
+  previous: number | null;
 }
 export type ResultChangeUnitEnum = "pp" | "points";
 export interface ResultChange {
@@ -1902,6 +1910,7 @@ function __c8(j: number): any {
         S.Struct({
           values: __S(129, __c8, 1),
           volume: __S(130, __c8, 2),
+          previous: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "EvaluationResultTrend" });
     case 4:

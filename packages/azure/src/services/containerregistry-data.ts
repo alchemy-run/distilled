@@ -44,7 +44,13 @@ export class ContainerRegistryBlobNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/errors/0/code": "BLOB_UNKNOWN" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Container Registry: the operation is denied (e.g. a locked artifact). Code `DENIED`. */
 export class ContainerRegistryDenied
@@ -56,7 +62,13 @@ export class ContainerRegistryDenied
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/errors/0/code": "DENIED" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Container Registry: an upload whose content does not match its digest, or a malformed digest. Codes `DIGEST_INVALID`, `BLOB_UPLOAD_INVALID`. / */
 export class ContainerRegistryDigestInvalid
@@ -74,7 +86,13 @@ export class ContainerRegistryDigestInvalid
       { body: { "/errors/0/code": "DIGEST_INVALID" } },
       { body: { "/errors/0/code": "BLOB_UPLOAD_INVALID" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Container Registry: a manifest that does not parse, or names a blob the repository lacks. Codes `MANIFEST_INVALID`, `MANIFEST_BLOB_UNKNOWN`. / */
 export class ContainerRegistryManifestInvalid
@@ -92,7 +110,13 @@ export class ContainerRegistryManifestInvalid
       { body: { "/errors/0/code": "MANIFEST_INVALID" } },
       { body: { "/errors/0/code": "MANIFEST_BLOB_UNKNOWN" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Container Registry: the manifest (or the tag it is addressed by) does not exist. Codes `MANIFEST_UNKNOWN`, `TAG_UNKNOWN`. / */
 export class ContainerRegistryManifestNotFound
@@ -110,7 +134,13 @@ export class ContainerRegistryManifestNotFound
       { body: { "/errors/0/code": "MANIFEST_UNKNOWN" } },
       { body: { "/errors/0/code": "TAG_UNKNOWN" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Container Registry: the repository does not exist. Code `NAME_UNKNOWN`. */
 export class ContainerRegistryRepositoryNotFound
@@ -125,7 +155,13 @@ export class ContainerRegistryRepositoryNotFound
       },
     ).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/errors/0/code": "NAME_UNKNOWN" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Container Registry: the registry token does not grant the operation (the identity has no role on the registry yet, or the role is still propagating). Code `UNAUTHORIZED`. / */
 export class ContainerRegistryUnauthorized
@@ -137,7 +173,13 @@ export class ContainerRegistryUnauthorized
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/errors/0/code": "UNAUTHORIZED" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Container Registry: the upload session does not exist. Code `BLOB_UPLOAD_UNKNOWN`. */
 export class ContainerRegistryUploadNotFound
@@ -152,7 +194,13 @@ export class ContainerRegistryUploadNotFound
       },
     ).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/errors/0/code": "BLOB_UPLOAD_UNKNOWN" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AuthenticationExchangeAadAccessTokenForAcrRefreshTokenRequest {
   endpoint: string;

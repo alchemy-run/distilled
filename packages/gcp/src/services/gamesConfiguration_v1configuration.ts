@@ -42,7 +42,15 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -55,7 +63,15 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +84,15 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,90 +105,101 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code?: number;
+  declare readonly message: string;
+  declare readonly status?: string;
+  declare readonly details?: readonly unknown[];
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface DeleteAchievementConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the achievement used by this method. */
   achievementId: string;
 }
 export interface DeleteAchievementConfigurationsResponse {}
 export interface DeleteLeaderboardConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the leaderboard. */
   leaderboardId: string;
 }
 export interface DeleteLeaderboardConfigurationsResponse {}
 export interface GetAchievementConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the achievement used by this method. */
   achievementId: string;
 }
-export type AchievementConfigurationInitialStateEnum =
-  | "INITIAL_STATE_UNSPECIFIED"
-  | "HIDDEN"
-  | "REVEALED";
 /** A localized string resource. */
 export interface LocalizedString {
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#localizedString`. */
+  kind?: string | undefined;
   /** The locale string. */
   locale?: string | undefined;
   /** The string value. */
   value?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#localizedString`. */
-  kind?: string | undefined;
 }
 export type LocalizedStringList = Array<LocalizedString>;
 /** A localized string bundle resource. */
 export interface LocalizedStringBundle {
-  /** The locale strings. */
-  translations?: LocalizedStringList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#localizedStringBundle`. */
   kind?: string | undefined;
+  /** The locale strings. */
+  translations?: LocalizedStringList | undefined;
 }
 /** An achievement configuration detail. */
 export interface AchievementConfigurationDetail {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#achievementConfigurationDetail`. */
-  kind?: string | undefined;
-  /** Localized strings for the achievement description. */
-  description?: LocalizedStringBundle | undefined;
   /** The sort rank of this achievement. Writes to this field are ignored. */
   sortRank?: number | undefined;
-  /** The icon url of this achievement. Writes to this field are ignored. */
-  iconUrl?: string | undefined;
   /** Point value for the achievement. */
   pointValue?: number | undefined;
+  /** The icon url of this achievement. Writes to this field are ignored. */
+  iconUrl?: string | undefined;
+  /** Localized strings for the achievement description. */
+  description?: LocalizedStringBundle | undefined;
   /** Localized strings for the achievement name. */
   name?: LocalizedStringBundle | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#achievementConfigurationDetail`. */
+  kind?: string | undefined;
 }
 export type AchievementConfigurationAchievementTypeEnum =
   | "ACHIEVEMENT_TYPE_UNSPECIFIED"
   | "STANDARD"
   | "INCREMENTAL";
+export type AchievementConfigurationInitialStateEnum =
+  | "INITIAL_STATE_UNSPECIFIED"
+  | "HIDDEN"
+  | "REVEALED";
 /** An achievement configuration resource. */
 export interface AchievementConfiguration {
-  /** The initial state of the achievement. */
-  initialState?: AchievementConfigurationInitialStateEnum | (string & {}) | undefined;
-  /** The draft data of the achievement. */
-  draft?: AchievementConfigurationDetail | undefined;
-  /** The read-only published data of the achievement. */
-  published?: AchievementConfigurationDetail | undefined;
-  /** The type of the achievement. */
-  achievementType?: AchievementConfigurationAchievementTypeEnum | (string & {}) | undefined;
-  /** Steps to unlock. Only applicable to incremental achievements. */
-  stepsToUnlock?: number | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#achievementConfiguration`. */
-  kind?: string | undefined;
-  /** The token for this resource. */
-  token?: string | undefined;
   /** The ID of the achievement. */
   id?: string | undefined;
+  /** The read-only published data of the achievement. */
+  published?: AchievementConfigurationDetail | undefined;
+  /** The token for this resource. */
+  token?: string | undefined;
+  /** Steps to unlock. Only applicable to incremental achievements. */
+  stepsToUnlock?: number | undefined;
+  /** The type of the achievement. */
+  achievementType?: AchievementConfigurationAchievementTypeEnum | (string & {}) | undefined;
+  /** The draft data of the achievement. */
+  draft?: AchievementConfigurationDetail | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#achievementConfiguration`. */
+  kind?: string | undefined;
+  /** The initial state of the achievement. */
+  initialState?: AchievementConfigurationInitialStateEnum | (string & {}) | undefined;
 }
 export interface GetLeaderboardConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the leaderboard. */
   leaderboardId: string;
 }
-export type GamesNumberFormatConfigurationNumberFormatTypeEnum =
-  | "NUMBER_FORMAT_TYPE_UNSPECIFIED"
-  | "NUMERIC"
-  | "TIME_DURATION"
-  | "CURRENCY";
 /** A number affix resource. */
 export interface GamesNumberAffixConfiguration {
   /** When the language requires special treatment of "large" numbers (as with numbers ending 11-99 in Maltese). */
@@ -175,32 +210,37 @@ export interface GamesNumberAffixConfiguration {
   zero?: LocalizedStringBundle | undefined;
   /** When the language requires special treatment of numbers like one (as with the number 1 in English and most other languages; in Russian, any number ending in 1 but not ending in 11 is in this class). */
   one?: LocalizedStringBundle | undefined;
-  /** When the language requires special treatment of "small" numbers (as with 2, 3, and 4 in Czech; or numbers ending 2, 3, or 4 but not 12, 13, or 14 in Polish). */
-  few?: LocalizedStringBundle | undefined;
   /** When the language does not require special treatment of the given quantity (as with all numbers in Chinese, or 42 in English). */
   other?: LocalizedStringBundle | undefined;
+  /** When the language requires special treatment of "small" numbers (as with 2, 3, and 4 in Czech; or numbers ending 2, 3, or 4 but not 12, 13, or 14 in Polish). */
+  few?: LocalizedStringBundle | undefined;
 }
+export type GamesNumberFormatConfigurationNumberFormatTypeEnum =
+  | "NUMBER_FORMAT_TYPE_UNSPECIFIED"
+  | "NUMERIC"
+  | "TIME_DURATION"
+  | "CURRENCY";
 /** A number format resource. */
 export interface GamesNumberFormatConfiguration {
-  /** The formatting for the number. */
-  numberFormatType?: GamesNumberFormatConfigurationNumberFormatTypeEnum | (string & {}) | undefined;
-  /** The curreny code string. Only used for CURRENCY format type. */
-  currencyCode?: string | undefined;
   /** The number of decimal places for number. Only used for NUMERIC format type. */
   numDecimalPlaces?: number | undefined;
   /** An optional suffix for the NUMERIC format type. These strings follow the same plural rules as all Android string resources. */
   suffix?: GamesNumberAffixConfiguration | undefined;
+  /** The formatting for the number. */
+  numberFormatType?: GamesNumberFormatConfigurationNumberFormatTypeEnum | (string & {}) | undefined;
+  /** The curreny code string. Only used for CURRENCY format type. */
+  currencyCode?: string | undefined;
 }
 /** A leaderboard configuration detail. */
 export interface LeaderboardConfigurationDetail {
+  /** The sort rank of this leaderboard. Writes to this field are ignored. */
+  sortRank?: number | undefined;
   /** The score formatting for the leaderboard. */
   scoreFormat?: GamesNumberFormatConfiguration | undefined;
   /** Localized strings for the leaderboard name. */
   name?: LocalizedStringBundle | undefined;
   /** The icon url of this leaderboard. Writes to this field are ignored. */
   iconUrl?: string | undefined;
-  /** The sort rank of this leaderboard. Writes to this field are ignored. */
-  sortRank?: number | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#leaderboardConfigurationDetail`. */
   kind?: string | undefined;
 }
@@ -210,49 +250,57 @@ export type LeaderboardConfigurationScoreOrderEnum =
   | "SMALLER_IS_BETTER";
 /** An leaderboard configuration resource. */
 export interface LeaderboardConfiguration {
-  /** Minimum score that can be posted to this leaderboard. */
-  scoreMin?: string | undefined;
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#leaderboardConfiguration`. */
-  kind?: string | undefined;
-  /** The draft data of the leaderboard. */
-  draft?: LeaderboardConfigurationDetail | undefined;
   /** The read-only published data of the leaderboard. */
   published?: LeaderboardConfigurationDetail | undefined;
-  /** Maximum score that can be posted to this leaderboard. */
-  scoreMax?: string | undefined;
-  scoreOrder?: LeaderboardConfigurationScoreOrderEnum | (string & {}) | undefined;
-  /** The ID of the leaderboard. */
-  id?: string | undefined;
   /** The token for this resource. */
   token?: string | undefined;
+  /** Minimum score that can be posted to this leaderboard. */
+  scoreMin?: string | undefined;
+  /** Maximum score that can be posted to this leaderboard. */
+  scoreMax?: string | undefined;
+  /** The draft data of the leaderboard. */
+  draft?: LeaderboardConfigurationDetail | undefined;
+  /** The ID of the leaderboard. */
+  id?: string | undefined;
+  scoreOrder?: LeaderboardConfigurationScoreOrderEnum | (string & {}) | undefined;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#leaderboardConfiguration`. */
+  kind?: string | undefined;
 }
 export interface InsertAchievementConfigurationsRequest extends AchievementConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The application ID from the Google Play developer console. */
   applicationId: string;
 }
 export interface InsertLeaderboardConfigurationsRequest extends LeaderboardConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The application ID from the Google Play developer console. */
   applicationId: string;
 }
 export interface ListAchievementConfigurationsRequest {
-  /** The application ID from the Google Play developer console. */
-  applicationId: string;
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The token returned by the previous request. */
   pageToken?: string | undefined;
   /** The maximum number of resource configurations to return in the response, used for paging. For any response, the actual number of resources returned may be less than the specified `maxResults`. */
   maxResults?: number | undefined;
+  /** The application ID from the Google Play developer console. */
+  applicationId: string;
 }
 export type AchievementConfigurationList = Array<AchievementConfiguration>;
 /** A ListConfigurations response. */
 export interface AchievementConfigurationListResponse {
-  /** The pagination token for the next page of results. */
-  nextPageToken?: string | undefined;
   /** The achievement configurations. */
   items: AchievementConfigurationList;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#achievementConfigurationListResponse`. */
   kind?: string | undefined;
+  /** The pagination token for the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export interface ListLeaderboardConfigurationsRequest {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The maximum number of resource configurations to return in the response, used for paging. For any response, the actual number of resources returned may be less than the specified `maxResults`. */
   maxResults?: number | undefined;
   /** The token returned by the previous request. */
@@ -263,18 +311,22 @@ export interface ListLeaderboardConfigurationsRequest {
 export type LeaderboardConfigurationList = Array<LeaderboardConfiguration>;
 /** A ListConfigurations response. */
 export interface LeaderboardConfigurationListResponse {
-  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#leaderboardConfigurationListResponse`. */
-  kind?: string | undefined;
   /** The pagination token for the next page of results. */
   nextPageToken?: string | undefined;
   /** The leaderboard configurations. */
   items: LeaderboardConfigurationList;
+  /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#leaderboardConfigurationListResponse`. */
+  kind?: string | undefined;
 }
 export interface UpdateAchievementConfigurationsRequest extends AchievementConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the achievement used by this method. */
   achievementId: string;
 }
 export interface UpdateLeaderboardConfigurationsRequest extends LeaderboardConfiguration {
+  /** Selector specifying which fields to include in a partial response. */
+  fields?: string | undefined;
   /** The ID of the leaderboard. */
   leaderboardId: string;
 }
@@ -498,9 +550,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          applicationId: S.String.pipe(T.Label()),
+          fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
+          applicationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -514,9 +567,9 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           items: __S(1, __c0, 1),
           kind: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "AchievementConfigurationListResponse" });
   }
@@ -526,6 +579,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           applicationId: S.String.pipe(T.Label()),
@@ -542,9 +596,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           items: __S(5, __c1, 1),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaderboardConfigurationListResponse" });
   }
@@ -556,6 +610,7 @@ function __c2(j: number): any {
         S.Extend(
           __S(37, __c9, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             achievementId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -575,6 +630,7 @@ function __c3(j: number): any {
         S.Extend(
           __S(47, __c11, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             leaderboardId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -592,6 +648,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           achievementId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -616,6 +673,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           leaderboardId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -632,6 +690,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           achievementId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -648,9 +707,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.optional(S.String),
           locale: S.optional(S.String),
           value: S.optional(S.String),
-          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LocalizedString" });
     case 1:
@@ -658,8 +717,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          translations: S.optional(__S(33, __c8, 1)),
           kind: S.optional(S.String),
+          translations: S.optional(__S(33, __c8, 1)),
         }),
       ).annotate({ identifier: "LocalizedStringBundle" });
   }
@@ -669,25 +728,25 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          description: S.optional(__S(34, __c8, 2)),
           sortRank: S.optional(S.Number),
-          iconUrl: S.optional(S.String),
           pointValue: S.optional(S.Number),
+          iconUrl: S.optional(S.String),
+          description: S.optional(__S(34, __c8, 2)),
           name: S.optional(__S(34, __c8, 2)),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "AchievementConfigurationDetail" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          initialState: S.optional(S.String),
-          draft: S.optional(__S(36, __c9, 0)),
-          published: S.optional(__S(36, __c9, 0)),
-          achievementType: S.optional(S.String),
-          stepsToUnlock: S.optional(S.Number),
-          kind: S.optional(S.String),
-          token: S.optional(S.String),
           id: S.optional(S.String),
+          published: S.optional(__S(36, __c9, 0)),
+          token: S.optional(S.String),
+          stepsToUnlock: S.optional(S.Number),
+          achievementType: S.optional(S.String),
+          draft: S.optional(__S(36, __c9, 0)),
+          kind: S.optional(S.String),
+          initialState: S.optional(S.String),
         }),
       ).annotate({ identifier: "AchievementConfiguration" });
   }
@@ -697,6 +756,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
           leaderboardId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -717,40 +777,40 @@ function __c11(j: number): any {
           two: S.optional(__S(34, __c8, 2)),
           zero: S.optional(__S(34, __c8, 2)),
           one: S.optional(__S(34, __c8, 2)),
-          few: S.optional(__S(34, __c8, 2)),
           other: S.optional(__S(34, __c8, 2)),
+          few: S.optional(__S(34, __c8, 2)),
         }),
       ).annotate({ identifier: "GamesNumberAffixConfiguration" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          numberFormatType: S.optional(S.String),
-          currencyCode: S.optional(S.String),
           numDecimalPlaces: S.optional(S.Number),
           suffix: S.optional(__S(44, __c11, 0)),
+          numberFormatType: S.optional(S.String),
+          currencyCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GamesNumberFormatConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          sortRank: S.optional(S.Number),
           scoreFormat: S.optional(__S(45, __c11, 1)),
           name: S.optional(__S(34, __c8, 2)),
           iconUrl: S.optional(S.String),
-          sortRank: S.optional(S.Number),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaderboardConfigurationDetail" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scoreMin: S.optional(S.String),
-          kind: S.optional(S.String),
-          draft: S.optional(__S(46, __c11, 2)),
           published: S.optional(__S(46, __c11, 2)),
-          scoreMax: S.optional(S.String),
-          scoreOrder: S.optional(S.String),
-          id: S.optional(S.String),
           token: S.optional(S.String),
+          scoreMin: S.optional(S.String),
+          scoreMax: S.optional(S.String),
+          draft: S.optional(__S(46, __c11, 2)),
+          id: S.optional(S.String),
+          scoreOrder: S.optional(S.String),
+          kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "LeaderboardConfiguration" });
   }
@@ -762,6 +822,7 @@ function __c12(j: number): any {
         S.Extend(
           __S(37, __c9, 1),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             applicationId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -781,6 +842,7 @@ function __c13(j: number): any {
         S.Extend(
           __S(47, __c11, 3),
           S.Struct({
+            fields: S.optional(S.String.pipe(T.Query())),
             applicationId: S.String.pipe(T.Label()),
           }),
         ).pipe(

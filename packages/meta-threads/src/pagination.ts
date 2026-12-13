@@ -1,10 +1,3 @@
-import {
-  getItems,
-  getPath,
-  isTerminalToken,
-  missingPaginationConfig,
-  type PaginationStrategy,
-} from "@distilled.cloud/core/pagination";
 /**
  * Threads API cursor pagination -- hand-written, the same strategy as
  * `@distilled.cloud/meta-business`'s and `@distilled.cloud/whatsapp`'s
@@ -23,6 +16,14 @@ import {
  * `paging.cursors.after` back as `after` until `paging.next` is absent, a page
  * comes back empty, or the cursor stops moving.
  */
+
+import {
+  getItems,
+  getPath,
+  isTerminalToken,
+  missingPaginationConfig,
+  type PaginationStrategy,
+} from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

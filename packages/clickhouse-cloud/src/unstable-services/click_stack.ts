@@ -39,7 +39,12 @@ export class FeatureUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "ClickStack has not been setup" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface ClickStackCreateAppRequest {
   /** ID of the organization that owns the service. */
@@ -2407,6 +2412,8 @@ export interface ClickStackStaticListFilterInput {
   name: string;
   /** The values this filter's dropdown offers. Must be non-empty and free of duplicates. */
   options: ClickStackStaticListFilterInputOptionsList;
+  /** Adds an "All" choice to the dropdown, which selects every option. Only allowed on multi-select filters (not with maxSelections 1). With "All" selected, `$variableName` and `$__filter` use every option, and `$__conditionalAll` expands to 1=1. */
+  allowAll?: boolean | undefined;
   /** Must be false -- there is no expression to broadcast. Omit it and it is false. Allowed values: false. */
   isBroadcastEnabled?: boolean | undefined;
   /** Must be true if provided, and is true when omitted. Tiles reference the selection as `$variableName`, or with the `$__filter(<expression>, $<variableName>)` and `$__conditionalAll(<condition>, $<variableName>)` macros. The one-argument `$__filter($<variableName>)` form renders the filter's own expression, which this kind of filter does not have, so it reports that the expression must be passed explicitly. Allowed values: true. */
@@ -2553,6 +2560,8 @@ export interface ClickStackSqlQueryFilterInput {
   sourceId?: string | undefined;
   /** Query whose first column populates the dropdown. May use the time macros and other filters' variables. `$__sourceTable` and `$__filters` need a `sourceId`; `$__filters` expands to the dashboard's broadcast filter selections for that source. */
   sqlTemplate: string;
+  /** Adds an "All" choice to the dropdown, which selects every option the query returns, up to 1,000; tiles show an error above that, so add a LIMIT if the query can return more. Only allowed on multi-select filters (not with maxSelections 1). With "All" selected, `$variableName` and `$__filter` use every option, and `$__conditionalAll` expands to 1=1. */
+  allowAll?: boolean | undefined;
   /** Must be false or omitted. Allowed values: false. */
   isBroadcastEnabled?: boolean | undefined;
   /** Must be true if provided, and is true when omitted. Tiles reference the selection as `$variableName`. Allowed values: true. */
@@ -2626,7 +2635,7 @@ export interface ClickStackVariableSavedFilterValue {
   name: string;
   /** Selected values. Ignored when "all" is true. */
   values: ClickStackVariableSavedFilterValueValuesList;
-  /** Set to true to select every available value rather than a fixed list, which only SOURCE_FILTER filters offer (and only for columns their source declares with allowAll). Send an empty "values" alongside it. Allowed values: true. */
+  /** Set to true to select "All"; `values` is then ignored, so send an empty array. Only allowed for multi-select SOURCE_FILTER filters (and only for columns their source declares with allowAll) and for filters that set allowAll. Allowed values: true. */
   all?: boolean | undefined;
 }
 /** Filter type. */
@@ -2795,6 +2804,8 @@ export interface ClickStackStaticListFilter {
   name: string;
   /** The values this filter's dropdown offers. Must be non-empty and free of duplicates. */
   options: ClickStackStaticListFilterOptionsList;
+  /** Adds an "All" choice to the dropdown, which selects every option. Only allowed on multi-select filters (not with maxSelections 1). With "All" selected, `$variableName` and `$__filter` use every option, and `$__conditionalAll` expands to 1=1. */
+  allowAll?: boolean | undefined;
   /** Must be false -- there is no expression to broadcast. Omit it and it is false. Allowed values: false. */
   isBroadcastEnabled?: boolean | undefined;
   /** Must be true if provided, and is true when omitted. Tiles reference the selection as `$variableName`, or with the `$__filter(<expression>, $<variableName>)` and `$__conditionalAll(<condition>, $<variableName>)` macros. The one-argument `$__filter($<variableName>)` form renders the filter's own expression, which this kind of filter does not have, so it reports that the expression must be passed explicitly. Allowed values: true. */
@@ -2951,6 +2962,8 @@ export interface ClickStackSqlQueryFilter {
   sourceId?: string | undefined;
   /** Query whose first column populates the dropdown. May use the time macros and other filters' variables. `$__sourceTable` and `$__filters` need a `sourceId`; `$__filters` expands to the dashboard's broadcast filter selections for that source. */
   sqlTemplate: string;
+  /** Adds an "All" choice to the dropdown, which selects every option the query returns, up to 1,000; tiles show an error above that, so add a LIMIT if the query can return more. Only allowed on multi-select filters (not with maxSelections 1). With "All" selected, `$variableName` and `$__filter` use every option, and `$__conditionalAll` expands to 1=1. */
+  allowAll?: boolean | undefined;
   /** Must be false or omitted. Allowed values: false. */
   isBroadcastEnabled?: boolean | undefined;
   /** Must be true if provided, and is true when omitted. Tiles reference the selection as `$variableName`. Allowed values: true. */
@@ -3254,7 +3267,7 @@ export interface ClickStackQuerySetting {
 /** Optional ClickHouse query settings applied when querying this source. */
 export type ClickStackLogSourceQuerySettingsList = Array<ClickStackQuerySetting>;
 export interface ClickStackFilterSettingsColumn {
-  /** Column of the source's table that selected filter values are matched against. Also the key the selection is persisted under in links, saved searches, and dashboards. */
+  /** Column of the source's table, or a SQL expression over it such as `ResourceAttributes['k8s.cluster.name']`, that selected filter values are matched against. A value containing brackets, parentheses, quotes, backticks, or `::` is used as written; anything else is quoted as a column name, so wrap other expressions in parentheses. Also the key the selection is persisted under in links, saved searches, and dashboards. */
   name: string;
   /** Display label for the column */
   label: string;
@@ -4254,7 +4267,7 @@ export interface ClickStackValidateWebhookResponse {
   normalized: unknown | null;
 }
 export type ClickStackCreateAppError = ClickHouseCloudOpError;
-/** ClickStack: Create App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false. */
+/** ClickStack: Create App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Creates an app from TSX source. The code is compiled on save, and the manifest's queries are read from it; a compile error is a 400. The app is owned by the API key's user and is shared with the team unless `isShared` is false. */
 export const clickStackCreateApp: API.OperationMethod<
   ClickStackCreateAppRequest,
   ClickStackApp,
@@ -4272,7 +4285,7 @@ export const clickStackCreateApp: API.OperationMethod<
 }));
 
 export type ClickStackDeleteAppError = ClickHouseCloudOpError;
-/** ClickStack: Delete App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Deletes an app with its version history and builder chat. A running build is cancelled first. */
+/** ClickStack: Delete App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Deletes an app with its version history and builder chat. A running build is cancelled first. */
 export const clickStackDeleteApp: API.OperationMethod<
   ClickStackDeleteAppRequest,
   ClickStackDeleteAppResponse,
@@ -4290,7 +4303,7 @@ export const clickStackDeleteApp: API.OperationMethod<
 }));
 
 export type ClickStackGetAppError = ClickHouseCloudOpError;
-/** ClickStack: Get App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App. */
+/** ClickStack: Get App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Gets an app with its current code, purpose, and manifest. The response, without `id`, `versionId`, `createdAt`, `updatedAt`, `manifest`, and `canChangeIsShared`, is a valid body for Update App. */
 export const clickStackGetApp: API.OperationMethod<
   ClickStackGetAppRequest,
   ClickStackApp,
@@ -4308,7 +4321,7 @@ export const clickStackGetApp: API.OperationMethod<
 }));
 
 export type ClickStackListAppsError = ClickHouseCloudOpError;
-/** ClickStack: List Apps **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all. */
+/** ClickStack: List Apps **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all. */
 export const clickStackListApps: API.OperationMethod<
   ClickStackListAppsRequest,
   ClickStackListAppsResponse,
@@ -4362,7 +4375,7 @@ export const clickStackUnsilenceAlert: API.OperationMethod<
 }));
 
 export type ClickStackUpdateAppError = ClickHouseCloudOpError;
-/** ClickStack: Update App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Replaces an app's name, sharing, code, and purpose. `isShared` is required; an omitted purpose resets to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards. */
+/** ClickStack: Update App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Replaces an app's name, sharing, code, and purpose. `isShared` is required; an omitted purpose resets to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards. */
 export const clickStackUpdateApp: API.OperationMethod<
   ClickStackUpdateAppRequest,
   ClickStackApp,
@@ -4380,7 +4393,7 @@ export const clickStackUpdateApp: API.OperationMethod<
 }));
 
 export type ClickStackValidateAppError = ClickHouseCloudOpError;
-/** ClickStack: Validate App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Preview.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform. */
+/** ClickStack: Validate App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Checks an app body without saving it: validates the fields and compiles the code. Intended for plan-time checks in tools such as Terraform. */
 export const clickStackValidateApp: API.OperationMethod<
   ClickStackValidateAppRequest,
   ClickStackAppValidateResponse,
@@ -5106,6 +5119,7 @@ function __c5(j: number): any {
           type: S.String,
           name: S.String,
           options: __S(32, __c1, 0),
+          allowAll: S.optional(S.Boolean),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -5187,6 +5201,7 @@ function __c5(j: number): any {
           connectionId: S.String,
           sourceId: S.optional(S.String),
           sqlTemplate: S.String,
+          allowAll: S.optional(S.Boolean),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -5874,6 +5889,7 @@ function __c9(j: number): any {
           type: S.String,
           name: S.String,
           options: __S(32, __c1, 0),
+          allowAll: S.optional(S.Boolean),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
@@ -5950,6 +5966,7 @@ function __c9(j: number): any {
           connectionId: S.String,
           sourceId: S.optional(S.String),
           sqlTemplate: S.String,
+          allowAll: S.optional(S.Boolean),
           isBroadcastEnabled: S.optional(S.Boolean),
           isVariableEnabled: S.optional(S.Boolean),
           variableName: S.optional(S.String),
