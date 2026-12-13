@@ -179,6 +179,8 @@ export interface TaskLogsBatch {
   rootFunctionId: string;
   ttlDays: number;
   sandboxId: string;
+  /** Set for sessions of a persistent Sandbox */
+  sxId: string;
 }
 export type TaskLogsBatchList = Array<TaskLogsBatch>;
 export interface AppFetchLogsResponse {
@@ -1779,6 +1781,7 @@ function __c23(j: number): any {
           rootFunctionId: S.String,
           ttlDays: S.Number,
           sandboxId: S.String,
+          sxId: S.String,
         }),
       ).annotate({ identifier: "TaskLogsBatch" });
     case 4:
