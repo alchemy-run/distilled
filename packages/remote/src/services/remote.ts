@@ -87,8 +87,8 @@ export class Forbidden
           /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
           /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
           /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           /*@__PURE__*/ S.suspend(() => __S(4800, __c150, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(32, __c1, 0)),
           S.String,
         ]),
       ),
@@ -99,11 +99,11 @@ export class Forbidden
 {
   declare readonly body?:
     | ForbiddenResponse
+    | EmploymentDetailsForbiddenResponse
     | TimesheetForbiddenResponse
     | CountryFormForbiddenResponse
     | PayslipFileForbiddenResponse
     | IntegrationsScimErrorResponse
-    | EmploymentDetailsForbiddenResponse
     | string;
 }
 
@@ -142,10 +142,10 @@ export class UnprocessableEntity
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(10152, __c317, 8)),
+          /*@__PURE__*/ S.suspend(() => __S(10408, __c325, 8)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(10156, __c317, 12)),
-          /*@__PURE__*/ S.suspend(() => __S(10157, __c317, 13)),
+          /*@__PURE__*/ S.suspend(() => __S(10412, __c325, 12)),
+          /*@__PURE__*/ S.suspend(() => __S(10413, __c325, 13)),
           S.String,
         ]),
       ),
@@ -542,7 +542,7 @@ export interface CreateContractAmendmentRequest {
   json_schema_version?: CreateContractAmendmentRequestJsonSchemaVersion | undefined;
   /** The contract ID of the contract that needs to be amended. */
   amendment_contract_id: string;
-  /** Contract amendment informations. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Contract-Amendments/operation/post_show_form_contract_amendment_schema) endpoint passing the country code, `contract_amendment` and the employment ID as request body. */
+  /** Contract amendment informations. As its properties may vary depending on the country and the employment's product, you must query the [Show form schema](#tag/Contract-Amendments/operation/post_show_form_contract_amendment_schema) endpoint passing the country code, `contract_amendment` and the employment ID as request body. For a Global Payroll employment, send only the fields that change, plus `effective_date`. Fields of this form you leave out keep the employee's current values, and a field sent as `null` is cleared. An object field, such as `equity_compensation`, keeps the values inside it you leave out, at any depth. The new contract is built from this form's fields only, as in the Remote app: stored contract details the form doesn't have aren't carried over. Values the form hides after your change, such as the commission details when `has_commissions` becomes `no`, or a `reason_for_change_description` sent with a `reason_for_change` other than `other`, are dropped. A field the form doesn't have fails with 422. */
   contract_amendment: unknown;
   /** The employment ID that is related to the contract amendment request. */
   employment_id: string;
@@ -576,7 +576,7 @@ export interface RequestDetails {
   reason_for_change_description?: string | null | undefined;
   salary_decrease_details?: SalaryDecreaseDetails | null | undefined;
 }
-/** The current status of a contract amendment request. - `submitted`: The amendment has been submitted and is awaiting Remote's review. - `in_review`: Remote is reviewing the amendment for compliance and feasibility. - `done`: The amendment has been approved and applied to the contract. - `canceled`: The amendment request was canceled before completion. - `deleted`: The amendment request was deleted. */
+/** The current status of a contract amendment request. For Employer of Record employments: - `submitted`: The amendment has been submitted and is awaiting Remote's review. - `in_review`: Remote is reviewing the amendment for compliance and feasibility. - `done`: The amendment has been approved and applied to the contract. - `canceled`: The amendment request was canceled before completion. - `deleted`: The amendment request was deleted. For Global Payroll employments, Remote doesn't review the amendment: - `submitted`: The amendment is waiting for the approvals the company requires. - `done`: The amendment was created, or approved. It applies to the contract on its effective date, straight away when that date is today or in the past. */
 export type ContractAmendmentStatus = "submitted" | "in_review" | "done" | "canceled" | "deleted";
 /** A full contract amendment record, including the requested changes with their previous and current values. */
 export interface ContractAmendment {
@@ -594,7 +594,7 @@ export interface ContractAmendment {
   status: ContractAmendmentStatus;
   /** The timestamp when the amendment was submitted. */
   submitted_at: string;
-  /** A link to the support ticket associated with this amendment, if one was created. Null otherwise. */
+  /** A link to the support ticket associated with this amendment, if one was created. Null otherwise, and always null for Global Payroll employments. */
   zendesk_ticket_url: string | null;
 }
 export interface ContractAmendmentResponseData {
@@ -614,7 +614,7 @@ export interface CreateContractAmendmentsAutomatableRequest {
   json_schema_version?: CreateContractAmendmentsAutomatableRequestJsonSchemaVersion | undefined;
   /** The contract ID of the contract that needs to be amended. */
   amendment_contract_id: string;
-  /** Contract amendment informations. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Contract-Amendments/operation/post_show_form_contract_amendment_schema) endpoint passing the country code, `contract_amendment` and the employment ID as request body. */
+  /** Contract amendment informations. As its properties may vary depending on the country and the employment's product, you must query the [Show form schema](#tag/Contract-Amendments/operation/post_show_form_contract_amendment_schema) endpoint passing the country code, `contract_amendment` and the employment ID as request body. For a Global Payroll employment, send only the fields that change, plus `effective_date`. Fields of this form you leave out keep the employee's current values, and a field sent as `null` is cleared. An object field, such as `equity_compensation`, keeps the values inside it you leave out, at any depth. The new contract is built from this form's fields only, as in the Remote app: stored contract details the form doesn't have aren't carried over. Values the form hides after your change, such as the commission details when `has_commissions` becomes `no`, or a `reason_for_change_description` sent with a `reason_for_change` other than `other`, are dropped. A field the form doesn't have fails with 422. */
   contract_amendment: unknown;
   /** The employment ID that is related to the contract amendment request. */
   employment_id: string;
@@ -1468,6 +1468,8 @@ export type DirectOffboardingType =
   | "end_of_contract";
 /** A Global Payroll employment's offboarding record. */
 export interface DirectOffboarding {
+  /** The payroll cut-off date: the last day the offboarding can still be changed, while its payroll run is being prepared. A date before today means the cut-off has passed and the offboarding can't be changed any more. A change that moves the dates into another payroll run must also be before that run's cut-off. `null` when no cut-off date applies: the offboarding isn't pending payment, its payroll run is past preparation, or no payroll cut-off limits its changes. A confidential offboarding can only be changed in Remote until this date, not through the API yet. */
+  changeable_until?: string | null | undefined;
   /** The unique identifier (UUID) of the employment being offboarded. */
   employment_id: string;
   /** The unique identifier (UUID) of the offboarding. */
@@ -2278,7 +2280,42 @@ export type CreateExpensRequestCategory =
   | "home_office"
   | "phone_utilities"
   | "travel";
+/** Optional claim codes selected for this day. */
+export type CreateExpensRequestPerDiemDailyAmountsItemClaimsList = Array<string>;
+export interface CreateExpensRequestPerDiemDailyAmountsItem {
+  /** Amount for this day in the expense currency, in cents. Must not be negative. */
+  amount: number;
+  /** Optional claim codes selected for this day. */
+  claims?: CreateExpensRequestPerDiemDailyAmountsItemClaimsList | undefined;
+  /** Trip day in ISO 8601 format. Must be within `date_range`. */
+  date: string;
+}
+/** Per diem amount for each trip day, in cents. The sum of all `amount` values must equal the expense `amount`. */
+export type CreateExpensRequestPerDiemDailyAmountsList =
+  Array<CreateExpensRequestPerDiemDailyAmountsItem>;
+/** Trip start and end dates `[start_date, end_date]` in ISO 8601 format (`YYYY-MM-DD`). `start_date` must equal `expense_date`. */
+export type CreateExpensRequestPerDiemDateRangeList = Array<string>;
+/** Details of a per diem expense. Send this object when `template` is `per_diem`. The sum of `daily_amounts[].amount` must equal the expense `amount`. `expense_date` must be the trip start date. The expense `tax_amount` must be omitted or 0. It is stored as 0; a non-zero value returns a validation error. Use `GET /v1/employments/{employment_id}/per-diem-expense-cities` and `GET /v1/employments/{employment_id}/per-diem-expense-claim-types` to discover valid `city` and claim codes. */
+export interface CreateExpensRequestPerDiem {
+  /** Optional name and address of the accommodation used during the trip. */
+  accommodation_name_and_address?: string | null | undefined;
+  /** Optional city code in lowercase `<alpha3>-<city>` format (for example `fra-paris`), obtained from `GET /v1/employments/{employment_id}/per-diem-expense-cities`. Omit to use the country-wide rate. */
+  city?: string | null | undefined;
+  /** Per diem amount for each trip day, in cents. The sum of all `amount` values must equal the expense `amount`. */
+  daily_amounts: CreateExpensRequestPerDiemDailyAmountsList;
+  /** Trip start and end dates `[start_date, end_date]` in ISO 8601 format (`YYYY-MM-DD`). `start_date` must equal `expense_date`. */
+  date_range: CreateExpensRequestPerDiemDateRangeList;
+  /** Destination country code in upper-case ISO 3166-1 alpha-3 format (e.g. `FRA`). */
+  destination_country: string;
+  /** Trip end time in `HH:MM` (24-hour) format. */
+  end_time: string;
+  /** Trip start time in `HH:MM` (24-hour) format. */
+  start_time: string;
+}
+/** Receipt files (maximum 5). For per diem expenses, receipts are not stored; if sent, they are still checked for format and count like any request. */
 export type CreateExpensRequestReceiptsList = Array<Base64File>;
+/** The kind of expense to create. Defaults to `standard`. With `per_diem`, send the `per_diem` object. */
+export type CreateExpensRequestTemplate = "standard" | "per_diem";
 export interface CreateExpensRequest {
   /** The expense amount in the specified currency, in cents. */
   amount: number;
@@ -2292,7 +2329,11 @@ export interface CreateExpensRequest {
   expense_category_slug?: string | null | undefined;
   /** Date of the purchase, which must be in the past */
   expense_date: string;
+  /** Details of a per diem expense. Send this object when `template` is `per_diem`. The sum of `daily_amounts[].amount` must equal the expense `amount`. `expense_date` must be the trip start date. The expense `tax_amount` must be omitted or 0. It is stored as 0; a non-zero value returns a validation error. Use `GET /v1/employments/{employment_id}/per-diem-expense-cities` and `GET /v1/employments/{employment_id}/per-diem-expense-claim-types` to discover valid `city` and claim codes. */
+  per_diem?: CreateExpensRequestPerDiem | null | undefined;
+  /** A receipt file. For per diem expenses, receipts are not stored; if sent, they are still checked for format like any request. */
   receipt?: Base64File | undefined;
+  /** Receipt files (maximum 5). For per diem expenses, receipts are not stored; if sent, they are still checked for format and count like any request. */
   receipts?: CreateExpensRequestReceiptsList | undefined;
   /** The date and time that the expense was reviewed in ISO8601 format. If not provided, it defaults to the current datetime. */
   reviewed_at?: string | undefined;
@@ -2300,6 +2341,8 @@ export interface CreateExpensRequest {
   reviewer_id?: string | undefined;
   /** The tax portion of the expense amount, in cents. Use 0 if no tax applies. Cannot be greater than `amount`. */
   tax_amount?: number | undefined;
+  /** The kind of expense to create. Defaults to `standard`. With `per_diem`, send the `per_diem` object. */
+  template?: CreateExpensRequestTemplate | (string & {}) | undefined;
   timezone?: string | undefined;
   /** A short description of the expense (e.g., "New keyboard", "Team dinner"). */
   title: string;
@@ -2341,6 +2384,53 @@ export interface ExpenseExpenseCategory {
   /** Human-readable category name */
   title?: string | undefined;
 }
+/** City of the trip, when a city-specific rate applies. */
+export interface ExpensePerDiemCity {
+  /** City code. */
+  code?: string | null | undefined;
+  /** City name. */
+  name?: string | undefined;
+}
+/** Claim codes selected for this day. */
+export type ExpensePerDiemDailyAmountsItemClaimsList = Array<string>;
+/** Tax-free limit for this day, or `null` when no limit could be calculated. */
+export interface ExpensePerDiemDailyAmountsItemLimit {
+  /** Tax-free limit for this day, in cents. */
+  amount: number;
+  /** Currency code of the limit. */
+  currency: string;
+}
+export interface ExpensePerDiemDailyAmountsItem {
+  /** Amount for this day in the expense currency, in cents. */
+  amount: number;
+  /** Claim codes selected for this day. */
+  claims: ExpensePerDiemDailyAmountsItemClaimsList;
+  /** Trip day in ISO 8601 format. */
+  date: string;
+  /** Tax-free limit for this day, or `null` when no limit could be calculated. */
+  limit: ExpensePerDiemDailyAmountsItemLimit | null;
+}
+/** Per diem amount and tax-free limit for each trip day. */
+export type ExpensePerDiemDailyAmountsList = Array<ExpensePerDiemDailyAmountsItem>;
+/** Trip start and end dates in ISO 8601 format. An item is `null` for a draft with only one end set. */
+export type ExpensePerDiemDateRangeList = Array<string | null>;
+/** Per diem details of an expense. The `limit` on each daily amount is the tax-free amount calculated for that day in the expense currency, or `null` when no limit could be calculated. */
+export interface ExpensePerDiem {
+  /** Name and address of the accommodation used during the trip. */
+  accommodation_name_and_address: string | null;
+  /** City of the trip, when a city-specific rate applies. */
+  city: ExpensePerDiemCity | null;
+  /** Per diem amount and tax-free limit for each trip day. */
+  daily_amounts: ExpensePerDiemDailyAmountsList;
+  /** Trip start and end dates in ISO 8601 format. An item is `null` for a draft with only one end set. */
+  date_range: ExpensePerDiemDateRangeList | null;
+  /** Destination country code in ISO 3166-1 alpha-3 format. */
+  destination_country: string | null;
+  /** Trip end time in `HH:MM` format. */
+  end_time: string | null;
+  /** Trip start time in `HH:MM` format. */
+  start_time: string | null;
+}
 /** The company project the expense is tagged with. Null when it has none. */
 export interface ExpenseProject {
   /** The customer's own project code, to match in their finance system */
@@ -2369,6 +2459,8 @@ export type ExpenseStatus =
   | "approved"
   | "processing"
   | "reimbursed";
+/** The kind of expense, for example `standard` or `per_diem`. */
+export type ExpenseTemplate = "standard" | "per_diem" | "mileage" | "invoice" | "card_spend";
 /** A submitted expense record with complete data. All monetary amounts are integers in the currency's minor unit (cents). */
 export interface Expense {
   /** The expense amount in the original currency, in cents. */
@@ -2393,6 +2485,8 @@ export interface Expense {
   invoice_period?: string | null | undefined;
   /** Optional additional notes or context about the expense. */
   notes?: string | null | undefined;
+  /** Per diem details of an expense. The `limit` on each daily amount is the tax-free amount calculated for that day in the expense currency, or `null` when no limit could be calculated. */
+  per_diem: ExpensePerDiem | null;
   /** The company project the expense is tagged with. Null when it has none. */
   project?: ExpenseProject | null | undefined;
   /** The reason provided when the expense was declined. Null for non-declined expenses. */
@@ -2407,6 +2501,8 @@ export interface Expense {
   status?: ExpenseStatus | undefined;
   /** The tax portion of the expense amount in the original currency, in cents. */
   tax_amount: number;
+  /** The kind of expense, for example `standard` or `per_diem`. */
+  template: ExpenseTemplate;
   /** A short description of the expense (e.g., "New keyboard", "Team dinner"). */
   title: string;
 }
@@ -2440,6 +2536,43 @@ export type DraftExpenseCategory =
   | "travel";
 /** New hierarchical expense category (recommended) */
 export type DraftExpenseExpenseCategory = ExpenseExpenseCategory;
+/** City of the trip, when a city-specific rate applies. */
+export type DraftExpensePerDiemCity = ExpensePerDiemCity;
+/** Claim codes selected for this day. */
+export type DraftExpensePerDiemDailyAmountsItemClaimsList = Array<string>;
+/** Tax-free limit for this day, or `null` when no limit could be calculated. */
+export type DraftExpensePerDiemDailyAmountsItemLimit = ExpensePerDiemDailyAmountsItemLimit;
+export interface DraftExpensePerDiemDailyAmountsItem {
+  /** Amount for this day in the expense currency, in cents. */
+  amount: number;
+  /** Claim codes selected for this day. */
+  claims: DraftExpensePerDiemDailyAmountsItemClaimsList;
+  /** Trip day in ISO 8601 format. */
+  date: string;
+  /** Tax-free limit for this day, or `null` when no limit could be calculated. */
+  limit: ExpensePerDiemDailyAmountsItemLimit | null;
+}
+/** Per diem amount and tax-free limit for each trip day. */
+export type DraftExpensePerDiemDailyAmountsList = Array<DraftExpensePerDiemDailyAmountsItem>;
+/** Trip start and end dates in ISO 8601 format. An item is `null` for a draft with only one end set. */
+export type DraftExpensePerDiemDateRangeList = Array<string | null>;
+/** Per diem details of an expense. The `limit` on each daily amount is the tax-free amount calculated for that day in the expense currency, or `null` when no limit could be calculated. */
+export interface DraftExpensePerDiem {
+  /** Name and address of the accommodation used during the trip. */
+  accommodation_name_and_address: string | null;
+  /** City of the trip, when a city-specific rate applies. */
+  city: ExpensePerDiemCity | null;
+  /** Per diem amount and tax-free limit for each trip day. */
+  daily_amounts: DraftExpensePerDiemDailyAmountsList;
+  /** Trip start and end dates in ISO 8601 format. An item is `null` for a draft with only one end set. */
+  date_range: DraftExpensePerDiemDateRangeList | null;
+  /** Destination country code in ISO 3166-1 alpha-3 format. */
+  destination_country: string | null;
+  /** Trip end time in `HH:MM` format. */
+  end_time: string | null;
+  /** Trip start time in `HH:MM` format. */
+  start_time: string | null;
+}
 /** The company project the expense is tagged with. Null when it has none. */
 export type DraftExpenseProject = ExpenseProject;
 /** Uploaded receipt files. May be empty for drafts. Maximum 5 receipts. */
@@ -2448,6 +2581,8 @@ export type DraftExpenseReceiptsList = Array<File>;
 export type DraftExpenseReviewer = ExpenseReviewer;
 /** The draft status. - `draft`: The expense is saved as a draft by the employee and not submitted for approval. - `archived`: The draft was soft-deleted by the employee. */
 export type DraftExpenseStatus = "draft" | "archived";
+/** The kind of expense, for example `standard` or `per_diem`. */
+export type DraftExpenseTemplate = "standard" | "per_diem" | "mileage" | "invoice" | "card_spend";
 /** A draft expense that the employee has saved but not yet submitted for approval. Draft expenses may have incomplete (null) data since the employee hasn't finalized them yet. All monetary amounts are integers in the currency's minor unit (cents) when present. */
 export interface DraftExpense {
   /** The expense amount in the original currency, in cents. Null if not yet entered. */
@@ -2472,6 +2607,8 @@ export interface DraftExpense {
   invoice_period?: string | null | undefined;
   /** Optional additional notes about the expense. */
   notes?: string | null | undefined;
+  /** Per diem details of an expense. The `limit` on each daily amount is the tax-free amount calculated for that day in the expense currency, or `null` when no limit could be calculated. */
+  per_diem: DraftExpensePerDiem | null;
   /** The company project the expense is tagged with. Null when it has none. */
   project?: ExpenseProject | null | undefined;
   /** Not applicable for draft expenses. Always null. */
@@ -2486,6 +2623,8 @@ export interface DraftExpense {
   status?: DraftExpenseStatus | undefined;
   /** The tax portion in the original currency, in cents. Null if not yet entered. */
   tax_amount: number | null;
+  /** The kind of expense, for example `standard` or `per_diem`. */
+  template: DraftExpenseTemplate | null;
   /** A short description of the expense. May be null in drafts. */
   title: string | null;
 }
@@ -3670,15 +3809,15 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
+  | "remote_plan_invoice"
   | "credit_note"
   | "payroll_service_invoice"
-  | "eor_reserve_credit_note"
-  | "peo_payroll_invoice"
-  | "eor_reserve_invoice"
   | "contractor_management_invoice"
+  | "cor_service_invoice"
+  | "eor_reserve_invoice"
+  | "eor_reserve_credit_note"
   | "peo_service_invoice"
-  | "remote_plan_invoice"
-  | "cor_service_invoice";
+  | "peo_payroll_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
   document_type: WebhookTriggerBillingParamsDocumentType | (string & {});
@@ -4549,21 +4688,21 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
+  | "reconciliation_invoice"
+  | "reconciliation_credit_note"
+  | "remote_plan_invoice"
+  | "prefunding_invoice"
   | "credit_note"
   | "payroll_service_invoice"
-  | "supplemental_service_invoice"
-  | "reconciliation_credit_note"
-  | "reconciliation_invoice"
-  | "eor_reserve_credit_note"
-  | "prefunding_invoice"
-  | "peo_payroll_invoice"
-  | "eor_reserve_invoice"
   | "contractor_management_invoice"
   | "prefunding_credit_note"
-  | "peo_service_invoice"
-  | "remote_plan_invoice"
+  | "cor_service_invoice"
+  | "supplemental_service_invoice"
+  | "eor_reserve_invoice"
+  | "eor_reserve_credit_note"
   | "supplemental_service_credit_note"
-  | "cor_service_invoice";
+  | "peo_service_invoice"
+  | "peo_payroll_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4575,21 +4714,21 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
+  | "reconciliation_invoice"
+  | "reconciliation_credit_note"
+  | "remote_plan_invoice"
+  | "prefunding_invoice"
   | "credit_note"
   | "payroll_service_invoice"
-  | "supplemental_service_invoice"
-  | "reconciliation_credit_note"
-  | "reconciliation_invoice"
-  | "eor_reserve_credit_note"
-  | "prefunding_invoice"
-  | "peo_payroll_invoice"
-  | "eor_reserve_invoice"
   | "contractor_management_invoice"
   | "prefunding_credit_note"
-  | "peo_service_invoice"
-  | "remote_plan_invoice"
+  | "cor_service_invoice"
+  | "supplemental_service_invoice"
+  | "eor_reserve_invoice"
+  | "eor_reserve_credit_note"
   | "supplemental_service_credit_note"
-  | "cor_service_invoice";
+  | "peo_service_invoice"
+  | "peo_payroll_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;
@@ -4623,6 +4762,8 @@ export interface GetBulkEmploymentJobRequest {
 /** The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI. */
 export type BulkEmploymentImportJobColumnMappingAutoMappedColumnsList = Array<string>;
 export interface BulkEmploymentImportJobColumnMappingSourceColumnsItem {
+  /** Multi-file import jobs only: the position of the file the column is in. `index` is then the column's index in that file. */
+  file_position?: number | undefined;
   /** The index of the data column in the file */
   index: number;
   /** The name of the data column */
@@ -4630,7 +4771,7 @@ export interface BulkEmploymentImportJobColumnMappingSourceColumnsItem {
   /** A sample data value from the data column */
   sample_data?: string | null | undefined;
 }
-/** The data columns to map to */
+/** The data columns to map to. In a multi-file import job, the columns of all its files. */
 export type BulkEmploymentImportJobColumnMappingSourceColumnsList =
   Array<BulkEmploymentImportJobColumnMappingSourceColumnsItem>;
 /** The names of file columns last mapped to fields this import doesn't have. Unless mapped again, they are not imported. */
@@ -4644,9 +4785,9 @@ export type BulkEmploymentImportJobColumnMappingUnmappedColumnsList =
 export interface BulkEmploymentImportJobColumnMapping {
   /** The column names that have been automatically mapped by Tiger (rawr!) and maybe also by AI. */
   auto_mapped_columns?: BulkEmploymentImportJobColumnMappingAutoMappedColumnsList | undefined;
-  /** The map of schema fields paths to data columns */
+  /** The map of schema fields paths to data columns. In a multi-file import job each data column also has `file_position`, and a header that is in several files is mapped once: that column stands for the header in every file. A header that one file has more than once is not shared with the other files: each of its columns is mapped by itself and stands for no column of another file. */
   mapping: unknown;
-  /** The data columns to map to */
+  /** The data columns to map to. In a multi-file import job, the columns of all its files. */
   source_columns: BulkEmploymentImportJobColumnMappingSourceColumnsList;
   /** The names of file columns last mapped to fields this import doesn't have. Unless mapped again, they are not imported. */
   unavailable_columns?: BulkEmploymentImportJobColumnMappingUnavailableColumnsList | undefined;
@@ -4746,17 +4887,17 @@ export interface AccountsAccount {
 export type AccountsAssignedRolesItemDataScope =
   | "all"
   | "employment_entities"
-  | "employment_countries"
-  | "onboarding_reports"
-  | "direct_reports"
-  | "direct_and_indirect_reports"
-  | "assigned_billing_legal_entities"
-  | "employment_departments"
-  | "employment_company_structure_nodes"
-  | "secondary_reports"
   | "external"
   | "internal"
-  | "rps";
+  | "rps"
+  | "secondary_reports"
+  | "direct_reports"
+  | "direct_and_indirect_reports"
+  | "employment_countries"
+  | "employment_departments"
+  | "employment_company_structure_nodes"
+  | "onboarding_reports"
+  | "assigned_billing_legal_entities";
 export type AccountsAssignedRolesItemType = "default" | "custom" | "template" | "owner";
 export interface AccountsAssignedRolesItem {
   data_scope?: AccountsAssignedRolesItemDataScope | undefined;
@@ -5032,6 +5173,15 @@ export type ImportJobRowErrorsValueCase0List = Array<string>;
 export type ImportJobRowErrorsValue = ImportJobRowErrorsValueCase0List | unknown;
 /** Fields with their error messages */
 export type ImportJobRowErrorsMap = { [key: string]: ImportJobRowErrorsValue | undefined };
+/** An array of note messages for the given field */
+export type ImportJobRowMetadataClientNameCheckNotesValueCase0List = Array<string>;
+export type ImportJobRowMetadataClientNameCheckNotesValue =
+  | ImportJobRowMetadataClientNameCheckNotesValueCase0List
+  | unknown;
+/** EOR bulk invites only: non-blocking notes on a role description that wasn't checked yet, nested by field path exactly like `errors` */
+export type ImportJobRowMetadataClientNameCheckNotesMap = {
+  [key: string]: ImportJobRowMetadataClientNameCheckNotesValue | undefined;
+};
 /** Bulk Global Payroll invitations only: what the row's employee was sent. `already_onboarded` means they were already on the platform, so nothing was due. */
 export type ImportJobRowMetadataInviteOutcome =
   | "invited"
@@ -5059,20 +5209,36 @@ export interface ImportJobRowMetadataLoginEmailSignals {
   sso_enforced?: boolean | undefined;
   work?: ImportJobRowMetadataLoginEmailSignalsPersonal | undefined;
 }
-/** Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. */
+/** Indicative cost-minus-paid difference, not a guaranteed invoice balance. Null when this response does not project an estimate authorized by contractor-rate:read for the row's contractor. */
+export interface ImportJobRowMetadataPaidReserveExceededEstimate {
+  /** Amount in hundredths of the currency unit: 200000 represents 2000.00 regardless of the currency's native precision. */
+  amount: number;
+  /** Currency used by the paid-reserve check. */
+  currency_code: string;
+}
+/** Bulk Contractor of Record SOW rows whose only error is the paid-reserve limit. */
+export interface ImportJobRowMetadataPaidReserveExceeded {
+  /** Indicative cost-minus-paid difference, not a guaranteed invoice balance. Null when this response does not project an estimate authorized by contractor-rate:read for the row's contractor. */
+  estimate: ImportJobRowMetadataPaidReserveExceededEstimate | null;
+}
+/** Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. For EOR bulk invites, a row whose role description is checked for the customer's name only when the employees are added may carry `client_name_check_notes`, nested the same way. */
 export interface ImportJobRowMetadata {
+  /** EOR bulk invites only: non-blocking notes on a role description that wasn't checked yet, nested by field path exactly like `errors` */
+  client_name_check_notes?: ImportJobRowMetadataClientNameCheckNotesMap | undefined;
   /** Bulk Global Payroll invitations only: what the row's employee was sent. `already_onboarded` means they were already on the platform, so nothing was due. */
   invite_outcome?: ImportJobRowMetadataInviteOutcome | undefined;
   /** Non-blocking advisory notes for a row that still passed validation, nested by field path exactly like `errors` */
   job_title_eligibility_notes?: ImportJobRowMetadataJobTitleEligibilityNotesMap | undefined;
   /** Per-row review-step signals for login email selection, present only when the feature is enabled. `sso_enforced` reflects whether SSO login is enforced for the row's category. `personal` and `work` report, for each provided email, whether it is already registered on another account. */
   login_email_signals?: ImportJobRowMetadataLoginEmailSignals | undefined;
+  /** Bulk Contractor of Record SOW rows whose only error is the paid-reserve limit. */
+  paid_reserve_exceeded?: ImportJobRowMetadataPaidReserveExceeded | undefined;
 }
 export type ImportJobRowRowErrorDetailsAmbiguousItemCreatedByRolesItemUserType =
+  | "contractor"
+  | "admin"
   | "employer"
   | "employee"
-  | "admin"
-  | "contractor"
   | "freelancer";
 export interface ImportJobRowRowErrorDetailsAmbiguousItemCreatedByRolesItem {
   user_type: ImportJobRowRowErrorDetailsAmbiguousItemCreatedByRolesItemUserType;
@@ -5122,7 +5288,7 @@ export interface ImportJobRow {
   data: ImportDataRow;
   /** Fields with their error messages */
   errors: ImportJobRowErrorsMap;
-  /** Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. */
+  /** Row metadata. For login-email-selection-enabled imports (e.g. EOR bulk invite), each reviewed row carries a `login_email_signals` object with the per-row login-email review signals. For bulk Global Payroll invitations, a sent row carries `invite_outcome`. For job-title-eligibility-checked imports, a row that still passed validation may carry a `job_title_eligibility_notes` object with non-blocking advisory notes, nested by field path exactly like `errors`. For EOR bulk invites, a row whose role description is checked for the customer's name only when the employees are added may carry `client_name_check_notes`, nested the same way. */
   metadata?: ImportJobRowMetadata | undefined;
   row_error_details?: ImportJobRowRowErrorDetails | undefined;
   row_errors?: unknown | undefined;
@@ -5705,7 +5871,7 @@ export interface GetContractAmendmentsSchemaRequest {
   /** Version of the form schema */
   json_schema_version?: GetContractAmendmentsSchemaRequestJsonSchemaVersion | undefined;
 }
-/** Object with required and optional fields, its descriptions and suggested presentation. The fields depend on the employment's product: Global Payroll employments get the Global Payroll contract details fields plus `job_title`, `effective_date`, `reason_for_change` and `reason_for_change_description`, unless the country's form already defines them. */
+/** Object with required and optional fields, its descriptions and suggested presentation. The fields depend on the employment's product: Global Payroll employments get the Global Payroll contract details fields plus `job_title`, `effective_date`, `reason_for_change` and `reason_for_change_description`, unless the country's form already defines them. The form can warn about the hourly rate. When the employment has a minimum hourly wage that does not block saving (for example a collective agreement's, or any minimum on Global Payroll), the schema's `allOf` carries one `if`/`then` entry per warning. Each sets `x-jsf-presentation.statement` on `hourly_gross_salary`, with `inputType` `statement`, `severity` `warning` and a `description` to show under the field while the rate is in the range its `if` describes. A warning never rejects the request. */
 export interface ContractAmendmentFormResponse {
   data?: unknown | undefined;
 }
@@ -6273,12 +6439,16 @@ export interface GetCountryRequest {
   country_code: string;
   /** Name of the desired form */
   form: string;
-  /** Required for `contract_amendment`, `global_payroll_contract_details` and `global_payroll_state_taxes` forms. Optional for `contract_details` and `administrative_details`, where it tailors the schema to that employment, and for `engagement_agreement_details`, where the schema is returned only if that employment's contract takes engagement agreement details. */
+  /** Required for `contract_amendment`, `global_payroll_contract_details`, `global_payroll_offboarding_final_payment_details` and `global_payroll_state_taxes` forms. Optional for `contract_details`, `administrative_details` and `global_payroll_administrative_details`, where it tailors the schema to that employment, and for `engagement_agreement_details`, where the schema is returned only if that employment's contract takes engagement agreement details. Both administrative-details forms require people-employment and people-sensitive-details read on the same active role whose data scope covers the employment to return saved details. */
   employment_id?: string | undefined;
   /** Two-letter US state code. Required for `global_payroll_state_taxes` (e.g. `NY`). */
   jurisdiction?: string | undefined;
-  /** Required for `global_payroll_offboarding_country_details`. One of `resignation`, `termination` or `mutual_agreement`. */
+  /** Required for `global_payroll_offboarding_country_details`, one of `resignation`, `termination` or `mutual_agreement`, and for `global_payroll_offboarding_final_payment_details`, which also takes `retirement` and `end_of_contract`. */
   offboarding_type?: string | undefined;
+  /** Required for `global_payroll_offboarding_final_payment_details`. The employee's last working day, in `YYYY-MM-DD` format. */
+  last_working_day?: string | undefined;
+  /** Required for `global_payroll_offboarding_final_payment_details`. The employee's termination date, the last day of their employment, in `YYYY-MM-DD` format. */
+  termination_date?: string | undefined;
   /** FOR TESTING PURPOSES ONLY: Include scheduled benefit groups. */
   only_for_testing_include_scheduled_benefit_groups?: boolean | undefined;
   /** Skips the dynamic benefits part of the schema if set. To be used when benefits are set via its own API. */
@@ -6286,7 +6456,7 @@ export interface GetCountryRequest {
   /** Version of the form schema */
   json_schema_version?: GetCountryRequestJsonSchemaVersion | undefined;
 }
-/** Object with required and optional fields, its descriptions and suggested presentation */
+/** Object with required and optional fields, its descriptions and suggested presentation. The `contract_details` form asked with an `employment_id` can warn about the hourly rate. When the employment has a minimum hourly wage that does not block saving (for example a collective agreement's), the schema's `allOf` carries one `if`/`then` entry per warning. Each sets `x-jsf-presentation.statement` on `hourly_gross_salary`, with `inputType` `statement`, `severity` `warning` and a `description` to show under the field while the rate is in the range its `if` describes. A warning never rejects the request. A rate below a minimum that does block is still rejected when the contract details are saved. */
 export interface CountryFormResponse {
   data?: unknown | undefined;
 }
@@ -6452,13 +6622,14 @@ export interface GetEmployeeAddressRequest {
     | GetEmployeeAddressRequestAddressDetailsJsonSchemaVersion
     | undefined;
 }
+/** The employee's bank accounts that are currently on file. A deleted bank account is not listed. */
 export type EmploymentDetailsOnlyResponseDataEmploymentBankAccountDetailsList = Array<unknown>;
 /** Origin of the employment contract. Returned by the basic information endpoint. */
 export type EmploymentDetailsOnlyResponseDataEmploymentContractOrigin =
   | "remote_contract"
   | "custom_remote_contract"
   | "provided_by_customer";
-/** The current status of the employment record. - `active`: The employee is fully onboarded and actively working. - `created`: The employment has been created but onboarding has not started. - `pre_hire`: A pre-hire employment record, created before formal onboarding begins. - `created_awaiting_reserve`: The employment is created but waiting for a risk reserve deposit to be paid. - `created_reserve_paid`: The risk reserve has been paid and the employment can proceed with onboarding. - `initiated`: Onboarding has been started by the employer. - `invited`: The employee has been invited to complete their self-enrollment on Remote. - `pending`: The employment is pending review or further action before it can become active. - `review`: The employment is under review by Remote (e.g., contract or compliance review). - `job_title_review`: The job title is pending verification by Remote; once approved, the employment returns to `created`. - `pending_post_self_enrollment_actions`: Self-enrollment is complete, but some actions are still missing before the employment can be activated. - `archived`: The employment has been terminated or offboarded. - `deleted`: The employment record has been deleted. */
+/** The current status of the employment record. - `active`: The employee is fully onboarded and actively working. - `created`: The employment has been created but onboarding has not started. - `pre_hire`: A pre-hire employment record, created before formal onboarding begins. - `created_awaiting_reserve`: The employment is created but waiting for a risk reserve deposit to be paid. - `created_reserve_paid`: The risk reserve has been paid and the employment can proceed with onboarding. - `initiated`: Onboarding has been started by the employer. - `invited`: The employee has been invited to complete their self-enrollment on Remote. - `pending`: The employment is pending review or further action before it can become active. - `review`: The employment is under review by Remote (e.g., contract or compliance review). - `job_title_review`: The job title is pending verification by Remote; once approved, the employment returns to `created`. - `eligibility_check`: The hire is completing a right to work check before the employer can invite them. - `pending_post_self_enrollment_actions`: Self-enrollment is complete, but some actions are still missing before the employment can be activated. - `archived`: The employment has been terminated or offboarded. - `deleted`: The employment record has been deleted. */
 export type EmploymentStatus =
   | "active"
   | "created"
@@ -6470,6 +6641,7 @@ export type EmploymentStatus =
   | "pre_hire"
   | "review"
   | "job_title_review"
+  | "eligibility_check"
   | "pending_post_self_enrollment_actions"
   | "archived"
   | "deleted";
@@ -6493,12 +6665,13 @@ export interface EmploymentDetailsOnlyResponseDataEmployment {
   address_details?: unknown | null | undefined;
   /** Administrative information. Its properties may vary depending on the country. */
   administrative_details?: unknown | undefined;
+  /** The employee's bank accounts that are currently on file. A deleted bank account is not listed. */
   bank_account_details?:
     | EmploymentDetailsOnlyResponseDataEmploymentBankAccountDetailsList
     | undefined;
   /** Basic information. Its properties may vary depending on the country. When present, `login_email` indicates which address the employee logs in with: `"personal"` or `"work"`. */
   basic_information?: unknown | undefined;
-  /** Billing address information. Its properties may vary depending on the country. */
+  /** The billing address on the employee's bank account. Its properties may vary depending on the country. */
   billing_address_details?: unknown | undefined;
   /** Contract details information. Its properties may vary depending on the country. */
   contract_details?: unknown | undefined;
@@ -7282,6 +7455,7 @@ export interface NullableCountry {
   /** The list of JSON schema form names available for this country (e.g., "address_details", "contract_details", "global_payroll_contract_details"). Use these with the Show form schema endpoint to get country-specific field requirements. */
   supported_json_schemas?: NullableCountrySupportedJsonSchemasList | undefined;
 }
+/** The employee's bank accounts that are currently on file. A deleted bank account is not listed. */
 export type EmploymentShowResponseDataEmploymentBankAccountDetailsList = Array<unknown>;
 /** Documents associated with this employment (e.g., contracts, tax forms, identity documents). */
 export type EmploymentShowResponseDataEmploymentFilesList = Array<File>;
@@ -7377,6 +7551,7 @@ export interface EmploymentShowResponseDataEmployment {
   country: NullableCountry | null;
   user_status?: UserStatus | undefined;
   seniority_date?: string | undefined;
+  /** The employee's bank accounts that are currently on file. A deleted bank account is not listed. */
   bank_account_details: EmploymentShowResponseDataEmploymentBankAccountDetailsList;
   /** Documents associated with this employment (e.g., contracts, tax forms, identity documents). */
   files: EmploymentShowResponseDataEmploymentFilesList;
@@ -7386,7 +7561,7 @@ export interface EmploymentShowResponseDataEmployment {
   active_contract_id?: string | undefined;
   /** The unique identifier (UUID) of the legal entity that engaged this employment. */
   engaged_by_legal_entity_id?: string | null | undefined;
-  /** Billing address information. Its properties may vary depending on the country. */
+  /** The billing address on the employee's bank account. Its properties may vary depending on the country. */
   billing_address_details: unknown;
   onboarding_tasks: OnboardingTasks;
   /** Contract information. Its properties may vary depending on the country. */
@@ -7945,6 +8120,7 @@ export type EmploymentFileType =
   | "contractor_invoice"
   | "direct_offboarding"
   | "document_scan"
+  | "dpae_document"
   | "expense"
   | "external_contract"
   | "generic_employment_document"
@@ -8155,7 +8331,7 @@ export interface GetEmploymentsRequest {
   email?: string | undefined;
   /** Filters the results by the employee's name. Each whitespace-separated word is matched partially, ignoring casing and accents, so `grace hop` matches "Gráce Brewster Murray Hopper". */
   name?: string | undefined;
-  /** Filters the results by employments whose status matches the value. Supports multiple values separated by commas. Also supports the value `incomplete` to get all employments that are not onboarded yet. Allowed values: `active`, `created`, `created_awaiting_reserve`, `created_reserve_paid`, `initiated`, `invited`, `pending`, `pre_hire`, `review`, `job_title_review`, `pending_post_self_enrollment_actions`, `archived`, `incomplete`. Any other value returns a `422`. Offboarded employments have the status `archived`. */
+  /** Filters the results by employments whose status matches the value. Supports multiple values separated by commas. Also supports the value `incomplete` to get all employments that are not onboarded yet. Allowed values: `active`, `created`, `created_awaiting_reserve`, `created_reserve_paid`, `initiated`, `invited`, `pending`, `pre_hire`, `review`, `job_title_review`, `eligibility_check`, `pending_post_self_enrollment_actions`, `archived`, `incomplete`. Any other value returns a `422`. Offboarded employments have the status `archived`. */
   status?: string | undefined;
   /** Filters the results by employments whose employment product type matches the value */
   employment_type?: string | undefined;
@@ -8281,6 +8457,7 @@ export interface EmploymentContractorRate {
 }
 /** For the employment models `peo` and `global_payroll`, only [List employments](#operation/get_index_employment) and [Show employment](#operation/get_show_employment) operations are available. */
 export type EmploymentEmploymentModel = "global_payroll" | "peo" | "eor";
+/** The employee's bank accounts that are currently on file. A deleted bank account is not listed. */
 export type EmploymentBankAccountDetailsList = Array<unknown>;
 /** Documents associated with this employment (e.g., contracts, tax forms, identity documents). */
 export type EmploymentFilesList = Array<File>;
@@ -8356,6 +8533,7 @@ export interface Employment {
   country: NullableCountry | null;
   user_status?: UserStatus | undefined;
   seniority_date?: string | undefined;
+  /** The employee's bank accounts that are currently on file. A deleted bank account is not listed. */
   bank_account_details: EmploymentBankAccountDetailsList;
   /** Documents associated with this employment (e.g., contracts, tax forms, identity documents). */
   files: EmploymentFilesList;
@@ -8365,7 +8543,7 @@ export interface Employment {
   active_contract_id?: string | undefined;
   /** The unique identifier (UUID) of the legal entity that engaged this employment. */
   engaged_by_legal_entity_id?: string | null | undefined;
-  /** Billing address information. Its properties may vary depending on the country. */
+  /** The billing address on the employee's bank account. Its properties may vary depending on the country. */
   billing_address_details: unknown;
   onboarding_tasks: OnboardingTasks;
   /** Contract information. Its properties may vary depending on the country. */
@@ -8858,13 +9036,20 @@ export interface GetOnboardingEmploymentPreOnboardingRequirementsRequest {
 }
 /** Current status of this requirement for the given employment. */
 export type PreOnboardingRequirementStatus = "blocked" | "awaiting" | "finished" | "revised";
+/** Progress inside the requirement's own source, such as the right-to-work check; null for document and acknowledgement requirements. */
+export type PreOnboardingRequirementSubStatus =
+  | "not_started"
+  | "waiting_on_hire"
+  | "in_review"
+  | "eligible"
+  | "not_eligible";
 /** The requirement type. */
-export type PreOnboardingRequirementType = "document" | "acknowledgement";
-/** A pre-onboarding requirement (document or acknowledgement) that must be fulfilled before an employee can be onboarded. */
+export type PreOnboardingRequirementType = "document" | "acknowledgement" | "right_to_work";
+/** A pre-onboarding requirement (document, acknowledgement or right to work) that must be fulfilled before an employee can be onboarded. */
 export interface PreOnboardingRequirement {
   /** The requirement that must be fulfilled before this one becomes available (if any). */
   depends_on_requirement: PreOnboardingRequirement | null;
-  /** Human-readable description; rich HTML for acknowledgement requirements. */
+  /** Human-readable description; rich HTML for non-document requirements. */
   description: string;
   /** Whether the employment data is frozen because this requirement is finished. */
   freeze_employment_data: boolean | null;
@@ -8875,6 +9060,8 @@ export interface PreOnboardingRequirement {
   slug: string;
   /** Current status of this requirement for the given employment. */
   status: PreOnboardingRequirementStatus | null;
+  /** Progress inside the requirement's own source, such as the right-to-work check; null for document and acknowledgement requirements. */
+  sub_status: PreOnboardingRequirementSubStatus | null;
   /** Whether the requirement supports redlining (document requirements only). */
   supports_redlining: boolean | null;
   /** The requirement type. */
@@ -9389,6 +9576,8 @@ export interface FeatureFlagsResponse {
 export interface GetScimGroupRequest {
   /** Group ID (slug) */
   id: string;
+  /** Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments. Allowed values: eor, contractor, direct, global_payroll, peo. */
+  employment_type?: string | undefined;
 }
 export interface IntegrationsScimGroupMembersItem {
   /** URI of the user resource */
@@ -9428,6 +9617,8 @@ export interface GetScimGroupsRequest {
   count?: number | undefined;
   /** Filter expression for attributes (supports eq, ne, co, sw, ew, pr, lt, le, gt, ge) */
   filter?: string | undefined;
+  /** Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments. Allowed values: eor, contractor, direct, global_payroll, peo. */
+  employment_type?: string | undefined;
 }
 /** Array of group resources */
 export type IntegrationsScimGroupListResponseResourcesList = Array<IntegrationsScimGroup>;
@@ -9448,6 +9639,8 @@ export interface IntegrationsScimGroupListResponse {
 export interface GetScimUserRequest {
   /** User ID (slug) */
   id: string;
+  /** Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments. Allowed values: eor, contractor, direct, global_payroll, peo. */
+  employment_type?: string | undefined;
 }
 export interface IntegrationsScimUserEmailsItem {
   /** Whether this is the primary email */
@@ -9519,6 +9712,8 @@ export interface GetScimUsersRequest {
   count?: number | undefined;
   /** Filter expression for attributes (supports eq, ne, co, sw, ew, pr, lt, le, gt, ge) */
   filter?: string | undefined;
+  /** Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments. Allowed values: eor, contractor, direct, global_payroll, peo. */
+  employment_type?: string | undefined;
 }
 /** Array of user resources */
 export type IntegrationsScimUserListResponseResourcesList = Array<IntegrationsScimUser>;
@@ -9948,6 +10143,38 @@ export interface ContractorInvoicePayInDetailsResponseData {
 export interface ContractorInvoicePayInDetailsResponse {
   data: ContractorInvoicePayInDetailsResponseData;
 }
+export interface GetV1ScimV2GroupsByEmploymentTypeRequest {
+  /** Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments. Allowed values: eor, contractor, direct, global_payroll, peo. */
+  employment_type: string;
+  /** 1-based index of the first result */
+  startIndex?: number | undefined;
+  /** Maximum number of results per page */
+  count?: number | undefined;
+  /** Filter expression for attributes (supports eq, ne, co, sw, ew, pr, lt, le, gt, ge) */
+  filter?: string | undefined;
+}
+export interface GetV1ScimV2GroupsIdByEmploymentTypeRequest {
+  /** Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments. Allowed values: eor, contractor, direct, global_payroll, peo. */
+  employment_type: string;
+  /** Group ID (slug) */
+  id: string;
+}
+export interface GetV1ScimV2UsersByEmploymentTypeRequest {
+  /** Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments. Allowed values: eor, contractor, direct, global_payroll, peo. */
+  employment_type: string;
+  /** 1-based index of the first result */
+  startIndex?: number | undefined;
+  /** Maximum number of results per page */
+  count?: number | undefined;
+  /** Filter expression for attributes (supports eq, ne, co, sw, ew, pr, lt, le, gt, ge) */
+  filter?: string | undefined;
+}
+export interface GetV1ScimV2UsersIdByEmploymentTypeRequest {
+  /** Limits the users, and the members of each group, to one employment type (case-insensitive and trimmed). Absent or empty returns every otherwise-visible employment. Unknown values, or different normalized values in the path and query, return a `400`. Not the same values as `employment_type` on `GET /v1/employments`: here `eor` also covers full-time employments that have no product yet (still onboarding), and `direct` covers direct (HRIS) employments. Allowed values: eor, contractor, direct, global_payroll, peo. */
+  employment_type: string;
+  /** User ID (slug) */
+  id: string;
+}
 export type GetWebhookEventsRequestOrder = "asc" | "desc";
 export type GetWebhookEventsRequestSortBy = "first_triggered_at";
 export interface GetWebhookEventsRequest {
@@ -10286,6 +10513,184 @@ export interface PatchV1CustomFieldsCustomFieldIdValuesEmploymentId2Request {
   employment_id: string;
   value: PatchV1CustomFieldsCustomFieldIdValuesEmploymentId2RequestValue;
 }
+/** Whether the company regrets losing the employee. */
+export type PatchV1DirectOffboardingsIdRequestRegrettableTermination =
+  | "regrettable"
+  | "non_regrettable";
+/** The reason for the offboarding. Required for every type except `mutual_agreement`, and it must belong to the type: - `end_of_contract`: `termination_by_customer_reason_end_of_contract` - `resignation`: `resignation_reason_company_culture_or_values`, `resignation_reason_dissatisfaction_with_remote_service`, `resignation_reason_incapacity_to_perform_inherent_duties`, `resignation_reason_infrastructure_challenges`, `resignation_reason_lack_of_recognition`, `resignation_reason_leadership`, `resignation_reason_mutual_agreement`, `resignation_reason_other_job_opportunity`, `resignation_reason_personal_reasons`, `resignation_reason_position_does_not_meet_expectations`, `resignation_reason_relationship_with_coworkers`, `resignation_reason_relocation_leaving_remote`, `resignation_reason_remuneration_and_benefits`, `resignation_reason_retirement`, `resignation_reason_other`, `resignation_reason_education_return_to_school`, `resignation_reason_health_reasons`, `resignation_reason_job_dissatisfaction`, `resignation_reason_manager_dissatisfaction`, `resignation_reason_compensation_and_recognition_dissatisfaction`, `resignation_reason_company_dissatisfaction`, `termination_by_customer_reason_job_abandonment` - `retirement`: `retirement` - `termination`: `termination_by_customer_reason_background_check`, `termination_by_customer_reason_cancellation_before_start_date`, `termination_by_customer_reason_compliance_issue`, `termination_by_customer_reason_dissatisfaction_with_remote_service`, `termination_by_customer_reason_gross_misconduct`, `termination_by_customer_reason_incapacity_to_perform_inherent_duties`, `termination_by_customer_reason_job_abandonment`, `termination_by_customer_reason_mutual_agreement`, `termination_by_customer_reason_performance`, `termination_by_customer_reason_values`, `termination_by_customer_reason_workforce_reduction`, `termination_by_customer_reason_other`, `termination_by_customer_death_or_disability`, `termination_by_customer_expiry_of_leave_of_absence`, `termination_by_customer_disentanglement`, `termination_by_customer_reason_end_of_fixed_term_contract`, `termination_by_customer_reason_end_of_fixed_term_contract_compliance_issue`, `termination_by_customer_reason_end_of_fixed_term_contract_incapacity_to_perform_inherent_duties`, `termination_by_customer_reason_end_of_fixed_term_contract_local_regulations_max_term_reached`, `termination_by_customer_reason_end_of_fixed_term_contract_misconduct`, `termination_by_customer_reason_end_of_fixed_term_contract_operational_reasons`, `termination_by_customer_reason_end_of_fixed_term_contract_other`, `termination_by_customer_reason_end_of_fixed_term_contract_performance`, `termination_by_customer_reason_end_of_fixed_term_contract_redundancy`, `termination_by_customer_reason_end_of_fixed_term_contract_values`, `termination_by_customer_reason_end_of_contract` */
+export type PatchV1DirectOffboardingsIdRequestTerminationReason =
+  | "resignation_reason_company_culture_or_values"
+  | "resignation_reason_company_dissatisfaction"
+  | "resignation_reason_compensation_and_recognition_dissatisfaction"
+  | "resignation_reason_dissatisfaction_with_remote_service"
+  | "resignation_reason_education_return_to_school"
+  | "resignation_reason_health_reasons"
+  | "resignation_reason_incapacity_to_perform_inherent_duties"
+  | "resignation_reason_infrastructure_challenges"
+  | "resignation_reason_job_dissatisfaction"
+  | "resignation_reason_lack_of_recognition"
+  | "resignation_reason_leadership"
+  | "resignation_reason_manager_dissatisfaction"
+  | "resignation_reason_mutual_agreement"
+  | "resignation_reason_other"
+  | "resignation_reason_other_job_opportunity"
+  | "resignation_reason_personal_reasons"
+  | "resignation_reason_position_does_not_meet_expectations"
+  | "resignation_reason_relationship_with_coworkers"
+  | "resignation_reason_relocation_leaving_remote"
+  | "resignation_reason_remuneration_and_benefits"
+  | "resignation_reason_retirement"
+  | "retirement"
+  | "termination_by_customer_death_or_disability"
+  | "termination_by_customer_disentanglement"
+  | "termination_by_customer_expiry_of_leave_of_absence"
+  | "termination_by_customer_reason_background_check"
+  | "termination_by_customer_reason_cancellation_before_start_date"
+  | "termination_by_customer_reason_compliance_issue"
+  | "termination_by_customer_reason_dissatisfaction_with_remote_service"
+  | "termination_by_customer_reason_end_of_contract"
+  | "termination_by_customer_reason_end_of_fixed_term_contract"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_compliance_issue"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_incapacity_to_perform_inherent_duties"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_local_regulations_max_term_reached"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_misconduct"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_operational_reasons"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_other"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_performance"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_redundancy"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_values"
+  | "termination_by_customer_reason_gross_misconduct"
+  | "termination_by_customer_reason_incapacity_to_perform_inherent_duties"
+  | "termination_by_customer_reason_job_abandonment"
+  | "termination_by_customer_reason_mutual_agreement"
+  | "termination_by_customer_reason_other"
+  | "termination_by_customer_reason_performance"
+  | "termination_by_customer_reason_values"
+  | "termination_by_customer_reason_workforce_reduction";
+/** Why the employment ends. */
+export type PatchV1DirectOffboardingsIdRequestType =
+  | "termination"
+  | "resignation"
+  | "mutual_agreement"
+  | "retirement"
+  | "end_of_contract";
+export interface PatchV1DirectOffboardingsIdRequest {
+  /** Direct offboarding ID */
+  id: string;
+  /** Anything else Remote's payroll team should know. */
+  additional_notes?: string | undefined;
+  /** The employee's last working day. */
+  last_working_day: string;
+  /** The date the employee was told about the offboarding. */
+  notification_date: string;
+  /** The last day the employee is paid for. */
+  pay_through_date: string;
+  /** Whether the company regrets losing the employee. */
+  regrettable_termination?:
+    | PatchV1DirectOffboardingsIdRequestRegrettableTermination
+    | (string & {})
+    | undefined;
+  /** The date the employment ends. */
+  termination_date: string;
+  /** The reason for the offboarding. Required for every type except `mutual_agreement`, and it must belong to the type: - `end_of_contract`: `termination_by_customer_reason_end_of_contract` - `resignation`: `resignation_reason_company_culture_or_values`, `resignation_reason_dissatisfaction_with_remote_service`, `resignation_reason_incapacity_to_perform_inherent_duties`, `resignation_reason_infrastructure_challenges`, `resignation_reason_lack_of_recognition`, `resignation_reason_leadership`, `resignation_reason_mutual_agreement`, `resignation_reason_other_job_opportunity`, `resignation_reason_personal_reasons`, `resignation_reason_position_does_not_meet_expectations`, `resignation_reason_relationship_with_coworkers`, `resignation_reason_relocation_leaving_remote`, `resignation_reason_remuneration_and_benefits`, `resignation_reason_retirement`, `resignation_reason_other`, `resignation_reason_education_return_to_school`, `resignation_reason_health_reasons`, `resignation_reason_job_dissatisfaction`, `resignation_reason_manager_dissatisfaction`, `resignation_reason_compensation_and_recognition_dissatisfaction`, `resignation_reason_company_dissatisfaction`, `termination_by_customer_reason_job_abandonment` - `retirement`: `retirement` - `termination`: `termination_by_customer_reason_background_check`, `termination_by_customer_reason_cancellation_before_start_date`, `termination_by_customer_reason_compliance_issue`, `termination_by_customer_reason_dissatisfaction_with_remote_service`, `termination_by_customer_reason_gross_misconduct`, `termination_by_customer_reason_incapacity_to_perform_inherent_duties`, `termination_by_customer_reason_job_abandonment`, `termination_by_customer_reason_mutual_agreement`, `termination_by_customer_reason_performance`, `termination_by_customer_reason_values`, `termination_by_customer_reason_workforce_reduction`, `termination_by_customer_reason_other`, `termination_by_customer_death_or_disability`, `termination_by_customer_expiry_of_leave_of_absence`, `termination_by_customer_disentanglement`, `termination_by_customer_reason_end_of_fixed_term_contract`, `termination_by_customer_reason_end_of_fixed_term_contract_compliance_issue`, `termination_by_customer_reason_end_of_fixed_term_contract_incapacity_to_perform_inherent_duties`, `termination_by_customer_reason_end_of_fixed_term_contract_local_regulations_max_term_reached`, `termination_by_customer_reason_end_of_fixed_term_contract_misconduct`, `termination_by_customer_reason_end_of_fixed_term_contract_operational_reasons`, `termination_by_customer_reason_end_of_fixed_term_contract_other`, `termination_by_customer_reason_end_of_fixed_term_contract_performance`, `termination_by_customer_reason_end_of_fixed_term_contract_redundancy`, `termination_by_customer_reason_end_of_fixed_term_contract_values`, `termination_by_customer_reason_end_of_contract` */
+  termination_reason?:
+    | PatchV1DirectOffboardingsIdRequestTerminationReason
+    | (string & {})
+    | undefined;
+  /** Explains the reason. Required when `termination_reason` is one of the `..._other` reasons. */
+  termination_reason_description?: string | undefined;
+  /** Why the employment ends. */
+  type: PatchV1DirectOffboardingsIdRequestType | (string & {});
+}
+/** Whether the company regrets losing the employee. */
+export type PatchV1DirectOffboardingsId2RequestRegrettableTermination =
+  | "regrettable"
+  | "non_regrettable";
+/** The reason for the offboarding. Required for every type except `mutual_agreement`, and it must belong to the type: - `end_of_contract`: `termination_by_customer_reason_end_of_contract` - `resignation`: `resignation_reason_company_culture_or_values`, `resignation_reason_dissatisfaction_with_remote_service`, `resignation_reason_incapacity_to_perform_inherent_duties`, `resignation_reason_infrastructure_challenges`, `resignation_reason_lack_of_recognition`, `resignation_reason_leadership`, `resignation_reason_mutual_agreement`, `resignation_reason_other_job_opportunity`, `resignation_reason_personal_reasons`, `resignation_reason_position_does_not_meet_expectations`, `resignation_reason_relationship_with_coworkers`, `resignation_reason_relocation_leaving_remote`, `resignation_reason_remuneration_and_benefits`, `resignation_reason_retirement`, `resignation_reason_other`, `resignation_reason_education_return_to_school`, `resignation_reason_health_reasons`, `resignation_reason_job_dissatisfaction`, `resignation_reason_manager_dissatisfaction`, `resignation_reason_compensation_and_recognition_dissatisfaction`, `resignation_reason_company_dissatisfaction`, `termination_by_customer_reason_job_abandonment` - `retirement`: `retirement` - `termination`: `termination_by_customer_reason_background_check`, `termination_by_customer_reason_cancellation_before_start_date`, `termination_by_customer_reason_compliance_issue`, `termination_by_customer_reason_dissatisfaction_with_remote_service`, `termination_by_customer_reason_gross_misconduct`, `termination_by_customer_reason_incapacity_to_perform_inherent_duties`, `termination_by_customer_reason_job_abandonment`, `termination_by_customer_reason_mutual_agreement`, `termination_by_customer_reason_performance`, `termination_by_customer_reason_values`, `termination_by_customer_reason_workforce_reduction`, `termination_by_customer_reason_other`, `termination_by_customer_death_or_disability`, `termination_by_customer_expiry_of_leave_of_absence`, `termination_by_customer_disentanglement`, `termination_by_customer_reason_end_of_fixed_term_contract`, `termination_by_customer_reason_end_of_fixed_term_contract_compliance_issue`, `termination_by_customer_reason_end_of_fixed_term_contract_incapacity_to_perform_inherent_duties`, `termination_by_customer_reason_end_of_fixed_term_contract_local_regulations_max_term_reached`, `termination_by_customer_reason_end_of_fixed_term_contract_misconduct`, `termination_by_customer_reason_end_of_fixed_term_contract_operational_reasons`, `termination_by_customer_reason_end_of_fixed_term_contract_other`, `termination_by_customer_reason_end_of_fixed_term_contract_performance`, `termination_by_customer_reason_end_of_fixed_term_contract_redundancy`, `termination_by_customer_reason_end_of_fixed_term_contract_values`, `termination_by_customer_reason_end_of_contract` */
+export type PatchV1DirectOffboardingsId2RequestTerminationReason =
+  | "resignation_reason_company_culture_or_values"
+  | "resignation_reason_company_dissatisfaction"
+  | "resignation_reason_compensation_and_recognition_dissatisfaction"
+  | "resignation_reason_dissatisfaction_with_remote_service"
+  | "resignation_reason_education_return_to_school"
+  | "resignation_reason_health_reasons"
+  | "resignation_reason_incapacity_to_perform_inherent_duties"
+  | "resignation_reason_infrastructure_challenges"
+  | "resignation_reason_job_dissatisfaction"
+  | "resignation_reason_lack_of_recognition"
+  | "resignation_reason_leadership"
+  | "resignation_reason_manager_dissatisfaction"
+  | "resignation_reason_mutual_agreement"
+  | "resignation_reason_other"
+  | "resignation_reason_other_job_opportunity"
+  | "resignation_reason_personal_reasons"
+  | "resignation_reason_position_does_not_meet_expectations"
+  | "resignation_reason_relationship_with_coworkers"
+  | "resignation_reason_relocation_leaving_remote"
+  | "resignation_reason_remuneration_and_benefits"
+  | "resignation_reason_retirement"
+  | "retirement"
+  | "termination_by_customer_death_or_disability"
+  | "termination_by_customer_disentanglement"
+  | "termination_by_customer_expiry_of_leave_of_absence"
+  | "termination_by_customer_reason_background_check"
+  | "termination_by_customer_reason_cancellation_before_start_date"
+  | "termination_by_customer_reason_compliance_issue"
+  | "termination_by_customer_reason_dissatisfaction_with_remote_service"
+  | "termination_by_customer_reason_end_of_contract"
+  | "termination_by_customer_reason_end_of_fixed_term_contract"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_compliance_issue"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_incapacity_to_perform_inherent_duties"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_local_regulations_max_term_reached"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_misconduct"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_operational_reasons"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_other"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_performance"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_redundancy"
+  | "termination_by_customer_reason_end_of_fixed_term_contract_values"
+  | "termination_by_customer_reason_gross_misconduct"
+  | "termination_by_customer_reason_incapacity_to_perform_inherent_duties"
+  | "termination_by_customer_reason_job_abandonment"
+  | "termination_by_customer_reason_mutual_agreement"
+  | "termination_by_customer_reason_other"
+  | "termination_by_customer_reason_performance"
+  | "termination_by_customer_reason_values"
+  | "termination_by_customer_reason_workforce_reduction";
+/** Why the employment ends. */
+export type PatchV1DirectOffboardingsId2RequestType =
+  | "termination"
+  | "resignation"
+  | "mutual_agreement"
+  | "retirement"
+  | "end_of_contract";
+export interface PatchV1DirectOffboardingsId2Request {
+  /** Direct offboarding ID */
+  id: string;
+  /** Anything else Remote's payroll team should know. */
+  additional_notes?: string | undefined;
+  /** The employee's last working day. */
+  last_working_day: string;
+  /** The date the employee was told about the offboarding. */
+  notification_date: string;
+  /** The last day the employee is paid for. */
+  pay_through_date: string;
+  /** Whether the company regrets losing the employee. */
+  regrettable_termination?:
+    | PatchV1DirectOffboardingsId2RequestRegrettableTermination
+    | (string & {})
+    | undefined;
+  /** The date the employment ends. */
+  termination_date: string;
+  /** The reason for the offboarding. Required for every type except `mutual_agreement`, and it must belong to the type: - `end_of_contract`: `termination_by_customer_reason_end_of_contract` - `resignation`: `resignation_reason_company_culture_or_values`, `resignation_reason_dissatisfaction_with_remote_service`, `resignation_reason_incapacity_to_perform_inherent_duties`, `resignation_reason_infrastructure_challenges`, `resignation_reason_lack_of_recognition`, `resignation_reason_leadership`, `resignation_reason_mutual_agreement`, `resignation_reason_other_job_opportunity`, `resignation_reason_personal_reasons`, `resignation_reason_position_does_not_meet_expectations`, `resignation_reason_relationship_with_coworkers`, `resignation_reason_relocation_leaving_remote`, `resignation_reason_remuneration_and_benefits`, `resignation_reason_retirement`, `resignation_reason_other`, `resignation_reason_education_return_to_school`, `resignation_reason_health_reasons`, `resignation_reason_job_dissatisfaction`, `resignation_reason_manager_dissatisfaction`, `resignation_reason_compensation_and_recognition_dissatisfaction`, `resignation_reason_company_dissatisfaction`, `termination_by_customer_reason_job_abandonment` - `retirement`: `retirement` - `termination`: `termination_by_customer_reason_background_check`, `termination_by_customer_reason_cancellation_before_start_date`, `termination_by_customer_reason_compliance_issue`, `termination_by_customer_reason_dissatisfaction_with_remote_service`, `termination_by_customer_reason_gross_misconduct`, `termination_by_customer_reason_incapacity_to_perform_inherent_duties`, `termination_by_customer_reason_job_abandonment`, `termination_by_customer_reason_mutual_agreement`, `termination_by_customer_reason_performance`, `termination_by_customer_reason_values`, `termination_by_customer_reason_workforce_reduction`, `termination_by_customer_reason_other`, `termination_by_customer_death_or_disability`, `termination_by_customer_expiry_of_leave_of_absence`, `termination_by_customer_disentanglement`, `termination_by_customer_reason_end_of_fixed_term_contract`, `termination_by_customer_reason_end_of_fixed_term_contract_compliance_issue`, `termination_by_customer_reason_end_of_fixed_term_contract_incapacity_to_perform_inherent_duties`, `termination_by_customer_reason_end_of_fixed_term_contract_local_regulations_max_term_reached`, `termination_by_customer_reason_end_of_fixed_term_contract_misconduct`, `termination_by_customer_reason_end_of_fixed_term_contract_operational_reasons`, `termination_by_customer_reason_end_of_fixed_term_contract_other`, `termination_by_customer_reason_end_of_fixed_term_contract_performance`, `termination_by_customer_reason_end_of_fixed_term_contract_redundancy`, `termination_by_customer_reason_end_of_fixed_term_contract_values`, `termination_by_customer_reason_end_of_contract` */
+  termination_reason?:
+    | PatchV1DirectOffboardingsId2RequestTerminationReason
+    | (string & {})
+    | undefined;
+  /** Explains the reason. Required when `termination_reason` is one of the `..._other` reasons. */
+  termination_reason_description?: string | undefined;
+  /** Why the employment ends. */
+  type: PatchV1DirectOffboardingsId2RequestType | (string & {});
+}
 export type PatchV1EmployeeTimeoffIdRequestTimeoffDaysList = Array<TimeoffDaysParams>;
 export interface PatchV1EmployeeTimeoffIdRequest {
   /** Timeoff ID */
@@ -10420,7 +10825,7 @@ export interface PatchV1EmploymentsEmploymentIdRequest {
   bank_account_details?: unknown | undefined;
   /** Employment basic information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `employment_basic_information` as path parameters. */
   basic_information?: unknown | undefined;
-  /** Billing address information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `billing_address_details` as path parameters. */
+  /** The billing address on the employee's bank account. Sending this field updates the billing address on that bank account. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `billing_address_details` as path parameters. */
   billing_address_details?: unknown | undefined;
   /** The unique identifier (UUID) of the company. Optional when updating. */
   company_id?: string | undefined;
@@ -10561,7 +10966,7 @@ export interface PatchV1EmploymentsEmploymentId2Request {
   bank_account_details?: unknown | undefined;
   /** Employment basic information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `employment_basic_information` as path parameters. */
   basic_information?: unknown | undefined;
-  /** Billing address information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `billing_address_details` as path parameters. */
+  /** The billing address on the employee's bank account. Sending this field updates the billing address on that bank account. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `billing_address_details` as path parameters. */
   billing_address_details?: unknown | undefined;
   /** The unique identifier (UUID) of the company. Optional when updating. */
   company_id?: string | undefined;
@@ -10862,7 +11267,7 @@ export interface PutEmployeeBankAccountRequest {
   bank_account_details_json_schema_version?:
     | PutEmployeeBankAccountRequestBankAccountDetailsJsonSchemaVersion
     | undefined;
-  /** Bank account information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `bank_account_details` as path parameters. */
+  /** Bank account information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint passing the country code and `bank_account_details` as path parameters, or `global_payroll_bank_account_details` for a Global Payroll employee. */
   bank_account_details: unknown;
 }
 /** Use latest version */
@@ -10946,7 +11351,7 @@ export interface PutEmploymentBankAccountDetailsRequest {
   bank_account_details_json_schema_version?:
     | PutEmploymentBankAccountDetailsRequestBankAccountDetailsJsonSchemaVersion
     | undefined;
-  /** Bank account information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `bank_account_details` as path parameters. */
+  /** Bank account information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint passing the country code and `bank_account_details` as path parameters, or `global_payroll_bank_account_details` for a Global Payroll employee. */
   bank_account_details: unknown;
 }
 export interface PutEmploymentBasicInformationRequest {
@@ -10999,7 +11404,7 @@ export interface PutEmploymentBillingAddressDetailsRequest {
   billing_address_details_json_schema_version?:
     | PutEmploymentBillingAddressDetailsRequestBillingAddressDetailsJsonSchemaVersion
     | undefined;
-  /** Billing address information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `billing_address_details` as path parameters. */
+  /** The billing address on the employee's bank account. Sending this field updates the billing address on that bank account. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `billing_address_details` as path parameters. */
   billing_address_details: unknown;
 }
 /** Use latest version */
@@ -11209,7 +11614,7 @@ export interface PayItemResponse {
 }
 /** User IDs of the company admins to assign as the project's leads, replacing the current set. These are user IDs, unlike `team_member_ids`, which are employment IDs. */
 export type UpdateProjectRequestLeadIdsList = Array<string>;
-/** Employment IDs of the contractors to assign as the project's team members, replacing the current set. These are employment IDs, unlike `lead_ids`, which are user IDs. Each must be an active contractor of the project's company. */
+/** Employment IDs of the contractors to assign as the project's team members, replacing the current set. These are employment IDs, unlike `lead_ids`, which are user IDs. Each ID that is not already on the project must be an active contractor of the project's company that the authenticated user has access to through a role that can update projects. */
 export type UpdateProjectRequestTeamMemberIdsList = Array<string>;
 export interface UpdateProjectRequest {
   /** Project identifier */
@@ -11225,7 +11630,7 @@ export interface UpdateProjectRequest {
   /** Date when the project starts. */
   start_date?: string | null | undefined;
   status?: ProjectStatus | (string & {}) | undefined;
-  /** Employment IDs of the contractors to assign as the project's team members, replacing the current set. These are employment IDs, unlike `lead_ids`, which are user IDs. Each must be an active contractor of the project's company. */
+  /** Employment IDs of the contractors to assign as the project's team members, replacing the current set. These are employment IDs, unlike `lead_ids`, which are user IDs. Each ID that is not already on the project must be an active contractor of the project's company that the authenticated user has access to through a role that can update projects. */
   team_member_ids?: UpdateProjectRequestTeamMemberIdsList | undefined;
 }
 /** The setting to be enabled. */
@@ -11453,14 +11858,14 @@ export type ConflictOrResourceErrorResponse = ConflictResponse | ResourceErrorRe
 export interface ForbiddenResponse {
   message: string;
 }
+/** Returned when the token lacks the scope or the user's role lacks the permission, when the user may not manage this employee, or while Remote has frozen the employee's data. */
+export type EmploymentDetailsForbiddenResponse = ForbiddenResponse;
 /** Returned when the token's scope or the user's RBAC permissions do not allow the action. */
 export type TimesheetForbiddenResponse = ForbiddenResponse;
 /** Returned when the token lacks a required scope or role, and, for `administrative_details` with an `employment_id`, when none of the roles the token acts with holds both the `people-employment` and the `people-sensitive-details` read permissions. An employment outside the data scope of those roles answers 404. */
 export type CountryFormForbiddenResponse = ForbiddenResponse;
 /** Returned when the user the token acts for has no role that holds all the permissions this download needs, or can't open the payslip's file. A payslip outside the data scope of those roles answers 404. */
 export type PayslipFileForbiddenResponse = ForbiddenResponse;
-/** Returned when the token lacks the scope or the user's role lacks the permission, when the user may not manage this employee, or while Remote has frozen the employee's data. */
-export type EmploymentDetailsForbiddenResponse = ForbiddenResponse;
 /** Returned when the requested resource does not exist or is not accessible with the current authentication credentials. */
 export interface NotFoundResponse {
   /** A message indicating which resource was not found. */
@@ -11573,8 +11978,8 @@ export const createAuthOauth2Token: API.OperationMethod<
   CreateAuthOauth2TokenError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<CreateAuthOauth2TokenRequest>,
-  output: __S(10657, __c333, 1) as any as S.Schema<CreateAuthOauth2TokenResponse>,
+  input: __S(10912, __c341, 0) as any as S.Schema<CreateAuthOauth2TokenRequest>,
+  output: __S(10913, __c341, 1) as any as S.Schema<CreateAuthOauth2TokenResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -11595,8 +12000,8 @@ export const createBulkEmploymentJob: API.OperationMethod<
   CreateBulkEmploymentJobError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11266, __c352, 2) as any as S.Schema<CreateBulkEmploymentJobRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<CreateBulkEmploymentJobResponse>,
+  input: __S(11522, __c360, 2) as any as S.Schema<CreateBulkEmploymentJobRequest>,
+  output: __S(11552, __c361, 0) as any as S.Schema<CreateBulkEmploymentJobResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -11618,8 +12023,8 @@ export const createCompany: API.OperationMethod<
   CreateCompanyError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11840, __c370, 0) as any as S.Schema<CreateCompanyRequest>,
-  output: __S(11841, __c370, 1) as any as S.Schema<CompanyCreationResponse>,
+  input: __S(12096, __c378, 0) as any as S.Schema<CreateCompanyRequest>,
+  output: __S(12097, __c378, 1) as any as S.Schema<CompanyCreationResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -11640,8 +12045,8 @@ export const createCompanyCreateToken: API.OperationMethod<
   CreateCompanyCreateTokenError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12224, __c382, 0) as any as S.Schema<CreateCompanyCreateTokenRequest>,
-  output: __S(12225, __c382, 1) as any as S.Schema<CompanyTokenResponse>,
+  input: __S(12480, __c390, 0) as any as S.Schema<CreateCompanyCreateTokenRequest>,
+  output: __S(12481, __c390, 1) as any as S.Schema<CompanyTokenResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -11658,8 +12063,8 @@ export const createCompanyDepartment: API.OperationMethod<
   CreateCompanyDepartmentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12640, __c395, 0) as any as S.Schema<CreateCompanyDepartmentRequest>,
-  output: __S(12641, __c395, 1) as any as S.Schema<CompanyDepartmentCreatedResponse>,
+  input: __S(12896, __c403, 0) as any as S.Schema<CreateCompanyDepartmentRequest>,
+  output: __S(12897, __c403, 1) as any as S.Schema<CompanyDepartmentCreatedResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -11704,8 +12109,12 @@ export const createCompanyPricingPlan: API.OperationMethod<
   span: "CreateCompanyPricingPlan",
 }));
 
-export type CreateContractAmendmentError = NotFound | UnprocessableEntity | RemoteOpError;
-/** Create Contract Amendment Creates a Contract Amendment request. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Contract Amendments](#tag/Contract-Amendments) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+export type CreateContractAmendmentError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | RemoteOpError;
+/** Create Contract Amendment Creates a Contract Amendment request. What happens next depends on the employment's product: - **Employer of Record:** Remote reviews the request before the contract changes. - **Global Payroll:** Remote doesn't review it. The amendment follows the company's approval rules, as in the Remote app: it is `submitted` while it waits for approval and `done` once created or approved. It applies on its `effective_date`, straight away when that date is today or in the past. Send only the fields that change: the other fields of the amendment form keep their current values, and stored contract details the form doesn't have aren't carried over, as in the Remote app. The employment must be active, and `amendment_contract_id` must be its active contract. Only one pending amendment is allowed per employment. The latest Global Payroll form is always used, whatever `json_schema_version` says. The user needs the `employment-requests` create permission and the `people-contracts` create and update permissions, with access to the employee. Fields the form marks hidden, such as `gross_recurring_salary`, can't be sent: Remote works them out, as in the Remote app. The returned `id` can't be read back through this API yet, and Global Payroll amendments aren't listed: follow the change with the `employment_contract.active_contract_updated` webhook, sent when the new contract becomes active. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Contract Amendments](#tag/Contract-Amendments) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createContractAmendment: API.OperationMethod<
   CreateContractAmendmentRequest,
   ContractAmendmentResponse,
@@ -11714,7 +12123,7 @@ export const createContractAmendment: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<CreateContractAmendmentRequest>,
   output: __S(1316, __c41, 4) as any as S.Schema<ContractAmendmentResponse>,
-  errors: [NotFound, UnprocessableEntity],
+  errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
   retry: Retry.Retry,
@@ -11723,10 +12132,11 @@ export const createContractAmendment: API.OperationMethod<
 }));
 
 export type CreateContractAmendmentsAutomatableError =
+  | Forbidden
   | NotFound
   | UnprocessableEntity
   | RemoteOpError;
-/** Automatable Contract Amendment Check if a contract amendment request is automatable. If the contract amendment request is automatable, then after submission, it will instantly amend the employee's contract and send them an updated document. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Contract Amendments](#tag/Contract-Amendments) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Automatable Contract Amendment Check if a contract amendment request is automatable. If the contract amendment request is automatable, then after submission, it will instantly amend the employee's contract and send them an updated document. Global Payroll amendments are never reviewed by Remote, so the answer is always `true` once the user can amend the employment. It doesn't check the values or whether an amendment is already pending: the create endpoint does. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Contract Amendments](#tag/Contract-Amendments) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createContractAmendmentsAutomatable: API.OperationMethod<
   CreateContractAmendmentsAutomatableRequest,
   ContractAmendmentAutomatableResponse,
@@ -11735,7 +12145,7 @@ export const createContractAmendmentsAutomatable: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<CreateContractAmendmentsAutomatableRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<ContractAmendmentAutomatableResponse>,
-  errors: [NotFound, UnprocessableEntity],
+  errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
   retry: Retry.Retry,
@@ -11756,7 +12166,7 @@ export const createContractorInvoiceSchedule: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2210, __c69, 2) as any as S.Schema<CreateContractorInvoiceScheduleRequest>,
-  output: __S(10152, __c317, 8) as any as S.Schema<BulkContractorInvoiceScheduleCreateResponse>,
+  output: __S(10408, __c325, 8) as any as S.Schema<BulkContractorInvoiceScheduleCreateResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -11995,8 +12405,8 @@ export const createCostCalculatorEstimation: API.OperationMethod<
   CreateCostCalculatorEstimationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<CreateCostCalculatorEstimationRequest>,
-  output: __S(6506, __c203, 10) as any as S.Schema<CostCalculatorEstimateResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<CreateCostCalculatorEstimationRequest>,
+  output: __S(6570, __c205, 10) as any as S.Schema<CostCalculatorEstimateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12031,7 +12441,7 @@ export const createCostCalculatorEstimationPdf: API.OperationMethod<
   CreateCostCalculatorEstimationPdfError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<CreateCostCalculatorEstimationPdfRequest>,
+  input: __S(7616, __c238, 0) as any as S.Schema<CreateCostCalculatorEstimationPdfRequest>,
   output: __S(7169, __c224, 1) as any as S.Schema<CostCalculatorEstimatePDFResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -12053,8 +12463,8 @@ export const createCurrencyConverter: API.OperationMethod<
   CreateCurrencyConverterError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<CreateCurrencyConverterRequest>,
-  output: __S(7970, __c249, 2) as any as S.Schema<ConvertCurrencyResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<CreateCurrencyConverterRequest>,
+  output: __S(8034, __c251, 2) as any as S.Schema<ConvertCurrencyResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12071,8 +12481,8 @@ export const createCurrencyConverterEffective: API.OperationMethod<
   CreateCurrencyConverterEffectiveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<CreateCurrencyConverterEffectiveRequest>,
-  output: __S(7970, __c249, 2) as any as S.Schema<ConvertCurrencyResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<CreateCurrencyConverterEffectiveRequest>,
+  output: __S(8034, __c251, 2) as any as S.Schema<ConvertCurrencyResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12089,8 +12499,8 @@ export const createCurrencyConverterRaw: API.OperationMethod<
   CreateCurrencyConverterRawError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<CreateCurrencyConverterRawRequest>,
-  output: __S(7970, __c249, 2) as any as S.Schema<ConvertCurrencyResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<CreateCurrencyConverterRawRequest>,
+  output: __S(8034, __c251, 2) as any as S.Schema<ConvertCurrencyResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12107,8 +12517,8 @@ export const createCustomField: API.OperationMethod<
   CreateCustomFieldError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<CreateCustomFieldRequest>,
-  output: __S(9058, __c283, 2) as any as S.Schema<CreateEmploymentCustomFieldResponse>,
+  input: __S(9120, __c285, 0) as any as S.Schema<CreateCustomFieldRequest>,
+  output: __S(9122, __c285, 2) as any as S.Schema<CreateEmploymentCustomFieldResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12129,8 +12539,8 @@ export const createDirectOffboarding: API.OperationMethod<
   CreateDirectOffboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<CreateDirectOffboardingRequest>,
-  output: __S(9473, __c296, 1) as any as S.Schema<DirectOffboardingResponse>,
+  input: __S(9504, __c297, 0) as any as S.Schema<CreateDirectOffboardingRequest>,
+  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12147,8 +12557,8 @@ export const createDocument: API.OperationMethod<
   CreateDocumentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<CreateDocumentRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<UploadFileResponse>,
+  input: __S(9792, __c306, 0) as any as S.Schema<CreateDocumentRequest>,
+  output: __S(9825, __c307, 1) as any as S.Schema<UploadFileResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12170,8 +12580,8 @@ export const createEmployeeDocument: API.OperationMethod<
   CreateEmployeeDocumentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<CreateEmployeeDocumentRequest>,
-  output: __S(9569, __c299, 1) as any as S.Schema<UploadFileResponse>,
+  input: __S(9888, __c309, 0) as any as S.Schema<CreateEmployeeDocumentRequest>,
+  output: __S(9825, __c307, 1) as any as S.Schema<UploadFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12192,7 +12602,7 @@ export const createEmployeeExpens: API.OperationMethod<
   CreateEmployeeExpensError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<CreateEmployeeExpensRequest>,
+  input: __S(9920, __c310, 0) as any as S.Schema<CreateEmployeeExpensRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -12214,8 +12624,8 @@ export const createEmployeeTimeoff: API.OperationMethod<
   CreateEmployeeTimeoffError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<CreateEmployeeTimeoffRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<CreateEmployeeTimeoffRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12236,8 +12646,8 @@ export const createEmployeeTimeoffCancel: API.OperationMethod<
   CreateEmployeeTimeoffCancelError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<CreateEmployeeTimeoffCancelRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(10144, __c317, 0) as any as S.Schema<CreateEmployeeTimeoffCancelRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12259,8 +12669,8 @@ export const createEmployment: API.OperationMethod<
   CreateEmploymentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<CreateEmploymentRequest>,
-  output: __S(9954, __c311, 2) as any as S.Schema<EmploymentCreationResponse>,
+  input: __S(10176, __c318, 0) as any as S.Schema<CreateEmploymentRequest>,
+  output: __S(10210, __c319, 2) as any as S.Schema<EmploymentCreationResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12280,7 +12690,7 @@ export const createEmploymentContractEligibility: API.OperationMethod<
   CreateEmploymentContractEligibilityError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<CreateEmploymentContractEligibilityRequest>,
+  input: __S(10240, __c320, 0) as any as S.Schema<CreateEmploymentContractEligibilityRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -12302,8 +12712,8 @@ export const createEmploymentContractOrigin: API.OperationMethod<
   CreateEmploymentContractOriginError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<CreateEmploymentContractOriginRequest>,
-  output: __S(10017, __c313, 1) as any as S.Schema<ContractOriginResponse>,
+  input: __S(10272, __c321, 0) as any as S.Schema<CreateEmploymentContractOriginRequest>,
+  output: __S(10273, __c321, 1) as any as S.Schema<ContractOriginResponse>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12324,8 +12734,8 @@ export const createEmploymentContractorInvoicesPreview: API.OperationMethod<
   CreateEmploymentContractorInvoicesPreviewError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<CreateEmploymentContractorInvoicesPreviewRequest>,
-  output: __S(10178, __c318, 2) as any as S.Schema<ContractorInvoicePreviewResponse>,
+  input: __S(10432, __c326, 0) as any as S.Schema<CreateEmploymentContractorInvoicesPreviewRequest>,
+  output: __S(10434, __c326, 2) as any as S.Schema<ContractorInvoicePreviewResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12341,14 +12751,14 @@ export type CreateEmploymentEngagementAgreementDetailError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Upsert engagement agreement details Creates or updates the engagement agreement details for an employment. In some countries the details apply only to some contracts, depending on the contract's hiring model. For a contract they don't apply to, this returns 404 "Engagement agreement details form not found for this employment's contract." This endpoint requires country-specific data. The exact required fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that compliance requirements for each country are subject to change according to local laws. Using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) is recommended to avoid compliance issues and to have the latest version of a country's requirements. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Upsert engagement agreement details Creates or updates the engagement agreement details for an employment. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 while the employee's data is frozen. API callers have no freeze bypass. In some countries the details apply only to some contracts, depending on the contract's hiring model. For a contract they don't apply to, this returns 404 "Engagement agreement details form not found for this employment's contract." This endpoint requires country-specific data. The exact required fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that compliance requirements for each country are subject to change according to local laws. Using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) is recommended to avoid compliance issues and to have the latest version of a country's requirements. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createEmploymentEngagementAgreementDetail: API.OperationMethod<
   CreateEmploymentEngagementAgreementDetailRequest,
   SuccessResponse,
   CreateEmploymentEngagementAgreementDetailError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<CreateEmploymentEngagementAgreementDetailRequest>,
+  input: __S(10464, __c327, 0) as any as S.Schema<CreateEmploymentEngagementAgreementDetailRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -12365,7 +12775,7 @@ export type CreateEmploymentEngagementAgreementDetail2Error =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Upsert engagement agreement details Creates or updates the engagement agreement details for an employment. In some countries the details apply only to some contracts, depending on the contract's hiring model. For a contract they don't apply to, this returns 404 "Engagement agreement details form not found for this employment's contract." This endpoint requires country-specific data. The exact required fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that compliance requirements for each country are subject to change according to local laws. Using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) is recommended to avoid compliance issues and to have the latest version of a country's requirements. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Upsert engagement agreement details Creates or updates the engagement agreement details for an employment. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 while the employee's data is frozen. API callers have no freeze bypass. In some countries the details apply only to some contracts, depending on the contract's hiring model. For a contract they don't apply to, this returns 404 "Engagement agreement details form not found for this employment's contract." This endpoint requires country-specific data. The exact required fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that compliance requirements for each country are subject to change according to local laws. Using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) is recommended to avoid compliance issues and to have the latest version of a country's requirements. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createEmploymentEngagementAgreementDetail2: API.OperationMethod<
   CreateEmploymentEngagementAgreementDetailRequest2,
   SuccessResponse,
@@ -12373,8 +12783,8 @@ export const createEmploymentEngagementAgreementDetail2: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10240,
-    __c320,
+    10496,
+    __c328,
     0,
   ) as any as S.Schema<CreateEmploymentEngagementAgreementDetailRequest2>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
@@ -12399,7 +12809,7 @@ export const createEmploymentInvite: API.OperationMethod<
   CreateEmploymentInviteError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<CreateEmploymentInviteRequest>,
+  input: __S(10528, __c329, 0) as any as S.Schema<CreateEmploymentInviteRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -12422,8 +12832,8 @@ export const createEmploymentJobTitleEligibilityCheck: API.OperationMethod<
   CreateEmploymentJobTitleEligibilityCheckError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<CreateEmploymentJobTitleEligibilityCheckRequest>,
-  output: __S(10338, __c323, 2) as any as S.Schema<JobTitleEligibilityCheckResponse>,
+  input: __S(10560, __c330, 0) as any as S.Schema<CreateEmploymentJobTitleEligibilityCheckRequest>,
+  output: __S(10594, __c331, 2) as any as S.Schema<JobTitleEligibilityCheckResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12445,8 +12855,8 @@ export const createEmploymentPerDiemExpenseDailyLimit: API.OperationMethod<
   CreateEmploymentPerDiemExpenseDailyLimitError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10370, __c324, 2) as any as S.Schema<CreateEmploymentPerDiemExpenseDailyLimitRequest>,
-  output: __S(10374, __c324, 6) as any as S.Schema<PerDiemExpenseDailyLimitsResponse>,
+  input: __S(10626, __c332, 2) as any as S.Schema<CreateEmploymentPerDiemExpenseDailyLimitRequest>,
+  output: __S(10630, __c332, 6) as any as S.Schema<PerDiemExpenseDailyLimitsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12456,15 +12866,15 @@ export const createEmploymentPerDiemExpenseDailyLimit: API.OperationMethod<
 }));
 
 export type CreateExpensError = BadRequest | NotFound | UnprocessableEntity | RemoteOpError;
-/** Create expense Creates an **approved** expense ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Create expense Creates an **approved** expense. Set `template` to `per_diem` and send the `per_diem` object to create a per diem expense. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createExpens: API.OperationMethod<
   CreateExpensRequest,
   ExpenseResponse,
   CreateExpensError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10432, __c326, 0) as any as S.Schema<CreateExpensRequest>,
-  output: __S(10465, __c327, 1) as any as S.Schema<ExpenseResponse>,
+  input: __S(10691, __c334, 3) as any as S.Schema<CreateExpensRequest>,
+  output: __S(10721, __c335, 1) as any as S.Schema<ExpenseResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12481,7 +12891,7 @@ export const createIdentityVerificationDecline: API.OperationMethod<
   CreateIdentityVerificationDeclineError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<CreateIdentityVerificationDeclineRequest>,
+  input: __S(10752, __c336, 0) as any as S.Schema<CreateIdentityVerificationDeclineRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -12499,7 +12909,7 @@ export const createIdentityVerificationVerify: API.OperationMethod<
   CreateIdentityVerificationVerifyError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<CreateIdentityVerificationVerifyRequest>,
+  input: __S(10784, __c337, 0) as any as S.Schema<CreateIdentityVerificationVerifyRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -12517,8 +12927,8 @@ export const createIncentive: API.OperationMethod<
   CreateIncentiveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<CreateIncentiveRequest>,
-  output: __S(10593, __c331, 1) as any as S.Schema<IncentiveResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<CreateIncentiveRequest>,
+  output: __S(10849, __c339, 1) as any as S.Schema<IncentiveResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12539,8 +12949,8 @@ export const createIncentivesRecurring: API.OperationMethod<
   CreateIncentivesRecurringError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c334, 0) as any as S.Schema<CreateIncentivesRecurringRequest>,
-  output: __S(10690, __c334, 2) as any as S.Schema<RecurringIncentiveResponse>,
+  input: __S(10944, __c342, 0) as any as S.Schema<CreateIncentivesRecurringRequest>,
+  output: __S(10946, __c342, 2) as any as S.Schema<RecurringIncentiveResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12561,8 +12971,8 @@ export const createJobTitleScreening: API.OperationMethod<
   CreateJobTitleScreeningError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10754, __c336, 2) as any as S.Schema<CreateJobTitleScreeningRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<CreateJobTitleScreeningResponse>,
+  input: __S(11010, __c344, 2) as any as S.Schema<CreateJobTitleScreeningRequest>,
+  output: __S(11552, __c361, 0) as any as S.Schema<CreateJobTitleScreeningResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12579,8 +12989,8 @@ export const createMagicLink: API.OperationMethod<
   CreateMagicLinkError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<CreateMagicLinkRequest>,
-  output: __S(10786, __c337, 2) as any as S.Schema<MagicLinkResponse>,
+  input: __S(11040, __c345, 0) as any as S.Schema<CreateMagicLinkRequest>,
+  output: __S(11042, __c345, 2) as any as S.Schema<MagicLinkResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12589,17 +12999,22 @@ export const createMagicLink: API.OperationMethod<
   span: "CreateMagicLink",
 }));
 
-export type CreateOffboardingError = BadRequest | NotFound | UnprocessableEntity | RemoteOpError;
-/** Create Offboarding Creates an Offboarding request ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+export type CreateOffboardingError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | RemoteOpError;
+/** Create Offboarding Creates an Offboarding request Returns 403 when Remote has frozen the employee's data. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const createOffboarding: API.OperationMethod<
   CreateOffboardingRequest,
   OffboardingResponse,
   CreateOffboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10818, __c338, 2) as any as S.Schema<CreateOffboardingRequest>,
-  output: __S(10849, __c339, 1) as any as S.Schema<OffboardingResponse>,
-  errors: [BadRequest, NotFound, UnprocessableEntity],
+  input: __S(11074, __c346, 2) as any as S.Schema<CreateOffboardingRequest>,
+  output: __S(11105, __c347, 1) as any as S.Schema<OffboardingResponse>,
+  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
   retry: Retry.Retry,
@@ -12621,8 +13036,8 @@ export const createOnboardingEmploymentPreOnboardingDocumentSign: API.OperationM
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10912,
-    __c341,
+    11168,
+    __c349,
     0,
   ) as any as S.Schema<CreateOnboardingEmploymentPreOnboardingDocumentSignRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
@@ -12647,11 +13062,11 @@ export const createOnboardingEmploymentPreOnboardingRequirementAcknowledge: API.
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10944,
-    __c342,
+    11200,
+    __c350,
     0,
   ) as any as S.Schema<CreateOnboardingEmploymentPreOnboardingRequirementAcknowledgeRequest>,
-  output: __S(10946, __c342, 2) as any as S.Schema<CreatePreOnboardingAcknowledgementResponse>,
+  output: __S(11202, __c350, 2) as any as S.Schema<CreatePreOnboardingAcknowledgementResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12673,11 +13088,11 @@ export const createOnboardingEmploymentPreOnboardingRequirementDocument: API.Ope
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11008,
-    __c344,
+    11264,
+    __c352,
     0,
   ) as any as S.Schema<CreateOnboardingEmploymentPreOnboardingRequirementDocumentRequest>,
-  output: __S(11010, __c344, 2) as any as S.Schema<CreatePreOnboardingDocumentResponse>,
+  output: __S(11266, __c352, 2) as any as S.Schema<CreatePreOnboardingDocumentResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12699,8 +13114,8 @@ export const createPayItemsBulk: API.OperationMethod<
   CreatePayItemsBulkError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11042, __c345, 2) as any as S.Schema<CreatePayItemsBulkRequest>,
-  output: __S(11048, __c345, 8) as any as S.Schema<BulkCreatePayItemsResponse>,
+  input: __S(11298, __c353, 2) as any as S.Schema<CreatePayItemsBulkRequest>,
+  output: __S(11304, __c353, 8) as any as S.Schema<BulkCreatePayItemsResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12717,8 +13132,8 @@ export const createPayrollRunGlReport: API.OperationMethod<
   CreatePayrollRunGlReportError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11136, __c348, 0) as any as S.Schema<CreatePayrollRunGlReportRequest>,
-  output: __S(11170, __c349, 2) as any as S.Schema<GLReportResponse>,
+  input: __S(11392, __c356, 0) as any as S.Schema<CreatePayrollRunGlReportRequest>,
+  output: __S(11426, __c357, 2) as any as S.Schema<GLReportResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12735,8 +13150,8 @@ export const createProbationCompletionLetter: API.OperationMethod<
   CreateProbationCompletionLetterError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11200, __c350, 0) as any as S.Schema<CreateProbationCompletionLetterRequest>,
-  output: __S(11234, __c351, 2) as any as S.Schema<ProbationCompletionLetterResponse>,
+  input: __S(11456, __c358, 0) as any as S.Schema<CreateProbationCompletionLetterRequest>,
+  output: __S(11490, __c359, 2) as any as S.Schema<ProbationCompletionLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12757,8 +13172,8 @@ export const createProbationExtension: API.OperationMethod<
   CreateProbationExtensionError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11328, __c354, 0) as any as S.Schema<CreateProbationExtensionRequest>,
-  output: __S(11362, __c355, 2) as any as S.Schema<ProbationExtensionResponse>,
+  input: __S(11584, __c362, 0) as any as S.Schema<CreateProbationExtensionRequest>,
+  output: __S(11618, __c363, 2) as any as S.Schema<ProbationExtensionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12775,8 +13190,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11392, __c356, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(11457, __c358, 1) as any as S.Schema<ProjectResponse>,
+  input: __S(11648, __c364, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(11713, __c366, 1) as any as S.Schema<ProjectResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12793,7 +13208,7 @@ export const createRiskReserve: API.OperationMethod<
   CreateRiskReserveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11488, __c359, 0) as any as S.Schema<CreateRiskReserveRequest>,
+  input: __S(11744, __c367, 0) as any as S.Schema<CreateRiskReserveRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -12814,10 +13229,10 @@ export const createSandboxBenefitRenewalRequest: API.OperationMethod<
   CreateSandboxBenefitRenewalRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11520, __c360, 0) as any as S.Schema<CreateSandboxBenefitRenewalRequestRequest>,
+  input: __S(11776, __c368, 0) as any as S.Schema<CreateSandboxBenefitRenewalRequestRequest>,
   output: __S(
-    11553,
-    __c361,
+    11809,
+    __c369,
     1,
   ) as any as S.Schema<BenefitRenewalRequestsCreateBenefitRenewalRequestResponse>,
   errors: [BadRequest, UnprocessableEntity],
@@ -12841,8 +13256,8 @@ export const createSandboxCompanyBypassEligibilityCheck: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11616,
-    __c363,
+    11872,
+    __c371,
     0,
   ) as any as S.Schema<CreateSandboxCompanyBypassEligibilityCheckRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
@@ -12866,8 +13281,8 @@ export const createSandboxCompanyLegalEntity: API.OperationMethod<
   CreateSandboxCompanyLegalEntityError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11648, __c364, 0) as any as S.Schema<CreateSandboxCompanyLegalEntityRequest>,
-  output: __S(11650, __c364, 2) as any as S.Schema<CreateSandboxCompanyLegalEntityResponse>,
+  input: __S(11904, __c372, 0) as any as S.Schema<CreateSandboxCompanyLegalEntityRequest>,
+  output: __S(11906, __c372, 2) as any as S.Schema<CreateSandboxCompanyLegalEntityResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12889,8 +13304,8 @@ export const createSandboxCompanyLegalEntityActivateGlobalPayroll: API.Operation
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11680,
-    __c365,
+    11936,
+    __c373,
     0,
   ) as any as S.Schema<CreateSandboxCompanyLegalEntityActivateGlobalPayrollRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
@@ -12915,8 +13330,8 @@ export const createSandboxCompanyLegalEntitySetCreditRiskStatus: API.OperationMe
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11712,
-    __c366,
+    11968,
+    __c374,
     0,
   ) as any as S.Schema<CreateSandboxCompanyLegalEntitySetCreditRiskStatusRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
@@ -12942,8 +13357,8 @@ export const createSandboxContractorInvoicesInitiatePayment: API.OperationMethod
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11744,
-    __c367,
+    12000,
+    __c375,
     0,
   ) as any as S.Schema<CreateSandboxContractorInvoicesInitiatePaymentRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
@@ -12967,8 +13382,8 @@ export const createSandboxContractorsEmploymentRate: API.OperationMethod<
   CreateSandboxContractorsEmploymentRateError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11777, __c368, 1) as any as S.Schema<CreateSandboxContractorsEmploymentRateRequest>,
-  output: __S(11778, __c368, 2) as any as S.Schema<SandboxContractorRateResponse>,
+  input: __S(12033, __c376, 1) as any as S.Schema<CreateSandboxContractorsEmploymentRateRequest>,
+  output: __S(12034, __c376, 2) as any as S.Schema<SandboxContractorRateResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -12989,8 +13404,8 @@ export const createSandboxEmployment: API.OperationMethod<
   CreateSandboxEmploymentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11872, __c371, 0) as any as S.Schema<CreateSandboxEmploymentRequest>,
-  output: __S(9954, __c311, 2) as any as S.Schema<EmploymentCreationResponse>,
+  input: __S(12128, __c379, 0) as any as S.Schema<CreateSandboxEmploymentRequest>,
+  output: __S(10210, __c319, 2) as any as S.Schema<EmploymentCreationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13012,11 +13427,11 @@ export const createSandboxEmploymentJobTitleEligibilityCheck: API.OperationMetho
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11904,
-    __c372,
+    12160,
+    __c380,
     0,
   ) as any as S.Schema<CreateSandboxEmploymentJobTitleEligibilityCheckRequest>,
-  output: __S(10338, __c323, 2) as any as S.Schema<JobTitleEligibilityCheckResponse>,
+  output: __S(10594, __c331, 2) as any as S.Schema<JobTitleEligibilityCheckResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13038,11 +13453,11 @@ export const createSandboxEmploymentJobTitleReviewApprove: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11936,
-    __c373,
+    12192,
+    __c381,
     0,
   ) as any as S.Schema<CreateSandboxEmploymentJobTitleReviewApproveRequest>,
-  output: __S(11970, __c374, 2) as any as S.Schema<JobTitleReviewDecisionResponse>,
+  output: __S(12226, __c382, 2) as any as S.Schema<JobTitleReviewDecisionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13064,11 +13479,11 @@ export const createSandboxEmploymentJobTitleReviewReject: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12000,
-    __c375,
+    12256,
+    __c383,
     0,
   ) as any as S.Schema<CreateSandboxEmploymentJobTitleReviewRejectRequest>,
-  output: __S(11970, __c374, 2) as any as S.Schema<JobTitleReviewDecisionResponse>,
+  output: __S(12226, __c382, 2) as any as S.Schema<JobTitleReviewDecisionResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13088,7 +13503,7 @@ export const createSandboxWebhookCallbacksTrigger: API.OperationMethod<
   CreateSandboxWebhookCallbacksTriggerError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12032, __c376, 0) as any as S.Schema<CreateSandboxWebhookCallbacksTriggerRequest>,
+  input: __S(12288, __c384, 0) as any as S.Schema<CreateSandboxWebhookCallbacksTriggerRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13106,8 +13521,8 @@ export const createSdkTelemetryError: API.OperationMethod<
   CreateSdkTelemetryErrorError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12066, __c377, 2) as any as S.Schema<CreateSdkTelemetryErrorRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<CreateSdkTelemetryErrorResponse>,
+  input: __S(12322, __c385, 2) as any as S.Schema<CreateSdkTelemetryErrorRequest>,
+  output: __S(11552, __c361, 0) as any as S.Schema<CreateSdkTelemetryErrorResponse>,
   errors: [BadRequest],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13129,8 +13544,8 @@ export const createSsoConfiguration: API.OperationMethod<
   CreateSsoConfigurationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12096, __c378, 0) as any as S.Schema<CreateSsoConfigurationRequest>,
-  output: __S(12098, __c378, 2) as any as S.Schema<CreateSSOConfigurationResponse>,
+  input: __S(12352, __c386, 0) as any as S.Schema<CreateSsoConfigurationRequest>,
+  output: __S(12354, __c386, 2) as any as S.Schema<CreateSSOConfigurationResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13147,8 +13562,8 @@ export const createTimeoff: API.OperationMethod<
   CreateTimeoffError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12128, __c379, 0) as any as S.Schema<CreateTimeoffRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(12384, __c387, 0) as any as S.Schema<CreateTimeoffRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13165,8 +13580,8 @@ export const createTimeoffApprove: API.OperationMethod<
   CreateTimeoffApproveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12160, __c380, 0) as any as S.Schema<CreateTimeoffApproveRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(12416, __c388, 0) as any as S.Schema<CreateTimeoffApproveRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13183,8 +13598,8 @@ export const createTimeoffCancel: API.OperationMethod<
   CreateTimeoffCancelError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12192, __c381, 0) as any as S.Schema<CreateTimeoffCancelRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(12448, __c389, 0) as any as S.Schema<CreateTimeoffCancelRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13201,7 +13616,7 @@ export const createTimeoffCancelRequestApprove: API.OperationMethod<
   CreateTimeoffCancelRequestApproveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12256, __c383, 0) as any as S.Schema<CreateTimeoffCancelRequestApproveRequest>,
+  input: __S(12512, __c391, 0) as any as S.Schema<CreateTimeoffCancelRequestApproveRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13223,7 +13638,7 @@ export const createTimeoffCancelRequestDecline: API.OperationMethod<
   CreateTimeoffCancelRequestDeclineError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12288, __c384, 0) as any as S.Schema<CreateTimeoffCancelRequestDeclineRequest>,
+  input: __S(12544, __c392, 0) as any as S.Schema<CreateTimeoffCancelRequestDeclineRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13241,8 +13656,8 @@ export const createTimeoffDecline: API.OperationMethod<
   CreateTimeoffDeclineError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12320, __c385, 0) as any as S.Schema<CreateTimeoffDeclineRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(12576, __c393, 0) as any as S.Schema<CreateTimeoffDeclineRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13263,8 +13678,8 @@ export const createTimesheetApprove: API.OperationMethod<
   CreateTimesheetApproveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12352, __c386, 0) as any as S.Schema<CreateTimesheetApproveRequest>,
-  output: __S(12355, __c386, 3) as any as S.Schema<MinimalTimesheetResponse>,
+  input: __S(12608, __c394, 0) as any as S.Schema<CreateTimesheetApproveRequest>,
+  output: __S(12611, __c394, 3) as any as S.Schema<MinimalTimesheetResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13281,8 +13696,8 @@ export const createTimesheetSendBack: API.OperationMethod<
   CreateTimesheetSendBackError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12384, __c387, 0) as any as S.Schema<CreateTimesheetSendBackRequest>,
-  output: __S(12387, __c387, 3) as any as S.Schema<SentBackTimesheetResponse>,
+  input: __S(12640, __c395, 0) as any as S.Schema<CreateTimesheetSendBackRequest>,
+  output: __S(12643, __c395, 3) as any as S.Schema<SentBackTimesheetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13299,8 +13714,8 @@ export const createWebhookCallback: API.OperationMethod<
   CreateWebhookCallbackError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12416, __c388, 0) as any as S.Schema<CreateWebhookCallbackRequest>,
-  output: __S(12481, __c390, 1) as any as S.Schema<WebhookCallbackResponse>,
+  input: __S(12672, __c396, 0) as any as S.Schema<CreateWebhookCallbackRequest>,
+  output: __S(12737, __c398, 1) as any as S.Schema<WebhookCallbackResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13317,7 +13732,7 @@ export const createWebhookEventsReplay: API.OperationMethod<
   CreateWebhookEventsReplayError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12512, __c391, 0) as any as S.Schema<CreateWebhookEventsReplayRequest>,
+  input: __S(12768, __c399, 0) as any as S.Schema<CreateWebhookEventsReplayRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13335,7 +13750,7 @@ export const deleteCompanyManager: API.OperationMethod<
   DeleteCompanyManagerError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12544, __c392, 0) as any as S.Schema<DeleteCompanyManagerRequest>,
+  input: __S(12800, __c400, 0) as any as S.Schema<DeleteCompanyManagerRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13358,13 +13773,13 @@ export const deleteContractorsEmploymentContractorCorSubscription: API.Operation
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12576,
-    __c393,
+    12832,
+    __c401,
     0,
   ) as any as S.Schema<DeleteContractorsEmploymentContractorCorSubscriptionRequest>,
   output: __S(
-    11296,
-    __c353,
+    11552,
+    __c361,
     0,
   ) as any as S.Schema<DeleteContractorsEmploymentContractorCorSubscriptionResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -13387,8 +13802,8 @@ export const deleteDirectOffboarding: API.OperationMethod<
   DeleteDirectOffboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12608, __c394, 0) as any as S.Schema<DeleteDirectOffboardingRequest>,
-  output: __S(9473, __c296, 1) as any as S.Schema<DirectOffboardingResponse>,
+  input: __S(12864, __c402, 0) as any as S.Schema<DeleteDirectOffboardingRequest>,
+  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13410,7 +13825,7 @@ export const deleteIncentive: API.OperationMethod<
   DeleteIncentiveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12704, __c397, 0) as any as S.Schema<DeleteIncentiveRequest>,
+  input: __S(12960, __c405, 0) as any as S.Schema<DeleteIncentiveRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13432,8 +13847,8 @@ export const deleteIncentivesRecurring: API.OperationMethod<
   DeleteIncentivesRecurringError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12736, __c398, 0) as any as S.Schema<DeleteIncentivesRecurringRequest>,
-  output: __S(12738, __c398, 2) as any as S.Schema<DeleteRecurringIncentiveResponse>,
+  input: __S(12992, __c406, 0) as any as S.Schema<DeleteIncentivesRecurringRequest>,
+  output: __S(12994, __c406, 2) as any as S.Schema<DeleteRecurringIncentiveResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13455,8 +13870,8 @@ export const deleteOnboardingEmploymentPreOnboardingRequirementAcknowledge: API.
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12800,
-    __c400,
+    13056,
+    __c408,
     0,
   ) as any as S.Schema<DeleteOnboardingEmploymentPreOnboardingRequirementAcknowledgeRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
@@ -13481,7 +13896,7 @@ export const deletePayItem: API.OperationMethod<
   DeletePayItemError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12832, __c401, 0) as any as S.Schema<DeletePayItemRequest>,
+  input: __S(13088, __c409, 0) as any as S.Schema<DeletePayItemRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13503,7 +13918,7 @@ export const deleteSandboxEmployment: API.OperationMethod<
   DeleteSandboxEmploymentError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12864, __c402, 0) as any as S.Schema<DeleteSandboxEmploymentRequest>,
+  input: __S(13120, __c410, 0) as any as S.Schema<DeleteSandboxEmploymentRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13521,7 +13936,7 @@ export const deleteWebhookCallback: API.OperationMethod<
   DeleteWebhookCallbackError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12896, __c403, 0) as any as S.Schema<DeleteWebhookCallbackRequest>,
+  input: __S(13152, __c411, 0) as any as S.Schema<DeleteWebhookCallbackRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -13539,8 +13954,8 @@ export const getBenefitOffers: API.OperationMethod<
   GetBenefitOffersError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12928, __c404, 0) as any as S.Schema<GetBenefitOffersRequest>,
-  output: __S(12938, __c404, 10) as any as S.Schema<BenefitOfferByEmploymentResponse>,
+  input: __S(13184, __c412, 0) as any as S.Schema<GetBenefitOffersRequest>,
+  output: __S(13194, __c412, 10) as any as S.Schema<BenefitOfferByEmploymentResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13557,8 +13972,8 @@ export const getBenefitOffersCountrySummaries: API.OperationMethod<
   GetBenefitOffersCountrySummariesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13056, __c408, 0) as any as S.Schema<GetBenefitOffersCountrySummariesRequest>,
-  output: __S(13065, __c408, 9) as any as S.Schema<CountrySummariesResponse>,
+  input: __S(13312, __c416, 0) as any as S.Schema<GetBenefitOffersCountrySummariesRequest>,
+  output: __S(13321, __c416, 9) as any as S.Schema<CountrySummariesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13575,10 +13990,10 @@ export const getBenefitRenewalRequest: API.OperationMethod<
   GetBenefitRenewalRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13088, __c409, 0) as any as S.Schema<GetBenefitRenewalRequestRequest>,
+  input: __S(13344, __c417, 0) as any as S.Schema<GetBenefitRenewalRequestRequest>,
   output: __S(
-    11553,
-    __c361,
+    11809,
+    __c369,
     1,
   ) as any as S.Schema<BenefitRenewalRequestsBenefitRenewalRequestResponse>,
   errors: [NotFound, UnprocessableEntity],
@@ -13601,10 +14016,10 @@ export const getBenefitRenewalRequests: API.OperationMethod<
   GetBenefitRenewalRequestsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13120, __c410, 0) as any as S.Schema<GetBenefitRenewalRequestsRequest>,
+  input: __S(13376, __c418, 0) as any as S.Schema<GetBenefitRenewalRequestsRequest>,
   output: __S(
-    13123,
-    __c410,
+    13379,
+    __c418,
     3,
   ) as any as S.Schema<BenefitRenewalRequestsListBenefitRenewalRequestResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
@@ -13686,7 +14101,7 @@ export const getBillingDocumentPdf: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetBillingDocumentPdfRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<GetBillingDocumentPdfResponse>,
+  output: __S(11552, __c361, 0) as any as S.Schema<GetBillingDocumentPdfResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -13740,7 +14155,7 @@ export const getBulkEmploymentJobRows: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetBulkEmploymentJobRowsRequest>,
-  output: __S(507, __c15, 27) as any as S.Schema<ImportJobRowsResponse>,
+  output: __S(510, __c15, 30) as any as S.Schema<ImportJobRowsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -14458,7 +14873,7 @@ export type GetCountryError =
   | NotFound
   | UnprocessableEntity
   | RemoteOpError;
-/** Show form schema Returns the json schema of a supported form. Possible form names are: ``` - address_details - administrative_details - bank_account_details - employment_basic_information - contractor_basic_information - contractor_contract_details - billing_address_details - contract_details - emergency_contact - emergency_contact_details - employment_document_details - engagement_agreement_details - personal_details - pricing_plan_details - company_basic_information - global_payroll_administrative_details - global_payroll_bank_account_details - global_payroll_basic_information - global_payroll_contract_details - global_payroll_federal_taxes - global_payroll_state_taxes - global_payroll_offboarding_country_details - global_payroll_personal_details - benefit_renewal_request - hris_personal_details ``` Most forms require a company access token, as they are dependent on certain properties of companies and their current employments. However, the `address_details` and `company_basic_information` forms can be accessed using client_credentials authentication (without a company). The `global_payroll_contract_details` form requires the `employment_id` query parameter, because its fields depend on the employment. For example, `overtime_eligible` is shown and required only when the employment's legal entity is not on Time & Attendance 2.0. A request without `employment_id` returns 400. The `engagement_agreement_details` form takes an optional `employment_id`. With it, the schema is returned only when that employment's contract takes engagement agreement details (in the Czech Republic and Germany this depends on its hiring model); otherwise the response is 404. A country without this form still returns 422, as for other forms. The `administrative_details` form takes an optional `employment_id`. With it, the schema is tailored to that employment: its legal entity, its status, its contract details and the administrative details already saved for it. For example, in the United Kingdom stored values such as the P45 figures are returned as hidden constants; in France and Italy some Remote legal entities get extra fields; fields that can no longer change for an active employment are returned read-only. The employment must be a full-time EOR employment with an active contract in the requested country, the employments that `PUT /v1/employments/{employment_id}/administrative-details` saves against this form (otherwise 400). Because the schema carries saved values, the caller needs a role with both the `people-employment` and the `people-sensitive-details` read permissions (otherwise 403) whose data scope covers the employment (otherwise 404). Saving the details takes `employee-administrative-details` update instead, so a role may save them without being able to read this tailored schema. The `global_payroll_offboarding_country_details` form returns the country-specific questions for offboarding a Global Payroll employee: the same questions the Remote employer offboarding form asks in its "Country-specific details" step. It requires the `offboarding_type` query parameter (`resignation`, `termination` or `mutual_agreement`), because some questions apply to one type only; a request without it, or with another value, returns 400. Most countries have no country-specific offboarding questions: for those the response is 422, as for other forms a country doesn't have. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Client credentials access token** (`OAuth2ClientCredentials`) -- obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** Show form schema Returns the json schema of a supported form. Possible form names are: ``` - address_details - administrative_details - bank_account_details - employment_basic_information - contractor_basic_information - contractor_contract_details - billing_address_details - contract_details - emergency_contact - emergency_contact_details - employment_document_details - engagement_agreement_details - personal_details - pricing_plan_details - company_basic_information - global_payroll_administrative_details - global_payroll_bank_account_details - global_payroll_basic_information - global_payroll_contract_details - global_payroll_federal_taxes - global_payroll_state_taxes - global_payroll_offboarding_country_details - global_payroll_offboarding_final_payment_details - global_payroll_personal_details - benefit_renewal_request - hris_personal_details ``` Most forms require a company access token, as they are dependent on certain properties of companies and their current employments. However, the `address_details` and `company_basic_information` forms can be accessed using client_credentials authentication (without a company). The `global_payroll_contract_details` form requires the `employment_id` query parameter, because its fields depend on the employment. For example, `overtime_eligible` is shown and required only when the employment's legal entity is not on Time & Attendance 2.0. A request without `employment_id` returns 400. The `engagement_agreement_details` form takes an optional `employment_id`. With it, the schema is returned only when that employment's contract takes engagement agreement details (in the Czech Republic and Germany this depends on its hiring model); otherwise the response is 404. A country without this form still returns 422, as for other forms. The `administrative_details` form takes an optional `employment_id`. With it, the schema is tailored to that employment: its legal entity, its status, its contract details and the administrative details already saved for it. For example, in the United Kingdom stored values such as the P45 figures are returned as hidden constants; in France and Italy some Remote legal entities get extra fields; fields that can no longer change for an active employment are returned read-only. The employment must be a full-time EOR employment with an active contract in the requested country, the employments that `PUT /v1/employments/{employment_id}/administrative-details` saves against this form (otherwise 400). Because the schema carries saved values, the caller needs a role with both the `people-employment` and the `people-sensitive-details` read permissions (otherwise 403) whose data scope covers the employment (otherwise 404). Saving the details takes `employee-administrative-details` update instead, so a role may save them without being able to read this tailored schema. The `global_payroll_administrative_details` form also takes an optional `employment_id`. With it, customer-locked fields return the employment's saved administrative details as read-only constants instead of null. The caller needs both `people-employment` and `people-sensitive-details` read permissions on the same active role (otherwise 403), and that role's data scope must cover the employment in the caller's company (otherwise 404). These checks apply even when the integration's permission and data-scope enforcement settings are off. Without `employment_id`, the country-level schema is unchanged and needs no saved-details read permissions. The `global_payroll_offboarding_country_details` form returns the country-specific questions for offboarding a Global Payroll employee: the same questions the Remote employer offboarding form asks in its "Country-specific details" step. It requires the `offboarding_type` query parameter (`resignation`, `termination` or `mutual_agreement`), because some questions apply to one type only; a request without it, or with another value, returns 400. Most countries have no country-specific offboarding questions: for those the response is 422, as for other forms a country doesn't have. The `global_payroll_offboarding_final_payment_details` form returns the final payment questions for offboarding a Global Payroll employee (unused time off, outstanding payments, notice pay, severance): the same questions the Remote employer offboarding form asks in its "Final payment details" step for that employee. It requires the `employment_id`, `offboarding_type` (`resignation`, `termination`, `mutual_agreement`, `retirement` or `end_of_contract`), `last_working_day` and `termination_date` query parameters; a request without one of them, with another offboarding type or with a date not in `YYYY-MM-DD` format, returns 400. The employment must be a Global Payroll employment of your company in the requested country, as for `global_payroll_contract_details`. In the GBR and IRL termination schemas, the notice pay and garden leave questions appear only when the termination date differs from the last working day. For a UK employee on UK self-serve payroll, the schema leaves out the deductions that payroll can't process yet, and its `x-rmt-meta` carries `ukSelfServeProcessing: true`. Sending these answers when you start an offboarding through the API is not supported yet. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Client credentials access token** (`OAuth2ClientCredentials`) -- obtained through the Client Credentials flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getCountry: API.OperationMethod<
   GetCountryRequest,
   CountryFormResponse,
@@ -14582,7 +14997,7 @@ export const getDirectOffboarding: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<GetDirectOffboardingRequest>,
-  output: __S(9473, __c296, 1) as any as S.Schema<DirectOffboardingResponse>,
+  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15208,8 +15623,8 @@ export const getEmploymentEmploymentAgreementDownload: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4096, __c128, 0) as any as S.Schema<GetEmploymentEmploymentAgreementDownloadRequest>,
   output: __S(
-    11296,
-    __c353,
+    11552,
+    __c361,
     0,
   ) as any as S.Schema<GetEmploymentEmploymentAgreementDownloadResponse>,
   errors: [NotFound, UnprocessableEntity],
@@ -15437,7 +15852,7 @@ export const getExpens: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4544, __c142, 0) as any as S.Schema<GetExpensRequest>,
-  output: __S(10465, __c327, 1) as any as S.Schema<ExpenseResponse>,
+  output: __S(10721, __c335, 1) as any as S.Schema<ExpenseResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15496,7 +15911,7 @@ export const getExpensReceipt: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4640, __c145, 0) as any as S.Schema<GetExpensReceiptRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<GetExpensReceiptResponse>,
+  output: __S(11552, __c361, 0) as any as S.Schema<GetExpensReceiptResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15586,7 +16001,7 @@ export const getIncentive: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4864, __c152, 0) as any as S.Schema<GetIncentiveRequest>,
-  output: __S(10593, __c331, 1) as any as S.Schema<IncentiveResponse>,
+  output: __S(10849, __c339, 1) as any as S.Schema<IncentiveResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15698,7 +16113,7 @@ export const getOffboarding: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5056, __c158, 0) as any as S.Schema<GetOffboardingRequest>,
-  output: __S(10849, __c339, 1) as any as S.Schema<OffboardingResponse>,
+  output: __S(11105, __c347, 1) as any as S.Schema<OffboardingResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15937,7 +16352,7 @@ export const getPayrollRunGlReport: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5600, __c175, 0) as any as S.Schema<GetPayrollRunGlReportRequest>,
-  output: __S(11170, __c349, 2) as any as S.Schema<GLReportResponse>,
+  output: __S(11426, __c357, 2) as any as S.Schema<GLReportResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15955,7 +16370,7 @@ export const getPayrollRunGlReportDownload: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5632, __c176, 0) as any as S.Schema<GetPayrollRunGlReportDownloadRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<GetPayrollRunGlReportDownloadResponse>,
+  output: __S(11552, __c361, 0) as any as S.Schema<GetPayrollRunGlReportDownloadResponse>,
   errors: [NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -15965,7 +16380,7 @@ export const getPayrollRunGlReportDownload: API.OperationMethod<
 }));
 
 export type GetPayrollRunsError = NotFound | UnprocessableEntity | RemoteOpError;
-/** List Company Payroll Runs Lists all payroll runs for a company ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** List Company Payroll Runs Lists all payroll runs for a company. A test payroll that a payroll specialist checks is listed once it is sent to the company. While it waits for a Remote specialist, it is not listed, and `total_count` and `total_pages` do not count it. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getPayrollRuns: API.OperationMethod<
   GetPayrollRunsRequest,
   ListPayrollRunResponse,
@@ -15996,7 +16411,7 @@ export const getPayslipDownload: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5728, __c179, 0) as any as S.Schema<GetPayslipDownloadRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<GetPayslipDownloadResponse>,
+  output: __S(11552, __c361, 0) as any as S.Schema<GetPayslipDownloadResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16014,7 +16429,7 @@ export const getPayslipPdf: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5760, __c180, 0) as any as S.Schema<GetPayslipPdfRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<GetPayslipPdfResponse>,
+  output: __S(11552, __c361, 0) as any as S.Schema<GetPayslipPdfResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16068,7 +16483,7 @@ export const getProbationCompletionLetter: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5856, __c183, 0) as any as S.Schema<GetProbationCompletionLetterRequest>,
-  output: __S(11234, __c351, 2) as any as S.Schema<ProbationCompletionLetterResponse>,
+  output: __S(11490, __c359, 2) as any as S.Schema<ProbationCompletionLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16086,7 +16501,7 @@ export const getProbationExtension: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5888, __c184, 0) as any as S.Schema<GetProbationExtensionRequest>,
-  output: __S(11362, __c355, 2) as any as S.Schema<ProbationExtensionResponse>,
+  output: __S(11618, __c363, 2) as any as S.Schema<ProbationExtensionResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16104,7 +16519,7 @@ export const getProject: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5920, __c185, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(11457, __c358, 1) as any as S.Schema<ProjectResponse>,
+  output: __S(11713, __c366, 1) as any as S.Schema<ProjectResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16181,7 +16596,7 @@ export const getResignationResignationLetter: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6112, __c191, 0) as any as S.Schema<GetResignationResignationLetterRequest>,
-  output: __S(11296, __c353, 0) as any as S.Schema<GetResignationResignationLetterResponse>,
+  output: __S(11552, __c361, 0) as any as S.Schema<GetResignationResignationLetterResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16213,7 +16628,7 @@ export const getSandboxCompanyFeatureFlags: API.OperationMethod<
   span: "GetSandboxCompanyFeatureFlags",
 }));
 
-export type GetScimGroupError = Forbidden | NotFound | RemoteOpError;
+export type GetScimGroupError = BadRequest | Forbidden | NotFound | RemoteOpError;
 /** Get group by ID via SCIM v2.0 Retrieves a single group (department) for the authenticated company by group ID. When your integration enforces role data scopes, a group outside the data scope of the roles the token acts with answers 404, and the group lists only the members inside that scope. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). */
 export const getScimGroup: API.OperationMethod<
   GetScimGroupRequest,
@@ -16222,8 +16637,8 @@ export const getScimGroup: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6176, __c193, 0) as any as S.Schema<GetScimGroupRequest>,
-  output: __S(6210, __c194, 2) as any as S.Schema<IntegrationsScimGroup>,
-  errors: [Forbidden, NotFound],
+  output: __S(6242, __c195, 2) as any as S.Schema<IntegrationsScimGroup>,
+  errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
   retry: Retry.Retry,
@@ -16240,7 +16655,7 @@ export const getScimGroups: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6272, __c196, 0) as any as S.Schema<GetScimGroupsRequest>,
-  output: __S(6274, __c196, 2) as any as S.Schema<IntegrationsScimGroupListResponse>,
+  output: __S(6305, __c197, 1) as any as S.Schema<IntegrationsScimGroupListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16249,7 +16664,7 @@ export const getScimGroups: API.OperationMethod<
   span: "GetScimGroups",
 }));
 
-export type GetScimUserError = Forbidden | NotFound | RemoteOpError;
+export type GetScimUserError = BadRequest | Forbidden | NotFound | RemoteOpError;
 /** Get user by ID via SCIM v2.0 Retrieves a single user for the authenticated company by user ID. When your integration enforces role data scopes, a user outside the data scope of the roles the token acts with answers 404. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). */
 export const getScimUser: API.OperationMethod<
   GetScimUserRequest,
@@ -16257,9 +16672,9 @@ export const getScimUser: API.OperationMethod<
   GetScimUserError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<GetScimUserRequest>,
-  output: __S(6341, __c198, 5) as any as S.Schema<IntegrationsScimUser>,
-  errors: [Forbidden, NotFound],
+  input: __S(6336, __c198, 0) as any as S.Schema<GetScimUserRequest>,
+  output: __S(6373, __c199, 5) as any as S.Schema<IntegrationsScimUser>,
+  errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
   retry: Retry.Retry,
@@ -16275,8 +16690,8 @@ export const getScimUsers: API.OperationMethod<
   GetScimUsersError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetScimUsersRequest>,
-  output: __S(6370, __c199, 2) as any as S.Schema<IntegrationsScimUserListResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetScimUsersRequest>,
+  output: __S(6433, __c201, 1) as any as S.Schema<IntegrationsScimUserListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16293,8 +16708,8 @@ export const getSsoConfiguration: API.OperationMethod<
   GetSsoConfigurationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetSsoConfigurationRequest>,
-  output: __S(6402, __c200, 2) as any as S.Schema<SSOConfigurationResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<GetSsoConfigurationRequest>,
+  output: __S(6466, __c202, 2) as any as S.Schema<SSOConfigurationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16311,8 +16726,8 @@ export const getSsoConfigurationDetails: API.OperationMethod<
   GetSsoConfigurationDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetSsoConfigurationDetailsRequest>,
-  output: __S(6434, __c201, 2) as any as S.Schema<SSOConfigurationDetailsResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetSsoConfigurationDetailsRequest>,
+  output: __S(6498, __c203, 2) as any as S.Schema<SSOConfigurationDetailsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16329,7 +16744,7 @@ export const getTestSchema: API.OperationMethod<
   GetTestSchemaError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetTestSchemaRequest>,
+  input: __S(6528, __c204, 0) as any as S.Schema<GetTestSchemaRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<CompanyFormResponse>,
   errors: [],
   serviceErrors: RemoteServiceErrors,
@@ -16347,7 +16762,7 @@ export const getTimeoff: API.OperationMethod<
   GetTimeoffError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<GetTimeoffRequest>,
+  input: __S(6688, __c209, 0) as any as S.Schema<GetTimeoffRequest>,
   output: __S(3554, __c111, 2) as any as S.Schema<ListTimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -16365,8 +16780,8 @@ export const getTimeoffById: API.OperationMethod<
   GetTimeoffByIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<GetTimeoffByIdRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<GetTimeoffByIdRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16383,8 +16798,8 @@ export const getTimeoffTypes: API.OperationMethod<
   GetTimeoffTypesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<GetTimeoffTypesRequest>,
-  output: __S(6692, __c209, 4) as any as S.Schema<ListTimeoffTypesResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<GetTimeoffTypesRequest>,
+  output: __S(6756, __c211, 4) as any as S.Schema<ListTimeoffTypesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16401,8 +16816,8 @@ export const getTimesheet: API.OperationMethod<
   GetTimesheetError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<GetTimesheetRequest>,
-  output: __S(6722, __c210, 2) as any as S.Schema<TimesheetResponse>,
+  input: __S(6784, __c212, 0) as any as S.Schema<GetTimesheetRequest>,
+  output: __S(6786, __c212, 2) as any as S.Schema<TimesheetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16419,8 +16834,8 @@ export const getTimesheets: API.OperationMethod<
   GetTimesheetsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetTimesheetsRequest>,
-  output: __S(6787, __c212, 3) as any as S.Schema<ListTimesheetsResponse>,
+  input: __S(6848, __c214, 0) as any as S.Schema<GetTimesheetsRequest>,
+  output: __S(6851, __c214, 3) as any as S.Schema<ListTimesheetsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16437,8 +16852,8 @@ export const getTravelLetterRequest: API.OperationMethod<
   GetTravelLetterRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<GetTravelLetterRequestRequest>,
-  output: __S(6913, __c216, 1) as any as S.Schema<TravelLetterResponse>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetTravelLetterRequestRequest>,
+  output: __S(6977, __c218, 1) as any as S.Schema<TravelLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16455,8 +16870,8 @@ export const getTravelLetterRequests: API.OperationMethod<
   GetTravelLetterRequestsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<GetTravelLetterRequestsRequest>,
-  output: __S(6947, __c217, 3) as any as S.Schema<ListTravelLettersResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<GetTravelLetterRequestsRequest>,
+  output: __S(7011, __c219, 3) as any as S.Schema<ListTravelLettersResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16478,14 +16893,102 @@ export const getV1ContractorInvoicesIdPayInDetails: API.OperationMethod<
   GetV1ContractorInvoicesIdPayInDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetV1ContractorInvoicesIdPayInDetailsRequest>,
-  output: __S(6982, __c218, 6) as any as S.Schema<ContractorInvoicePayInDetailsResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<GetV1ContractorInvoicesIdPayInDetailsRequest>,
+  output: __S(7046, __c220, 6) as any as S.Schema<ContractorInvoicePayInDetailsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetV1ContractorInvoicesIdPayInDetails",
+}));
+
+export type GetV1ScimV2GroupsByEmploymentTypeError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | RemoteOpError;
+/** List groups via SCIM v2.0 Retrieves a list of groups (departments) for the authenticated company following SCIM 2.0 standard. When your integration enforces role data scopes, it lists only the groups the roles the token acts with can see (all of them, unless a role is scoped by department), each with only the members inside that scope. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). */
+export const getV1ScimV2GroupsByEmploymentType: API.OperationMethod<
+  GetV1ScimV2GroupsByEmploymentTypeRequest,
+  IntegrationsScimGroupListResponse,
+  GetV1ScimV2GroupsByEmploymentTypeError,
+  RemoteOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7072, __c221, 0) as any as S.Schema<GetV1ScimV2GroupsByEmploymentTypeRequest>,
+  output: __S(6305, __c197, 1) as any as S.Schema<IntegrationsScimGroupListResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RemoteServiceErrors,
+  protocol: RemoteProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetV1ScimV2GroupsByEmploymentType",
+}));
+
+export type GetV1ScimV2GroupsIdByEmploymentTypeError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | RemoteOpError;
+/** Get group by ID via SCIM v2.0 Retrieves a single group (department) for the authenticated company by group ID. When your integration enforces role data scopes, a group outside the data scope of the roles the token acts with answers 404, and the group lists only the members inside that scope. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). */
+export const getV1ScimV2GroupsIdByEmploymentType: API.OperationMethod<
+  GetV1ScimV2GroupsIdByEmploymentTypeRequest,
+  IntegrationsScimGroup,
+  GetV1ScimV2GroupsIdByEmploymentTypeError,
+  RemoteOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7104, __c222, 0) as any as S.Schema<GetV1ScimV2GroupsIdByEmploymentTypeRequest>,
+  output: __S(6242, __c195, 2) as any as S.Schema<IntegrationsScimGroup>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RemoteServiceErrors,
+  protocol: RemoteProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetV1ScimV2GroupsIdByEmploymentType",
+}));
+
+export type GetV1ScimV2UsersByEmploymentTypeError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | RemoteOpError;
+/** List users via SCIM v2.0 Retrieves a list of users for the authenticated company following SCIM 2.0 standard. When your integration enforces role data scopes, it lists and counts only the users inside the data scope of the roles the token acts with. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). */
+export const getV1ScimV2UsersByEmploymentType: API.OperationMethod<
+  GetV1ScimV2UsersByEmploymentTypeRequest,
+  IntegrationsScimUserListResponse,
+  GetV1ScimV2UsersByEmploymentTypeError,
+  RemoteOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7200, __c225, 0) as any as S.Schema<GetV1ScimV2UsersByEmploymentTypeRequest>,
+  output: __S(6433, __c201, 1) as any as S.Schema<IntegrationsScimUserListResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RemoteServiceErrors,
+  protocol: RemoteProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetV1ScimV2UsersByEmploymentType",
+}));
+
+export type GetV1ScimV2UsersIdByEmploymentTypeError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | RemoteOpError;
+/** Get user by ID via SCIM v2.0 Retrieves a single user for the authenticated company by user ID. When your integration enforces role data scopes, a user outside the data scope of the roles the token acts with answers 404. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). */
+export const getV1ScimV2UsersIdByEmploymentType: API.OperationMethod<
+  GetV1ScimV2UsersIdByEmploymentTypeRequest,
+  IntegrationsScimUser,
+  GetV1ScimV2UsersIdByEmploymentTypeError,
+  RemoteOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7232, __c226, 0) as any as S.Schema<GetV1ScimV2UsersIdByEmploymentTypeRequest>,
+  output: __S(6373, __c199, 5) as any as S.Schema<IntegrationsScimUser>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: RemoteServiceErrors,
+  protocol: RemoteProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetV1ScimV2UsersIdByEmploymentType",
 }));
 
 export type GetWebhookEventsError = NotFound | UnprocessableEntity | RemoteOpError;
@@ -16496,8 +16999,8 @@ export const getWebhookEvents: API.OperationMethod<
   GetWebhookEventsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<GetWebhookEventsRequest>,
-  output: __S(7012, __c219, 4) as any as S.Schema<ListWebhookEventsResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<GetWebhookEventsRequest>,
+  output: __S(7268, __c227, 4) as any as S.Schema<ListWebhookEventsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16514,8 +17017,8 @@ export const getWorkAuthorizationRequest: API.OperationMethod<
   GetWorkAuthorizationRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<GetWorkAuthorizationRequestRequest>,
-  output: __S(7105, __c222, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<GetWorkAuthorizationRequestRequest>,
+  output: __S(7361, __c230, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16532,8 +17035,8 @@ export const getWorkAuthorizationRequests: API.OperationMethod<
   GetWorkAuthorizationRequestsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<GetWorkAuthorizationRequestsRequest>,
-  output: __S(7203, __c225, 3) as any as S.Schema<ListWorkAuthorizationRequestsResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<GetWorkAuthorizationRequestsRequest>,
+  output: __S(7395, __c231, 3) as any as S.Schema<ListWorkAuthorizationRequestsResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16554,7 +17057,7 @@ export const patchV1CompaniesCompanyId: API.OperationMethod<
   PatchV1CompaniesCompanyIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<PatchV1CompaniesCompanyIdRequest>,
+  input: __S(7424, __c232, 0) as any as S.Schema<PatchV1CompaniesCompanyIdRequest>,
   output: __S(705, __c22, 1) as any as S.Schema<CompanyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -16576,7 +17079,7 @@ export const patchV1CompaniesCompanyId2: API.OperationMethod<
   PatchV1CompaniesCompanyId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<PatchV1CompaniesCompanyId2Request>,
+  input: __S(7456, __c233, 0) as any as S.Schema<PatchV1CompaniesCompanyId2Request>,
   output: __S(705, __c22, 1) as any as S.Schema<CompanyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -16598,7 +17101,7 @@ export const patchV1CompanyManagersUserId: API.OperationMethod<
   PatchV1CompanyManagersUserIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<PatchV1CompanyManagersUserIdRequest>,
+  input: __S(7488, __c234, 0) as any as S.Schema<PatchV1CompanyManagersUserIdRequest>,
   output: __S(1376, __c43, 0) as any as S.Schema<CompanyManagerResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -16620,7 +17123,7 @@ export const patchV1CompanyManagersUserId2: API.OperationMethod<
   PatchV1CompanyManagersUserId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<PatchV1CompanyManagersUserId2Request>,
+  input: __S(7552, __c236, 0) as any as S.Schema<PatchV1CompanyManagersUserId2Request>,
   output: __S(1376, __c43, 0) as any as S.Schema<CompanyManagerResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -16642,7 +17145,7 @@ export const patchV1ContractorInvoiceSchedulesId: API.OperationMethod<
   PatchV1ContractorInvoiceSchedulesIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<PatchV1ContractorInvoiceSchedulesIdRequest>,
+  input: __S(7584, __c237, 0) as any as S.Schema<PatchV1ContractorInvoiceSchedulesIdRequest>,
   output: __S(1825, __c57, 1) as any as S.Schema<ContractorInvoiceScheduleResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -16664,7 +17167,7 @@ export const patchV1ContractorInvoiceSchedulesId2: API.OperationMethod<
   PatchV1ContractorInvoiceSchedulesId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<PatchV1ContractorInvoiceSchedulesId2Request>,
+  input: __S(7648, __c239, 0) as any as S.Schema<PatchV1ContractorInvoiceSchedulesId2Request>,
   output: __S(1825, __c57, 1) as any as S.Schema<ContractorInvoiceScheduleResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -16687,8 +17190,8 @@ export const patchV1CustomFieldsCustomFieldIdValuesEmploymentId: API.OperationMe
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7456,
-    __c233,
+    7680,
+    __c240,
     0,
   ) as any as S.Schema<PatchV1CustomFieldsCustomFieldIdValuesEmploymentIdRequest>,
   output: __S(2562, __c80, 2) as any as S.Schema<EmploymentCustomFieldValueResponse>,
@@ -16713,8 +17216,8 @@ export const patchV1CustomFieldsCustomFieldIdValuesEmploymentId2: API.OperationM
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7488,
-    __c234,
+    7712,
+    __c241,
     0,
   ) as any as S.Schema<PatchV1CustomFieldsCustomFieldIdValuesEmploymentId2Request>,
   output: __S(2562, __c80, 2) as any as S.Schema<EmploymentCustomFieldValueResponse>,
@@ -16724,6 +17227,50 @@ export const patchV1CustomFieldsCustomFieldIdValuesEmploymentId2: API.OperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchV1CustomFieldsCustomFieldIdValuesEmploymentId2",
+}));
+
+export type PatchV1DirectOffboardingsIdError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | RemoteOpError;
+/** Update Direct Offboarding Changes an open offboarding of a Global Payroll employee, as editing it in Remote does. The request replaces the offboarding's details: optional fields you leave out are cleared. Country-specific and final payment answers stored in Remote are kept. Remote's payroll team is told about the change, and the payroll gets the new dates. Companies on the manager approval flow follow that flow's rules instead: there, a change is saved without a cut-off check, and the payroll team isn't told. Changing a rejected offboarding sends it back for review. Answers 422 when the offboarding is completed, when it can't be changed any more (read `changeable_until`), when a changed date is in the past, when the request sends a field that isn't supported yet, or when the company isn't set up to change Global Payroll offboardings. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+export const patchV1DirectOffboardingsId: API.OperationMethod<
+  PatchV1DirectOffboardingsIdRequest,
+  DirectOffboardingResponse,
+  PatchV1DirectOffboardingsIdError,
+  RemoteOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7744, __c242, 0) as any as S.Schema<PatchV1DirectOffboardingsIdRequest>,
+  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: RemoteServiceErrors,
+  protocol: RemoteProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchV1DirectOffboardingsId",
+}));
+
+export type PatchV1DirectOffboardingsId2Error =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | RemoteOpError;
+/** Update Direct Offboarding Changes an open offboarding of a Global Payroll employee, as editing it in Remote does. The request replaces the offboarding's details: optional fields you leave out are cleared. Country-specific and final payment answers stored in Remote are kept. Remote's payroll team is told about the change, and the payroll gets the new dates. Companies on the manager approval flow follow that flow's rules instead: there, a change is saved without a cut-off check, and the payroll team isn't told. Changing a rejected offboarding sends it back for review. Answers 422 when the offboarding is completed, when it can't be changed any more (read `changeable_until`), when a changed date is in the past, when the request sends a field that isn't supported yet, or when the company isn't set up to change Global Payroll offboardings. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+export const patchV1DirectOffboardingsId2: API.OperationMethod<
+  PatchV1DirectOffboardingsId2Request,
+  DirectOffboardingResponse,
+  PatchV1DirectOffboardingsId2Error,
+  RemoteOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7776, __c243, 0) as any as S.Schema<PatchV1DirectOffboardingsId2Request>,
+  output: __S(9569, __c299, 1) as any as S.Schema<DirectOffboardingResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: RemoteServiceErrors,
+  protocol: RemoteProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchV1DirectOffboardingsId2",
 }));
 
 export type PatchV1EmployeeTimeoffIdError =
@@ -16738,8 +17285,8 @@ export const patchV1EmployeeTimeoffId: API.OperationMethod<
   PatchV1EmployeeTimeoffIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<PatchV1EmployeeTimeoffIdRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<PatchV1EmployeeTimeoffIdRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16760,8 +17307,8 @@ export const patchV1EmployeeTimeoffId2: API.OperationMethod<
   PatchV1EmployeeTimeoffId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<PatchV1EmployeeTimeoffId2Request>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<PatchV1EmployeeTimeoffId2Request>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16776,15 +17323,15 @@ export type PatchV1EmploymentsEmploymentIdError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update employment Updates an employment. **For `created` employments:** You can change all basic params and onboarding tasks or perform a per onboarding task update. You can also update basic_information. **For `active` employments:** You can update the manager (`manager_id` field), emergency_contact_details, address_details and work_email. **For `invited` employments:** You can update the work_email. After onboarding, only a limited set of employment data will be available for updates, such as `emergency_contact_details`. If you want to provide additional information for an employment, please make sure to do so **before** the employee is invited. We block updates to some employment data because employees need to agree to amendments in certain cases, such as when there are changes to their contract_details. Currently, these amendments can only be done through the Remote UI. It is possible to update the `external_id` of the employment for all employment statuses. The same applies to `partner_external_id`, the reference code private to the calling integration. Omit the field to leave it unchanged; send `null` or an empty string to clear it. See [Your own IDs on Remote records](https://developer.remote.com/docs/your-own-ids-on-remote-records). Returns 403, and changes nothing, when Remote has frozen the employee's data and the request carries `address_details`, `emergency_contact_details`, `personal_details`, `administrative_details`, `bank_account_details` or `billing_address_details`. Contact Remote support if you think the freeze is an error. ## Global Payroll Employees To update a Global Payment employment your input data must comply with the global payroll json schemas. **For `active` employments:** In addition to the above list, you can update personal_details. ## Direct Employees To update an HRIS employment your input data must comply with the HRIS json schemas. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. Please contact Remote if you need to update contractors via API since it's currently not supported. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update employment Updates an employment. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. **For `created` employments:** You can change all basic params and onboarding tasks or perform a per onboarding task update. You can also update basic_information. **For `active` employments:** You can update the manager (`manager_id` field), emergency_contact_details, address_details and work_email. **For `invited` employments:** You can update the work_email. After onboarding, only a limited set of employment data will be available for updates, such as `emergency_contact_details`. If you want to provide additional information for an employment, please make sure to do so **before** the employee is invited. We block updates to some employment data because employees need to agree to amendments in certain cases, such as when there are changes to their contract_details. To change those, request a contract amendment with [Create Contract Amendment](#tag/Contracts/operation/post_v1_contract-amendments). To change an active employee's bank details, including Global Payroll employees, use [Update bank account details](#tag/Employments/operation/put_v2_employments_employment_id_bank-account-details). It is possible to update the `external_id` of the employment for all employment statuses. The same applies to `partner_external_id`, the reference code private to the calling integration. Omit the field to leave it unchanged; send `null` or an empty string to clear it. See [Your own IDs on Remote records](https://developer.remote.com/docs/your-own-ids-on-remote-records). Returns 403, and changes nothing, when Remote has frozen the employee's data and the request carries `address_details`, `emergency_contact_details`, `personal_details`, `administrative_details`, `bank_account_details` or `billing_address_details`. Contact Remote support if you think the freeze is an error. A `person_slug` that names nobody is refused: the request answers 422 with a message-only error body, and nothing is changed. ## Global Payroll Employees To update a Global Payment employment your input data must comply with the global payroll json schemas. **For `active` employments:** In addition to the above list, you can update personal_details. ## Direct Employees To update an HRIS employment your input data must comply with the HRIS json schemas. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. Please contact Remote if you need to update contractors via API since it's currently not supported. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const patchV1EmploymentsEmploymentId: API.OperationMethod<
   PatchV1EmploymentsEmploymentIdRequest,
   EmploymentResponse,
   PatchV1EmploymentsEmploymentIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<PatchV1EmploymentsEmploymentIdRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<PatchV1EmploymentsEmploymentIdRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16799,15 +17346,15 @@ export type PatchV1EmploymentsEmploymentId2Error =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update employment Updates an employment. **For `created` employments:** You can change all basic params and onboarding tasks or perform a per onboarding task update. You can also update basic_information. **For `active` employments:** You can update the manager (`manager_id` field), emergency_contact_details, address_details and work_email. **For `invited` employments:** You can update the work_email. After onboarding, only a limited set of employment data will be available for updates, such as `emergency_contact_details`. If you want to provide additional information for an employment, please make sure to do so **before** the employee is invited. We block updates to some employment data because employees need to agree to amendments in certain cases, such as when there are changes to their contract_details. Currently, these amendments can only be done through the Remote UI. It is possible to update the `external_id` of the employment for all employment statuses. The same applies to `partner_external_id`, the reference code private to the calling integration. Omit the field to leave it unchanged; send `null` or an empty string to clear it. See [Your own IDs on Remote records](https://developer.remote.com/docs/your-own-ids-on-remote-records). Returns 403, and changes nothing, when Remote has frozen the employee's data and the request carries `address_details`, `emergency_contact_details`, `personal_details`, `administrative_details`, `bank_account_details` or `billing_address_details`. Contact Remote support if you think the freeze is an error. ## Global Payroll Employees To update a Global Payment employment your input data must comply with the global payroll json schemas. **For `active` employments:** In addition to the above list, you can update personal_details. ## Direct Employees To update an HRIS employment your input data must comply with the HRIS json schemas. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. Please contact Remote if you need to update contractors via API since it's currently not supported. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update employment Updates an employment. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. **For `created` employments:** You can change all basic params and onboarding tasks or perform a per onboarding task update. You can also update basic_information. **For `active` employments:** You can update the manager (`manager_id` field), emergency_contact_details, address_details and work_email. **For `invited` employments:** You can update the work_email. After onboarding, only a limited set of employment data will be available for updates, such as `emergency_contact_details`. If you want to provide additional information for an employment, please make sure to do so **before** the employee is invited. We block updates to some employment data because employees need to agree to amendments in certain cases, such as when there are changes to their contract_details. To change those, request a contract amendment with [Create Contract Amendment](#tag/Contracts/operation/post_v1_contract-amendments). To change an active employee's bank details, including Global Payroll employees, use [Update bank account details](#tag/Employments/operation/put_v2_employments_employment_id_bank-account-details). It is possible to update the `external_id` of the employment for all employment statuses. The same applies to `partner_external_id`, the reference code private to the calling integration. Omit the field to leave it unchanged; send `null` or an empty string to clear it. See [Your own IDs on Remote records](https://developer.remote.com/docs/your-own-ids-on-remote-records). Returns 403, and changes nothing, when Remote has frozen the employee's data and the request carries `address_details`, `emergency_contact_details`, `personal_details`, `administrative_details`, `bank_account_details` or `billing_address_details`. Contact Remote support if you think the freeze is an error. A `person_slug` that names nobody is refused: the request answers 422 with a message-only error body, and nothing is changed. ## Global Payroll Employees To update a Global Payment employment your input data must comply with the global payroll json schemas. **For `active` employments:** In addition to the above list, you can update personal_details. ## Direct Employees To update an HRIS employment your input data must comply with the HRIS json schemas. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. Please contact Remote if you need to update contractors via API since it's currently not supported. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const patchV1EmploymentsEmploymentId2: API.OperationMethod<
   PatchV1EmploymentsEmploymentId2Request,
   EmploymentResponse,
   PatchV1EmploymentsEmploymentId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7680, __c240, 0) as any as S.Schema<PatchV1EmploymentsEmploymentId2Request>,
-  output: __S(7649, __c239, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<PatchV1EmploymentsEmploymentId2Request>,
+  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16829,8 +17376,8 @@ export const patchV1ExpensesId: API.OperationMethod<
   PatchV1ExpensesIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<PatchV1ExpensesIdRequest>,
-  output: __S(10465, __c327, 1) as any as S.Schema<ExpenseResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<PatchV1ExpensesIdRequest>,
+  output: __S(10721, __c335, 1) as any as S.Schema<ExpenseResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16852,8 +17399,8 @@ export const patchV1ExpensesId2: API.OperationMethod<
   PatchV1ExpensesId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<PatchV1ExpensesId2Request>,
-  output: __S(10465, __c327, 1) as any as S.Schema<ExpenseResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<PatchV1ExpensesId2Request>,
+  output: __S(10721, __c335, 1) as any as S.Schema<ExpenseResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16875,8 +17422,8 @@ export const patchV1IncentivesId: API.OperationMethod<
   PatchV1IncentivesIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<PatchV1IncentivesIdRequest>,
-  output: __S(10593, __c331, 1) as any as S.Schema<IncentiveResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<PatchV1IncentivesIdRequest>,
+  output: __S(10849, __c339, 1) as any as S.Schema<IncentiveResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16898,8 +17445,8 @@ export const patchV1IncentivesId2: API.OperationMethod<
   PatchV1IncentivesId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<PatchV1IncentivesId2Request>,
-  output: __S(10593, __c331, 1) as any as S.Schema<IncentiveResponse>,
+  input: __S(8128, __c254, 0) as any as S.Schema<PatchV1IncentivesId2Request>,
+  output: __S(10849, __c339, 1) as any as S.Schema<IncentiveResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16921,8 +17468,8 @@ export const patchV1SandboxEmploymentsEmploymentId: API.OperationMethod<
   PatchV1SandboxEmploymentsEmploymentIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<PatchV1SandboxEmploymentsEmploymentIdRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<PatchV1SandboxEmploymentsEmploymentIdRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16944,8 +17491,8 @@ export const patchV1SandboxEmploymentsEmploymentId2: API.OperationMethod<
   PatchV1SandboxEmploymentsEmploymentId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<PatchV1SandboxEmploymentsEmploymentId2Request>,
-  output: __S(7649, __c239, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<PatchV1SandboxEmploymentsEmploymentId2Request>,
+  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16962,8 +17509,8 @@ export const patchV1TimeoffId: API.OperationMethod<
   PatchV1TimeoffIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<PatchV1TimeoffIdRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(8224, __c257, 0) as any as S.Schema<PatchV1TimeoffIdRequest>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16980,8 +17527,8 @@ export const patchV1TimeoffId2: API.OperationMethod<
   PatchV1TimeoffId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<PatchV1TimeoffId2Request>,
-  output: __S(9825, __c307, 1) as any as S.Schema<TimeoffResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<PatchV1TimeoffId2Request>,
+  output: __S(10081, __c315, 1) as any as S.Schema<TimeoffResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -16998,8 +17545,8 @@ export const patchV1TravelLetterRequestsId: API.OperationMethod<
   PatchV1TravelLetterRequestsIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<PatchV1TravelLetterRequestsIdRequest>,
-  output: __S(6913, __c216, 1) as any as S.Schema<TravelLetterResponse>,
+  input: __S(8288, __c259, 0) as any as S.Schema<PatchV1TravelLetterRequestsIdRequest>,
+  output: __S(6977, __c218, 1) as any as S.Schema<TravelLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17016,8 +17563,8 @@ export const patchV1TravelLetterRequestsId2: API.OperationMethod<
   PatchV1TravelLetterRequestsId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<PatchV1TravelLetterRequestsId2Request>,
-  output: __S(6913, __c216, 1) as any as S.Schema<TravelLetterResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<PatchV1TravelLetterRequestsId2Request>,
+  output: __S(6977, __c218, 1) as any as S.Schema<TravelLetterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17037,8 +17584,8 @@ export const patchV1WorkAuthorizationRequestsId: API.OperationMethod<
   PatchV1WorkAuthorizationRequestsIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<PatchV1WorkAuthorizationRequestsIdRequest>,
-  output: __S(7105, __c222, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
+  input: __S(8352, __c261, 0) as any as S.Schema<PatchV1WorkAuthorizationRequestsIdRequest>,
+  output: __S(7361, __c230, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17058,8 +17605,8 @@ export const patchV1WorkAuthorizationRequestsId2: API.OperationMethod<
   PatchV1WorkAuthorizationRequestsId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<PatchV1WorkAuthorizationRequestsId2Request>,
-  output: __S(7105, __c222, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<PatchV1WorkAuthorizationRequestsId2Request>,
+  output: __S(7361, __c230, 1) as any as S.Schema<WorkAuthorizationRequestResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17074,15 +17621,15 @@ export type PatchV2EmploymentsEmploymentIdError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update employment ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update employment Updates the allowed employment fields. Contract details are not accepted by this endpoint. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const patchV2EmploymentsEmploymentId: API.OperationMethod<
   PatchV2EmploymentsEmploymentIdRequest,
   EmploymentResponse,
   PatchV2EmploymentsEmploymentIdError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<PatchV2EmploymentsEmploymentIdRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8448, __c264, 0) as any as S.Schema<PatchV2EmploymentsEmploymentIdRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17097,15 +17644,15 @@ export type PatchV2EmploymentsEmploymentId2Error =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update employment ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update employment Updates the allowed employment fields. Contract details are not accepted by this endpoint. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const patchV2EmploymentsEmploymentId2: API.OperationMethod<
   PatchV2EmploymentsEmploymentId2Request,
   EmploymentResponse,
   PatchV2EmploymentsEmploymentId2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<PatchV2EmploymentsEmploymentId2Request>,
-  output: __S(7649, __c239, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8480, __c265, 0) as any as S.Schema<PatchV2EmploymentsEmploymentId2Request>,
+  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17126,11 +17673,11 @@ export const postV1EmploymentsEmploymentIdRiskReserveProofOfPayments: API.Operat
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8224,
-    __c257,
+    8512,
+    __c266,
     0,
   ) as any as S.Schema<PostV1EmploymentsEmploymentIdRiskReserveProofOfPaymentsRequest>,
-  output: __S(8256, __c258, 0) as any as S.Schema<RiskReserveProofOfPaymentResponse>,
+  output: __S(8544, __c267, 0) as any as S.Schema<RiskReserveProofOfPaymentResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17152,11 +17699,11 @@ export const postV1SandboxEmploymentsEmploymentIdRiskReserveProofOfPaymentsAppro
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8288,
-    __c259,
+    8576,
+    __c268,
     0,
   ) as any as S.Schema<PostV1SandboxEmploymentsEmploymentIdRiskReserveProofOfPaymentsApproveRequest>,
-  output: __S(8256, __c258, 0) as any as S.Schema<RiskReserveProofOfPaymentResponse>,
+  output: __S(8544, __c267, 0) as any as S.Schema<RiskReserveProofOfPaymentResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17177,7 +17724,7 @@ export const putCompanyLegalEntityAdministrativeDetails: API.OperationMethod<
   PutCompanyLegalEntityAdministrativeDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<PutCompanyLegalEntityAdministrativeDetailsRequest>,
+  input: __S(8608, __c269, 0) as any as S.Schema<PutCompanyLegalEntityAdministrativeDetailsRequest>,
   output: __S(
     1195,
     __c37,
@@ -17204,7 +17751,7 @@ export const putEmployeeAddress: API.OperationMethod<
   PutEmployeeAddressError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<PutEmployeeAddressRequest>,
+  input: __S(8640, __c270, 0) as any as S.Schema<PutEmployeeAddressRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17227,7 +17774,7 @@ export const putEmployeeBankAccount: API.OperationMethod<
   PutEmployeeBankAccountError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<PutEmployeeBankAccountRequest>,
+  input: __S(8672, __c271, 0) as any as S.Schema<PutEmployeeBankAccountRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17250,7 +17797,7 @@ export const putEmployeeEmergencyContact: API.OperationMethod<
   PutEmployeeEmergencyContactError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<PutEmployeeEmergencyContactRequest>,
+  input: __S(8704, __c272, 0) as any as S.Schema<PutEmployeeEmergencyContactRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17273,7 +17820,7 @@ export const putEmployeeFederalTaxes: API.OperationMethod<
   PutEmployeeFederalTaxesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<PutEmployeeFederalTaxesRequest>,
+  input: __S(8736, __c273, 0) as any as S.Schema<PutEmployeeFederalTaxesRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17296,7 +17843,7 @@ export const putEmployeePersonalDetails: API.OperationMethod<
   PutEmployeePersonalDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<PutEmployeePersonalDetailsRequest>,
+  input: __S(8800, __c275, 0) as any as S.Schema<PutEmployeePersonalDetailsRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17319,7 +17866,7 @@ export const putEmployeeStateTax: API.OperationMethod<
   PutEmployeeStateTaxError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<PutEmployeeStateTaxRequest>,
+  input: __S(8832, __c276, 0) as any as S.Schema<PutEmployeeStateTaxRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17336,14 +17883,14 @@ export type PutEmploymentAddressDetailsError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update address details Updates employment's address details. The address is replaced: optional fields that aren't sent are cleared. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update address details Updates employment's address details. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. The address is replaced: optional fields that aren't sent are cleared. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentAddressDetails: API.OperationMethod<
   PutEmploymentAddressDetailsRequest,
   EmploymentDetailsOnlyResponse,
   PutEmploymentAddressDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<PutEmploymentAddressDetailsRequest>,
+  input: __S(8864, __c277, 0) as any as S.Schema<PutEmploymentAddressDetailsRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17360,14 +17907,14 @@ export type PutEmploymentAdministrativeDetailsError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update administrative details Updates employment's administrative details. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update administrative details Updates employment's administrative details. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentAdministrativeDetails: API.OperationMethod<
   PutEmploymentAdministrativeDetailsRequest,
   EmploymentDetailsOnlyResponse,
   PutEmploymentAdministrativeDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<PutEmploymentAdministrativeDetailsRequest>,
+  input: __S(8896, __c278, 0) as any as S.Schema<PutEmploymentAdministrativeDetailsRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17384,14 +17931,14 @@ export type PutEmploymentBankAccountDetailsError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update bank account details Updates employment's bank account details. Returns 403 when the user the token acts for isn't allowed to manage this employee, or when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update bank account details Sets the employee's default bank account. Use it for active employees too, including Global Payroll employees: it is how you change an active employee's bank details through the API. **Which fields to send.** Fetch the fields for the employee's country from the [Show form schema](#tag/Countries/operation/get_v1_countries_country_code_form) endpoint. Pass the form `bank_account_details` for EOR employees and `global_payroll_bank_account_details` for Global Payroll employees. **The call replaces the bank details as a whole.** It sets the bank details of the employee's default bank account to exactly what you send. Bank details you leave out are cleared, so send every field each time, not only the ones that changed. Other bank accounts the employee has are not changed. If the employee has no bank account yet, the call creates one and makes it the default. If the employee has bank accounts but none of them is the default, the call adds a new account that is not the default. **When a new account waits for approval.** When Remote pays the employee's salary itself (Remote Payment Service, or US Global Payroll paid by Remote), a bank account created through this endpoint waits until a customer admin approves it in Remote. Changing an existing account keeps its approval status, except a US dollar account of an EOR employee in Colombia, which goes back to Remote for a check. **Errors you can get:** - 422 when the employee's bank account is under compliance review. Try again once the review is done. - 422 when the account holder doesn't match the employee's legal name. Remote checks this for some Global Payroll employees and contractors, depending on how they're paid. - 422 when the fields don't pass the country's form, with the fields that failed. - 422 for a contractor who has no billing address yet. - 403 when the user the token acts for isn't allowed to manage this employee, or when Remote has frozen the employee's data. Nothing changes. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentBankAccountDetails: API.OperationMethod<
   PutEmploymentBankAccountDetailsRequest,
   EmploymentDetailsOnlyResponse,
   PutEmploymentBankAccountDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<PutEmploymentBankAccountDetailsRequest>,
+  input: __S(8928, __c279, 0) as any as S.Schema<PutEmploymentBankAccountDetailsRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17407,15 +17954,15 @@ export type PutEmploymentBasicInformationError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update basic information Updates employment's basic information. Supported employment statuses: `created`, `job_title_review`, `created_reserve_paid`, `created_awaiting_reserve`. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update basic information Updates employment's basic information. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Supported employment statuses: `created`, `job_title_review`, `eligibility_check`, `created_reserve_paid`, `created_awaiting_reserve`. Frozen employee data remains editable in these statuses. Other frozen statuses return 403 before status validation. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentBasicInformation: API.OperationMethod<
   PutEmploymentBasicInformationRequest,
   EmploymentResponse,
   PutEmploymentBasicInformationError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<PutEmploymentBasicInformationRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(8960, __c280, 0) as any as S.Schema<PutEmploymentBasicInformationRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17430,14 +17977,14 @@ export type PutEmploymentBasicInformation2Error =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update basic information Updates employment's basic information. Supported employment statuses: `created`, `job_title_review`, `created_reserve_paid`, `created_awaiting_reserve`. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update basic information Updates employment's basic information. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Supported employment statuses: `created`, `job_title_review`, `eligibility_check`, `created_reserve_paid`, `created_awaiting_reserve`. Frozen employee data remains editable in these statuses. Other frozen statuses return 403 before status validation. A `person_slug` that names nobody is refused: the request answers 422 with a message-only error body, and nothing is changed. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentBasicInformation2: API.OperationMethod<
   PutEmploymentBasicInformationRequest2,
   EmploymentDetailsOnlyResponse,
   PutEmploymentBasicInformation2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<PutEmploymentBasicInformationRequest2>,
+  input: __S(8992, __c281, 0) as any as S.Schema<PutEmploymentBasicInformationRequest2>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17459,7 +18006,7 @@ export const putEmploymentBenefitOffers: API.OperationMethod<
   PutEmploymentBenefitOffersError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<PutEmploymentBenefitOffersRequest>,
+  input: __S(9024, __c282, 0) as any as S.Schema<PutEmploymentBenefitOffersRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17483,7 +18030,7 @@ export const putEmploymentBillingAddressDetails: API.OperationMethod<
   PutEmploymentBillingAddressDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<PutEmploymentBillingAddressDetailsRequest>,
+  input: __S(9056, __c283, 0) as any as S.Schema<PutEmploymentBillingAddressDetailsRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17500,14 +18047,14 @@ export type PutEmploymentContractDetailsError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update contract details Updates employment's contract details. A job title eligibility check verdict is required before contract details can be submitted. Run `POST /api/eor/v2/employments/{employment_id}/job-title-eligibility-check` first and send the `check_id` it returns as `additional_job_title_eligibility_check_slug`. A missing verdict, or one recorded against a different job title or role answer, is rejected -- the check is never evaluated as part of this request. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update contract details Updates employment's contract details. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 while the employee's data is frozen, before job-title checks or any writes. API callers have no freeze bypass. A job title eligibility check verdict is required before contract details can be submitted. Run `POST /api/eor/v2/employments/{employment_id}/job-title-eligibility-check` first and send the `check_id` it returns as `additional_job_title_eligibility_check_slug`. A missing verdict, or one recorded against a different job title or role answer, is rejected -- the check is never evaluated as part of this request. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentContractDetails: API.OperationMethod<
   PutEmploymentContractDetailsRequest,
   EmploymentDetailsOnlyResponse,
   PutEmploymentContractDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8832, __c276, 0) as any as S.Schema<PutEmploymentContractDetailsRequest>,
+  input: __S(9088, __c284, 0) as any as S.Schema<PutEmploymentContractDetailsRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17524,14 +18071,14 @@ export type PutEmploymentEmergencyContactError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update emergency contact Updates the employment's emergency contact details. This endpoint requires country-specific data. Query the **Show form schema** endpoint passing the country code and `emergency_contact_details` as path parameters to see the required fields for a given country. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update emergency contact Updates the employment's emergency contact details. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. This endpoint requires country-specific data. Query the **Show form schema** endpoint passing the country code and `emergency_contact_details` as path parameters to see the required fields for a given country. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentEmergencyContact: API.OperationMethod<
   PutEmploymentEmergencyContactRequest,
   EmploymentDetailsOnlyResponse,
   PutEmploymentEmergencyContactError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<PutEmploymentEmergencyContactRequest>,
+  input: __S(9184, __c287, 0) as any as S.Schema<PutEmploymentEmergencyContactRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17548,14 +18095,14 @@ export type PutEmploymentFederalTaxesError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update federal taxes Updates employment's federal taxes. Requirements to update federal taxes successfully: * Employment should be Global Payroll * Employment should be in the post-enrollment state * Employment should belong to USA Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update federal taxes Updates employment's federal taxes. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Requirements to update federal taxes successfully: * Employment should be Global Payroll * Employment should be in the post-enrollment state * Employment should belong to USA Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentFederalTaxes: API.OperationMethod<
   PutEmploymentFederalTaxesRequest,
   SuccessResponse,
   PutEmploymentFederalTaxesError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<PutEmploymentFederalTaxesRequest>,
+  input: __S(9216, __c288, 0) as any as S.Schema<PutEmploymentFederalTaxesRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17572,14 +18119,14 @@ export type PutEmploymentFederalTaxes2Error =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update federal taxes Updates employment's federal taxes. Requirements to update federal taxes successfully: * Employment should be Global Payroll * Employment should be in the post-enrollment state * Employment should belong to USA Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update federal taxes Updates employment's federal taxes. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Requirements to update federal taxes successfully: * Employment should be Global Payroll * Employment should be in the post-enrollment state * Employment should belong to USA Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentFederalTaxes2: API.OperationMethod<
   PutEmploymentFederalTaxesRequest2,
   SuccessResponse,
   PutEmploymentFederalTaxes2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<PutEmploymentFederalTaxesRequest2>,
+  input: __S(9248, __c289, 0) as any as S.Schema<PutEmploymentFederalTaxesRequest2>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17595,15 +18142,15 @@ export type PutEmploymentPersonalDetailsError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update personal details Updates employment's personal details. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update personal details Updates employment's personal details. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentPersonalDetails: API.OperationMethod<
   PutEmploymentPersonalDetailsRequest,
   EmploymentResponse,
   PutEmploymentPersonalDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<PutEmploymentPersonalDetailsRequest>,
-  output: __S(7649, __c239, 1) as any as S.Schema<EmploymentResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<PutEmploymentPersonalDetailsRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<EmploymentResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17619,14 +18166,14 @@ export type PutEmploymentPersonalDetails2Error =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update personal details Updates employment's personal details. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update personal details Updates employment's personal details. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 when Remote has frozen the employee's data. Contact Remote support if you think the freeze is an error. This endpoint requires and returns country-specific data. The exact required and returned fields will vary depending on which country the employment is in. To see the list of parameters for each country, see the **Show form schema** endpoint under the [Countries](#tag/Countries) category. Please note that the compliance requirements for each country are subject to change according to local laws. Given its continual updates, using Remote's [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) should be considered in order to avoid compliance issues and to have the latest version of a country requirements. If you are using this endpoint to build an integration, make sure you are dynamically collecting or displaying the latest parameters for each country by querying the _"Show form schema"_ endpoint. For more information on JSON Schemas, see the **How JSON Schemas work** documentation. To learn how you can dynamically generate forms to display in your UI, see the documentation for the [json-schema-form](https://developer.remote.com/docs/how-json-schemas-work) tool. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentPersonalDetails2: API.OperationMethod<
   PutEmploymentPersonalDetailsRequest2,
   EmploymentDetailsOnlyResponse,
   PutEmploymentPersonalDetails2Error,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8992, __c281, 0) as any as S.Schema<PutEmploymentPersonalDetailsRequest2>,
+  input: __S(9312, __c291, 0) as any as S.Schema<PutEmploymentPersonalDetailsRequest2>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17643,14 +18190,14 @@ export type PutEmploymentPricingPlanDetailsError =
   | Conflict
   | UnprocessableEntity
   | RemoteOpError;
-/** Update pricing plan details Updates the pricing plan for an employment. The frequency determines how often Remote bills the employer for management fees. Annual billing typically offers a discount. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Update pricing plan details Updates the pricing plan for an employment. The frequency determines how often Remote bills the employer for management fees. Annual billing typically offers a discount. Returns 403 unless one active role both permits managing this employee and covers their data scope. Existing onboarding access is preserved for incomplete employments. Returns 403 while the employee's data is frozen. API callers have no freeze bypass. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const putEmploymentPricingPlanDetails: API.OperationMethod<
   PutEmploymentPricingPlanDetailsRequest,
   EmploymentDetailsOnlyResponse,
   PutEmploymentPricingPlanDetailsError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<PutEmploymentPricingPlanDetailsRequest>,
+  input: __S(9344, __c292, 0) as any as S.Schema<PutEmploymentPricingPlanDetailsRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<EmploymentDetailsOnlyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17672,7 +18219,7 @@ export const putResignationValidate: API.OperationMethod<
   PutResignationValidateError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<PutResignationValidateRequest>,
+  input: __S(9376, __c293, 0) as any as S.Schema<PutResignationValidateRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17694,7 +18241,7 @@ export const putSandboxCompanyDefaultLegalEntity: API.OperationMethod<
   PutSandboxCompanyDefaultLegalEntityError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<PutSandboxCompanyDefaultLegalEntityRequest>,
+  input: __S(9408, __c294, 0) as any as S.Schema<PutSandboxCompanyDefaultLegalEntityRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17716,7 +18263,7 @@ export const putSandboxContractAmendmentApprove: API.OperationMethod<
   PutSandboxContractAmendmentApproveError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<PutSandboxContractAmendmentApproveRequest>,
+  input: __S(9440, __c295, 0) as any as S.Schema<PutSandboxContractAmendmentApproveRequest>,
   output: __S(1316, __c41, 4) as any as S.Schema<ContractAmendmentResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17738,7 +18285,7 @@ export const putSandboxContractAmendmentCancel: API.OperationMethod<
   PutSandboxContractAmendmentCancelError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<PutSandboxContractAmendmentCancelRequest>,
+  input: __S(9472, __c296, 0) as any as S.Schema<PutSandboxContractAmendmentCancelRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17756,7 +18303,7 @@ export const updateBenefitRenewalRequest: API.OperationMethod<
   UpdateBenefitRenewalRequestError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<UpdateBenefitRenewalRequestRequest>,
+  input: __S(9600, __c300, 0) as any as S.Schema<UpdateBenefitRenewalRequestRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17767,14 +18314,14 @@ export const updateBenefitRenewalRequest: API.OperationMethod<
 }));
 
 export type UpdateCancelOnboardingError = BadRequest | UnprocessableEntity | RemoteOpError;
-/** Cancel onboarding Cancel onboarding. Requirements for the cancellation to succeed: * Employment has to be in `invited`, `created`, `created_awaiting_reserve`, `created_reserve_paid`, `pre_hire` status * Employee must not have signed the employment contract ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
+/** Cancel onboarding Cancel onboarding. Requirements for the cancellation to succeed: * Employment has to be in `invited`, `created`, `created_awaiting_reserve`, `created_reserve_paid`, `pre_hire`, `job_title_review` or `eligibility_check` status * Employee must not have signed the employment contract ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:write` works too. */
 export const updateCancelOnboarding: API.OperationMethod<
   UpdateCancelOnboardingRequest,
   SuccessResponse,
   UpdateCancelOnboardingError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<UpdateCancelOnboardingRequest>,
+  input: __S(9632, __c301, 0) as any as S.Schema<UpdateCancelOnboardingRequest>,
   output: __S(3169, __c99, 1) as any as S.Schema<SuccessResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
@@ -17797,8 +18344,8 @@ export const updateContractorsEmploymentContractDocument: API.OperationMethod<
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9312,
-    __c291,
+    9664,
+    __c302,
     0,
   ) as any as S.Schema<UpdateContractorsEmploymentContractDocumentRequest>,
   output: __S(3650, __c114, 2) as any as S.Schema<CreateContractDocumentResponse>,
@@ -17824,8 +18371,8 @@ export const updatePayItem: API.OperationMethod<
   UpdatePayItemError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c292, 0) as any as S.Schema<UpdatePayItemRequest>,
-  output: __S(9346, __c292, 2) as any as S.Schema<PayItemResponse>,
+  input: __S(9696, __c303, 0) as any as S.Schema<UpdatePayItemRequest>,
+  output: __S(9698, __c303, 2) as any as S.Schema<PayItemResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17842,8 +18389,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(11457, __c358, 1) as any as S.Schema<ProjectResponse>,
+  input: __S(9728, __c304, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(11713, __c366, 1) as any as S.Schema<ProjectResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -17860,8 +18407,8 @@ export const updateWebhookCallback: API.OperationMethod<
   UpdateWebhookCallbackError,
   RemoteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<UpdateWebhookCallbackRequest>,
-  output: __S(12481, __c390, 1) as any as S.Schema<WebhookCallbackResponse>,
+  input: __S(9760, __c305, 0) as any as S.Schema<UpdateWebhookCallbackRequest>,
+  output: __S(12737, __c398, 1) as any as S.Schema<WebhookCallbackResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: RemoteServiceErrors,
   protocol: RemoteProtocol,
@@ -18165,6 +18712,7 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          file_position: S.optional(S.Number),
           index: S.Number,
           name: S.String,
           sample_data: S.optional(S.NullOr(S.String)),
@@ -18244,7 +18792,7 @@ function __c14(j: number): any {
           pending_reupload_mode: S.optional(S.NullOr(S.String)),
           processed_count: S.Number,
           reupload_merge_fields: S.optional(__S(0, __c0, 0)),
-          reupload_modes: S.optional(__S(10880, __c340, 0)),
+          reupload_modes: S.optional(__S(11136, __c348, 0)),
           reupload_unmatched_identifiers: S.optional(__S(0, __c0, 0)),
           server_metadata: S.optional(S.Unknown),
           stage: S.String,
@@ -18348,48 +18896,65 @@ function __c15(j: number): any {
     case 11:
       return S.Record(S.String, S.Unknown);
     case 12:
+      return S.Record(S.String, S.Unknown);
+    case 13:
       return S.suspend(() =>
         S.Struct({
           registered: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ImportJobRowMetadataLoginEmailSignalsPersonal" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          personal: S.optional(__S(492, __c15, 12)),
-          sso_enforced: S.optional(S.Boolean),
-          work: S.optional(__S(492, __c15, 12)),
-        }),
-      ).annotate({ identifier: "ImportJobRowMetadataLoginEmailSignals" });
     case 14:
       return S.suspend(() =>
         S.Struct({
+          personal: S.optional(__S(493, __c15, 13)),
+          sso_enforced: S.optional(S.Boolean),
+          work: S.optional(__S(493, __c15, 13)),
+        }),
+      ).annotate({ identifier: "ImportJobRowMetadataLoginEmailSignals" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          currency_code: S.String,
+        }),
+      ).annotate({ identifier: "ImportJobRowMetadataPaidReserveExceededEstimate" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          estimate: S.NullOr(__S(495, __c15, 15)),
+        }),
+      ).annotate({ identifier: "ImportJobRowMetadataPaidReserveExceeded" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          client_name_check_notes: S.optional(__S(491, __c15, 11)),
           invite_outcome: S.optional(S.String),
-          job_title_eligibility_notes: S.optional(__S(491, __c15, 11)),
-          login_email_signals: S.optional(__S(493, __c15, 13)),
+          job_title_eligibility_notes: S.optional(__S(492, __c15, 12)),
+          login_email_signals: S.optional(__S(494, __c15, 14)),
+          paid_reserve_exceeded: S.optional(__S(496, __c15, 16)),
         }),
       ).annotate({ identifier: "ImportJobRowMetadata" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           user_type: S.String,
         }),
       ).annotate({ identifier: "ImportJobRowRowErrorDetailsAmbiguousItemCreatedByRolesItem" });
-    case 16:
-      return S.Array(__S(495, __c15, 15));
-    case 17:
+    case 19:
+      return S.Array(__S(498, __c15, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          roles: S.optional(__S(496, __c15, 16)),
+          roles: S.optional(__S(499, __c15, 19)),
           slug: S.String,
         }),
       ).annotate({ identifier: "ImportJobRowRowErrorDetailsAmbiguousItemCreatedBy" });
-    case 18:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           amount: S.NullOr(S.Number),
-          created_by: S.NullOr(__S(497, __c15, 17)),
+          created_by: S.NullOr(__S(500, __c15, 20)),
           effective_date: S.NullOr(S.String),
           employee_identifier: S.NullOr(S.String),
           end_date: S.NullOr(S.String),
@@ -18399,15 +18964,15 @@ function __c15(j: number): any {
           slug: S.String,
         }),
       ).annotate({ identifier: "ImportJobRowRowErrorDetailsAmbiguousItem" });
-    case 19:
-      return S.Array(__S(498, __c15, 18));
-    case 20:
+    case 22:
+      return S.Array(__S(501, __c15, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          ambiguous: S.optional(__S(499, __c15, 19)),
+          ambiguous: S.optional(__S(502, __c15, 22)),
         }),
       ).annotate({ identifier: "ImportJobRowRowErrorDetails" });
-    case 21:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.NullOr(S.String)),
@@ -18415,38 +18980,38 @@ function __c15(j: number): any {
           messages: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "ImportJobRowError" });
-    case 22:
-      return S.Array(__S(501, __c15, 21));
-    case 23:
+    case 25:
+      return S.Array(__S(504, __c15, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           data: __S(512, __c16, 0),
           errors: __S(490, __c15, 10),
-          metadata: S.optional(__S(494, __c15, 14)),
-          row_error_details: S.optional(__S(500, __c15, 20)),
+          metadata: S.optional(__S(497, __c15, 17)),
+          row_error_details: S.optional(__S(503, __c15, 23)),
           row_errors: S.optional(S.Unknown),
-          row_level_errors: S.optional(__S(502, __c15, 22)),
+          row_level_errors: S.optional(__S(505, __c15, 25)),
           row_number: S.Number,
           schema_variant_id: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
-          submission_errors: S.optional(__S(502, __c15, 22)),
+          submission_errors: S.optional(__S(505, __c15, 25)),
         }),
       ).annotate({ identifier: "ImportJobRow" });
-    case 24:
-      return S.Array(__S(503, __c15, 23));
-    case 25:
+    case 27:
+      return S.Array(__S(506, __c15, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          failures: __S(504, __c15, 24),
-          imported: __S(504, __c15, 24),
-          pending: __S(504, __c15, 24),
-          retryable: __S(504, __c15, 24),
-          skipped: __S(504, __c15, 24),
-          successes: __S(504, __c15, 24),
-          unprocessable: __S(504, __c15, 24),
+          failures: __S(507, __c15, 27),
+          imported: __S(507, __c15, 27),
+          pending: __S(507, __c15, 27),
+          retryable: __S(507, __c15, 27),
+          skipped: __S(507, __c15, 27),
+          successes: __S(507, __c15, 27),
+          unprocessable: __S(507, __c15, 27),
         }),
       ).annotate({ identifier: "ImportJobRowsResponseDataRows" });
-    case 26:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           aggregates: S.optional(__S(486, __c15, 6)),
@@ -18454,16 +19019,16 @@ function __c15(j: number): any {
           counts_by_status: __S(489, __c15, 9),
           current_page: S.Number,
           match_count: S.optional(S.Number),
-          ordered_rows: S.optional(__S(10080, __c315, 0)),
-          rows: __S(505, __c15, 25),
+          ordered_rows: S.optional(__S(10336, __c323, 0)),
+          rows: __S(508, __c15, 28),
           total_count: S.Number,
           total_pages: S.Number,
         }),
       ).annotate({ identifier: "ImportJobRowsResponseData" });
-    case 27:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          data: __S(506, __c15, 26),
+          data: __S(509, __c15, 29),
         }),
       ).annotate({ identifier: "ImportJobRowsResponse" });
   }
@@ -18828,7 +19393,7 @@ function __c33(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/company-departments", code: 200 })),
       ).annotate({ identifier: "GetCompanyDepartmentsRequest" });
     case 1:
-      return S.Array(__S(12672, __c396, 0));
+      return S.Array(__S(12928, __c404, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19299,7 +19864,7 @@ function __c47(j: number): any {
         ),
       ).annotate({ identifier: "GetCompanyWebhookCallbacksRequest" });
     case 1:
-      return S.Array(__S(12448, __c389, 0));
+      return S.Array(__S(12704, __c397, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19533,10 +20098,10 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          custom_days: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
           employment_id: S.String,
           id: S.String,
-          items: __S(10113, __c316, 1),
+          items: __S(10369, __c324, 1),
           next_invoice_at: S.optional(S.NullOr(S.String)),
           note: S.optional(S.NullOr(S.String)),
           nr_occurrences: S.optional(S.NullOr(S.Number)),
@@ -19826,7 +20391,7 @@ function __c65(j: number): any {
         S.Struct({
           company_product: __S(2081, __c65, 1),
           company_product_discount: __S(2082, __c65, 2),
-          currency: __S(6592, __c206, 0),
+          currency: __S(6656, __c208, 0),
           eligibility_questionnaire: S.optional(__S(2656, __c83, 0)),
           is_termination_fees_enabled: S.optional(S.Boolean),
           price: __S(2083, __c65, 3),
@@ -19885,7 +20450,7 @@ function __c67(j: number): any {
         ),
       ).annotate({ identifier: "GetContractorsEmploymentRatesRequest" });
     case 1:
-      return S.Array(__S(11810, __c369, 2));
+      return S.Array(__S(12066, __c377, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19937,9 +20502,9 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currency: S.NullOr(S.String),
-          custom_days: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
           employment_id: S.String,
-          items: __S(10113, __c316, 1),
+          items: __S(10369, __c324, 1),
           note: S.optional(S.String),
           nr_occurrences: S.optional(S.Number),
           number: S.optional(S.String),
@@ -19966,14 +20531,14 @@ function __c70(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/cost-calculator/countries", code: 200 })),
       ).annotate({ identifier: "GetCostCalculatorCountriesRequest" });
     case 1:
-      return S.Array(__S(6529, __c204, 1));
+      return S.Array(__S(6593, __c206, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           availability: S.String,
           child_regions: __S(2241, __c70, 1),
           code: S.String,
-          currency: __S(6592, __c206, 0),
+          currency: __S(6656, __c208, 0),
           has_additional_fields: S.optional(S.Boolean),
           name: S.String,
           original_country_slug: S.String,
@@ -20035,7 +20600,7 @@ function __c73(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/countries", code: 200 })),
       ).annotate({ identifier: "GetCountriesRequest" });
     case 1:
-      return S.Array(__S(12994, __c406, 2));
+      return S.Array(__S(13250, __c414, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20054,6 +20619,8 @@ function __c74(j: number): any {
           employment_id: S.optional(S.String.pipe(T.Query())),
           jurisdiction: S.optional(S.String.pipe(T.Query())),
           offboarding_type: S.optional(S.String.pipe(T.Query())),
+          last_working_day: S.optional(S.String.pipe(T.Query())),
+          termination_date: S.optional(S.String.pipe(T.Query())),
           only_for_testing_include_scheduled_benefit_groups: S.optional(S.Boolean.pipe(T.Query())),
           skip_benefits: S.optional(S.Boolean.pipe(T.Query())),
           json_schema_version: S.optional(S.Unknown.pipe(T.Query())),
@@ -20154,7 +20721,7 @@ function __c78(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/custom-fields", code: 200 })),
       ).annotate({ identifier: "GetCustomFieldsRequest" });
     case 1:
-      return S.Array(__S(9088, __c284, 0));
+      return S.Array(__S(9152, __c286, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20272,7 +20839,7 @@ function __c84(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/direct-offboardings", code: 200 })),
       ).annotate({ identifier: "GetDirectOffboardingsRequest" });
     case 1:
-      return S.Array(__S(9504, __c297, 0));
+      return S.Array(__S(9536, __c298, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20427,7 +20994,7 @@ function __c91(j: number): any {
 function __c92(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9600, __c300, 0));
+      return S.Array(__S(9856, __c308, 0));
   }
 }
 function __c93(j: number): any {
@@ -20879,7 +21446,7 @@ function __c110(j: number): any {
 function __c111(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9795, __c306, 3));
+      return S.Array(__S(10051, __c314, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -20998,7 +21565,7 @@ function __c115(j: number): any {
           external_id: S.optional(S.NullOr(S.String)),
           employment_model: S.NullOr(S.String),
           personal_email: S.String,
-          country: S.NullOr(__S(12994, __c406, 2)),
+          country: S.NullOr(__S(13250, __c414, 2)),
           user_status: S.optional(S.String),
           seniority_date: S.optional(S.String),
           bank_account_details: __S(2752, __c86, 0),
@@ -21295,8 +21862,8 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
-          statuses: S.optional(__S(10880, __c340, 0).pipe(T.Query())),
-          except_statuses: S.optional(__S(10880, __c340, 0).pipe(T.Query())),
+          statuses: S.optional(__S(11136, __c348, 0).pipe(T.Query())),
+          except_statuses: S.optional(__S(11136, __c348, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -21378,7 +21945,7 @@ function __c123(j: number): any {
           compensation: __S(3937, __c123, 1),
           contract_details: S.Unknown,
           contract_id: S.String,
-          country: __S(12994, __c406, 2),
+          country: __S(13250, __c414, 2),
           effective_at: S.String,
           job_title: S.String,
           status: S.String,
@@ -21563,7 +22130,7 @@ function __c129(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          employment_agreement: __S(9696, __c303, 0),
+          employment_agreement: __S(9952, __c311, 0),
         }),
       ).annotate({ identifier: "EmploymentAgreementPreviewResponseData" });
     case 2:
@@ -21886,7 +22453,7 @@ function __c139(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          country: S.NullOr(__S(12994, __c406, 2)),
+          country: S.NullOr(__S(13250, __c414, 2)),
           department: S.optional(S.NullOr(S.String)),
           department_id: S.optional(S.NullOr(S.String)),
           employment_lifecycle_stage: S.String,
@@ -21987,7 +22554,7 @@ function __c141(j: number): any {
           external_id: S.optional(S.NullOr(S.String)),
           employment_model: S.NullOr(S.String),
           personal_email: S.String,
-          country: S.NullOr(__S(12994, __c406, 2)),
+          country: S.NullOr(__S(13250, __c414, 2)),
           user_status: S.optional(S.String),
           seniority_date: S.optional(S.String),
           bank_account_details: __S(2752, __c86, 0),
@@ -22034,7 +22601,7 @@ function __c144(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(10880, __c340, 0).pipe(T.Query())),
+          status: S.optional(__S(11136, __c348, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/expenses", code: 200 })),
@@ -22165,8 +22732,8 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contract_id: S.String,
-          employment_document: S.NullOr(__S(9600, __c300, 0)),
-          employment_image: S.NullOr(__S(9600, __c300, 0)),
+          employment_document: S.NullOr(__S(9856, __c308, 0)),
+          employment_image: S.NullOr(__S(9856, __c308, 0)),
           status: S.String,
         }),
       ).annotate({ identifier: "IdentityVerification" });
@@ -22238,7 +22805,7 @@ function __c153(j: number): any {
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          incentives: S.optional(__S(12768, __c399, 0)),
+          incentives: S.optional(__S(13024, __c407, 0)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -22264,7 +22831,7 @@ function __c154(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/incentives/recurring", code: 200 })),
       ).annotate({ identifier: "GetIncentivesRecurringRequest" });
     case 1:
-      return S.Array(__S(10720, __c335, 0));
+      return S.Array(__S(10976, __c343, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22565,6 +23132,7 @@ function __c167(j: number): any {
           redlining_help_email: S.NullOr(S.String),
           slug: S.String,
           status: S.NullOr(S.String),
+          sub_status: S.NullOr(S.String),
           supports_redlining: S.NullOr(S.Boolean),
           type: S.String,
         }),
@@ -22594,7 +23162,7 @@ function __c168(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/pay-items", code: 200 })),
       ).annotate({ identifier: "GetPayItemsRequest" });
     case 1:
-      return S.Array(__S(11074, __c346, 2));
+      return S.Array(__S(11330, __c354, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22625,7 +23193,7 @@ function __c169(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          country: __S(12994, __c406, 2),
+          country: __S(13250, __c414, 2),
           cycle_frequency: S.String,
           cycles: __S(5441, __c170, 1),
           owned_by_remote: S.Boolean,
@@ -22680,7 +23248,7 @@ function __c171(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          country: __S(12994, __c406, 2),
+          country: __S(13250, __c414, 2),
           cycle_frequency: S.String,
           cycles: __S(5441, __c170, 1),
           id: S.String,
@@ -22718,7 +23286,7 @@ function __c172(j: number): any {
         S.Struct({
           approval_date: S.NullOr(S.String),
           benefits_total: S.Number,
-          country: __S(12994, __c406, 2),
+          country: __S(13250, __c414, 2),
           currency_code: S.String,
           cutoff_date: S.optional(S.NullOr(S.String)),
           employee_details: __S(5538, __c173, 2),
@@ -22869,7 +23437,7 @@ function __c178(j: number): any {
       return S.suspend(() =>
         S.Struct({
           approval_date: S.NullOr(S.String),
-          country: __S(12994, __c406, 2),
+          country: __S(13250, __c414, 2),
           currency_code: S.String,
           cutoff_date: S.optional(S.NullOr(S.String)),
           expected_payout_date: S.String,
@@ -23023,7 +23591,7 @@ function __c185(j: number): any {
 function __c186(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(13024, __c407, 0));
+      return S.Array(__S(13280, __c415, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/project-eligible-leads", code: 200 })),
@@ -23047,7 +23615,7 @@ function __c187(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "GetProjectsRequest" });
     case 1:
-      return S.Array(__S(11424, __c357, 0));
+      return S.Array(__S(11680, __c365, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23235,35 +23803,12 @@ function __c193(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          employment_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/scim/v2/Groups/{id}", code: 200 })),
       ).annotate({ identifier: "GetScimGroupRequest" });
   }
 }
 function __c194(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _ref: S.optional(S.String.pipe(T.Body("$ref"))),
-          display: S.optional(S.String),
-          value: S.String,
-        }),
-      ).annotate({ identifier: "IntegrationsScimGroupMembersItem" });
-    case 1:
-      return S.Array(__S(6208, __c194, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.String,
-          id: S.String,
-          members: __S(6209, __c194, 1),
-          meta: S.optional(__S(6240, __c195, 0)),
-          schemas: __S(0, __c0, 0),
-        }),
-      ).annotate({ identifier: "IntegrationsScimGroup" });
-  }
-}
-function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23275,6 +23820,30 @@ function __c195(j: number): any {
       ).annotate({ identifier: "IntegrationsScimGroupMeta" });
   }
 }
+function __c195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _ref: S.optional(S.String.pipe(T.Body("$ref"))),
+          display: S.optional(S.String),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "IntegrationsScimGroupMembersItem" });
+    case 1:
+      return S.Array(__S(6240, __c195, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.String,
+          id: S.String,
+          members: __S(6241, __c195, 1),
+          meta: S.optional(__S(6208, __c194, 0)),
+          schemas: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "IntegrationsScimGroup" });
+  }
+}
 function __c196(j: number): any {
   switch (j) {
     case 0:
@@ -23283,14 +23852,19 @@ function __c196(j: number): any {
           startIndex: S.optional(S.Number.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          employment_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/scim/v2/Groups", code: 200 })),
       ).annotate({ identifier: "GetScimGroupsRequest" });
+  }
+}
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(6242, __c195, 2));
     case 1:
-      return S.Array(__S(6210, __c194, 2));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          Resources: __S(6273, __c196, 1),
+          Resources: __S(6304, __c197, 0),
           itemsPerPage: S.Number,
           schemas: __S(0, __c0, 0),
           startIndex: S.Number,
@@ -23299,17 +23873,18 @@ function __c196(j: number): any {
       ).annotate({ identifier: "IntegrationsScimGroupListResponse" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          employment_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/scim/v2/Users/{id}", code: 200 })),
       ).annotate({ identifier: "GetScimUserRequest" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23320,7 +23895,7 @@ function __c198(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationsScimUserEmailsItem" });
     case 1:
-      return S.Array(__S(6336, __c198, 0));
+      return S.Array(__S(6368, __c199, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23345,7 +23920,7 @@ function __c198(j: number): any {
         S.Struct({
           department: S.optional(S.String),
           employeeNumber: S.optional(S.NullOr(S.String)),
-          manager: S.optional(__S(6339, __c198, 3)),
+          manager: S.optional(__S(6371, __c199, 3)),
         }),
       ).annotate({
         identifier: "IntegrationsScimUserUrnIetfParamsScimSchemasExtensionEnterprise20User",
@@ -23355,14 +23930,14 @@ function __c198(j: number): any {
         S.Struct({
           active: S.Boolean,
           displayName: S.optional(S.String),
-          emails: __S(6337, __c198, 1),
+          emails: __S(6369, __c199, 1),
           id: S.String,
-          meta: S.optional(__S(6240, __c195, 0)),
-          name: __S(6338, __c198, 2),
+          meta: S.optional(__S(6208, __c194, 0)),
+          name: __S(6370, __c199, 2),
           nickName: S.optional(S.String),
           schemas: __S(0, __c0, 0),
           urn_ietf_params_scim_schemas_extension_enterprise_2_0_User: S.optional(
-            __S(6340, __c198, 4).pipe(
+            __S(6372, __c199, 4).pipe(
               T.Body("urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"),
             ),
           ),
@@ -23371,7 +23946,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "IntegrationsScimUser" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23379,14 +23954,19 @@ function __c199(j: number): any {
           startIndex: S.optional(S.Number.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          employment_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/scim/v2/Users", code: 200 })),
       ).annotate({ identifier: "GetScimUsersRequest" });
+  }
+}
+function __c201(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(6373, __c199, 5));
     case 1:
-      return S.Array(__S(6341, __c198, 5));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          Resources: __S(6369, __c199, 1),
+          Resources: __S(6432, __c201, 0),
           itemsPerPage: S.Number,
           schemas: __S(0, __c0, 0),
           startIndex: S.Number,
@@ -23395,7 +23975,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "IntegrationsScimUserListResponse" });
   }
 }
-function __c200(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23413,12 +23993,12 @@ function __c200(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6401, __c200, 1)),
+          data: S.optional(__S(6465, __c202, 1)),
         }),
       ).annotate({ identifier: "SSOConfigurationResponse" });
   }
 }
-function __c201(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23436,12 +24016,12 @@ function __c201(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6433, __c201, 1)),
+          data: S.optional(__S(6497, __c203, 1)),
         }),
       ).annotate({ identifier: "SSOConfigurationDetailsResponse" });
   }
 }
-function __c202(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23451,15 +24031,15 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetTestSchemaRequest" });
   }
 }
-function __c203(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           company_name: S.optional(S.String),
           employer_currency_slug: S.String,
-          employments: __S(6564, __c205, 4),
-          global_discount: S.optional(__S(6562, __c205, 2)),
+          employments: __S(6628, __c207, 4),
+          global_discount: S.optional(__S(6626, __c207, 2)),
           include_benefits: S.optional(S.Boolean),
           include_cost_breakdowns: S.optional(S.Boolean),
           include_management_fee: S.optional(S.Boolean),
@@ -23487,7 +24067,7 @@ function __c203(j: number): any {
         }),
       ).annotate({ identifier: "CostCalculatorCost" });
     case 3:
-      return S.Array(__S(6498, __c203, 2));
+      return S.Array(__S(6562, __c205, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -23500,25 +24080,25 @@ function __c203(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          annual_benefits_breakdown: S.optional(__S(6499, __c203, 3)),
+          annual_benefits_breakdown: S.optional(__S(6563, __c205, 3)),
           annual_benefits_total: S.optional(S.Number),
-          annual_contributions_breakdown: S.optional(__S(6499, __c203, 3)),
+          annual_contributions_breakdown: S.optional(__S(6563, __c205, 3)),
           annual_contributions_total: S.Number,
           annual_gross_salary: S.Number,
           annual_indirect_tax: S.optional(S.Number),
           annual_management_fee: S.optional(S.Number),
           annual_total: S.Number,
-          currency: __S(6592, __c206, 0),
-          discount: S.optional(__S(6500, __c203, 4)),
-          extra_statutory_payments_breakdown: S.optional(__S(6499, __c203, 3)),
+          currency: __S(6656, __c208, 0),
+          discount: S.optional(__S(6564, __c205, 4)),
+          extra_statutory_payments_breakdown: S.optional(__S(6563, __c205, 3)),
           extra_statutory_payments_total: S.Number,
-          fringe_benefits_tax_breakdown: S.optional(__S(6499, __c203, 3)),
+          fringe_benefits_tax_breakdown: S.optional(__S(6563, __c205, 3)),
           fringe_benefits_tax_total: S.optional(S.Number),
-          monthly_benefits_breakdown: S.optional(__S(6499, __c203, 3)),
+          monthly_benefits_breakdown: S.optional(__S(6563, __c205, 3)),
           monthly_benefits_total: S.optional(S.Number),
-          monthly_contributions_breakdown: S.optional(__S(6499, __c203, 3)),
+          monthly_contributions_breakdown: S.optional(__S(6563, __c205, 3)),
           monthly_contributions_total: S.Number,
-          monthly_fringe_benefits_tax_breakdown: S.optional(__S(6499, __c203, 3)),
+          monthly_fringe_benefits_tax_breakdown: S.optional(__S(6563, __c205, 3)),
           monthly_fringe_benefits_tax_total: S.optional(S.Number),
           monthly_gross_salary: S.Number,
           monthly_indirect_tax: S.optional(S.Number),
@@ -23538,42 +24118,42 @@ function __c203(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          country: __S(6497, __c203, 1),
+          country: __S(6561, __c205, 1),
           country_benefits_details_url: S.NullOr(S.String),
           country_guide_url: S.NullOr(S.String),
-          employer_currency_costs: __S(6501, __c203, 5),
+          employer_currency_costs: __S(6565, __c205, 5),
           has_extra_statutory_payment: S.Boolean,
           has_fringe_benefits_tax: S.optional(S.Boolean),
-          indirect_tax_summary: S.optional(S.NullOr(__S(6502, __c203, 6))),
+          indirect_tax_summary: S.optional(S.NullOr(__S(6566, __c205, 6))),
           minimum_onboarding_time: S.NullOr(S.Number),
-          region: __S(6529, __c204, 1),
-          regional_currency_costs: __S(6501, __c203, 5),
+          region: __S(6593, __c206, 1),
+          regional_currency_costs: __S(6565, __c205, 5),
         }),
       ).annotate({ identifier: "CostCalculatorEmployment" });
     case 8:
-      return S.Array(__S(6503, __c203, 7));
+      return S.Array(__S(6567, __c205, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          employments: S.optional(__S(6504, __c203, 8)),
+          employments: S.optional(__S(6568, __c205, 8)),
         }),
       ).annotate({ identifier: "CostCalculatorEstimateResponseData" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6505, __c203, 9),
+          data: __S(6569, __c205, 9),
         }),
       ).annotate({ identifier: "CostCalculatorEstimateResponse" });
   }
 }
-function __c204(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(6529, __c204, 1)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(6593, __c206, 1)));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          child_regions: S.optional(__S(6528, __c204, 0)),
+          child_regions: S.optional(__S(6592, __c206, 0)),
           code: S.optional(S.NullOr(S.String)),
           name: S.String,
           slug: S.String,
@@ -23582,7 +24162,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "MinimalRegion" });
   }
 }
-function __c205(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23592,7 +24172,7 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "CostCalculatorBenefitParam" });
     case 1:
-      return S.Array(__S(6560, __c205, 0));
+      return S.Array(__S(6624, __c207, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23611,8 +24191,8 @@ function __c205(j: number): any {
           annual_gross_salary_in_employer_currency: S.optional(S.Number),
           annual_total_cost: S.optional(S.Number),
           annual_total_cost_in_employer_currency: S.optional(S.Number),
-          benefits: S.optional(__S(6561, __c205, 1)),
-          discount: S.optional(__S(6562, __c205, 2)),
+          benefits: S.optional(__S(6625, __c207, 1)),
+          discount: S.optional(__S(6626, __c207, 2)),
           employment_term: S.optional(S.String),
           region_slug: S.String,
           regional_to_employer_exchange_rate: S.optional(S.String),
@@ -23620,10 +24200,10 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "CostCalculatorEmploymentParam" });
     case 4:
-      return S.Array(__S(6563, __c205, 3));
+      return S.Array(__S(6627, __c207, 3));
   }
 }
-function __c206(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23636,7 +24216,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "Currency" });
   }
 }
-function __c207(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23654,7 +24234,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "GetTimeoffRequest" });
   }
 }
-function __c208(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23664,7 +24244,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetTimeoffByIdRequest" });
   }
 }
-function __c209(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23680,22 +24260,22 @@ function __c209(j: number): any {
         }),
       ).annotate({ identifier: "TimeoffTypeResponse" });
     case 2:
-      return S.Array(__S(6689, __c209, 1));
+      return S.Array(__S(6753, __c211, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          timeoff_types: __S(6690, __c209, 2),
+          timeoff_types: __S(6754, __c211, 2),
         }),
       ).annotate({ identifier: "ListTimeoffTypesResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6691, __c209, 3)),
+          data: S.optional(__S(6755, __c211, 3)),
         }),
       ).annotate({ identifier: "ListTimeoffTypesResponse" });
   }
 }
-function __c210(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23706,18 +24286,18 @@ function __c210(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timesheet: __S(6758, __c211, 6),
+          timesheet: __S(6822, __c213, 6),
         }),
       ).annotate({ identifier: "TimesheetResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6721, __c210, 1)),
+          data: S.optional(__S(6785, __c212, 1)),
         }),
       ).annotate({ identifier: "TimesheetResponse" });
   }
 }
-function __c211(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23730,8 +24310,8 @@ function __c211(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          day: __S(6752, __c211, 0),
-          night: __S(6752, __c211, 0),
+          day: __S(6816, __c213, 0),
+          night: __S(6816, __c213, 0),
         }),
       ).annotate({ identifier: "TimeBreakdown" });
     case 2:
@@ -23746,7 +24326,7 @@ function __c211(j: number): any {
           night_hours: __S(6048, __c189, 0),
           notes: S.NullOr(S.String),
           on_call_restriction: S.optional(S.NullOr(S.String)),
-          time_breakdown: __S(6753, __c211, 1),
+          time_breakdown: __S(6817, __c213, 1),
           timezone: S.String,
           total_hours: __S(6048, __c189, 0),
           type: S.String,
@@ -23754,7 +24334,7 @@ function __c211(j: number): any {
         }),
       ).annotate({ identifier: "TimeTracking" });
     case 3:
-      return S.Array(__S(6754, __c211, 2));
+      return S.Array(__S(6818, __c213, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -23766,7 +24346,7 @@ function __c211(j: number): any {
         }),
       ).annotate({ identifier: "TopUpTimeTracking" });
     case 5:
-      return S.Array(__S(6756, __c211, 4));
+      return S.Array(__S(6820, __c213, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -23787,10 +24367,10 @@ function __c211(j: number): any {
           start_date: S.String,
           status: S.String,
           submitted_at: S.NullOr(S.String),
-          time_trackings: __S(6755, __c211, 3),
+          time_trackings: __S(6819, __c213, 3),
           timeoff_hours: S.optional(__S(6048, __c189, 0)),
           top_up_hours: __S(6048, __c189, 0),
-          top_up_time_trackings: __S(6757, __c211, 5),
+          top_up_time_trackings: __S(6821, __c213, 5),
           total_hours: __S(6048, __c189, 0),
           unpaid_break_hours: __S(6048, __c189, 0),
           weekend_hours: __S(6048, __c189, 0),
@@ -23798,7 +24378,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "Timesheet" });
   }
 }
-function __c212(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23811,12 +24391,12 @@ function __c212(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/timesheets", code: 200 })),
       ).annotate({ identifier: "GetTimesheetsRequest" });
     case 1:
-      return S.Array(__S(6758, __c211, 6));
+      return S.Array(__S(6822, __c213, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
-          timesheets: S.optional(__S(6785, __c212, 1)),
+          timesheets: S.optional(__S(6849, __c214, 1)),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
         }),
@@ -23824,12 +24404,12 @@ function __c212(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6786, __c212, 2)),
+          data: S.optional(__S(6850, __c214, 2)),
         }),
       ).annotate({ identifier: "ListTimesheetsResponse" });
   }
 }
-function __c213(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23839,7 +24419,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "GetTravelLetterRequestRequest" });
   }
 }
-function __c214(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23851,15 +24431,15 @@ function __c214(j: number): any {
       ).annotate({ identifier: "TravelLetterUser" });
   }
 }
-function __c215(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           additional_information: S.String,
-          destination_country: __S(12994, __c406, 2),
+          destination_country: __S(13250, __c414, 2),
           embassy_address: S.String,
-          employer_approver: S.NullOr(__S(6848, __c214, 0)),
+          employer_approver: S.NullOr(__S(6912, __c216, 0)),
           employer_special_instructions: S.NullOr(S.String),
           id: S.String,
           reason: S.String,
@@ -23875,28 +24455,28 @@ function __c215(j: number): any {
           travel_document_number: S.String,
           travel_reason: S.String,
           travel_reason_details: S.String,
-          user: S.NullOr(__S(6848, __c214, 0)),
+          user: S.NullOr(__S(6912, __c216, 0)),
         }),
       ).annotate({ identifier: "TravelLetterRequest" });
   }
 }
-function __c216(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          travel_letter_request: __S(6880, __c215, 0),
+          travel_letter_request: __S(6944, __c217, 0),
         }),
       ).annotate({ identifier: "TravelLetterResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6912, __c216, 0),
+          data: __S(6976, __c218, 0),
         }),
       ).annotate({ identifier: "TravelLetterResponse" });
   }
 }
-function __c217(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23911,25 +24491,25 @@ function __c217(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/travel-letter-requests", code: 200 })),
       ).annotate({ identifier: "GetTravelLetterRequestsRequest" });
     case 1:
-      return S.Array(__S(6880, __c215, 0));
+      return S.Array(__S(6944, __c217, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
-          travel_letter_requests: S.optional(__S(6945, __c217, 1)),
+          travel_letter_requests: S.optional(__S(7009, __c219, 1)),
         }),
       ).annotate({ identifier: "ListTravelLettersResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6946, __c217, 2)),
+          data: S.optional(__S(7010, __c219, 2)),
         }),
       ).annotate({ identifier: "ListTravelLettersResponse" });
   }
 }
-function __c218(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23956,7 +24536,7 @@ function __c218(j: number): any {
           account_holder: S.NullOr(S.String),
           account_number: S.NullOr(S.String),
           ach_routing_number: S.NullOr(S.String),
-          address: S.NullOr(__S(6977, __c218, 1)),
+          address: S.NullOr(__S(7041, __c220, 1)),
           bank_code: S.NullOr(S.String),
           bank_name: S.NullOr(S.String),
           branch_code: S.NullOr(S.String),
@@ -23976,12 +24556,12 @@ function __c218(j: number): any {
         }),
       ).annotate({ identifier: "PayInBankAccount" });
     case 3:
-      return S.Array(__S(6978, __c218, 2));
+      return S.Array(__S(7042, __c220, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           amount_due: S.Number,
-          bank_accounts: S.NullOr(__S(6979, __c218, 3)),
+          bank_accounts: S.NullOr(__S(7043, __c220, 3)),
           currency: S.String,
           due_date: S.NullOr(S.String),
           pay_in_method: S.String,
@@ -23992,71 +24572,15 @@ function __c218(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          pay_in_details: __S(6980, __c218, 4),
+          pay_in_details: __S(7044, __c220, 4),
         }),
       ).annotate({ identifier: "ContractorInvoicePayInDetailsResponseData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(6981, __c218, 5),
+          data: __S(7045, __c220, 5),
         }),
       ).annotate({ identifier: "ContractorInvoicePayInDetailsResponse" });
-  }
-}
-function __c219(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          event_type: S.optional(S.String.pipe(T.Query())),
-          successfully_delivered: S.optional(S.Boolean.pipe(T.Query())),
-          company_id: S.optional(S.String.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          sort_by: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/webhook-events", code: 200 })),
-      ).annotate({ identifier: "GetWebhookEventsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          company_id: S.String,
-          event_type: S.String,
-          first_triggered_at: S.String,
-          id: S.String,
-          last_triggered_at: S.String,
-          successfully_delivered: S.Boolean,
-        }),
-      ).annotate({ identifier: "WebhookEvent" });
-    case 2:
-      return S.Array(__S(7009, __c219, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          current_page: S.optional(S.Number),
-          total_count: S.optional(S.Number),
-          total_pages: S.optional(S.Number),
-          webhook_events: S.optional(__S(7010, __c219, 2)),
-        }),
-      ).annotate({ identifier: "ListWebhookEventsResponseData" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(7011, __c219, 3)),
-        }),
-      ).annotate({ identifier: "ListWebhookEventsResponse" });
-  }
-}
-function __c220(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/work-authorization-requests/{id}", code: 200 })),
-      ).annotate({ identifier: "GetWorkAuthorizationRequestRequest" });
   }
 }
 function __c221(j: number): any {
@@ -24064,22 +24588,18 @@ function __c221(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          additional_information: S.String,
-          destination_country: __S(12994, __c406, 2),
-          employer_approver: S.NullOr(__S(6848, __c214, 0)),
-          employer_special_instructions: S.NullOr(S.String),
-          id: S.String,
-          reason: S.String,
-          status: S.String,
-          submitted_at: S.String,
-          travel_date_end: S.String,
-          travel_date_start: S.String,
-          travel_document_number: S.String,
-          user: S.NullOr(__S(6848, __c214, 0)),
-          will_negotiate_or_sign_contracts: S.NullOr(S.Boolean),
-          work_location: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "WorkAuthorizationRequest" });
+          employment_type: S.String.pipe(T.Label()),
+          startIndex: S.optional(S.Number.pipe(T.Query())),
+          count: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/scim/v2/employment_type/{employment_type}/Groups",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetV1ScimV2GroupsByEmploymentTypeRequest" });
   }
 }
 function __c222(j: number): any {
@@ -24087,15 +24607,16 @@ function __c222(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          work_authorization_request: __S(7072, __c221, 0),
-        }),
-      ).annotate({ identifier: "WorkAuthorizationRequestResponseData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(7104, __c222, 0),
-        }),
-      ).annotate({ identifier: "WorkAuthorizationRequestResponse" });
+          employment_type: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/scim/v2/employment_type/{employment_type}/Groups/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetV1ScimV2GroupsIdByEmploymentTypeRequest" });
   }
 }
 function __c223(j: number): any {
@@ -24105,8 +24626,8 @@ function __c223(j: number): any {
         S.Struct({
           company_name: S.optional(S.String),
           employer_currency_slug: S.String,
-          employments: __S(6564, __c205, 4),
-          global_discount: S.optional(__S(6562, __c205, 2)),
+          employments: __S(6628, __c207, 4),
+          global_discount: S.optional(__S(6626, __c207, 2)),
           include_benefits: S.optional(S.Boolean),
           include_cost_breakdowns: S.optional(S.Boolean),
           include_management_fee: S.optional(S.Boolean),
@@ -24136,6 +24657,137 @@ function __c225(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          employment_type: S.String.pipe(T.Label()),
+          startIndex: S.optional(S.Number.pipe(T.Query())),
+          count: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/scim/v2/employment_type/{employment_type}/Users",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetV1ScimV2UsersByEmploymentTypeRequest" });
+  }
+}
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          employment_type: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/scim/v2/employment_type/{employment_type}/Users/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetV1ScimV2UsersIdByEmploymentTypeRequest" });
+  }
+}
+function __c227(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          event_type: S.optional(S.String.pipe(T.Query())),
+          successfully_delivered: S.optional(S.Boolean.pipe(T.Query())),
+          company_id: S.optional(S.String.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          sort_by: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/webhook-events", code: 200 })),
+      ).annotate({ identifier: "GetWebhookEventsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          company_id: S.String,
+          event_type: S.String,
+          first_triggered_at: S.String,
+          id: S.String,
+          last_triggered_at: S.String,
+          successfully_delivered: S.Boolean,
+        }),
+      ).annotate({ identifier: "WebhookEvent" });
+    case 2:
+      return S.Array(__S(7265, __c227, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          current_page: S.optional(S.Number),
+          total_count: S.optional(S.Number),
+          total_pages: S.optional(S.Number),
+          webhook_events: S.optional(__S(7266, __c227, 2)),
+        }),
+      ).annotate({ identifier: "ListWebhookEventsResponseData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(7267, __c227, 3)),
+        }),
+      ).annotate({ identifier: "ListWebhookEventsResponse" });
+  }
+}
+function __c228(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/work-authorization-requests/{id}", code: 200 })),
+      ).annotate({ identifier: "GetWorkAuthorizationRequestRequest" });
+  }
+}
+function __c229(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          additional_information: S.String,
+          destination_country: __S(13250, __c414, 2),
+          employer_approver: S.NullOr(__S(6912, __c216, 0)),
+          employer_special_instructions: S.NullOr(S.String),
+          id: S.String,
+          reason: S.String,
+          status: S.String,
+          submitted_at: S.String,
+          travel_date_end: S.String,
+          travel_date_start: S.String,
+          travel_document_number: S.String,
+          user: S.NullOr(__S(6912, __c216, 0)),
+          will_negotiate_or_sign_contracts: S.NullOr(S.Boolean),
+          work_location: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "WorkAuthorizationRequest" });
+  }
+}
+function __c230(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          work_authorization_request: __S(7328, __c229, 0),
+        }),
+      ).annotate({ identifier: "WorkAuthorizationRequestResponseData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(7360, __c230, 0),
+        }),
+      ).annotate({ identifier: "WorkAuthorizationRequestResponse" });
+  }
+}
+function __c231(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           status: S.optional(S.String.pipe(T.Query())),
           employment_id: S.optional(S.String.pipe(T.Query())),
           employee_name: S.optional(S.String.pipe(T.Query())),
@@ -24146,25 +24798,25 @@ function __c225(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/work-authorization-requests", code: 200 })),
       ).annotate({ identifier: "GetWorkAuthorizationRequestsRequest" });
     case 1:
-      return S.Array(__S(7072, __c221, 0));
+      return S.Array(__S(7328, __c229, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
-          work_authorization_requests: S.optional(__S(7201, __c225, 1)),
+          work_authorization_requests: S.optional(__S(7393, __c231, 1)),
         }),
       ).annotate({ identifier: "ListWorkAuthorizationRequestsResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(7202, __c225, 2)),
+          data: S.optional(__S(7394, __c231, 2)),
         }),
       ).annotate({ identifier: "ListWorkAuthorizationRequestsResponse" });
   }
 }
-function __c226(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24184,7 +24836,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "PatchV1CompaniesCompanyIdRequest" });
   }
 }
-function __c227(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24204,18 +24856,18 @@ function __c227(j: number): any {
       ).annotate({ identifier: "PatchV1CompaniesCompanyId2Request" });
   }
 }
-function __c228(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_id: S.String.pipe(T.Label()),
-          billing_contact_for: __S(7329, __c229, 1),
+          billing_contact_for: __S(7521, __c235, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/company-managers/{user_id}", code: 200 })),
       ).annotate({ identifier: "PatchV1CompanyManagersUserIdRequest" });
   }
 }
-function __c229(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24225,29 +24877,29 @@ function __c229(j: number): any {
         }),
       ).annotate({ identifier: "CompanyManagerBillingContact" });
     case 1:
-      return S.Array(__S(7328, __c229, 0));
+      return S.Array(__S(7520, __c235, 0));
   }
 }
-function __c230(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_id: S.String.pipe(T.Label()),
-          billing_contact_for: __S(7329, __c229, 1),
+          billing_contact_for: __S(7521, __c235, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/company-managers/{user_id}", code: 200 })),
       ).annotate({ identifier: "PatchV1CompanyManagersUserId2Request" });
   }
 }
-function __c231(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           currency: S.optional(S.NullOr(S.String)),
-          custom_days: S.optional(S.NullOr(__S(10080, __c315, 0))),
-          items: S.optional(__S(10113, __c316, 1)),
+          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
+          items: S.optional(__S(10369, __c324, 1)),
           note: S.optional(S.NullOr(S.String)),
           nr_occurrences: S.optional(S.NullOr(S.Number)),
           number: S.optional(S.NullOr(S.String)),
@@ -24258,15 +24910,32 @@ function __c231(j: number): any {
       ).annotate({ identifier: "PatchV1ContractorInvoiceSchedulesIdRequest" });
   }
 }
-function __c232(j: number): any {
+function __c238(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          company_name: S.optional(S.String),
+          employer_currency_slug: S.String,
+          employments: __S(6628, __c207, 4),
+          global_discount: S.optional(__S(6626, __c207, 2)),
+          include_benefits: S.optional(S.Boolean),
+          include_cost_breakdowns: S.optional(S.Boolean),
+          include_management_fee: S.optional(S.Boolean),
+          include_premium_benefits: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/cost-calculator/estimation-pdf", code: 200 })),
+      ).annotate({ identifier: "CreateCostCalculatorEstimationPdfRequest" });
+  }
+}
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           currency: S.optional(S.NullOr(S.String)),
-          custom_days: S.optional(S.NullOr(__S(10080, __c315, 0))),
-          items: S.optional(__S(10113, __c316, 1)),
+          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
+          items: S.optional(__S(10369, __c324, 1)),
           note: S.optional(S.NullOr(S.String)),
           nr_occurrences: S.optional(S.NullOr(S.Number)),
           number: S.optional(S.NullOr(S.String)),
@@ -24279,7 +24948,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "PatchV1ContractorInvoiceSchedulesId2Request" });
   }
 }
-function __c233(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24297,7 +24966,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "PatchV1CustomFieldsCustomFieldIdValuesEmploymentIdRequest" });
   }
 }
-function __c234(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24315,60 +24984,81 @@ function __c234(j: number): any {
       ).annotate({ identifier: "PatchV1CustomFieldsCustomFieldIdValuesEmploymentId2Request" });
   }
 }
-function __c235(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          document: S.optional(__S(9696, __c303, 0)),
+          additional_notes: S.optional(S.String),
+          last_working_day: S.String,
+          notification_date: S.String,
+          pay_through_date: S.String,
+          regrettable_termination: S.optional(S.String),
+          termination_date: S.String,
+          termination_reason: S.optional(S.String),
+          termination_reason_description: S.optional(S.String),
+          type: S.String,
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/direct-offboardings/{id}", code: 200 })),
+      ).annotate({ identifier: "PatchV1DirectOffboardingsIdRequest" });
+  }
+}
+function __c243(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          additional_notes: S.optional(S.String),
+          last_working_day: S.String,
+          notification_date: S.String,
+          pay_through_date: S.String,
+          regrettable_termination: S.optional(S.String),
+          termination_date: S.String,
+          termination_reason: S.optional(S.String),
+          termination_reason_description: S.optional(S.String),
+          type: S.String,
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/direct-offboardings/{id}", code: 200 })),
+      ).annotate({ identifier: "PatchV1DirectOffboardingsId2Request" });
+  }
+}
+function __c244(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          document: S.optional(__S(9952, __c311, 0)),
           edit_reason: S.String,
           end_date: S.optional(S.String),
           leave_policy_variant_id: S.optional(S.String),
           notes: S.optional(S.String),
           start_date: S.optional(S.String),
-          timeoff_days: S.optional(__S(9857, __c308, 1)),
+          timeoff_days: S.optional(__S(10113, __c316, 1)),
           timezone: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/employee/timeoff/{id}", code: 200 })),
       ).annotate({ identifier: "PatchV1EmployeeTimeoffIdRequest" });
   }
 }
-function __c236(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          company_name: S.optional(S.String),
-          employer_currency_slug: S.String,
-          employments: __S(6564, __c205, 4),
-          global_discount: S.optional(__S(6562, __c205, 2)),
-          include_benefits: S.optional(S.Boolean),
-          include_cost_breakdowns: S.optional(S.Boolean),
-          include_management_fee: S.optional(S.Boolean),
-          include_premium_benefits: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/cost-calculator/estimation-pdf", code: 200 })),
-      ).annotate({ identifier: "CreateCostCalculatorEstimationPdfRequest" });
-  }
-}
-function __c237(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          document: S.optional(__S(9696, __c303, 0)),
+          document: S.optional(__S(9952, __c311, 0)),
           edit_reason: S.String,
           end_date: S.optional(S.String),
           leave_policy_variant_id: S.optional(S.String),
           notes: S.optional(S.String),
           start_date: S.optional(S.String),
-          timeoff_days: S.optional(__S(9857, __c308, 1)),
+          timeoff_days: S.optional(__S(10113, __c316, 1)),
           timezone: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/employee/timeoff/{id}", code: 200 })),
       ).annotate({ identifier: "PatchV1EmployeeTimeoffId2Request" });
   }
 }
-function __c238(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24393,7 +25083,7 @@ function __c238(j: number): any {
           billing_address_details: S.optional(S.Unknown),
           company_id: S.optional(S.String),
           contract_details: S.optional(S.Unknown),
-          country: S.optional(__S(12994, __c406, 2)),
+          country: S.optional(__S(13250, __c414, 2)),
           country_code: S.optional(S.String),
           department_id: S.optional(S.NullOr(S.String)),
           emergency_contact_details: S.optional(S.Unknown),
@@ -24408,7 +25098,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "PatchV1EmploymentsEmploymentIdRequest" });
   }
 }
-function __c239(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24419,12 +25109,12 @@ function __c239(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7648, __c239, 0),
+          data: __S(7904, __c247, 0),
         }),
       ).annotate({ identifier: "EmploymentResponse" });
   }
 }
-function __c240(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24449,7 +25139,7 @@ function __c240(j: number): any {
           billing_address_details: S.optional(S.Unknown),
           company_id: S.optional(S.String),
           contract_details: S.optional(S.Unknown),
-          country: S.optional(__S(12994, __c406, 2)),
+          country: S.optional(__S(13250, __c414, 2)),
           country_code: S.optional(S.String),
           department_id: S.optional(S.NullOr(S.String)),
           emergency_contact_details: S.optional(S.Unknown),
@@ -24464,7 +25154,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "PatchV1EmploymentsEmploymentId2Request" });
   }
 }
-function __c241(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24475,7 +25165,45 @@ function __c241(j: number): any {
       ).annotate({ identifier: "PatchV1ExpensesIdRequest" });
   }
 }
-function __c242(j: number): any {
+function __c250(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          source_currency: S.String,
+          target_currency: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/currency-converter", code: 200 })),
+      ).annotate({ identifier: "CreateCurrencyConverterRequest" });
+  }
+}
+function __c251(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          exchange_rate: S.Number,
+          source_amount: S.Number,
+          source_currency: __S(864, __c27, 0),
+          target_amount: S.Number,
+          target_currency: __S(864, __c27, 0),
+        }),
+      ).annotate({ identifier: "ConvertCurrency" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          conversion_data: __S(8032, __c251, 0),
+        }),
+      ).annotate({ identifier: "ConvertCurrencyResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(8033, __c251, 1),
+        }),
+      ).annotate({ identifier: "ConvertCurrencyResponse" });
+  }
+}
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24486,7 +25214,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "PatchV1ExpensesId2Request" });
   }
 }
-function __c243(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24503,7 +25231,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "PatchV1IncentivesIdRequest" });
   }
 }
-function __c244(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24520,7 +25248,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "PatchV1IncentivesId2Request" });
   }
 }
-function __c245(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24535,7 +25263,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "PatchV1SandboxEmploymentsEmploymentIdRequest" });
   }
 }
-function __c246(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24550,7 +25278,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "PatchV1SandboxEmploymentsEmploymentId2Request" });
   }
 }
-function __c247(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24559,57 +25287,19 @@ function __c247(j: number): any {
           approved_at: S.optional(S.String),
           approver_id: S.optional(S.NullOr(S.String)),
           cancel_reason: S.String,
-          document: S.optional(__S(9696, __c303, 0)),
+          document: S.optional(__S(9952, __c311, 0)),
           edit_reason: S.String,
           end_date: S.optional(S.String),
           notes: S.optional(S.String),
           start_date: S.optional(S.String),
           status: S.optional(S.String),
-          timeoff_days: S.optional(__S(9857, __c308, 1)),
+          timeoff_days: S.optional(__S(10113, __c316, 1)),
           timezone: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/timeoff/{id}", code: 200 })),
       ).annotate({ identifier: "PatchV1TimeoffIdRequest" });
   }
 }
-function __c248(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.Number,
-          source_currency: S.String,
-          target_currency: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/currency-converter", code: 200 })),
-      ).annotate({ identifier: "CreateCurrencyConverterRequest" });
-  }
-}
-function __c249(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          exchange_rate: S.Number,
-          source_amount: S.Number,
-          source_currency: __S(864, __c27, 0),
-          target_amount: S.Number,
-          target_currency: __S(864, __c27, 0),
-        }),
-      ).annotate({ identifier: "ConvertCurrency" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          conversion_data: __S(7968, __c249, 0),
-        }),
-      ).annotate({ identifier: "ConvertCurrencyResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(7969, __c249, 1),
-        }),
-      ).annotate({ identifier: "ConvertCurrencyResponse" });
-  }
-}
-function __c250(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24618,19 +25308,19 @@ function __c250(j: number): any {
           approved_at: S.optional(S.String),
           approver_id: S.optional(S.NullOr(S.String)),
           cancel_reason: S.String,
-          document: S.optional(__S(9696, __c303, 0)),
+          document: S.optional(__S(9952, __c311, 0)),
           edit_reason: S.String,
           end_date: S.optional(S.String),
           notes: S.optional(S.String),
           start_date: S.optional(S.String),
           status: S.optional(S.String),
-          timeoff_days: S.optional(__S(9857, __c308, 1)),
+          timeoff_days: S.optional(__S(10113, __c316, 1)),
           timezone: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/timeoff/{id}", code: 200 })),
       ).annotate({ identifier: "PatchV1TimeoffId2Request" });
   }
 }
-function __c251(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24641,7 +25331,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "PatchV1TravelLetterRequestsIdRequest" });
   }
 }
-function __c252(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24652,7 +25342,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "PatchV1TravelLetterRequestsId2Request" });
   }
 }
-function __c253(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24663,7 +25353,19 @@ function __c253(j: number): any {
       ).annotate({ identifier: "PatchV1WorkAuthorizationRequestsIdRequest" });
   }
 }
-function __c254(j: number): any {
+function __c262(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          source_currency: S.String,
+          target_currency: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/currency-converter/effective", code: 200 })),
+      ).annotate({ identifier: "CreateCurrencyConverterEffectiveRequest" });
+  }
+}
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24676,7 +25378,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "PatchV1WorkAuthorizationRequestsId2Request" });
   }
 }
-function __c255(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24692,7 +25394,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "PatchV2EmploymentsEmploymentIdRequest" });
   }
 }
-function __c256(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24708,7 +25410,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "PatchV2EmploymentsEmploymentId2Request" });
   }
 }
-function __c257(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24726,17 +25428,17 @@ function __c257(j: number): any {
       ).annotate({ identifier: "PostV1EmploymentsEmploymentIdRiskReserveProofOfPaymentsRequest" });
   }
 }
-function __c258(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10048, __c314, 0)),
+          data: S.optional(__S(10304, __c322, 0)),
         }),
       ).annotate({ identifier: "RiskReserveProofOfPaymentResponse" });
   }
 }
-function __c259(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24754,7 +25456,7 @@ function __c259(j: number): any {
       });
   }
 }
-function __c260(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24773,19 +25475,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "PutCompanyLegalEntityAdministrativeDetailsRequest" });
   }
 }
-function __c261(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.Number,
-          source_currency: S.String,
-          target_currency: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/currency-converter/effective", code: 200 })),
-      ).annotate({ identifier: "CreateCurrencyConverterEffectiveRequest" });
-  }
-}
-function __c262(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24796,7 +25486,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "PutEmployeeAddressRequest" });
   }
 }
-function __c263(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24807,7 +25497,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "PutEmployeeBankAccountRequest" });
   }
 }
-function __c264(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24818,7 +25508,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "PutEmployeeEmergencyContactRequest" });
   }
 }
-function __c265(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24828,7 +25518,19 @@ function __c265(j: number): any {
       ).annotate({ identifier: "PutEmployeeFederalTaxesRequest" });
   }
 }
-function __c266(j: number): any {
+function __c274(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          source_currency: S.String,
+          target_currency: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/currency-converter/raw", code: 200 })),
+      ).annotate({ identifier: "CreateCurrencyConverterRawRequest" });
+  }
+}
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24839,7 +25541,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "PutEmployeePersonalDetailsRequest" });
   }
 }
-function __c267(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24852,7 +25554,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "PutEmployeeStateTaxRequest" });
   }
 }
-function __c268(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24870,7 +25572,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "PutEmploymentAddressDetailsRequest" });
   }
 }
-function __c269(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24888,7 +25590,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "PutEmploymentAdministrativeDetailsRequest" });
   }
 }
-function __c270(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24906,7 +25608,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "PutEmploymentBankAccountDetailsRequest" });
   }
 }
-function __c271(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24924,19 +25626,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "PutEmploymentBasicInformationRequest" });
   }
 }
-function __c272(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          amount: S.Number,
-          source_currency: S.String,
-          target_currency: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/currency-converter/raw", code: 200 })),
-      ).annotate({ identifier: "CreateCurrencyConverterRawRequest" });
-  }
-}
-function __c273(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24955,7 +25645,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "PutEmploymentBasicInformationRequest2" });
   }
 }
-function __c274(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24972,7 +25662,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "PutEmploymentBenefitOffersRequest" });
   }
 }
-function __c275(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24990,7 +25680,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "PutEmploymentBillingAddressDetailsRequest" });
   }
 }
-function __c276(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25009,7 +25699,45 @@ function __c276(j: number): any {
       ).annotate({ identifier: "PutEmploymentContractDetailsRequest" });
   }
 }
-function __c277(j: number): any {
+function __c285(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/custom-fields", code: 200 })),
+      ).annotate({ identifier: "CreateCustomFieldRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          custom_field: __S(9152, __c286, 0),
+        }),
+      ).annotate({ identifier: "CreateEmploymentCustomFieldResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(9121, __c285, 1),
+        }),
+      ).annotate({ identifier: "CreateEmploymentCustomFieldResponse" });
+  }
+}
+function __c286(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data_entry_access: S.String,
+          id: S.String,
+          metadata: S.NullOr(S.Unknown),
+          name: S.String,
+          required: S.Boolean,
+          type: S.String,
+          visibility_scope: S.String,
+        }),
+      ).annotate({ identifier: "EmploymentCustomField" });
+  }
+}
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25027,7 +25755,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "PutEmploymentEmergencyContactRequest" });
   }
 }
-function __c278(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25044,7 +25772,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "PutEmploymentFederalTaxesRequest" });
   }
 }
-function __c279(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25061,7 +25789,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "PutEmploymentFederalTaxesRequest2" });
   }
 }
-function __c280(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25079,7 +25807,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "PutEmploymentPersonalDetailsRequest" });
   }
 }
-function __c281(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25097,7 +25825,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "PutEmploymentPersonalDetailsRequest2" });
   }
 }
-function __c282(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25115,45 +25843,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "PutEmploymentPricingPlanDetailsRequest" });
   }
 }
-function __c283(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/custom-fields", code: 200 })),
-      ).annotate({ identifier: "CreateCustomFieldRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          custom_field: __S(9088, __c284, 0),
-        }),
-      ).annotate({ identifier: "CreateEmploymentCustomFieldResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(9057, __c283, 1),
-        }),
-      ).annotate({ identifier: "CreateEmploymentCustomFieldResponse" });
-  }
-}
-function __c284(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data_entry_access: S.String,
-          id: S.String,
-          metadata: S.NullOr(S.Unknown),
-          name: S.String,
-          required: S.Boolean,
-          type: S.String,
-          visibility_scope: S.String,
-        }),
-      ).annotate({ identifier: "EmploymentCustomField" });
-  }
-}
-function __c285(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25170,7 +25860,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "PutResignationValidateRequest" });
   }
 }
-function __c286(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25187,7 +25877,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "PutSandboxCompanyDefaultLegalEntityRequest" });
   }
 }
-function __c287(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25203,7 +25893,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "PutSandboxContractAmendmentApproveRequest" });
   }
 }
-function __c288(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25219,114 +25909,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "PutSandboxContractAmendmentCancelRequest" });
   }
 }
-function __c289(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          benefit_renewal_request_id: S.String.pipe(T.Label()),
-          json_schema_version: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/benefit-renewal-requests/{benefit_renewal_request_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateBenefitRenewalRequestRequest" });
-  }
-}
-function __c290(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          employment_id: S.String.pipe(T.Label()),
-          async: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/cancel-onboarding/{employment_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateCancelOnboardingRequest" });
-  }
-}
-function __c291(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          employment_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          contract_document: S.Unknown,
-          skip_ai_checks: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/v1/contractors/employments/{employment_id}/contract-documents/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateContractorsEmploymentContractDocumentRequest" });
-  }
-}
-function __c292(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          amount: S.optional(S.Number),
-          custom_configuration: S.optional(S.NullOr(__S(11072, __c346, 0))),
-          effective_date: S.optional(S.String),
-          end_date: S.optional(S.NullOr(S.String)),
-          partner_external_id: S.optional(S.NullOr(S.String)),
-          provider_data: S.optional(__S(11104, __c347, 0)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/pay-items/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdatePayItemRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          pay_item: __S(11074, __c346, 2),
-        }),
-      ).annotate({ identifier: "PayItemResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(9345, __c292, 1),
-        }),
-      ).annotate({ identifier: "PayItemResponse" });
-  }
-}
-function __c293(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          description: S.optional(S.NullOr(S.String)),
-          end_date: S.optional(S.NullOr(S.String)),
-          lead_ids: S.optional(__S(0, __c0, 0)),
-          name: S.optional(S.String),
-          start_date: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.String),
-          team_member_ids: S.optional(__S(0, __c0, 0)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/projects/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateProjectRequest" });
-  }
-}
-function __c294(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          subscribe_to_all_events: S.optional(S.Boolean),
-          subscribed_events: S.optional(__S(10880, __c340, 0)),
-          url: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/webhook-callbacks/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateWebhookCallbackRequest" });
-  }
-}
-function __c295(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25345,27 +25928,12 @@ function __c295(j: number): any {
       ).annotate({ identifier: "CreateDirectOffboardingRequest" });
   }
 }
-function __c296(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          direct_offboarding: __S(9504, __c297, 0),
-        }),
-      ).annotate({ identifier: "DirectOffboardingResponseData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(9472, __c296, 0),
-        }),
-      ).annotate({ identifier: "DirectOffboardingResponse" });
-  }
-}
-function __c297(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
+          changeable_until: S.optional(S.NullOr(S.String)),
           employment_id: S.String,
           id: S.String,
           is_confidential_termination: S.NullOr(S.Boolean),
@@ -25377,7 +25945,130 @@ function __c297(j: number): any {
       ).annotate({ identifier: "DirectOffboarding" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          direct_offboarding: __S(9536, __c298, 0),
+        }),
+      ).annotate({ identifier: "DirectOffboardingResponseData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(9568, __c299, 0),
+        }),
+      ).annotate({ identifier: "DirectOffboardingResponse" });
+  }
+}
+function __c300(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          benefit_renewal_request_id: S.String.pipe(T.Label()),
+          json_schema_version: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/benefit-renewal-requests/{benefit_renewal_request_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateBenefitRenewalRequestRequest" });
+  }
+}
+function __c301(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          employment_id: S.String.pipe(T.Label()),
+          async: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/cancel-onboarding/{employment_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateCancelOnboardingRequest" });
+  }
+}
+function __c302(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          employment_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          contract_document: S.Unknown,
+          skip_ai_checks: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/contractors/employments/{employment_id}/contract-documents/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateContractorsEmploymentContractDocumentRequest" });
+  }
+}
+function __c303(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          amount: S.optional(S.Number),
+          custom_configuration: S.optional(S.NullOr(__S(11328, __c354, 0))),
+          effective_date: S.optional(S.String),
+          end_date: S.optional(S.NullOr(S.String)),
+          partner_external_id: S.optional(S.NullOr(S.String)),
+          provider_data: S.optional(__S(11360, __c355, 0)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/pay-items/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdatePayItemRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          pay_item: __S(11330, __c354, 2),
+        }),
+      ).annotate({ identifier: "PayItemResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(9697, __c303, 1),
+        }),
+      ).annotate({ identifier: "PayItemResponse" });
+  }
+}
+function __c304(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          description: S.optional(S.NullOr(S.String)),
+          end_date: S.optional(S.NullOr(S.String)),
+          lead_ids: S.optional(__S(0, __c0, 0)),
+          name: S.optional(S.String),
+          start_date: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.String),
+          team_member_ids: S.optional(__S(0, __c0, 0)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/projects/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateProjectRequest" });
+  }
+}
+function __c305(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          subscribe_to_all_events: S.optional(S.Boolean),
+          subscribed_events: S.optional(__S(11136, __c348, 0)),
+          url: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/webhook-callbacks/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateWebhookCallbackRequest" });
+  }
+}
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25392,23 +26083,23 @@ function __c298(j: number): any {
       ).annotate({ identifier: "CreateDocumentRequest" });
   }
 }
-function __c299(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          file: __S(9600, __c300, 0),
+          file: __S(9856, __c308, 0),
         }),
       ).annotate({ identifier: "UploadFileResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9568, __c299, 0)),
+          data: S.optional(__S(9824, __c307, 0)),
         }),
       ).annotate({ identifier: "UploadFileResponse" });
   }
 }
-function __c300(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25422,7 +26113,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "File" });
   }
 }
-function __c301(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25441,7 +26132,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "CreateEmployeeDocumentRequest" });
   }
 }
-function __c302(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25451,8 +26142,8 @@ function __c302(j: number): any {
           currency: S.String,
           expense_category_slug: S.optional(S.NullOr(S.String)),
           expense_date: S.String,
-          receipt: S.optional(__S(9696, __c303, 0)),
-          receipts: S.optional(__S(9728, __c304, 0)),
+          receipt: S.optional(__S(9952, __c311, 0)),
+          receipts: S.optional(__S(9984, __c312, 0)),
           tax_amount: S.optional(S.Number),
           timezone: S.optional(S.String),
           title: S.String,
@@ -25460,7 +26151,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "CreateEmployeeExpensRequest" });
   }
 }
-function __c303(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25471,29 +26162,29 @@ function __c303(j: number): any {
       ).annotate({ identifier: "Base64File" });
   }
 }
-function __c304(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9696, __c303, 0));
+      return S.Array(__S(9952, __c311, 0));
   }
 }
-function __c305(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(__S(9696, __c303, 0)),
+          document: S.optional(__S(9952, __c311, 0)),
           end_date: S.String,
           leave_policy_variant_id: S.String,
           notes: S.optional(S.String),
           start_date: S.String,
-          timeoff_days: __S(9857, __c308, 1),
+          timeoff_days: __S(10113, __c316, 1),
           timezone: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v1/employee/timeoff", code: 200 })),
       ).annotate({ identifier: "CreateEmployeeTimeoffRequest" });
   }
 }
-function __c306(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25512,7 +26203,7 @@ function __c306(j: number): any {
         }),
       ).annotate({ identifier: "TimeoffDay" });
     case 2:
-      return S.Array(__S(9793, __c306, 1));
+      return S.Array(__S(10049, __c314, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -25523,18 +26214,18 @@ function __c306(j: number): any {
           cancelled_at: S.optional(S.NullOr(S.String)),
           created_by_id: S.optional(S.NullOr(S.String)),
           decline_reason: S.optional(S.NullOr(S.String)),
-          document: S.optional(__S(9600, __c300, 0)),
+          document: S.optional(__S(9856, __c308, 0)),
           edit_reason: S.optional(S.NullOr(S.String)),
           employment_id: S.String,
           end_date: S.String,
           id: S.String,
           inserted_at: S.optional(S.String),
-          leave_policy: __S(9792, __c306, 0),
+          leave_policy: __S(10048, __c314, 0),
           leave_policy_variant_id: S.optional(S.NullOr(S.String)),
           notes: S.optional(S.NullOr(S.String)),
           start_date: S.String,
           status: S.String,
-          timeoff_days: __S(9794, __c306, 2),
+          timeoff_days: __S(10050, __c314, 2),
           timeoff_type: S.String,
           timezone: S.String,
           total_minutes: S.Number,
@@ -25543,23 +26234,23 @@ function __c306(j: number): any {
       ).annotate({ identifier: "Timeoff" });
   }
 }
-function __c307(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeoff: __S(9795, __c306, 3),
+          timeoff: __S(10051, __c314, 3),
         }),
       ).annotate({ identifier: "TimeoffResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(9824, __c307, 0),
+          data: __S(10080, __c315, 0),
         }),
       ).annotate({ identifier: "TimeoffResponse" });
   }
 }
-function __c308(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25569,10 +26260,10 @@ function __c308(j: number): any {
         }),
       ).annotate({ identifier: "TimeoffDaysParams" });
     case 1:
-      return S.Array(__S(9856, __c308, 0));
+      return S.Array(__S(10112, __c316, 0));
   }
 }
-function __c309(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25583,7 +26274,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "CreateEmployeeTimeoffCancelRequest" });
   }
 }
-function __c310(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25603,7 +26294,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "CreateEmploymentRequest" });
   }
 }
-function __c311(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25628,18 +26319,18 @@ function __c311(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          employment: S.optional(__S(9952, __c311, 0)),
+          employment: S.optional(__S(10208, __c319, 0)),
         }),
       ).annotate({ identifier: "EmploymentCreationResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(9953, __c311, 1)),
+          data: S.optional(__S(10209, __c319, 1)),
         }),
       ).annotate({ identifier: "EmploymentCreationResponse" });
   }
 }
-function __c312(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25657,7 +26348,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "CreateEmploymentContractEligibilityRequest" });
   }
 }
-function __c313(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25676,12 +26367,12 @@ function __c313(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10048, __c314, 0),
+          data: __S(10304, __c322, 0),
         }),
       ).annotate({ identifier: "ContractOriginResponse" });
   }
 }
-function __c314(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25692,13 +26383,13 @@ function __c314(j: number): any {
       ).annotate({ identifier: "ContractOriginResponseData" });
   }
 }
-function __c315(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c316(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25708,10 +26399,10 @@ function __c316(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleItem" });
     case 1:
-      return S.Array(__S(10112, __c316, 0));
+      return S.Array(__S(10368, __c324, 0));
   }
 }
-function __c317(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25721,14 +26412,14 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleCreateResponseFailureErrorsItemsItem" });
     case 1:
-      return S.Array(__S(10144, __c317, 0));
+      return S.Array(__S(10400, __c325, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           currency: S.optional(__S(0, __c0, 0)),
           custom_days: S.optional(__S(0, __c0, 0)),
           employment_id: S.optional(__S(0, __c0, 0)),
-          items: S.optional(__S(10145, __c317, 1)),
+          items: S.optional(__S(10401, __c325, 1)),
           note: S.optional(__S(0, __c0, 0)),
           nr_occurrences: S.optional(__S(0, __c0, 0)),
           number: S.optional(__S(0, __c0, 0)),
@@ -25740,10 +26431,10 @@ function __c317(j: number): any {
       return S.suspend(() =>
         S.Struct({
           currency: S.NullOr(S.String),
-          custom_days: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
           employment_id: S.String,
-          errors: __S(10146, __c317, 2),
-          items: __S(10113, __c316, 1),
+          errors: __S(10402, __c325, 2),
+          items: __S(10369, __c324, 1),
           note: S.optional(S.String),
           nr_occurrences: S.optional(S.Number),
           number: S.optional(S.String),
@@ -25752,15 +26443,15 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleCreateResponseFailure" });
     case 4:
-      return S.Array(__S(10147, __c317, 3));
+      return S.Array(__S(10403, __c325, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           currency: S.NullOr(S.String),
-          custom_days: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          custom_days: S.optional(S.NullOr(__S(10336, __c323, 0))),
           employment_id: S.String,
           id: S.String,
-          items: __S(10113, __c316, 1),
+          items: __S(10369, __c324, 1),
           note: S.optional(S.String),
           nr_occurrences: S.optional(S.Number),
           number: S.optional(S.String),
@@ -25769,18 +26460,18 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "ContractorInvoiceScheduleCreateResponseSuccess" });
     case 6:
-      return S.Array(__S(10149, __c317, 5));
+      return S.Array(__S(10405, __c325, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          failures: __S(10148, __c317, 4),
-          successes: __S(10150, __c317, 6),
+          failures: __S(10404, __c325, 4),
+          successes: __S(10406, __c325, 6),
         }),
       ).annotate({ identifier: "BulkContractorInvoiceScheduleCreateResponseData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10151, __c317, 7),
+          data: __S(10407, __c325, 7),
         }),
       ).annotate({ identifier: "BulkContractorInvoiceScheduleCreateResponse" });
     case 9:
@@ -25794,12 +26485,12 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "TimeoffErrorResponseFieldErrorsItem" });
     case 11:
-      return S.Array(__S(10154, __c317, 10));
+      return S.Array(__S(10410, __c325, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(10153, __c317, 9))),
-          field_errors: __S(10155, __c317, 11),
+          errors: S.optional(S.NullOr(__S(10409, __c325, 9))),
+          field_errors: __S(10411, __c325, 11),
           message: S.String,
         }),
       ).annotate({ identifier: "TimeoffErrorResponse" });
@@ -25807,20 +26498,20 @@ function __c317(j: number): any {
       return S.suspend(() =>
         S.Struct({
           errors: S.optional(S.Unknown),
-          field_errors: __S(10155, __c317, 11),
+          field_errors: __S(10411, __c325, 11),
           message: S.String,
         }),
       ).annotate({ identifier: "ApproveTimesheetErrorResponse" });
   }
 }
-function __c318(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
           currency: S.NullOr(S.String),
-          items: __S(10113, __c316, 1),
+          items: __S(10369, __c324, 1),
           note: S.optional(S.NullOr(S.String)),
           number: S.optional(S.NullOr(S.String)),
           start_date: S.String,
@@ -25835,18 +26526,18 @@ function __c318(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contractor_invoice_preview: __S(9696, __c303, 0),
+          contractor_invoice_preview: __S(9952, __c311, 0),
         }),
       ).annotate({ identifier: "ContractorInvoicePreviewResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10177, __c318, 1),
+          data: __S(10433, __c326, 1),
         }),
       ).annotate({ identifier: "ContractorInvoicePreviewResponse" });
   }
 }
-function __c319(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25863,7 +26554,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "CreateEmploymentEngagementAgreementDetailRequest" });
   }
 }
-function __c320(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25880,7 +26571,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "CreateEmploymentEngagementAgreementDetailRequest2" });
   }
 }
-function __c321(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25892,7 +26583,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "CreateEmploymentInviteRequest" });
   }
 }
-function __c322(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25912,7 +26603,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "CreateEmploymentJobTitleEligibilityCheckRequest" });
   }
 }
-function __c323(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25924,18 +26615,18 @@ function __c323(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          job_title_eligibility_check: __S(10336, __c323, 0),
+          job_title_eligibility_check: __S(10592, __c331, 0),
         }),
       ).annotate({ identifier: "JobTitleEligibilityCheckResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10337, __c323, 1),
+          data: __S(10593, __c331, 1),
         }),
       ).annotate({ identifier: "JobTitleEligibilityCheckResponse" });
   }
 }
-function __c324(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25945,14 +26636,14 @@ function __c324(j: number): any {
         }),
       ).annotate({ identifier: "CreateEmploymentPerDiemExpenseDailyLimitRequestDailyClaimsItem" });
     case 1:
-      return S.Array(__S(10368, __c324, 0));
+      return S.Array(__S(10624, __c332, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
           city: S.optional(S.NullOr(S.String)),
           currency: S.String,
-          daily_claims: __S(10369, __c324, 1),
+          daily_claims: __S(10625, __c332, 1),
           date_range: __S(0, __c0, 0),
           destination_country: S.String,
           end_time: S.String,
@@ -25969,26 +26660,26 @@ function __c324(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.String,
-          limit: S.NullOr(__S(10400, __c325, 0)),
+          limit: S.NullOr(__S(10656, __c333, 0)),
         }),
       ).annotate({ identifier: "PerDiemExpenseDailyLimitsResponseDataDailyLimitsItem" });
     case 4:
-      return S.Array(__S(10371, __c324, 3));
+      return S.Array(__S(10627, __c332, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          daily_limits: __S(10372, __c324, 4),
+          daily_limits: __S(10628, __c332, 4),
         }),
       ).annotate({ identifier: "PerDiemExpenseDailyLimitsResponseData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10373, __c324, 5),
+          data: __S(10629, __c332, 5),
         }),
       ).annotate({ identifier: "PerDiemExpenseDailyLimitsResponse" });
   }
 }
-function __c325(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25999,9 +26690,31 @@ function __c325(j: number): any {
       ).annotate({ identifier: "PerDiemExpenseDailyLimitsResponseDataDailyLimitsItemLimit" });
   }
 }
-function __c326(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          claims: S.optional(__S(0, __c0, 0)),
+          date: S.String,
+        }),
+      ).annotate({ identifier: "CreateExpensRequestPerDiemDailyAmountsItem" });
+    case 1:
+      return S.Array(__S(10688, __c334, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accommodation_name_and_address: S.optional(S.NullOr(S.String)),
+          city: S.optional(S.NullOr(S.String)),
+          daily_amounts: __S(10689, __c334, 1),
+          date_range: __S(0, __c0, 0),
+          destination_country: S.String,
+          end_time: S.String,
+          start_time: S.String,
+        }),
+      ).annotate({ identifier: "CreateExpensRequestPerDiem" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           amount: S.Number,
@@ -26010,18 +26723,20 @@ function __c326(j: number): any {
           employment_id: S.String,
           expense_category_slug: S.optional(S.NullOr(S.String)),
           expense_date: S.String,
-          receipt: S.optional(__S(9696, __c303, 0)),
-          receipts: S.optional(__S(9728, __c304, 0)),
+          per_diem: S.optional(S.NullOr(__S(10690, __c334, 2))),
+          receipt: S.optional(__S(9952, __c311, 0)),
+          receipts: S.optional(__S(9984, __c312, 0)),
           reviewed_at: S.optional(S.String),
           reviewer_id: S.optional(S.String),
           tax_amount: S.optional(S.Number),
+          template: S.optional(S.String),
           timezone: S.optional(S.String),
           title: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v1/expenses", code: 200 })),
       ).annotate({ identifier: "CreateExpensRequest" });
   }
 }
-function __c327(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26032,12 +26747,12 @@ function __c327(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10464, __c327, 0),
+          data: __S(10720, __c335, 0),
         }),
       ).annotate({ identifier: "ExpenseResponse" });
   }
 }
-function __c328(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26053,7 +26768,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "CreateIdentityVerificationDeclineRequest" });
   }
 }
-function __c329(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26069,7 +26784,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "CreateIdentityVerificationVerifyRequest" });
   }
 }
-function __c330(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26086,23 +26801,23 @@ function __c330(j: number): any {
       ).annotate({ identifier: "CreateIncentiveRequest" });
   }
 }
-function __c331(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          incentive: __S(10624, __c332, 0),
+          incentive: __S(10880, __c340, 0),
         }),
       ).annotate({ identifier: "IncentiveResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10592, __c331, 0)),
+          data: S.optional(__S(10848, __c339, 0)),
         }),
       ).annotate({ identifier: "IncentiveResponse" });
   }
 }
-function __c332(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26125,7 +26840,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "Incentive" });
   }
 }
-function __c333(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26139,7 +26854,7 @@ function __c333(j: number): any {
       });
   }
 }
-function __c334(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26156,18 +26871,18 @@ function __c334(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          recurring_incentive: __S(10720, __c335, 0),
+          recurring_incentive: __S(10976, __c343, 0),
         }),
       ).annotate({ identifier: "RecurringIncentiveResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10689, __c334, 1)),
+          data: S.optional(__S(10945, __c342, 1)),
         }),
       ).annotate({ identifier: "RecurringIncentiveResponse" });
   }
 }
-function __c335(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26185,7 +26900,7 @@ function __c335(j: number): any {
       ).annotate({ identifier: "RecurringIncentive" });
   }
 }
-function __c336(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26197,16 +26912,16 @@ function __c336(j: number): any {
         }),
       ).annotate({ identifier: "CreateJobTitleScreeningRequestItemsItem" });
     case 1:
-      return S.Array(__S(10752, __c336, 0));
+      return S.Array(__S(11008, __c344, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(10753, __c336, 1),
+          items: __S(11009, __c344, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/job-title-screenings", code: 200 })),
       ).annotate({ identifier: "CreateJobTitleScreeningRequest" });
   }
 }
-function __c337(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26223,12 +26938,12 @@ function __c337(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10785, __c337, 1),
+          data: __S(11041, __c345, 1),
         }),
       ).annotate({ identifier: "MagicLinkResponse" });
   }
 }
-function __c338(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26246,14 +26961,14 @@ function __c338(j: number): any {
           agrees_to_pto_amount_notes: S.optional(S.NullOr(S.String)),
           confidential: S.Boolean,
           customer_informed_employee: S.optional(S.NullOr(S.Boolean)),
-          employee_awareness: S.optional(__S(10816, __c338, 0)),
+          employee_awareness: S.optional(__S(11072, __c346, 0)),
           personal_email: S.optional(S.String),
           proposed_termination_date: S.String,
           reason_description: S.String,
-          risk_assessment_reasons: __S(10880, __c340, 0),
+          risk_assessment_reasons: __S(11136, __c348, 0),
           termination_reason: S.String,
-          termination_reason_files: S.optional(__S(9728, __c304, 0)),
-          timesheet_file: S.optional(__S(9696, __c303, 0)),
+          termination_reason_files: S.optional(__S(9984, __c312, 0)),
+          timesheet_file: S.optional(__S(9952, __c311, 0)),
           will_challenge_termination: S.Boolean,
           will_challenge_termination_description: S.optional(S.String),
         }),
@@ -26262,13 +26977,13 @@ function __c338(j: number): any {
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String,
-          termination_details: __S(10817, __c338, 1),
+          termination_details: __S(11073, __c346, 1),
           type: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v1/offboardings", code: 200 })),
       ).annotate({ identifier: "CreateOffboardingRequest" });
   }
 }
-function __c339(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26279,18 +26994,18 @@ function __c339(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(10848, __c339, 0)),
+          data: S.optional(__S(11104, __c347, 0)),
         }),
       ).annotate({ identifier: "OffboardingResponse" });
   }
 }
-function __c340(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c341(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26308,7 +27023,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "CreateOnboardingEmploymentPreOnboardingDocumentSignRequest" });
   }
 }
-function __c342(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26328,18 +27043,18 @@ function __c342(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pre_onboarding_acknowledgement: __S(10976, __c343, 0),
+          pre_onboarding_acknowledgement: __S(11232, __c351, 0),
         }),
       ).annotate({ identifier: "CreatePreOnboardingAcknowledgementResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10945, __c342, 1),
+          data: __S(11201, __c350, 1),
         }),
       ).annotate({ identifier: "CreatePreOnboardingAcknowledgementResponse" });
   }
 }
-function __c343(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26351,7 +27066,7 @@ function __c343(j: number): any {
       });
   }
 }
-function __c344(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26372,18 +27087,18 @@ function __c344(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pre_onboarding_document: __S(10976, __c343, 0),
+          pre_onboarding_document: __S(11232, __c351, 0),
         }),
       ).annotate({ identifier: "CreatePreOnboardingDocumentResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11009, __c344, 1),
+          data: __S(11265, __c352, 1),
         }),
       ).annotate({ identifier: "CreatePreOnboardingDocumentResponse" });
   }
 }
-function __c345(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26391,21 +27106,21 @@ function __c345(j: number): any {
           amount: S.Number,
           code: S.optional(S.String),
           currency: S.optional(S.NullOr(S.String)),
-          custom_configuration: S.optional(S.NullOr(__S(11072, __c346, 0))),
+          custom_configuration: S.optional(S.NullOr(__S(11328, __c354, 0))),
           effective_date: S.String,
           employment_id: S.String,
           end_date: S.optional(S.NullOr(S.String)),
           external_import_code: S.optional(S.String),
           partner_external_id: S.optional(S.NullOr(S.String)),
-          provider_data: S.optional(__S(11104, __c347, 0)),
+          provider_data: S.optional(__S(11360, __c355, 0)),
         }),
       ).annotate({ identifier: "PayItemParams" });
     case 1:
-      return S.Array(__S(11040, __c345, 0));
+      return S.Array(__S(11296, __c353, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pay_items: __S(11041, __c345, 1),
+          pay_items: __S(11297, __c353, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/pay-items/bulk", code: 200 })),
       ).annotate({ identifier: "CreatePayItemsBulkRequest" });
     case 3:
@@ -26416,32 +27131,32 @@ function __c345(j: number): any {
         }),
       ).annotate({ identifier: "PayItemBulkCreateFailures" });
     case 4:
-      return S.Array(__S(11043, __c345, 3));
+      return S.Array(__S(11299, __c353, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          pay_item: __S(11074, __c346, 2),
+          pay_item: __S(11330, __c354, 2),
           row_number: S.Number,
         }),
       ).annotate({ identifier: "PayItemBulkCreateSuccesses" });
     case 6:
-      return S.Array(__S(11045, __c345, 5));
+      return S.Array(__S(11301, __c353, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          failures: __S(11044, __c345, 4),
-          successes: __S(11046, __c345, 6),
+          failures: __S(11300, __c353, 4),
+          successes: __S(11302, __c353, 6),
         }),
       ).annotate({ identifier: "BulkCreatePayItemsResponseData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11047, __c345, 7),
+          data: __S(11303, __c353, 7),
         }),
       ).annotate({ identifier: "BulkCreatePayItemsResponse" });
   }
 }
-function __c346(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26466,19 +27181,19 @@ function __c346(j: number): any {
         S.Struct({
           amount: S.Number,
           code: S.String,
-          custom_configuration: S.optional(S.NullOr(__S(11072, __c346, 0))),
+          custom_configuration: S.optional(S.NullOr(__S(11328, __c354, 0))),
           effective_date: S.String,
           employment_id: S.String,
           end_date: S.NullOr(S.String),
           id: S.String,
           partner_external_id: S.optional(S.NullOr(S.String)),
-          provider_data: __S(11073, __c346, 1),
+          provider_data: __S(11329, __c354, 1),
           replaced_ids: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "PayItem" });
   }
 }
-function __c347(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26497,7 +27212,7 @@ function __c347(j: number): any {
       ).annotate({ identifier: "PayItemProviderDataParams" });
   }
 }
-function __c348(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26514,7 +27229,7 @@ function __c348(j: number): any {
       ).annotate({ identifier: "CreatePayrollRunGlReportRequest" });
   }
 }
-function __c349(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26528,18 +27243,18 @@ function __c349(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gl_report: S.optional(__S(11168, __c349, 0)),
+          gl_report: S.optional(__S(11424, __c357, 0)),
         }),
       ).annotate({ identifier: "GLReportResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11169, __c349, 1)),
+          data: S.optional(__S(11425, __c357, 1)),
         }),
       ).annotate({ identifier: "GLReportResponse" });
   }
 }
-function __c350(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26549,14 +27264,14 @@ function __c350(j: number): any {
       ).annotate({ identifier: "CreateProbationCompletionLetterRequest" });
   }
 }
-function __c351(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String,
           id: S.String,
-          letter: S.NullOr(__S(9600, __c300, 0)),
+          letter: S.NullOr(__S(9856, __c308, 0)),
           status: S.String,
           submitted_at: S.String,
           zendesk_ticket_url: S.NullOr(S.String),
@@ -26565,18 +27280,18 @@ function __c351(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          probation_completion_letter: __S(11232, __c351, 0),
+          probation_completion_letter: __S(11488, __c359, 0),
         }),
       ).annotate({ identifier: "ProbationCompletionLetterResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11233, __c351, 1),
+          data: __S(11489, __c359, 1),
         }),
       ).annotate({ identifier: "ProbationCompletionLetterResponse" });
   }
 }
-function __c352(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26589,18 +27304,18 @@ function __c352(j: number): any {
         ),
       ).annotate({ identifier: "BulkEmploymentEmployeePayload" });
     case 1:
-      return S.Array(__S(11264, __c352, 0));
+      return S.Array(__S(11520, __c360, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           country_code: S.String,
-          employees: __S(11265, __c352, 1),
+          employees: __S(11521, __c360, 1),
           send_invitation: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/bulk-employment-jobs", code: 200 })),
       ).annotate({ identifier: "CreateBulkEmploymentJobRequest" });
   }
 }
-function __c353(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -26608,7 +27323,7 @@ function __c353(j: number): any {
       });
   }
 }
-function __c354(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26618,13 +27333,13 @@ function __c354(j: number): any {
           duration_of_extension_in_days: S.Number,
           employment_id: S.String,
           reason_for_extension: S.String,
-          supporting_document: S.optional(__S(9696, __c303, 0)),
+          supporting_document: S.optional(__S(9952, __c311, 0)),
           was_employee_informed: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/v1/probation-extensions", code: 200 })),
       ).annotate({ identifier: "CreateProbationExtensionRequest" });
   }
 }
-function __c355(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26640,18 +27355,18 @@ function __c355(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          probation_extension: __S(11360, __c355, 0),
+          probation_extension: __S(11616, __c363, 0),
         }),
       ).annotate({ identifier: "ProbationExtensionResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11361, __c355, 1)),
+          data: S.optional(__S(11617, __c363, 1)),
         }),
       ).annotate({ identifier: "ProbationExtensionResponse" });
   }
 }
-function __c356(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26665,12 +27380,12 @@ function __c356(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c357(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          budget: S.NullOr(__S(10400, __c325, 0)),
+          budget: S.NullOr(__S(10656, __c333, 0)),
           code: S.String,
           description: S.optional(S.NullOr(S.String)),
           end_date: S.optional(S.NullOr(S.String)),
@@ -26684,23 +27399,23 @@ function __c357(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c358(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(__S(11424, __c357, 0)),
+          project: S.optional(__S(11680, __c365, 0)),
         }),
       ).annotate({ identifier: "ProjectResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11456, __c358, 0),
+          data: __S(11712, __c366, 0),
         }),
       ).annotate({ identifier: "ProjectResponse" });
   }
 }
-function __c359(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26710,7 +27425,7 @@ function __c359(j: number): any {
       ).annotate({ identifier: "CreateRiskReserveRequest" });
   }
 }
-function __c360(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26720,23 +27435,23 @@ function __c360(j: number): any {
       ).annotate({ identifier: "CreateSandboxBenefitRenewalRequestRequest" });
   }
 }
-function __c361(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          benefit_renewal_request: __S(11587, __c362, 3),
+          benefit_renewal_request: __S(11843, __c370, 3),
         }),
       ).annotate({ identifier: "BenefitRenewalRequestsCreateBenefitRenewalRequestResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11552, __c361, 0),
+          data: __S(11808, __c369, 0),
         }),
       ).annotate({ identifier: "BenefitRenewalRequestsCreateBenefitRenewalRequestResponse" });
   }
 }
-function __c362(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26758,18 +27473,18 @@ function __c362(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          benefit_tier: S.NullOr(__S(11585, __c362, 1)),
+          benefit_tier: S.NullOr(__S(11841, __c370, 1)),
           updated_at: S.String,
         }),
       ).annotate({ identifier: "BenefitRenewalRequestsMinimalBenefitRenewalResponse" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          benefit_group: __S(11584, __c362, 0),
-          benefit_renewal_response: S.NullOr(__S(11586, __c362, 2)),
+          benefit_group: __S(11840, __c370, 0),
+          benefit_renewal_response: S.NullOr(__S(11842, __c370, 2)),
           coverage_end_date: S.String,
           coverage_start_date: S.String,
-          current_benefit_tier: S.optional(S.NullOr(__S(11585, __c362, 1))),
+          current_benefit_tier: S.optional(S.NullOr(__S(11841, __c370, 1))),
           id: S.String,
           number_of_affected_employees: S.Number,
           renewal_selection_end_date: S.String,
@@ -26779,7 +27494,7 @@ function __c362(j: number): any {
       ).annotate({ identifier: "BenefitRenewalRequestsBenefitRenewalRequest" });
   }
 }
-function __c363(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26795,7 +27510,7 @@ function __c363(j: number): any {
       ).annotate({ identifier: "CreateSandboxCompanyBypassEligibilityCheckRequest" });
   }
 }
-function __c364(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26821,12 +27536,12 @@ function __c364(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(11649, __c364, 1)),
+          data: S.optional(__S(11905, __c372, 1)),
         }),
       ).annotate({ identifier: "CreateSandboxCompanyLegalEntityResponse" });
   }
 }
-function __c365(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26843,7 +27558,7 @@ function __c365(j: number): any {
       ).annotate({ identifier: "CreateSandboxCompanyLegalEntityActivateGlobalPayrollRequest" });
   }
 }
-function __c366(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26861,7 +27576,7 @@ function __c366(j: number): any {
       ).annotate({ identifier: "CreateSandboxCompanyLegalEntitySetCreditRiskStatusRequest" });
   }
 }
-function __c367(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26877,7 +27592,7 @@ function __c367(j: number): any {
       ).annotate({ identifier: "CreateSandboxContractorInvoicesInitiatePaymentRequest" });
   }
 }
-function __c368(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26893,7 +27608,7 @@ function __c368(j: number): any {
           employment_id: S.String.pipe(T.Label()),
           amount: S.String,
           pay_frequency: S.optional(S.NullOr(S.String)),
-          statement_of_work: S.optional(__S(11776, __c368, 0)),
+          statement_of_work: S.optional(__S(12032, __c376, 0)),
           type: S.String,
         }).pipe(
           T.Http({
@@ -26906,12 +27621,12 @@ function __c368(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11810, __c369, 2),
+          data: __S(12066, __c377, 2),
         }),
       ).annotate({ identifier: "SandboxContractorRateResponse" });
   }
 }
-function __c369(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26931,20 +27646,20 @@ function __c369(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(11808, __c369, 0),
+          amount: __S(12064, __c377, 0),
           contract_expiration_date: S.NullOr(S.String),
           contract_start_date: S.NullOr(S.String),
           id: S.String,
           pay_frequency: S.NullOr(S.String),
           service_end_date: S.NullOr(S.String),
           service_start_date: S.NullOr(S.String),
-          statement_of_work: S.NullOr(__S(11809, __c369, 1)),
+          statement_of_work: S.NullOr(__S(12065, __c377, 1)),
           type: S.String,
         }),
       ).annotate({ identifier: "ContractorRate" });
   }
 }
-function __c370(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26977,7 +27692,7 @@ function __c370(j: number): any {
       ).annotate({ identifier: "CompanyCreationResponse" });
   }
 }
-function __c371(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26996,7 +27711,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "CreateSandboxEmploymentRequest" });
   }
 }
-function __c372(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27017,7 +27732,7 @@ function __c372(j: number): any {
       ).annotate({ identifier: "CreateSandboxEmploymentJobTitleEligibilityCheckRequest" });
   }
 }
-function __c373(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27034,7 +27749,7 @@ function __c373(j: number): any {
       ).annotate({ identifier: "CreateSandboxEmploymentJobTitleReviewApproveRequest" });
   }
 }
-function __c374(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27045,18 +27760,18 @@ function __c374(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          job_title_review: __S(11968, __c374, 0),
+          job_title_review: __S(12224, __c382, 0),
         }),
       ).annotate({ identifier: "JobTitleReviewDecisionResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11969, __c374, 1),
+          data: __S(12225, __c382, 1),
         }),
       ).annotate({ identifier: "JobTitleReviewDecisionResponse" });
   }
 }
-function __c375(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27073,7 +27788,7 @@ function __c375(j: number): any {
       ).annotate({ identifier: "CreateSandboxEmploymentJobTitleReviewRejectRequest" });
   }
 }
-function __c376(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27085,7 +27800,7 @@ function __c376(j: number): any {
       ).annotate({ identifier: "CreateSandboxWebhookCallbacksTriggerRequest" });
   }
 }
-function __c377(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27112,13 +27827,13 @@ function __c377(j: number): any {
       return S.suspend(() =>
         S.Struct({
           context: S.optional(S.NullOr(S.Unknown)),
-          error: __S(12064, __c377, 0),
-          metadata: __S(12065, __c377, 1),
+          error: __S(12320, __c385, 0),
+          metadata: __S(12321, __c385, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sdk/telemetry-errors", code: 200 })),
       ).annotate({ identifier: "CreateSdkTelemetryErrorRequest" });
   }
 }
-function __c378(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27141,23 +27856,23 @@ function __c378(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12097, __c378, 1),
+          data: __S(12353, __c386, 1),
         }),
       ).annotate({ identifier: "CreateSSOConfigurationResponse" });
   }
 }
-function __c379(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(__S(9696, __c303, 0)),
+          document: S.optional(__S(9952, __c311, 0)),
           employment_id: S.String,
           end_date: S.String,
           leave_policy_variant_id: S.optional(S.String),
           notes: S.optional(S.String),
           start_date: S.String,
-          timeoff_days: __S(9857, __c308, 1),
+          timeoff_days: __S(10113, __c316, 1),
           timeoff_type: S.optional(S.String),
           timezone: S.String,
           approved_at: S.String,
@@ -27167,7 +27882,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "CreateTimeoffRequest" });
   }
 }
-function __c380(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27178,7 +27893,7 @@ function __c380(j: number): any {
       ).annotate({ identifier: "CreateTimeoffApproveRequest" });
   }
 }
-function __c381(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27189,7 +27904,7 @@ function __c381(j: number): any {
       ).annotate({ identifier: "CreateTimeoffCancelRequest" });
   }
 }
-function __c382(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27210,7 +27925,7 @@ function __c382(j: number): any {
       ).annotate({ identifier: "CompanyTokenResponse" });
   }
 }
-function __c383(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27226,7 +27941,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "CreateTimeoffCancelRequestApproveRequest" });
   }
 }
-function __c384(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27243,7 +27958,7 @@ function __c384(j: number): any {
       ).annotate({ identifier: "CreateTimeoffCancelRequestDeclineRequest" });
   }
 }
-function __c385(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27254,7 +27969,7 @@ function __c385(j: number): any {
       ).annotate({ identifier: "CreateTimeoffDeclineRequest" });
   }
 }
-function __c386(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27281,18 +27996,18 @@ function __c386(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timesheet: __S(12353, __c386, 1),
+          timesheet: __S(12609, __c394, 1),
         }),
       ).annotate({ identifier: "MinimalTimesheetResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(12354, __c386, 2)),
+          data: S.optional(__S(12610, __c394, 2)),
         }),
       ).annotate({ identifier: "MinimalTimesheetResponse" });
   }
 }
-function __c387(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27315,30 +28030,30 @@ function __c387(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timesheet: __S(12385, __c387, 1),
+          timesheet: __S(12641, __c395, 1),
         }),
       ).annotate({ identifier: "SentBackTimesheetResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(12386, __c387, 2)),
+          data: S.optional(__S(12642, __c395, 2)),
         }),
       ).annotate({ identifier: "SentBackTimesheetResponse" });
   }
 }
-function __c388(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscribe_to_all_events: S.optional(S.Boolean),
-          subscribed_events: S.optional(__S(10880, __c340, 0)),
+          subscribed_events: S.optional(__S(11136, __c348, 0)),
           url: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v1/webhook-callbacks", code: 200 })),
       ).annotate({ identifier: "CreateWebhookCallbackRequest" });
   }
 }
-function __c389(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27346,29 +28061,29 @@ function __c389(j: number): any {
           id: S.String,
           signing_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           subscribe_to_all_events: S.optional(S.Boolean),
-          subscribed_events: S.optional(__S(10880, __c340, 0)),
+          subscribed_events: S.optional(__S(11136, __c348, 0)),
           url: S.String,
         }),
       ).annotate({ identifier: "WebhookCallback" });
   }
 }
-function __c390(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          webhook_callback: __S(12448, __c389, 0),
+          webhook_callback: __S(12704, __c397, 0),
         }),
       ).annotate({ identifier: "WebhookCallbackResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12480, __c390, 0),
+          data: __S(12736, __c398, 0),
         }),
       ).annotate({ identifier: "WebhookCallbackResponse" });
   }
 }
-function __c391(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27378,7 +28093,7 @@ function __c391(j: number): any {
       ).annotate({ identifier: "CreateWebhookEventsReplayRequest" });
   }
 }
-function __c392(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27388,7 +28103,7 @@ function __c392(j: number): any {
       ).annotate({ identifier: "DeleteCompanyManagerRequest" });
   }
 }
-function __c393(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27404,7 +28119,7 @@ function __c393(j: number): any {
       ).annotate({ identifier: "DeleteContractorsEmploymentContractorCorSubscriptionRequest" });
   }
 }
-function __c394(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27414,7 +28129,7 @@ function __c394(j: number): any {
       ).annotate({ identifier: "DeleteDirectOffboardingRequest" });
   }
 }
-function __c395(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27426,12 +28141,12 @@ function __c395(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          company_department: S.optional(__S(12672, __c396, 0)),
+          company_department: S.optional(__S(12928, __c404, 0)),
         }),
       ).annotate({ identifier: "CompanyDepartmentCreatedResponse" });
   }
 }
-function __c396(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27443,7 +28158,7 @@ function __c396(j: number): any {
       ).annotate({ identifier: "CompanyDepartment" });
   }
 }
-function __c397(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27453,7 +28168,7 @@ function __c397(j: number): any {
       ).annotate({ identifier: "DeleteIncentiveRequest" });
   }
 }
-function __c398(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27464,25 +28179,25 @@ function __c398(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          already_scheduled_incentives: __S(12768, __c399, 0),
+          already_scheduled_incentives: __S(13024, __c407, 0),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteRecurringIncentiveResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12737, __c398, 1),
+          data: __S(12993, __c406, 1),
         }),
       ).annotate({ identifier: "DeleteRecurringIncentiveResponse" });
   }
 }
-function __c399(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10624, __c332, 0));
+      return S.Array(__S(10880, __c340, 0));
   }
 }
-function __c400(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27501,7 +28216,7 @@ function __c400(j: number): any {
       });
   }
 }
-function __c401(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27511,7 +28226,7 @@ function __c401(j: number): any {
       ).annotate({ identifier: "DeletePayItemRequest" });
   }
 }
-function __c402(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27523,7 +28238,7 @@ function __c402(j: number): any {
       ).annotate({ identifier: "DeleteSandboxEmploymentRequest" });
   }
 }
-function __c403(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27533,7 +28248,7 @@ function __c403(j: number): any {
       ).annotate({ identifier: "DeleteWebhookCallbackRequest" });
   }
 }
-function __c404(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27549,34 +28264,34 @@ function __c404(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          costs: S.NullOr(__S(12929, __c404, 1)),
+          costs: S.NullOr(__S(13185, __c412, 1)),
           coverage_end_date: S.String,
           coverage_start_date: S.String,
           id: S.String,
           name: S.String,
-          projected_costs: S.NullOr(__S(12929, __c404, 1)),
-          provider: S.NullOr(__S(13024, __c407, 0)),
+          projected_costs: S.NullOr(__S(13185, __c412, 1)),
+          provider: S.NullOr(__S(13280, __c415, 0)),
           status: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "Benefit" });
     case 3:
-      return S.Array(__S(12930, __c404, 2));
+      return S.Array(__S(13186, __c412, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          benefit_group: __S(12960, __c405, 0),
-          benefit_tier: S.NullOr(__S(12962, __c405, 2)),
-          benefits: __S(12931, __c404, 3),
-          costs: S.NullOr(__S(12929, __c404, 1)),
+          benefit_group: __S(13216, __c413, 0),
+          benefit_tier: S.NullOr(__S(13218, __c413, 2)),
+          benefits: __S(13187, __c412, 3),
+          costs: S.NullOr(__S(13185, __c412, 1)),
         }),
       ).annotate({ identifier: "BenefitOffer" });
     case 5:
-      return S.Array(__S(12932, __c404, 4));
+      return S.Array(__S(13188, __c412, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          country: __S(12994, __c406, 2),
+          country: __S(13250, __c414, 2),
           given_name: S.NullOr(S.String),
           id: S.String,
           name: S.String,
@@ -27586,30 +28301,30 @@ function __c404(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          benefit_offers: __S(12933, __c404, 5),
-          costs: S.NullOr(__S(12929, __c404, 1)),
-          employment: __S(12934, __c404, 6),
+          benefit_offers: __S(13189, __c412, 5),
+          costs: S.NullOr(__S(13185, __c412, 1)),
+          employment: __S(13190, __c412, 6),
         }),
       ).annotate({ identifier: "BenefitOffersByEmployment" });
     case 8:
-      return S.Array(__S(12935, __c404, 7));
+      return S.Array(__S(13191, __c412, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          benefit_offers_by_employment: __S(12936, __c404, 8),
+          benefit_offers_by_employment: __S(13192, __c412, 8),
           company_id: S.String,
-          currency: __S(6592, __c206, 0),
+          currency: __S(6656, __c208, 0),
         }),
       ).annotate({ identifier: "BenefitOfferByEmploymentResponseData" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12937, __c404, 9),
+          data: __S(13193, __c412, 9),
         }),
       ).annotate({ identifier: "BenefitOfferByEmploymentResponse" });
   }
 }
-function __c405(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27621,19 +28336,19 @@ function __c405(j: number): any {
         }),
       ).annotate({ identifier: "BenefitGroup" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(13024, __c407, 0)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(13280, __c415, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           id: S.String,
           name: S.String,
-          providers: __S(12961, __c405, 1),
+          providers: __S(13217, __c413, 1),
         }),
       ).annotate({ identifier: "BenefitTier" });
   }
 }
-function __c406(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27644,14 +28359,14 @@ function __c406(j: number): any {
         }),
       ).annotate({ identifier: "CountrySubdivision" });
     case 1:
-      return S.Array(__S(12992, __c406, 0));
+      return S.Array(__S(13248, __c414, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           alpha_2_code: S.String,
           code: S.String,
-          contractor_products_available: S.optional(__S(10880, __c340, 0)),
-          country_subdivisions: S.optional(S.NullOr(__S(12993, __c406, 1))),
+          contractor_products_available: S.optional(__S(11136, __c348, 0)),
+          country_subdivisions: S.optional(S.NullOr(__S(13249, __c414, 1))),
           employment_agreement_preview_available: S.optional(S.Boolean),
           eor_onboarding: S.optional(S.Boolean),
           global_payroll_supported: S.optional(S.Boolean),
@@ -27664,7 +28379,7 @@ function __c406(j: number): any {
       ).annotate({ identifier: "Country" });
   }
 }
-function __c407(j: number): any {
+function __c415(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27675,7 +28390,7 @@ function __c407(j: number): any {
       ).annotate({ identifier: "BenefitProvider" });
   }
 }
-function __c408(j: number): any {
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27693,48 +28408,48 @@ function __c408(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          benefit_tier: __S(12962, __c405, 2),
-          employee_stats: __S(13057, __c408, 1),
+          benefit_tier: __S(13218, __c413, 2),
+          employee_stats: __S(13313, __c416, 1),
         }),
       ).annotate({ identifier: "OfferedBenefitTier" });
     case 3:
-      return S.Array(__S(13058, __c408, 2));
+      return S.Array(__S(13314, __c416, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          benefit_group: __S(12960, __c405, 0),
-          employee_stats: __S(13057, __c408, 1),
-          offered_benefit_tiers: __S(13059, __c408, 3),
+          benefit_group: __S(13216, __c413, 0),
+          employee_stats: __S(13313, __c416, 1),
+          offered_benefit_tiers: __S(13315, __c416, 3),
         }),
       ).annotate({ identifier: "OfferedBenefitGroup" });
     case 5:
-      return S.Array(__S(13060, __c408, 4));
+      return S.Array(__S(13316, __c416, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          country: __S(12994, __c406, 2),
-          employee_stats: __S(13057, __c408, 1),
-          offered_benefit_groups: __S(13061, __c408, 5),
+          country: __S(13250, __c414, 2),
+          employee_stats: __S(13313, __c416, 1),
+          offered_benefit_groups: __S(13317, __c416, 5),
         }),
       ).annotate({ identifier: "CountrySummary" });
     case 7:
-      return S.Array(__S(13062, __c408, 6));
+      return S.Array(__S(13318, __c416, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           company_id: S.String,
-          country_summaries: __S(13063, __c408, 7),
+          country_summaries: __S(13319, __c416, 7),
         }),
       ).annotate({ identifier: "CountrySummariesResponseData" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(13064, __c408, 8),
+          data: __S(13320, __c416, 8),
         }),
       ).annotate({ identifier: "CountrySummariesResponse" });
   }
 }
-function __c409(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27750,7 +28465,7 @@ function __c409(j: number): any {
       ).annotate({ identifier: "GetBenefitRenewalRequestRequest" });
   }
 }
-function __c410(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27760,11 +28475,11 @@ function __c410(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/benefit-renewal-requests", code: 200 })),
       ).annotate({ identifier: "GetBenefitRenewalRequestsRequest" });
     case 1:
-      return S.Array(__S(11587, __c362, 3));
+      return S.Array(__S(11843, __c370, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          benefit_renewal_requests: S.optional(__S(13121, __c410, 1)),
+          benefit_renewal_requests: S.optional(__S(13377, __c418, 1)),
           current_page: S.optional(S.Number),
           total_count: S.optional(S.Number),
           total_pages: S.optional(S.Number),
@@ -27773,7 +28488,7 @@ function __c410(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(13122, __c410, 2)),
+          data: S.optional(__S(13378, __c418, 2)),
         }),
       ).annotate({ identifier: "BenefitRenewalRequestsListBenefitRenewalRequestResponse" });
   }
