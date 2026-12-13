@@ -1,5 +1,8 @@
 import { Crypto } from "@distilled.cloud/core/crypto";
-import { TimingSafeEqual, type TimingSafeEqualImpl } from "@distilled.cloud/core/timing-safe-equal";
+import {
+  get as getTimingSafeEqual,
+  type TimingSafeEqualImpl,
+} from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
   type WebhookPayload,
@@ -211,7 +214,12 @@ export const verifySignature = ({
 
     const expectedSignature = yield* hmacSha256(redactSecret(secret), parsed.timestamp, payload);
 
-    if (!hasMatchingSignature(yield* TimingSafeEqual, expectedSignature, parsed.signatures)) {
+    const timing = yield* getTimingSafeEqual.pipe(
+      Effect.mapError(
+        (cause) => new StripeWebhookSignatureError({ message: cause.message, cause }),
+      ),
+    );
+    if (!hasMatchingSignature(timing, expectedSignature, parsed.signatures)) {
       return yield* Effect.fail(
         new StripeWebhookSignatureError({
           message: "No v1 signature matches the expected Stripe webhook signature",

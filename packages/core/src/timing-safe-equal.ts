@@ -9,20 +9,20 @@
  * JavaScript can't promise constant-time CPU work: the JIT decides the
  * machine code. So {@link TimingSafeEqual} defaults to the runtime's native
  * compare (BoringSSL / OpenSSL `CRYPTO_memcmp`): `node:crypto`'s
- * `timingSafeEqual` on Node, Bun and Deno, and `crypto.subtle.timingSafeEqual`
- * on workerd. Elsewhere (browsers) it falls back to {@link portable}, a loop
- * with no early exit.
- *
- * It is a reference with a default, so it never appears in an operation's
- * requirements. Provide a layer to choose or replace the implementation:
+ * `timingSafeEqual` on Node, Bun, Deno and workerd, else workerd's
+ * `crypto.subtle.timingSafeEqual`. A runtime with neither (a browser) has no
+ * default: {@link get} fails with {@link TimingSafeEqualUnavailable} until
+ * you provide one, for example the JavaScript loop {@link unsafePortable}:
  *
  * ```ts
  * import { TimingSafeEqual } from "@distilled.cloud/core";
- * program.pipe(Effect.provide(TimingSafeEqual.layer(TimingSafeEqual.portable)));
+ * program.pipe(Effect.provide(TimingSafeEqual.unsafePortable));
  * ```
  */
 
 import * as Context from "effect/Context";
+import * as Data from "effect/Data";
+import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 export interface TimingSafeEqualImpl {
@@ -32,20 +32,11 @@ export interface TimingSafeEqualImpl {
   readonly equal: (a: Uint8Array, b: Uint8Array) => boolean;
 }
 
-/**
- * The JavaScript fallback: it reads every byte of the longer input and has
- * no early exit, and a different length never passes. The JIT may still
- * make its timing depend on the data.
- */
-export const portable: TimingSafeEqualImpl = {
-  name: "portable",
-  equal: (a, b) => {
-    let difference = a.byteLength ^ b.byteLength;
-    const length = Math.max(a.byteLength, b.byteLength);
-    for (let i = 0; i < length; i++) difference |= (a[i] ?? 0) ^ (b[i] ?? 0);
-    return difference === 0;
-  },
-};
+/** The runtime has no native constant-time compare, and no layer provided one. */
+export class TimingSafeEqualUnavailable
+  extends /*@__PURE__*/ Data.TaggedError("TimingSafeEqualUnavailable")<{
+    readonly message: string;
+  }> {}
 
 type NativeEqual = (a: Uint8Array, b: Uint8Array) => boolean;
 
@@ -80,12 +71,46 @@ export const makeWebCrypto = (): TimingSafeEqualImpl | undefined => {
     : undefined;
 };
 
-/** The compare webhook verifiers use. Defaults to the runtime's native compare, else {@link portable}. */
-export const TimingSafeEqual = /*@__PURE__*/ Context.Reference<TimingSafeEqualImpl>(
+/**
+ * The compare webhook verifiers use: the runtime's native compare, or
+ * `undefined` where it has none. Read it with {@link get}.
+ */
+export const TimingSafeEqual = /*@__PURE__*/ Context.Reference<TimingSafeEqualImpl | undefined>(
   "@distilled.cloud/core/TimingSafeEqual",
-  { defaultValue: () => makeNode() ?? makeWebCrypto() ?? portable },
+  { defaultValue: () => makeNode() ?? makeWebCrypto() },
 );
 
-/** Use a custom implementation, such as {@link portable}. */
+/** The compare in scope; fails with {@link TimingSafeEqualUnavailable} when there is none. */
+export const get: Effect.Effect<TimingSafeEqualImpl, TimingSafeEqualUnavailable> =
+  /*@__PURE__*/ Effect.flatMap(TimingSafeEqual, (impl) =>
+    impl
+      ? Effect.succeed(impl)
+      : Effect.fail(
+          new TimingSafeEqualUnavailable({
+            message:
+              "This runtime has no constant-time compare (node:crypto or crypto.subtle.timingSafeEqual). Provide one with TimingSafeEqual.layer, or accept the JavaScript loop with TimingSafeEqual.unsafePortable.",
+          }),
+        ),
+  );
+
+/** Use a custom implementation. */
 export const layer = (impl: TimingSafeEqualImpl): Layer.Layer<never> =>
   Layer.succeed(TimingSafeEqual, impl);
+
+/**
+ * A JavaScript loop with no early exit, where a different length never
+ * passes. Unsafe: the JIT may still make its timing depend on how many bytes
+ * match. Only {@link unsafePortable} provides it, so using it is a choice.
+ */
+const portableEqual: TimingSafeEqualImpl = {
+  name: "unsafe-portable",
+  equal: (a, b) => {
+    let difference = a.byteLength ^ b.byteLength;
+    const length = Math.max(a.byteLength, b.byteLength);
+    for (let i = 0; i < length; i++) difference |= (a[i] ?? 0) ^ (b[i] ?? 0);
+    return difference === 0;
+  },
+};
+
+/** Compare with the JavaScript loop, for runtimes without a native compare. Not constant-time. */
+export const unsafePortable: Layer.Layer<never> = /*@__PURE__*/ layer(portableEqual);

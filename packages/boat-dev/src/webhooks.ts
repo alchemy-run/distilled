@@ -1,6 +1,6 @@
 import { Crypto, hex } from "@distilled.cloud/core/crypto";
 import { reveal } from "@distilled.cloud/core/redacted";
-import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
+import { get as getTimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 /**
  * Boat webhook verification -- hand-written.
  *
@@ -105,7 +105,9 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySign
         new BoatWebhookSignatureError({ message: "Unable to compute the signature", cause }),
     ),
   );
-  const timing = yield* TimingSafeEqual;
+  const timing = yield* getTimingSafeEqual.pipe(
+    Effect.mapError((cause) => new BoatWebhookSignatureError({ message: cause.message, cause })),
+  );
   if (!timing.equal(encoder.encode(hex(digest)), encoder.encode(signature))) {
     return yield* fail("The signature doesn't match the webhook secret");
   }

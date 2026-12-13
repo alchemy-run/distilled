@@ -13,7 +13,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import { fromBase64 } from "./base64.ts";
 import { Crypto } from "./crypto.ts";
-import { TimingSafeEqual } from "./timing-safe-equal.ts";
+import { get as getTimingSafeEqual } from "./timing-safe-equal.ts";
 import { payloadBytes, type WebhookPayload } from "./webhooks.ts";
 
 /** Standard Webhooks rejects deliveries more than five minutes off the clock. */
@@ -108,7 +108,9 @@ export const verify = /*@__PURE__*/ Effect.fn("StandardWebhooks.verify")(functio
   signed.set(body, prefix.byteLength);
 
   const crypto = yield* Crypto;
-  const timing = yield* TimingSafeEqual;
+  const timing = yield* getTimingSafeEqual.pipe(
+    Effect.mapError((cause) => new StandardWebhookError({ message: cause.message, cause })),
+  );
   let matched = false;
   for (const key of options.keys) {
     const expected = yield* crypto.importHmacKey(key).pipe(
