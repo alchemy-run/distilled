@@ -137,15 +137,15 @@ export class NotFound
     | Error404Body3
     | Error404Body13
     | Error404Body14
-    | Error404Body19
+    | Error404Body20
     | ProjectNotFoundErrorEncoded
     | Error404Body4
     | Error404Body
     | Error404Body12
     | Error404Body11
-    | Error404Body16
-    | Error404Body25
     | Error404Body17
+    | Error404Body27
+    | Error404Body18
     | Error404Body2
     | Error404Body5
     | Error404Body7
@@ -358,6 +358,7 @@ export interface IntegrationAttemptEncoded {
   instructions: string;
   mode: IntegrationAttemptEncodedMode;
   paste?: boolean | undefined;
+  notice?: string | undefined;
   time: IntegrationAttemptEncodedTime;
 }
 export interface ConnectIntegrationOauthResponse {
@@ -926,6 +927,7 @@ export type ConfigInfoEncodedPoliciesItemAction =
   | "tool.use"
   | "experimental.tool.auto"
   | "experimental.permission.save"
+  | "experimental.server.pair"
   | "integration.connect"
   | "integration.use"
   | "mcp.use"
@@ -1049,6 +1051,7 @@ export interface McpRemoteConfigEncoded {
   url: string;
   headers?: McpRemoteConfigEncodedHeadersMap | undefined;
   oauth?: McpRemoteConfigEncodedOauth | undefined;
+  identity?: string | undefined;
   disabled?: boolean | undefined;
   codemode?: boolean | undefined;
   timeout?: ConfigInfoEncodedMcpTimeout | undefined;
@@ -1167,7 +1170,8 @@ export type ModelTypeCase0 =
   | "video"
   | "realtime"
   | "embedding"
-  | "transcription";
+  | "transcription"
+  | "speech";
 export type ModelType = ModelTypeCase0 | string;
 export interface ModelCompatibility {
   reasoningField?: ModelReasoningField | undefined;
@@ -1281,9 +1285,43 @@ export interface ConfigProviderEncoded {
   settings?: ConfigProviderSettings | undefined;
   headers?: ConfigProviderEncodedHeadersMap | undefined;
   body?: unknown | undefined;
+  identity?: string | undefined;
   models?: ConfigProviderEncodedModelsMap | undefined;
 }
 export type ConfigInfoEncodedProvidersMap = { [key: string]: ConfigProviderEncoded | undefined };
+export type ConfigIdentityOidcEncodedType = "oidc";
+/** Which token to send: "access" (default), the access token, or "id", the OpenID Connect ID token, for gateways that validate ID tokens. */
+export type ConfigIdentityToken = "access" | "id";
+export interface ConfigIdentityOidcEncoded {
+  type: ConfigIdentityOidcEncodedType;
+  /** Name of the sign-in, such as Acme SSO. Providers offer it as "Sign in with <name>" in /connect. */
+  name: string;
+  /** OpenID Connect issuer URL. Its endpoints are discovered from /.well-known/openid-configuration. */
+  issuer: string;
+  /** Client ID registered with the identity provider. */
+  client_id: string;
+  client_secret?: string | Redacted.Redacted<string> | undefined;
+  scope?: string | undefined;
+  token?: ConfigIdentityToken | undefined;
+  callback_port?: number | undefined;
+  redirect_uri?: string | undefined;
+}
+export type ConfigIdentityCommandEncodedType = "command";
+/** Program and arguments that print a token: either the bare token, or JSON with "token" and an optional "expires_at" (ISO 8601 or Unix seconds). Runs on the machine running the opencode server. */
+export type ConfigIdentityCommandEncodedCommandList = Array<string>;
+export interface ConfigIdentityCommandEncoded {
+  type: ConfigIdentityCommandEncodedType;
+  /** Name shown in messages, such as Acme SSO. */
+  name: string;
+  /** Program and arguments that print a token: either the bare token, or JSON with "token" and an optional "expires_at" (ISO 8601 or Unix seconds). Runs on the machine running the opencode server. */
+  command: ConfigIdentityCommandEncodedCommandList;
+}
+export type ConfigInfoEncodedIdentitiesValue =
+  | ConfigIdentityOidcEncoded
+  | ConfigIdentityCommandEncoded;
+export type ConfigInfoEncodedIdentitiesMap = {
+  [key: string]: ConfigInfoEncodedIdentitiesValue | undefined;
+};
 export type ConfigInfoEncodedExperimentalVideoGenerateCase1ModelCase1 = ConfigInfoEncodedModelCase1;
 export type ConfigInfoEncodedExperimentalVideoGenerateCase1Model =
   | string
@@ -1314,6 +1352,7 @@ export type ConfigInfoEncodedExperimentalPoliciesItemAction =
   | "tool.use"
   | "experimental.tool.auto"
   | "experimental.permission.save"
+  | "experimental.server.pair"
   | "integration.connect"
   | "integration.use"
   | "mcp.use"
@@ -1336,19 +1375,25 @@ export interface ConfigInfoEncodedExperimental {
   media_blob?: boolean | undefined;
   artifacts?: boolean | undefined;
   console_watches?: boolean | undefined;
+  model_promotions?: boolean | undefined;
+  model_speeds?: boolean | undefined;
   full_codemode?: boolean | undefined;
   codemode_repl?: boolean | undefined;
+  codemode_shell_timeout?: boolean | undefined;
   codemode_agents?: boolean | undefined;
   machines?: boolean | undefined;
   home_memory?: boolean | undefined;
   project_overlay?: boolean | undefined;
   opencode_api?: boolean | undefined;
-  mcp_skills?: boolean | undefined;
   compaction_jobs?: boolean | undefined;
+  session_tools?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
-  google_ai_plan?: boolean | undefined;
+  portkey?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;
   rich_media?: boolean | undefined;
+  mcp_apps?: boolean | undefined;
+  sidebar_multi_select?: boolean | undefined;
+  env_secrets?: boolean | undefined;
   video_generate?: ConfigInfoEncodedExperimentalVideoGenerate | undefined;
   part_rows?: boolean | undefined;
   image_generate?: ConfigInfoEncodedExperimentalImageGenerate | undefined;
@@ -1388,6 +1433,7 @@ export interface ConfigInfoEncoded {
   worktree?: LocationPublicRef | undefined;
   warming?: ConfigInfoEncodedWarming | undefined;
   providers?: ConfigInfoEncodedProvidersMap | undefined;
+  identities?: ConfigInfoEncodedIdentitiesMap | undefined;
   experimental?: ConfigInfoEncodedExperimental | undefined;
 }
 export interface ConfigDocumentEncoded {
@@ -1458,12 +1504,16 @@ export interface ConnectionStatus {
   message: string;
   url?: string | undefined;
 }
+export interface ConnectionCredentialInfoExperimental {
+  identity?: string | undefined;
+}
 export interface ConnectionCredentialInfo {
   type: ConnectionCredentialInfoType;
   id: string;
   label: string;
   method: ConnectionCredentialInfoMethod;
   status?: ConnectionStatus | undefined;
+  experimental?: ConnectionCredentialInfoExperimental | undefined;
 }
 export type ConnectionEnvInfoType = "env";
 export interface ConnectionEnvInfo {
@@ -1506,6 +1556,7 @@ export interface GetProviderRequest {
 }
 export type ProviderInfoActivation = "auto" | "enabled" | "disabled";
 export type ProviderInfoHeadersMap = { [key: string]: string | undefined };
+export type ProviderInfoExperimental = ConnectionCredentialInfoExperimental;
 export interface ProviderInfo {
   id: string;
   canonical?: string | undefined;
@@ -1517,6 +1568,7 @@ export interface ProviderInfo {
   settings?: ProviderSettings | undefined;
   headers?: ProviderInfoHeadersMap | undefined;
   body?: unknown | undefined;
+  experimental?: ConnectionCredentialInfoExperimental | undefined;
 }
 export interface GetProviderResponse {
   location: LocationPublicRef;
@@ -1837,6 +1889,7 @@ export interface SessionMessageAssistant {
   type: SessionMessageAssistantType;
   agent: string;
   model: ModelRef;
+  credentialID?: string | undefined;
   content: SessionMessageAssistantContentList;
   snapshot?: SessionMessageAssistantSnapshot | undefined;
   finish?: SessionMessageAssistantFinish | undefined;
@@ -1872,6 +1925,7 @@ export interface SessionMessageCompactionCompleted {
   status: SessionMessageCompactionCompletedStatus;
   reason: SessionMessageCompactionCompletedReason;
   model?: ModelRef | undefined;
+  credentialID?: string | undefined;
   native?: unknown | undefined;
   summary: string;
   cost?: number | undefined;
@@ -2297,6 +2351,19 @@ export interface ModelVariant {
   body?: unknown | undefined;
 }
 export type ModelInfoVariantsList = Array<ModelVariant>;
+export interface ModelSpeed {
+  base: string;
+  id: string;
+  faster: boolean;
+}
+export interface ModelPromotion {
+  factor: number;
+  until: string;
+}
+export interface ModelInfoExperimental {
+  speed?: ModelSpeed | undefined;
+  promotion?: ModelPromotion | undefined;
+}
 export interface ModelInfoTime {
   released: number;
 }
@@ -2334,6 +2401,7 @@ export interface ModelInfo {
   body?: unknown | undefined;
   capabilities: ModelCapabilities;
   variants: ModelInfoVariantsList;
+  experimental?: ModelInfoExperimental | undefined;
   time: ModelInfoTime;
   cost: ModelInfoCostList;
   status: ModelInfoStatus;
@@ -3054,6 +3122,7 @@ export type SubscribeEventRequestTypesCase0 =
   | "websearch.updated"
   | "experimental.push.updated"
   | "artifact.updated"
+  | "env_secret.updated"
   | "session.status"
   | "session.idle"
   | "tui.prompt.append"
@@ -3156,6 +3225,7 @@ export type SubscribeEventRequestTypesCase2ItemCase0 =
   | "websearch.updated"
   | "experimental.push.updated"
   | "artifact.updated"
+  | "env_secret.updated"
   | "session.status"
   | "session.idle"
   | "tui.prompt.append"
@@ -3453,7 +3523,7 @@ export interface PtyNotFoundErrorEncoded {
   ptyID: string;
   message: string;
 }
-export type Error404Body19 = PtyNotFoundErrorEncoded | LocationNotFoundErrorEncoded;
+export type Error404Body20 = PtyNotFoundErrorEncoded | LocationNotFoundErrorEncoded;
 export type ProjectNotFoundErrorEncodedTag = "ProjectNotFoundError";
 export interface ProjectNotFoundErrorEncoded {
   _tag: ProjectNotFoundErrorEncodedTag;
@@ -3489,7 +3559,7 @@ export interface PermissionNotFoundErrorEncoded {
   requestID: string;
   message: string;
 }
-export type Error404Body16 =
+export type Error404Body17 =
   | SessionNotFoundErrorEncoded
   | PermissionNotFoundErrorEncoded
   | LocationNotFoundErrorEncoded;
@@ -3499,14 +3569,14 @@ export interface ShellNotFoundErrorEncoded {
   id: string;
   message: string;
 }
-export type Error404Body25 = ShellNotFoundErrorEncoded | LocationNotFoundErrorEncoded;
+export type Error404Body27 = ShellNotFoundErrorEncoded | LocationNotFoundErrorEncoded;
 export type FileNotFoundErrorEncodedTag = "FileNotFoundError";
 export interface FileNotFoundErrorEncoded {
   _tag: FileNotFoundErrorEncodedTag;
   path: string;
   message: string;
 }
-export type Error404Body17 = FileNotFoundErrorEncoded | LocationNotFoundErrorEncoded;
+export type Error404Body18 = FileNotFoundErrorEncoded | LocationNotFoundErrorEncoded;
 export type PluginNotFoundErrorEncodedTag = "PluginNotFoundError";
 export interface PluginNotFoundErrorEncoded {
   _tag: PluginNotFoundErrorEncodedTag;
@@ -3786,7 +3856,7 @@ export const connectPty: API.OperationMethod<
   span: "ConnectPty",
 }));
 
-export type ConnectServerError = BadRequest | OpencodeOpError;
+export type ConnectServerError = BadRequest | Forbidden | OpencodeOpError;
 /** Redeem pairing code Redeem a pairing code. Browsers receive a session cookie and a redirect to the web app; requests that accept JSON receive a session token to use as the password. */
 export const connectServer: API.OperationMethod<
   ConnectServerRequest,
@@ -3796,7 +3866,7 @@ export const connectServer: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(528, __c33, 0) as any as S.Schema<ConnectServerRequest>,
   output: __S(529, __c33, 1) as any as S.Schema<PairingSession>,
-  errors: [BadRequest],
+  errors: [BadRequest, Forbidden],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
   retry: Retry.Retry,
@@ -5082,7 +5152,7 @@ export const serverInfo2: API.OperationMethod<
   span: "ServerInfo2",
 }));
 
-export type ServerPairError = BadRequest | OpencodeOpError;
+export type ServerPairError = BadRequest | Forbidden | OpencodeOpError;
 /** Create pairing code Create a short-lived, single-use code for a /auth/connect/:code pairing link. */
 export const serverPair: API.OperationMethod<
   ServerPairRequest,
@@ -5092,7 +5162,7 @@ export const serverPair: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2384, __c149, 0) as any as S.Schema<ServerPairRequest>,
   output: __S(2385, __c149, 1) as any as S.Schema<PairingCode>,
-  errors: [BadRequest],
+  errors: [BadRequest, Forbidden],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
   retry: Retry.Retry,
@@ -6224,6 +6294,7 @@ function __c30(j: number): any {
           instructions: S.String,
           mode: S.String,
           paste: S.optional(S.Boolean),
+          notice: S.optional(S.String),
           time: __S(481, __c30, 1),
         }),
       ).annotate({ identifier: "IntegrationAttemptEncoded" });
@@ -6986,7 +7057,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: __S(1040, __c65, 0),
-          data: __S(1233, __c77, 1),
+          data: __S(1234, __c77, 2),
         }),
       ).annotate({ identifier: "GetProviderResponse" });
   }
@@ -7011,6 +7082,12 @@ function __c77(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          identity: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectionCredentialInfoExperimental" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           canonical: S.optional(S.String),
           integrationID: S.optional(S.String),
@@ -7021,6 +7098,7 @@ function __c77(j: number): any {
           settings: S.optional(__S(1121, __c70, 1)),
           headers: S.optional(__S(624, __c39, 0)),
           body: S.optional(S.Unknown),
+          experimental: S.optional(__S(1233, __c77, 1)),
         }),
       ).annotate({ identifier: "ProviderInfo" });
   }
@@ -7479,7 +7557,7 @@ function __c103(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/model", code: 200 })),
       ).annotate({ identifier: "ListModelRequest" });
     case 1:
-      return S.Array(__S(1676, __c104, 12));
+      return S.Array(__S(1679, __c104, 15));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7563,10 +7641,32 @@ function __c104(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          base: S.String,
+          id: S.String,
+          faster: S.Boolean,
+        }),
+      ).annotate({ identifier: "ModelSpeed" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          factor: S.Number,
+          until: S.String,
+        }),
+      ).annotate({ identifier: "ModelPromotion" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          speed: S.optional(__S(1672, __c104, 8)),
+          promotion: S.optional(__S(1673, __c104, 9)),
+        }),
+      ).annotate({ identifier: "ModelInfoExperimental" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           released: S.Number,
         }),
       ).annotate({ identifier: "ModelInfoTime" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           tier: S.optional(__S(1670, __c104, 6)),
@@ -7575,9 +7675,9 @@ function __c104(j: number): any {
           cache: __S(688, __c43, 0),
         }),
       ).annotate({ identifier: "ModelCost" });
-    case 10:
-      return S.Array(__S(1673, __c104, 9));
-    case 11:
+    case 13:
+      return S.Array(__S(1676, __c104, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           context: S.Number,
@@ -7585,7 +7685,7 @@ function __c104(j: number): any {
           output: S.Number,
         }),
       ).annotate({ identifier: "ModelInfoLimit" });
-    case 12:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -7602,11 +7702,12 @@ function __c104(j: number): any {
           body: S.optional(S.Unknown),
           capabilities: __S(1671, __c104, 7),
           variants: __S(1669, __c104, 5),
-          time: __S(1672, __c104, 8),
-          cost: __S(1674, __c104, 10),
+          experimental: S.optional(__S(1674, __c104, 10)),
+          time: __S(1675, __c104, 11),
+          cost: __S(1677, __c104, 13),
           status: S.String,
           enabled: S.Boolean,
-          limit: __S(1675, __c104, 11),
+          limit: __S(1678, __c104, 14),
         }),
       ).annotate({ identifier: "ModelInfo" });
   }
@@ -7766,7 +7867,7 @@ function __c113(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/provider", code: 200 })),
       ).annotate({ identifier: "ListProviderRequest" });
     case 1:
-      return S.Array(__S(1233, __c77, 1));
+      return S.Array(__S(1234, __c77, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8112,7 +8213,7 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: __S(1040, __c65, 0),
-          data: S.NullOr(__S(1676, __c104, 12)),
+          data: S.NullOr(__S(1679, __c104, 15)),
         }),
       ).annotate({ identifier: "ModelDefaultResponse" });
   }
