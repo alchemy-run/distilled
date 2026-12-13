@@ -201,9 +201,18 @@ export const TELEMETRY: GraphQLTelemetry = {
     "query.projectServiceUsage": { workspaceId: [{ name: "railway.workspace_id" }] },
     "query.projectTokens": { projectId: [{ name: "railway.project_id" }] },
     "query.projectWorkspaceMembers": { projectId: [{ name: "railway.project_id" }] },
-    "query.railqlQuery": { environmentId: [{ name: "railway.environment_id" }] },
-    "query.railqlSchema": { environmentId: [{ name: "railway.environment_id" }] },
-    "query.railqlValidate": { environmentId: [{ name: "railway.environment_id" }] },
+    "query.railqlQuery": {
+      environmentId: [{ name: "railway.environment_id" }],
+      workspaceId: [{ name: "railway.workspace_id" }],
+    },
+    "query.railqlSchema": {
+      environmentId: [{ name: "railway.environment_id" }],
+      workspaceId: [{ name: "railway.workspace_id" }],
+    },
+    "query.railqlValidate": {
+      environmentId: [{ name: "railway.environment_id" }],
+      workspaceId: [{ name: "railway.workspace_id" }],
+    },
     "query.railwayDomain": { id: [{ name: "railway.railway_domain_id" }] },
     "query.railwayDomainByName": { workspaceId: [{ name: "railway.workspace_id" }] },
     "query.railwayDomainDnsRecords": { workspaceId: [{ name: "railway.workspace_id" }] },
