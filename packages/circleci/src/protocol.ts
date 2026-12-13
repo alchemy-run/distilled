@@ -1,4 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
 /**
  * CircleCIProtocol -- hand-written.
  *
@@ -15,6 +14,8 @@ import type { ErrorOf } from "@distilled.cloud/core/protocol";
  *             mapped to the operation's typed errors, then core's HTTP status
  *             classes, then {@link UnknownCircleCIError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import type { RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
 import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";

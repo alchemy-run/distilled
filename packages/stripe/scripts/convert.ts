@@ -25,6 +25,7 @@
  *     `com.distilled.openapi#contentType`); the /v2/* operations are JSON
  *     and POST /v1/files is multipart.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

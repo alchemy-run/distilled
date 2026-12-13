@@ -1,3 +1,37 @@
+/**
+ * Generic REST protocol factory for simple bearer/header-auth JSON APIs
+ * (Neon, Fly.io, PlanetScale, Supabase, Turso, ...).
+ *
+ * `restProtocol(options)` builds a core protocol (core/protocol):
+ *
+ *   request:  credentials resolved from the CALLING fiber's context on every
+ *             request, auth headers + base URL from the provider's
+ *             options, request built by `buildRequest` from
+ *             `core/protocol-http` (deep-unwrapping any `Redacted` input
+ *             values first)
+ *
+ *   response: 2xx JSON -> optional `transformResponse` -> recursive wire->TS
+ *             key mapping (`mapKeys`) -> in strict mode, a schema check
+ *             failing with the provider's `parseError` (see
+ *             `core/response-validation`) -> `Redacted` wrapping of members
+ *             marked with {@link SensitiveValue}; non-2xx -> typed error:
+ *             the provider's `classifyError`, then a class the operation
+ *             or its service declares (by its matchers, `matchTypedError`,
+ *             or by status for one of core's status classes), then an
+ *             `InternalServerError` for any other 5xx, then the provider's
+ *             `unknownError` fallback
+ *             -- with `retryAfter` durations stamped from the standard hint
+ *             headers on retryable statuses.
+ *
+ *   stream:   an `API.makeStreaming` operation with a `framing` config
+ *             ({@link StreamFraming}) emits each frame of the body as it
+ *             arrives, decoded as one element of the output's `items`; a
+ *             plain call collects them.
+ *
+ * Anything provider-specific (envelope quirks, bespoke error codes) belongs
+ * in the provider package -- via these options or a hand-written protocol.
+ */
+
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -41,39 +75,6 @@ import * as Lite from "./schema-lite-impl.ts";
 import { SdkError } from "./sdk-error.ts";
 import * as Send from "./send.ts";
 import { holdsSensitive, sensitiveValueSymbol, wrapSensitive } from "./sensitive.ts";
-/**
- * Generic REST protocol factory for simple bearer/header-auth JSON APIs
- * (Neon, Fly.io, PlanetScale, Supabase, Turso, ...).
- *
- * `restProtocol(options)` builds a core protocol (core/protocol):
- *
- *   request:  credentials resolved from the CALLING fiber's context on every
- *             request, auth headers + base URL from the provider's
- *             options, request built by `buildRequest` from
- *             `core/protocol-http` (deep-unwrapping any `Redacted` input
- *             values first)
- *
- *   response: 2xx JSON -> optional `transformResponse` -> recursive wire->TS
- *             key mapping (`mapKeys`) -> in strict mode, a schema check
- *             failing with the provider's `parseError` (see
- *             `core/response-validation`) -> `Redacted` wrapping of members
- *             marked with {@link SensitiveValue}; non-2xx -> typed error:
- *             the provider's `classifyError`, then a class the operation
- *             or its service declares (by its matchers, `matchTypedError`,
- *             or by status for one of core's status classes), then an
- *             `InternalServerError` for any other 5xx, then the provider's
- *             `unknownError` fallback
- *             -- with `retryAfter` durations stamped from the standard hint
- *             headers on retryable statuses.
- *
- *   stream:   an `API.makeStreaming` operation with a `framing` config
- *             ({@link StreamFraming}) emits each frame of the body as it
- *             arrives, decoded as one element of the output's `items`; a
- *             plain call collects them.
- *
- * Anything provider-specific (envelope quirks, bespoke error codes) belongs
- * in the provider package -- via these options or a hand-written protocol.
- */
 import { httpSymbol, makeAnnotation, type HttpTrait } from "./trait.ts";
 import type { UnknownErrorProps } from "./unknown-error.ts";
 

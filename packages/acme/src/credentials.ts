@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * ACME credentials -- hand-written.
  *
@@ -12,6 +11,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * credentials, so the protocol picks up a rotated key or a newly learned
  * account URL per request.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -268,17 +268,23 @@ export type DisputeIssuerCommentsList = Array<DisputeIssuerComment>;
 export interface ReceiptLineItem {
   /** The amount taken off this item's `subtotal` by discounts and the promo code, before tax. Returns `null` when no discount was recorded for the item. */
   discount_amount: Money | null;
-  /** Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant. */
+  /** Line item ID, prefixed `li_`. `null` on an older payment whose line is read from the payment's variant. A line item whose `id` is `null` can't be shipped. */
   id: string | null;
   /** The item's name as shown at checkout (the product title, else the variant title). */
   label: string | null;
-  /** The product the variant belongs to, prefixed `prod_`. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product. */
+  /** The product the variant belongs to, prefixed `prod_`. When the line item's `id` is `null`, this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product. */
   product_id: string | null;
   /** The product's current title, or `null` when the item has no product. */
   product_title: string | null;
   /** How many units were bought. */
   quantity: number;
-  /** The variant's stock keeping unit, free text set by the seller (e.g. `TSHIRT-LARGE-BLUE`). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: `-S` for a first subscription charge, `-R` for a renewal, `-C` for a one-time purchase, `-U` when the payment's own metadata carries `upsell: true`, `-F` when nothing was charged. Other billing reasons carry the bare SKU. `null` when the variant has no SKU or has been deleted. */
+  /** How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing. */
+  refunded_quantity: number;
+  /** How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default `quantity` when you create a shipment. 0 when the line item's `id` is `null`. */
+  shippable_quantity: number;
+  /** How many units of this item have shipped. Only units on shipments that the carrier has reported on count. */
+  shipped_quantity: number;
+  /** The variant's stock keeping unit, such as `TSHIRT-LARGE-BLUE`. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. `-S` is a first subscription charge, `-R` is a renewal, and `-C` is a one-time purchase. `-U` means the payment's own metadata has `upsell: true`, and `-F` means nothing was charged. Other billing reasons get the bare SKU. `null` when the variant has no SKU or was deleted. */
   sku: string | null;
   /** The recorded amount for this item's full quantity, before discounts, tax, and fees, in its purchase currency. Returns `null` when no item amount was recorded. */
   subtotal: Money | null;
@@ -424,7 +430,7 @@ export interface Dispute {
   evidence_submitted_at: string | null;
   /** The dispute fee charged to the account, in the currency it was collected in. `null` when `fee_charged` is false. */
   fee: Money | null;
-  /** Whether Whop charged the account a dispute fee for this one. `false` when the payment was fully refunded before the dispute was opened, for a Visa RDR resolution, and for an inquiry. */
+  /** Whether Whop charged the account a dispute fee for this one. `false` for a Visa RDR resolution, for an inquiry, and for a dispute opened before December 10, 2026 on a payment fully refunded before it. */
   fee_charged: boolean;
   /** Dispute ID, prefixed `dspt_`. */
   id: string;
@@ -1006,6 +1012,9 @@ function __c3(j: number): any {
           product_id: S.NullOr(S.String),
           product_title: S.NullOr(S.String),
           quantity: S.Number,
+          refunded_quantity: S.Number,
+          shippable_quantity: S.Number,
+          shipped_quantity: S.Number,
           sku: S.NullOr(S.String),
           subtotal: S.NullOr(__S(103, __c3, 7)),
           variant_id: S.NullOr(S.String),

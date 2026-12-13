@@ -1,5 +1,3 @@
-import { Crypto, hex, timingSafeEqual } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/redacted";
 /**
  * Boat webhook verification -- hand-written.
  *
@@ -25,6 +23,10 @@ import { reveal } from "@distilled.cloud/core/redacted";
  * });
  * ```
  */
+
+import { Crypto, hex } from "@distilled.cloud/core/crypto";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
   type WebhookPayload,
@@ -85,6 +87,9 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySign
     return yield* fail("The x-ascii-timestamp header is not a number of seconds");
   }
   const tolerance = options.toleranceSeconds ?? DEFAULT_WEBHOOK_TOLERANCE_SECONDS;
+  if (!Number.isFinite(tolerance) || tolerance < 0) {
+    return yield* fail("The tolerance must be a non-negative number of seconds");
+  }
   if (tolerance > 0) {
     const now = (yield* Clock.currentTimeMillis) / 1000;
     if (Math.abs(now - Number(timestamp)) > tolerance) {
@@ -104,7 +109,9 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySign
         new BoatWebhookSignatureError({ message: "Unable to compute the signature", cause }),
     ),
   );
-  if (!timingSafeEqual(encoder.encode(hex(digest)), encoder.encode(signature))) {
+  const timingSafeEqual = yield* TimingSafeEqual;
+  const same = yield* timingSafeEqual(encoder.encode(hex(digest)), encoder.encode(signature));
+  if (!same) {
     return yield* fail("The signature doesn't match the webhook secret");
   }
 });

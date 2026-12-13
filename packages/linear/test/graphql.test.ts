@@ -1,3 +1,5 @@
+/** Mock-transport regressions for the Linear Query SDK, using captured Linear error envelopes. */
+
 import {
   GqlTransport,
   GraphQLFailure,
@@ -16,7 +18,6 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
-/** Mock-transport regressions for the Linear Query SDK, using captured Linear error envelopes. */
 import { describe, expect, test } from "vitest";
 
 /** Answers each request with the next response; the last one repeats. */

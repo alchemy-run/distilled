@@ -1,5 +1,3 @@
-import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
-import { refreshing } from "@distilled.cloud/core/token-cache";
 /**
  * GitHub App authentication -- hand-written.
  *
@@ -34,6 +32,9 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
  * );
  * ```
  */
+
+import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
+import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";

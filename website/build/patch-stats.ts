@@ -10,6 +10,7 @@
  * GraphQL package generates into `src/*.ts` instead, so the ratio is fixes per
  * 100 SDK calls either way.
  */
+
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 

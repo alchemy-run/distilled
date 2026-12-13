@@ -1,11 +1,12 @@
-import * as API from "@distilled.cloud/core/api";
-import * as S from "@distilled.cloud/core/schema-lite";
 /**
  * Data-plane request encoding, no network: one request per fat-head module,
  * captured by a fake HttpClient. Each case pins the URL (host template +
  * path + constant query + api-version), the method, the auth header (token
  * for the module's audience), the headers the operation adds, and the body.
  */
+
+import * as API from "@distilled.cloud/core/api";
+import * as S from "@distilled.cloud/core/schema-lite";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

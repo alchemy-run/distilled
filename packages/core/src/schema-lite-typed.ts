@@ -9,6 +9,7 @@
  * lite runtime values with the Effect Schema types, so `S.TaggedError` field
  * types infer as they did with Effect Schema.
  */
+
 import type * as S from "effect/Schema";
 import * as L from "./schema-lite-impl.ts";
 

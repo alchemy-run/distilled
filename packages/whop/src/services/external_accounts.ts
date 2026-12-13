@@ -103,18 +103,19 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `quickbooks` to connect the account's QuickBooks Online company: pass `account_id`, and the user picks the company in QuickBooks. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. It requires the `payout:account:update` scope instead of `social_account:create`. */
+/** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. Use `square` to let Whop read the past payments of the account's Square account: pass `account_id`, and the user approves Whop's app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. */
 export type ConnectExternalAccountRequestPlatform =
   | "tiktok"
   | "linkedin"
   | "youtube"
   | "x"
   | "quickbooks"
-  | "stripe";
+  | "stripe"
+  | "square";
 export interface ConnectExternalAccountRequest {
   /** The Account (biz_ identifier) to connect the external account for. An account-scoped API key may omit this to default to its own account. Omit for user profile connections. */
   account_id?: string | undefined;
-  /** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `quickbooks` to connect the account's QuickBooks Online company: pass `account_id`, and the user picks the company in QuickBooks. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. It requires the `payout:account:update` scope instead of `social_account:create`. */
+  /** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. Use `square` to let Whop read the past payments of the account's Square account: pass `account_id`, and the user approves Whop's app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. */
   platform: ConnectExternalAccountRequestPlatform | (string & {});
   /** Where to send the user once they finish connecting their accounts. Must be an `https` URL on whop.com; any other host is rejected. On success, the user is redirected with an `external_account_connected` query param naming the platform; if the connection fails, with an `external_account_error` query param instead. The same values also arrive as `social_account_connected` / `social_account_error`. */
   redirect_url: string;
@@ -206,7 +207,8 @@ export type ExternalAccountParentPlatform =
   | "quickbooks"
   | "aimerce"
   | "stripe"
-  | "shopify";
+  | "shopify"
+  | "square";
 export interface ExternalAccountParent {
   /** The platform-specific ID for the parent external account. */
   external_id: string | null;
@@ -236,7 +238,8 @@ export type ExternalAccountPlatform =
   | "quickbooks"
   | "aimerce"
   | "stripe"
-  | "shopify";
+  | "shopify"
+  | "square";
 export type ExternalAccountScopesList = Array<string>;
 export interface ExternalAccount {
   /** Connection health of the external account. `reconnect_required` means the platform refused Whop's access, and the owner must connect the account again. `active` means Whop has not seen a refusal. Whop checks only Stripe connections for a refusal. `null` when Whop holds no access for the account, for example a claimed profile. */
@@ -291,7 +294,8 @@ export type ListExternalAccountsRequestPlatform =
   | "quickbooks"
   | "aimerce"
   | "stripe"
-  | "shopify";
+  | "shopify"
+  | "square";
 export type ListExternalAccountsRequestTrustLevel =
   | "oauth"
   | "api_key"

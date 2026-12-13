@@ -24,6 +24,7 @@
  *
  * Types only: this module has no runtime code.
  */
+
 import type * as Effect from "effect/Effect";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";

@@ -1,4 +1,5 @@
 /** Synthetic wire values for a shape, plus a broken copy that every validator must reject. */
+
 import type { Corpus, Node, Ref } from "./ir.ts";
 
 export const sample = (corpus: Corpus, name: string, maxDepth = 6): unknown => {

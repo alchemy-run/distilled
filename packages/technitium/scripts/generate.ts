@@ -10,6 +10,7 @@
  * members: inputs accept a string or a `Redacted` value, outputs are
  * `Redacted`.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import { REDACTED_OUTPUT_TRAIT, SENSITIVE_TRAIT } from "./schema.ts";

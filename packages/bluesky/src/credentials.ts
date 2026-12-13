@@ -17,6 +17,7 @@
  * there with `ConfigError` (`AGENTS.md` rule 18). Signing in happens on a
  * call, and a failed sign-in fails that call with {@link TokenRequestFailed}.
  */
+
 import { fromBase64Url } from "@distilled.cloud/core/base64";
 import type { Checked } from "@distilled.cloud/core/config";
 import * as EffectConfig from "@distilled.cloud/core/config";

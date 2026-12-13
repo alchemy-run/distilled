@@ -8,6 +8,7 @@
  * `Root=1-<8 hex>-<24 hex>;Parent=<16 hex>;Sampled=<0|1>`, from a W3C trace
  * id split after 8 hex digits, as OTel's AWS X-Ray propagator writes it.
  */
+
 import * as Tracer from "effect/Tracer";
 
 export const HEADER = "X-Amzn-Trace-Id";

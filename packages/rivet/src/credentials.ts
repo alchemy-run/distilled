@@ -11,6 +11,7 @@
  * carry the token in its userinfo (`https://<namespace>:<token>@host`), the
  * same form RivetKit nodes read, in which case `RIVET_TOKEN` is optional.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

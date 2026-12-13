@@ -20,6 +20,7 @@
  * origin keeps only {@link CROSS_ORIGIN_HEADERS}. Every `HttpClient` gets
  * the same rule: the Node clients hand a `3xx` back too.
  */
+
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";

@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * SpacetimeDB credentials -- hand-written.
  *
@@ -8,6 +7,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `Authorization: Bearer <token>`. An empty token omits the header so
  * `/v1/database` anonymous access still works.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

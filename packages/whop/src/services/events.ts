@@ -101,267 +101,373 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The channel where an event originated */
-export type CreateEventRequestActionSource =
-  | "email"
-  | "website"
-  | "app"
-  | "phone_call"
-  | "chat"
-  | "physical_store"
-  | "system_generated"
-  | "business_messaging"
-  | "other";
-/** Tracking and attribution context. */
-export interface CreateEventRequestContext {
-  /** Ad campaign ID. */
-  ad_campaign_id?: string | null | undefined;
-  /** Ad ID. */
-  ad_id?: string | null | undefined;
-  /** Ad set ID. */
-  ad_set_id?: string | null | undefined;
-  /** Facebook click cookie (_fbc, format fb.1.{timestamp}.{fbclid}). */
-  fbc?: string | null | undefined;
-  /** Facebook click ID. */
-  fbclid?: string | null | undefined;
-  /** Facebook browser pixel ID. */
-  fbp?: string | null | undefined;
-  /** Client-side device fingerprint. */
-  fingerprint?: string | null | undefined;
-  /** Confidence score (0-1) for the device fingerprint. */
-  fingerprint_confidence?: number | null | undefined;
-  /** Google Analytics client ID. */
-  ga?: string | null | undefined;
-  /** Google Ads gbraid click ID (iOS privacy). */
-  gbraid?: string | null | undefined;
-  /** Google click ID. */
-  gclid?: string | null | undefined;
-  /** Instagram session ID. */
-  ig_sid?: string | null | undefined;
-  /** IP address. */
-  ip_address?: string | null | undefined;
-  /** Browser language (e.g. en-US). */
-  language?: string | null | undefined;
-  /** LinkedIn click ID. */
-  li_fat_id?: string | null | undefined;
-  /** Microsoft Advertising (Bing) click ID. */
-  msclkid?: string | null | undefined;
-  /** Reddit click ID. */
-  rdt_cid?: string | null | undefined;
-  /** Whop SC identifier. */
-  sc?: string | null | undefined;
-  /** Snapchat click ID. */
-  sccid?: string | null | undefined;
-  /** Screen resolution (e.g. 1920x1080). */
-  screen_resolution?: string | null | undefined;
-  /** IANA timezone (e.g. America/New_York). */
-  timezone?: string | null | undefined;
-  /** TikTok click ID. */
-  ttclid?: string | null | undefined;
-  /** TikTok pixel ID. */
-  ttp?: string | null | undefined;
-  /** X (Twitter) click ID. */
-  twclid?: string | null | undefined;
-  /** Browser user agent string. */
-  user_agent?: string | null | undefined;
-  /** UTM campaign parameter. */
-  utm_campaign?: string | null | undefined;
-  /** UTM content parameter. */
-  utm_content?: string | null | undefined;
-  /** UTM ID parameter. */
-  utm_id?: string | null | undefined;
-  /** UTM medium parameter. */
-  utm_medium?: string | null | undefined;
-  /** UTM source parameter. */
-  utm_source?: string | null | undefined;
-  /** UTM term parameter. */
-  utm_term?: string | null | undefined;
-  /** Google Ads wbraid click ID (iOS privacy). */
-  wbraid?: string | null | undefined;
+/** The gender that the person gave. */
+export type EventInputActorGender = "male" | "female";
+/** Other IDs of the person, keyed by kind, such as `fbp`, `fbc`, `gclid`, `ttclid` or `external_id`. `external_id` is your own ID for the person. Each key has up to 64 characters. */
+export type EventInputActorIdentifiersMap = { [key: string]: string | undefined };
+/** The person who did the act, and what you know about them. */
+export interface EventInputActor {
+  /** The client's ID for the person, such as the visitor ID of the Whop Pixel. Set it before sign-in and keep it after sign-in. */
+  anonymous_id?: string | undefined;
+  /** The person's email address, as given. Send it also when it is only probable. Never send the email address of another person. */
+  email?: string | undefined;
+  /** The person's first name. */
+  first_name?: string | undefined;
+  /** The gender that the person gave. */
+  gender?: EventInputActorGender | (string & {}) | undefined;
+  /** The person's Whop user ID, prefixed `user_`. */
+  id?: string | undefined;
+  /** Other IDs of the person, keyed by kind, such as `fbp`, `fbc`, `gclid`, `ttclid` or `external_id`. `external_id` is your own ID for the person. Each key has up to 64 characters. */
+  identifiers?: EventInputActorIdentifiersMap | undefined;
+  /** The person's last name. */
+  last_name?: string | undefined;
+  /** The person's phone number, as given. */
+  phone?: string | undefined;
+  /** The client's ID for the session. Start a new session after 30 minutes with no event, and after 24 hours. */
+  session_id?: string | undefined;
 }
-/** The available currencies on the platform */
-export type CreateEventRequestCurrency =
-  | "usd"
-  | "sgd"
-  | "inr"
-  | "aud"
-  | "brl"
-  | "cad"
-  | "dkk"
-  | "eur"
-  | "nok"
-  | "gbp"
-  | "sek"
-  | "chf"
-  | "hkd"
-  | "huf"
-  | "jpy"
-  | "mxn"
-  | "myr"
-  | "pln"
-  | "czk"
-  | "nzd"
-  | "aed"
-  | "eth"
-  | "ape"
-  | "cop"
-  | "ron"
-  | "thb"
-  | "bgn"
-  | "idr"
-  | "dop"
-  | "php"
-  | "try"
-  | "krw"
-  | "twd"
-  | "vnd"
-  | "pkr"
-  | "clp"
-  | "uyu"
-  | "ars"
-  | "zar"
-  | "dzd"
-  | "tnd"
-  | "mad"
-  | "kes"
-  | "kwd"
-  | "jod"
-  | "all"
-  | "xcd"
-  | "amd"
-  | "bsd"
-  | "bhd"
-  | "bob"
-  | "bam"
-  | "khr"
-  | "crc"
-  | "xof"
-  | "egp"
-  | "etb"
-  | "gmd"
-  | "ghs"
-  | "gtq"
-  | "gyd"
-  | "ils"
-  | "jmd"
-  | "mop"
-  | "mga"
-  | "mur"
-  | "mdl"
-  | "mnt"
-  | "nad"
-  | "ngn"
-  | "mkd"
-  | "omr"
-  | "pyg"
-  | "pen"
-  | "qar"
-  | "rwf"
-  | "sar"
-  | "rsd"
-  | "lkr"
-  | "tzs"
-  | "ttd"
-  | "uzs"
-  | "rub"
-  | "btc"
-  | "cny"
-  | "usdt"
-  | "kzt"
-  | "awg"
-  | "whop_usd"
-  | "xau"
-  | "hnl";
-/** Gender */
-export type CreateEventRequestUserGender = "male" | "female";
-/** User identity and profile data. */
-export interface CreateEventRequestUser {
-  /** An anonymous identifier for the user. */
-  anonymous_id?: string | null | undefined;
-  /** Date of birth (YYYY-MM-DD). */
-  birthdate?: string | null | undefined;
-  /** City. */
-  city?: string | null | undefined;
-  /** Country. */
-  country?: string | null | undefined;
-  /** Email address. */
-  email?: string | null | undefined;
-  /** An external identifier for the user. */
-  external_id?: string | null | undefined;
-  /** First name. */
-  first_name?: string | null | undefined;
-  /** Gender. */
-  gender?: CreateEventRequestUserGender | (string & {}) | null | undefined;
-  /** Last name. */
-  last_name?: string | null | undefined;
-  /** A second anonymous identifier to link to this user (e.g. captured across an iframe boundary). */
-  linked_anonymous_id?: string | null | undefined;
-  /** A wuid from a linked frame, captured across an iframe boundary. */
-  linked_wuid?: string | null | undefined;
-  /** The Whop member ID. */
-  member_id?: string | null | undefined;
-  /** The Whop membership ID. */
-  membership_id?: string | null | undefined;
-  /** Full display name. */
-  name?: string | null | undefined;
-  /** Phone number. */
-  phone?: string | null | undefined;
-  /** Postal code. */
-  postal_code?: string | null | undefined;
-  /** State or region. */
-  state?: string | null | undefined;
-  /** The Whop user ID. */
-  user_id?: string | null | undefined;
-  /** Username. */
-  username?: string | null | undefined;
+/** The postal address that the event is about, such as the billing address of a purchase. */
+export interface EventInputAddress {
+  /** The city. */
+  city?: string | undefined;
+  /** The ISO 3166-1 alpha-2 country code, such as `US`. */
+  country?: string | undefined;
+  /** The first line of the address. */
+  line1?: string | undefined;
+  /** The second line of the address. */
+  line2?: string | undefined;
+  /** The postal code. */
+  postal_code?: string | undefined;
+  /** The state, province, prefecture or county. */
+  region?: string | undefined;
 }
-export interface CreateEventRequest {
-  /** The account to associate with this event. */
+/** The kind of software. */
+export type EventInputClientType = "web" | "app" | "cli";
+/** The software that the actor used. */
+export interface EventInputClient {
+  /** The kind of software. */
+  type?: EventInputClientType | (string & {}) | undefined;
+  /** The version of the app, or the release of the web build, such as `4.12.0`. */
+  version?: string | undefined;
+}
+/** Where the device was when the event happened, as its location services report it. Send it only after the person allows location access. Whop sets the location of the IP address itself. */
+export interface EventInputDeviceLocation {
+  /** The radius around the point, in meters, that holds the true position, as the device estimates it. */
+  accuracy_meters?: number | undefined;
+  /** Degrees north of the equator. */
+  latitude: number;
+  /** Degrees east of the prime meridian. */
+  longitude: number;
+}
+/** The device that ran the client. */
+export interface EventInputDevice {
+  /** The number of logical processors that the client can use. */
+  hardware_concurrency?: number | undefined;
+  /** An ID that the client makes and keeps on the device. */
+  id?: string | undefined;
+  /** The BCP 47 language tag, such as `en-US`. */
+  locale?: string | undefined;
+  /** Where the device was when the event happened, as its location services report it. Send it only after the person allows location access. Whop sets the location of the IP address itself. */
+  location?: EventInputDeviceLocation | undefined;
+  /** The memory of the device, in gigabytes. */
+  memory_gb?: number | undefined;
+  /** The hardware model, such as `iPhone16,2`. */
+  model?: string | undefined;
+  /** The operating system, such as `iOS`, `Android`, `macOS` or `Windows`. */
+  os?: string | undefined;
+  /** The version of the operating system. */
+  os_version?: string | undefined;
+  /** The height of the screen, in logical pixels. */
+  screen_height?: number | undefined;
+  /** The width of the screen, in logical pixels. */
+  screen_width?: number | undefined;
+  /** The IANA time zone, such as `America/New_York`. */
+  timezone?: string | undefined;
+  /** The `User-Agent` header of the client. When a client sends the event with no credential, Whop reads it from the request if you leave it out. */
+  user_agent?: string | undefined;
+}
+/** Why the act failed, or the error that the client saw. Send it with the `failure` outcome, or on a `log` event named `error`. */
+export interface EventInputError {
+  /** A stable code in snake_case to group errors on, such as `card_declined`. */
+  code: string;
+  /** Whether the code caught the exception. */
+  is_handled?: boolean | undefined;
+  /** The message of the exception. */
+  message?: string | undefined;
+  /** The stack trace, as the runtime formats it. */
+  stack_trace?: string | undefined;
+  /** The class of the exception, as the runtime names it, such as `TypeError`. */
+  type?: string | undefined;
+}
+/** The thing in the line, such as a variant. */
+export interface EventInputItemsItemResource {
+  /** The ID of the thing. A Whop thing takes its Whop ID, such as `prod_xxxxxxxxxxxxx`. A thing outside Whop takes the ID from your own system. */
+  id: string;
+  /** The kind of thing, in snake_case, such as `product`, `variant` or `payment`. A thing outside Whop takes your own name for its kind, such as `sku`. */
+  resource_type: string;
+}
+/** What the amount measures. Use `currency` for money. */
+export type EventInputItemsItemValueKind =
+  | "currency"
+  | "time"
+  | "distance"
+  | "count"
+  | "data_size"
+  | "mass"
+  | "energy"
+  | "volume"
+  | "area";
+/** What the line is worth for all its units, in the kind and the unit of the event's `value`. */
+export interface EventInputItemsItemValue {
+  /** The amount, in `unit`. Money is in major units, so 29.99 USD is `29.99`. */
+  amount: number;
+  /** What the amount measures. Use `currency` for money. */
+  kind: EventInputItemsItemValueKind | (string & {});
+  /** The unit of `amount`. Money takes an ISO 4217 currency code, such as `USD`. A `count` takes the thing counted in the singular, such as `seat`. Each other kind takes one of its units, such as `second`, `meter`, `byte`, `gram`, `joule`, `liter` or `square_meter`. */
+  unit: string;
+}
+export interface EventInputItemsItem {
+  /** How many units. Leave it out for one unit. */
+  quantity?: number | undefined;
+  /** The thing in the line, such as a variant. */
+  resource: EventInputItemsItemResource;
+  /** The name of the thing. Send it only for a thing outside Whop. */
+  title?: string | undefined;
+  /** What the line is worth for all its units, in the kind and the unit of the event's `value`. */
+  value?: EventInputItemsItemValue | undefined;
+}
+/** The lines that the event is about, such as the lines of a cart or a purchase. The event's `value` is the total of the lines. */
+export type EventInputItemsList = Array<EventInputItemsItem>;
+/** Other properties of the event, keyed in snake_case, such as `plan_interval`. A key never repeats a field of the event. Each key has up to 64 characters. */
+export type EventInputMetadataMap = { [key: string]: string | undefined };
+/** The class of the connection, as the Network Information API reports it. */
+export type EventInputNetworkEffectiveType = "slow-2g" | "2g" | "3g" | "4g";
+/** The client's connection, as the client rates it. Whop sets the IP address and the location from the request. */
+export interface EventInputNetwork {
+  /** The download speed that the client estimates, in megabits per second. */
+  downlink_mbps?: number | undefined;
+  /** The class of the connection, as the Network Information API reports it. */
+  effective_type?: EventInputNetworkEffectiveType | (string & {}) | undefined;
+  /** The round-trip time that the client estimates, in milliseconds. */
+  rtt_ms?: number | undefined;
+}
+/** Whether the act succeeded. Leave it out when the act has no result, or when you do not know it. */
+export type EventInputOutcome = "success" | "failure";
+/** The page on the web, or the screen in an app. Sizes are in logical pixels. */
+export interface EventInputPage {
+  /** The height of all the content, including the part outside the visible window. */
+  content_height?: number | undefined;
+  /** The width of all the content, including the part outside the visible window. */
+  content_width?: number | undefined;
+  /** The URL of the previous page. */
+  referrer_url?: string | undefined;
+  /** The title of the page. */
+  title?: string | undefined;
+  /** The full URL of the page, with the query string. Whop reads UTM parameters and ad click IDs from it. */
+  url?: string | undefined;
+  /** The route template of the page, with parameters in place of IDs, such as `/products/:id`. In an app, the name of the screen. */
+  url_template?: string | undefined;
+  /** The height of the visible part of the window. */
+  viewport_height?: number | undefined;
+  /** The width of the visible part of the window. */
+  viewport_width?: number | undefined;
+}
+/** How the load started. */
+export type EventInputPerformanceLoadType =
+  | "navigate"
+  | "reload"
+  | "back_forward"
+  | "back_forward_cache"
+  | "prerender"
+  | "restore"
+  | "soft_navigation"
+  | "cold_start"
+  | "warm_start";
+/** How fast a page or a screen loaded. Times count from the start of the load, in milliseconds. Leave out a number that is not final, or that the client does not measure. */
+export interface EventInputPerformance {
+  /** The number of those resources that the client's cache answered. */
+  cached_resource_count?: number | undefined;
+  /** Cumulative Layout Shift, a score with no unit. */
+  cls?: number | undefined;
+  /** The CPU time that the load used. */
+  cpu_ms?: number | undefined;
+  /** The time until the first text or image showed (FCP). */
+  fcp_ms?: number | undefined;
+  /** The number of frames that the screen drew while it was visible. */
+  frame_count?: number | undefined;
+  /** The number of frames that took longer than 700 milliseconds. */
+  frozen_frame_count?: number | undefined;
+  /** The time until the page that the server rendered took input. */
+  hydration_ms?: number | undefined;
+  /** Interaction to Next Paint. */
+  inp_ms?: number | undefined;
+  /** The time until the largest text block or image showed (LCP). */
+  lcp_ms?: number | undefined;
+  /** How the load started. */
+  load_type?: EventInputPerformanceLoadType | (string & {}) | undefined;
+  /** The number of resources that the load requested. */
+  resource_count?: number | undefined;
+  /** The bytes of those resources on the network. */
+  resource_transfer_bytes?: number | undefined;
+  /** The number of scripts that the load requested. */
+  script_count?: number | undefined;
+  /** The bytes of those scripts after decompression. */
+  script_decoded_bytes?: number | undefined;
+  /** The bytes of those scripts on the network. */
+  script_transfer_bytes?: number | undefined;
+  /** The number of frames that took too long to draw. */
+  slow_frame_count?: number | undefined;
+  /** Total Blocking Time. */
+  tbt_ms?: number | undefined;
+  /** Time to First Byte. */
+  ttfb_ms?: number | undefined;
+  /** Time to Initial Display. The client drew its first frame. */
+  ttid_ms?: number | undefined;
+}
+/** The library that built the event. */
+export interface EventInputSource {
+  /** The name of the library, such as `whop-pixel`. */
+  library?: string | undefined;
+  /** The version of the library. */
+  library_version?: string | undefined;
+}
+/** The main thing that the actor acted on, such as the product of a product page. */
+export type EventInputSubject = EventInputItemsItemResource;
+/** The element of an `impression` or a `click`. Positions and sizes are in logical pixels from the top-left corner of the page content. */
+export interface EventInputTargetElement {
+  /** The height of the element. */
+  height?: number | undefined;
+  /** Whether the element or one of its parents takes clicks. A click on an element that does not take clicks is a dead click. */
+  is_interactive?: boolean | undefined;
+  /** The key that you set on the element. */
+  key?: string | undefined;
+  /** The zero-based position of the element in its list. */
+  list_index?: number | undefined;
+  /** The horizontal position where the pointer or the finger hit, on a `click`. */
+  pointer_x?: number | undefined;
+  /** The vertical position where the pointer or the finger hit, on a `click`. */
+  pointer_y?: number | undefined;
+  /** The `role` attribute of the element, or its accessibility trait in an app. */
+  role?: string | undefined;
+  /** The HTML tag name, such as `button`. */
+  tag?: string | undefined;
+  /** The destination of a link. */
+  url?: string | undefined;
+  /** The width of the element. */
+  width?: number | undefined;
+  /** The horizontal position of the element. */
+  x?: number | undefined;
+  /** The vertical position of the element. */
+  y?: number | undefined;
+}
+/** What the actor did. A `view` is a page or a screen that became visible. A `submit` is input that the actor confirmed, such as a form. A `create` is a thing that the actor made, such as an order. A `log` is a fact that software recorded when nobody acted, such as an error. */
+export type EventInputType =
+  | "view"
+  | "impression"
+  | "click"
+  | "input"
+  | "submit"
+  | "identify"
+  | "create"
+  | "update"
+  | "delete"
+  | "log";
+/** What the amount measures. Use `currency` for money. */
+export type EventInputValueKind =
+  | "currency"
+  | "time"
+  | "distance"
+  | "count"
+  | "data_size"
+  | "mass"
+  | "energy"
+  | "volume"
+  | "area";
+/** What the event is worth, such as the price of a purchase. An event has one value. */
+export interface EventInputValue {
+  /** The amount, in `unit`. Money is in major units, so 29.99 USD is `29.99`. */
+  amount: number;
+  /** What the amount measures. Use `currency` for money. */
+  kind: EventInputValueKind | (string & {});
+  /** The unit of `amount`. Money takes an ISO 4217 currency code, such as `USD`. A `count` takes the thing counted in the singular, such as `seat`. Each other kind takes one of its units, such as `second`, `meter`, `byte`, `gram`, `joule`, `liter` or `square_meter`. */
+  unit: string;
+}
+/** One event: an actor did something, and the event says what it means. */
+export interface EventInput {
+  /** The account the event belongs to, prefixed `biz_`. */
   account_id: string;
-  /** Where the event originated. */
-  action_source?: CreateEventRequestActionSource | (string & {}) | null | undefined;
-  /** The build of the hosted app that served the page where the event occurred. */
-  app_build_id?: string | null | undefined;
-  /** The hosted app that served the page where the event occurred. */
-  app_id?: string | null | undefined;
-  /** Tracking and attribution context. */
-  context?: CreateEventRequestContext | null | undefined;
-  /** ISO 4217 currency code. */
-  currency?: CreateEventRequestCurrency | (string & {}) | null | undefined;
-  /** Custom event name when event_name is 'custom'. Maximum 35 chars for this value. */
-  custom_name?: string | null | undefined;
-  /** For 'leave' events: milliseconds the visitor spent on the page. */
-  duration?: number | null | undefined;
-  /** Client-provided identifier for deduplication. Generated if omitted. */
-  event_id?: string | null | undefined;
-  /** The type of event. Use a standard event (lead, submit_application, contact, complete_registration, schedule, view_content, add_to_cart, initiate_checkout) or pass your own name directly for a custom event. */
-  event_name: string;
-  /** When the event occurred. Defaults to now. */
-  event_time?: string | null | undefined;
-  /** The product associated with the event. */
-  product_id?: string | null | undefined;
-  /** The referring URL. */
-  referrer_url?: string | null | undefined;
-  /** For 'page' events: true when the page was restored from the back/forward cache. */
-  resumed?: boolean | null | undefined;
-  /** For 'identify' events: where the identity was captured (url, form, manual, iframe). */
-  source?: string | null | undefined;
-  /** For 'page' events: the document title. */
-  title?: string | null | undefined;
-  /** The URL where the event occurred. */
-  url?: string | null | undefined;
-  /** User identity and profile data. */
-  user?: CreateEventRequestUser | null | undefined;
-  /** Monetary value associated with the event. */
-  value?: number | null | undefined;
-  /** The variant associated with the event. */
-  variant_id?: string | null | undefined;
+  /** The person who did the act, and what you know about them. */
+  actor?: EventInputActor | undefined;
+  /** The postal address that the event is about, such as the billing address of a purchase. */
+  address?: EventInputAddress | undefined;
+  /** The share of events that the client kept, from 0 to 1. Leave it out when the client sends every event. */
+  applied_sample_rate?: number | undefined;
+  /** The software that the actor used. */
+  client?: EventInputClient | undefined;
+  /** Your ID for this fact, such as an order number. Send the same key when a browser and a server report one fact. Whop merges the events of an account that have the same key. */
+  deduplication_key?: string | undefined;
+  /** The device that ran the client. */
+  device?: EventInputDevice | undefined;
+  /** How long the act took, in milliseconds, such as the watch time of an `impression`. On a `log` event named `load`, the time until the page showed its content and took input. */
+  duration_ms?: number | undefined;
+  /** Why the act failed, or the error that the client saw. Send it with the `failure` outcome, or on a `log` event named `error`. */
+  error?: EventInputError | undefined;
+  /** The lines that the event is about, such as the lines of a cart or a purchase. The event's `value` is the total of the lines. */
+  items?: EventInputItemsList | undefined;
+  /** Other properties of the event, keyed in snake_case, such as `plan_interval`. A key never repeats a field of the event. Each key has up to 64 characters. */
+  metadata?: EventInputMetadataMap | undefined;
+  /** What the event means, in snake_case, such as `lead` or `purchase`. Use a standard name when one applies, else your own name. It never repeats `type`. */
+  name?: string | undefined;
+  /** The client's connection, as the client rates it. Whop sets the IP address and the location from the request. */
+  network?: EventInputNetwork | undefined;
+  /** When the event happened, as an ISO 8601 timestamp by the sender's clock. It must be in the last 5 minutes. Leave it out to use the time that Whop received the event. */
+  occurred_at?: string | undefined;
+  /** Whether the act succeeded. Leave it out when the act has no result, or when you do not know it. */
+  outcome?: EventInputOutcome | (string & {}) | undefined;
+  /** The page on the web, or the screen in an app. Sizes are in logical pixels. */
+  page?: EventInputPage | undefined;
+  /** How fast a page or a screen loaded. Times count from the start of the load, in milliseconds. Leave out a number that is not final, or that the client does not measure. */
+  performance?: EventInputPerformance | undefined;
+  /** When the client sent the event, as an ISO 8601 timestamp by the client's clock. Send it with `occurred_at` when the client holds events before it sends them. Whop uses the two times to correct the client's clock. */
+  sent_at?: string | undefined;
+  /** The library that built the event. */
+  source?: EventInputSource | undefined;
+  /** The main thing that the actor acted on, such as the product of a product page. */
+  subject?: EventInputItemsItemResource | undefined;
+  /** The element of an `impression` or a `click`. Positions and sizes are in logical pixels from the top-left corner of the page content. */
+  target_element?: EventInputTargetElement | undefined;
+  /** The main words that the actor wrote, such as a search term or the message of a form. Never send text that a system or a model wrote. */
+  text?: string | undefined;
+  /** What the actor did. A `view` is a page or a screen that became visible. A `submit` is input that the actor confirmed, such as a form. A `create` is a thing that the actor made, such as an order. A `log` is a fact that software recorded when nobody acted, such as an error. */
+  type: EventInputType | (string & {});
+  /** What the event is worth, such as the price of a purchase. An event has one value. */
+  value?: EventInputValue | undefined;
+}
+/** The events, up to 100, with up to 1,000 `items` in all. Whop accepts all of them or none. */
+export type CreateEventRequestBodyCase1EventsList = Array<EventInput>;
+export interface CreateEventRequestBodyCase1 {
+  /** The events, up to 100, with up to 1,000 `items` in all. Whop accepts all of them or none. */
+  events: CreateEventRequestBodyCase1EventsList;
+}
+export type CreateEventRequestBody = EventInput | CreateEventRequestBodyCase1;
+export interface CreateEventRequest {
+  body?: CreateEventRequestBody | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-export interface CreateEventResponse {
+export interface CreateEventResponseBodyCase0 {
+  /** The ID of the event, prefixed `evnt_`. */
   id: string;
 }
+export type CreateEventResponseBodyCase1EventsItem = CreateEventResponseBodyCase0;
+/** The events, in the order of the request. */
+export type CreateEventResponseBodyCase1EventsList = Array<CreateEventResponseBodyCase0>;
+export interface CreateEventResponseBodyCase1 {
+  /** The events, in the order of the request. */
+  events: CreateEventResponseBodyCase1EventsList;
+}
+export type CreateEventResponseBody = CreateEventResponseBodyCase0 | CreateEventResponseBodyCase1;
+export type CreateEventResponse = CreateEventResponseBody;
 export interface GetPulseRequest {
   /** Filter to one or more types, comma separated -- for example `purchase,card_spend`. These are the item's `type`, not its `event_name`: several types share the `ledger_line.created` event name. Omit for every type in the feed. Values outside the feed's own set are rejected. */
   event?: string | undefined;
@@ -549,17 +655,23 @@ export interface Money {
 export interface ReceiptLineItem {
   /** The amount taken off this item's `subtotal` by discounts and the promo code, before tax. Returns `null` when no discount was recorded for the item. */
   discount_amount: Money | null;
-  /** Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant. */
+  /** Line item ID, prefixed `li_`. `null` on an older payment whose line is read from the payment's variant. A line item whose `id` is `null` can't be shipped. */
   id: string | null;
   /** The item's name as shown at checkout (the product title, else the variant title). */
   label: string | null;
-  /** The product the variant belongs to, prefixed `prod_`. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product. */
+  /** The product the variant belongs to, prefixed `prod_`. When the line item's `id` is `null`, this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product. */
   product_id: string | null;
   /** The product's current title, or `null` when the item has no product. */
   product_title: string | null;
   /** How many units were bought. */
   quantity: number;
-  /** The variant's stock keeping unit, free text set by the seller (e.g. `TSHIRT-LARGE-BLUE`). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: `-S` for a first subscription charge, `-R` for a renewal, `-C` for a one-time purchase, `-U` when the payment's own metadata carries `upsell: true`, `-F` when nothing was charged. Other billing reasons carry the bare SKU. `null` when the variant has no SKU or has been deleted. */
+  /** How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing. */
+  refunded_quantity: number;
+  /** How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default `quantity` when you create a shipment. 0 when the line item's `id` is `null`. */
+  shippable_quantity: number;
+  /** How many units of this item have shipped. Only units on shipments that the carrier has reported on count. */
+  shipped_quantity: number;
+  /** The variant's stock keeping unit, such as `TSHIRT-LARGE-BLUE`. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. `-S` is a first subscription charge, `-R` is a renewal, and `-C` is a one-time purchase. `-U` means the payment's own metadata has `upsell: true`, and `-F` means nothing was charged. Other billing reasons get the bare SKU. `null` when the variant has no SKU or was deleted. */
   sku: string | null;
   /** The recorded amount for this item's full quantity, before discounts, tax, and fees, in its purchase currency. Returns `null` when no item amount was recorded. */
   subtotal: Money | null;
@@ -693,17 +805,17 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
-export type CreateEventError = Conflict | WhopOpError;
-/** Create Event Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication. */
+export type CreateEventError = BadRequest | NotFound | Conflict | WhopOpError;
+/** Create Event Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location. */
 export const createEvent: API.OperationMethod<
   CreateEventRequest,
   CreateEventResponse,
   CreateEventError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c1, 2) as any as S.Schema<CreateEventRequest>,
-  output: __S(35, __c1, 3) as any as S.Schema<CreateEventResponse>,
-  errors: [Conflict],
+  input: __S(32, __c1, 0) as any as S.Schema<CreateEventRequest>,
+  output: __S(33, __c1, 1) as any as S.Schema<CreateEventResponse>,
+  errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -813,98 +925,16 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ad_campaign_id: S.optional(S.NullOr(S.String)),
-          ad_id: S.optional(S.NullOr(S.String)),
-          ad_set_id: S.optional(S.NullOr(S.String)),
-          fbc: S.optional(S.NullOr(S.String)),
-          fbclid: S.optional(S.NullOr(S.String)),
-          fbp: S.optional(S.NullOr(S.String)),
-          fingerprint: S.optional(S.NullOr(S.String)),
-          fingerprint_confidence: S.optional(S.NullOr(S.Number)),
-          ga: S.optional(S.NullOr(S.String)),
-          gbraid: S.optional(S.NullOr(S.String)),
-          gclid: S.optional(S.NullOr(S.String)),
-          ig_sid: S.optional(S.NullOr(S.String)),
-          ip_address: S.optional(S.NullOr(S.String)),
-          language: S.optional(S.NullOr(S.String)),
-          li_fat_id: S.optional(S.NullOr(S.String)),
-          msclkid: S.optional(S.NullOr(S.String)),
-          rdt_cid: S.optional(S.NullOr(S.String)),
-          sc: S.optional(S.NullOr(S.String)),
-          sccid: S.optional(S.NullOr(S.String)),
-          screen_resolution: S.optional(S.NullOr(S.String)),
-          timezone: S.optional(S.NullOr(S.String)),
-          ttclid: S.optional(S.NullOr(S.String)),
-          ttp: S.optional(S.NullOr(S.String)),
-          twclid: S.optional(S.NullOr(S.String)),
-          user_agent: S.optional(S.NullOr(S.String)),
-          utm_campaign: S.optional(S.NullOr(S.String)),
-          utm_content: S.optional(S.NullOr(S.String)),
-          utm_id: S.optional(S.NullOr(S.String)),
-          utm_medium: S.optional(S.NullOr(S.String)),
-          utm_source: S.optional(S.NullOr(S.String)),
-          utm_term: S.optional(S.NullOr(S.String)),
-          wbraid: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateEventRequestContext" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          anonymous_id: S.optional(S.NullOr(S.String)),
-          birthdate: S.optional(S.NullOr(S.String)),
-          city: S.optional(S.NullOr(S.String)),
-          country: S.optional(S.NullOr(S.String)),
-          email: S.optional(S.NullOr(S.String)),
-          external_id: S.optional(S.NullOr(S.String)),
-          first_name: S.optional(S.NullOr(S.String)),
-          gender: S.optional(S.NullOr(S.String)),
-          last_name: S.optional(S.NullOr(S.String)),
-          linked_anonymous_id: S.optional(S.NullOr(S.String)),
-          linked_wuid: S.optional(S.NullOr(S.String)),
-          member_id: S.optional(S.NullOr(S.String)),
-          membership_id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          phone: S.optional(S.NullOr(S.String)),
-          postal_code: S.optional(S.NullOr(S.String)),
-          state: S.optional(S.NullOr(S.String)),
-          user_id: S.optional(S.NullOr(S.String)),
-          username: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateEventRequestUser" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          account_id: S.String,
-          action_source: S.optional(S.NullOr(S.String)),
-          app_build_id: S.optional(S.NullOr(S.String)),
-          app_id: S.optional(S.NullOr(S.String)),
-          context: S.optional(S.NullOr(__S(32, __c1, 0))),
-          currency: S.optional(S.NullOr(S.String)),
-          custom_name: S.optional(S.NullOr(S.String)),
-          duration: S.optional(S.NullOr(S.Number)),
-          event_id: S.optional(S.NullOr(S.String)),
-          event_name: S.String,
-          event_time: S.optional(S.NullOr(S.String)),
-          product_id: S.optional(S.NullOr(S.String)),
-          referrer_url: S.optional(S.NullOr(S.String)),
-          resumed: S.optional(S.NullOr(S.Boolean)),
-          source: S.optional(S.NullOr(S.String)),
-          title: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
-          user: S.optional(S.NullOr(__S(33, __c1, 1))),
-          value: S.optional(S.NullOr(S.Number)),
-          variant_id: S.optional(S.NullOr(S.String)),
+          body: S.optional(S.Unknown.pipe(T.HttpBody())),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
         }).pipe(T.Http({ method: "POST", uri: "/events", code: 200 })),
       ).annotate({ identifier: "CreateEventRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }),
-      ).annotate({ identifier: "CreateEventResponse" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateEventResponse",
+      });
   }
 }
 function __c2(j: number): any {
@@ -1083,6 +1113,9 @@ function __c4(j: number): any {
           product_id: S.NullOr(S.String),
           product_title: S.NullOr(S.String),
           quantity: S.Number,
+          refunded_quantity: S.Number,
+          shippable_quantity: S.Number,
+          shipped_quantity: S.Number,
           sku: S.NullOr(S.String),
           subtotal: S.NullOr(__S(138, __c4, 10)),
           variant_id: S.NullOr(S.String),

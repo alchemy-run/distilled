@@ -96,13 +96,20 @@ export class NotFound
 }
 
 /** The ad platform the pixel belongs to. */
-export type CreateAdPixelRequestPlatform = "meta" | "tiktok" | "google" | "thrad";
+export type CreateAdPixelRequestPlatform =
+  | "meta"
+  | "tiktok"
+  | "google"
+  | "thrad"
+  | "applovin"
+  | "taboola"
+  | "newsbreak";
 export interface CreateAdPixelRequest {
-  /** A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it. */
+  /** A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it. */
   access_token: string | Redacted.Redacted<string>;
   /** The business whose claimed campaigns send conversions to this pixel, prefixed `biz_`. You must have claimed at least one of its campaigns. */
   account_id: string;
-  /** The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID. */
+  /** The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak. */
   external_id: string;
   /** The ad platform the pixel belongs to. */
   platform: CreateAdPixelRequestPlatform | (string & {});
@@ -122,7 +129,14 @@ export interface StorefrontAccount {
   title: string;
 }
 /** The ad platform the pixel belongs to. */
-export type AdPixelPlatform = "meta" | "tiktok" | "google" | "thrad";
+export type AdPixelPlatform =
+  | "meta"
+  | "tiktok"
+  | "google"
+  | "thrad"
+  | "applovin"
+  | "taboola"
+  | "newsbreak";
 /** `active` receives conversions. `errored` stopped because the ad platform rejected the access token; update the token to resume. `disabled` was turned off by Whop. */
 export type AdPixelStatus = "active" | "errored" | "disabled";
 export interface AdPixel {
@@ -134,7 +148,7 @@ export interface AdPixel {
   created_at: string;
   /** Why the ad platform rejected the last delivery. Null unless `status` is `errored`. */
   error_message: string | null;
-  /** The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID. */
+  /** The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak. */
   external_id: string;
   /** Ad pixel ID, prefixed `adpx_`. */
   id: string;
@@ -189,7 +203,7 @@ export interface ListAdPixelsResponse {
 export interface UpdateAdPixelRequest {
   /** Ad pixel ID, prefixed `adpx_`. */
   id: string;
-  /** A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it. */
+  /** A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it. */
   access_token: string | Redacted.Redacted<string>;
 }
 export type CreateAdPixelError = BadRequest | Forbidden | Conflict | WhopOpError;

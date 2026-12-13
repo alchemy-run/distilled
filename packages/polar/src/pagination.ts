@@ -1,4 +1,3 @@
-import * as Pagination from "@distilled.cloud/core/pagination";
 /**
  * Polar pagination -- hand-written.
  *
@@ -7,6 +6,8 @@ import * as Pagination from "@distilled.cloud/core/pagination";
  * last page index, not the next page, so generated operations pass
  * {@link paginatePolar} rather than core's paginatePageNumber.
  */
+
+import * as Pagination from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

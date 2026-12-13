@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the
  * STACKIT Effect SDK.
@@ -21,6 +20,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * after the product slug (`postgres_flex.ts`) while the barrel exports them
  * camelCased (`postgresFlex.listInstances`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,

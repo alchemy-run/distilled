@@ -1,6 +1,3 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import { Crypto, timingSafeEqual } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/redacted";
 /**
  * E2B webhook verification -- hand-written.
  *
@@ -21,6 +18,11 @@ import { reveal } from "@distilled.cloud/core/redacted";
  * });
  * ```
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import { Crypto } from "@distilled.cloud/core/crypto";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
   type WebhookPayload,
@@ -67,7 +69,9 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("E2B.Webhooks.verifySigna
     ),
   );
   const expected = encoder.encode(toBase64(digest).replace(/=+$/, ""));
-  if (!timingSafeEqual(expected, encoder.encode(options.signature))) {
+  const timingSafeEqual = yield* TimingSafeEqual;
+  const same = yield* timingSafeEqual(expected, encoder.encode(options.signature));
+  if (!same) {
     return yield* fail("The signature doesn't match the webhook secret");
   }
 });

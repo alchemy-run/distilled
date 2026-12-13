@@ -11,6 +11,7 @@
  * (`@distilled.cloud/revenuecat/unstable/revenuecat`). `public` operations
  * stay stable. A patch can remove a mark.
  */
+
 import * as path from "node:path";
 import { SENSITIVE_FIELD_PATTERNS } from "@distilled.cloud/dev/codegen/openapi";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";

@@ -11,6 +11,7 @@
  *             typed errors, then core's HTTP status classes, then
  *             {@link UnknownAttioError}.
  */
+
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";

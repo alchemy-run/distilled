@@ -5,6 +5,7 @@
  * Input:  specs/spec-mirror-hashnode/specs/schema.json
  * Output: .generated-graphql/hashnode.json
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import {

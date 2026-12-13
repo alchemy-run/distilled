@@ -187,6 +187,9 @@ export interface CreateVerificationRequestBodyCase1Documents {
 }
 /** Must be `business` to start a KYB verification. */
 export type CreateVerificationRequestBodyCase1Kind = "business";
+/** Physical street address where the business operates, when it differs from the registered address (do not use a registered agent, virtual mailbox, or P.O. box). Send `null` when restarting to clear a previously saved operating address. */
+export type CreateVerificationRequestBodyCase1OperatingAddress =
+  CreateVerificationRequestBodyCase0Address;
 /** The new owner's home address, with `line1`, `city`, `state`, and `postal_code`. */
 export type CreateVerificationRequestBodyCase1OwnersItemAddress =
   CreateVerificationRequestBodyCase0Address;
@@ -285,6 +288,8 @@ export interface CreateVerificationRequestBodyCase1 {
   kind?: CreateVerificationRequestBodyCase1Kind | (string & {}) | undefined;
   /** Last name of the business representative, used to prefill the verification session. */
   last_name?: string | undefined;
+  /** Physical street address where the business operates, when it differs from the registered address (do not use a registered agent, virtual mailbox, or P.O. box). Send `null` when restarting to clear a previously saved operating address. */
+  operating_address?: CreateVerificationRequestBodyCase0Address | null | undefined;
   /** Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them. */
   owners?: CreateVerificationRequestBodyCase1OwnersList | undefined;
   /** State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing. */
@@ -326,6 +331,10 @@ export interface CreateVerificationResponseAddress {
   /** State, province, or region code, for example `CA`. */
   state?: string | null | undefined;
 }
+export type CreateVerificationResponseAvailableActionsItem = "unlink" | "update_details";
+/** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+export type CreateVerificationResponseAvailableActionsList =
+  Array<CreateVerificationResponseAvailableActionsItem>;
 /** Review result of the document. `pending` until the review ends. */
 export type CreateVerificationResponseIdentityDocumentStatus = "pending" | "approved" | "rejected";
 /** Kind of identity document. */
@@ -344,6 +353,8 @@ export interface CreateVerificationResponseIdentityDocument {
   type: CreateVerificationResponseIdentityDocumentType;
 }
 export type CreateVerificationResponseKind = "individual" | "business";
+/** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+export type CreateVerificationResponseOperatingAddress = CreateVerificationResponseAddress;
 export type CreateVerificationResponseOwnersItemRejectedChecksItem =
   | "details"
   | "identity_document"
@@ -502,6 +513,8 @@ export type CreateVerificationResponseRequestedInformationItemSupportingFilesVis
 export interface CreateVerificationResponseRequestedInformationItem {
   /** URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available. */
   action_url?: string | undefined;
+  /** Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia. */
+  allows_non_us_address?: boolean | undefined;
   /** A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted. */
   alternative_document_label?: string | undefined;
   /** Follow-up prompt shown with this requirement. */
@@ -586,6 +599,8 @@ export interface CreateVerificationResponse {
   account_ids: CreateVerificationResponseAccountIdsList;
   /** Address on the verification profile. `null` when no address is set. */
   address?: CreateVerificationResponseAddress | null | undefined;
+  /** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+  available_actions: CreateVerificationResponseAvailableActionsList;
   /** Legal business name. */
   business_name?: string | null | undefined;
   /** Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation -- see [Business structures](/developer/verification/business-structures). */
@@ -607,6 +622,8 @@ export interface CreateVerificationResponse {
   incorporation_date?: string | null | undefined;
   kind?: CreateVerificationResponseKind | undefined;
   last_name?: string | null | undefined;
+  /** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+  operating_address?: CreateVerificationResponseAddress | null | undefined;
   /** Owners of the business and the progress of each one's own verification. Empty for individual verifications. */
   owners: CreateVerificationResponseOwnersList;
   /** Phone number on the verification profile. */
@@ -628,6 +645,18 @@ export interface CreateVerificationResponse {
   /** When the verification profile was last updated, as an ISO 8601 timestamp. */
   updated_at?: string | undefined;
 }
+export interface DeleteVerificationRequest {
+  /** Verification profile ID, prefixed `idpf_`. */
+  id: string;
+  /** Account ID, prefixed `biz_`. Pass it to unlink the verification from this account only. */
+  account_id?: string | undefined;
+}
+export interface DeleteVerificationResponse {
+  /** Always `true`. */
+  deleted: boolean;
+  /** Verification profile ID, prefixed `idpf_`. */
+  id: string;
+}
 export interface GetVerificationRequest {
   /** Verification profile ID, prefixed `idpf_`. */
   id: string;
@@ -636,6 +665,10 @@ export interface GetVerificationRequest {
 export type GetVerificationResponseAccountIdsList = Array<string>;
 /** Address on the verification profile. `null` when no address is set. */
 export type GetVerificationResponseAddress = CreateVerificationResponseAddress;
+export type GetVerificationResponseAvailableActionsItem = "unlink" | "update_details";
+/** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+export type GetVerificationResponseAvailableActionsList =
+  Array<GetVerificationResponseAvailableActionsItem>;
 /** Review result of the document. `pending` until the review ends. */
 export type GetVerificationResponseIdentityDocumentStatus = "pending" | "approved" | "rejected";
 /** Kind of identity document. */
@@ -654,6 +687,8 @@ export interface GetVerificationResponseIdentityDocument {
   type: GetVerificationResponseIdentityDocumentType;
 }
 export type GetVerificationResponseKind = "individual" | "business";
+/** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+export type GetVerificationResponseOperatingAddress = CreateVerificationResponseAddress;
 export type GetVerificationResponseOwnersItemRejectedChecksItem =
   | "details"
   | "identity_document"
@@ -754,6 +789,8 @@ export type GetVerificationResponseRequestedInformationItemSupportingFilesVisibl
 export interface GetVerificationResponseRequestedInformationItem {
   /** URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available. */
   action_url?: string | undefined;
+  /** Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia. */
+  allows_non_us_address?: boolean | undefined;
   /** A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted. */
   alternative_document_label?: string | undefined;
   /** Follow-up prompt shown with this requirement. */
@@ -838,6 +875,8 @@ export interface GetVerificationResponse {
   account_ids: GetVerificationResponseAccountIdsList;
   /** Address on the verification profile. `null` when no address is set. */
   address?: CreateVerificationResponseAddress | null | undefined;
+  /** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+  available_actions: GetVerificationResponseAvailableActionsList;
   /** Legal business name. */
   business_name?: string | null | undefined;
   /** Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation -- see [Business structures](/developer/verification/business-structures). */
@@ -859,6 +898,8 @@ export interface GetVerificationResponse {
   incorporation_date?: string | null | undefined;
   kind?: GetVerificationResponseKind | undefined;
   last_name?: string | null | undefined;
+  /** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+  operating_address?: CreateVerificationResponseAddress | null | undefined;
   /** Owners of the business and the progress of each one's own verification. Empty for individual verifications. */
   owners: GetVerificationResponseOwnersList;
   /** Phone number on the verification profile. */
@@ -906,6 +947,10 @@ export interface ListVerificationsRequest {
 export type ListVerificationsResponseDataItemAccountIdsList = Array<string>;
 /** Address on the verification profile. `null` when no address is set. */
 export type ListVerificationsResponseDataItemAddress = CreateVerificationResponseAddress;
+export type ListVerificationsResponseDataItemAvailableActionsItem = "unlink" | "update_details";
+/** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+export type ListVerificationsResponseDataItemAvailableActionsList =
+  Array<ListVerificationsResponseDataItemAvailableActionsItem>;
 /** Review result of the document. `pending` until the review ends. */
 export type ListVerificationsResponseDataItemIdentityDocumentStatus =
   | "pending"
@@ -927,6 +972,8 @@ export interface ListVerificationsResponseDataItemIdentityDocument {
   type: ListVerificationsResponseDataItemIdentityDocumentType;
 }
 export type ListVerificationsResponseDataItemKind = "individual" | "business";
+/** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+export type ListVerificationsResponseDataItemOperatingAddress = CreateVerificationResponseAddress;
 export type ListVerificationsResponseDataItemOwnersItemRejectedChecksItem =
   | "details"
   | "identity_document"
@@ -1032,6 +1079,8 @@ export type ListVerificationsResponseDataItemRequestedInformationItemSupportingF
 export interface ListVerificationsResponseDataItemRequestedInformationItem {
   /** URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available. */
   action_url?: string | undefined;
+  /** Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia. */
+  allows_non_us_address?: boolean | undefined;
   /** A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted. */
   alternative_document_label?: string | undefined;
   /** Follow-up prompt shown with this requirement. */
@@ -1120,6 +1169,8 @@ export interface ListVerificationsResponseDataItem {
   account_ids: ListVerificationsResponseDataItemAccountIdsList;
   /** Address on the verification profile. `null` when no address is set. */
   address?: CreateVerificationResponseAddress | null | undefined;
+  /** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+  available_actions: ListVerificationsResponseDataItemAvailableActionsList;
   /** Legal business name. */
   business_name?: string | null | undefined;
   /** Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation -- see [Business structures](/developer/verification/business-structures). */
@@ -1141,6 +1192,8 @@ export interface ListVerificationsResponseDataItem {
   incorporation_date?: string | null | undefined;
   kind?: ListVerificationsResponseDataItemKind | undefined;
   last_name?: string | null | undefined;
+  /** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+  operating_address?: CreateVerificationResponseAddress | null | undefined;
   /** Owners of the business and the progress of each one's own verification. Empty for individual verifications. */
   owners: ListVerificationsResponseDataItemOwnersList;
   /** Phone number on the verification profile. */
@@ -1261,6 +1314,9 @@ export type UpdateVerificationRequestBodyCase1BusinessAddress =
 /** Company formation documents, each the ID of a file uploaded with Create File and not yet attached to anything else, prefixed `file_`. Send the ID once its `upload_status` is `ready`. Each file must be a PDF, JPEG, or PNG of up to 10MB. They are filed under the business's country, from `country`, `address`, or an earlier request. A document of a kind already on file is kept unless it was rejected, so a retried request does not add a second copy. The hosted session at `session_url` collects anything still missing. */
 export type UpdateVerificationRequestBodyCase1Documents =
   CreateVerificationRequestBodyCase1Documents;
+/** Physical street address where the business operates, when it differs from the registered address. Send `null` to clear it. */
+export type UpdateVerificationRequestBodyCase1OperatingAddress =
+  CreateVerificationRequestBodyCase0Address;
 /** The new owner's home address, with `line1`, `city`, `state`, and `postal_code`. */
 export type UpdateVerificationRequestBodyCase1OwnersItemAddress =
   CreateVerificationRequestBodyCase0Address;
@@ -1383,6 +1439,8 @@ export interface UpdateVerificationRequestBodyCase1 {
   incorporation_date?: string | undefined;
   /** Last name of the business representative. */
   last_name?: string | undefined;
+  /** Physical street address where the business operates, when it differs from the registered address. Send `null` to clear it. */
+  operating_address?: CreateVerificationRequestBodyCase0Address | null | undefined;
   /** Owners of the business, up to 10 per request. Create Verification sends the business for review when the business details, business documents, and owners are in, and every new owner's documents are sent. It does this in the request that completes the set. It also does this when the last owner's documents finish sending in the background, or when you call it again after Update Verification. Owners can still be added, changed, or removed while the review waits on them. */
   owners?: UpdateVerificationRequestBodyCase1OwnersList | undefined;
   /** Phone number of the business representative, with country code. */
@@ -1410,6 +1468,10 @@ export interface UpdateVerificationRequest {
 export type UpdateVerificationResponseAccountIdsList = Array<string>;
 /** Address on the verification profile. `null` when no address is set. */
 export type UpdateVerificationResponseAddress = CreateVerificationResponseAddress;
+export type UpdateVerificationResponseAvailableActionsItem = "unlink" | "update_details";
+/** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+export type UpdateVerificationResponseAvailableActionsList =
+  Array<UpdateVerificationResponseAvailableActionsItem>;
 /** Review result of the document. `pending` until the review ends. */
 export type UpdateVerificationResponseIdentityDocumentStatus = "pending" | "approved" | "rejected";
 /** Kind of identity document. */
@@ -1428,6 +1490,8 @@ export interface UpdateVerificationResponseIdentityDocument {
   type: UpdateVerificationResponseIdentityDocumentType;
 }
 export type UpdateVerificationResponseKind = "individual" | "business";
+/** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+export type UpdateVerificationResponseOperatingAddress = CreateVerificationResponseAddress;
 export type UpdateVerificationResponseOwnersItemRejectedChecksItem =
   | "details"
   | "identity_document"
@@ -1528,6 +1592,8 @@ export type UpdateVerificationResponseRequestedInformationItemSupportingFilesVis
 export interface UpdateVerificationResponseRequestedInformationItem {
   /** URL for a related action, such as completing liveness verification or viewing a payment. Absent when no action is available. */
   action_url?: string | undefined;
+  /** Present and `true` when this item accepts an operating address outside the 50 US states and the District of Columbia. */
+  allows_non_us_address?: boolean | undefined;
   /** A document that answers this item in place of `value`, such as an IRS EIN letter when the EIN could not be matched. Send its pages in `files`, with or without a corrected `value`. Absent when only `value` is accepted. */
   alternative_document_label?: string | undefined;
   /** Follow-up prompt shown with this requirement. */
@@ -1612,6 +1678,8 @@ export interface UpdateVerificationResponse {
   account_ids: UpdateVerificationResponseAccountIdsList;
   /** Address on the verification profile. `null` when no address is set. */
   address?: CreateVerificationResponseAddress | null | undefined;
+  /** Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`. */
+  available_actions: UpdateVerificationResponseAvailableActionsList;
   /** Legal business name. */
   business_name?: string | null | undefined;
   /** Legal entity structure of the business, such as `private_corporation` or `sole_proprietorship`. Supported values vary by country of incorporation -- see [Business structures](/developer/verification/business-structures). */
@@ -1633,6 +1701,8 @@ export interface UpdateVerificationResponse {
   incorporation_date?: string | null | undefined;
   kind?: UpdateVerificationResponseKind | undefined;
   last_name?: string | null | undefined;
+  /** Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set. */
+  operating_address?: CreateVerificationResponseAddress | null | undefined;
   /** Owners of the business and the progress of each one's own verification. Empty for individual verifications. */
   owners: UpdateVerificationResponseOwnersList;
   /** Phone number on the verification profile. */
@@ -1683,6 +1753,24 @@ export const createVerification: API.OperationMethod<
   span: "CreateVerification",
 }));
 
+export type DeleteVerificationError = BadRequest | Forbidden | NotFound | WhopOpError;
+/** Delete Verification Unlinks a verification from the accounts where you have write access. The verification and its provider records stay on file. You can unlink a verification when its `available_actions` include `unlink`. */
+export const deleteVerification: API.OperationMethod<
+  DeleteVerificationRequest,
+  DeleteVerificationResponse,
+  DeleteVerificationError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<DeleteVerificationRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<DeleteVerificationResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteVerification",
+}));
+
 export type GetVerificationError = NotFound | WhopOpError;
 /** Retrieve Verification Retrieves a verification by ID, including its status and any information or documents still required. */
 export const getVerification: API.OperationMethod<
@@ -1691,7 +1779,7 @@ export const getVerification: API.OperationMethod<
   GetVerificationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetVerificationRequest>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetVerificationRequest>,
   output: __S(82, __c2, 18) as any as S.Schema<GetVerificationResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
@@ -1711,8 +1799,8 @@ export const listVerifications: API.PaginatedOperationMethod<
   ListVerificationsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c4, 0) as any as S.Schema<ListVerificationsRequest>,
-    output: __S(131, __c4, 3) as any as S.Schema<ListVerificationsResponse>,
+    input: __S(160, __c5, 0) as any as S.Schema<ListVerificationsRequest>,
+    output: __S(163, __c5, 3) as any as S.Schema<ListVerificationsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -1739,7 +1827,7 @@ export const updateVerification: API.OperationMethod<
   UpdateVerificationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<UpdateVerificationRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateVerificationRequest>,
   output: __S(82, __c2, 18) as any as S.Schema<UpdateVerificationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
@@ -1892,6 +1980,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action_url: S.optional(S.String),
+          allows_non_us_address: S.optional(S.Boolean),
           alternative_document_label: S.optional(S.String),
           details_label: S.optional(S.String),
           details_required: S.optional(S.Boolean),
@@ -1926,6 +2015,7 @@ function __c2(j: number): any {
         S.Struct({
           account_ids: __S(65, __c2, 1),
           address: S.optional(S.NullOr(__S(66, __c2, 2))),
+          available_actions: __S(64, __c2, 0),
           business_name: S.optional(S.NullOr(S.String)),
           business_structure: S.optional(S.NullOr(S.String)),
           country: S.optional(S.NullOr(S.String)),
@@ -1938,6 +2028,7 @@ function __c2(j: number): any {
           incorporation_date: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           last_name: S.optional(S.NullOr(S.String)),
+          operating_address: S.optional(S.NullOr(__S(66, __c2, 2))),
           owners: __S(71, __c2, 7),
           phone: S.optional(S.NullOr(S.String)),
           place_of_incorporation: S.optional(S.NullOr(S.String)),
@@ -1958,11 +2049,29 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          account_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/verifications/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteVerificationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.Boolean,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "DeleteVerificationResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/verifications/{id}", code: 200 })),
       ).annotate({ identifier: "GetVerificationRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1992,13 +2101,13 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(129, __c4, 1),
-          page_info: __S(130, __c4, 2),
+          data: __S(161, __c5, 1),
+          page_info: __S(162, __c5, 2),
         }),
       ).annotate({ identifier: "ListVerificationsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

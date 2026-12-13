@@ -11,6 +11,7 @@
  *           `snapshots`, absent on the last page. Core's
  *           {@link paginateCursor}.
  */
+
 import {
   getItems,
   getPath,

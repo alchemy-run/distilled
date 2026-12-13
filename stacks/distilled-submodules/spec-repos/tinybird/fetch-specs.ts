@@ -30,6 +30,7 @@
  * page is missing, when placeholders and rendered blocks do not pair up, or
  * when a page renders no operation.
  */
+
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { parse, type DefaultTreeAdapterMap } from "parse5";

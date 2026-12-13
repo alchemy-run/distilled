@@ -1,7 +1,3 @@
-import * as Category from "@distilled.cloud/core/category";
-import { reveal } from "@distilled.cloud/core/redacted";
-import * as Lite from "@distilled.cloud/core/schema-lite-typed";
-import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
 /**
  * Daytona v2 webhooks -- hand-written.
  *
@@ -37,6 +33,12 @@ import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
  * }
  * ```
  */
+
+import * as Category from "@distilled.cloud/core/category";
+import { reveal } from "@distilled.cloud/core/redacted";
+import * as Lite from "@distilled.cloud/core/schema-lite-typed";
+import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
+import type { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import { type WebhookPayload, type WebhookSecret } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -623,7 +625,7 @@ export const verifySignature = ({
   headers,
   secret,
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
-}: VerifySignatureOptions): Effect.Effect<void, DaytonaWebhookSignatureError> =>
+}: VerifySignatureOptions): Effect.Effect<void, DaytonaWebhookSignatureError, TimingSafeEqual> =>
   Effect.gen(function* () {
     const key = StandardWebhooks.secretKey(reveal(secret));
     if (key === undefined) {
@@ -649,7 +651,8 @@ export const constructEvent = (
   options: ConstructEventOptions,
 ): Effect.Effect<
   Option.Option<WebhookEvent>,
-  DaytonaWebhookSignatureError | DaytonaWebhookPayloadParseError
+  DaytonaWebhookSignatureError | DaytonaWebhookPayloadParseError,
+  TimingSafeEqual
 > =>
   Effect.gen(function* () {
     yield* verifySignature(options);

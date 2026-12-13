@@ -1,6 +1,3 @@
-import { SdkError } from "@distilled.cloud/core/errors";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * LimrunProtocol -- the shared REST protocol instantiated for the Limrun API.
  *
@@ -20,6 +17,10 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * {@link InstanceConnection} on the calling fiber; no API key is sent. Guest
  * failures are `{ reason, error: true }`, or plain text from the edge.
  */
+
+import { SdkError } from "@distilled.cloud/core/errors";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

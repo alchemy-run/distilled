@@ -3,6 +3,7 @@
  * `effect/Redacted`, so the GraphQL client can use it without loading the
  * REST and HTTP protocol modules.
  */
+
 import * as Redacted from "effect/Redacted";
 
 /**

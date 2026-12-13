@@ -1,4 +1,3 @@
-import { fromBase64Url, toBase64Url } from "@distilled.cloud/core/base64";
 /**
  * JOSE helpers for ACME -- hand-written, WebCrypto only (no native code).
  *
@@ -7,6 +6,8 @@ import { fromBase64Url, toBase64Url } from "@distilled.cloud/core/base64";
  *   (RFC 8555 §6.2), including the HS256 External Account Binding
  * - RFC 7638 JWK thumbprints, key authorizations and the DNS-01 TXT value
  */
+
+import { fromBase64Url, toBase64Url } from "@distilled.cloud/core/base64";
 import { reveal } from "@distilled.cloud/core/redacted";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";

@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * MuxProtocol -- hand-written.
  *
@@ -12,6 +10,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * mapped by status;
  * `type` becomes the error's `code` and the messages its `message`.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import { authorizationHeader, Credentials } from "./credentials.ts";

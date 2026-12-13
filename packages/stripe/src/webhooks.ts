@@ -1,4 +1,5 @@
-import { Crypto, timingSafeEqual } from "@distilled.cloud/core/crypto";
+import { Crypto } from "@distilled.cloud/core/crypto";
+import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
   type WebhookPayload,
@@ -157,19 +158,13 @@ const hexToBytes = (hex: string): Uint8Array | undefined => {
   return bytes;
 };
 
-const hasMatchingSignature = (
-  expectedSignature: Uint8Array,
-  signatures: ReadonlyArray<string>,
-): boolean => {
-  let matched = false;
-
-  for (const signature of signatures) {
-    const candidate = hexToBytes(signature) ?? new Uint8Array(0);
-    matched = timingSafeEqual(expectedSignature, candidate) || matched;
-  }
-
-  return matched;
-};
+/** Compares against every signature: no early exit on a match. */
+const hasMatchingSignature = (expectedSignature: Uint8Array, signatures: ReadonlyArray<string>) =>
+  Effect.flatMap(TimingSafeEqual, (timingSafeEqual) =>
+    Effect.forEach(signatures, (signature) =>
+      timingSafeEqual(expectedSignature, hexToBytes(signature) ?? new Uint8Array(0)),
+    ),
+  ).pipe(Effect.map((matches) => matches.includes(true)));
 
 const validateTolerance = (
   timestampSeconds: number,
@@ -200,7 +195,7 @@ export const verifySignature = ({
   signature,
   secret,
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
-}: VerifySignatureOptions): Effect.Effect<void, StripeWebhookSignatureError> =>
+}: VerifySignatureOptions): Effect.Effect<void, StripeWebhookSignatureError, TimingSafeEqual> =>
   Effect.gen(function* () {
     const parsed = parseSignatureHeader(signature);
     if (parsed instanceof StripeWebhookSignatureError) {
@@ -209,7 +204,7 @@ export const verifySignature = ({
 
     const expectedSignature = yield* hmacSha256(redactSecret(secret), parsed.timestamp, payload);
 
-    if (!hasMatchingSignature(expectedSignature, parsed.signatures)) {
+    if (!(yield* hasMatchingSignature(expectedSignature, parsed.signatures))) {
       return yield* Effect.fail(
         new StripeWebhookSignatureError({
           message: "No v1 signature matches the expected Stripe webhook signature",
@@ -233,7 +228,8 @@ export const constructEvent = ({
   toleranceSeconds,
 }: ConstructEventOptions): Effect.Effect<
   StripeEvent,
-  StripeWebhookSignatureError | StripeWebhookPayloadParseError
+  StripeWebhookSignatureError | StripeWebhookPayloadParseError,
+  TimingSafeEqual
 > =>
   verifySignature({ payload, signature, secret, toleranceSeconds }).pipe(
     Effect.flatMap(() =>

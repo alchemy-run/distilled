@@ -1,7 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { originFromConfig } from "@distilled.cloud/core/protocol-http";
-import { refreshing } from "@distilled.cloud/core/token-cache";
 /**
  * Starburst Galaxy credentials -- hand-written.
  *
@@ -27,6 +23,11 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
  * with {@link TokenRequestFailed} when the token request it makes at run
  * time fails.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
+import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";

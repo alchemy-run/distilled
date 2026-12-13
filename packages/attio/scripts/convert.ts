@@ -12,6 +12,7 @@
  * No operation has an `operationId`; `scripts/operation-names.ts` names each
  * one after its spec `summary`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { operationNames } from "./operation-names.ts";

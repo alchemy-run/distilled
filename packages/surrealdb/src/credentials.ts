@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * SurrealDB credentials -- hand-written.
  *
@@ -8,6 +7,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `Authorization: Bearer <apiKey>`. Self-hosted instances override the
  * default base URL (`http://127.0.0.1:8000`).
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

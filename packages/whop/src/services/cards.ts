@@ -200,8 +200,15 @@ export interface CreateCardResponseSecrets {
   /** The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys. */
   pin: string | null;
 }
-/** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
-export type CreateCardResponseStatus = "active" | "frozen" | "canceled" | "invited" | "denied";
+/** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+export type CreateCardResponseStatus =
+  | "active"
+  | "frozen"
+  | "canceled"
+  | "invited"
+  | "pending"
+  | "manual_review"
+  | "denied";
 /** The card type. */
 export type CreateCardResponseType = "virtual" | "physical";
 export interface CreateCardResponse {
@@ -232,7 +239,7 @@ export interface CreateCardResponse {
   secrets?: CreateCardResponseSecrets | null | undefined;
   /** Total spend in the last 30 days, in cents. */
   spent_last_month: number | null;
-  /** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+  /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
   status: CreateCardResponseStatus | null;
   /** The card type. */
   type: CreateCardResponseType | null;
@@ -269,8 +276,15 @@ export interface GetCardResponseLimit {
 export type GetCardResponseObject = "card";
 /** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
 export type GetCardResponseSecrets = CreateCardResponseSecrets;
-/** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
-export type GetCardResponseStatus = "active" | "frozen" | "canceled" | "invited" | "denied";
+/** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+export type GetCardResponseStatus =
+  | "active"
+  | "frozen"
+  | "canceled"
+  | "invited"
+  | "pending"
+  | "manual_review"
+  | "denied";
 /** The card type. */
 export type GetCardResponseType = "virtual" | "physical";
 export interface GetCardResponse {
@@ -301,7 +315,7 @@ export interface GetCardResponse {
   secrets?: CreateCardResponseSecrets | null | undefined;
   /** Total spend in the last 30 days, in cents. */
   spent_last_month: number | null;
-  /** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+  /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
   status: GetCardResponseStatus | null;
   /** The card type. */
   type: GetCardResponseType | null;
@@ -387,12 +401,14 @@ export interface ListCardsResponseDataItemLimit {
 export type ListCardsResponseDataItemObject = "card";
 /** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
 export type ListCardsResponseDataItemSecrets = CreateCardResponseSecrets;
-/** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+/** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
 export type ListCardsResponseDataItemStatus =
   | "active"
   | "frozen"
   | "canceled"
   | "invited"
+  | "pending"
+  | "manual_review"
   | "denied";
 /** The card type. */
 export type ListCardsResponseDataItemType = "virtual" | "physical";
@@ -424,7 +440,7 @@ export interface ListCardsResponseDataItem {
   secrets?: CreateCardResponseSecrets | null | undefined;
   /** Total spend in the last 30 days, in cents. */
   spent_last_month: number | null;
-  /** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+  /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
   status: ListCardsResponseDataItemStatus | null;
   /** The card type. */
   type: ListCardsResponseDataItemType | null;
@@ -560,8 +576,15 @@ export interface UpdateCardResponseLimit {
 export type UpdateCardResponseObject = "card";
 /** Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved. */
 export type UpdateCardResponseSecrets = CreateCardResponseSecrets;
-/** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
-export type UpdateCardResponseStatus = "active" | "frozen" | "canceled" | "invited" | "denied";
+/** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+export type UpdateCardResponseStatus =
+  | "active"
+  | "frozen"
+  | "canceled"
+  | "invited"
+  | "pending"
+  | "manual_review"
+  | "denied";
 /** The card type. */
 export type UpdateCardResponseType = "virtual" | "physical";
 export interface UpdateCardResponse {
@@ -592,7 +615,7 @@ export interface UpdateCardResponse {
   secrets?: CreateCardResponseSecrets | null | undefined;
   /** Total spend in the last 30 days, in cents. */
   spent_last_month: number | null;
-  /** The card status. `denied` means the issuer declined the cardholder, so the card will never be issued. */
+  /** The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued. */
   status: UpdateCardResponseStatus | null;
   /** The card type. */
   type: UpdateCardResponseType | null;

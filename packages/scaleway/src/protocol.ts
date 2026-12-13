@@ -1,33 +1,3 @@
-import {
-  InternalServerError,
-  TooManyRequests,
-  type InvalidInput,
-} from "@distilled.cloud/core/errors";
-import { setOwnKey } from "@distilled.cloud/core/plain-values";
-import type {
-  DeclaredError,
-  DeclaredErrorClass,
-  DecodeArgs,
-  EncodeArgs,
-  ErrorOf,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import {
-  buildRequest,
-  getAnn,
-  mapKeys,
-  matchTypedError,
-} from "@distilled.cloud/core/protocol-http";
-import {
-  declaredStatusClass,
-  readBinaryResponse,
-  unwrapRedactedDeep,
-  validateSuccess,
-} from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
-import { httpSymbol } from "@distilled.cloud/core/trait";
 /**
  * ScalewayProtocol -- JSON over HTTPS, authenticated by `X-Auth-Token`.
  *
@@ -58,6 +28,37 @@ import { httpSymbol } from "@distilled.cloud/core/trait";
  * (`ScalewayServiceErrors`): the protocol builds one only from the classes
  * the operation lists.
  */
+
+import {
+  InternalServerError,
+  TooManyRequests,
+  type InvalidInput,
+} from "@distilled.cloud/core/errors";
+import { setOwnKey } from "@distilled.cloud/core/plain-values";
+import type {
+  DeclaredError,
+  DeclaredErrorClass,
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import {
+  buildRequest,
+  getAnn,
+  mapKeys,
+  matchTypedError,
+} from "@distilled.cloud/core/protocol-http";
+import {
+  declaredStatusClass,
+  readBinaryResponse,
+  unwrapRedactedDeep,
+  validateSuccess,
+} from "@distilled.cloud/core/protocol-rest";
+import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
+import { httpSymbol } from "@distilled.cloud/core/trait";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";

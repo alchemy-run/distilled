@@ -741,6 +741,8 @@ export interface ListAdGroupsRequest {
   last?: number | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
+  /** Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results. */
+  include_total_count?: boolean | undefined;
 }
 export type ListAdGroupsResponseDataList = Array<AdGroup>;
 export interface ListAdGroupsResponsePageInfo {
@@ -748,6 +750,10 @@ export interface ListAdGroupsResponsePageInfo {
   has_next_page: boolean;
   has_previous_page: boolean;
   start_cursor: string | null;
+  /** Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time. */
+  total_count: number | null;
+  /** Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more. */
+  total_count_capped: boolean;
 }
 export interface ListAdGroupsResponse {
   data: ListAdGroupsResponseDataList;
@@ -1488,6 +1494,7 @@ function __c9(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           last: S.optional(S.Number.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
+          include_total_count: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/ad_groups", code: 200 })),
       ).annotate({ identifier: "ListAdGroupsRequest" });
     case 1:
@@ -1497,6 +1504,8 @@ function __c9(j: number): any {
           has_next_page: S.Boolean,
           has_previous_page: S.Boolean,
           start_cursor: S.NullOr(S.String),
+          total_count: S.NullOr(S.Number),
+          total_count_capped: S.Boolean,
         }),
       ).annotate({ identifier: "ListAdGroupsResponsePageInfo" });
     case 2:

@@ -11,6 +11,7 @@
  * request time (see `protocol.ts`). This mirrors distilled v0, where the
  * shared client injected the query param from `httpTrait.apiVersion`.
  */
+
 import {
   type HttpTrait as CoreHttpTrait,
   httpSymbol,

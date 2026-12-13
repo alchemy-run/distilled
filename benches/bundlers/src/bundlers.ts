@@ -2,6 +2,7 @@
  * One bundler each, configured the way its users ship an app: minified, ESM
  * where the bundler emits it, code splitting where it splits by default.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { gzipSync } from "node:zlib";

@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * ZeroSSL credentials -- hand-written.
  *
@@ -9,6 +8,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  *
  * Reads `ZEROSSL_ACCESS_KEY`, falling back to `ZERO_SSL_KEY`.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

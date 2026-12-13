@@ -15,6 +15,7 @@
  *             status, then core's status classes, then
  *             {@link UnknownYandexCloudError}.
  */
+
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import { SdkError } from "@distilled.cloud/core/sdk-error";

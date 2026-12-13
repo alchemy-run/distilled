@@ -18,6 +18,7 @@
  * effect.pipe(Category.catchAuthError((err) => Effect.succeed("handled")))
  * ```
  */
+
 import * as Effect from "effect/Effect";
 import * as HttpClientError from "effect/http/HttpClientError";
 import * as Predicate from "effect/Predicate";

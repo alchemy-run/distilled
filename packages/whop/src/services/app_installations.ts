@@ -128,6 +128,12 @@ export interface AppSummary {
 }
 /** String keys and values your app stores about this installation, such as a sync cursor or the ID of the linked account in another system. Empty until your app sets a key, and kept if the account removes the app and installs it again. At most 50 keys; keys are at most 100 characters and values at most 500. Only the app can change it. Only the app and its developer see it; for the account the app is installed on it is always `null`. */
 export type AppInstallationMetadataMap = { [key: string]: string | undefined };
+export type AppInstallationWebsiteScriptWebsiteIdsList = Array<string>;
+export interface AppInstallationWebsiteScript {
+  /** Whether the app adds its script to every website of the account, including ones made later. */
+  all_websites: boolean;
+  website_ids: AppInstallationWebsiteScriptWebsiteIdsList;
+}
 export interface AppInstallation {
   /** Account the app is installed on. */
   account: AccountSummary;
@@ -145,6 +151,8 @@ export interface AppInstallation {
   requesting_reauthorization: boolean;
   /** When the installation last changed, such as a `metadata` update or the account changing the app's permissions, as an ISO 8601 timestamp. */
   updated_at: string;
+  /** The websites of the account this app adds its script to. `null` when the app adds no script. */
+  website_script: AppInstallationWebsiteScript | null;
 }
 export type ListAppInstallationsRequestViewType =
   | "hub"
@@ -203,6 +211,15 @@ export interface ListAppInstallationsResponse {
 }
 /** Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500. */
 export type UpdateAppInstallationRequestMetadataMap = { [key: string]: string | null | undefined };
+/** When `all_websites` is `false`, the websites to add the script to, prefixed `app_`. An empty list removes it from all of them. */
+export type UpdateAppInstallationRequestWebsiteScriptWebsiteIdsList = Array<string>;
+/** The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app. */
+export interface UpdateAppInstallationRequestWebsiteScript {
+  /** Add the app's script to every website of the account, including ones made later. */
+  all_websites: boolean;
+  /** When `all_websites` is `false`, the websites to add the script to, prefixed `app_`. An empty list removes it from all of them. */
+  website_ids?: UpdateAppInstallationRequestWebsiteScriptWebsiteIdsList | undefined;
+}
 export interface UpdateAppInstallationRequest {
   /** App installation ID, prefixed `aag_`. */
   id: string;
@@ -210,6 +227,8 @@ export interface UpdateAppInstallationRequest {
   external_id?: string | null | undefined;
   /** Metadata keys to set, as string values. A key set to `null` is removed and keys you leave out don't change; an empty object clears every key. At most 50 keys; keys are at most 100 characters and values at most 500. */
   metadata?: UpdateAppInstallationRequestMetadataMap | undefined;
+  /** The account's choice of websites the app adds its script to. Only a signed-in team member of the account can change it, not the app. */
+  website_script?: UpdateAppInstallationRequestWebsiteScript | undefined;
 }
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
@@ -231,7 +250,7 @@ export const getAppInstallation: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<GetAppInstallationRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<AppInstallation>,
+  output: __S(22, __c2, 6) as any as S.Schema<AppInstallation>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -278,8 +297,8 @@ export const updateAppInstallation: API.OperationMethod<
   UpdateAppInstallationError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(33, __c4, 1) as any as S.Schema<UpdateAppInstallationRequest>,
-  output: __S(20, __c2, 4) as any as S.Schema<AppInstallation>,
+  input: __S(34, __c4, 2) as any as S.Schema<UpdateAppInstallationRequest>,
+  output: __S(22, __c2, 6) as any as S.Schema<AppInstallation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -344,6 +363,15 @@ function __c2(j: number): any {
     case 3:
       return S.Record(S.String, S.String);
     case 4:
+      return S.Array(S.String);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          all_websites: S.Boolean,
+          website_ids: __S(20, __c2, 4),
+        }),
+      ).annotate({ identifier: "AppInstallationWebsiteScript" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           account: __S(16, __c2, 0),
@@ -354,6 +382,7 @@ function __c2(j: number): any {
           metadata: S.NullOr(__S(19, __c2, 3)),
           requesting_reauthorization: S.Boolean,
           updated_at: S.String,
+          website_script: S.NullOr(__S(21, __c2, 5)),
         }),
       ).annotate({ identifier: "AppInstallation" });
   }
@@ -380,7 +409,7 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/app_installations", code: 200 })),
       ).annotate({ identifier: "ListAppInstallationsRequest" });
     case 1:
-      return S.Array(__S(20, __c2, 4));
+      return S.Array(__S(22, __c2, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -408,9 +437,17 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          all_websites: S.Boolean,
+          website_ids: S.optional(__S(20, __c2, 4)),
+        }),
+      ).annotate({ identifier: "UpdateAppInstallationRequestWebsiteScript" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           external_id: S.optional(S.NullOr(S.String)),
           metadata: S.optional(__S(32, __c4, 0)),
+          website_script: S.optional(__S(33, __c4, 1)),
         }).pipe(T.Http({ method: "PATCH", uri: "/app_installations/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppInstallationRequest" });
   }

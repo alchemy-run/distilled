@@ -20,6 +20,7 @@
  * ({@link check}): a missing token or a region that can't be a host label
  * is a `ConfigError` at setup, and no call fails for it.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";

@@ -1,8 +1,3 @@
-import * as Credentials from "@distilled.cloud/aws/Credentials";
-import * as DynamoDB from "@distilled.cloud/aws/dynamodb";
-import * as Lambda from "@distilled.cloud/aws/lambda";
-import * as S3 from "@distilled.cloud/aws/s3";
-import * as STS from "@distilled.cloud/aws/sts";
 /**
  * AWS runtime cases — one service per Smithy wire protocol family:
  *
@@ -25,6 +20,12 @@ import * as STS from "@distilled.cloud/aws/sts";
  * Deep imports (`@distilled.cloud/aws/<service>`) so only the four service
  * modules load, matching how alchemy consumes the SDK.
  */
+
+import * as Credentials from "@distilled.cloud/aws/Credentials";
+import * as DynamoDB from "@distilled.cloud/aws/dynamodb";
+import * as Lambda from "@distilled.cloud/aws/lambda";
+import * as S3 from "@distilled.cloud/aws/s3";
+import * as STS from "@distilled.cloud/aws/sts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";

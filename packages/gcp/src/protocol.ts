@@ -1,3 +1,32 @@
+/**
+ * GcpProtocol -- hand-written.
+ *
+ * Speaks Google's JSON REST protocol as the distilled gcp client did. The
+ * generic trait helpers live in `@distilled.cloud/core/protocol-http`; this
+ * module supplies what is GCP's own:
+ *
+ *   request:  credentials -> `Authorization: Bearer <access token>`; the
+ *             per-service base URL (rootUrl + servicePath) read from the
+ *             extended `T.Http({ ... baseUrl })` trait; `{+param}`
+ *             path tokens (Google discovery paths like `v1/{+name}` carry
+ *             multi-segment resource names) keep their `/` and encode
+ *             each segment, with core's `encodeLabel` checks;
+ *             query params (arrays as repeated `k=v`); a single
+ *             `HttpBody()` member as the whole JSON request body; a
+ *             `Media()` member as a file sent to the method's upload URL
+ *             (`./media-upload.ts`), which `call` finishes for a
+ *             resumable upload.
+ *
+ *   response: 2xx JSON body returned as-is (GCP wire names are already the
+ *             TS-facing names). Failures carry the standard GCP error
+ *             envelope `{ error: { code, message, status, details } }` --
+ *             dispatch is per-op matcher classes (`matchTypedError`, which
+ *             reads their declared `status` and `details` under `error`)
+ *             then core's class for the HTTP status, which the service
+ *             declares (`GcpServiceErrors`); every error carries the body
+ *             and headers. Unmatched statuses -> `UnknownGCPError`.
+ */
+
 import { InternalServerError } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
@@ -33,34 +62,6 @@ import {
   labelSymbol,
   querySymbol,
 } from "@distilled.cloud/core/trait";
-/**
- * GcpProtocol -- hand-written.
- *
- * Speaks Google's JSON REST protocol as the distilled gcp client did. The
- * generic trait helpers live in `@distilled.cloud/core/protocol-http`; this
- * module supplies what is GCP's own:
- *
- *   request:  credentials -> `Authorization: Bearer <access token>`; the
- *             per-service base URL (rootUrl + servicePath) read from the
- *             extended `T.Http({ ... baseUrl })` trait; `{+param}`
- *             path tokens (Google discovery paths like `v1/{+name}` carry
- *             multi-segment resource names) keep their `/` and encode
- *             each segment, with core's `encodeLabel` checks;
- *             query params (arrays as repeated `k=v`); a single
- *             `HttpBody()` member as the whole JSON request body; a
- *             `Media()` member as a file sent to the method's upload URL
- *             (`./media-upload.ts`), which `call` finishes for a
- *             resumable upload.
- *
- *   response: 2xx JSON body returned as-is (GCP wire names are already the
- *             TS-facing names). Failures carry the standard GCP error
- *             envelope `{ error: { code, message, status, details } }` --
- *             dispatch is per-op matcher classes (`matchTypedError`, which
- *             reads their declared `status` and `details` under `error`)
- *             then core's class for the HTTP status, which the service
- *             declares (`GcpServiceErrors`); every error carries the body
- *             and headers. Unmatched statuses -> `UnknownGCPError`.
- */
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";

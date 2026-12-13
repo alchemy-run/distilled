@@ -150,6 +150,8 @@ export interface Review {
   joined_at: string | null;
   /** Whether the reviewer paid for the product. Null if the payment status is unknown. */
   paid_for_product: boolean | null;
+  /** Whether the account pinned this review to its store page. */
+  pinned: boolean;
   /** The product that this review was written for. */
   product: ReviewProduct;
   /** When the review was published, as an ISO 8601 timestamp. Null if unknown. */
@@ -174,6 +176,8 @@ export interface ListReviewRequest {
   product_id?: string | undefined;
   /** The minimum star rating to include in results, from 1 to 5 inclusive. */
   min_stars?: number | undefined;
+  /** Whether to return only the reviews the account pinned to its store page, or only the reviews it did not pin. */
+  pinned?: boolean | undefined;
   /** The maximum star rating to include in results, from 1 to 5 inclusive. */
   max_stars?: number | undefined;
   /** Only return reviews created before this timestamp. */
@@ -212,6 +216,8 @@ export interface ReviewListItem {
   joined_at: string | null;
   /** Whether the reviewer paid for the product. Null if the payment status is unknown. */
   paid_for_product: boolean | null;
+  /** Whether the account pinned this review to its store page. */
+  pinned: boolean;
   /** When the review was published, as an ISO 8601 timestamp. Null if unknown. */
   published_at: string | null;
   /** The star rating given by the reviewer, from 1 to 5. */
@@ -386,6 +392,7 @@ function __c2(j: number): any {
           id: S.String,
           joined_at: S.NullOr(S.String),
           paid_for_product: S.NullOr(S.Boolean),
+          pinned: S.Boolean,
           product: __S(18, __c2, 2),
           published_at: S.NullOr(S.String),
           stars: S.Number,
@@ -435,6 +442,7 @@ function __c4(j: number): any {
           account_id: S.optional(S.String.pipe(T.Query())),
           product_id: S.optional(S.String.pipe(T.Query())),
           min_stars: S.optional(S.Number.pipe(T.Query())),
+          pinned: S.optional(S.Boolean.pipe(T.Query())),
           max_stars: S.optional(S.Number.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
@@ -457,6 +465,7 @@ function __c4(j: number): any {
           id: S.String,
           joined_at: S.NullOr(S.String),
           paid_for_product: S.NullOr(S.Boolean),
+          pinned: S.Boolean,
           published_at: S.NullOr(S.String),
           stars: S.Number,
           status: S.String,
