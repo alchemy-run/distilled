@@ -458,6 +458,7 @@ export interface AiGatewayVirtualModelConfigInferenceRegion {
 export type AiGatewayVirtualModelConfigModelsItemCase1Effort =
   | "high"
   | "low"
+  | "max"
   | "medium"
   | "minimal"
   | "none"
