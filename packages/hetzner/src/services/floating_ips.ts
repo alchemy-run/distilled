@@ -216,6 +216,8 @@ export interface ListFloatingIpsRequest {
   name?: string | undefined;
   /** Filter resources by labels. The response will only contain resources matching the label selector. For more information, see "[Label Selector](#description/label-selector)". */
   label_selector?: string | undefined;
+  /** Filter results by IP address. */
+  ip?: string | undefined;
   /** Sort resources by field and direction. May be used multiple times. For more information, see "[Sorting](#description/sorting)". */
   sort?: ListFloatingIpsRequestSortList | undefined;
   /** Page number to return. For more information, see "[Pagination](#description/pagination)". */
@@ -589,6 +591,7 @@ function __c5(j: number): any {
         S.Struct({
           name: S.optional(S.String.pipe(T.Query())),
           label_selector: S.optional(S.String.pipe(T.Query())),
+          ip: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(__S(40, __c5, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),

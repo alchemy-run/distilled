@@ -87,7 +87,31 @@ export interface GetLoadBalancerTypeResponseLoadBalancerType {
 export interface GetLoadBalancerTypeResponse {
   load_balancer_type: GetLoadBalancerTypeResponseLoadBalancerType;
 }
+export type ListLoadBalancerTypesRequestSortItem =
+  | "id"
+  | "id:asc"
+  | "id:desc"
+  | "name"
+  | "name:asc"
+  | "name:desc"
+  | "max_connections"
+  | "max_connections:asc"
+  | "max_connections:desc"
+  | "max_services"
+  | "max_services:asc"
+  | "max_services:desc"
+  | "max_targets"
+  | "max_targets:asc"
+  | "max_targets:desc"
+  | "max_assigned_certificates"
+  | "max_assigned_certificates:asc"
+  | "max_assigned_certificates:desc";
+export type ListLoadBalancerTypesRequestSortList = Array<
+  ListLoadBalancerTypesRequestSortItem | (string & {})
+>;
 export interface ListLoadBalancerTypesRequest {
+  /** Sort resources by field and direction. May be used multiple times. For more information, see "[Sorting](#description/sorting)". */
+  sort?: ListLoadBalancerTypesRequestSortList | undefined;
   /** Filter resources by their name. The response will only contain the resources matching exactly the specified name. */
   name?: string | undefined;
   /** Page number to return. For more information, see "[Pagination](#description/pagination)". */
@@ -185,8 +209,8 @@ export const listLoadBalancerTypes: API.PaginatedOperationMethod<
   ListLoadBalancerTypesResponseLoadBalancerTypesItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c2, 0) as any as S.Schema<ListLoadBalancerTypesRequest>,
-    output: __S(20, __c2, 4) as any as S.Schema<ListLoadBalancerTypesResponse>,
+    input: __S(17, __c2, 1) as any as S.Schema<ListLoadBalancerTypesRequest>,
+    output: __S(21, __c2, 5) as any as S.Schema<ListLoadBalancerTypesResponse>,
     errors: [],
     serviceErrors: HetznerServiceErrors,
     protocol: HetznerProtocol,
@@ -270,16 +294,19 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
+          sort: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/load_balancer_types", code: 200 })),
       ).annotate({ identifier: "ListLoadBalancerTypesRequest" });
-    case 1:
-      return S.Array(__S(12, __c1, 4));
     case 2:
+      return S.Array(__S(12, __c1, 4));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           page: S.Number,
@@ -290,17 +317,17 @@ function __c2(j: number): any {
           total_entries: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ListLoadBalancerTypesResponseMetaPagination" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          pagination: __S(18, __c2, 2),
-        }),
-      ).annotate({ identifier: "ListLoadBalancerTypesResponseMeta" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          load_balancer_types: __S(17, __c2, 1),
-          meta: __S(19, __c2, 3),
+          pagination: __S(19, __c2, 3),
+        }),
+      ).annotate({ identifier: "ListLoadBalancerTypesResponseMeta" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          load_balancer_types: __S(18, __c2, 2),
+          meta: __S(20, __c2, 4),
         }),
       ).annotate({ identifier: "ListLoadBalancerTypesResponse" });
   }
