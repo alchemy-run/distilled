@@ -853,8 +853,8 @@ export interface MinimalFeatureFlag {
   bucketing_identifier?: MinimalFeatureFlagBucketingIdentifier | null | undefined;
   evaluation_contexts?: MinimalFeatureFlagEvaluationContextsList | undefined;
 }
-/** * `cohort` - cohort * `person` - person * `group` - group */
-export type PropertyGroupTypeEnum = "cohort" | "person" | "group";
+/** * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
+export type PropertyGroupTypeEnum = "cohort" | "person" | "group" | "account_custom_property";
 /** * `exact` - exact * `is_not` - is_not * `icontains` - icontains * `not_icontains` - not_icontains * `starts_with` - starts_with * `not_starts_with` - not_starts_with * `ends_with` - ends_with * `not_ends_with` - not_ends_with * `regex` - regex * `not_regex` - not_regex * `gt` - gt * `gte` - gte * `lt` - lt * `lte` - lte */
 export type FeatureFlagFilterPropertyGenericSchemaOperatorEnum =
   | "exact"
@@ -874,7 +874,7 @@ export type FeatureFlagFilterPropertyGenericSchemaOperatorEnum =
 export interface FeatureFlagFilterPropertyGenericSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -890,7 +890,7 @@ export type ExistenceOperatorEnum = "is_set" | "is_not_set";
 export interface FeatureFlagFilterPropertyExistsSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -906,7 +906,7 @@ export type DateOperatorEnum = "is_date_exact" | "is_date_before" | "is_date_aft
 export interface FeatureFlagFilterPropertyDateSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -931,7 +931,7 @@ export type SemverOperatorEnum =
 export interface FeatureFlagFilterPropertySemverSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -951,7 +951,7 @@ export type FeatureFlagFilterPropertyMultiContainsSchemaValueList = Array<string
 export interface FeatureFlagFilterPropertyMultiContainsSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -2320,7 +2320,7 @@ export interface CreateExperimentsMetricsRecalculationRequest {
   project_id: string;
   /** A unique integer value identifying this experiment. */
   id: number;
-  /** What triggered this recalculation (manual is the default for user-initiated runs). Only client triggers are accepted; agent_mcp, timeseries_sync and scheduled are set by the server. * `manual` - Manual * `manual_retry` - Manual Retry * `cold_run` - Cold Run * `stale_refresh` - Stale Refresh * `heal_latest_run` - Heal Latest Run * `experiment_config_change` - Experiment Config Change * `metric_config_change` - Metric Config Change */
+  /** What triggered this recalculation (manual is the default for user-initiated runs). Only client triggers are accepted; agent_mcp, api, api_retry, timeseries_sync and scheduled are set by the server. A request authenticated with an API key or OAuth token is recorded as api_retry when it sends manual_retry, metric_config_change or heal_latest_run, and as api otherwise. * `manual` - Manual * `manual_retry` - Manual Retry * `cold_run` - Cold Run * `stale_refresh` - Stale Refresh * `heal_latest_run` - Heal Latest Run * `experiment_config_change` - Experiment Config Change * `metric_config_change` - Metric Config Change */
   trigger?: ExperimentMetricsRecalculationRequestTriggerEnum | (string & {}) | undefined;
 }
 /** * `pending` - Pending * `in_progress` - In Progress * `completed` - Completed * `failed` - Failed */
@@ -3482,7 +3482,7 @@ export interface GetExperimentsActivityRequest {
   project_id: string;
   /** A unique integer value identifying this experiment. */
   id: number;
-  /** Number of items per page */
+  /** Number of items per page, at most 1000 */
   limit?: number | undefined;
   /** Page number */
   page?: number | undefined;
@@ -4232,7 +4232,7 @@ export const createExperimentsLaunch: API.OperationMethod<
 }));
 
 export type CreateExperimentsMetricsRecalculationError = PosthogOpError;
-/** Trigger a batch recalculation of all metrics for this experiment. Returns 201 with the new pending recalculation, or 200 with the active one if a recalculation is already pending or in progress for this experiment. An experiment that started too long ago gets 201 with a run that is already failed: every metric carries the `recalculation_window_too_long` error in `metric_errors`, no workflow starts, and a retry gets the same answer. A manual trigger within five minutes after the latest completed run finished returns 429 with a Retry-After header. While recalculations are paused for the instance, a request with no active run returns 503 with a Retry-After header. The response payload intentionally does not include the `results` array -- at POST time the workflow has just been queued and no per-metric results exist yet. Clients should poll `GET metrics_recalculation/{id}/` for results as the workflow progresses. */
+/** Trigger a batch recalculation of all metrics for this experiment. Returns 201 with the new pending recalculation, or 200 with the active one if a recalculation is already pending or in progress for this experiment. An experiment that started too long ago gets 201 with a run that is already failed: every metric carries the `recalculation_window_too_long` error in `metric_errors`, no workflow starts, and a retry gets the same answer. A manual trigger within five minutes after the latest completed run finished, or a request authenticated with an API key or OAuth token within five minutes after the latest finished run, completed or failed, returns 429 with a Retry-After header. A request authenticated with an API key or OAuth token that would create a new run also spends one unit of a budget shared by its organization (10 runs at once, then one more every 3 minutes); an empty budget returns 429 with the code `recalculation_budget_exhausted` and a Retry-After header. While recalculations are paused for the instance, a request with no active run returns 503 with a Retry-After header. The response payload intentionally does not include the `results` array -- at POST time the workflow has just been queued and no per-metric results exist yet. Clients should poll `GET metrics_recalculation/{id}/` for results as the workflow progresses. */
 export const createExperimentsMetricsRecalculation: API.OperationMethod<
   CreateExperimentsMetricsRecalculationRequest,
   ExperimentMetricsRecalculationJob,

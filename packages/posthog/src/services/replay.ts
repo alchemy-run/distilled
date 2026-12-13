@@ -235,8 +235,23 @@ export interface GetSessionRecordingPlaylistsRecordingRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   short_id: string;
+  /** Number of recordings to return. Defaults to 50. */
+  limit?: number | undefined;
+  /** Number of recordings to skip. Defaults to 0. */
+  offset?: number | undefined;
 }
-export interface GetSessionRecordingPlaylistsRecordingResponse {}
+/** Recordings on this page. */
+export type SessionRecordingListResponseResultsList = Array<SessionRecording>;
+export interface SessionRecordingListResponse {
+  /** Recordings on this page. */
+  results?: SessionRecordingListResponseResultsList | undefined;
+  /** Whether more recordings match the query after this page. */
+  has_next: boolean;
+  /** Version of the listing response format. */
+  version: number;
+  /** Cursor for the next page. Send it back as `after` to load the next page. Absent when the query does not page by cursor or there is no next page. */
+  next_cursor?: string | undefined;
+}
 export type GetSessionRecordingsConsoleLogRequestLevel = "info" | "warn" | "error";
 export interface GetSessionRecordingsConsoleLogRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -278,15 +293,33 @@ export interface SessionRecordingConsoleLogsResponse {
   /** True when the recording started longer ago than the console log retention period. The recording can still exist after its console log entries are deleted. Entries expire one at a time, so a recording close to the retention period can already miss its earliest entries while this is false. */
   logs_expired: boolean;
 }
+export type ListSessionRecordingPlaylistsRequestCollectionType = "custom" | "synthetic";
+export type ListSessionRecordingPlaylistsRequestType = "collection" | "filters";
 export interface ListSessionRecordingPlaylistsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** 'custom' for user-created collections only, 'synthetic' for the built-in ones only. * `custom` - custom * `synthetic` - synthetic */
+  collection_type?: ListSessionRecordingPlaylistsRequestCollectionType | (string & {}) | undefined;
+  /** Only playlists created by this user ID. */
   created_by?: number | undefined;
-  /** Number of results to return per page. */
+  /** Only playlists last modified after this ISO 8601 time or relative offset like '-7d'. */
+  date_from?: string | undefined;
+  /** Only playlists last modified before this ISO 8601 time or relative offset like '-7d'. */
+  date_to?: string | undefined;
+  /** Number of playlists to return. Defaults to 100, also for 0. Values above 500 are capped. */
   limit?: number | undefined;
-  /** The initial index from which to return the results. */
+  /** Number of playlists to skip. Defaults to 0. */
   offset?: number | undefined;
+  /** 'last_modified_at', 'created_at' or 'name', with a '-' prefix for descending. Defaults to '-last_modified_at', which is also used for any other value. */
+  order?: string | undefined;
+  /** Only playlists whose name, generated name or, for built-in collections, description contains this, case-insensitive. */
+  search?: string | undefined;
+  /** Only playlists that contain this recording. */
+  session_recording_id?: string | undefined;
+  /** Only the playlist with this short ID. */
   short_id?: string | undefined;
+  /** Only playlists of this type. * `collection` - Collection * `filters` - Filters */
+  type?: ListSessionRecordingPlaylistsRequestType | (string & {}) | undefined;
 }
 export type PaginatedSessionRecordingPlaylistListOutputResultsList =
   Array<SessionRecordingPlaylistOutput>;
@@ -299,22 +332,36 @@ export interface PaginatedSessionRecordingPlaylistListOutput {
 export interface ListSessionRecordingsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** Action filters, as a list of action filter objects. Send it JSON-encoded. */
+  actions?: string | undefined;
+  /** Console log filters, as a list of log entry property filters. Send it JSON-encoded. */
+  console_log_filters?: string | undefined;
+  /** Only recordings that started at or after this time: an ISO 8601 timestamp or a relative offset like '-7d'. Defaults to '-3d'. */
+  date_from?: string | undefined;
+  /** Only recordings that started at or before this time: an ISO 8601 timestamp or a relative offset. */
+  date_to?: string | undefined;
+  /** Where event filters must match: 'session' (default) matches events anywhere in the session, 'recording' only matches events from one minute before the recording starts until one minute after it ends. */
+  event_match_scope?: string | undefined;
+  /** Event filters, as a list of event filter objects. Send it JSON-encoded. */
+  events?: string | undefined;
+  /** Leave out recordings from the project's internal and test users. */
+  filter_test_accounts?: boolean | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-}
-/** Recordings on this page. */
-export type SessionRecordingListResponseResultsList = Array<SessionRecording>;
-export interface SessionRecordingListResponse {
-  /** Recordings on this page. */
-  results?: SessionRecordingListResponseResultsList | undefined;
-  /** Whether more recordings match the query after this page. */
-  has_next: boolean;
-  /** Version of the listing response format. */
-  version: number;
-  /** Cursor for the next page. Send it back as `after` to load the next page. Absent when the query does not page by cursor or there is no next page. */
-  next_cursor?: string | undefined;
+  /** How the filters combine: 'AND' (default) or 'OR'. */
+  operand?: string | undefined;
+  /** Field to sort by, such as 'start_time' (default), 'duration', 'active_seconds' or 'console_error_count'. */
+  order?: string | undefined;
+  /** 'DESC' (default) or 'ASC'. */
+  order_direction?: string | undefined;
+  /** Only recordings of this person. */
+  person_uuid?: string | undefined;
+  /** Property filters the recordings must match, as a list of property filter objects. Send it JSON-encoded. */
+  properties?: string | undefined;
+  /** Only these session IDs, as a list of strings. Send it JSON-encoded. */
+  session_ids?: string | undefined;
 }
 export interface SessionRecordingPlaylistsDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -336,13 +383,15 @@ export interface SessionRecordingsBulkDeleteCreateRequest {
   project_id: string;
   /** Session IDs of the recordings to delete (max 100 per call). */
   session_recording_ids: SessionRecordingsBulkDeleteCreateRequestSessionRecordingIdsList;
-  /** Earliest start time of the recordings, as an ISO date or a relative offset like '-30d'. Providing this narrows the lookup and speeds up the request; defaults to the project's recording retention period. */
+  /** Earliest start time of the recordings, as an ISO date or a relative offset like '-30d'. Recordings that started before it are not deleted. When omitted, every recording that has not expired can be deleted. */
   date_from?: string | null | undefined;
 }
 /** Session IDs that were found but could not be deleted. These can be retried. */
 export type SessionRecordingBulkDeleteResponseFailedIdsList = Array<string>;
+/** Session IDs that were deleted. Requested IDs in neither this list nor failed_ids were skipped. */
+export type SessionRecordingBulkDeleteResponseDeletedIdsList = Array<string>;
 export interface SessionRecordingBulkDeleteResponse {
-  /** True when no deletion attempt failed. IDs that were not found, or that the caller lacks edit access to, are skipped rather than failed -- compare deleted_count to total_requested to detect skips. */
+  /** True when no deletion attempt failed. IDs that were not found, or that the caller lacks edit access to, are skipped rather than failed, and appear in neither deleted_ids nor failed_ids. */
   success: boolean;
   /** Number of recordings that were deleted. */
   deleted_count: number;
@@ -350,6 +399,8 @@ export interface SessionRecordingBulkDeleteResponse {
   total_requested: number;
   /** Session IDs that were found but could not be deleted. These can be retried. */
   failed_ids: SessionRecordingBulkDeleteResponseFailedIdsList;
+  /** Session IDs that were deleted. Requested IDs in neither this list nor failed_ids were skipped. */
+  deleted_ids: SessionRecordingBulkDeleteResponseDeletedIdsList;
 }
 export interface SessionRecordingsDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -358,16 +409,23 @@ export interface SessionRecordingsDestroyRequest {
   id: string;
 }
 export interface SessionRecordingsDestroyResponse {}
-export interface MinimalPersonInput {
-  /** Key-value map of person properties set via $set and $set_once operations. */
-  properties?: unknown | undefined;
-}
+/** Player state at the time of the update, such as duration and snapshot source, sent with the analytics event. Not stored. */
+export type UpdateSessionRecordingRequestPlayerMetadataMap = { [key: string]: unknown | undefined };
 export interface UpdateSessionRecordingRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** A UUID string identifying this session recording. */
   id: string;
-  person?: MinimalPersonInput | undefined;
+  /** Mark the recording as viewed by the requesting user. */
+  viewed?: boolean | undefined;
+  /** Record that the requesting user analyzed the recording, for product analytics. */
+  analyzed?: boolean | undefined;
+  /** Player state at the time of the update, such as duration and snapshot source, sent with the analytics event. Not stored. */
+  player_metadata?: UpdateSessionRecordingRequestPlayerMetadataMap | undefined;
+}
+export interface SessionRecordingUpdateResponse {
+  /** Always true when the request succeeds. */
+  success: boolean;
 }
 export interface UpdateSessionRecordingPlaylistRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -411,12 +469,21 @@ export interface UpdateSessionRecordingPlaylistsPartialRequest {
   /** How the PostHog app created the playlist, for product analytics. Not stored. * `new` - new * `pin` - pin * `duplicate` - duplicate */
   creation_method?: SessionRecordingPlaylistCreationMethodEnum | (string & {}) | undefined;
 }
+/** Player state at the time of the update, such as duration and snapshot source, sent with the analytics event. Not stored. */
+export type UpdateSessionRecordingsPartialRequestPlayerMetadataMap = {
+  [key: string]: unknown | undefined;
+};
 export interface UpdateSessionRecordingsPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** A UUID string identifying this session recording. */
   id: string;
-  person?: MinimalPersonInput | undefined;
+  /** Mark the recording as viewed by the requesting user. */
+  viewed?: boolean | undefined;
+  /** Record that the requesting user analyzed the recording, for product analytics. */
+  analyzed?: boolean | undefined;
+  /** Player state at the time of the update, such as duration and snapshot source, sent with the analytics event. Not stored. */
+  player_metadata?: UpdateSessionRecordingsPartialRequestPlayerMetadataMap | undefined;
 }
 export type CreateSessionRecordingPlaylistError =
   | BadRequest
@@ -468,7 +535,7 @@ export const getSessionRecording: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(60, __c15, 0) as any as S.Schema<GetSessionRecordingRequest>,
-  output: __S(70, __c17, 2) as any as S.Schema<SessionRecording>,
+  output: __S(66, __c16, 2) as any as S.Schema<SessionRecording>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -495,14 +562,15 @@ export const getSessionRecordingPlaylist: API.OperationMethod<
 }));
 
 export type GetSessionRecordingPlaylistsRecordingError = Forbidden | NotFound | PosthogOpError;
+/** List the recordings in a playlist */
 export const getSessionRecordingPlaylistsRecording: API.OperationMethod<
   GetSessionRecordingPlaylistsRecordingRequest,
-  GetSessionRecordingPlaylistsRecordingResponse,
+  SessionRecordingListResponse,
   GetSessionRecordingPlaylistsRecordingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(76, __c19, 0) as any as S.Schema<GetSessionRecordingPlaylistsRecordingRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<GetSessionRecordingPlaylistsRecordingResponse>,
+  output: __S(81, __c20, 1) as any as S.Schema<SessionRecordingListResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -519,8 +587,8 @@ export const getSessionRecordingsConsoleLog: API.OperationMethod<
   GetSessionRecordingsConsoleLogError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetSessionRecordingsConsoleLogRequest>,
-  output: __S(83, __c20, 3) as any as S.Schema<SessionRecordingConsoleLogsResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<GetSessionRecordingsConsoleLogRequest>,
+  output: __S(87, __c21, 3) as any as S.Schema<SessionRecordingConsoleLogsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -537,8 +605,8 @@ export const listSessionRecordingPlaylists: API.OperationMethod<
   ListSessionRecordingPlaylistsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<ListSessionRecordingPlaylistsRequest>,
-  output: __S(86, __c21, 2) as any as S.Schema<PaginatedSessionRecordingPlaylistListOutput>,
+  input: __S(88, __c22, 0) as any as S.Schema<ListSessionRecordingPlaylistsRequest>,
+  output: __S(90, __c22, 2) as any as S.Schema<PaginatedSessionRecordingPlaylistListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -555,7 +623,7 @@ export const listSessionRecordings: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListSessionRecordingsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<SessionRecordingListResponse>,
+  output: __S(81, __c20, 1) as any as S.Schema<SessionRecordingListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -635,14 +703,15 @@ export const sessionRecordingsDestroy: API.OperationMethod<
 }));
 
 export type UpdateSessionRecordingError = BadRequest | Forbidden | NotFound | PosthogOpError;
+/** Mark a session recording as viewed or analyzed */
 export const updateSessionRecording: API.OperationMethod<
   UpdateSessionRecordingRequest,
-  SessionRecording,
+  SessionRecordingUpdateResponse,
   UpdateSessionRecordingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<UpdateSessionRecordingRequest>,
-  output: __S(70, __c17, 2) as any as S.Schema<SessionRecording>,
+  output: __S(24, __c6, 0) as any as S.Schema<SessionRecordingUpdateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -698,14 +767,15 @@ export type UpdateSessionRecordingsPartialError =
   | Forbidden
   | NotFound
   | PosthogOpError;
+/** Mark a session recording as viewed or analyzed */
 export const updateSessionRecordingsPartial: API.OperationMethod<
   UpdateSessionRecordingsPartialRequest,
-  SessionRecording,
+  SessionRecordingUpdateResponse,
   UpdateSessionRecordingsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<UpdateSessionRecordingsPartialRequest>,
-  output: __S(70, __c17, 2) as any as S.Schema<SessionRecording>,
+  output: __S(24, __c6, 0) as any as S.Schema<SessionRecordingUpdateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -721,8 +791,21 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          actions: S.optional(S.String.pipe(T.Query())),
+          console_log_filters: S.optional(S.String.pipe(T.Query())),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          event_match_scope: S.optional(S.String.pipe(T.Query())),
+          events: S.optional(S.String.pipe(T.Query())),
+          filter_test_accounts: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          operand: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          order_direction: S.optional(S.String.pipe(T.Query())),
+          person_uuid: S.optional(S.String.pipe(T.Query())),
+          properties: S.optional(S.String.pipe(T.Query())),
+          session_ids: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -731,17 +814,6 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListSessionRecordingsRequest" });
-    case 1:
-      return S.Array(__S(70, __c17, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          results: S.optional(__S(1, __c0, 1)),
-          has_next: S.Boolean,
-          version: S.Number,
-          next_cursor: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SessionRecordingListResponse" });
   }
 }
 function __c1(j: number): any {
@@ -785,7 +857,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          session_recording_ids: __S(64, __c16, 0),
+          session_recording_ids: __S(68, __c17, 0),
           date_from: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -801,7 +873,8 @@ function __c3(j: number): any {
           success: S.Boolean,
           deleted_count: S.Number,
           total_requested: S.Number,
-          failed_ids: __S(64, __c16, 0),
+          failed_ids: __S(68, __c17, 0),
+          deleted_ids: __S(68, __c17, 0),
         }),
       ).annotate({ identifier: "SessionRecordingBulkDeleteResponse" });
   }
@@ -830,7 +903,9 @@ function __c5(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          person: S.optional(__S(24, __c6, 0)),
+          viewed: S.optional(S.Boolean),
+          analyzed: S.optional(S.Boolean),
+          player_metadata: S.optional(__S(44, __c11, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -846,9 +921,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(S.Unknown),
+          success: S.Boolean,
         }),
-      ).annotate({ identifier: "MinimalPersonInput" });
+      ).annotate({ identifier: "SessionRecordingUpdateResponse" });
   }
 }
 function __c7(j: number): any {
@@ -910,7 +985,9 @@ function __c9(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          person: S.optional(__S(24, __c6, 0)),
+          viewed: S.optional(S.Boolean),
+          analyzed: S.optional(S.Boolean),
+          player_metadata: S.optional(__S(44, __c11, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1050,17 +1127,11 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.String),
-          distinct_ids: S.optional(__S(64, __c16, 0)),
+          distinct_ids: S.optional(__S(68, __c17, 0)),
           properties: S.optional(S.Unknown),
           created_at: S.optional(S.String),
           uuid: S.optional(S.String),
@@ -1075,7 +1146,7 @@ function __c17(j: number): any {
           id: S.optional(S.String),
           distinct_id: S.optional(S.NullOr(S.String)),
           viewed: S.optional(S.Boolean),
-          viewers: S.optional(__S(64, __c16, 0)),
+          viewers: S.optional(__S(68, __c17, 0)),
           recording_duration: S.optional(S.Number),
           active_seconds: S.optional(S.NullOr(S.Number)),
           inactive_seconds: S.optional(S.NullOr(S.Number)),
@@ -1088,7 +1159,7 @@ function __c17(j: number): any {
           console_warn_count: S.optional(S.NullOr(S.Number)),
           console_error_count: S.optional(S.NullOr(S.Number)),
           start_url: S.optional(S.NullOr(S.String)),
-          person: S.optional(__S(68, __c17, 0)),
+          person: S.optional(__S(64, __c16, 0)),
           retention_period_days: S.optional(S.NullOr(S.Number)),
           expiry_time: S.optional(S.NullOr(S.String)),
           recording_ttl: S.optional(S.NullOr(S.Number)),
@@ -1096,12 +1167,18 @@ function __c17(j: number): any {
           snapshot_library: S.optional(S.NullOr(S.String)),
           ongoing: S.optional(S.Boolean),
           activity_score: S.optional(S.NullOr(S.Number)),
-          external_references: S.optional(__S(69, __c17, 1)),
+          external_references: S.optional(__S(65, __c16, 1)),
           matches_filters: S.optional(S.Boolean),
           total_size: S.optional(S.NullOr(S.Number)),
           event_count: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SessionRecording" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c18(j: number): any {
@@ -1128,6 +1205,8 @@ function __c19(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           short_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1139,6 +1218,21 @@ function __c19(j: number): any {
   }
 }
 function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(66, __c16, 2));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          results: S.optional(__S(80, __c20, 0)),
+          has_next: S.Boolean,
+          version: S.Number,
+          next_cursor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SessionRecordingListResponse" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1168,11 +1262,11 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "SessionRecordingConsoleLogEntry" });
     case 2:
-      return S.Array(__S(81, __c20, 1));
+      return S.Array(__S(85, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(82, __c20, 2),
+          results: __S(86, __c21, 2),
           has_more: S.Boolean,
           console_log_capture_enabled: S.Boolean,
           logs_expired: S.Boolean,
@@ -1180,16 +1274,23 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SessionRecordingConsoleLogsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          collection_type: S.optional(S.String.pipe(T.Query())),
           created_by: S.optional(S.Number.pipe(T.Query())),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          session_recording_id: S.optional(S.String.pipe(T.Query())),
           short_id: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1206,7 +1307,7 @@ function __c21(j: number): any {
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(85, __c21, 1)),
+          results: S.optional(__S(89, __c22, 1)),
         }),
       ).annotate({ identifier: "PaginatedSessionRecordingPlaylistListOutput" });
   }

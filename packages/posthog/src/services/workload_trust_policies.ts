@@ -24,6 +24,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+export type WorkloadProviderKeyEnum = "github_actions" | "gitlab" | "depot_ci" | "custom_oidc";
 /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
 export type CreateWorkloadTrustPolicyRequestConditionsMap = { [key: string]: string | undefined };
 /** The scopes every token minted under this policy carries. Scopes that manage credentials or access are refused. */
@@ -33,10 +35,12 @@ export interface CreateWorkloadTrustPolicyRequest {
   project_id: string;
   /** A name that says what the policy is for. */
   name: string;
-  /** The OIDC issuer of the workload provider, from the list of supported providers. */
+  /** The OIDC issuer: a supported provider's issuer, or for a custom_oidc policy the HTTPS URL of your own issuer, which must serve an OpenID Connect discovery document. */
   issuer: string;
-  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. */
-  subject_name: string;
+  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  provider?: WorkloadProviderKeyEnum | (string & {}) | undefined;
+  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required except for custom_oidc, where PostHog copies the subject. */
+  subject_name?: string | undefined;
   /** The workload's immutable ID, from the provider's subject claim, for example a repository ID. Matched exactly together with the name, so a deleted and re-created workload with the same name does not match. */
   subject: string;
   /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
@@ -45,11 +49,11 @@ export interface CreateWorkloadTrustPolicyRequest {
   scopes: CreateWorkloadTrustPolicyRequestScopesList;
   /** Whether the policy can mint tokens. Disabling it cuts off its tokens. */
   enabled?: boolean | undefined;
+  /** The ID of the service account tokens from this policy act as. */
+  service_account_id: string;
 }
-/** * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI */
-export type WorkloadProviderKeyEnum = "github_actions" | "gitlab" | "depot_ci";
 /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
-export type WorkloadTrustPolicyConditionsMap = { [key: string]: string | undefined };
+export type WorkloadTrustPolicyOutputConditionsMap = { [key: string]: string | undefined };
 /** The label of each condition claim the provider allows, keyed by claim name. */
 export type WorkloadClaimLabelsConditionsMap = { [key: string]: string | undefined };
 export interface WorkloadClaimLabels {
@@ -61,7 +65,15 @@ export interface WorkloadClaimLabels {
   conditions: WorkloadClaimLabelsConditionsMap;
 }
 /** The scopes every token minted under this policy carries. Scopes that manage credentials or access are refused. */
-export type WorkloadTrustPolicyScopesList = Array<string>;
+export type WorkloadTrustPolicyOutputScopesList = Array<string>;
+export interface WorkloadServiceAccount {
+  /** The service account's ID. */
+  id: string;
+  /** The service account's display name. */
+  name: string;
+  /** Whether the account is enabled. A disabled account's policy mints no tokens. */
+  is_active: boolean;
+}
 /** * `human` - Human * `service_account` - Service account */
 export type UserTypeEnum = "human" | "service_account";
 export type UserBasicHedgehogConfigMap = { [key: string]: unknown | undefined };
@@ -91,26 +103,28 @@ export interface UserBasic {
   hedgehog_config: UserBasicHedgehogConfigMap | null;
   role_at_organization?: UserBasicRoleAtOrganization | null | undefined;
 }
-export interface WorkloadTrustPolicy {
+export interface WorkloadTrustPolicyOutput {
   id: string;
   /** A name that says what the policy is for. */
   name: string;
-  /** The OIDC issuer of the workload provider, from the list of supported providers. */
+  /** The OIDC issuer: a supported provider's issuer, or for a custom_oidc policy the HTTPS URL of your own issuer, which must serve an OpenID Connect discovery document. */
   issuer: string;
-  /** The key of the workload provider the issuer belongs to. PostHog sets it from the issuer. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI */
-  provider: WorkloadProviderKeyEnum;
-  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. */
-  subject_name: string;
+  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  provider?: WorkloadProviderKeyEnum | undefined;
+  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required except for custom_oidc, where PostHog copies the subject. */
+  subject_name?: string | undefined;
   /** The workload's immutable ID, from the provider's subject claim, for example a repository ID. Matched exactly together with the name, so a deleted and re-created workload with the same name does not match. */
   subject: string;
   /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
-  conditions?: WorkloadTrustPolicyConditionsMap | undefined;
+  conditions?: WorkloadTrustPolicyOutputConditionsMap | undefined;
   /** How the provider names the subject, the subject name and each condition claim, for display. */
   claim_labels: WorkloadClaimLabels;
   /** The scopes every token minted under this policy carries. Scopes that manage credentials or access are refused. */
-  scopes: WorkloadTrustPolicyScopesList;
+  scopes: WorkloadTrustPolicyOutputScopesList;
   /** Whether the policy can mint tokens. Disabling it cuts off its tokens. */
   enabled?: boolean | undefined;
+  /** The service account tokens from this policy act as. */
+  service_account: WorkloadServiceAccount;
   created_by: UserBasic | null;
   created_at: string;
   updated_at: string;
@@ -176,7 +190,7 @@ export type WorkloadProviderDefaultPresetsList = Array<string>;
 /** Condition values a policy must have for resolve_subject to find its subject. Empty when any policy works. */
 export type WorkloadProviderSubjectLookupConditionsMap = { [key: string]: string | undefined };
 export interface WorkloadProvider {
-  /** Stable identifier of the provider. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI */
+  /** Stable identifier of the provider. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
   key: WorkloadProviderKeyEnum;
   /** Display name of the provider. */
   name: string;
@@ -208,6 +222,10 @@ export interface WorkloadProvider {
   subject_lookup_conditions: WorkloadProviderSubjectLookupConditionsMap;
   /** The CI config a job needs to get a token for PostHog, empty when the provider has none. */
   setup_snippet: string;
+  /** Whether a policy can require any claim of the token by name, instead of only condition_claims. */
+  free_condition_claims: boolean;
+  /** The longest a token may live from iat to exp, or null when the provider sets no limit. */
+  max_token_lifetime_seconds: number | null;
 }
 /** Providers a policy can trust. */
 export type WorkloadProvidersResponseSupportedList = Array<WorkloadProvider>;
@@ -226,6 +244,8 @@ export type WorkloadProvidersResponseRiskyScopesMap = { [key: string]: string | 
 export interface WorkloadProvidersResponse {
   /** Providers a policy can trust. */
   supported: WorkloadProvidersResponseSupportedList;
+  /** How a policy that trusts your own OIDC issuer works: its subject claim and its conditions. The issuer is empty, because each such policy names its own. Needs a plan that includes custom OIDC issuers. */
+  custom_issuer: WorkloadProvider;
   /** Where a job's host and project come from: posthog.json first, or HOG_HOST and HOG_PROJECT_ID. */
   job_settings: WorkloadJobSettings;
   /** Every scope a policy's ceiling may hold. */
@@ -247,12 +267,12 @@ export interface ListWorkloadTrustPoliciesRequest {
   /** The initial index from which to return the results. */
   offset?: number | undefined;
 }
-export type PaginatedWorkloadTrustPolicyListResultsList = Array<WorkloadTrustPolicy>;
-export interface PaginatedWorkloadTrustPolicyList {
+export type PaginatedWorkloadTrustPolicyListOutputResultsList = Array<WorkloadTrustPolicyOutput>;
+export interface PaginatedWorkloadTrustPolicyListOutput {
   count: number;
   next?: string | null | undefined;
   previous?: string | null | undefined;
-  results: PaginatedWorkloadTrustPolicyListResultsList;
+  results: PaginatedWorkloadTrustPolicyListOutputResultsList;
 }
 /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
 export type UpdateWorkloadTrustPoliciesPartialRequestConditionsMap = {
@@ -267,9 +287,11 @@ export interface UpdateWorkloadTrustPoliciesPartialRequest {
   id: string;
   /** A name that says what the policy is for. */
   name?: string | undefined;
-  /** The OIDC issuer of the workload provider, from the list of supported providers. */
+  /** The OIDC issuer: a supported provider's issuer, or for a custom_oidc policy the HTTPS URL of your own issuer, which must serve an OpenID Connect discovery document. */
   issuer?: string | undefined;
-  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. */
+  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  provider?: WorkloadProviderKeyEnum | (string & {}) | undefined;
+  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required except for custom_oidc, where PostHog copies the subject. */
   subject_name?: string | undefined;
   /** The workload's immutable ID, from the provider's subject claim, for example a repository ID. Matched exactly together with the name, so a deleted and re-created workload with the same name does not match. */
   subject?: string | undefined;
@@ -279,6 +301,8 @@ export interface UpdateWorkloadTrustPoliciesPartialRequest {
   scopes?: UpdateWorkloadTrustPoliciesPartialRequestScopesList | undefined;
   /** Whether the policy can mint tokens. Disabling it cuts off its tokens. */
   enabled?: boolean | undefined;
+  /** The ID of the service account tokens from this policy act as. */
+  service_account_id?: string | undefined;
 }
 /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
 export type UpdateWorkloadTrustPolicyRequestConditionsMap = { [key: string]: string | undefined };
@@ -291,10 +315,12 @@ export interface UpdateWorkloadTrustPolicyRequest {
   id: string;
   /** A name that says what the policy is for. */
   name: string;
-  /** The OIDC issuer of the workload provider, from the list of supported providers. */
+  /** The OIDC issuer: a supported provider's issuer, or for a custom_oidc policy the HTTPS URL of your own issuer, which must serve an OpenID Connect discovery document. */
   issuer: string;
-  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. */
-  subject_name: string;
+  /** The workload provider. Set custom_oidc to trust your own OIDC issuer. Otherwise PostHog sets it from the issuer. It can't change once the policy exists. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+  provider?: WorkloadProviderKeyEnum | (string & {}) | undefined;
+  /** The workload's human-readable name, from the provider's subject name claim, for example a repository's full name. Matched exactly. Required except for custom_oidc, where PostHog copies the subject. */
+  subject_name?: string | undefined;
   /** The workload's immutable ID, from the provider's subject claim, for example a repository ID. Matched exactly together with the name, so a deleted and re-created workload with the same name does not match. */
   subject: string;
   /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
@@ -303,6 +329,8 @@ export interface UpdateWorkloadTrustPolicyRequest {
   scopes: UpdateWorkloadTrustPolicyRequestScopesList;
   /** Whether the policy can mint tokens. Disabling it cuts off its tokens. */
   enabled?: boolean | undefined;
+  /** The ID of the service account tokens from this policy act as. */
+  service_account_id: string;
 }
 export interface WorkloadTrustPoliciesDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -314,12 +342,12 @@ export interface WorkloadTrustPoliciesDestroyResponse {}
 export type CreateWorkloadTrustPolicyError = PosthogOpError;
 export const createWorkloadTrustPolicy: API.OperationMethod<
   CreateWorkloadTrustPolicyRequest,
-  WorkloadTrustPolicy,
+  WorkloadTrustPolicyOutput,
   CreateWorkloadTrustPolicyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateWorkloadTrustPolicyRequest>,
-  output: __S(35, __c2, 3) as any as S.Schema<WorkloadTrustPolicy>,
+  output: __S(36, __c2, 4) as any as S.Schema<WorkloadTrustPolicyOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -348,12 +376,12 @@ export const getWorkloadTrustPoliciesProvider: API.OperationMethod<
 export type GetWorkloadTrustPolicyError = PosthogOpError;
 export const getWorkloadTrustPolicy: API.OperationMethod<
   GetWorkloadTrustPolicyRequest,
-  WorkloadTrustPolicy,
+  WorkloadTrustPolicyOutput,
   GetWorkloadTrustPolicyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetWorkloadTrustPolicyRequest>,
-  output: __S(35, __c2, 3) as any as S.Schema<WorkloadTrustPolicy>,
+  output: __S(36, __c2, 4) as any as S.Schema<WorkloadTrustPolicyOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -365,12 +393,12 @@ export const getWorkloadTrustPolicy: API.OperationMethod<
 export type ListWorkloadTrustPoliciesError = PosthogOpError;
 export const listWorkloadTrustPolicies: API.OperationMethod<
   ListWorkloadTrustPoliciesRequest,
-  PaginatedWorkloadTrustPolicyList,
+  PaginatedWorkloadTrustPolicyListOutput,
   ListWorkloadTrustPoliciesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<ListWorkloadTrustPoliciesRequest>,
-  output: __S(82, __c5, 2) as any as S.Schema<PaginatedWorkloadTrustPolicyList>,
+  output: __S(82, __c5, 2) as any as S.Schema<PaginatedWorkloadTrustPolicyListOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -382,12 +410,12 @@ export const listWorkloadTrustPolicies: API.OperationMethod<
 export type UpdateWorkloadTrustPoliciesPartialError = PosthogOpError;
 export const updateWorkloadTrustPoliciesPartial: API.OperationMethod<
   UpdateWorkloadTrustPoliciesPartialRequest,
-  WorkloadTrustPolicy,
+  WorkloadTrustPolicyOutput,
   UpdateWorkloadTrustPoliciesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<UpdateWorkloadTrustPoliciesPartialRequest>,
-  output: __S(35, __c2, 3) as any as S.Schema<WorkloadTrustPolicy>,
+  output: __S(36, __c2, 4) as any as S.Schema<WorkloadTrustPolicyOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -399,12 +427,12 @@ export const updateWorkloadTrustPoliciesPartial: API.OperationMethod<
 export type UpdateWorkloadTrustPolicyError = PosthogOpError;
 export const updateWorkloadTrustPolicy: API.OperationMethod<
   UpdateWorkloadTrustPolicyRequest,
-  WorkloadTrustPolicy,
+  WorkloadTrustPolicyOutput,
   UpdateWorkloadTrustPolicyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<UpdateWorkloadTrustPolicyRequest>,
-  output: __S(35, __c2, 3) as any as S.Schema<WorkloadTrustPolicy>,
+  output: __S(36, __c2, 4) as any as S.Schema<WorkloadTrustPolicyOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -439,11 +467,13 @@ function __c0(j: number): any {
           project_id: S.String.pipe(T.Label()),
           name: S.String,
           issuer: S.String,
-          subject_name: S.String,
+          provider: S.optional(S.String),
+          subject_name: S.optional(S.String),
           subject: S.String,
           conditions: S.optional(__S(16, __c1, 0)),
           scopes: __S(17, __c1, 1),
           enabled: S.optional(S.Boolean),
+          service_account_id: S.String,
         }).pipe(
           T.Http({
             method: "POST",
@@ -473,8 +503,16 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "WorkloadClaimLabels" });
     case 1:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          is_active: S.Boolean,
+        }),
+      ).annotate({ identifier: "WorkloadServiceAccount" });
     case 2:
+      return S.Record(S.String, S.Unknown);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
@@ -485,28 +523,29 @@ function __c2(j: number): any {
           last_name: S.optional(S.String),
           email: S.String,
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.NullOr(__S(33, __c2, 1)),
+          hedgehog_config: S.NullOr(__S(34, __c2, 2)),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
           issuer: S.String,
-          provider: S.String,
-          subject_name: S.String,
+          provider: S.optional(S.String),
+          subject_name: S.optional(S.String),
           subject: S.String,
           conditions: S.optional(__S(16, __c1, 0)),
           claim_labels: __S(32, __c2, 0),
           scopes: __S(17, __c1, 1),
           enabled: S.optional(S.Boolean),
-          created_by: S.NullOr(__S(34, __c2, 2)),
+          service_account: __S(33, __c2, 1),
+          created_by: S.NullOr(__S(35, __c2, 3)),
           created_at: S.String,
           updated_at: S.String,
         }),
-      ).annotate({ identifier: "WorkloadTrustPolicy" });
+      ).annotate({ identifier: "WorkloadTrustPolicyOutput" });
   }
 }
 function __c3(j: number): any {
@@ -577,6 +616,8 @@ function __c3(j: number): any {
           can_resolve_subject: S.Boolean,
           subject_lookup_conditions: __S(16, __c1, 0),
           setup_snippet: S.String,
+          free_condition_claims: S.Boolean,
+          max_token_lifetime_seconds: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "WorkloadProvider" });
     case 8:
@@ -593,6 +634,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           supported: __S(56, __c3, 8),
+          custom_issuer: __S(55, __c3, 7),
           job_settings: __S(57, __c3, 9),
           grantable_scopes: __S(17, __c1, 1),
           risky_scopes: __S(16, __c1, 0),
@@ -634,7 +676,7 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "ListWorkloadTrustPoliciesRequest" });
     case 1:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(36, __c2, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -643,7 +685,7 @@ function __c5(j: number): any {
           previous: S.optional(S.NullOr(S.String)),
           results: __S(81, __c5, 1),
         }),
-      ).annotate({ identifier: "PaginatedWorkloadTrustPolicyList" });
+      ).annotate({ identifier: "PaginatedWorkloadTrustPolicyListOutput" });
   }
 }
 function __c6(j: number): any {
@@ -655,11 +697,13 @@ function __c6(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           issuer: S.optional(S.String),
+          provider: S.optional(S.String),
           subject_name: S.optional(S.String),
           subject: S.optional(S.String),
           conditions: S.optional(__S(16, __c1, 0)),
           scopes: S.optional(__S(17, __c1, 1)),
           enabled: S.optional(S.Boolean),
+          service_account_id: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -679,11 +723,13 @@ function __c7(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.String,
           issuer: S.String,
-          subject_name: S.String,
+          provider: S.optional(S.String),
+          subject_name: S.optional(S.String),
           subject: S.String,
           conditions: S.optional(__S(16, __c1, 0)),
           scopes: __S(17, __c1, 1),
           enabled: S.optional(S.Boolean),
+          service_account_id: S.String,
         }).pipe(
           T.Http({
             method: "PUT",

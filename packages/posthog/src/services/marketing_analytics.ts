@@ -1873,8 +1873,12 @@ export interface HogQLQueryModifiers {
     | null
     | undefined;
   formatCsvAllowDoubleQuotes?: boolean | null | undefined;
+  /** On a query that filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), set `ignore_data_skipping_indices` to the minmax indexes of the materialized event columns that the query never reads. ClickHouse otherwise builds a condition from the whole filter for each of them. The rows returned do not change. */
+  ignoreUnreadColumnSkipIndexes?: boolean | null | undefined;
   inCohortVia?: InCohortVia | (string & {}) | null | undefined;
   inlineCohortCalculation?: InlineCohortCalculation | (string & {}) | null | undefined;
+  /** Print the other filters of an events read as an explicit `PREWHERE` when its WHERE filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), so ClickHouse evaluates the classification after them and does not prepare it again for every part it reads. The rows returned do not change. A read that keeps only bots reads the columns it selects for every row the other filters keep. */
+  keepBotClassificationOutOfPrewhere?: boolean | null | undefined;
   materializationMode?: MaterializationMode | (string & {}) | null | undefined;
   /** Reuse eligible bounded event aggregates within one query execution. When unset, the server may enable it via the cloud feature flag. */
   materializeRepeatedCTEs?: boolean | null | undefined;
@@ -3338,8 +3342,10 @@ function __c5(j: number): any {
           debug: S.optional(S.NullOr(S.Boolean)),
           forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(576, __c18, 0))),
           formatCsvAllowDoubleQuotes: S.optional(S.NullOr(S.Boolean)),
+          ignoreUnreadColumnSkipIndexes: S.optional(S.NullOr(S.Boolean)),
           inCohortVia: S.optional(S.NullOr(S.String)),
           inlineCohortCalculation: S.optional(S.NullOr(S.String)),
+          keepBotClassificationOutOfPrewhere: S.optional(S.NullOr(S.Boolean)),
           materializationMode: S.optional(S.NullOr(S.String)),
           materializeRepeatedCTEs: S.optional(S.NullOr(S.Boolean)),
           materializedColumnsOptimizationMode: S.optional(S.NullOr(S.String)),

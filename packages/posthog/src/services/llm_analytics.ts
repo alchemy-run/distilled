@@ -69,6 +69,7 @@ export interface CreateLlmAnalyticsClusteringJobRequest {
   analysis_level?: ClusteringAnalysisLevelEnum | (string & {}) | undefined;
   /** PostHog property filters that scope this clustering job. Empty array means no filters. */
   event_filters?: CreateLlmAnalyticsClusteringJobRequestEventFiltersList | undefined;
+  focus?: string | undefined;
   enabled?: boolean | undefined;
 }
 export type ClusteringJobEventFiltersItemMap = { [key: string]: unknown | undefined };
@@ -80,6 +81,7 @@ export interface ClusteringJob {
   analysis_level?: ClusteringAnalysisLevelEnum | undefined;
   /** PostHog property filters that scope this clustering job. Empty array means no filters. */
   event_filters?: ClusteringJobEventFiltersList | undefined;
+  focus?: string | undefined;
   enabled?: boolean | undefined;
   created_at?: string | undefined;
   updated_at?: string | undefined;
@@ -606,7 +608,7 @@ export interface TraceReviewScoreWrite {
   /** Boolean value selected for this score. */
   boolean_value?: boolean | null | undefined;
 }
-/** Full desired score set for this review. Omit scorers you want to leave blank. */
+/** Full desired score set for this review. Omit scorers you want to leave blank. Scores of scorers you can't view stay as they are and can't be included. */
 export type CreateLlmAnalyticsTraceReviewRequestScoresList = Array<TraceReviewScoreWrite>;
 export interface CreateLlmAnalyticsTraceReviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -615,7 +617,7 @@ export interface CreateLlmAnalyticsTraceReviewRequest {
   trace_id?: string | undefined;
   /** Optional comment or reasoning for the review. */
   comment?: string | null | undefined;
-  /** Full desired score set for this review. Omit scorers you want to leave blank. */
+  /** Full desired score set for this review. Omit scorers you want to leave blank. Scores of scorers you can't view stay as they are and can't be included. */
   scores?: CreateLlmAnalyticsTraceReviewRequestScoresList | undefined;
   /** Optional review queue ID for queue-context saves. When provided, the matching pending queue item is cleared after the review is saved. If omitted, any pending queue item for the same trace is cleared. */
   queue_id?: string | null | undefined;
@@ -645,7 +647,7 @@ export interface TraceReviewScore {
   created_at?: string | undefined;
   updated_at?: string | null | undefined;
 }
-/** Saved scorer values for this review. */
+/** Saved scorer values for this review. Scores of scorers you can't view are left out. */
 export type TraceReviewScoresList = Array<TraceReviewScore>;
 export interface TraceReview {
   id?: string | undefined;
@@ -662,7 +664,7 @@ export interface TraceReview {
   reviewed_by?: UserBasic | null | undefined;
   /** Public ID of the project key that last saved this review. */
   reviewed_by_project_key_id: string | null;
-  /** Saved scorer values for this review. */
+  /** Saved scorer values for this review. Scores of scorers you can't view are left out. */
   scores?: TraceReviewScoresList | undefined;
   team?: number | undefined;
 }
@@ -1360,6 +1362,7 @@ export interface UpdateLlmAnalyticsClusteringJobRequest {
   analysis_level?: ClusteringAnalysisLevelEnum | (string & {}) | undefined;
   /** PostHog property filters that scope this clustering job. Empty array means no filters. */
   event_filters?: UpdateLlmAnalyticsClusteringJobRequestEventFiltersList | undefined;
+  focus?: string | undefined;
   enabled?: boolean | undefined;
 }
 export type UpdateLlmAnalyticsClusteringJobsPartialRequestEventFiltersItemMap = {
@@ -1377,6 +1380,7 @@ export interface UpdateLlmAnalyticsClusteringJobsPartialRequest {
   analysis_level?: ClusteringAnalysisLevelEnum | (string & {}) | undefined;
   /** PostHog property filters that scope this clustering job. Empty array means no filters. */
   event_filters?: UpdateLlmAnalyticsClusteringJobsPartialRequestEventFiltersList | undefined;
+  focus?: string | undefined;
   enabled?: boolean | undefined;
 }
 export interface UpdateLlmAnalyticsEvaluationReportRequest {
@@ -1552,7 +1556,7 @@ export interface UpdateLlmAnalyticsScoreDefinitionsPartialRequest {
   /** Whether the scorer is archived. */
   archived?: boolean | undefined;
 }
-/** Full desired score set for this review. Omit scorers you want to leave blank. */
+/** Full desired score set for this review. Omit scorers you want to leave blank. Scores of scorers you can't view stay as they are and can't be included. */
 export type UpdateLlmAnalyticsTraceReviewsPartialRequestScoresList = Array<TraceReviewScoreWrite>;
 export interface UpdateLlmAnalyticsTraceReviewsPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1563,7 +1567,7 @@ export interface UpdateLlmAnalyticsTraceReviewsPartialRequest {
   trace_id?: string | undefined;
   /** Optional comment or reasoning for the review. */
   comment?: string | null | undefined;
-  /** Full desired score set for this review. Omit scorers you want to leave blank. */
+  /** Full desired score set for this review. Omit scorers you want to leave blank. Scores of scorers you can't view stay as they are and can't be included. */
   scores?: UpdateLlmAnalyticsTraceReviewsPartialRequestScoresList | undefined;
   /** Optional review queue ID for queue-context saves. When provided, the matching pending queue item is cleared after the review is saved. If omitted, any pending queue item for the same trace is cleared. */
   queue_id?: string | null | undefined;
@@ -3067,6 +3071,7 @@ function __c21(j: number): any {
           name: S.optional(S.String),
           analysis_level: S.optional(S.String),
           event_filters: S.optional(__S(16, __c1, 0)),
+          focus: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -3087,6 +3092,7 @@ function __c22(j: number): any {
           name: S.optional(S.String),
           analysis_level: S.optional(S.String),
           event_filters: S.optional(__S(16, __c1, 0)),
+          focus: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
@@ -4056,6 +4062,7 @@ function __c59(j: number): any {
           name: S.optional(S.String),
           analysis_level: S.optional(S.String),
           event_filters: S.optional(__S(16, __c1, 0)),
+          focus: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -4132,6 +4139,7 @@ function __c62(j: number): any {
           name: S.optional(S.String),
           analysis_level: S.optional(S.String),
           event_filters: S.optional(__S(16, __c1, 0)),
+          focus: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({

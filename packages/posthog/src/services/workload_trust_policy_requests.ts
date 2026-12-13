@@ -58,8 +58,8 @@ export interface CreateWorkloadTrustPolicyRequestRequest {
   /** The scopes the policy's tokens would carry. */
   scopes: CreateWorkloadTrustPolicyRequestRequestScopesList;
 }
-/** * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI */
-export type WorkloadProviderKeyEnum = "github_actions" | "gitlab" | "depot_ci";
+/** * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
+export type WorkloadProviderKeyEnum = "github_actions" | "gitlab" | "depot_ci" | "custom_oidc";
 /** Claims the token must carry, as claim name to exact value, for example a branch or an environment. Only the provider's condition claims are allowed. An empty value removes the condition. */
 export type WorkloadTrustPolicyRequestConditionsMap = { [key: string]: string | undefined };
 /** The label of each condition claim the provider allows, keyed by claim name. */
@@ -114,7 +114,7 @@ export interface WorkloadTrustPolicyRequest {
   name: string;
   /** The OIDC issuer of the workload provider, from the list of supported providers. */
   issuer: string;
-  /** The key of the workload provider the issuer belongs to. PostHog sets it from the issuer. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI */
+  /** The key of the workload provider the issuer belongs to. PostHog sets it from the issuer. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
   provider: WorkloadProviderKeyEnum;
   /** The display name of the workload provider, or null. */
   provider_name: string | null;
@@ -220,7 +220,7 @@ export type WorkloadProviderDefaultPresetsList = Array<string>;
 /** Condition values a policy must have for resolve_subject to find its subject. Empty when any policy works. */
 export type WorkloadProviderSubjectLookupConditionsMap = { [key: string]: string | undefined };
 export interface WorkloadProvider {
-  /** Stable identifier of the provider. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI */
+  /** Stable identifier of the provider. * `github_actions` - GitHub Actions * `gitlab` - GitLab * `depot_ci` - Depot CI * `custom_oidc` - Custom OIDC issuer */
   key: WorkloadProviderKeyEnum;
   /** Display name of the provider. */
   name: string;
@@ -252,6 +252,10 @@ export interface WorkloadProvider {
   subject_lookup_conditions: WorkloadProviderSubjectLookupConditionsMap;
   /** The CI config a job needs to get a token for PostHog, empty when the provider has none. */
   setup_snippet: string;
+  /** Whether a policy can require any claim of the token by name, instead of only condition_claims. */
+  free_condition_claims: boolean;
+  /** The longest a token may live from iat to exp, or null when the provider sets no limit. */
+  max_token_lifetime_seconds: number | null;
 }
 /** Providers a policy can trust. */
 export type WorkloadProvidersResponseSupportedList = Array<WorkloadProvider>;
@@ -270,6 +274,8 @@ export type WorkloadProvidersResponseRiskyScopesMap = { [key: string]: string | 
 export interface WorkloadProvidersResponse {
   /** Providers a policy can trust. */
   supported: WorkloadProvidersResponseSupportedList;
+  /** How a policy that trusts your own OIDC issuer works: its subject claim and its conditions. The issuer is empty, because each such policy names its own. Needs a plan that includes custom OIDC issuers. */
+  custom_issuer: WorkloadProvider;
   /** Where a job's host and project come from: posthog.json first, or HOG_HOST and HOG_PROJECT_ID. */
   job_settings: WorkloadJobSettings;
   /** Every scope a policy's ceiling may hold. */
@@ -621,6 +627,8 @@ function __c5(j: number): any {
           can_resolve_subject: S.Boolean,
           subject_lookup_conditions: __S(32, __c2, 0),
           setup_snippet: S.String,
+          free_condition_claims: S.Boolean,
+          max_token_lifetime_seconds: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "WorkloadProvider" });
     case 8:
@@ -637,6 +645,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           supported: __S(88, __c5, 8),
+          custom_issuer: __S(87, __c5, 7),
           job_settings: __S(89, __c5, 9),
           grantable_scopes: __S(16, __c1, 0),
           risky_scopes: __S(32, __c2, 0),
