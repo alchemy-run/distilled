@@ -15648,7 +15648,48 @@ export interface PostDeployActionRequest {
   /** The ID of an action. */
   id: string;
 }
-export interface PostDeployActionResponse {}
+/** The list of third party npm modules, and their versions, that this specific version depends on. */
+export type DeployActionResponseContentDependenciesList = Array<ActionVersionDependency>;
+/** The list of secrets that are included in an action or a version of an action. */
+export type DeployActionResponseContentSecretsList = Array<ActionSecretResponse>;
+/** Any errors that occurred while the version was being built. */
+export type DeployActionResponseContentErrorsList = Array<ActionError>;
+/** The list of triggers that this version supports. At this time, a version can only target a single trigger at a time. */
+export type DeployActionResponseContentSupportedTriggersList = Array<ActionTrigger>;
+/** The list of action modules and their versions used by this action version. */
+export type DeployActionResponseContentModulesList = Array<ActionModuleReference>;
+export interface DeployActionResponseContent {
+  /** The unique id of an action version. */
+  id?: string | undefined;
+  /** The id of the action to which this version belongs. */
+  action_id?: string | undefined;
+  /** The source code of this specific version of the action. */
+  code?: string | undefined;
+  /** The list of third party npm modules, and their versions, that this specific version depends on. */
+  dependencies?: DeployActionResponseContentDependenciesList | undefined;
+  /** Indicates if this specific version is the currently one deployed. */
+  deployed?: boolean | undefined;
+  /** The Node runtime. For example: `node22` */
+  runtime?: string | undefined;
+  /** The list of secrets that are included in an action or a version of an action. */
+  secrets?: DeployActionResponseContentSecretsList | undefined;
+  status?: ActionVersionBuildStatusEnum | undefined;
+  /** The index of this version in list of versions for the action. */
+  number?: number | undefined;
+  /** Any errors that occurred while the version was being built. */
+  errors?: DeployActionResponseContentErrorsList | undefined;
+  action?: ActionBase | undefined;
+  /** The time when this version was built successfully. */
+  built_at?: string | undefined;
+  /** The time when this version was created. */
+  created_at?: string | undefined;
+  /** The time when a version was updated. Versions are never updated externally. Only Auth0 will update an action version as it is being built. */
+  updated_at?: string | undefined;
+  /** The list of triggers that this version supports. At this time, a version can only target a single trigger at a time. */
+  supported_triggers?: DeployActionResponseContentSupportedTriggersList | undefined;
+  /** The list of action modules and their versions used by this action version. */
+  modules?: DeployActionResponseContentModulesList | undefined;
+}
 export interface PostDeployDraftVersionRequest {
   /** The ID of an action. */
   actionId: string;
@@ -15657,7 +15698,48 @@ export interface PostDeployDraftVersionRequest {
   /** True if the draft of the action should be updated with the reverted version. */
   update_draft?: boolean | undefined;
 }
-export interface PostDeployDraftVersionResponse {}
+/** The list of third party npm modules, and their versions, that this specific version depends on. */
+export type DeployActionVersionResponseContentDependenciesList = Array<ActionVersionDependency>;
+/** The list of secrets that are included in an action or a version of an action. */
+export type DeployActionVersionResponseContentSecretsList = Array<ActionSecretResponse>;
+/** Any errors that occurred while the version was being built. */
+export type DeployActionVersionResponseContentErrorsList = Array<ActionError>;
+/** The list of triggers that this version supports. At this time, a version can only target a single trigger at a time. */
+export type DeployActionVersionResponseContentSupportedTriggersList = Array<ActionTrigger>;
+/** The list of action modules and their versions used by this action version. */
+export type DeployActionVersionResponseContentModulesList = Array<ActionModuleReference>;
+export interface DeployActionVersionResponseContent {
+  /** The unique id of an action version. */
+  id?: string | undefined;
+  /** The id of the action to which this version belongs. */
+  action_id?: string | undefined;
+  /** The source code of this specific version of the action. */
+  code?: string | undefined;
+  /** The list of third party npm modules, and their versions, that this specific version depends on. */
+  dependencies?: DeployActionVersionResponseContentDependenciesList | undefined;
+  /** Indicates if this specific version is the currently one deployed. */
+  deployed?: boolean | undefined;
+  /** The Node runtime. For example: `node22` */
+  runtime?: string | undefined;
+  /** The list of secrets that are included in an action or a version of an action. */
+  secrets?: DeployActionVersionResponseContentSecretsList | undefined;
+  status?: ActionVersionBuildStatusEnum | undefined;
+  /** The index of this version in list of versions for the action. */
+  number?: number | undefined;
+  /** Any errors that occurred while the version was being built. */
+  errors?: DeployActionVersionResponseContentErrorsList | undefined;
+  action?: ActionBase | undefined;
+  /** The time when this version was built successfully. */
+  built_at?: string | undefined;
+  /** The time when this version was created. */
+  created_at?: string | undefined;
+  /** The time when a version was updated. Versions are never updated externally. Only Auth0 will update an action version as it is being built. */
+  updated_at?: string | undefined;
+  /** The list of triggers that this version supports. At this time, a version can only target a single trigger at a time. */
+  supported_triggers?: DeployActionVersionResponseContentSupportedTriggersList | undefined;
+  /** The list of action modules and their versions used by this action version. */
+  modules?: DeployActionVersionResponseContentModulesList | undefined;
+}
 /** The mapping between Auth0 and IDP user attributes */
 export type PostDirectoryProvisioningRequestMappingList = Array<DirectoryProvisioningMappingItem>;
 export interface PostDirectoryProvisioningRequest {
@@ -16138,7 +16220,22 @@ export interface PostRedeliverRequest {
   /** Filter by event type */
   event_types?: PostRedeliverRequestEventTypesList | undefined;
 }
-export interface PostRedeliverResponse {}
+/** Filter by status */
+export type CreateEventStreamRedeliveryResponseContentStatusesList =
+  Array<EventStreamDeliveryStatusEnum>;
+/** Filter by event type */
+export type CreateEventStreamRedeliveryResponseContentEventTypesList =
+  Array<EventStreamEventTypeEnum>;
+export interface CreateEventStreamRedeliveryResponseContent {
+  /** An RFC-3339 date-time for redelivery start, inclusive. Does not allow sub-second precision. */
+  date_from?: string | undefined;
+  /** An RFC-3339 date-time for redelivery end, exclusive. Does not allow sub-second precision. */
+  date_to?: string | undefined;
+  /** Filter by status */
+  statuses?: CreateEventStreamRedeliveryResponseContentStatusesList | undefined;
+  /** Filter by event type */
+  event_types?: CreateEventStreamRedeliveryResponseContentEventTypesList | undefined;
+}
 export interface PostRedeliverByEventIdRequest {
   /** Unique identifier for the event stream. */
   id: string;
@@ -16730,13 +16827,11 @@ export interface CreateImportUsersResponseContent {
   /** Type of job this is. */
   type: string;
   /** When this job was created. */
-  created_at?: string | undefined;
+  created_at: string;
   /** ID of this job. */
   id: string;
   /** connection_id of the connection to which users will be imported. */
-  connection_id?: string | undefined;
-  /** Name of the connection to which users will be imported. */
-  connection?: string | undefined;
+  connection_id: string;
   /** Customer-defined ID. */
   external_id?: string | undefined;
   [key: string]: unknown;
@@ -17568,7 +17663,12 @@ export interface TryPhoneProviderRequest {
   to: string;
   delivery_method?: PhoneProviderDeliveryMethodEnum | (string & {}) | undefined;
 }
-export interface TryPhoneProviderResponse {}
+export interface CreatePhoneProviderSendTestResponseContent {
+  /** The status code of the operation. */
+  code?: number | undefined;
+  /** The description of the operation status. */
+  message?: string | undefined;
+}
 export interface TryPhoneTemplateRequest {
   id: string;
   /** Destination of the testing phone notification */
@@ -17576,7 +17676,10 @@ export interface TryPhoneTemplateRequest {
   /** Medium to use to send the notification */
   delivery_method?: PhoneProviderDeliveryMethodEnum | (string & {}) | undefined;
 }
-export interface TryPhoneTemplateResponse {}
+export interface CreatePhoneTemplateTestNotificationResponseContent {
+  message: string;
+  [key: string]: unknown;
+}
 export type UpdateBrandingPageBackgroundCase1Map = { [key: string]: unknown | undefined };
 /** Page Background Color or Gradient. Property contains either `null` to unset, a solid color as a string value `#FFFFFF`, or a gradient as an object. ```js { type: 'linear-gradient', start: '#FFFFFF', end: '#000000', angle_deg: 35 } ``` */
 export type UpdateBrandingPageBackground = string | UpdateBrandingPageBackgroundCase1Map;
@@ -25339,12 +25442,12 @@ export type PostDeployActionError = BadRequest | Forbidden | ActionNotFound | Au
 /** Deploy an action Deploy an action. Deploying an action will create a new immutable version of the action. If the action is currently bound to a trigger, then the system will begin executing the newly deployed version of the action immediately. Otherwise, the action will only be executed as a part of a flow once it is bound to that flow. */
 export const postDeployAction: API.OperationMethod<
   PostDeployActionRequest,
-  PostDeployActionResponse,
+  DeployActionResponseContent,
   PostDeployActionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10304, __c322, 0) as any as S.Schema<PostDeployActionRequest>,
-  output: __S(15136, __c473, 0) as any as S.Schema<PostDeployActionResponse>,
+  output: __S(2152, __c67, 8) as any as S.Schema<DeployActionResponseContent>,
   errors: [BadRequest, Forbidden, ActionNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -25357,12 +25460,12 @@ export type PostDeployDraftVersionError = BadRequest | Forbidden | Auth0OpError;
 /** Roll back to a previous action version Performs the equivalent of a roll-back of an action to an earlier, specified version. Creates a new, deployed action version that is identical to the specified version. If this action is currently bound to a trigger, the system will begin executing the newly-created version immediately. */
 export const postDeployDraftVersion: API.OperationMethod<
   PostDeployDraftVersionRequest,
-  PostDeployDraftVersionResponse,
+  DeployActionVersionResponseContent,
   PostDeployDraftVersionError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10336, __c323, 0) as any as S.Schema<PostDeployDraftVersionRequest>,
-  output: __S(15136, __c473, 0) as any as S.Schema<PostDeployDraftVersionResponse>,
+  output: __S(2152, __c67, 8) as any as S.Schema<DeployActionVersionResponseContent>,
   errors: [BadRequest, Forbidden],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -25762,12 +25865,12 @@ export type PostRedeliverError =
 /** Redeliver failed events */
 export const postRedeliver: API.OperationMethod<
   PostRedeliverRequest,
-  PostRedeliverResponse,
+  CreateEventStreamRedeliveryResponseContent,
   PostRedeliverError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10976, __c343, 0) as any as S.Schema<PostRedeliverRequest>,
-  output: __S(15136, __c473, 0) as any as S.Schema<PostRedeliverResponse>,
+  output: __S(10977, __c343, 1) as any as S.Schema<CreateEventStreamRedeliveryResponseContent>,
   errors: [Forbidden, NotFound, Conflict, EventStreamNotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -26914,12 +27017,12 @@ export type TryPhoneProviderError = BadRequest | Forbidden | NotFound | Conflict
 /** Send a test phone notification for the configured provider */
 export const tryPhoneProvider: API.OperationMethod<
   TryPhoneProviderRequest,
-  TryPhoneProviderResponse,
+  CreatePhoneProviderSendTestResponseContent,
   TryPhoneProviderError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12800, __c400, 0) as any as S.Schema<TryPhoneProviderRequest>,
-  output: __S(15136, __c473, 0) as any as S.Schema<TryPhoneProviderResponse>,
+  output: __S(12801, __c400, 1) as any as S.Schema<CreatePhoneProviderSendTestResponseContent>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -26932,12 +27035,16 @@ export type TryPhoneTemplateError = BadRequest | Forbidden | NotFound | Auth0OpE
 /** Send a test phone notification for the configured template */
 export const tryPhoneTemplate: API.OperationMethod<
   TryPhoneTemplateRequest,
-  TryPhoneTemplateResponse,
+  CreatePhoneTemplateTestNotificationResponseContent,
   TryPhoneTemplateError,
   Auth0OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12832, __c401, 0) as any as S.Schema<TryPhoneTemplateRequest>,
-  output: __S(15136, __c473, 0) as any as S.Schema<TryPhoneTemplateResponse>,
+  output: __S(
+    12833,
+    __c401,
+    1,
+  ) as any as S.Schema<CreatePhoneTemplateTestNotificationResponseContent>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: Auth0ServiceErrors,
   protocol: Auth0Protocol,
@@ -33851,6 +33958,15 @@ function __c343(j: number): any {
           event_types: S.optional(__S(14048, __c439, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/event-streams/{id}/redeliver", code: 200 })),
       ).annotate({ identifier: "PostRedeliverRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          date_from: S.optional(S.String),
+          date_to: S.optional(S.String),
+          statuses: S.optional(__S(14048, __c439, 0)),
+          event_types: S.optional(__S(14048, __c439, 0)),
+        }),
+      ).annotate({ identifier: "CreateEventStreamRedeliveryResponseContent" });
   }
 }
 function __c344(j: number): any {
@@ -34292,10 +34408,9 @@ function __c362(j: number): any {
           S.Struct({
             status: S.String,
             type: S.String,
-            created_at: S.optional(S.String),
+            created_at: S.String,
             id: S.String,
-            connection_id: S.optional(S.String),
-            connection: S.optional(S.String),
+            connection_id: S.String,
             external_id: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -34876,6 +34991,13 @@ function __c400(j: number): any {
           delivery_method: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/branding/phone/providers/{id}/try", code: 200 })),
       ).annotate({ identifier: "TryPhoneProviderRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePhoneProviderSendTestResponseContent" });
   }
 }
 function __c401(j: number): any {
@@ -34888,6 +35010,15 @@ function __c401(j: number): any {
           delivery_method: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/branding/phone/templates/{id}/try", code: 200 })),
       ).annotate({ identifier: "TryPhoneTemplateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            message: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreatePhoneTemplateTestNotificationResponseContent" });
   }
 }
 function __c402(j: number): any {
