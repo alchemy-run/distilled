@@ -1620,14 +1620,14 @@ export interface Tags {
 }
 /** The type of object - `article_statistics`. */
 export type ArticleStatisticsType = "article_statistics";
-/** The statistics of an article. */
+/** The statistics of an article. Returned on the single-article endpoints (retrieve, create, update, and the draft endpoints); the list and search endpoints leave it out. */
 export interface ArticleStatistics {
   /** The type of object - `article_statistics`. */
   type?: ArticleStatisticsType | undefined;
-  /** The number of total views the article has received. */
+  /** The number of views the article has received, as a single total rather than per period. */
   views?: number | undefined;
   /** The number of conversations started from the article. */
-  conversions?: number | undefined;
+  conversations?: number | undefined;
   /** The number of total reactions the article has received. */
   reactions?: number | undefined;
   /** The percentage of happy reactions the article has received against other types of reaction. */
@@ -2153,6 +2153,8 @@ export interface CreateConversationRequest {
   attachment_urls?: CreateConversationRequestAttachmentUrlsList | undefined;
   /** The time the conversation was created as a UTC Unix timestamp. If not provided, the current time will be used. This field is only recommneded for migrating past conversations from another source into Intercom. */
   created_at?: number | undefined;
+  /** The type of message to create. Set to `email` to create the conversation on the email channel; `subject` is then required. When omitted, the conversation is created as an in-app message. */
+  message_type?: string | undefined;
   /** The unique identifier of the brand to associate with this conversation. */
   brand_id?: string | undefined;
 }
@@ -4162,9 +4164,9 @@ export interface Jobs {
   status?: JobsStatus | undefined;
   /** The type of resource created during job execution. */
   resource_type?: string | undefined;
-  /** The id of the resource created during job execution (e.g. ticket id) */
+  /** The id of the resource created during job execution (e.g. ticket id). */
   resource_id?: string | null | undefined;
-  /** The url of the resource created during job exeuction. Use this url to fetch the resource. */
+  /** The url of the resource created during job execution. Use this url to fetch the resource. */
   resource_url?: string | null | undefined;
 }
 /** A hash of attributes associated with the user. Attributes can be used by Fin to target content and responses. Limit to 10 attributes. */
@@ -10059,7 +10061,7 @@ export const createContentSnippet: API.OperationMethod<
 }));
 
 export type CreateConversationError = Forbidden | NotFound | IntercomOpError;
-/** Creates a conversation You can create a conversation that has been initiated by a contact (ie. user or lead). The conversation can be an in-app message only. {% admonition type="info" name="Sending for visitors" %} You can also send a message from a visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type` field value of `contact`. This visitor will be automatically converted to a contact with a lead role once the conversation is created. {% /admonition %} This will return the Message model that has been created. */
+/** Creates a conversation You can create a conversation that has been initiated by a contact (ie. user or lead). By default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required. {% admonition type="info" name="Sending for visitors" %} You can also send a message from a visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type` field value of `contact`. This visitor will be automatically converted to a contact with a lead role once the conversation is created. {% /admonition %} This will return the Message model that has been created. */
 export const createConversation: API.OperationMethod<
   CreateConversationRequest,
   CreateConversationResponse,
@@ -12982,7 +12984,7 @@ export const listTicketTypes: API.OperationMethod<
 }));
 
 export type ManageConversationError = Forbidden | NotFound | IntercomOpError;
-/** Manage a conversation For managing conversations you can: - Close a conversation - Snooze a conversation to reopen on a future date - Open a conversation which is `snoozed` or `closed` - Assign a conversation to an admin and/or team. {% admonition type="info" name="Sending messages" %} To send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation). {% /admonition %} */
+/** Manage a conversation For managing conversations you can: - Close a conversation - Snooze a conversation to reopen on a future date - Open a conversation which is `snoozed` or `closed` - Assign a conversation to an admin and/or team. {% admonition type="info" name="Sending messages" %} To send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation). {% /admonition %} If the conversation has no admin assignee, opening it, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace. */
 export const manageConversation: API.OperationMethod<
   ManageConversationRequest,
   Conversation,
@@ -18402,7 +18404,7 @@ function __c213(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           views: S.optional(S.Number),
-          conversions: S.optional(S.Number),
+          conversations: S.optional(S.Number),
           reactions: S.optional(S.Number),
           happy_reaction_percentage: S.optional(S.Number),
           neutral_reaction_percentage: S.optional(S.Number),
@@ -18759,6 +18761,7 @@ function __c226(j: number): any {
           subject: S.optional(S.String),
           attachment_urls: S.optional(__S(7264, __c227, 0)),
           created_at: S.optional(S.Number),
+          message_type: S.optional(S.String),
           brand_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/conversations", code: 200 })),
       ).annotate({ identifier: "CreateConversationRequest" });
