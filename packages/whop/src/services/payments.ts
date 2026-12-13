@@ -305,6 +305,8 @@ export interface PaymentBankTransfer {
   bank_code_label?: string | undefined;
   /** The receiving bank's name. */
   bank_name?: string | undefined;
+  /** The account holder's address, which the buyer's bank may ask for alongside `beneficiary_name`. */
+  beneficiary_address?: string | undefined;
   /** The account holder's tax or identity document number, where the local system needs it to send. */
   beneficiary_document?: string | undefined;
   /** What kind of document `beneficiary_document` is, in the local system's own vocabulary. */
@@ -619,7 +621,7 @@ export interface CreateDirectPaymentRequestVariant {
   renewal_price?: number | null | undefined;
   /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
   split_pay_required_payments?: number | null | undefined;
-  /** Variant title. */
+  /** Variant title. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial days before renewal. */
   trial_period_days?: number | null | undefined;
@@ -873,7 +875,7 @@ export interface CreateDirectPaymentRequestPlan {
   renewal_price?: number | null | undefined;
   /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
   split_pay_required_payments?: number | null | undefined;
-  /** Variant title. */
+  /** Variant title. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial days before renewal. */
   trial_period_days?: number | null | undefined;
@@ -954,7 +956,8 @@ export type BillingReasons =
   | "one_time"
   | "manual"
   | "subscription"
-  | "add_on";
+  | "add_on"
+  | "variant_change";
 /** The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded. */
 export type PaymentCheckoutSurface =
   | "hosted_checkout"
@@ -1165,17 +1168,23 @@ export type PaymentHoldsList = Array<PaymentHold>;
 export interface ReceiptLineItem {
   /** The amount taken off this item's `subtotal` by discounts and the promo code, before tax. Returns `null` when no discount was recorded for the item. */
   discount_amount: Money | null;
-  /** Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant. */
+  /** Line item ID, prefixed `li_`. `null` on an older payment whose line is read from the payment's variant. A line item whose `id` is `null` can't be shipped. */
   id: string | null;
   /** The item's name as shown at checkout (the product title, else the variant title). */
   label: string | null;
-  /** The product the variant belongs to, prefixed `prod_`. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product. */
+  /** The product the variant belongs to, prefixed `prod_`. When the line item's `id` is `null`, this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product. */
   product_id: string | null;
   /** The product's current title, or `null` when the item has no product. */
   product_title: string | null;
   /** How many units were bought. */
   quantity: number;
-  /** The variant's stock keeping unit, free text set by the seller (e.g. `TSHIRT-LARGE-BLUE`). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: `-S` for a first subscription charge, `-R` for a renewal, `-C` for a one-time purchase, `-U` when the payment's own metadata carries `upsell: true`, `-F` when nothing was charged. Other billing reasons carry the bare SKU. `null` when the variant has no SKU or has been deleted. */
+  /** How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing. */
+  refunded_quantity: number;
+  /** How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default `quantity` when you create a shipment. 0 when the line item's `id` is `null`. */
+  shippable_quantity: number;
+  /** How many units of this item have shipped. Only units on shipments that the carrier has reported on count. */
+  shipped_quantity: number;
+  /** The variant's stock keeping unit, such as `TSHIRT-LARGE-BLUE`. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. `-S` is a first subscription charge, `-R` is a renewal, and `-C` is a one-time purchase. `-U` means the payment's own metadata has `upsell: true`, and `-F` means nothing was charged. Other billing reasons get the bare SKU. `null` when the variant has no SKU or was deleted. */
   sku: string | null;
   /** The recorded amount for this item's full quantity, before discounts, tax, and fees, in its purchase currency. Returns `null` when no item amount was recorded. */
   subtotal: Money | null;
@@ -1260,6 +1269,8 @@ export type PaymentMethodTypes =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -1307,6 +1318,7 @@ export type PaymentMethodTypes =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"
@@ -1456,6 +1468,45 @@ export type FriendlyReceiptStatus =
   | "open_resolution";
 /** The type of tax inclusivity applied to the receipt, for determining whether the tax is included in the final price, or paid on top. */
 export type ReceiptTaxBehaviors = "exclusive" | "inclusive" | "unspecified" | "unable_to_collect";
+/** Level of the jurisdiction that charges the tax. `null` when the tax provider reports no level, or a level outside this list. */
+export type PaymentTaxJurisdictionLevel =
+  | "country"
+  | "state"
+  | "province"
+  | "county"
+  | "city"
+  | "district"
+  | "special";
+export interface PaymentTaxJurisdiction {
+  /** Tax collected at this rate, in the currency of `amount_charged`. All row `amount` values in `tax.breakdown` sum to `tax.charged_amount`. Unchanged after refunds. */
+  amount: Money;
+  /** Name that the tax provider gives the rate, for example `GENERAL STATE SALES TAX`. `null` when the tax provider names none. */
+  label: string | null;
+  /** Level of the jurisdiction that charges the tax. `null` when the tax provider reports no level, or a level outside this list. */
+  level: PaymentTaxJurisdictionLevel | null;
+  /** Name of the jurisdiction as the tax provider reports it, for example `Illinois` or `Chicago`. A country can appear as its ISO 3166-1 alpha-2 code. */
+  name: string;
+  /** Tax rate as a percentage, where `6.25` means 6.25%. `null` when the tax provider reports no rate. */
+  percentage: number | null;
+  /** Kind of tax, for example `sales`, `vat` or `gst`. `null` when the tax provider names none. */
+  tax_kind: string | null;
+  /** Pre-tax amount that this jurisdiction rate applies to, in the currency of `amount_charged`. Unchanged after refunds. */
+  taxable_amount: Money;
+}
+export type PaymentTaxBreakdownList = Array<PaymentTaxJurisdiction>;
+export interface PaymentTax {
+  /** Total tax collected in the settlement `currency`, including any tax on buyer fees. Equals `charged_amount` when no currency conversion occurred. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no tax amount was recorded. */
+  amount: Money | null;
+  /** How tax relates to `subtotal` and `total`. With `inclusive`, tax is already inside `subtotal` and `total`. With `exclusive`, tax is outside `subtotal` and added on top into `total`. `null` when no tax behavior was recorded. */
+  behavior: ReceiptTaxBehaviors | null;
+  breakdown: PaymentTaxBreakdownList | null;
+  /** Total tax collected in the currency of `amount_charged`, including any tax on buyer fees. Equals `amount` when no currency conversion occurred. Equals `presentment_amount` when recorded and buyer fees carry no tax. The `amount` values in `breakdown` sum to this figure. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no tax amount was recorded. */
+  charged_amount: Money | null;
+  /** Tax collected on the items, in the currency displayed to the buyer (`presentment_total` and `amount_charged`). Excludes tax on buyer fees. Equals `charged_amount` when buyer fees carry no tax and this field is recorded. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no presentment tax amount was recorded. */
+  presentment_amount: Money | null;
+  /** Collected tax returned to the buyer so far, in the settlement `currency`. Matches the currency of `tax.amount` and the payment's `refunded_amount`. Refunds increase this field and leave `amount`, `charged_amount`, `presentment_amount`, and `breakdown` unchanged. Zero when no tax was collected or refunded. */
+  refunded_amount: Money;
+}
 /** Badge category. `whop_team` identifies a Whop team member. `verified_partner` identifies a verified member of the Whop Partners program. */
 export type UserBadgeType = "whop_team" | "verified_partner";
 export interface UserBadge {
@@ -1505,7 +1556,7 @@ export interface Payment {
   auto_refunded: boolean;
   /** The billing address the buyer entered, or null. */
   billing_address: PaymentAddress | null;
-  /** Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge that added items to an existing membership. */
+  /** Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge to add items to a membership. `variant_change` is a proration charge to change its variant. */
   billing_reason: BillingReasons | null;
   /** When the hold on this authorized card payment expires if it is not captured first, as an ISO 8601 timestamp. Null when the payment was not created for later capture. */
   capture_expires_at: string | null;
@@ -1572,15 +1623,13 @@ export interface Payment {
   payments_failed: number;
   /** How much has been refunded so far, in the currency presented to the buyer. Zero when nothing has been refunded. */
   presentment_refunded_amount: Money | null;
-  /** The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied. */
-  presentment_tax_amount: Money | null;
   /** The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees. */
   presentment_total: Money | null;
   /** The product the variant belongs to, prefixed `prod_`. Null for a variant with no product. */
   product_id: string | null;
   /** The promo code applied at checkout, prefixed `promo_`, or null. */
   promo_code_id: string | null;
-  /** The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax_amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time. */
+  /** The payment quote this payment charged, prefixed `pq_`: its purchase, promo code and `tax.amount` are the quote's. Null when the payment named no quote and tax was calculated at charge time. */
   quote_id: string | null;
   /** Whop-hosted URL where the buyer can sign in and complete 3D Secure for an off-session charge the bank challenged -- a subscription renewal or a saved-card payment. Null when recovery is unavailable, you lack `member:basic:read`, or in list responses. Retrieve the payment for it. */
   recovery_url: string | null;
@@ -1616,12 +1665,8 @@ export interface Payment {
   subtotal: Money | null;
   /** The card surcharge the buyer pays for paying by credit card. It is included in `total` and `amount_charged`, and appears in `line_items` as a line of its own. Null when the payment has no surcharge. */
   surcharge: Money | null;
-  /** The sales tax or VAT collected. Null when no tax applied. */
-  tax_amount: Money | null;
-  /** Whether `tax_amount` was added on top of the price (`exclusive`) or was already inside it (`inclusive`). */
-  tax_behavior: ReceiptTaxBehaviors | null;
-  /** How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded. */
-  tax_refunded_amount: Money;
+  /** Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown. */
+  tax: PaymentTax;
   /** True when the buyer completed 3D Secure for this payment. */
   three_ds_verified: boolean;
   /** The account-facing total: the price after discounts, plus any tax added on top. Excludes buyer fees, which the buyer pays above this amount -- so this is not necessarily what the buyer's statement shows; `amount_charged` is what the buyer is charged. */
@@ -1819,7 +1864,7 @@ export interface CreatePaymentRequestVariant {
   renewal_price?: number | null | undefined;
   /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
   split_pay_required_payments?: number | null | undefined;
-  /** Variant title. */
+  /** Variant title. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial days before renewal. */
   trial_period_days?: number | null | undefined;
@@ -1888,6 +1933,8 @@ export interface CreatePaymentRequestPaymentMethodCardPresent {
   platform: CreatePaymentRequestPaymentMethodCardPresentPlatform | (string & {});
   /** The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know. */
   reader?: CreatePaymentRequestPaymentMethodCardPresentReader | (string & {}) | undefined;
+  /** Whether Whop emails the receipt to the buyer without a request from the seller. Defaults to true. Whop finds the buyer by their card or by a claim of the sale. Pass false when the point of sale asks the buyer how to get their receipt. Whop still emails a buyer that `POST /payments/{id}/attach_buyer` names. */
+  send_receipt_email?: boolean | undefined;
 }
 /** Options for a `paypal` payment method. */
 export interface CreatePaymentRequestPaymentMethodPaypal {
@@ -2118,7 +2165,8 @@ export type GetPaymentSummaryRequestBillingReasonsItem =
   | "one_time"
   | "manual"
   | "subscription"
-  | "add_on";
+  | "add_on"
+  | "variant_change";
 export type GetPaymentSummaryRequestBillingReasonsList = Array<
   GetPaymentSummaryRequestBillingReasonsItem | (string & {})
 >;
@@ -2183,6 +2231,8 @@ export type GetPaymentSummaryRequestPaymentMethodsItem =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -2230,6 +2280,7 @@ export type GetPaymentSummaryRequestPaymentMethodsItem =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"
@@ -2346,7 +2397,7 @@ export interface GetPaymentSummaryRequest {
   billing_reasons?: GetPaymentSummaryRequestBillingReasonsList | undefined;
   /** Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several. */
   currencies?: GetPaymentSummaryRequestCurrenciesList | undefined;
-  /** Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent. */
+  /** Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A failed payment that charged nothing counts as 0. Inclusive and compared to the cent. */
   min_amount?: number | undefined;
   /** Only payments charged at most this amount, measured like `min_amount`: after discounts and including tax. Inclusive and compared to the cent. Must not be less than `min_amount`. */
   max_amount?: number | undefined;
@@ -2531,7 +2582,8 @@ export type ListPaymentsRequestBillingReason =
   | "one_time"
   | "manual"
   | "subscription"
-  | "add_on";
+  | "add_on"
+  | "variant_change";
 export type ListPaymentsRequestStatusesItem =
   | "open"
   | "authorized"
@@ -2582,7 +2634,8 @@ export type ListPaymentsRequestBillingReasonsItem =
   | "one_time"
   | "manual"
   | "subscription"
-  | "add_on";
+  | "add_on"
+  | "variant_change";
 export type ListPaymentsRequestBillingReasonsList = Array<
   ListPaymentsRequestBillingReasonsItem | (string & {})
 >;
@@ -2647,6 +2700,8 @@ export type ListPaymentsRequestPaymentMethodsItem =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -2694,6 +2749,7 @@ export type ListPaymentsRequestPaymentMethodsItem =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"
@@ -2845,7 +2901,7 @@ export interface ListPaymentsRequest {
   billing_reasons?: ListPaymentsRequestBillingReasonsList | undefined;
   /** Only payments presented in any of these three-letter currencies. Repeat the parameter to pass several. Combined with `currency` when both are sent. */
   currencies?: ListPaymentsRequestCurrenciesList | undefined;
-  /** Only payments charged at least this amount: what the buyer was charged after discounts and including tax, in the currency each payment was presented in, the same amount `order=amount` sorts by. Where tax is added on top of the price (`tax_behavior` is `exclusive`), that is the price plus the tax, so a 995 price with tax added does not match `995`: match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount. */
+  /** Only payments charged at least this amount, after discounts and including tax, in the payment's presentment currency. This is the same amount `order=amount` sorts by. Where tax is added on top (`tax.behavior` is `exclusive`), that includes the tax. A 995 price with tax added does not match `995`, so match a range instead. A failed payment that charged nothing matches 0, not its price. Inclusive and compared to the cent. Pair it with `currencies` when the account sells in several. Send the same value as `max_amount` to match one exact amount. */
   min_amount?: number | undefined;
   /** Only payments charged at most this amount, measured like `min_amount`: after discounts and including tax, in the currency each payment was presented in. Inclusive and compared to the cent. Must not be less than `min_amount`. */
   max_amount?: number | undefined;
@@ -2929,18 +2985,18 @@ export interface RetryPaymentRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-/** Only for a `card_present` payment taken in the US in USD. Replaces an in-person payment's line items after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Send every purchased line back by `id`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
+/** The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
 export type UpdatePaymentRequestLineItemsList = Array<unknown>;
-/** The complete new shipping address. It replaces the current address as a whole and is never merged with it, so send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. */
+/** The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. */
 export type UpdatePaymentRequestShippingAddress = CreatePaymentRequestShippingAddress;
 export interface UpdatePaymentRequest {
   /** The payment, prefixed `pay_`. */
   id: string;
-  /** Only for a `card_present` payment taken in the US in USD. Replaces an in-person payment's line items after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Send every purchased line back by `id`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
+  /** The payment's line items. Send every line already on the payment back by `id`. On a paid payment that isn't `card_present`, `variant_id` moves a line to another variant of the same product. The payment must have a `shipping_address`. Lines can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. The new variant must be one-time. It must have the same `initial_price`, `currency`, `application_fee_amount`, `tax_type` and `expiration_days` as the line's variant. When the payment has a promo code, the promo code must apply to both variants or to neither of them. The line keeps the amounts it was charged. The new variant gives up stock for the line's quantity, and the old variant gets that stock back. The membership's items move to the new variant too. A paid payment can't add or remove lines. A paid payment with a refund, a dispute or a shipment can't change its lines. A `card_present` payment taken in the US in USD adds lines with `variant` after the card is read. On an open payment, update within 30 seconds of the card read, before the reader confirms it. On a `capture: false` payment, update before you capture it for the new `total`. Added lines can be kept by `id`, added with `variant`, or removed by leaving them out. Added lines aren't taxed. */
   line_items?: UpdatePaymentRequestLineItemsList | undefined;
   /** Where the buyer continues after completing an off-site step. An absolute https URL without credentials, at most 2,048 characters. Only for payments created with a `confirmation_token`, and only until the buyer has returned. Omit it to leave it unchanged. */
   return_url?: string | undefined;
-  /** The complete new shipping address. It replaces the current address as a whole and is never merged with it, so send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. */
+  /** The complete new shipping address. It replaces the current address as a whole and is never merged with it. Send every field the address should have, including the ones that are not changing. Any field you leave out is cleared: sending only `city` leaves an address with nothing but a city. Pass null to remove the address, or omit `shipping_address` to leave it unchanged. It cannot change once a shipment exists for the payment. It can change only in the 30 minutes after the membership's first paid payment, or after this payment when it has no membership. */
   shipping_address?: CreatePaymentRequestShippingAddress | null | undefined;
 }
 export interface UpdateReturnUrlPaymentRequest {
@@ -3013,7 +3069,7 @@ export const createDirectPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(552, __c17, 8) as any as S.Schema<CreateDirectPaymentRequest>,
-  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
+  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3031,7 +3087,7 @@ export const createPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(675, __c21, 3) as any as S.Schema<CreatePaymentRequest>,
-  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
+  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3067,7 +3123,7 @@ export const getPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<GetPaymentRequest>,
-  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
+  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3187,7 +3243,7 @@ export const refundPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<RefundPaymentRequest>,
-  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
+  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3223,7 +3279,7 @@ export const retryPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<RetryPaymentRequest>,
-  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
+  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3233,7 +3289,7 @@ export const retryPayment: API.OperationMethod<
 }));
 
 export type UpdatePaymentError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Update Payment Updates a payment's `shipping_address` or `return_url`. */
+/** Update Payment Updates a payment's `shipping_address`, `return_url` or `line_items`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. */
 export const updatePayment: API.OperationMethod<
   UpdatePaymentRequest,
   Payment,
@@ -3241,7 +3297,7 @@ export const updatePayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<UpdatePaymentRequest>,
-  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
+  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3277,7 +3333,7 @@ export const voidPayment: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<VoidPaymentRequest>,
-  output: __S(658, __c20, 18) as any as S.Schema<Payment>,
+  output: __S(661, __c20, 21) as any as S.Schema<Payment>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -3527,7 +3583,7 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/payments", code: 200 })),
       ).annotate({ identifier: "ListPaymentsRequest" });
     case 1:
-      return S.Array(__S(658, __c20, 18));
+      return S.Array(__S(661, __c20, 21));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3905,6 +3961,9 @@ function __c20(j: number): any {
           product_id: S.NullOr(S.String),
           product_title: S.NullOr(S.String),
           quantity: S.Number,
+          refunded_quantity: S.Number,
+          shippable_quantity: S.Number,
+          shipped_quantity: S.Number,
           sku: S.NullOr(S.String),
           subtotal: S.NullOr(__S(608, __c19, 0)),
           variant_id: S.NullOr(S.String),
@@ -3983,28 +4042,53 @@ function __c20(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          amount: __S(608, __c19, 0),
+          label: S.NullOr(S.String),
+          level: S.NullOr(S.String),
+          name: S.String,
+          percentage: S.NullOr(S.Number),
+          tax_kind: S.NullOr(S.String),
+          taxable_amount: __S(608, __c19, 0),
         }),
-      ).annotate({ identifier: "UserBadge" });
+      ).annotate({ identifier: "PaymentTaxJurisdiction" });
     case 14:
       return S.Array(__S(653, __c20, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
+          amount: S.NullOr(__S(608, __c19, 0)),
+          behavior: S.NullOr(S.String),
+          breakdown: S.NullOr(__S(654, __c20, 14)),
+          charged_amount: S.NullOr(__S(608, __c19, 0)),
+          presentment_amount: S.NullOr(__S(608, __c19, 0)),
+          refunded_amount: __S(608, __c19, 0),
         }),
-      ).annotate({ identifier: "UserProfilePicture" });
+      ).annotate({ identifier: "PaymentTax" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(654, __c20, 14),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserBadge" });
+    case 17:
+      return S.Array(__S(656, __c20, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserProfilePicture" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          badges: __S(657, __c20, 17),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(655, __c20, 15),
+          profile_picture: __S(658, __c20, 18),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
-    case 17:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           address_line1: S.NullOr(S.String),
@@ -4015,7 +4099,7 @@ function __c20(j: number): any {
           zip_code: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PaymentVerificationChecks" });
-    case 18:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
@@ -4059,7 +4143,6 @@ function __c20(j: number): any {
           payment_rule_matches: __S(652, __c20, 12),
           payments_failed: S.Number,
           presentment_refunded_amount: S.NullOr(__S(608, __c19, 0)),
-          presentment_tax_amount: S.NullOr(__S(608, __c19, 0)),
           presentment_total: S.NullOr(__S(608, __c19, 0)),
           product_id: S.NullOr(S.String),
           promo_code_id: S.NullOr(S.String),
@@ -4081,17 +4164,15 @@ function __c20(j: number): any {
           substatus: S.String,
           subtotal: S.NullOr(__S(608, __c19, 0)),
           surcharge: S.NullOr(__S(608, __c19, 0)),
-          tax_amount: S.NullOr(__S(608, __c19, 0)),
-          tax_behavior: S.NullOr(S.String),
-          tax_refunded_amount: __S(608, __c19, 0),
+          tax: __S(655, __c20, 15),
           three_ds_verified: S.Boolean,
           total: S.NullOr(__S(608, __c19, 0)),
           updated_at: S.String,
           usd_total: S.NullOr(__S(608, __c19, 0)),
-          user: S.NullOr(__S(656, __c20, 16)),
+          user: S.NullOr(__S(659, __c20, 19)),
           user_agent: S.NullOr(S.String),
           variant_id: S.NullOr(S.String),
-          verification_checks: S.NullOr(__S(657, __c20, 17)),
+          verification_checks: S.NullOr(__S(660, __c20, 20)),
           voidable: S.Boolean,
           wuid: S.NullOr(S.String),
         }),
@@ -4105,6 +4186,7 @@ function __c21(j: number): any {
         S.Struct({
           platform: S.String,
           reader: S.optional(S.String),
+          send_receipt_email: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreatePaymentRequestPaymentMethodCardPresent" });
     case 1:

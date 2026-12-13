@@ -100,6 +100,8 @@ export type PaymentMethodTypes =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -147,6 +149,7 @@ export type PaymentMethodTypes =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"
@@ -342,7 +345,7 @@ export interface CreateCheckoutConfigurationRequestVariant {
     | (string & {})
     | null
     | undefined;
-  /** Variant display name shown to customers. */
+  /** Variant display name shown to customers. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial days before the first renewal charge. */
   trial_period_days?: number | null | undefined;

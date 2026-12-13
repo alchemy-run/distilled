@@ -285,7 +285,7 @@ export const listAppBuilds: API.PaginatedOperationMethod<
 ) as any;
 
 export type PromoteAppBuildError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Promote App Build Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first. */
+/** Promote App Build Promotes a draft or approved app build to production so it becomes the active version served to users. Draft builds enter review first. The response is 200 when the build is in production. The response is 202 when the files of a hosted build are still being stored. The build then goes to production by itself, even when another build was promoted in the meantime. To control the order, wait for `is_production` before you promote another build. Read `GET /app_builds/{id}` to follow it: `is_production` is true when the build is live. The status is `rejected`, with a `review_message`, when the build cannot be served. */
 export const promoteAppBuild: API.OperationMethod<
   PromoteAppBuildRequest,
   AppBuild,

@@ -434,6 +434,8 @@ export interface App {
   status: AppStatus;
   /** Whether the app has been verified by Whop and is eligible for the featured apps section. */
   verified: boolean;
+  /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script. */
+  website_script_url: string | null;
 }
 export interface DeleteAppRequest {
   /** App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted. */
@@ -745,6 +747,8 @@ export interface UpdateAppRequest {
   skills_path?: string | null | undefined;
   /** Controls whether the app is published on Whop discovery or accessible only through its direct link. Publishing requires a name, icon, and description. */
   status?: UpdateAppRequestStatus | (string & {}) | undefined;
+  /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it. */
+  website_script_url?: string | null | undefined;
 }
 export interface UpdateAppPermissionsRequestRequestedPermissionsItem {
   /** The permission action, for example `company:basic:read`. */
@@ -1093,6 +1097,7 @@ function __c2(j: number): any {
           secrets: S.optional(S.Unknown),
           skills_path: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
+          website_script_url: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/apps/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppRequest" });
   }
@@ -1331,6 +1336,7 @@ function __c8(j: number): any {
           skills_path: S.NullOr(S.String),
           status: S.String,
           verified: S.Boolean,
+          website_script_url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "App" });
   }

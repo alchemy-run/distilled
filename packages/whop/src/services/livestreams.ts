@@ -224,7 +224,7 @@ export interface ListLivestreamsResponse {
 export interface PinLivestreamRequest {
   /** Livestream ID, prefixed `lfeed_`. */
   id: string;
-  /** ID of the livestreams experience that `position` counts in, prefixed `exp_`. Required with `position` when the livestream is in more than one experience. */
+  /** ID of the livestream's experience, prefixed `exp_`. When given with `position`, it must match the livestream's experience. */
   experience_id?: string | undefined;
   /** Zero-based index in the experience's pinned livestreams after the change. Omit it to put a new pin first or keep an existing pin in place. */
   position?: number | undefined;

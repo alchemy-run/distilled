@@ -243,6 +243,8 @@ export interface Invoice {
   /** The payment methods the customer can choose from when paying through the invoice's checkout link. It takes precedence over the invoice's variants and the account. `null` when the invoice uses its variants' payment methods. */
   payment_method_configuration: CheckoutSessionPaymentMethodConfiguration | null;
   payment_method_id: string | null;
+  /** A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. `null` while the invoice is a draft or when you cannot read those details. Also `null` on an unauthenticated read with the invoice or quote token. */
+  pdf_download_url: string | null;
   /** The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit. */
   quote: InvoiceQuote | null;
   recipient_emails: InvoiceRecipientEmailsList;
@@ -291,6 +293,8 @@ export type PaymentMethodTypes =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -338,6 +342,7 @@ export type PaymentMethodTypes =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"
@@ -1373,6 +1378,7 @@ function __c10(j: number): any {
           paid_at: S.NullOr(S.String),
           payment_method_configuration: S.NullOr(__S(166, __c10, 6)),
           payment_method_id: S.NullOr(S.String),
+          pdf_download_url: S.NullOr(S.String),
           quote: S.NullOr(__S(167, __c10, 7)),
           recipient_emails: __S(144, __c9, 0),
           scheduled_charge_at: S.NullOr(S.String),

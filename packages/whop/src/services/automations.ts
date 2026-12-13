@@ -106,7 +106,9 @@ export type CreateAutomationRequestTriggerEvent =
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
   | "course_lesson_interaction.completed"
-  | "events.created";
+  | "events.created"
+  | "shipment.created"
+  | "shipment.updated";
 export type CreateAutomationRequestTriggerFilterValueCase3Item = string | number | boolean;
 export type CreateAutomationRequestTriggerFilterValueCase3List =
   Array<CreateAutomationRequestTriggerFilterValueCase3Item | null>;
@@ -158,7 +160,9 @@ export type AutomationTriggerEvent =
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
   | "course_lesson_interaction.completed"
-  | "events.created";
+  | "events.created"
+  | "shipment.created"
+  | "shipment.updated";
 export interface Automation {
   /** ID of the account the automation belongs to, prefixed `biz_`. */
   account_id: string;
@@ -218,7 +222,9 @@ export type ListAutomationsRequestTriggerEvent =
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
   | "course_lesson_interaction.completed"
-  | "events.created";
+  | "events.created"
+  | "shipment.created"
+  | "shipment.updated";
 export type ListAutomationsRequestOrder = "created_at";
 export type ListAutomationsRequestDirection = "asc" | "desc";
 export interface ListAutomationsRequest {
@@ -290,7 +296,9 @@ export type UpdateAutomationRequestTriggerEvent =
   | "resolution_center_case.created"
   | "resolution_center_case.decided"
   | "course_lesson_interaction.completed"
-  | "events.created";
+  | "events.created"
+  | "shipment.created"
+  | "shipment.updated";
 export type UpdateAutomationRequestTriggerFilterValueCase3Item = string | number | boolean;
 export type UpdateAutomationRequestTriggerFilterValueCase3List =
   Array<UpdateAutomationRequestTriggerFilterValueCase3Item | null>;

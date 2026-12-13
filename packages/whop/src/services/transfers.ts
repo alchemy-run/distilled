@@ -96,6 +96,8 @@ export interface ClaimClaimLinkRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+/** Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender. */
+export type ClaimClaimLinkResponseClaimStatus = "succeeded" | "pending" | "in_review";
 export type ClaimClaimLinkResponseObject = "claim_link";
 export type ClaimClaimLinkResponseSenderCase0Object = "account";
 export interface ClaimClaimLinkResponseSenderCase0 {
@@ -133,6 +135,8 @@ export type ClaimClaimLinkResponseStatus = "pending" | "fully_claimed" | "cancel
 export interface ClaimClaimLinkResponse {
   /** Amount each claim receives. */
   amount: string;
+  /** Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender. */
+  claim_status: ClaimClaimLinkResponseClaimStatus;
   /** Shareable claim URL. Null when retrieving by ID without claim-link management access. */
   claim_url: string | null;
   /** Whether this link can currently be claimed. */
@@ -316,7 +320,7 @@ export interface Money {
 }
 /** Whether the profile is a business account or a user. */
 export type CreateTransferResponseBodyCase0DestinationObject = "account" | "user";
-/** Business account or user receiving the transfer. */
+/** Business account or user receiving the transfer. Null on Capital funding transfers. */
 export interface CreateTransferResponseBodyCase0Destination {
   /** Account or user ID. */
   id: string;
@@ -333,7 +337,7 @@ export type CreateTransferResponseBodyCase0MetadataMap = { [key: string]: unknow
 export type CreateTransferResponseBodyCase0Object = "transfer";
 /** Whether the profile is a business account or a user. */
 export type CreateTransferResponseBodyCase0OriginObject = "account" | "user";
-/** Business account or user sending the transfer. */
+/** Business account or user sending the transfer. Null on Capital funding transfers. */
 export interface CreateTransferResponseBodyCase0Origin {
   /** Account or user ID. */
   id: string;
@@ -352,7 +356,7 @@ export interface CreateTransferResponseBodyCase0 {
   amount: Money | null;
   /** When the transfer was created. */
   created_at: string;
-  /** Business account or user receiving the transfer. */
+  /** Business account or user receiving the transfer. Null on Capital funding transfers. */
   destination: CreateTransferResponseBodyCase0Destination | null;
   /** Recorded failure time. Null unless the transfer has failed. */
   failed_at: string | null;
@@ -370,7 +374,7 @@ export interface CreateTransferResponseBodyCase0 {
   notes: string | null;
   /** The object type. */
   object: CreateTransferResponseBodyCase0Object;
-  /** Business account or user sending the transfer. */
+  /** Business account or user sending the transfer. Null on Capital funding transfers. */
   origin: CreateTransferResponseBodyCase0Origin | null;
   /** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
   status: CreateTransferResponseBodyCase0Status;
@@ -514,7 +518,7 @@ export interface GetTransferRequest {
 }
 /** Whether the profile is a business account or a user. */
 export type GetTransferResponseDestinationObject = "account" | "user";
-/** Business account or user receiving the transfer. */
+/** Business account or user receiving the transfer. Null on Capital funding transfers. */
 export interface GetTransferResponseDestination {
   /** Account or user ID. */
   id: string;
@@ -531,7 +535,7 @@ export type GetTransferResponseMetadataMap = { [key: string]: unknown | undefine
 export type GetTransferResponseObject = "transfer";
 /** Whether the profile is a business account or a user. */
 export type GetTransferResponseOriginObject = "account" | "user";
-/** Business account or user sending the transfer. */
+/** Business account or user sending the transfer. Null on Capital funding transfers. */
 export interface GetTransferResponseOrigin {
   /** Account or user ID. */
   id: string;
@@ -549,7 +553,7 @@ export interface GetTransferResponse {
   amount: Money | null;
   /** When the transfer was created. */
   created_at: string;
-  /** Business account or user receiving the transfer. */
+  /** Business account or user receiving the transfer. Null on Capital funding transfers. */
   destination: GetTransferResponseDestination | null;
   /** Recorded failure time. Null unless the transfer has failed. */
   failed_at: string | null;
@@ -567,7 +571,7 @@ export interface GetTransferResponse {
   notes: string | null;
   /** The object type. */
   object: GetTransferResponseObject;
-  /** Business account or user sending the transfer. */
+  /** Business account or user sending the transfer. Null on Capital funding transfers. */
   origin: GetTransferResponseOrigin | null;
   /** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
   status: GetTransferResponseStatus;
@@ -604,7 +608,7 @@ export interface ListTransferRequest {
 }
 /** Whether the profile is a business account or a user. */
 export type ListTransferResponseDataItemDestinationObject = "account" | "user";
-/** Business account or user receiving the transfer. */
+/** Business account or user receiving the transfer. Null on Capital funding transfers. */
 export interface ListTransferResponseDataItemDestination {
   /** Account or user ID. */
   id: string;
@@ -621,7 +625,7 @@ export type ListTransferResponseDataItemMetadataMap = { [key: string]: unknown |
 export type ListTransferResponseDataItemObject = "transfer";
 /** Whether the profile is a business account or a user. */
 export type ListTransferResponseDataItemOriginObject = "account" | "user";
-/** Business account or user sending the transfer. */
+/** Business account or user sending the transfer. Null on Capital funding transfers. */
 export interface ListTransferResponseDataItemOrigin {
   /** Account or user ID. */
   id: string;
@@ -640,7 +644,7 @@ export interface ListTransferResponseDataItem {
   amount: Money | null;
   /** When the transfer was created. */
   created_at: string;
-  /** Business account or user receiving the transfer. */
+  /** Business account or user receiving the transfer. Null on Capital funding transfers. */
   destination: ListTransferResponseDataItemDestination | null;
   /** Recorded failure time. Null unless the transfer has failed. */
   failed_at: string | null;
@@ -658,7 +662,7 @@ export interface ListTransferResponseDataItem {
   notes: string | null;
   /** The object type. */
   object: ListTransferResponseDataItemObject;
-  /** Business account or user sending the transfer. */
+  /** Business account or user sending the transfer. Null on Capital funding transfers. */
   origin: ListTransferResponseDataItemOrigin | null;
   /** Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final. */
   status: ListTransferResponseDataItemStatus;
@@ -900,6 +904,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
+          claim_status: S.String,
           claim_url: S.NullOr(S.String),
           claimable: S.Boolean,
           code: S.NullOr(S.String),

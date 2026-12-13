@@ -21,7 +21,7 @@ const TELEMETRY = {
     { header: "request-id", name: "http.response.header.request-id", transform: "list" },
   ],
   prefix: "Whop",
-  service: "PaymentMethodTypes",
+  service: "InPersonPayments",
   propagate: "w3c",
 } as const;
 
@@ -136,17 +136,6 @@ export interface CardPresentOnboardingAndroid {
 /** Where an account stands with in-person collection on one Tap to Pay platform. `platform` picks the variant, so switching on it gives you exactly that platform's answer. */
 export type CardPresentOnboarding = CardPresentOnboardingIos | CardPresentOnboardingAndroid;
 export type GetCardPresentOnboardingResponse = CardPresentOnboarding;
-/** The Tap to Pay platform to answer for. */
-export type RequestCardPresentOnboardingRequestPlatform = "ios" | "android";
-export interface RequestCardPresentOnboardingRequest {
-  /** The account (`biz_`) to onboard. Defaults to the caller's own account. */
-  account_id?: string | undefined;
-  /** The Tap to Pay platform to answer for. */
-  platform: RequestCardPresentOnboardingRequestPlatform | (string & {});
-  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
-  idempotency_key?: string | undefined;
-}
-export type RequestCardPresentOnboardingResponse = CardPresentOnboarding;
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
   code?: string | undefined;
@@ -185,31 +174,13 @@ export const getCardPresentOnboarding: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<GetCardPresentOnboardingRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<GetCardPresentOnboardingResponse>,
+  output: __S(9, __c2, 1) as any as S.Schema<GetCardPresentOnboardingResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCardPresentOnboarding",
-}));
-
-export type RequestCardPresentOnboardingError = Conflict | WhopOpError;
-/** Request Card Present onboarding Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key. */
-export const requestCardPresentOnboarding: API.OperationMethod<
-  RequestCardPresentOnboardingRequest,
-  RequestCardPresentOnboardingResponse,
-  RequestCardPresentOnboardingError,
-  WhopOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<RequestCardPresentOnboardingRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<RequestCardPresentOnboardingResponse>,
-  errors: [Conflict],
-  serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RequestCardPresentOnboarding",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -279,34 +250,10 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetCardPresentOnboardingRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
         identifier: "GetCardPresentOnboardingResponse",
       });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          account_id: S.optional(S.String),
-          platform: S.String,
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/payment_method_types/card_present/onboarding",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RequestCardPresentOnboardingRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
