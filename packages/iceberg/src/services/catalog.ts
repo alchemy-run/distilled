@@ -89,6 +89,8 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   plan_id: "plan-id",
   plan_task: "plan-task",
   plan_tasks: "plan-tasks",
+  projected_field_ids: "projected-field-ids",
+  projected_field_names: "projected-field-names",
   read_restrictions: "read-restrictions",
   record_count: "record-count",
   ref_name: "ref-name",
@@ -119,9 +121,12 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   stats_fields: "stats-fields",
   storage_credentials: "storage-credentials",
   table_changes: "table-changes",
+  table_name: "table-name",
   table_uuid: "table-uuid",
+  time_unit: "time-unit",
   timestamp_ms: "timestamp-ms",
   total_bytes: "total-bytes",
+  total_duration: "total-duration",
   upper_bounds: "upper-bounds",
   use_snapshot_schema: "use-snapshot-schema",
   value_counts: "value-counts",
@@ -1825,12 +1830,36 @@ export interface ReplaceViewRequest {
   requirements?: ReplaceViewRequestRequirementsList | undefined;
   updates: ReplaceViewRequestUpdatesList;
 }
+export type ReportMetricsRequestProjectedFieldIdsList = Array<number>;
+export type ReportMetricsRequestProjectedFieldNamesList = Array<string>;
+export interface CounterResult {
+  unit: string;
+  value: number;
+}
+export interface TimerResult {
+  time_unit: string;
+  count: number;
+  total_duration: number;
+}
+export type MetricResult = CounterResult | TimerResult;
+export type Metrics = { [key: string]: MetricResult | undefined };
+export type ReportMetricsRequestMetadataMap = { [key: string]: string | undefined };
 export interface ReportMetricsRequest {
   /** A namespace identifier as a single string. Multipart namespace parts must be separated by the namespace separator as indicated via the /config override `namespace-separator`, which defaults to the unit separator `0x1F` byte (url encoded `%1F`). To be compatible with older clients, servers must use both the advertised separator and `0x1F` as valid separators when decoding namespaces. The `namespace-separator` should be provided in a url encoded form. */
   namespace: string;
   /** A table name */
   table: string;
   report_type: string;
+  table_name?: string | undefined;
+  snapshot_id?: number | undefined;
+  filter?: Predicate | undefined;
+  schema_id?: number | undefined;
+  projected_field_ids?: ReportMetricsRequestProjectedFieldIdsList | undefined;
+  projected_field_names?: ReportMetricsRequestProjectedFieldNamesList | undefined;
+  metrics?: Metrics | undefined;
+  metadata?: ReportMetricsRequestMetadataMap | undefined;
+  sequence_number?: number | undefined;
+  operation?: string | undefined;
 }
 export interface ReportMetricsResponse {}
 export type SignRequestRequestMethod =
@@ -2512,7 +2541,7 @@ export const reportMetrics: API.OperationMethod<
   ReportMetricsError,
   IcebergOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ReportMetricsRequest>,
+  input: __S(1473, __c46, 1) as any as S.Schema<ReportMetricsRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<ReportMetricsResponse>,
   errors: [NoSuchTableException],
   serviceErrors: IcebergServiceErrors,
@@ -3808,11 +3837,23 @@ function __c45(j: number): any {
 function __c46(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           namespace: S.String.pipe(T.Label()),
           table: S.String.pipe(T.Label()),
           report_type: S.String.pipe(T.Body("report-type")),
+          table_name: S.optional(S.String.pipe(T.Body("table-name"))),
+          snapshot_id: S.optional(S.Number.pipe(T.Body("snapshot-id"))),
+          filter: S.optional(S.Unknown),
+          schema_id: S.optional(S.Number.pipe(T.Body("schema-id"))),
+          projected_field_ids: S.optional(__S(416, __c13, 0).pipe(T.Body("projected-field-ids"))),
+          projected_field_names: S.optional(__S(32, __c1, 0).pipe(T.Body("projected-field-names"))),
+          metrics: S.optional(__S(1472, __c46, 0)),
+          metadata: S.optional(__S(320, __c10, 0)),
+          sequence_number: S.optional(S.Number.pipe(T.Body("sequence-number"))),
+          operation: S.optional(S.String),
         })
           .pipe(
             T.Http({

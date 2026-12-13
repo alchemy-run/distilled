@@ -57517,6 +57517,9 @@ export interface UpdateOrganizationDetectorRequest {
   description?: string | null | undefined;
   /** Set to False if you want to disable the monitor. */
   enabled?: boolean | undefined;
+  fingerprintingRules?: string | null | undefined;
+  /** Automatically resolve an issue if it hasn't been seen for this many hours. Set to `0` to disable auto-resolve. */
+  resolveAge?: number | null | undefined;
 }
 /** Whether the actor is a user or a team */
 export type UpdateOrganizationDetectorResponseOwnerType = "user" | "team";
@@ -86613,6 +86616,8 @@ function __c179(j: number): any {
           owner: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
+          fingerprintingRules: S.optional(S.NullOr(S.String)),
+          resolveAge: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "PUT",

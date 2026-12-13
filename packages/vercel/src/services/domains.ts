@@ -182,6 +182,14 @@ export interface CreateOrTransferDomainRequest {
   slug?: string | undefined;
   /** The domain operation to perform. It can be either `add` or `move-in`. */
   method?: string | undefined;
+  /** The domain name you want to add. */
+  name?: string | undefined;
+  /** Whether the domain has the Vercel CDN enabled or not. */
+  cdnEnabled?: boolean | undefined;
+  /** Whether to create a DNS zone on Vercel. Set `true` if using Vercel nameservers. */
+  zone?: boolean | undefined;
+  /** The move-in token from Move Requested email. */
+  token?: string | Redacted.Redacted<string> | undefined;
 }
 /** An object containing information of the domain creator, including the user's id, username, and email. */
 export type CreateOrTransferDomainResponseDomainCreator = ClaimDomainOwnershipResponseDomainCreator;
@@ -918,6 +926,10 @@ function __c10(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           method: S.optional(S.String),
+          name: S.optional(S.String),
+          cdnEnabled: S.optional(S.Boolean),
+          zone: S.optional(S.Boolean),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/v7/domains", code: 200 })),
       ).annotate({ identifier: "CreateOrTransferDomainRequest" });
   }

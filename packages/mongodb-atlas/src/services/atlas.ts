@@ -1316,6 +1316,14 @@ export interface AuthorizeGroupCloudProviderAccessRoleRequest {
   pretty?: boolean | undefined;
   /** Human-readable label that identifies the cloud provider of the role. */
   providerName: AuthorizeGroupCloudProviderAccessRoleRequestProviderName | (string & {});
+  /** Azure Active Directory Application ID of Atlas. This field is optional and will be derived from the Azure subscription if not provided. */
+  atlasAzureAppId?: string | undefined;
+  /** UUID string that identifies the Azure Service Principal. */
+  servicePrincipalId?: string | undefined;
+  /** UUID String that identifies the Azure Active Directory Tenant ID. */
+  tenantId?: string | undefined;
+  /** Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account. */
+  iamAssumedRoleArn?: string | undefined;
 }
 /** Human-readable label that describes one MongoDB Cloud feature linked to this Amazon Web Services (AWS) Identity and Access Management (IAM) role. */
 export type CloudProviderAccessDataLakeFeatureUsageFeatureType = "ATLAS_DATA_LAKE";
@@ -1600,6 +1608,10 @@ export type CreateFederationSettingIdentityProviderRequestAuthorizationType = "G
 export type CreateFederationSettingIdentityProviderRequestIdpType = "WORKFORCE" | "WORKLOAD";
 /** String enum that indicates the protocol of the identity provider. Either SAML or OIDC. */
 export type CreateFederationSettingIdentityProviderRequestProtocol = "SAML" | "OIDC";
+/** List that contains the domains associated with the identity provider. */
+export type CreateFederationSettingIdentityProviderRequestAssociatedDomainsList = Array<string>;
+/** Scopes that MongoDB applications will request from the authorization endpoint. */
+export type CreateFederationSettingIdentityProviderRequestRequestedScopesList = Array<string>;
 export interface CreateFederationSettingIdentityProviderRequest {
   /** Unique 24-hexadecimal digit string that identifies your federation. */
   federationSettingsId: string;
@@ -1626,6 +1638,14 @@ export interface CreateFederationSettingIdentityProviderRequest {
   protocol?: CreateFederationSettingIdentityProviderRequestProtocol | (string & {}) | undefined;
   /** Identifier of the claim which contains the user ID in the token. */
   userClaim?: string | undefined;
+  /** List that contains the domains associated with the identity provider. */
+  associatedDomains?:
+    | CreateFederationSettingIdentityProviderRequestAssociatedDomainsList
+    | undefined;
+  /** Client identifier that is assigned to an application by the Identity Provider. */
+  clientId?: string | undefined;
+  /** Scopes that MongoDB applications will request from the authorization endpoint. */
+  requestedScopes?: CreateFederationSettingIdentityProviderRequestRequestedScopesList | undefined;
 }
 /** List that contains the domains associated with the identity provider. */
 export type FederationOidcWorkforceIdentityProviderAssociatedDomainsList = Array<string>;
@@ -7486,6 +7506,96 @@ export type DiskBackupSnapshotExportBucketResponse =
   | DiskBackupSnapshotAzureExportBucketResponse
   | DiskBackupSnapshotGCPExportBucketResponse;
 export type CreateGroupBackupPrivateEndpointRequestCloudProvider = "AWS" | "AZURE";
+/** Physical location where MongoDB Cloud deploys your Azure-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases. When MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block. To limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts. Contact MongoDB to become an early adopter. */
+export type CreateGroupBackupPrivateEndpointRequestVpcRegionName =
+  | "US_CENTRAL"
+  | "US_EAST"
+  | "US_EAST_2"
+  | "US_NORTH_CENTRAL"
+  | "US_WEST"
+  | "US_SOUTH_CENTRAL"
+  | "EUROPE_NORTH"
+  | "EUROPE_WEST"
+  | "US_WEST_CENTRAL"
+  | "US_WEST_2"
+  | "US_WEST_3"
+  | "CANADA_EAST"
+  | "CANADA_CENTRAL"
+  | "BRAZIL_SOUTH"
+  | "BRAZIL_SOUTHEAST"
+  | "AUSTRALIA_CENTRAL"
+  | "AUSTRALIA_CENTRAL_2"
+  | "AUSTRALIA_EAST"
+  | "AUSTRALIA_SOUTH_EAST"
+  | "GERMANY_WEST_CENTRAL"
+  | "GERMANY_NORTH"
+  | "SWEDEN_CENTRAL"
+  | "SWEDEN_SOUTH"
+  | "SWITZERLAND_NORTH"
+  | "SWITZERLAND_WEST"
+  | "UK_SOUTH"
+  | "UK_WEST"
+  | "NORWAY_EAST"
+  | "NORWAY_WEST"
+  | "INDIA_CENTRAL"
+  | "INDIA_SOUTH"
+  | "INDIA_WEST"
+  | "CHINA_EAST"
+  | "CHINA_NORTH"
+  | "ASIA_EAST"
+  | "JAPAN_EAST"
+  | "JAPAN_WEST"
+  | "ASIA_SOUTH_EAST"
+  | "KOREA_CENTRAL"
+  | "KOREA_SOUTH"
+  | "FRANCE_CENTRAL"
+  | "FRANCE_SOUTH"
+  | "SOUTH_AFRICA_NORTH"
+  | "SOUTH_AFRICA_WEST"
+  | "UAE_CENTRAL"
+  | "UAE_NORTH"
+  | "QATAR_CENTRAL"
+  | "POLAND_CENTRAL"
+  | "ISRAEL_CENTRAL"
+  | "ITALY_NORTH"
+  | "SPAIN_CENTRAL"
+  | "MEXICO_CENTRAL"
+  | "NEW_ZEALAND_NORTH"
+  | "INDONESIA_CENTRAL"
+  | "MALAYSIA_WEST"
+  | "CHILE_CENTRAL"
+  | "US_GOV_VIRGINIA"
+  | "US_GOV_ARIZONA"
+  | "US_GOV_TEXAS";
+/** Physical location where MongoDB Cloud deploys your AWS-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases. When MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block. To limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts. */
+export type CreateGroupBackupPrivateEndpointRequestRegionName =
+  | "US_GOV_WEST_1"
+  | "US_GOV_EAST_1"
+  | "US_EAST_1"
+  | "US_EAST_2"
+  | "US_WEST_1"
+  | "US_WEST_2"
+  | "CA_CENTRAL_1"
+  | "EU_NORTH_1"
+  | "EU_WEST_1"
+  | "EU_WEST_2"
+  | "EU_WEST_3"
+  | "EU_CENTRAL_1"
+  | "AP_EAST_1"
+  | "AP_NORTHEAST_1"
+  | "AP_NORTHEAST_2"
+  | "AP_NORTHEAST_3"
+  | "AP_SOUTHEAST_1"
+  | "AP_SOUTHEAST_2"
+  | "AP_SOUTHEAST_3"
+  | "AP_SOUTH_1"
+  | "SA_EAST_1"
+  | "CN_NORTH_1"
+  | "CN_NORTHWEST_1"
+  | "ME_SOUTH_1"
+  | "AF_SOUTH_1"
+  | "EU_SOUTH_1"
+  | "GLOBAL";
 export interface CreateGroupBackupPrivateEndpointRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -7495,6 +7605,16 @@ export interface CreateGroupBackupPrivateEndpointRequest {
   pretty?: boolean | undefined;
   /** Flag that indicates whether Application wraps the response in an `envelope` JSON object. Some API clients cannot access the HTTP response headers or status code. To remediate this, set envelope=true in the query. Endpoints that return a list of results use the results object as an envelope. Application adds the status parameter to the response body. */
   envelope?: boolean | undefined;
+  /** Unique 24-hexadecimal digit string that identifies the Azure Cloud Provider Access Service Principal that MongoDB Cloud uses to access the Azure Storage Account. This is a Cloud Provider Access role ID from your project's Cloud Provider Access configuration (returned by the Cloud Provider Access roles API). Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter. */
+  roleId?: string | undefined;
+  /** URL of the Azure Storage Account for the private endpoint. For example: `https://examplestorageaccount.blob.core.windows.net/exportcontainer`. Only standard endpoints (with `blob.core.windows.net`) are supported. Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter. */
+  serviceUrl?: string | undefined;
+  /** ARM resource ID of the Azure Storage Account that the private endpoint connects to. Optional: provide it when the Cloud Provider Access service principal is scoped to the storage account, so MongoDB Cloud reads the account directly by resource ID instead of enumerating subscriptions. Must reference the same storage account as `serviceUrl`. Enabled per project via a feature flag; see the Azure PrivateLink exports documentation for early access. Contact MongoDB to become an early adopter. */
+  storageAccountResourceId?: string | undefined;
+  /** Cloud provider region in which the private endpoint is deployed. Omit to deploy the endpoint in the same region as the storage account resolved from `serviceUrl` (same-region endpoint). Set to a region different from the storage account region to create a cross-region endpoint. The private endpoint serves exports only from clusters in the region it is deployed in; for a storage account in a different region from your clusters, set `vpcRegionName` to a cluster region. */
+  vpcRegionName?: CreateGroupBackupPrivateEndpointRequestVpcRegionName | (string & {}) | undefined;
+  /** Cloud provider region of the S3 bucket that the Object Storage private endpoint accesses. For same-region endpoints, this is also the region where the VPC interface endpoint is deployed. */
+  regionName?: CreateGroupBackupPrivateEndpointRequestRegionName | (string & {}) | undefined;
 }
 /** Physical location where MongoDB Cloud deploys your Azure-hosted MongoDB cluster nodes. The region you choose can affect network latency for clients accessing your databases. When MongoDB Cloud deploys a dedicated cluster, it checks if a VPC or VPC connection exists for that provider and region. If not, MongoDB Cloud creates them as part of the deployment. MongoDB Cloud assigns the VPC a CIDR block. To limit a new VPC peering connection to one CIDR block and region, create the connection first. Deploy the cluster after the connection starts. Contact MongoDB to become an early adopter. */
 export type ObjectStoragePrivateEndpointAWSResponseVpcRegionName =
@@ -7763,6 +7883,12 @@ export interface CreateGroupCloudProviderAccessRequest {
   pretty?: boolean | undefined;
   /** Human-readable label that identifies the cloud provider of the role. */
   providerName: CreateGroupCloudProviderAccessRequestProviderName | (string & {});
+  /** Azure Active Directory Application ID of Atlas. This field is optional and will be derived from the Azure subscription if not provided. */
+  atlasAzureAppId?: string | undefined;
+  /** UUID string that identifies the Azure Service Principal. */
+  servicePrincipalId?: string | undefined;
+  /** UUID String that identifies the Azure Active Directory Tenant ID. */
+  tenantId?: string | undefined;
 }
 /** Governs adaptive capacity behavior of nodes in clusters on providers that support fallback hardware, including those providers' nodes in multi-cloud clusters. Adaptive capacity enables fallback hardware selection when the primary instance family is unavailable. ``ENABLED`` means the cluster explicitly opts in to adaptive capacity. ``DISABLED`` means the cluster explicitly opts out; the cluster receives capacity errors instead of being placed on fallback hardware. ``null`` means the field is unset; clusters use adaptive capacity by default on a provider that supports it. */
 export type CreateGroupClusterRequestAdaptiveCapacity = "ENABLED" | "DISABLED";
@@ -12611,6 +12737,153 @@ export type CreateGroupContainerRequestProviderName =
   | "AZURE"
   | "TENANT"
   | "SERVERLESS";
+/** List of GCP regions to which you want to deploy this MongoDB Cloud network peering container. In this MongoDB Cloud project, you can deploy clusters only to the GCP regions in this list. To deploy MongoDB Cloud clusters to other GCP regions, create additional projects. */
+export type CreateGroupContainerRequestRegionsItem =
+  | "AFRICA_SOUTH_1"
+  | "ASIA_EAST_2"
+  | "ASIA_NORTHEAST_2"
+  | "ASIA_NORTHEAST_3"
+  | "ASIA_SOUTH_1"
+  | "ASIA_SOUTH_2"
+  | "ASIA_SOUTHEAST_2"
+  | "AUSTRALIA_SOUTHEAST_1"
+  | "AUSTRALIA_SOUTHEAST_2"
+  | "CENTRAL_US"
+  | "EASTERN_ASIA_PACIFIC"
+  | "EASTERN_US"
+  | "EUROPE_CENTRAL_2"
+  | "EUROPE_NORTH_1"
+  | "EUROPE_WEST_2"
+  | "EUROPE_WEST_3"
+  | "EUROPE_WEST_4"
+  | "EUROPE_WEST_6"
+  | "EUROPE_WEST_10"
+  | "EUROPE_WEST_12"
+  | "MIDDLE_EAST_CENTRAL_1"
+  | "MIDDLE_EAST_CENTRAL_2"
+  | "MIDDLE_EAST_WEST_1"
+  | "NORTH_AMERICA_NORTHEAST_1"
+  | "NORTH_AMERICA_NORTHEAST_2"
+  | "NORTH_AMERICA_SOUTH_1"
+  | "NORTHEASTERN_ASIA_PACIFIC"
+  | "SOUTH_AMERICA_EAST_1"
+  | "SOUTH_AMERICA_WEST_1"
+  | "SOUTHEASTERN_ASIA_PACIFIC"
+  | "US_EAST_4"
+  | "US_EAST_5"
+  | "US_WEST_2"
+  | "US_WEST_3"
+  | "US_WEST_4"
+  | "US_SOUTH_1"
+  | "WESTERN_EUROPE"
+  | "WESTERN_US";
+/** List of GCP regions to which you want to deploy this MongoDB Cloud network peering container. In this MongoDB Cloud project, you can deploy clusters only to the GCP regions in this list. To deploy MongoDB Cloud clusters to other GCP regions, create additional projects. */
+export type CreateGroupContainerRequestRegionsList = Array<
+  CreateGroupContainerRequestRegionsItem | (string & {})
+>;
+/** Geographic area that Amazon Web Services (AWS) defines to which MongoDB Cloud deployed this network peering container. */
+export type CreateGroupContainerRequestRegionName =
+  | "US_EAST_1"
+  | "US_EAST_2"
+  | "US_WEST_1"
+  | "US_WEST_2"
+  | "CA_CENTRAL_1"
+  | "EU_NORTH_1"
+  | "EU_WEST_1"
+  | "EU_WEST_2"
+  | "EU_WEST_3"
+  | "EU_CENTRAL_1"
+  | "EU_CENTRAL_2"
+  | "SA_EAST_1"
+  | "AP_EAST_1"
+  | "AP_EAST_2"
+  | "AP_SOUTHEAST_2"
+  | "AP_SOUTHEAST_3"
+  | "AP_SOUTHEAST_4"
+  | "AP_SOUTHEAST_5"
+  | "AP_SOUTHEAST_6"
+  | "AP_SOUTHEAST_7"
+  | "AP_NORTHEAST_1"
+  | "AP_NORTHEAST_2"
+  | "AP_NORTHEAST_3"
+  | "AP_SOUTHEAST_1"
+  | "AP_SOUTH_1"
+  | "AP_SOUTH_2"
+  | "CN_NORTH_1"
+  | "CN_NORTHWEST_1"
+  | "ME_CENTRAL_1"
+  | "ME_SOUTH_1"
+  | "AF_SOUTH_1"
+  | "EU_SOUTH_1"
+  | "EU_SOUTH_2"
+  | "IL_CENTRAL_1"
+  | "CA_WEST_1"
+  | "MX_CENTRAL_1"
+  | "GLOBAL"
+  | "US_GOV_WEST_1"
+  | "US_GOV_EAST_1";
+/** Azure region to which MongoDB Cloud deployed this network peering container. */
+export type CreateGroupContainerRequestRegion =
+  | "US_CENTRAL"
+  | "US_EAST"
+  | "US_EAST_2"
+  | "US_EAST_2_EUAP"
+  | "US_NORTH_CENTRAL"
+  | "US_WEST"
+  | "US_SOUTH_CENTRAL"
+  | "EUROPE_NORTH"
+  | "EUROPE_WEST"
+  | "US_WEST_CENTRAL"
+  | "US_WEST_2"
+  | "US_WEST_3"
+  | "CANADA_EAST"
+  | "CANADA_CENTRAL"
+  | "BRAZIL_SOUTH"
+  | "BRAZIL_SOUTHEAST"
+  | "AUSTRALIA_EAST"
+  | "AUSTRALIA_SOUTH_EAST"
+  | "AUSTRALIA_CENTRAL"
+  | "AUSTRALIA_CENTRAL_2"
+  | "UAE_NORTH"
+  | "GERMANY_WEST_CENTRAL"
+  | "GERMANY_NORTH"
+  | "SWITZERLAND_NORTH"
+  | "SWITZERLAND_WEST"
+  | "SWEDEN_CENTRAL"
+  | "SWEDEN_SOUTH"
+  | "UK_SOUTH"
+  | "UK_WEST"
+  | "INDIA_CENTRAL"
+  | "INDIA_WEST"
+  | "INDIA_SOUTH"
+  | "CHINA_EAST"
+  | "CHINA_NORTH"
+  | "ASIA_EAST"
+  | "JAPAN_EAST"
+  | "JAPAN_WEST"
+  | "ASIA_SOUTH_EAST"
+  | "KOREA_CENTRAL"
+  | "KOREA_SOUTH"
+  | "FRANCE_CENTRAL"
+  | "FRANCE_SOUTH"
+  | "SOUTH_AFRICA_NORTH"
+  | "SOUTH_AFRICA_WEST"
+  | "NORWAY_EAST"
+  | "NORWAY_WEST"
+  | "UAE_CENTRAL"
+  | "QATAR_CENTRAL"
+  | "POLAND_CENTRAL"
+  | "ISRAEL_CENTRAL"
+  | "ITALY_NORTH"
+  | "SPAIN_CENTRAL"
+  | "MEXICO_CENTRAL"
+  | "NEW_ZEALAND_NORTH"
+  | "INDONESIA_CENTRAL"
+  | "MALAYSIA_WEST"
+  | "CHILE_CENTRAL"
+  | "US_GOV_VIRGINIA"
+  | "US_GOV_ARIZONA"
+  | "US_GOV_TEXAS";
 export interface CreateGroupContainerRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -12620,6 +12893,14 @@ export interface CreateGroupContainerRequest {
   pretty?: boolean | undefined;
   /** Cloud service provider that serves the requested network peering containers. */
   providerName?: CreateGroupContainerRequestProviderName | (string & {}) | undefined;
+  /** IP addresses expressed in Classless Inter-Domain Routing (CIDR) notation that MongoDB Cloud uses for the network peering containers in your project. MongoDB Cloud assigns all of the project's clusters deployed to this cloud provider an IP address from this range. MongoDB Cloud locks this value if an M10 or greater cluster or a network peering connection exists in this project. These CIDR blocks must fall within the ranges reserved per RFC 1918. GCP further limits the block to a lower bound of the `/18` range. To modify the CIDR block, the target project cannot have: - Any M10 or greater clusters - Any other VPC peering connections You can also create a new project and create a network peering connection to set the desired MongoDB Cloud network peering container CIDR block for that project. MongoDB Cloud limits the number of MongoDB nodes per network peering connection based on the CIDR block and the region selected for the project. **Example:** A project in an Google Cloud (GCP) region supporting three availability zones and an MongoDB CIDR network peering container block of limit of `/24` equals 27 three-node replica sets. */
+  atlasCidrBlock?: string | undefined;
+  /** List of GCP regions to which you want to deploy this MongoDB Cloud network peering container. In this MongoDB Cloud project, you can deploy clusters only to the GCP regions in this list. To deploy MongoDB Cloud clusters to other GCP regions, create additional projects. */
+  regions?: CreateGroupContainerRequestRegionsList | undefined;
+  /** Geographic area that Amazon Web Services (AWS) defines to which MongoDB Cloud deployed this network peering container. */
+  regionName?: CreateGroupContainerRequestRegionName | (string & {}) | undefined;
+  /** Azure region to which MongoDB Cloud deployed this network peering container. */
+  region?: CreateGroupContainerRequestRegion | (string & {}) | undefined;
 }
 /** List of GCP regions to which you want to deploy this MongoDB Cloud network peering container. In this MongoDB Cloud project, you can deploy clusters only to the GCP regions in this list. To deploy MongoDB Cloud clusters to other GCP regions, create additional projects. */
 export type AzureCloudProviderContainerRegionsItem =
@@ -15347,6 +15628,10 @@ export type CreateGroupIntegrationRequestType =
   | "HIP_CHAT"
   | "PROMETHEUS"
   | "MICROSOFT_TEAMS";
+/** PagerDuty region that indicates the API Uniform Resource Locator (URL) to use. */
+export type CreateGroupIntegrationRequestRegion = "US" | "EU";
+/** Desired method to discover the Prometheus service. */
+export type CreateGroupIntegrationRequestServiceDiscovery = "http" | "file";
 export interface CreateGroupIntegrationRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -15366,6 +15651,58 @@ export interface CreateGroupIntegrationRequest {
   id?: string | null | undefined;
   /** Integration type. */
   type?: CreateGroupIntegrationRequestType | (string & {}) | undefined;
+  /** PagerDuty region that indicates the API Uniform Resource Locator (URL) to use. */
+  region?: CreateGroupIntegrationRequestRegion | (string & {}) | undefined;
+  /** Service key associated with your PagerDuty account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
+  serviceKey?: string | undefined;
+  /** Key that allows MongoDB Cloud to access your Slack account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. **IMPORTANT**: Slack integrations now use the OAuth2 verification method and must be initially configured, or updated from a legacy integration, through the Atlas third-party service integrations page. Legacy tokens will soon no longer be supported. */
+  apiToken?: string | Redacted.Redacted<string> | undefined;
+  /** Name of the Slack channel to which MongoDB Cloud sends alert notifications. */
+  channelName?: string | null | undefined;
+  /** Human-readable label that identifies your Slack team. Set this parameter when you configure a legacy Slack integration. */
+  teamName?: string | undefined;
+  /** Key that allows MongoDB Cloud to access your Datadog account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
+  apiKey?: string | Redacted.Redacted<string> | undefined;
+  /** Toggle sending collection latency metrics that includes database names and collection names and latency metrics on reads, writes, commands, and transactions. */
+  sendCollectionLatencyMetrics?: boolean | undefined;
+  /** Toggle sending database metrics that includes database names and metrics on the number of collections, storage size, and index size. */
+  sendDatabaseMetrics?: boolean | undefined;
+  /** Toggle sending query shape metrics that includes query hash and metrics on latency, execution frequency, documents returned, and timestamps. */
+  sendQueryStatsMetrics?: boolean | undefined;
+  /** Toggle sending sharding metrics that includes sharding distribution and chunk metrics per cluster, shard, and collection. */
+  sendShardingMetrics?: boolean | undefined;
+  /** Toggle sending user provided group and cluster resource tags with the Datadog metrics. */
+  sendUserProvidedResourceTags?: boolean | undefined;
+  /** Unique 40-hexadecimal digit string that identifies your New Relic account. */
+  accountId?: string | undefined;
+  /** Unique 40-hexadecimal digit string that identifies your New Relic license. **IMPORTANT**: Effective Wednesday, June 16th, 2021, New Relic no longer supports the plugin-based integration with MongoDB. We do not recommend that you sign up for the plugin-based integration. Consider configuring an alternative monitoring integration before June 16th to maintain visibility into your MongoDB deployments. */
+  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  /** Query key used to access your New Relic account. */
+  readToken?: string | Redacted.Redacted<string> | undefined;
+  /** Insert key associated with your New Relic account. */
+  writeToken?: string | Redacted.Redacted<string> | undefined;
+  /** Routing key associated with your Splunk On-Call account. */
+  routingKey?: string | undefined;
+  /** HTTP body template for a webhook-based alert. The rendered output MUST be valid JSON -- MongoDB Cloud sends the rendered body with `Content-Type: application/json`. If the template fails to render, exceeds the 16 KB limit, or renders non-JSON output, MongoDB Cloud sends the webhook with its default JSON payload instead. */
+  bodyTemplate?: string | Redacted.Redacted<string> | undefined;
+  /** HTTP headers template for a webhook-based alert. The rendered output MUST be a JSON object mapping header name to header value (e.g. `{"X-Custom-Header": "static-value", "X-Alert-Id": "${id}"}`). Placeholders may reference any alert-view field plus `${eventType}`; the webhook secret and the signature header are NOT exposed to templates. If the template fails to render, exceeds the 4 KB limit, or renders output that is not a valid JSON name->value object, MongoDB Cloud sends the webhook with its default set of headers instead. */
+  headersTemplate?: string | Redacted.Redacted<string> | undefined;
+  /** An optional field returned if your webhook is configured with a secret. **NOTE**: When you view or edit the alert for a webhook notification, the secret appears completely redacted. */
+  secret?: string | Redacted.Redacted<string> | undefined;
+  /** Endpoint web address to which MongoDB Cloud sends notifications. **NOTE**: When you view or edit the alert for a webhook notification, the URL appears partially redacted. */
+  url?: string | undefined;
+  /** Flag that indicates whether someone has activated the Prometheus integration. */
+  enabled?: boolean | undefined;
+  /** Password needed to allow MongoDB Cloud to access your Prometheus account. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Toggle sending user provided group and cluster resource tags with the Prometheus metrics. */
+  sendUserProvidedResourceTagsEnabled?: boolean | undefined;
+  /** Desired method to discover the Prometheus service. */
+  serviceDiscovery?: CreateGroupIntegrationRequestServiceDiscovery | (string & {}) | undefined;
+  /** Human-readable label that identifies your Prometheus incoming webhook. */
+  username?: string | undefined;
+  /** Endpoint web address of the Microsoft Teams webhook to which MongoDB Cloud sends notifications. **NOTE**: When you view or edit the alert for a Microsoft Teams notification, the URL appears partially redacted. */
+  microsoftTeamsWebhookUrl?: string | undefined;
 }
 /** List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. */
 export type PaginatedIntegrationViewOutputLinksList = Array<Link>;
@@ -15643,6 +15980,29 @@ export type CreateGroupLogIntegrationRequestType =
   | "OTEL_LOG_EXPORT"
   | "SPLUNK_LOG_EXPORT"
   | "AZURE_LOG_EXPORT";
+/** Request to backfill historical events to an external log sink. */
+export interface EventBackfillRequest {
+  /** Earliest event created date to include in the backfill, in ISO 8601 UTC format. When omitted, the entire available history is backfilled. */
+  earliestCreatedDate?: string | null | undefined;
+}
+/** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
+export type CreateGroupLogIntegrationRequestRegion =
+  | "US1"
+  | "US3"
+  | "US5"
+  | "EU"
+  | "AP1"
+  | "AP2"
+  | "US1_FED";
+/** HTTP header with name and value. */
+export interface Header {
+  /** Header name. */
+  name: string;
+  /** Header value. */
+  value: string | Redacted.Redacted<string>;
+}
+/** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
+export type CreateGroupLogIntegrationRequestOtelSuppliedHeadersList = Array<Header>;
 export interface CreateGroupLogIntegrationRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -15654,6 +16014,36 @@ export interface CreateGroupLogIntegrationRequest {
   logTypes: CreateGroupLogIntegrationRequestLogTypesList;
   /** Type of log integration. Identifies which service will receive the exported logs. This value cannot be modified after the integration is created. */
   type: CreateGroupLogIntegrationRequestType | (string & {});
+  /** API key for authentication. */
+  apiKey?: string | Redacted.Redacted<string> | undefined;
+  /** Requests a one-time backfill of historical events to this integration's sink. */
+  eventBackfill?: EventBackfillRequest | null | undefined;
+  /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
+  region?: CreateGroupLogIntegrationRequestRegion | (string & {}) | undefined;
+  /** Name of the bucket to store log files. */
+  bucketName?: string | undefined;
+  /** Path prefix where the log files will be stored. Atlas will add further sub-directories based on the log type. */
+  prefixPath?: string | undefined;
+  /** Unique 24-character hexadecimal string that identifies the Atlas Cloud Provider Access role. */
+  roleId?: string | undefined;
+  /** OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters. */
+  otelEndpoint?: string | undefined;
+  /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
+  otelSuppliedHeaders?: CreateGroupLogIntegrationRequestOtelSuppliedHeadersList | undefined;
+  /** HTTP Event Collector (HEC) token for authentication. */
+  hecToken?: string | Redacted.Redacted<string> | undefined;
+  /** HTTP Event Collector (HEC) endpoint URL. */
+  hecUrl?: string | undefined;
+  /** Storage account name where logs will be stored. */
+  storageAccountName?: string | undefined;
+  /** Storage container name for log files. */
+  storageContainerName?: string | undefined;
+  /** Unique 24-character hexadecimal string that identifies the AWS IAM role that Atlas uses to access the S3 bucket. */
+  iamRoleId?: string | undefined;
+  /** AWS KMS key ID or ARN for server-side encryption (optional). If not provided, uses bucket default encryption settings. */
+  kmsKey?: string | null | undefined;
+  /** When true, uses the legacy daily-folder path structure compatible with Push-Based Log Export: `{prefix}/{cluster}/{hostname}/{logType}/{YYYY-MM-DD}/{timestamp}-{logType}.log`. When false (default), uses the flat timestamped structure: `{prefix}/{cluster}/{hostname}/{logType}/{timestamp}-{logType}.log`. */
+  useLegacyPathStructure?: boolean | undefined;
 }
 /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
 export type S3LogIntegrationResponseOutputRegion =
@@ -16101,13 +16491,6 @@ export interface ServiceAccountSecret {
 export type CreateGroupMetricIntegrationRequestAggregationTemporality = "DELTA" | "CUMULATIVE";
 /** Authentication method the integration uses when exporting metrics to the endpoint. `HEADER` authenticates with the static HTTP headers provided in the `headers` field, which must be set when this value is used. `OAUTH2` acquires a bearer token from an OAuth 2.0 token endpoint using the `oauth` field. */
 export type CreateGroupMetricIntegrationRequestAuthType = "HEADER" | "OAUTH2";
-/** HTTP header with name and value. */
-export interface Header {
-  /** Header name. */
-  name: string;
-  /** Header value. */
-  value: string | Redacted.Redacted<string>;
-}
 /** HTTP headers for authentication and configuration. Total size limit 2KB. Required when `authType` is `HEADER`. */
 export type CreateGroupMetricIntegrationRequestHeadersList = Array<Header>;
 /** Type of metric integration. Identifies which protocol will be used for the integration. This value cannot be modified after the integration is created. */
@@ -16272,6 +16655,26 @@ export interface CreateGroupPeerRequest {
   containerId: string;
   /** Cloud service provider that serves the requested network peering connection. */
   providerName?: CreateGroupPeerRequestProviderName | (string & {}) | undefined;
+  /** Amazon Web Services (AWS) region where the Virtual Peering Connection (VPC) that you peered with the MongoDB Cloud VPC resides. The resource returns `null` if your VPC and the MongoDB Cloud VPC reside in the same region. */
+  accepterRegionName?: string | undefined;
+  /** Unique twelve-digit string that identifies the Amazon Web Services (AWS) account that owns the VPC that you peered with the MongoDB Cloud VPC. */
+  awsAccountId?: string | undefined;
+  /** Internet Protocol (IP) addresses expressed in Classless Inter-Domain Routing (CIDR) notation of the VPC's subnet that you want to peer with the MongoDB Cloud VPC. */
+  routeTableCidrBlock?: string | undefined;
+  /** Unique string that identifies the VPC on Amazon Web Services (AWS) that you want to peer with the MongoDB Cloud VPC. */
+  vpcId?: string | undefined;
+  /** Unique string that identifies the Azure AD directory in which the VNet peered with the MongoDB Cloud VNet resides. */
+  azureDirectoryId?: string | undefined;
+  /** Unique string that identifies the Azure subscription in which the VNet you peered with the MongoDB Cloud VNet resides. */
+  azureSubscriptionId?: string | undefined;
+  /** Human-readable label that identifies the resource group in which the VNet to peer with the MongoDB Cloud VNet resides. */
+  resourceGroupName?: string | undefined;
+  /** Human-readable label that identifies the VNet that you want to peer with the MongoDB Cloud VNet. */
+  vnetName?: string | undefined;
+  /** Human-readable label that identifies the GCP project that contains the network that you want to peer with the MongoDB Cloud VPC. */
+  gcpProjectId?: string | undefined;
+  /** Human-readable label that identifies the network to peer with the MongoDB Cloud VPC. */
+  networkName?: string | undefined;
 }
 /** Type of error that can be returned when requesting an Amazon Web Services (AWS) peering connection. The resource returns `null` if the request succeeded. */
 export type AwsNetworkPeeringConnectionSettingsErrorStateName =
@@ -16497,6 +16900,15 @@ export type CreateGroupPrivateEndpointEndpointServiceEndpointRequestCloudProvide
   | "AWS"
   | "AZURE"
   | "GCP";
+export interface CreateGCPForwardingRuleRequest {
+  /** Human-readable label that identifies the Google Cloud consumer forwarding rule that you created. */
+  endpointName?: string | undefined;
+  /** One Private Internet Protocol version 4 (IPv4) address to which this Google Cloud consumer forwarding rule resolves. */
+  ipAddress?: string | undefined;
+}
+/** List of individual private endpoints that comprise this endpoint group. If this endpoint belongs to a port-mapped endpoint service, this field will only take in a list of one private endpoint. */
+export type CreateGroupPrivateEndpointEndpointServiceEndpointRequestEndpointsList =
+  Array<CreateGCPForwardingRuleRequest>;
 export interface CreateGroupPrivateEndpointEndpointServiceEndpointRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -16510,6 +16922,16 @@ export interface CreateGroupPrivateEndpointEndpointServiceEndpointRequest {
   envelope?: boolean | undefined;
   /** Flag that indicates whether the response body should be in the prettyprint format. */
   pretty?: boolean | undefined;
+  /** Unique string that identifies the private endpoint's network interface that someone added to this private endpoint service. */
+  id?: string | undefined;
+  /** IPv4 address of the private endpoint in your Azure VNet that someone added to this private endpoint service. */
+  privateEndpointIPAddress?: string | undefined;
+  /** Human-readable label that identifies a set of endpoints. If this private endpoint belongs to a port-mapped endpoint service, this field is still required but ignored. */
+  endpointGroupName?: string | undefined;
+  /** List of individual private endpoints that comprise this endpoint group. If this endpoint belongs to a port-mapped endpoint service, this field will only take in a list of one private endpoint. */
+  endpoints?: CreateGroupPrivateEndpointEndpointServiceEndpointRequestEndpointsList | undefined;
+  /** Unique string that identifies the Google Cloud project in which you created the endpoints. Specify the Google Cloud project ID or project number. */
+  gcpProjectId?: string | undefined;
 }
 /** Cloud service provider that serves the requested endpoint. */
 export type AWSInterfaceEndpointCloudProvider = "AWS" | "AZURE" | "GCP";
@@ -16780,6 +17202,154 @@ export type CreateGroupStreamConnectionRequestType =
   | "SchemaRegistry"
   | "GCPPubSub"
   | "DataCatalog";
+/** Type of the DB role. Can be either Built In or Custom. */
+export type DBRoleToExecuteInputType = "BUILT_IN" | "CUSTOM";
+/** Name of a built-in or custom DB Role to connect to a MongoDB Cloud Cluster. */
+export interface DBRoleToExecuteInput {
+  /** The name of the role to use. Can be a built in role or a custom role. */
+  role?: string | undefined;
+  /** Type of the DB role. Can be either Built In or Custom. */
+  type?: DBRoleToExecuteInputType | (string & {}) | undefined;
+}
+/** AWS configurations for AWS-based connection types. */
+export interface StreamsAWSConnectionConfigInput {
+  /** Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS) Identity and Access Management (IAM) role that MongoDB Cloud assumes when it accesses resources in your AWS account. */
+  roleArn?: string | undefined;
+  /** The name of an S3 bucket used to check authorization of the passed-in IAM role ARN. This field applies only to S3 connections and is ignored for all other connection types and configurations. */
+  testBucket?: string | undefined;
+}
+/** User credentials required to connect to a Kafka Cluster. Includes the authentication type, as well as the parameters for that authentication mode. */
+export interface StreamsKafkaAuthenticationInput {
+  aws?: StreamsAWSConnectionConfigInput | undefined;
+  /** OIDC client identifier for authentication to the Kafka cluster. */
+  clientId?: string | undefined;
+  /** OIDC client secret for authentication to the Kafka cluster. */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  /** Style of authentication. Can be one of PLAIN, SCRAM-256, SCRAM-512, or OAUTHBEARER. */
+  mechanism?: string | undefined;
+  /** SASL OAUTHBEARER authentication method. Currently, only OIDC is supported. */
+  method?: string | undefined;
+  /** Password of the account to connect to the Kafka cluster. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** SASL OAUTHBEARER extensions parameter for additional OAuth2 configuration. */
+  saslOauthbearerExtensions?: string | undefined;
+  /** OIDC scope parameter defining the access permissions requested. */
+  scope?: string | undefined;
+  /** SSL certificate for client authentication to Kafka. */
+  sslCertificate?: string | undefined;
+  /** SSL key for client authentication to Kafka. */
+  sslKey?: string | Redacted.Redacted<string> | undefined;
+  /** Password for the SSL key, if it is password protected. */
+  sslKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  /** OIDC token endpoint URL for obtaining access tokens. */
+  tokenEndpointUrl?: string | undefined;
+  /** Username of the account to connect to the Kafka cluster. */
+  username?: string | undefined;
+}
+/** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
+export type CreateGroupStreamConnectionRequestConfigMap = { [key: string]: string | undefined };
+/** Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon. */
+export type StreamsKafkaNetworkingAccessInputType =
+  | "PUBLIC"
+  | "VPC"
+  | "PRIVATE_LINK"
+  | "TRANSIT_GATEWAY";
+/** Information about networking access. */
+export interface StreamsKafkaNetworkingAccessInput {
+  /** Reserved. Will be used by `PRIVATE_LINK` connection type. Setting this field with any other networking access type returns a validation error. */
+  connectionId?: string | undefined;
+  /** Reserved. Will be used by `PRIVATE_LINK` connection type. */
+  name?: string | undefined;
+  /** Reserved. Will be used by `TRANSIT_GATEWAY` connection type. */
+  tgwRouteId?: string | undefined;
+  /** Selected networking type. Either `PUBLIC`, `VPC`, `PRIVATE_LINK`, or `TRANSIT_GATEWAY`. Defaults to `PUBLIC`. For VPC, ensure that VPC peering exists and connectivity has been established between Atlas VPC and the VPC where Kafka cluster is hosted for the connection to function properly. `TRANSIT_GATEWAY` support is coming soon. */
+  type?: StreamsKafkaNetworkingAccessInputType | (string & {}) | undefined;
+}
+/** Networking configuration for Streams connections. */
+export interface StreamsKafkaNetworkingInput {
+  access?: StreamsKafkaNetworkingAccessInput | undefined;
+}
+/** Properties for the secure transport connection to Kafka. For SSL, this can include the trusted certificate to use. */
+export interface StreamsKafkaSecurityInput {
+  /** A trusted, public x509 certificate for connecting to Kafka over SSL. */
+  brokerPublicCertificate?: string | undefined;
+  /** Describes the transport type. Can be either `SASL_PLAINTEXT`, `SASL_SSL`, or `SSL`. */
+  protocol?: string | undefined;
+}
+/** A map of key-value pairs that will be passed as headers for the request. */
+export type CreateGroupStreamConnectionRequestHeadersMap = { [key: string]: string | undefined };
+/** Selected networking type. Either `PUBLIC` or `PRIVATE_LINK`. Defaults to `PUBLIC`. For AWS, Azure, and GCP connections, use `PRIVATE_LINK` for AWS PrivateLink, Azure Private Link, or GCP Private Service Connect (PSC) respectively. */
+export type StreamsPublicPrivateLinkNetworkingAccessInputType = "PUBLIC" | "PRIVATE_LINK";
+/** Information about networking access. */
+export interface StreamsPublicPrivateLinkNetworkingAccessInput {
+  /** The ID of the Private Link connection. Required for `PRIVATE_LINK` type. For GCP connections using Private Service Connect (PSC), this is the PSC connection ID. */
+  connectionId?: string | undefined;
+  /** Selected networking type. Either `PUBLIC` or `PRIVATE_LINK`. Defaults to `PUBLIC`. For AWS, Azure, and GCP connections, use `PRIVATE_LINK` for AWS PrivateLink, Azure Private Link, or GCP Private Service Connect (PSC) respectively. */
+  type?: StreamsPublicPrivateLinkNetworkingAccessInputType | (string & {}) | undefined;
+}
+/** Networking configuration for connections that support `PUBLIC` and `PRIVATE_LINK` access types. For GCP connections, use `PRIVATE_LINK` for GCP Private Service Connect (PSC). */
+export interface StreamsPublicPrivateLinkNetworkingInput {
+  access?: StreamsPublicPrivateLinkNetworkingAccessInput | undefined;
+}
+/** The Schema Registry provider. */
+export type CreateGroupStreamConnectionRequestProvider = "CONFLUENT";
+/** Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. */
+export type ConfluentUserInfoAuthenticationType = "USER_INFO" | "SASL_INHERIT";
+/** Authentication details for type `USER_INFO` with username and password for Confluent Schema Registry. */
+export interface ConfluentUserInfoAuthentication {
+  /** Authentication type discriminator. Specifies the authentication mechanism for Confluent Schema Registry. */
+  type: ConfluentUserInfoAuthenticationType | (string & {});
+  /** Password or Private Key for authentication. */
+  password: string | Redacted.Redacted<string>;
+  /** Username or Public Key for authentication. */
+  username: string;
+}
+/** Authentication configuration for Schema Registry. */
+export type SchemaRegistryAuthentication = ConfluentUserInfoAuthentication;
+/** List of Schema Registry endpoint URLs used by this connection. Each URL must use the http or https scheme and specify a valid host and optional port. */
+export type CreateGroupStreamConnectionRequestSchemaRegistryUrlsList = Array<string>;
+/** Azure-specific configuration for the connection. */
+export interface AzureConnectionInput {
+  /** Deprecated: Azure region where the storage account is located. */
+  region?: string | undefined;
+  /** Unique ID of the Azure Service Principal that has access to the storage account. */
+  servicePrincipalId?: string | undefined;
+  /** Name of the Azure Storage Account to connect to. */
+  storageAccountName?: string | undefined;
+}
+/** GCP-specific configuration for the connection. */
+export interface StreamsGCPConnectionConfigInput {
+  /** Email address of the Google Cloud Platform (GCP) service account that Atlas Streams uses to connect to the GCP Pub/Sub resources. */
+  serviceAccountId?: string | undefined;
+}
+/** Catalog system the connection points at. Cannot be changed after creation. */
+export type CreateGroupStreamConnectionRequestCatalogProvider = "DATABRICKS_UNITY";
+/** Databricks service principal credentials used to obtain an OAuth token. */
+export interface StreamsDatabricksAuthentication {
+  /** OAuth client ID of the Databricks service principal. */
+  clientId: string;
+  /** OAuth client secret of the Databricks service principal. Never returned in responses; omit or leave blank on update to keep the stored secret. */
+  clientSecret: string | Redacted.Redacted<string>;
+}
+/** Databricks settings for a connection. */
+export interface StreamsDatabricksConnectionConfig {
+  authentication: StreamsDatabricksAuthentication;
+}
+/** Snowflake service user and key pair used to authenticate to Snowflake. */
+export interface StreamsSnowflakeAuthentication {
+  /** Snowflake account identifier. */
+  account: string;
+  /** Private key of the service user's key pair. Never returned in responses; omit or leave blank on update to keep the stored key. */
+  privateKey: string | Redacted.Redacted<string>;
+  /** Snowflake role the service user assumes. */
+  role: string;
+  /** Snowflake service user. */
+  user: string;
+}
+/** Snowflake settings for a connection. */
+export interface StreamsSnowflakeConnectionConfig {
+  authentication: StreamsSnowflakeAuthentication;
+}
 export interface CreateGroupStreamConnectionRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -16795,6 +17365,37 @@ export interface CreateGroupStreamConnectionRequest {
   region?: string | undefined;
   /** Connection type. */
   type?: CreateGroupStreamConnectionRequestType | (string & {}) | undefined;
+  /** Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting. */
+  clusterGroupId?: string | null | undefined;
+  /** Name of the cluster configured for this connection. */
+  clusterName?: string | undefined;
+  dbRoleToExecute?: DBRoleToExecuteInput | undefined;
+  authentication?: StreamsKafkaAuthenticationInput | undefined;
+  /** Comma separated list of server addresses. */
+  bootstrapServers?: string | undefined;
+  /** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
+  config?: CreateGroupStreamConnectionRequestConfigMap | undefined;
+  networking?: StreamsKafkaNetworkingInput | undefined;
+  security?: StreamsKafkaSecurityInput | undefined;
+  /** A map of key-value pairs that will be passed as headers for the request. */
+  headers?: CreateGroupStreamConnectionRequestHeadersMap | undefined;
+  /** The URL to be used for the request. */
+  url?: string | undefined;
+  aws?: StreamsAWSConnectionConfigInput | undefined;
+  publicPrivateNetworking?: StreamsPublicPrivateLinkNetworkingInput | undefined;
+  /** The Schema Registry provider. */
+  provider?: CreateGroupStreamConnectionRequestProvider | (string & {}) | undefined;
+  schemaRegistryAuthentication?: SchemaRegistryAuthentication | undefined;
+  /** List of Schema Registry endpoint URLs used by this connection. Each URL must use the http or https scheme and specify a valid host and optional port. */
+  schemaRegistryUrls?: CreateGroupStreamConnectionRequestSchemaRegistryUrlsList | undefined;
+  azure?: AzureConnectionInput | undefined;
+  gcp?: StreamsGCPConnectionConfigInput | undefined;
+  /** Base HTTPS URL of the catalog. Must be on the provider's domain: `*.cloud.databricks.com` or `*.azuredatabricks.net` for Databricks Unity, and `*.snowflakecomputing.com` for Snowflake Horizon. */
+  catalogUrl?: string | undefined;
+  /** Catalog system the connection points at. Cannot be changed after creation. */
+  catalogProvider?: CreateGroupStreamConnectionRequestCatalogProvider | (string & {}) | undefined;
+  databricks?: StreamsDatabricksConnectionConfig | undefined;
+  snowflake?: StreamsSnowflakeConnectionConfig | undefined;
 }
 /** List of one or more Uniform Resource Locators (URLs) that point to API sub-resources, related API resources, or both. RFC 5988 outlines these relationships. */
 export type DBRoleToExecuteLinksList = Array<Link>;
@@ -17831,6 +18432,10 @@ export type StreamsConnectionOutput =
   | StreamsDataCatalogConnectionOutput;
 /** Connection type. */
 export type CreateGroupStreamConnectionFailoverConnectionRequestType = "Kafka" | "Cluster";
+/** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
+export type CreateGroupStreamConnectionFailoverConnectionRequestConfigMap = {
+  [key: string]: string | undefined;
+};
 export interface CreateGroupStreamConnectionFailoverConnectionRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -17848,6 +18453,18 @@ export interface CreateGroupStreamConnectionFailoverConnectionRequest {
   region?: string | undefined;
   /** Connection type. */
   type?: CreateGroupStreamConnectionFailoverConnectionRequestType | (string & {}) | undefined;
+  authentication?: StreamsKafkaAuthenticationInput | undefined;
+  /** Comma separated list of server addresses. */
+  bootstrapServers?: string | undefined;
+  /** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
+  config?: CreateGroupStreamConnectionFailoverConnectionRequestConfigMap | undefined;
+  networking?: StreamsKafkaNetworkingInput | undefined;
+  security?: StreamsKafkaSecurityInput | undefined;
+  /** Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting. */
+  clusterGroupId?: string | null | undefined;
+  /** Name of the cluster configured for this connection. */
+  clusterName?: string | undefined;
+  dbRoleToExecute?: DBRoleToExecuteInput | undefined;
 }
 /** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
 export type StreamsFailoverClusterConnectionOutputConfigMap = { [key: string]: string | undefined };
@@ -18608,6 +19225,15 @@ export type CreateOrgLogIntegrationRequestLogTypesList = Array<
 >;
 /** Type of log integration. Identifies which service will receive the exported events. This value cannot be modified after the integration is created. */
 export type CreateOrgLogIntegrationRequestType = "OTEL_LOG_EXPORT";
+/** HTTP header with name and value. */
+export interface OrgLogIntegrationHeader {
+  /** Header name. */
+  name: string;
+  /** Header value. Redacted in responses. */
+  value: string | Redacted.Redacted<string>;
+}
+/** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
+export type CreateOrgLogIntegrationRequestOtelSuppliedHeadersList = Array<OrgLogIntegrationHeader>;
 export interface CreateOrgLogIntegrationRequest {
   /** Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. */
   orgId: string;
@@ -18619,6 +19245,12 @@ export interface CreateOrgLogIntegrationRequest {
   logTypes: CreateOrgLogIntegrationRequestLogTypesList;
   /** Type of log integration. Identifies which service will receive the exported events. This value cannot be modified after the integration is created. */
   type: CreateOrgLogIntegrationRequestType | (string & {});
+  /** Requests a one-time backfill of historical events to this integration's sink. */
+  eventBackfill?: EventBackfillRequest | null | undefined;
+  /** OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters. */
+  otelEndpoint?: string | undefined;
+  /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
+  otelSuppliedHeaders?: CreateOrgLogIntegrationRequestOtelSuppliedHeadersList | undefined;
 }
 export type CreateOrgLogIntegrationResponseLogTypesItem = "EVENTS";
 /** Array of log types exported by this integration. */
@@ -31561,13 +32193,6 @@ export type OrgOtelLogIntegrationResponseLogTypesList =
   Array<OrgOtelLogIntegrationResponseLogTypesItem>;
 /** Type of log integration. Identifies which service will receive the exported events. This value cannot be modified after the integration is created. */
 export type OrgOtelLogIntegrationResponseType = "OTEL_LOG_EXPORT";
-/** HTTP header with name and value. */
-export interface OrgLogIntegrationHeader {
-  /** Header name. */
-  name: string;
-  /** Header value. Redacted in responses. */
-  value: string | Redacted.Redacted<string>;
-}
 /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. Values are redacted. */
 export type OrgOtelLogIntegrationResponseOtelSuppliedHeadersList = Array<OrgLogIntegrationHeader>;
 /** Details to integrate OpenTelemetry event export with one Atlas organization. */
@@ -32660,6 +33285,39 @@ export interface UpdateFederationSettingConnectedOrgConfigRoleMappingRequest {
 export type UpdateFederationSettingIdentityProviderRequestIdpType = "WORKFORCE" | "WORKLOAD";
 /** String enum that indicates the protocol of the identity provider. Either SAML or OIDC. */
 export type UpdateFederationSettingIdentityProviderRequestProtocol = "SAML" | "OIDC";
+/** List that contains the domains associated with the identity provider. */
+export type UpdateFederationSettingIdentityProviderRequestAssociatedDomainsList = Array<string>;
+export interface X509CertificateUpdate {
+  /** Certificate content. */
+  content?: string | undefined;
+  /** Latest date that the certificate is valid. This parameter expresses its value in the ISO 8601 timestamp format in UTC. */
+  notAfter?: string | undefined;
+  /** Earliest date that the certificate is valid. This parameter expresses its value in the ISO 8601 timestamp format in UTC. */
+  notBefore?: string | undefined;
+}
+/** List of certificates in the file. */
+export type PemFileInfoUpdateCertificatesList = Array<X509CertificateUpdate>;
+/** PEM file information for the identity provider's current certificates. */
+export interface PemFileInfoUpdate {
+  /** List of certificates in the file. */
+  certificates?: PemFileInfoUpdateCertificatesList | undefined;
+  /** Human-readable label given to the file. */
+  fileName?: string | undefined;
+}
+/** SAML Authentication Request Protocol HTTP method binding (POST or REDIRECT) that Federated Authentication uses to send the authentication request. */
+export type UpdateFederationSettingIdentityProviderRequestRequestBinding =
+  | "HTTP-POST"
+  | "HTTP-REDIRECT";
+/** Signature algorithm that Federated Authentication uses to encrypt the identity provider signature. */
+export type UpdateFederationSettingIdentityProviderRequestResponseSignatureAlgorithm =
+  | "SHA-1"
+  | "SHA-256";
+/** String enum that indicates whether the identity provider is active. */
+export type UpdateFederationSettingIdentityProviderRequestStatus = "ACTIVE" | "INACTIVE";
+/** Indicates whether authorization is granted based on group membership or user ID. */
+export type UpdateFederationSettingIdentityProviderRequestAuthorizationType = "GROUP" | "USER";
+/** Scopes that MongoDB applications will request from the authorization endpoint. */
+export type UpdateFederationSettingIdentityProviderRequestRequestedScopesList = Array<string>;
 export interface UpdateFederationSettingIdentityProviderRequest {
   /** Unique 24-hexadecimal digit string that identifies your federation. */
   federationSettingsId: string;
@@ -32677,6 +33335,44 @@ export interface UpdateFederationSettingIdentityProviderRequest {
   issuerUri?: string | undefined;
   /** String enum that indicates the protocol of the identity provider. Either SAML or OIDC. */
   protocol?: UpdateFederationSettingIdentityProviderRequestProtocol | (string & {}) | undefined;
+  /** List that contains the domains associated with the identity provider. */
+  associatedDomains?:
+    | UpdateFederationSettingIdentityProviderRequestAssociatedDomainsList
+    | undefined;
+  pemFileInfo?: PemFileInfoUpdate | undefined;
+  /** SAML Authentication Request Protocol HTTP method binding (POST or REDIRECT) that Federated Authentication uses to send the authentication request. */
+  requestBinding?:
+    | UpdateFederationSettingIdentityProviderRequestRequestBinding
+    | (string & {})
+    | undefined;
+  /** Signature algorithm that Federated Authentication uses to encrypt the identity provider signature. */
+  responseSignatureAlgorithm?:
+    | UpdateFederationSettingIdentityProviderRequestResponseSignatureAlgorithm
+    | (string & {})
+    | undefined;
+  /** Custom SSO URL for the identity provider. */
+  slug?: string | undefined;
+  /** Flag that indicates whether the identity provider has SSO debug enabled. */
+  ssoDebugEnabled?: boolean | undefined;
+  /** URL that points to the receiver of the SAML authentication request. */
+  ssoUrl?: string | undefined;
+  /** String enum that indicates whether the identity provider is active. */
+  status?: UpdateFederationSettingIdentityProviderRequestStatus | (string & {}) | null | undefined;
+  /** Identifier of the intended recipient of the token. */
+  audience?: string | undefined;
+  /** Indicates whether authorization is granted based on group membership or user ID. */
+  authorizationType?:
+    | UpdateFederationSettingIdentityProviderRequestAuthorizationType
+    | (string & {})
+    | undefined;
+  /** Client identifier that is assigned to an application by the Identity Provider. */
+  clientId?: string | undefined;
+  /** Identifier of the claim which contains IdP Group IDs in the token. */
+  groupsClaim?: string | undefined;
+  /** Scopes that MongoDB applications will request from the authorization endpoint. */
+  requestedScopes?: UpdateFederationSettingIdentityProviderRequestRequestedScopesList | undefined;
+  /** Identifier of the claim which contains the user ID in the token. */
+  userClaim?: string | undefined;
 }
 /** List that contains key-value pairs between 1 to 255 characters in length for tagging and categorizing the project. */
 export type UpdateGroupRequestTagsList = Array<ResourceTag>;
@@ -33426,6 +34122,153 @@ export type UpdateGroupContainerRequestProviderName =
   | "AZURE"
   | "TENANT"
   | "SERVERLESS";
+/** List of GCP regions to which you want to deploy this MongoDB Cloud network peering container. In this MongoDB Cloud project, you can deploy clusters only to the GCP regions in this list. To deploy MongoDB Cloud clusters to other GCP regions, create additional projects. */
+export type UpdateGroupContainerRequestRegionsItem =
+  | "AFRICA_SOUTH_1"
+  | "ASIA_EAST_2"
+  | "ASIA_NORTHEAST_2"
+  | "ASIA_NORTHEAST_3"
+  | "ASIA_SOUTH_1"
+  | "ASIA_SOUTH_2"
+  | "ASIA_SOUTHEAST_2"
+  | "AUSTRALIA_SOUTHEAST_1"
+  | "AUSTRALIA_SOUTHEAST_2"
+  | "CENTRAL_US"
+  | "EASTERN_ASIA_PACIFIC"
+  | "EASTERN_US"
+  | "EUROPE_CENTRAL_2"
+  | "EUROPE_NORTH_1"
+  | "EUROPE_WEST_2"
+  | "EUROPE_WEST_3"
+  | "EUROPE_WEST_4"
+  | "EUROPE_WEST_6"
+  | "EUROPE_WEST_10"
+  | "EUROPE_WEST_12"
+  | "MIDDLE_EAST_CENTRAL_1"
+  | "MIDDLE_EAST_CENTRAL_2"
+  | "MIDDLE_EAST_WEST_1"
+  | "NORTH_AMERICA_NORTHEAST_1"
+  | "NORTH_AMERICA_NORTHEAST_2"
+  | "NORTH_AMERICA_SOUTH_1"
+  | "NORTHEASTERN_ASIA_PACIFIC"
+  | "SOUTH_AMERICA_EAST_1"
+  | "SOUTH_AMERICA_WEST_1"
+  | "SOUTHEASTERN_ASIA_PACIFIC"
+  | "US_EAST_4"
+  | "US_EAST_5"
+  | "US_WEST_2"
+  | "US_WEST_3"
+  | "US_WEST_4"
+  | "US_SOUTH_1"
+  | "WESTERN_EUROPE"
+  | "WESTERN_US";
+/** List of GCP regions to which you want to deploy this MongoDB Cloud network peering container. In this MongoDB Cloud project, you can deploy clusters only to the GCP regions in this list. To deploy MongoDB Cloud clusters to other GCP regions, create additional projects. */
+export type UpdateGroupContainerRequestRegionsList = Array<
+  UpdateGroupContainerRequestRegionsItem | (string & {})
+>;
+/** Geographic area that Amazon Web Services (AWS) defines to which MongoDB Cloud deployed this network peering container. */
+export type UpdateGroupContainerRequestRegionName =
+  | "US_EAST_1"
+  | "US_EAST_2"
+  | "US_WEST_1"
+  | "US_WEST_2"
+  | "CA_CENTRAL_1"
+  | "EU_NORTH_1"
+  | "EU_WEST_1"
+  | "EU_WEST_2"
+  | "EU_WEST_3"
+  | "EU_CENTRAL_1"
+  | "EU_CENTRAL_2"
+  | "SA_EAST_1"
+  | "AP_EAST_1"
+  | "AP_EAST_2"
+  | "AP_SOUTHEAST_2"
+  | "AP_SOUTHEAST_3"
+  | "AP_SOUTHEAST_4"
+  | "AP_SOUTHEAST_5"
+  | "AP_SOUTHEAST_6"
+  | "AP_SOUTHEAST_7"
+  | "AP_NORTHEAST_1"
+  | "AP_NORTHEAST_2"
+  | "AP_NORTHEAST_3"
+  | "AP_SOUTHEAST_1"
+  | "AP_SOUTH_1"
+  | "AP_SOUTH_2"
+  | "CN_NORTH_1"
+  | "CN_NORTHWEST_1"
+  | "ME_CENTRAL_1"
+  | "ME_SOUTH_1"
+  | "AF_SOUTH_1"
+  | "EU_SOUTH_1"
+  | "EU_SOUTH_2"
+  | "IL_CENTRAL_1"
+  | "CA_WEST_1"
+  | "MX_CENTRAL_1"
+  | "GLOBAL"
+  | "US_GOV_WEST_1"
+  | "US_GOV_EAST_1";
+/** Azure region to which MongoDB Cloud deployed this network peering container. */
+export type UpdateGroupContainerRequestRegion =
+  | "US_CENTRAL"
+  | "US_EAST"
+  | "US_EAST_2"
+  | "US_EAST_2_EUAP"
+  | "US_NORTH_CENTRAL"
+  | "US_WEST"
+  | "US_SOUTH_CENTRAL"
+  | "EUROPE_NORTH"
+  | "EUROPE_WEST"
+  | "US_WEST_CENTRAL"
+  | "US_WEST_2"
+  | "US_WEST_3"
+  | "CANADA_EAST"
+  | "CANADA_CENTRAL"
+  | "BRAZIL_SOUTH"
+  | "BRAZIL_SOUTHEAST"
+  | "AUSTRALIA_EAST"
+  | "AUSTRALIA_SOUTH_EAST"
+  | "AUSTRALIA_CENTRAL"
+  | "AUSTRALIA_CENTRAL_2"
+  | "UAE_NORTH"
+  | "GERMANY_WEST_CENTRAL"
+  | "GERMANY_NORTH"
+  | "SWITZERLAND_NORTH"
+  | "SWITZERLAND_WEST"
+  | "SWEDEN_CENTRAL"
+  | "SWEDEN_SOUTH"
+  | "UK_SOUTH"
+  | "UK_WEST"
+  | "INDIA_CENTRAL"
+  | "INDIA_WEST"
+  | "INDIA_SOUTH"
+  | "CHINA_EAST"
+  | "CHINA_NORTH"
+  | "ASIA_EAST"
+  | "JAPAN_EAST"
+  | "JAPAN_WEST"
+  | "ASIA_SOUTH_EAST"
+  | "KOREA_CENTRAL"
+  | "KOREA_SOUTH"
+  | "FRANCE_CENTRAL"
+  | "FRANCE_SOUTH"
+  | "SOUTH_AFRICA_NORTH"
+  | "SOUTH_AFRICA_WEST"
+  | "NORWAY_EAST"
+  | "NORWAY_WEST"
+  | "UAE_CENTRAL"
+  | "QATAR_CENTRAL"
+  | "POLAND_CENTRAL"
+  | "ISRAEL_CENTRAL"
+  | "ITALY_NORTH"
+  | "SPAIN_CENTRAL"
+  | "MEXICO_CENTRAL"
+  | "NEW_ZEALAND_NORTH"
+  | "INDONESIA_CENTRAL"
+  | "MALAYSIA_WEST"
+  | "CHILE_CENTRAL"
+  | "US_GOV_VIRGINIA"
+  | "US_GOV_ARIZONA"
+  | "US_GOV_TEXAS";
 export interface UpdateGroupContainerRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -33437,6 +34280,14 @@ export interface UpdateGroupContainerRequest {
   pretty?: boolean | undefined;
   /** Cloud service provider that serves the requested network peering containers. */
   providerName?: UpdateGroupContainerRequestProviderName | (string & {}) | undefined;
+  /** IP addresses expressed in Classless Inter-Domain Routing (CIDR) notation that MongoDB Cloud uses for the network peering containers in your project. MongoDB Cloud assigns all of the project's clusters deployed to this cloud provider an IP address from this range. MongoDB Cloud locks this value if an M10 or greater cluster or a network peering connection exists in this project. These CIDR blocks must fall within the ranges reserved per RFC 1918. GCP further limits the block to a lower bound of the `/18` range. To modify the CIDR block, the target project cannot have: - Any M10 or greater clusters - Any other VPC peering connections You can also create a new project and create a network peering connection to set the desired MongoDB Cloud network peering container CIDR block for that project. MongoDB Cloud limits the number of MongoDB nodes per network peering connection based on the CIDR block and the region selected for the project. **Example:** A project in an Google Cloud (GCP) region supporting three availability zones and an MongoDB CIDR network peering container block of limit of `/24` equals 27 three-node replica sets. */
+  atlasCidrBlock?: string | undefined;
+  /** List of GCP regions to which you want to deploy this MongoDB Cloud network peering container. In this MongoDB Cloud project, you can deploy clusters only to the GCP regions in this list. To deploy MongoDB Cloud clusters to other GCP regions, create additional projects. */
+  regions?: UpdateGroupContainerRequestRegionsList | undefined;
+  /** Geographic area that Amazon Web Services (AWS) defines to which MongoDB Cloud deployed this network peering container. */
+  regionName?: UpdateGroupContainerRequestRegionName | (string & {}) | undefined;
+  /** Azure region to which MongoDB Cloud deployed this network peering container. */
+  region?: UpdateGroupContainerRequestRegion | (string & {}) | undefined;
 }
 /** List of the individual privilege actions that the role grants. */
 export type UpdateGroupCustomDbRoleRoleRequestActionsList = Array<DatabasePrivilegeAction>;
@@ -33671,6 +34522,10 @@ export type UpdateGroupIntegrationRequestType =
   | "HIP_CHAT"
   | "PROMETHEUS"
   | "MICROSOFT_TEAMS";
+/** PagerDuty region that indicates the API Uniform Resource Locator (URL) to use. */
+export type UpdateGroupIntegrationRequestRegion = "US" | "EU";
+/** Desired method to discover the Prometheus service. */
+export type UpdateGroupIntegrationRequestServiceDiscovery = "http" | "file";
 export interface UpdateGroupIntegrationRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -33690,6 +34545,58 @@ export interface UpdateGroupIntegrationRequest {
   id?: string | null | undefined;
   /** Integration type. */
   type?: UpdateGroupIntegrationRequestType | (string & {}) | undefined;
+  /** PagerDuty region that indicates the API Uniform Resource Locator (URL) to use. */
+  region?: UpdateGroupIntegrationRequestRegion | (string & {}) | undefined;
+  /** Service key associated with your PagerDuty account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
+  serviceKey?: string | undefined;
+  /** Key that allows MongoDB Cloud to access your Slack account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. **IMPORTANT**: Slack integrations now use the OAuth2 verification method and must be initially configured, or updated from a legacy integration, through the Atlas third-party service integrations page. Legacy tokens will soon no longer be supported. */
+  apiToken?: string | Redacted.Redacted<string> | undefined;
+  /** Name of the Slack channel to which MongoDB Cloud sends alert notifications. */
+  channelName?: string | null | undefined;
+  /** Human-readable label that identifies your Slack team. Set this parameter when you configure a legacy Slack integration. */
+  teamName?: string | undefined;
+  /** Key that allows MongoDB Cloud to access your Datadog account. **NOTE**: After you create a notification which requires an API or integration key, the key appears partially redacted when you: * View or edit the alert through the Atlas UI. * Query the alert for the notification through the Atlas Administration API. */
+  apiKey?: string | Redacted.Redacted<string> | undefined;
+  /** Toggle sending collection latency metrics that includes database names and collection names and latency metrics on reads, writes, commands, and transactions. */
+  sendCollectionLatencyMetrics?: boolean | undefined;
+  /** Toggle sending database metrics that includes database names and metrics on the number of collections, storage size, and index size. */
+  sendDatabaseMetrics?: boolean | undefined;
+  /** Toggle sending query shape metrics that includes query hash and metrics on latency, execution frequency, documents returned, and timestamps. */
+  sendQueryStatsMetrics?: boolean | undefined;
+  /** Toggle sending sharding metrics that includes sharding distribution and chunk metrics per cluster, shard, and collection. */
+  sendShardingMetrics?: boolean | undefined;
+  /** Toggle sending user provided group and cluster resource tags with the Datadog metrics. */
+  sendUserProvidedResourceTags?: boolean | undefined;
+  /** Unique 40-hexadecimal digit string that identifies your New Relic account. */
+  accountId?: string | undefined;
+  /** Unique 40-hexadecimal digit string that identifies your New Relic license. **IMPORTANT**: Effective Wednesday, June 16th, 2021, New Relic no longer supports the plugin-based integration with MongoDB. We do not recommend that you sign up for the plugin-based integration. Consider configuring an alternative monitoring integration before June 16th to maintain visibility into your MongoDB deployments. */
+  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  /** Query key used to access your New Relic account. */
+  readToken?: string | Redacted.Redacted<string> | undefined;
+  /** Insert key associated with your New Relic account. */
+  writeToken?: string | Redacted.Redacted<string> | undefined;
+  /** Routing key associated with your Splunk On-Call account. */
+  routingKey?: string | undefined;
+  /** HTTP body template for a webhook-based alert. The rendered output MUST be valid JSON -- MongoDB Cloud sends the rendered body with `Content-Type: application/json`. If the template fails to render, exceeds the 16 KB limit, or renders non-JSON output, MongoDB Cloud sends the webhook with its default JSON payload instead. */
+  bodyTemplate?: string | Redacted.Redacted<string> | undefined;
+  /** HTTP headers template for a webhook-based alert. The rendered output MUST be a JSON object mapping header name to header value (e.g. `{"X-Custom-Header": "static-value", "X-Alert-Id": "${id}"}`). Placeholders may reference any alert-view field plus `${eventType}`; the webhook secret and the signature header are NOT exposed to templates. If the template fails to render, exceeds the 4 KB limit, or renders output that is not a valid JSON name->value object, MongoDB Cloud sends the webhook with its default set of headers instead. */
+  headersTemplate?: string | Redacted.Redacted<string> | undefined;
+  /** An optional field returned if your webhook is configured with a secret. **NOTE**: When you view or edit the alert for a webhook notification, the secret appears completely redacted. */
+  secret?: string | Redacted.Redacted<string> | undefined;
+  /** Endpoint web address to which MongoDB Cloud sends notifications. **NOTE**: When you view or edit the alert for a webhook notification, the URL appears partially redacted. */
+  url?: string | undefined;
+  /** Flag that indicates whether someone has activated the Prometheus integration. */
+  enabled?: boolean | undefined;
+  /** Password needed to allow MongoDB Cloud to access your Prometheus account. */
+  password?: string | Redacted.Redacted<string> | undefined;
+  /** Toggle sending user provided group and cluster resource tags with the Prometheus metrics. */
+  sendUserProvidedResourceTagsEnabled?: boolean | undefined;
+  /** Desired method to discover the Prometheus service. */
+  serviceDiscovery?: UpdateGroupIntegrationRequestServiceDiscovery | (string & {}) | undefined;
+  /** Human-readable label that identifies your Prometheus incoming webhook. */
+  username?: string | undefined;
+  /** Endpoint web address of the Microsoft Teams webhook to which MongoDB Cloud sends notifications. **NOTE**: When you view or edit the alert for a Microsoft Teams notification, the URL appears partially redacted. */
+  microsoftTeamsWebhookUrl?: string | undefined;
 }
 export type UpdateGroupLogIntegrationRequestLogTypesItem =
   | "MONGOD"
@@ -33709,6 +34616,17 @@ export type UpdateGroupLogIntegrationRequestType =
   | "OTEL_LOG_EXPORT"
   | "SPLUNK_LOG_EXPORT"
   | "AZURE_LOG_EXPORT";
+/** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
+export type UpdateGroupLogIntegrationRequestRegion =
+  | "US1"
+  | "US3"
+  | "US5"
+  | "EU"
+  | "AP1"
+  | "AP2"
+  | "US1_FED";
+/** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
+export type UpdateGroupLogIntegrationRequestOtelSuppliedHeadersList = Array<Header>;
 export interface UpdateGroupLogIntegrationRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -33722,6 +34640,36 @@ export interface UpdateGroupLogIntegrationRequest {
   logTypes: UpdateGroupLogIntegrationRequestLogTypesList;
   /** Type of log integration. Identifies which service will receive the exported logs. This value cannot be modified after the integration is created. */
   type: UpdateGroupLogIntegrationRequestType | (string & {});
+  /** API key for authentication. */
+  apiKey?: string | Redacted.Redacted<string> | undefined;
+  /** Requests a one-time backfill of historical events to this integration's sink. */
+  eventBackfill?: EventBackfillRequest | null | undefined;
+  /** Datadog site/region for log ingestion. Valid values: US1, US3, US5, EU, AP1, AP2, US1_FED. */
+  region?: UpdateGroupLogIntegrationRequestRegion | (string & {}) | undefined;
+  /** Name of the bucket to store log files. */
+  bucketName?: string | undefined;
+  /** Path prefix where the log files will be stored. Atlas will add further sub-directories based on the log type. */
+  prefixPath?: string | undefined;
+  /** Unique 24-character hexadecimal string that identifies the Atlas Cloud Provider Access role. */
+  roleId?: string | undefined;
+  /** OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters. */
+  otelEndpoint?: string | undefined;
+  /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
+  otelSuppliedHeaders?: UpdateGroupLogIntegrationRequestOtelSuppliedHeadersList | undefined;
+  /** HTTP Event Collector (HEC) token for authentication. */
+  hecToken?: string | Redacted.Redacted<string> | undefined;
+  /** HTTP Event Collector (HEC) endpoint URL. */
+  hecUrl?: string | undefined;
+  /** Storage account name where logs will be stored. */
+  storageAccountName?: string | undefined;
+  /** Storage container name for log files. */
+  storageContainerName?: string | undefined;
+  /** Unique 24-character hexadecimal string that identifies the AWS IAM role that Atlas uses to access the S3 bucket. */
+  iamRoleId?: string | undefined;
+  /** AWS KMS key ID or ARN for server-side encryption (optional). If not provided, uses bucket default encryption settings. */
+  kmsKey?: string | null | undefined;
+  /** When true, uses the legacy daily-folder path structure compatible with Push-Based Log Export: `{prefix}/{cluster}/{hostname}/{logType}/{YYYY-MM-DD}/{timestamp}-{logType}.log`. When false (default), uses the flat timestamped structure: `{prefix}/{cluster}/{hostname}/{logType}/{timestamp}-{logType}.log`. */
+  useLegacyPathStructure?: boolean | undefined;
 }
 export interface UpdateGroupMaintenanceWindowRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
@@ -33827,6 +34775,26 @@ export interface UpdateGroupPeerRequest {
   containerId: string;
   /** Cloud service provider that serves the requested network peering connection. */
   providerName?: UpdateGroupPeerRequestProviderName | (string & {}) | undefined;
+  /** Amazon Web Services (AWS) region where the Virtual Peering Connection (VPC) that you peered with the MongoDB Cloud VPC resides. The resource returns `null` if your VPC and the MongoDB Cloud VPC reside in the same region. */
+  accepterRegionName?: string | undefined;
+  /** Unique twelve-digit string that identifies the Amazon Web Services (AWS) account that owns the VPC that you peered with the MongoDB Cloud VPC. */
+  awsAccountId?: string | undefined;
+  /** Internet Protocol (IP) addresses expressed in Classless Inter-Domain Routing (CIDR) notation of the VPC's subnet that you want to peer with the MongoDB Cloud VPC. */
+  routeTableCidrBlock?: string | undefined;
+  /** Unique string that identifies the VPC on Amazon Web Services (AWS) that you want to peer with the MongoDB Cloud VPC. */
+  vpcId?: string | undefined;
+  /** Unique string that identifies the Azure AD directory in which the VNet peered with the MongoDB Cloud VNet resides. */
+  azureDirectoryId?: string | undefined;
+  /** Unique string that identifies the Azure subscription in which the VNet you peered with the MongoDB Cloud VNet resides. */
+  azureSubscriptionId?: string | undefined;
+  /** Human-readable label that identifies the resource group in which the VNet to peer with the MongoDB Cloud VNet resides. */
+  resourceGroupName?: string | undefined;
+  /** Human-readable label that identifies the VNet that you want to peer with the MongoDB Cloud VNet. */
+  vnetName?: string | undefined;
+  /** Human-readable label that identifies the GCP project that contains the network that you want to peer with the MongoDB Cloud VPC. */
+  gcpProjectId?: string | undefined;
+  /** Human-readable label that identifies the network to peer with the MongoDB Cloud VPC. */
+  networkName?: string | undefined;
 }
 /** Human-readable label that identifies the cloud service provider for the private endpoint service which you want to update. */
 export type UpdateGroupPrivateEndpointEndpointServiceRequestCloudProvider = "AWS";
@@ -33918,6 +34886,16 @@ export type UpdateGroupStreamConnectionRequestType =
   | "SchemaRegistry"
   | "GCPPubSub"
   | "DataCatalog";
+/** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
+export type UpdateGroupStreamConnectionRequestConfigMap = { [key: string]: string | undefined };
+/** A map of key-value pairs that will be passed as headers for the request. */
+export type UpdateGroupStreamConnectionRequestHeadersMap = { [key: string]: string | undefined };
+/** The Schema Registry provider. */
+export type UpdateGroupStreamConnectionRequestProvider = "CONFLUENT";
+/** List of Schema Registry endpoint URLs used by this connection. Each URL must use the http or https scheme and specify a valid host and optional port. */
+export type UpdateGroupStreamConnectionRequestSchemaRegistryUrlsList = Array<string>;
+/** Catalog system the connection points at. Cannot be changed after creation. */
+export type UpdateGroupStreamConnectionRequestCatalogProvider = "DATABRICKS_UNITY";
 export interface UpdateGroupStreamConnectionRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -33935,9 +34913,44 @@ export interface UpdateGroupStreamConnectionRequest {
   region?: string | undefined;
   /** Connection type. */
   type?: UpdateGroupStreamConnectionRequestType | (string & {}) | undefined;
+  /** Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting. */
+  clusterGroupId?: string | null | undefined;
+  /** Name of the cluster configured for this connection. */
+  clusterName?: string | undefined;
+  dbRoleToExecute?: DBRoleToExecuteInput | undefined;
+  authentication?: StreamsKafkaAuthenticationInput | undefined;
+  /** Comma separated list of server addresses. */
+  bootstrapServers?: string | undefined;
+  /** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
+  config?: UpdateGroupStreamConnectionRequestConfigMap | undefined;
+  networking?: StreamsKafkaNetworkingInput | undefined;
+  security?: StreamsKafkaSecurityInput | undefined;
+  /** A map of key-value pairs that will be passed as headers for the request. */
+  headers?: UpdateGroupStreamConnectionRequestHeadersMap | undefined;
+  /** The URL to be used for the request. */
+  url?: string | undefined;
+  aws?: StreamsAWSConnectionConfigInput | undefined;
+  publicPrivateNetworking?: StreamsPublicPrivateLinkNetworkingInput | undefined;
+  /** The Schema Registry provider. */
+  provider?: UpdateGroupStreamConnectionRequestProvider | (string & {}) | undefined;
+  schemaRegistryAuthentication?: SchemaRegistryAuthentication | undefined;
+  /** List of Schema Registry endpoint URLs used by this connection. Each URL must use the http or https scheme and specify a valid host and optional port. */
+  schemaRegistryUrls?: UpdateGroupStreamConnectionRequestSchemaRegistryUrlsList | undefined;
+  azure?: AzureConnectionInput | undefined;
+  gcp?: StreamsGCPConnectionConfigInput | undefined;
+  /** Base HTTPS URL of the catalog. Must be on the provider's domain: `*.cloud.databricks.com` or `*.azuredatabricks.net` for Databricks Unity, and `*.snowflakecomputing.com` for Snowflake Horizon. */
+  catalogUrl?: string | undefined;
+  /** Catalog system the connection points at. Cannot be changed after creation. */
+  catalogProvider?: UpdateGroupStreamConnectionRequestCatalogProvider | (string & {}) | undefined;
+  databricks?: StreamsDatabricksConnectionConfig | undefined;
+  snowflake?: StreamsSnowflakeConnectionConfig | undefined;
 }
 /** Connection type. */
 export type UpdateGroupStreamConnectionFailoverConnectionRequestType = "Kafka" | "Cluster";
+/** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
+export type UpdateGroupStreamConnectionFailoverConnectionRequestConfigMap = {
+  [key: string]: string | undefined;
+};
 export interface UpdateGroupStreamConnectionFailoverConnectionRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
   groupId: string;
@@ -33957,6 +34970,18 @@ export interface UpdateGroupStreamConnectionFailoverConnectionRequest {
   region?: string | undefined;
   /** Connection type. */
   type?: UpdateGroupStreamConnectionFailoverConnectionRequestType | (string & {}) | undefined;
+  authentication?: StreamsKafkaAuthenticationInput | undefined;
+  /** Comma separated list of server addresses. */
+  bootstrapServers?: string | undefined;
+  /** Map of Kafka key-value pairs for optional configuration. This object is flat, and keys can have '.' characters. */
+  config?: UpdateGroupStreamConnectionFailoverConnectionRequestConfigMap | undefined;
+  networking?: StreamsKafkaNetworkingInput | undefined;
+  security?: StreamsKafkaSecurityInput | undefined;
+  /** Unique 24-hexadecimal digit string that identifies the project that contains the configured cluster. Required if the ID does not match the project containing the streams workspace. You must first enable the organization setting. */
+  clusterGroupId?: string | null | undefined;
+  /** Name of the cluster configured for this connection. */
+  clusterName?: string | undefined;
+  dbRoleToExecute?: DBRoleToExecuteInput | undefined;
 }
 export interface UpdateGroupStreamPrivateLinkConnectionRequest {
   /** Unique 24-hexadecimal digit string that identifies your project. Use the [/groups](#tag/Projects/operation/listProjects) endpoint to retrieve all projects to which the authenticated user has access. **NOTE**: Groups and projects are synonymous terms. Your group id is the same as your project id. For existing groups, your group/project id remains the same. The resource and corresponding endpoints use the term groups. */
@@ -34171,6 +35196,8 @@ export type UpdateOrgLogIntegrationRequestLogTypesList = Array<
 >;
 /** Type of log integration. Identifies which service will receive the exported events. This value cannot be modified after the integration is created. */
 export type UpdateOrgLogIntegrationRequestType = "OTEL_LOG_EXPORT";
+/** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
+export type UpdateOrgLogIntegrationRequestOtelSuppliedHeadersList = Array<OrgLogIntegrationHeader>;
 export interface UpdateOrgLogIntegrationRequest {
   /** Unique 24-hexadecimal digit string that identifies the organization that contains your projects. Use the [`/orgs`](#tag/Organizations/operation/listOrganizations) endpoint to retrieve all organizations to which the authenticated user has access. */
   orgId: string;
@@ -34184,6 +35211,12 @@ export interface UpdateOrgLogIntegrationRequest {
   logTypes: UpdateOrgLogIntegrationRequestLogTypesList;
   /** Type of log integration. Identifies which service will receive the exported events. This value cannot be modified after the integration is created. */
   type: UpdateOrgLogIntegrationRequestType | (string & {});
+  /** Requests a one-time backfill of historical events to this integration's sink. */
+  eventBackfill?: EventBackfillRequest | null | undefined;
+  /** OpenTelemetry collector endpoint URL. Must be HTTPS and not exceed 2048 characters. */
+  otelEndpoint?: string | undefined;
+  /** HTTP headers for authentication and configuration. Maximum 10 headers, total size limit 2KB. */
+  otelSuppliedHeaders?: UpdateOrgLogIntegrationRequestOtelSuppliedHeadersList | undefined;
 }
 export type UpdateOrgLogIntegrationResponseLogTypesItem = "EVENTS";
 /** Array of log types exported by this integration. */
@@ -36768,8 +37801,8 @@ export const acceptGroupStreamVpcPeeringConnection: API.OperationMethod<
   AcceptGroupStreamVpcPeeringConnectionError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17504, __c547, 0) as any as S.Schema<AcceptGroupStreamVpcPeeringConnectionRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<AcceptGroupStreamVpcPeeringConnectionResponse>,
+  input: __S(17568, __c549, 0) as any as S.Schema<AcceptGroupStreamVpcPeeringConnectionRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<AcceptGroupStreamVpcPeeringConnectionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -36786,8 +37819,8 @@ export const acknowledgeGroupAlert: API.OperationMethod<
   AcknowledgeGroupAlertError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18176, __c568, 0) as any as S.Schema<AcknowledgeGroupAlertRequest>,
-  output: __S(18208, __c569, 0) as any as S.Schema<AcknowledgeGroupAlertResponse>,
+  input: __S(18272, __c571, 0) as any as S.Schema<AcknowledgeGroupAlertRequest>,
+  output: __S(18304, __c572, 0) as any as S.Schema<AcknowledgeGroupAlertResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -36804,8 +37837,8 @@ export const addGroupApiKey: API.OperationMethod<
   AddGroupApiKeyError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18978, __c593, 2) as any as S.Schema<AddGroupApiKeyRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<AddGroupApiKeyResponse>,
+  input: __S(19074, __c596, 2) as any as S.Schema<AddGroupApiKeyRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<AddGroupApiKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -36822,8 +37855,8 @@ export const addGroupTeams: API.OperationMethod<
   AddGroupTeamsError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19522, __c610, 2) as any as S.Schema<AddGroupTeamsRequest>,
-  output: __S(19617, __c613, 1) as any as S.Schema<PaginatedTeamRoleView>,
+  input: __S(19618, __c613, 2) as any as S.Schema<AddGroupTeamsRequest>,
+  output: __S(19713, __c616, 1) as any as S.Schema<PaginatedTeamRoleView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -36845,7 +37878,7 @@ export const addGroupUserRole: API.OperationMethod<
   AddGroupUserRoleError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19968, __c624, 0) as any as S.Schema<AddGroupUserRoleRequest>,
+  input: __S(20064, __c627, 0) as any as S.Schema<AddGroupUserRoleRequest>,
   output: S.Unknown as any as S.Schema<GroupUserResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -36950,7 +37983,7 @@ export const cancelGroupClusterBackupRestoreJob: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<CancelGroupClusterBackupRestoreJobRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<CancelGroupClusterBackupRestoreJobResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<CancelGroupClusterBackupRestoreJobResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37323,7 +38356,7 @@ export const createGroupClusterIndexRollingIndex: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10019, __c313, 3) as any as S.Schema<CreateGroupClusterIndexRollingIndexRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<CreateGroupClusterIndexRollingIndexResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<CreateGroupClusterIndexRollingIndexResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37461,7 +38494,7 @@ export const createGroupClusterShardKeyAnalysis: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12608, __c394, 0) as any as S.Schema<CreateGroupClusterShardKeyAnalysisRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<CreateGroupClusterShardKeyAnalysisResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<CreateGroupClusterShardKeyAnalysisResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37507,7 +38540,7 @@ export const createGroupCustomDbRoleRole: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13312, __c416, 0) as any as S.Schema<CreateGroupCustomDbRoleRoleRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<CreateGroupCustomDbRoleRoleResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<CreateGroupCustomDbRoleRoleResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37601,8 +38634,8 @@ export const createGroupEncryptionAtRestPrivateEndpoint: API.OperationMethod<
     0,
   ) as any as S.Schema<CreateGroupEncryptionAtRestPrivateEndpointRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<CreateGroupEncryptionAtRestPrivateEndpointResponse>,
   errors: [Forbidden, NotFound],
@@ -37731,8 +38764,8 @@ export const createGroupMcpConfig: API.OperationMethod<
   CreateGroupMcpConfigError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17248, __c539, 0) as any as S.Schema<CreateGroupMcpConfigRequest>,
-  output: __S(17280, __c540, 0) as any as S.Schema<GroupMcpConfigResponse>,
+  input: __S(17312, __c541, 0) as any as S.Schema<CreateGroupMcpConfigRequest>,
+  output: __S(17344, __c542, 0) as any as S.Schema<GroupMcpConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37754,8 +38787,8 @@ export const createGroupMcpConfigSecret: API.OperationMethod<
   CreateGroupMcpConfigSecretError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17568, __c549, 0) as any as S.Schema<CreateGroupMcpConfigSecretRequest>,
-  output: __S(17600, __c550, 0) as any as S.Schema<ServiceAccountSecret>,
+  input: __S(17632, __c551, 0) as any as S.Schema<CreateGroupMcpConfigSecretRequest>,
+  output: __S(17664, __c552, 0) as any as S.Schema<ServiceAccountSecret>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37776,8 +38809,8 @@ export const createGroupMetricIntegration: API.OperationMethod<
   CreateGroupMetricIntegrationError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17632, __c551, 0) as any as S.Schema<CreateGroupMetricIntegrationRequest>,
-  output: __S(17668, __c552, 4) as any as S.Schema<MetricIntegrationResponse>,
+  input: __S(17696, __c553, 0) as any as S.Schema<CreateGroupMetricIntegrationRequest>,
+  output: __S(17732, __c554, 4) as any as S.Schema<MetricIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37799,7 +38832,7 @@ export const createGroupPeer: API.OperationMethod<
   CreateGroupPeerError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17760, __c555, 0) as any as S.Schema<CreateGroupPeerRequest>,
+  input: __S(17792, __c556, 0) as any as S.Schema<CreateGroupPeerRequest>,
   output: S.Unknown as any as S.Schema<BaseNetworkPeeringConnectionSettings>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -37821,7 +38854,7 @@ export const createGroupPrivateEndpointEndpointService: API.OperationMethod<
   CreateGroupPrivateEndpointEndpointServiceError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17792, __c556, 0) as any as S.Schema<CreateGroupPrivateEndpointEndpointServiceRequest>,
+  input: __S(17824, __c557, 0) as any as S.Schema<CreateGroupPrivateEndpointEndpointServiceRequest>,
   output: S.Unknown as any as S.Schema<EndpointService>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -37846,9 +38879,9 @@ export const createGroupPrivateEndpointEndpointServiceEndpoint: API.OperationMet
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    17824,
-    __c557,
-    0,
+    17858,
+    __c558,
+    2,
   ) as any as S.Schema<CreateGroupPrivateEndpointEndpointServiceEndpointRequest>,
   output: S.Unknown as any as S.Schema<PrivateLinkEndpoint>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
@@ -37872,11 +38905,11 @@ export const createGroupPrivateNetworkSettingEndpointId: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    17856,
-    __c558,
+    17888,
+    __c559,
     0,
   ) as any as S.Schema<CreateGroupPrivateNetworkSettingEndpointIdRequest>,
-  output: __S(17921, __c560, 1) as any as S.Schema<PaginatedPrivateNetworkEndpointIdEntryView>,
+  output: __S(17953, __c561, 1) as any as S.Schema<PaginatedPrivateNetworkEndpointIdEntryView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37897,8 +38930,8 @@ export const createGroupServiceAccount: API.OperationMethod<
   CreateGroupServiceAccountError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17952, __c561, 0) as any as S.Schema<CreateGroupServiceAccountRequest>,
-  output: __S(17984, __c562, 0) as any as S.Schema<GroupServiceAccount>,
+  input: __S(17984, __c562, 0) as any as S.Schema<CreateGroupServiceAccountRequest>,
+  output: __S(18016, __c563, 0) as any as S.Schema<GroupServiceAccount>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37920,8 +38953,8 @@ export const createGroupServiceAccountAccessList: API.OperationMethod<
   CreateGroupServiceAccountAccessListError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18048, __c564, 0) as any as S.Schema<CreateGroupServiceAccountAccessListRequest>,
-  output: __S(18080, __c565, 0) as any as S.Schema<PaginatedServiceAccountIPAccessEntryView>,
+  input: __S(18080, __c565, 0) as any as S.Schema<CreateGroupServiceAccountAccessListRequest>,
+  output: __S(18112, __c566, 0) as any as S.Schema<PaginatedServiceAccountIPAccessEntryView>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37942,8 +38975,8 @@ export const createGroupServiceAccountSecret: API.OperationMethod<
   CreateGroupServiceAccountSecretError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18112, __c566, 0) as any as S.Schema<CreateGroupServiceAccountSecretRequest>,
-  output: __S(17600, __c550, 0) as any as S.Schema<ServiceAccountSecret>,
+  input: __S(18144, __c567, 0) as any as S.Schema<CreateGroupServiceAccountSecretRequest>,
+  output: __S(17664, __c552, 0) as any as S.Schema<ServiceAccountSecret>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -37965,7 +38998,7 @@ export const createGroupStreamConnection: API.OperationMethod<
   CreateGroupStreamConnectionError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18144, __c567, 0) as any as S.Schema<CreateGroupStreamConnectionRequest>,
+  input: __S(18176, __c568, 0) as any as S.Schema<CreateGroupStreamConnectionRequest>,
   output: S.Unknown as any as S.Schema<StreamsConnectionOutput>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -37989,8 +39022,8 @@ export const createGroupStreamConnectionFailoverConnection: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    18240,
-    __c570,
+    18336,
+    __c573,
     0,
   ) as any as S.Schema<CreateGroupStreamConnectionFailoverConnectionRequest>,
   output: S.Unknown as any as S.Schema<StreamsFailoverConnectionOutput>,
@@ -38015,8 +39048,8 @@ export const createGroupStreamPrivateLinkConnection: API.OperationMethod<
   CreateGroupStreamPrivateLinkConnectionError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18272, __c571, 0) as any as S.Schema<CreateGroupStreamPrivateLinkConnectionRequest>,
-  output: __S(18304, __c572, 0) as any as S.Schema<StreamsPrivateLinkConnection>,
+  input: __S(18368, __c574, 0) as any as S.Schema<CreateGroupStreamPrivateLinkConnectionRequest>,
+  output: __S(18400, __c575, 0) as any as S.Schema<StreamsPrivateLinkConnection>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38038,8 +39071,8 @@ export const createGroupStreamProcessor: API.OperationMethod<
   CreateGroupStreamProcessorError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18337, __c573, 1) as any as S.Schema<CreateGroupStreamProcessorRequest>,
-  output: __S(18338, __c573, 2) as any as S.Schema<StreamsProcessor>,
+  input: __S(18433, __c576, 1) as any as S.Schema<CreateGroupStreamProcessorRequest>,
+  output: __S(18434, __c576, 2) as any as S.Schema<StreamsProcessor>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38062,13 +39095,13 @@ export const createGroupStreamsWorkspacePrivateEndpoint: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    18464,
-    __c577,
+    18560,
+    __c580,
     0,
   ) as any as S.Schema<CreateGroupStreamsWorkspacePrivateEndpointRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<CreateGroupStreamsWorkspacePrivateEndpointResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
@@ -38091,8 +39124,8 @@ export const createGroupStreamWorkspace: API.OperationMethod<
   CreateGroupStreamWorkspaceError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18497, __c578, 1) as any as S.Schema<CreateGroupStreamWorkspaceRequest>,
-  output: __S(18564, __c580, 4) as any as S.Schema<StreamsTenantOutput>,
+  input: __S(18593, __c581, 1) as any as S.Schema<CreateGroupStreamWorkspaceRequest>,
+  output: __S(18660, __c583, 4) as any as S.Schema<StreamsTenantOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38109,8 +39142,8 @@ export const createOrg: API.OperationMethod<
   CreateOrgError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18626, __c582, 2) as any as S.Schema<CreateOrgRequest>,
-  output: __S(18627, __c582, 3) as any as S.Schema<CreateOrganizationResponse>,
+  input: __S(18722, __c585, 2) as any as S.Schema<CreateOrgRequest>,
+  output: __S(18723, __c585, 3) as any as S.Schema<CreateOrganizationResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38127,7 +39160,7 @@ export const createOrgApiKey: API.OperationMethod<
   CreateOrgApiKeyError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18752, __c586, 0) as any as S.Schema<CreateOrgApiKeyRequest>,
+  input: __S(18848, __c589, 0) as any as S.Schema<CreateOrgApiKeyRequest>,
   output: __S(5056, __c158, 0) as any as S.Schema<ApiKeyUserDetails>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -38150,8 +39183,8 @@ export const createOrgApiKeyAccessListEntry: API.OperationMethod<
   CreateOrgApiKeyAccessListEntryError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18786, __c587, 2) as any as S.Schema<CreateOrgApiKeyAccessListEntryRequest>,
-  output: __S(18849, __c589, 1) as any as S.Schema<PaginatedApiUserAccessListResponseView>,
+  input: __S(18882, __c590, 2) as any as S.Schema<CreateOrgApiKeyAccessListEntryRequest>,
+  output: __S(18945, __c592, 1) as any as S.Schema<PaginatedApiUserAccessListResponseView>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38172,10 +39205,10 @@ export const createOrgBillingCostExplorerUsageProcess: API.OperationMethod<
   CreateOrgBillingCostExplorerUsageProcessError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18880, __c590, 0) as any as S.Schema<CreateOrgBillingCostExplorerUsageProcessRequest>,
+  input: __S(18976, __c593, 0) as any as S.Schema<CreateOrgBillingCostExplorerUsageProcessRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<CreateOrgBillingCostExplorerUsageProcessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -38194,8 +39227,8 @@ export const createOrgInvoiceReport: API.OperationMethod<
   CreateOrgInvoiceReportError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18912, __c591, 0) as any as S.Schema<CreateOrgInvoiceReportRequest>,
-  output: __S(18944, __c592, 0) as any as S.Schema<InvoiceReportResponse>,
+  input: __S(19008, __c594, 0) as any as S.Schema<CreateOrgInvoiceReportRequest>,
+  output: __S(19040, __c595, 0) as any as S.Schema<InvoiceReportResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38216,8 +39249,8 @@ export const createOrgLiveMigrationLinkToken: API.OperationMethod<
   CreateOrgLiveMigrationLinkTokenError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19040, __c595, 0) as any as S.Schema<CreateOrgLiveMigrationLinkTokenRequest>,
-  output: __S(19041, __c595, 1) as any as S.Schema<TargetOrg>,
+  input: __S(19136, __c598, 0) as any as S.Schema<CreateOrgLiveMigrationLinkTokenRequest>,
+  output: __S(19137, __c598, 1) as any as S.Schema<TargetOrg>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38234,8 +39267,8 @@ export const createOrgLogIntegration: API.OperationMethod<
   CreateOrgLogIntegrationError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19072, __c596, 0) as any as S.Schema<CreateOrgLogIntegrationRequest>,
-  output: __S(19104, __c597, 0) as any as S.Schema<CreateOrgLogIntegrationResponse>,
+  input: __S(19168, __c599, 0) as any as S.Schema<CreateOrgLogIntegrationRequest>,
+  output: __S(19200, __c600, 0) as any as S.Schema<CreateOrgLogIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38252,8 +39285,8 @@ export const createOrgMcpConfig: API.OperationMethod<
   CreateOrgMcpConfigError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19136, __c598, 0) as any as S.Schema<CreateOrgMcpConfigRequest>,
-  output: __S(19168, __c599, 0) as any as S.Schema<OrgMcpConfigResponse>,
+  input: __S(19232, __c601, 0) as any as S.Schema<CreateOrgMcpConfigRequest>,
+  output: __S(19264, __c602, 0) as any as S.Schema<OrgMcpConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38275,8 +39308,8 @@ export const createOrgMcpConfigSecret: API.OperationMethod<
   CreateOrgMcpConfigSecretError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19200, __c600, 0) as any as S.Schema<CreateOrgMcpConfigSecretRequest>,
-  output: __S(17600, __c550, 0) as any as S.Schema<ServiceAccountSecret>,
+  input: __S(19296, __c603, 0) as any as S.Schema<CreateOrgMcpConfigSecretRequest>,
+  output: __S(17664, __c552, 0) as any as S.Schema<ServiceAccountSecret>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38293,8 +39326,8 @@ export const createOrgResourcePolicy: API.OperationMethod<
   CreateOrgResourcePolicyError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19232, __c601, 0) as any as S.Schema<CreateOrgResourcePolicyRequest>,
-  output: __S(19267, __c602, 3) as any as S.Schema<ApiAtlasResourcePolicyView>,
+  input: __S(19328, __c604, 0) as any as S.Schema<CreateOrgResourcePolicyRequest>,
+  output: __S(19363, __c605, 3) as any as S.Schema<ApiAtlasResourcePolicyView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38311,8 +39344,8 @@ export const createOrgServiceAccount: API.OperationMethod<
   CreateOrgServiceAccountError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19328, __c604, 0) as any as S.Schema<CreateOrgServiceAccountRequest>,
-  output: __S(18720, __c585, 0) as any as S.Schema<OrgServiceAccount>,
+  input: __S(19424, __c607, 0) as any as S.Schema<CreateOrgServiceAccountRequest>,
+  output: __S(18816, __c588, 0) as any as S.Schema<OrgServiceAccount>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38334,8 +39367,8 @@ export const createOrgServiceAccountAccessList: API.OperationMethod<
   CreateOrgServiceAccountAccessListError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19360, __c605, 0) as any as S.Schema<CreateOrgServiceAccountAccessListRequest>,
-  output: __S(18080, __c565, 0) as any as S.Schema<PaginatedServiceAccountIPAccessEntryView>,
+  input: __S(19456, __c608, 0) as any as S.Schema<CreateOrgServiceAccountAccessListRequest>,
+  output: __S(18112, __c566, 0) as any as S.Schema<PaginatedServiceAccountIPAccessEntryView>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38356,8 +39389,8 @@ export const createOrgServiceAccountSecret: API.OperationMethod<
   CreateOrgServiceAccountSecretError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19392, __c606, 0) as any as S.Schema<CreateOrgServiceAccountSecretRequest>,
-  output: __S(17600, __c550, 0) as any as S.Schema<ServiceAccountSecret>,
+  input: __S(19488, __c609, 0) as any as S.Schema<CreateOrgServiceAccountSecretRequest>,
+  output: __S(17664, __c552, 0) as any as S.Schema<ServiceAccountSecret>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38374,8 +39407,8 @@ export const createOrgTeam: API.OperationMethod<
   CreateOrgTeamError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19424, __c607, 0) as any as S.Schema<CreateOrgTeamRequest>,
-  output: __S(19425, __c607, 1) as any as S.Schema<Team>,
+  input: __S(19520, __c610, 0) as any as S.Schema<CreateOrgTeamRequest>,
+  output: __S(19521, __c610, 1) as any as S.Schema<Team>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38392,7 +39425,7 @@ export const createOrgUser: API.OperationMethod<
   CreateOrgUserError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19456, __c608, 0) as any as S.Schema<CreateOrgUserRequest>,
+  input: __S(19552, __c611, 0) as any as S.Schema<CreateOrgUserRequest>,
   output: S.Unknown as any as S.Schema<OrgUserResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -38414,8 +39447,8 @@ export const cutoverGroupLiveMigration: API.OperationMethod<
   CutoverGroupLiveMigrationError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19648, __c614, 0) as any as S.Schema<CutoverGroupLiveMigrationRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<CutoverGroupLiveMigrationResponse>,
+  input: __S(19744, __c617, 0) as any as S.Schema<CutoverGroupLiveMigrationRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<CutoverGroupLiveMigrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38436,8 +39469,8 @@ export const deauthorizeGroupCloudProviderAccessRole: API.OperationMethod<
   DeauthorizeGroupCloudProviderAccessRoleError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19680, __c615, 0) as any as S.Schema<DeauthorizeGroupCloudProviderAccessRoleRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeauthorizeGroupCloudProviderAccessRoleResponse>,
+  input: __S(19776, __c618, 0) as any as S.Schema<DeauthorizeGroupCloudProviderAccessRoleRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeauthorizeGroupCloudProviderAccessRoleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38458,8 +39491,8 @@ export const deferGroupMaintenanceWindow: API.OperationMethod<
   DeferGroupMaintenanceWindowError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19712, __c616, 0) as any as S.Schema<DeferGroupMaintenanceWindowRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeferGroupMaintenanceWindowResponse>,
+  input: __S(19808, __c619, 0) as any as S.Schema<DeferGroupMaintenanceWindowRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeferGroupMaintenanceWindowResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38476,8 +39509,8 @@ export const deleteFederationSetting: API.OperationMethod<
   DeleteFederationSettingError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19744, __c617, 0) as any as S.Schema<DeleteFederationSettingRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteFederationSettingResponse>,
+  input: __S(19840, __c620, 0) as any as S.Schema<DeleteFederationSettingRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteFederationSettingResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38499,13 +39532,13 @@ export const deleteFederationSettingConnectedOrgConfigRoleMapping: API.Operation
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    19776,
-    __c618,
+    19872,
+    __c621,
     0,
   ) as any as S.Schema<DeleteFederationSettingConnectedOrgConfigRoleMappingRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteFederationSettingConnectedOrgConfigRoleMappingResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -38528,8 +39561,8 @@ export const deleteFederationSettingIdentityProvider: API.OperationMethod<
   DeleteFederationSettingIdentityProviderError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19808, __c619, 0) as any as S.Schema<DeleteFederationSettingIdentityProviderRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteFederationSettingIdentityProviderResponse>,
+  input: __S(19904, __c622, 0) as any as S.Schema<DeleteFederationSettingIdentityProviderRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteFederationSettingIdentityProviderResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38546,8 +39579,8 @@ export const deleteGroup: API.OperationMethod<
   DeleteGroupError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19840, __c620, 0) as any as S.Schema<DeleteGroupRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupResponse>,
+  input: __S(19936, __c623, 0) as any as S.Schema<DeleteGroupRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38568,8 +39601,8 @@ export const deleteGroupAccessListEntry: API.OperationMethod<
   DeleteGroupAccessListEntryError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19872, __c621, 0) as any as S.Schema<DeleteGroupAccessListEntryRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupAccessListEntryResponse>,
+  input: __S(19968, __c624, 0) as any as S.Schema<DeleteGroupAccessListEntryRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupAccessListEntryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38586,8 +39619,8 @@ export const deleteGroupAiModelApiKey: API.OperationMethod<
   DeleteGroupAiModelApiKeyError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19904, __c622, 0) as any as S.Schema<DeleteGroupAiModelApiKeyRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupAiModelApiKeyResponse>,
+  input: __S(20000, __c625, 0) as any as S.Schema<DeleteGroupAiModelApiKeyRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupAiModelApiKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38604,8 +39637,8 @@ export const deleteGroupAlertConfig: API.OperationMethod<
   DeleteGroupAlertConfigError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19936, __c623, 0) as any as S.Schema<DeleteGroupAlertConfigRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupAlertConfigResponse>,
+  input: __S(20032, __c626, 0) as any as S.Schema<DeleteGroupAlertConfigRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupAlertConfigResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38626,8 +39659,8 @@ export const deleteGroupBackupExportBucket: API.OperationMethod<
   DeleteGroupBackupExportBucketError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20000, __c625, 0) as any as S.Schema<DeleteGroupBackupExportBucketRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupBackupExportBucketResponse>,
+  input: __S(20096, __c628, 0) as any as S.Schema<DeleteGroupBackupExportBucketRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupBackupExportBucketResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38644,8 +39677,8 @@ export const deleteGroupBackupPrivateEndpoint: API.OperationMethod<
   DeleteGroupBackupPrivateEndpointError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20032, __c626, 0) as any as S.Schema<DeleteGroupBackupPrivateEndpointRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupBackupPrivateEndpointResponse>,
+  input: __S(20128, __c629, 0) as any as S.Schema<DeleteGroupBackupPrivateEndpointRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupBackupPrivateEndpointResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38667,8 +39700,8 @@ export const deleteGroupCluster: API.OperationMethod<
   DeleteGroupClusterError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20064, __c627, 0) as any as S.Schema<DeleteGroupClusterRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupClusterResponse>,
+  input: __S(20160, __c630, 0) as any as S.Schema<DeleteGroupClusterRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupClusterResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38689,8 +39722,8 @@ export const deleteGroupClusterBackupSchedule: API.OperationMethod<
   DeleteGroupClusterBackupScheduleError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20096, __c628, 0) as any as S.Schema<DeleteGroupClusterBackupScheduleRequest>,
-  output: __S(20168, __c630, 8) as any as S.Schema<DiskBackupSnapshotSchedule20240805Output>,
+  input: __S(20192, __c631, 0) as any as S.Schema<DeleteGroupClusterBackupScheduleRequest>,
+  output: __S(20264, __c633, 8) as any as S.Schema<DiskBackupSnapshotSchedule20240805Output>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38711,8 +39744,8 @@ export const deleteGroupClusterBackupSnapshot: API.OperationMethod<
   DeleteGroupClusterBackupSnapshotError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20192, __c631, 0) as any as S.Schema<DeleteGroupClusterBackupSnapshotRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupClusterBackupSnapshotResponse>,
+  input: __S(20288, __c634, 0) as any as S.Schema<DeleteGroupClusterBackupSnapshotRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupClusterBackupSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38733,13 +39766,13 @@ export const deleteGroupClusterBackupSnapshotShardedCluster: API.OperationMethod
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    20224,
-    __c632,
+    20320,
+    __c635,
     0,
   ) as any as S.Schema<DeleteGroupClusterBackupSnapshotShardedClusterRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteGroupClusterBackupSnapshotShardedClusterResponse>,
   errors: [Forbidden, NotFound],
@@ -38762,8 +39795,8 @@ export const deleteGroupClusterGlobalWriteCustomZoneMapping: API.OperationMethod
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    20256,
-    __c633,
+    20352,
+    __c636,
     0,
   ) as any as S.Schema<DeleteGroupClusterGlobalWriteCustomZoneMappingRequest>,
   output: __S(9218, __c288, 2) as any as S.Schema<GeoSharding20240805>,
@@ -38788,8 +39821,8 @@ export const deleteGroupClusterGlobalWriteManagedNamespaces: API.OperationMethod
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    20288,
-    __c634,
+    20384,
+    __c637,
     0,
   ) as any as S.Schema<DeleteGroupClusterGlobalWriteManagedNamespacesRequest>,
   output: __S(9218, __c288, 2) as any as S.Schema<GeoSharding20240805>,
@@ -38809,8 +39842,8 @@ export const deleteGroupClusterOnlineArchive: API.OperationMethod<
   DeleteGroupClusterOnlineArchiveError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20320, __c635, 0) as any as S.Schema<DeleteGroupClusterOnlineArchiveRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupClusterOnlineArchiveResponse>,
+  input: __S(20416, __c638, 0) as any as S.Schema<DeleteGroupClusterOnlineArchiveRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupClusterOnlineArchiveResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38832,8 +39865,8 @@ export const deleteGroupClusterOverloadSimulation: API.OperationMethod<
   DeleteGroupClusterOverloadSimulationError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20352, __c636, 0) as any as S.Schema<DeleteGroupClusterOverloadSimulationRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupClusterOverloadSimulationResponse>,
+  input: __S(20448, __c639, 0) as any as S.Schema<DeleteGroupClusterOverloadSimulationRequest>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupClusterOverloadSimulationResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38855,7 +39888,7 @@ export const deleteGroupClusterQuerySampling: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<DeleteGroupClusterQuerySamplingRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupClusterQuerySamplingResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupClusterQuerySamplingResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38878,7 +39911,7 @@ export const deleteGroupClusterSearchDeployment: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeleteGroupClusterSearchDeploymentRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupClusterSearchDeploymentResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupClusterSearchDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38900,7 +39933,7 @@ export const deleteGroupClusterSearchIndex: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<DeleteGroupClusterSearchIndexRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupClusterSearchIndexResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupClusterSearchIndexResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38922,7 +39955,7 @@ export const deleteGroupClusterSearchIndexByName: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<DeleteGroupClusterSearchIndexByNameRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupClusterSearchIndexByNameResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupClusterSearchIndexByNameResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38945,7 +39978,7 @@ export const deleteGroupContainer: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<DeleteGroupContainerRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupContainerResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupContainerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38968,7 +40001,7 @@ export const deleteGroupCustomDbRoleRole: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DeleteGroupCustomDbRoleRoleRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupCustomDbRoleRoleResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupCustomDbRoleRoleResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -38986,7 +40019,7 @@ export const deleteGroupDatabaseUser: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeleteGroupDatabaseUserRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupDatabaseUserResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupDatabaseUserResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39004,7 +40037,7 @@ export const deleteGroupDataFederation: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<DeleteGroupDataFederationRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupDataFederationResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupDataFederationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39026,7 +40059,7 @@ export const deleteGroupDataFederationLimit: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<DeleteGroupDataFederationLimitRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupDataFederationLimitResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupDataFederationLimitResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39049,7 +40082,7 @@ export const deleteGroupFlexCluster: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<DeleteGroupFlexClusterRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupFlexClusterResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupFlexClusterResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39067,7 +40100,7 @@ export const deleteGroupIntegration: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteGroupIntegrationRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupIntegrationResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39090,7 +40123,7 @@ export const deleteGroupLimit: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeleteGroupLimitRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupLimitResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupLimitResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39112,7 +40145,7 @@ export const deleteGroupLogIntegration: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteGroupLogIntegrationRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupLogIntegrationResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupLogIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39135,7 +40168,7 @@ export const deleteGroupMcpConfig: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<DeleteGroupMcpConfigRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupMcpConfigResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupMcpConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39153,7 +40186,7 @@ export const deleteGroupMcpConfigSecret: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<DeleteGroupMcpConfigSecretRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupMcpConfigSecretResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupMcpConfigSecretResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39175,7 +40208,7 @@ export const deleteGroupMetricIntegration: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<DeleteGroupMetricIntegrationRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupMetricIntegrationResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupMetricIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39193,7 +40226,7 @@ export const deleteGroupPeer: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<DeleteGroupPeerRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupPeerResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupPeerResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39216,8 +40249,8 @@ export const deleteGroupPrivateEndpointEndpointService: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<DeleteGroupPrivateEndpointEndpointServiceRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteGroupPrivateEndpointEndpointServiceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -39246,8 +40279,8 @@ export const deleteGroupPrivateEndpointEndpointServiceEndpoint: API.OperationMet
     0,
   ) as any as S.Schema<DeleteGroupPrivateEndpointEndpointServiceEndpointRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteGroupPrivateEndpointEndpointServiceEndpointResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -39271,8 +40304,8 @@ export const deleteGroupPrivateNetworkSettingEndpointId: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<DeleteGroupPrivateNetworkSettingEndpointIdRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteGroupPrivateNetworkSettingEndpointIdResponse>,
   errors: [Forbidden, NotFound],
@@ -39292,7 +40325,7 @@ export const deleteGroupServiceAccount: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<DeleteGroupServiceAccountRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupServiceAccountResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupServiceAccountResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39315,8 +40348,8 @@ export const deleteGroupServiceAccountAccessListEntry: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<DeleteGroupServiceAccountAccessListEntryRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteGroupServiceAccountAccessListEntryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -39336,7 +40369,7 @@ export const deleteGroupServiceAccountSecret: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<DeleteGroupServiceAccountSecretRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupServiceAccountSecretResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupServiceAccountSecretResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39358,7 +40391,7 @@ export const deleteGroupStreamConnection: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<DeleteGroupStreamConnectionRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupStreamConnectionResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupStreamConnectionResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39384,8 +40417,8 @@ export const deleteGroupStreamConnectionFailoverConnection: API.OperationMethod<
     0,
   ) as any as S.Schema<DeleteGroupStreamConnectionFailoverConnectionRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteGroupStreamConnectionFailoverConnectionResponse>,
   errors: [Forbidden, NotFound],
@@ -39408,7 +40441,7 @@ export const deleteGroupStreamPrivateLinkConnection: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<DeleteGroupStreamPrivateLinkConnectionRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupStreamPrivateLinkConnectionResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupStreamPrivateLinkConnectionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39426,7 +40459,7 @@ export const deleteGroupStreamProcessor: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<DeleteGroupStreamProcessorRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupStreamProcessorResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupStreamProcessorResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39449,8 +40482,8 @@ export const deleteGroupStreamsWorkspacePrivateEndpoint: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<DeleteGroupStreamsWorkspacePrivateEndpointRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteGroupStreamsWorkspacePrivateEndpointResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -39470,7 +40503,7 @@ export const deleteGroupStreamVpcPeeringConnection: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<DeleteGroupStreamVpcPeeringConnectionRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupStreamVpcPeeringConnectionResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupStreamVpcPeeringConnectionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39488,7 +40521,7 @@ export const deleteGroupStreamWorkspace: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<DeleteGroupStreamWorkspaceRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteGroupStreamWorkspaceResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteGroupStreamWorkspaceResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39510,8 +40543,8 @@ export const deleteGroupUserSecurityLdapUserToDnMapping: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<DeleteGroupUserSecurityLdapUserToDnMappingRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DeleteGroupUserSecurityLdapUserToDnMappingResponse>,
   errors: [Forbidden, NotFound],
@@ -39537,7 +40570,7 @@ export const deleteOrg: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<DeleteOrgRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39555,7 +40588,7 @@ export const deleteOrgApiKey: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<DeleteOrgApiKeyRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgApiKeyResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgApiKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39577,7 +40610,7 @@ export const deleteOrgApiKeyAccessListEntry: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<DeleteOrgApiKeyAccessListEntryRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgApiKeyAccessListEntryResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgApiKeyAccessListEntryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39599,7 +40632,7 @@ export const deleteOrgLiveMigrationLinkTokens: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<DeleteOrgLiveMigrationLinkTokensRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgLiveMigrationLinkTokensResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgLiveMigrationLinkTokensResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39617,7 +40650,7 @@ export const deleteOrgLogIntegration: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<DeleteOrgLogIntegrationRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgLogIntegrationResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgLogIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39640,7 +40673,7 @@ export const deleteOrgMcpConfig: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<DeleteOrgMcpConfigRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgMcpConfigResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgMcpConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39658,7 +40691,7 @@ export const deleteOrgMcpConfigSecret: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<DeleteOrgMcpConfigSecretRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgMcpConfigSecretResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgMcpConfigSecretResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39676,7 +40709,7 @@ export const deleteOrgResourcePolicy: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<DeleteOrgResourcePolicyRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgResourcePolicyResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgResourcePolicyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39694,7 +40727,7 @@ export const deleteOrgServiceAccount: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<DeleteOrgServiceAccountRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgServiceAccountResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgServiceAccountResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39716,7 +40749,7 @@ export const deleteOrgServiceAccountAccessListEntry: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<DeleteOrgServiceAccountAccessListEntryRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgServiceAccountAccessListEntryResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgServiceAccountAccessListEntryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39734,7 +40767,7 @@ export const deleteOrgServiceAccountSecret: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<DeleteOrgServiceAccountSecretRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgServiceAccountSecretResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgServiceAccountSecretResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39752,7 +40785,7 @@ export const deleteOrgTeam: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<DeleteOrgTeamRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DeleteOrgTeamResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DeleteOrgTeamResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39774,7 +40807,7 @@ export const disableGroupBackupCompliancePolicy: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<DisableGroupBackupCompliancePolicyRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DisableGroupBackupCompliancePolicyResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DisableGroupBackupCompliancePolicyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39792,7 +40825,7 @@ export const disableGroupManagedSlowMs: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<DisableGroupManagedSlowMsRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DisableGroupManagedSlowMsResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DisableGroupManagedSlowMsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39810,7 +40843,7 @@ export const disableGroupUserSecurityCustomerX509: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<DisableGroupUserSecurityCustomerX509Request>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DisableGroupUserSecurityCustomerX509Response>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DisableGroupUserSecurityCustomerX509Response>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39833,7 +40866,7 @@ export const downloadGroupClusterLog: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<DownloadGroupClusterLogRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DownloadGroupClusterLogResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DownloadGroupClusterLogResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39856,8 +40889,8 @@ export const downloadGroupClusterOnlineArchiveQueryLogs: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<DownloadGroupClusterOnlineArchiveQueryLogsRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<DownloadGroupClusterOnlineArchiveQueryLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -39882,7 +40915,7 @@ export const downloadGroupDataFederationQueryLogs: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<DownloadGroupDataFederationQueryLogsRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DownloadGroupDataFederationQueryLogsResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DownloadGroupDataFederationQueryLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39928,7 +40961,7 @@ export const downloadGroupStreamAuditLogs: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<DownloadGroupStreamAuditLogsRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DownloadGroupStreamAuditLogsResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DownloadGroupStreamAuditLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39951,7 +40984,7 @@ export const downloadGroupStreamOperationalLogs: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<DownloadGroupStreamOperationalLogsRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<DownloadGroupStreamOperationalLogsResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<DownloadGroupStreamOperationalLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -39969,7 +41002,7 @@ export const enableGroupManagedSlowMs: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<EnableGroupManagedSlowMsRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<EnableGroupManagedSlowMsResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<EnableGroupManagedSlowMsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -40243,7 +41276,7 @@ export const getGroupAlert: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<GetGroupAlertRequest>,
-  output: __S(18208, __c569, 0) as any as S.Schema<GetGroupAlertResponse>,
+  output: __S(18304, __c572, 0) as any as S.Schema<GetGroupAlertResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -40522,7 +41555,7 @@ export const getGroupClusterBackupSchedule: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c109, 0) as any as S.Schema<GetGroupClusterBackupScheduleRequest>,
-  output: __S(20168, __c630, 8) as any as S.Schema<DiskBackupSnapshotSchedule20240805Output>,
+  output: __S(20264, __c633, 8) as any as S.Schema<DiskBackupSnapshotSchedule20240805Output>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -41509,7 +42542,7 @@ export const getGroupMcpConfig: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5984, __c187, 0) as any as S.Schema<GetGroupMcpConfigRequest>,
-  output: __S(17280, __c540, 0) as any as S.Schema<GroupMcpConfigResponse>,
+  output: __S(17344, __c542, 0) as any as S.Schema<GroupMcpConfigResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -41527,7 +42560,7 @@ export const getGroupMcpConfigSecret: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6016, __c188, 0) as any as S.Schema<GetGroupMcpConfigSecretRequest>,
-  output: __S(17600, __c550, 0) as any as S.Schema<ServiceAccountSecret>,
+  output: __S(17664, __c552, 0) as any as S.Schema<ServiceAccountSecret>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -41549,7 +42582,7 @@ export const getGroupMetricIntegration: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<GetGroupMetricIntegrationRequest>,
-  output: __S(17668, __c552, 4) as any as S.Schema<MetricIntegrationResponse>,
+  output: __S(17732, __c554, 4) as any as S.Schema<MetricIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -41678,7 +42711,7 @@ export const getGroupPrivateNetworkSettingEndpointId: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6272, __c196, 0) as any as S.Schema<GetGroupPrivateNetworkSettingEndpointIdRequest>,
-  output: __S(17888, __c559, 0) as any as S.Schema<PrivateNetworkEndpointIdEntry>,
+  output: __S(17920, __c560, 0) as any as S.Schema<PrivateNetworkEndpointIdEntry>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -41840,7 +42873,7 @@ export const getGroupServiceAccount: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6784, __c212, 0) as any as S.Schema<GetGroupServiceAccountRequest>,
-  output: __S(17984, __c562, 0) as any as S.Schema<GroupServiceAccount>,
+  output: __S(18016, __c563, 0) as any as S.Schema<GroupServiceAccount>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -41933,7 +42966,7 @@ export const getGroupStreamPrivateLinkConnection: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7264, __c227, 0) as any as S.Schema<GetGroupStreamPrivateLinkConnectionRequest>,
-  output: __S(18304, __c572, 0) as any as S.Schema<StreamsPrivateLinkConnection>,
+  output: __S(18400, __c575, 0) as any as S.Schema<StreamsPrivateLinkConnection>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42009,7 +43042,7 @@ export const getGroupStreamWorkspace: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7456, __c233, 0) as any as S.Schema<GetGroupStreamWorkspaceRequest>,
-  output: __S(18564, __c580, 4) as any as S.Schema<StreamsTenantOutput>,
+  output: __S(18660, __c583, 4) as any as S.Schema<StreamsTenantOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42027,7 +43060,7 @@ export const getGroupTeam: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7488, __c234, 0) as any as S.Schema<GetGroupTeamRequest>,
-  output: __S(19584, __c612, 0) as any as S.Schema<TeamRole>,
+  output: __S(19680, __c615, 0) as any as S.Schema<TeamRole>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42099,7 +43132,7 @@ export const getOrg: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7680, __c240, 0) as any as S.Schema<GetOrgRequest>,
-  output: __S(18656, __c583, 0) as any as S.Schema<AtlasOrganization>,
+  output: __S(18752, __c586, 0) as any as S.Schema<AtlasOrganization>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42215,7 +43248,7 @@ export const getOrgApiKeyAccessListEntry: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7968, __c249, 0) as any as S.Schema<GetOrgApiKeyAccessListEntryRequest>,
-  output: __S(18816, __c588, 0) as any as S.Schema<UserAccessListResponse>,
+  output: __S(18912, __c591, 0) as any as S.Schema<UserAccessListResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42363,7 +43396,7 @@ export const getOrgInvoiceCsv: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8416, __c263, 0) as any as S.Schema<GetOrgInvoiceCsvRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<GetOrgInvoiceCsvResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<GetOrgInvoiceCsvResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42381,7 +43414,7 @@ export const getOrgInvoiceReport: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8448, __c264, 0) as any as S.Schema<GetOrgInvoiceReportRequest>,
-  output: __S(18944, __c592, 0) as any as S.Schema<InvoiceReportResponse>,
+  output: __S(19040, __c595, 0) as any as S.Schema<InvoiceReportResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42399,7 +43432,7 @@ export const getOrgLogIntegration: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8480, __c265, 0) as any as S.Schema<GetOrgLogIntegrationRequest>,
-  output: __S(19104, __c597, 0) as any as S.Schema<GetOrgLogIntegrationResponse>,
+  output: __S(19200, __c600, 0) as any as S.Schema<GetOrgLogIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42439,7 +43472,7 @@ export const getOrgMcpConfig: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8576, __c268, 0) as any as S.Schema<GetOrgMcpConfigRequest>,
-  output: __S(19168, __c599, 0) as any as S.Schema<OrgMcpConfigResponse>,
+  output: __S(19264, __c602, 0) as any as S.Schema<OrgMcpConfigResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42457,7 +43490,7 @@ export const getOrgMcpConfigSecret: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8608, __c269, 0) as any as S.Schema<GetOrgMcpConfigSecretRequest>,
-  output: __S(17600, __c550, 0) as any as S.Schema<ServiceAccountSecret>,
+  output: __S(17664, __c552, 0) as any as S.Schema<ServiceAccountSecret>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42497,7 +43530,7 @@ export const getOrgResourcePolicy: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8736, __c273, 0) as any as S.Schema<GetOrgResourcePolicyRequest>,
-  output: __S(19267, __c602, 3) as any as S.Schema<ApiAtlasResourcePolicyView>,
+  output: __S(19363, __c605, 3) as any as S.Schema<ApiAtlasResourcePolicyView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42515,7 +43548,7 @@ export const getOrgServiceAccount: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8768, __c274, 0) as any as S.Schema<GetOrgServiceAccountRequest>,
-  output: __S(18720, __c585, 0) as any as S.Schema<OrgServiceAccount>,
+  output: __S(18816, __c588, 0) as any as S.Schema<OrgServiceAccount>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42682,7 +43715,7 @@ export const grantGroupClusterMongoDbEmployeeAccess: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9248, __c289, 0) as any as S.Schema<GrantGroupClusterMongoDbEmployeeAccessRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<GrantGroupClusterMongoDbEmployeeAccessResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<GrantGroupClusterMongoDbEmployeeAccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -42700,7 +43733,7 @@ export const inviteGroupServiceAccount: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9280, __c290, 0) as any as S.Schema<InviteGroupServiceAccountRequest>,
-  output: __S(17984, __c562, 0) as any as S.Schema<GroupServiceAccount>,
+  output: __S(18016, __c563, 0) as any as S.Schema<GroupServiceAccount>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44050,7 +45083,7 @@ export const listGroupPrivateNetworkSettingEndpointIds: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12096, __c378, 0) as any as S.Schema<ListGroupPrivateNetworkSettingEndpointIdsRequest>,
-  output: __S(17921, __c560, 1) as any as S.Schema<PaginatedPrivateNetworkEndpointIdEntryView>,
+  output: __S(17953, __c561, 1) as any as S.Schema<PaginatedPrivateNetworkEndpointIdEntryView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44237,7 +45270,7 @@ export const listGroupServiceAccountAccessList: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12416, __c388, 0) as any as S.Schema<ListGroupServiceAccountAccessListRequest>,
-  output: __S(18080, __c565, 0) as any as S.Schema<PaginatedServiceAccountIPAccessEntryView>,
+  output: __S(18112, __c566, 0) as any as S.Schema<PaginatedServiceAccountIPAccessEntryView>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44422,7 +45455,7 @@ export const listGroupTeams: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12768, __c399, 0) as any as S.Schema<ListGroupTeamsRequest>,
-  output: __S(19617, __c613, 1) as any as S.Schema<PaginatedTeamRoleView>,
+  output: __S(19713, __c616, 1) as any as S.Schema<PaginatedTeamRoleView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44476,7 +45509,7 @@ export const listOrgApiKeyAccessListEntries: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12864, __c402, 0) as any as S.Schema<ListOrgApiKeyAccessListEntriesRequest>,
-  output: __S(18849, __c589, 1) as any as S.Schema<PaginatedApiUserAccessListResponseView>,
+  output: __S(18945, __c592, 1) as any as S.Schema<PaginatedApiUserAccessListResponseView>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44696,7 +45729,7 @@ export const listOrgServiceAccountAccessList: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13280, __c415, 0) as any as S.Schema<ListOrgServiceAccountAccessListRequest>,
-  output: __S(18080, __c565, 0) as any as S.Schema<PaginatedServiceAccountIPAccessEntryView>,
+  output: __S(18112, __c566, 0) as any as S.Schema<PaginatedServiceAccountIPAccessEntryView>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44895,8 +45928,8 @@ export const pinGroupClusterFeatureCompatibilityVersion: API.OperationMethod<
     0,
   ) as any as S.Schema<PinGroupClusterFeatureCompatibilityVersionRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<PinGroupClusterFeatureCompatibilityVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
@@ -44916,7 +45949,7 @@ export const rejectGroupStreamVpcPeeringConnection: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13792, __c431, 0) as any as S.Schema<RejectGroupStreamVpcPeeringConnectionRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<RejectGroupStreamVpcPeeringConnectionResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<RejectGroupStreamVpcPeeringConnectionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44939,8 +45972,8 @@ export const removeFederationSettingConnectedOrgConfig: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13824, __c432, 0) as any as S.Schema<RemoveFederationSettingConnectedOrgConfigRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<RemoveFederationSettingConnectedOrgConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -44960,7 +45993,7 @@ export const removeGroupApiKey: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13856, __c433, 0) as any as S.Schema<RemoveGroupApiKeyRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<RemoveGroupApiKeyResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<RemoveGroupApiKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44978,7 +46011,7 @@ export const removeGroupTeam: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13888, __c434, 0) as any as S.Schema<RemoveGroupTeamRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<RemoveGroupTeamResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<RemoveGroupTeamResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -44996,7 +46029,7 @@ export const removeGroupUser: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(13920, __c435, 0) as any as S.Schema<RemoveGroupUserRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<RemoveGroupUserResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<RemoveGroupUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45055,7 +46088,7 @@ export const removeOrgUser: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14016, __c438, 0) as any as S.Schema<RemoveOrgUserRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<RemoveOrgUserResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<RemoveOrgUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45117,8 +46150,8 @@ export const requestGroupEncryptionAtRestPrivateEndpointDeletion: API.OperationM
     0,
   ) as any as S.Schema<RequestGroupEncryptionAtRestPrivateEndpointDeletionRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<RequestGroupEncryptionAtRestPrivateEndpointDeletionResponse>,
   errors: [Forbidden, NotFound],
@@ -45209,7 +46242,7 @@ export const resetGroupMaintenanceWindow: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14304, __c447, 0) as any as S.Schema<ResetGroupMaintenanceWindowRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<ResetGroupMaintenanceWindowResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<ResetGroupMaintenanceWindowResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45249,7 +46282,7 @@ export const restartGroupClusterPrimaries: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14368, __c449, 0) as any as S.Schema<RestartGroupClusterPrimariesRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<RestartGroupClusterPrimariesResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<RestartGroupClusterPrimariesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45276,8 +46309,8 @@ export const revokeFederationSettingIdentityProviderJwks: API.OperationMethod<
     0,
   ) as any as S.Schema<RevokeFederationSettingIdentityProviderJwksRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<RevokeFederationSettingIdentityProviderJwksResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -45302,7 +46335,7 @@ export const revokeGroupClusterMongoDbEmployeeAccess: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14432, __c451, 0) as any as S.Schema<RevokeGroupClusterMongoDbEmployeeAccessRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<RevokeGroupClusterMongoDbEmployeeAccessResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<RevokeGroupClusterMongoDbEmployeeAccessResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45405,7 +46438,7 @@ export const startGroupStreamProcessor: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14688, __c459, 0) as any as S.Schema<StartGroupStreamProcessorRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<StartGroupStreamProcessorResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<StartGroupStreamProcessorResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45427,7 +46460,7 @@ export const startGroupStreamProcessorWith: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14721, __c460, 1) as any as S.Schema<StartGroupStreamProcessorWithRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<StartGroupStreamProcessorWithResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<StartGroupStreamProcessorWithResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45445,7 +46478,7 @@ export const stopGroupStreamProcessor: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14752, __c461, 0) as any as S.Schema<StopGroupStreamProcessorRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<StopGroupStreamProcessorResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<StopGroupStreamProcessorResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45549,7 +46582,7 @@ export const toggleGroupMaintenanceWindowAutoDefer: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14944, __c467, 0) as any as S.Schema<ToggleGroupMaintenanceWindowAutoDeferRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<ToggleGroupMaintenanceWindowAutoDeferResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<ToggleGroupMaintenanceWindowAutoDeferResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -45622,8 +46655,8 @@ export const unpinGroupClusterFeatureCompatibilityVersion: API.OperationMethod<
     0,
   ) as any as S.Schema<UnpinGroupClusterFeatureCompatibilityVersionRequest>,
   output: __S(
-    17536,
-    __c548,
+    17600,
+    __c550,
     0,
   ) as any as S.Schema<UnpinGroupClusterFeatureCompatibilityVersionResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
@@ -45694,7 +46727,7 @@ export const updateFederationSettingIdentityProvider: API.OperationMethod<
   UpdateFederationSettingIdentityProviderError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(15136, __c473, 0) as any as S.Schema<UpdateFederationSettingIdentityProviderRequest>,
+  input: __S(15139, __c473, 3) as any as S.Schema<UpdateFederationSettingIdentityProviderRequest>,
   output: S.Unknown as any as S.Schema<FederationIdentityProvider>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -45923,7 +46956,7 @@ export const updateGroupClusterBackupSchedule: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15591, __c487, 7) as any as S.Schema<UpdateGroupClusterBackupScheduleRequest>,
-  output: __S(20168, __c630, 8) as any as S.Schema<DiskBackupSnapshotSchedule20240805Output>,
+  output: __S(20264, __c633, 8) as any as S.Schema<DiskBackupSnapshotSchedule20240805Output>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46307,7 +47340,7 @@ export const updateGroupMaintenanceWindow: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16256, __c508, 0) as any as S.Schema<UpdateGroupMaintenanceWindowRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<UpdateGroupMaintenanceWindowResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<UpdateGroupMaintenanceWindowResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46330,7 +47363,7 @@ export const updateGroupMcpConfig: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16288, __c509, 0) as any as S.Schema<UpdateGroupMcpConfigRequest>,
-  output: __S(17280, __c540, 0) as any as S.Schema<GroupMcpConfigResponse>,
+  output: __S(17344, __c542, 0) as any as S.Schema<GroupMcpConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46352,7 +47385,7 @@ export const updateGroupMetricIntegration: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16320, __c510, 0) as any as S.Schema<UpdateGroupMetricIntegrationRequest>,
-  output: __S(17668, __c552, 4) as any as S.Schema<MetricIntegrationResponse>,
+  output: __S(17732, __c554, 4) as any as S.Schema<MetricIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46419,7 +47452,7 @@ export const updateGroupServiceAccount: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16416, __c513, 0) as any as S.Schema<UpdateGroupServiceAccountRequest>,
-  output: __S(17984, __c562, 0) as any as S.Schema<GroupServiceAccount>,
+  output: __S(18016, __c563, 0) as any as S.Schema<GroupServiceAccount>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46513,7 +47546,7 @@ export const updateGroupStreamPrivateLinkConnection: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16672, __c521, 0) as any as S.Schema<UpdateGroupStreamPrivateLinkConnectionRequest>,
-  output: __S(18304, __c572, 0) as any as S.Schema<StreamsPrivateLinkConnection>,
+  output: __S(18400, __c575, 0) as any as S.Schema<StreamsPrivateLinkConnection>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46557,7 +47590,7 @@ export const updateGroupStreamWorkspace: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16737, __c523, 1) as any as S.Schema<UpdateGroupStreamWorkspaceRequest>,
-  output: __S(18564, __c580, 4) as any as S.Schema<StreamsTenantOutput>,
+  output: __S(18660, __c583, 4) as any as S.Schema<StreamsTenantOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46575,7 +47608,7 @@ export const updateGroupTeam: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16768, __c524, 0) as any as S.Schema<UpdateGroupTeamRequest>,
-  output: __S(19617, __c613, 1) as any as S.Schema<PaginatedTeamRoleView>,
+  output: __S(19713, __c616, 1) as any as S.Schema<PaginatedTeamRoleView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46593,7 +47626,7 @@ export const updateGroupUserSecurity: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16802, __c525, 2) as any as S.Schema<UpdateGroupUserSecurityRequest>,
-  output: __S(17536, __c548, 0) as any as S.Schema<UpdateGroupUserSecurityResponse>,
+  output: __S(17600, __c550, 0) as any as S.Schema<UpdateGroupUserSecurityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46611,7 +47644,7 @@ export const updateOrg: API.OperationMethod<
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16832, __c526, 0) as any as S.Schema<UpdateOrgRequest>,
-  output: __S(18656, __c583, 0) as any as S.Schema<AtlasOrganization>,
+  output: __S(18752, __c586, 0) as any as S.Schema<AtlasOrganization>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46650,7 +47683,7 @@ export const updateOrgDelegationSettings: API.OperationMethod<
   UpdateOrgDelegationSettingsError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16928, __c529, 0) as any as S.Schema<UpdateOrgDelegationSettingsRequest>,
+  input: __S(16992, __c531, 0) as any as S.Schema<UpdateOrgDelegationSettingsRequest>,
   output: __S(8096, __c253, 0) as any as S.Schema<OrgDelegationSettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -46668,8 +47701,8 @@ export const updateOrgLogIntegration: API.OperationMethod<
   UpdateOrgLogIntegrationError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16960, __c530, 0) as any as S.Schema<UpdateOrgLogIntegrationRequest>,
-  output: __S(19104, __c597, 0) as any as S.Schema<UpdateOrgLogIntegrationResponse>,
+  input: __S(17024, __c532, 0) as any as S.Schema<UpdateOrgLogIntegrationRequest>,
+  output: __S(19200, __c600, 0) as any as S.Schema<UpdateOrgLogIntegrationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46690,7 +47723,7 @@ export const updateOrgMaintenanceSettings: API.OperationMethod<
   UpdateOrgMaintenanceSettingsError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16992, __c531, 0) as any as S.Schema<UpdateOrgMaintenanceSettingsRequest>,
+  input: __S(17056, __c533, 0) as any as S.Schema<UpdateOrgMaintenanceSettingsRequest>,
   output: __S(8544, __c267, 0) as any as S.Schema<OrganizationMaintenanceSettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -46713,8 +47746,8 @@ export const updateOrgMcpConfig: API.OperationMethod<
   UpdateOrgMcpConfigError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17024, __c532, 0) as any as S.Schema<UpdateOrgMcpConfigRequest>,
-  output: __S(19168, __c599, 0) as any as S.Schema<OrgMcpConfigResponse>,
+  input: __S(17088, __c534, 0) as any as S.Schema<UpdateOrgMcpConfigRequest>,
+  output: __S(19264, __c602, 0) as any as S.Schema<OrgMcpConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46731,8 +47764,8 @@ export const updateOrgResourcePolicy: API.OperationMethod<
   UpdateOrgResourcePolicyError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17056, __c533, 0) as any as S.Schema<UpdateOrgResourcePolicyRequest>,
-  output: __S(19267, __c602, 3) as any as S.Schema<ApiAtlasResourcePolicyView>,
+  input: __S(17120, __c535, 0) as any as S.Schema<UpdateOrgResourcePolicyRequest>,
+  output: __S(19363, __c605, 3) as any as S.Schema<ApiAtlasResourcePolicyView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46749,8 +47782,8 @@ export const updateOrgServiceAccount: API.OperationMethod<
   UpdateOrgServiceAccountError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17088, __c534, 0) as any as S.Schema<UpdateOrgServiceAccountRequest>,
-  output: __S(18720, __c585, 0) as any as S.Schema<OrgServiceAccount>,
+  input: __S(17152, __c536, 0) as any as S.Schema<UpdateOrgServiceAccountRequest>,
+  output: __S(18816, __c588, 0) as any as S.Schema<OrgServiceAccount>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46767,7 +47800,7 @@ export const updateOrgSettings: API.OperationMethod<
   UpdateOrgSettingsError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17120, __c535, 0) as any as S.Schema<UpdateOrgSettingsRequest>,
+  input: __S(17184, __c537, 0) as any as S.Schema<UpdateOrgSettingsRequest>,
   output: __S(8865, __c277, 1) as any as S.Schema<OrganizationSettings>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -46785,7 +47818,7 @@ export const updateOrgUser: API.OperationMethod<
   UpdateOrgUserError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17152, __c536, 0) as any as S.Schema<UpdateOrgUserRequest>,
+  input: __S(17216, __c538, 0) as any as S.Schema<UpdateOrgUserRequest>,
   output: S.Unknown as any as S.Schema<OrgUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -46809,8 +47842,8 @@ export const upgradeGroupClusterTenantUpgrade: API.OperationMethod<
   UpgradeGroupClusterTenantUpgradeError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17190, __c537, 6) as any as S.Schema<UpgradeGroupClusterTenantUpgradeRequest>,
-  output: __S(17191, __c537, 7) as any as S.Schema<LegacyAtlasCluster>,
+  input: __S(17254, __c539, 6) as any as S.Schema<UpgradeGroupClusterTenantUpgradeRequest>,
+  output: __S(17255, __c539, 7) as any as S.Schema<LegacyAtlasCluster>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46831,8 +47864,8 @@ export const validateGroupClusterConfigurations: API.OperationMethod<
   ValidateGroupClusterConfigurationsError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17217, __c538, 1) as any as S.Schema<ValidateGroupClusterConfigurationsRequest>,
-  output: __S(17220, __c538, 4) as any as S.Schema<ClusterConfigurationValidationResult>,
+  input: __S(17281, __c540, 1) as any as S.Schema<ValidateGroupClusterConfigurationsRequest>,
+  output: __S(17284, __c540, 4) as any as S.Schema<ClusterConfigurationValidationResult>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46853,7 +47886,7 @@ export const validateGroupLiveMigrations: API.OperationMethod<
   ValidateGroupLiveMigrationsError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17376, __c543, 0) as any as S.Schema<ValidateGroupLiveMigrationsRequest>,
+  input: __S(17440, __c545, 0) as any as S.Schema<ValidateGroupLiveMigrationsRequest>,
   output: __S(5824, __c182, 0) as any as S.Schema<LiveImportValidation>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -46875,8 +47908,8 @@ export const validateOrgResourcePolicies: API.OperationMethod<
   ValidateOrgResourcePoliciesError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17408, __c544, 0) as any as S.Schema<ValidateOrgResourcePoliciesRequest>,
-  output: __S(19267, __c602, 3) as any as S.Schema<ApiAtlasResourcePolicyView>,
+  input: __S(17472, __c546, 0) as any as S.Schema<ValidateOrgResourcePoliciesRequest>,
+  output: __S(19363, __c605, 3) as any as S.Schema<ApiAtlasResourcePolicyView>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -46897,7 +47930,7 @@ export const verifyGroupUserSecurityLdap: API.OperationMethod<
   VerifyGroupUserSecurityLdapError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17440, __c545, 0) as any as S.Schema<VerifyGroupUserSecurityLdapRequest>,
+  input: __S(17504, __c547, 0) as any as S.Schema<VerifyGroupUserSecurityLdapRequest>,
   output: __S(7651, __c239, 3) as any as S.Schema<LDAPVerifyConnectivityJobRequestOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
@@ -46919,8 +47952,8 @@ export const withGroupStreamSampleConnections: API.OperationMethod<
   WithGroupStreamSampleConnectionsError,
   MongodbAtlasOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17472, __c546, 0) as any as S.Schema<WithGroupStreamSampleConnectionsRequest>,
-  output: __S(18564, __c580, 4) as any as S.Schema<StreamsTenantOutput>,
+  input: __S(17536, __c548, 0) as any as S.Schema<WithGroupStreamSampleConnectionsRequest>,
+  output: __S(18660, __c583, 4) as any as S.Schema<StreamsTenantOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: MongodbAtlasServiceErrors,
   protocol: MongodbAtlasProtocol,
@@ -47008,7 +48041,7 @@ function __c2(j: number): any {
           groupId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          roles: __S(19008, __c594, 0),
+          roles: __S(19104, __c597, 0),
           username: S.String,
         }).pipe(
           T.Http({
@@ -47684,6 +48717,10 @@ function __c35(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           providerName: S.String,
+          atlasAzureAppId: S.optional(S.String),
+          servicePrincipalId: S.optional(S.String),
+          tenantId: S.optional(S.String),
+          iamAssumedRoleArn: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -48307,12 +49344,12 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dataAccessIdentityProviderIds: S.optional(__S(19008, __c594, 0)),
-          domainAllowList: S.optional(__S(19008, __c594, 0)),
+          dataAccessIdentityProviderIds: S.optional(__S(19104, __c597, 0)),
+          domainAllowList: S.optional(__S(19104, __c597, 0)),
           domainRestrictionEnabled: S.Boolean,
           identityProviderId: S.optional(S.NullOr(S.String)),
           orgId: S.String,
-          postAuthRoleGrants: S.optional(__S(18688, __c584, 0)),
+          postAuthRoleGrants: S.optional(__S(18784, __c587, 0)),
           roleMappings: S.optional(__S(2080, __c65, 0)),
           userConflicts: S.optional(__S(2113, __c66, 1)),
         }),
@@ -48431,6 +49468,9 @@ function __c72(j: number): any {
           issuerUri: S.optional(S.String),
           protocol: S.optional(S.String),
           userClaim: S.optional(S.String),
+          associatedDomains: S.optional(__S(19104, __c597, 0)),
+          clientId: S.optional(S.String),
+          requestedScopes: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -48478,7 +49518,7 @@ function __c74(j: number): any {
           eventType: S.optional(__S(2432, __c76, 0).pipe(T.Query())),
           maxDate: S.optional(S.String.pipe(T.Query())),
           minDate: S.optional(S.String.pipe(T.Query())),
-          clusterName: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
+          clusterName: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -48496,7 +49536,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           link: S.String,
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "ActivityFeedLinkResponse" });
   }
@@ -48538,7 +49578,7 @@ function __c78(j: number): any {
           endpoint: S.optional(S.String),
           geography: S.optional(S.String),
           modelGroupName: S.optional(S.String),
-          modelNames: S.optional(__S(19008, __c594, 0)),
+          modelNames: S.optional(__S(19104, __c597, 0)),
           requestsPerMinuteLimit: S.optional(S.Number),
           tokensPerMinuteLimit: S.optional(S.Number),
         }),
@@ -48593,7 +49633,7 @@ function __c81(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(2592, __c81, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -48650,7 +49690,7 @@ function __c84(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(2688, __c84, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -48707,7 +49747,7 @@ function __c87(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(2784, __c87, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -48778,7 +49818,7 @@ function __c91(j: number): any {
           clusterCount: S.Number,
           created: S.String,
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           name: S.String,
           orgId: S.String,
           regionUsageRestrictions: S.optional(S.String),
@@ -48860,11 +49900,11 @@ function __c96(j: number): any {
           copyProtectionEnabled: S.optional(S.Boolean),
           deletable: S.optional(S.Boolean),
           encryptionAtRestEnabled: S.optional(S.Boolean),
-          onDemandPolicyItem: S.optional(__S(20128, __c629, 0)),
+          onDemandPolicyItem: S.optional(__S(20224, __c632, 0)),
           pitEnabled: S.optional(S.Boolean),
           projectId: S.optional(S.String),
           restoreWindowDays: S.optional(S.Number),
-          scheduledPolicyItems: S.optional(__S(20129, __c629, 1)),
+          scheduledPolicyItems: S.optional(__S(20225, __c632, 1)),
           state: S.optional(S.String),
           updatedDate: S.optional(S.String),
           updatedUser: S.optional(S.String),
@@ -49089,7 +50129,7 @@ function __c107(j: number): any {
           deleteAfterDate: S.optional(S.String),
           groupId: S.optional(S.String),
           ipAddress: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "NetworkPermissionEntry" });
   }
@@ -49101,7 +50141,7 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(3456, __c108, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -49155,16 +50195,16 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cloudProvider: S.optional(S.String),
-          copyRegions: S.optional(__S(19008, __c594, 0)),
+          copyRegions: S.optional(__S(19104, __c597, 0)),
           createdAt: S.optional(S.String),
           description: S.optional(S.String),
           expiresAt: S.optional(S.String),
           frequencyType: S.optional(S.String),
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           masterKeyUUID: S.optional(S.String),
           mongodVersion: S.optional(S.String),
-          policyItems: S.optional(__S(19008, __c594, 0)),
+          policyItems: S.optional(__S(19104, __c597, 0)),
           replicaSetName: S.optional(S.String),
           snapshotType: S.optional(S.String),
           status: S.optional(S.String),
@@ -49201,7 +50241,7 @@ function __c113(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           name: S.String,
         }),
       ).annotate({ identifier: "DiskBackupDatabaseResponse" });
@@ -49272,12 +50312,12 @@ function __c116(j: number): any {
           expiresAt: S.optional(S.String),
           frequencyType: S.optional(S.String),
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           masterKeyUUID: S.optional(S.String),
           members: S.optional(__S(3713, __c116, 1)),
           mongodVersion: S.optional(S.String),
-          policyItems: S.optional(__S(19008, __c594, 0)),
-          snapshotIds: S.optional(__S(19008, __c594, 0)),
+          policyItems: S.optional(__S(19104, __c597, 0)),
+          snapshotIds: S.optional(__S(19104, __c597, 0)),
           snapshotType: S.optional(S.String),
           status: S.optional(S.String),
           storageSizeBytes: S.optional(S.Number),
@@ -49383,7 +50423,7 @@ function __c121(j: number): any {
         S.Struct({
           groupId: S.optional(S.String),
           identifierId: S.optional(S.String),
-          rankedNamespaces: __S(19008, __c594, 0),
+          rankedNamespaces: __S(19104, __c597, 0),
         }),
       ).annotate({ identifier: "CollStatsRankedNamespacesView" });
   }
@@ -49540,8 +50580,8 @@ function __c129(j: number): any {
         S.Struct({
           changeStreamOptionsPreAndPostImagesExpireAfterSeconds: S.optional(S.Number),
           chunkMigrationConcurrency: S.optional(S.Number),
-          customOpensslCipherConfigTls12: S.optional(__S(7232, __c226, 0)),
-          customOpensslCipherConfigTls13: S.optional(__S(7232, __c226, 0)),
+          customOpensslCipherConfigTls12: S.optional(__S(7200, __c225, 0)),
+          customOpensslCipherConfigTls13: S.optional(__S(7200, __c225, 0)),
           defaultMaxTimeMS: S.optional(S.Number),
           defaultWriteConcern: S.optional(S.String),
           javascriptEnabled: S.optional(S.Boolean),
@@ -49626,7 +50666,7 @@ function __c133(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
           until: S.optional(S.Number.pipe(T.Query())),
-          processIds: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
+          processIds: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -50046,7 +51086,7 @@ function __c147(j: number): any {
           readOperationsPerSecond: __S(4708, __c147, 4),
           replicaSetName: S.String,
           shardedCollections: S.Number,
-          warnings: __S(7232, __c226, 0),
+          warnings: __S(7200, __c225, 0),
           writeOperationsPerSecond: __S(4708, __c147, 4),
         }),
       ).annotate({ identifier: "ShardMetricsResponse" });
@@ -50062,7 +51102,7 @@ function __c148(j: number): any {
           replicaSetName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          m: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          m: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           granularity: S.optional(S.String.pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
@@ -50136,7 +51176,7 @@ function __c150(j: number): any {
       return S.suspend(() =>
         S.Struct({
           changeStatus: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "ClusterStatus" });
   }
@@ -50242,7 +51282,7 @@ function __c156(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           desc: S.String,
-          roles: __S(19008, __c594, 0),
+          roles: __S(19104, __c597, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -50275,7 +51315,7 @@ function __c158(j: number): any {
         S.Struct({
           desc: S.optional(S.String),
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           privateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           publicKey: S.optional(S.String),
           roles: S.optional(__S(5025, __c157, 1)),
@@ -50580,7 +51620,7 @@ function __c171(j: number): any {
           expiration: S.optional(S.String),
           finishTime: S.optional(S.String),
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           mongoDBVersion: S.optional(S.String),
           scheduledTime: S.optional(S.String),
           startTime: S.optional(S.String),
@@ -50604,7 +51644,7 @@ function __c172(j: number): any {
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          metrics: __S(7232, __c226, 0).pipe(T.Query()),
+          metrics: __S(7200, __c225, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -50653,7 +51693,7 @@ function __c174(j: number): any {
           groupId: S.optional(S.String),
           indexIds: S.optional(__S(5568, __c174, 0)),
           indexStatsMeasurements: S.optional(__S(5539, __c173, 3)),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           processId: S.optional(S.String),
           start: S.optional(S.String),
         }),
@@ -50721,10 +51761,10 @@ function __c177(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterName: S.optional(S.String),
-          futureInbound: S.optional(__S(19008, __c594, 0)),
-          futureOutbound: S.optional(__S(19008, __c594, 0)),
-          inbound: S.optional(__S(19008, __c594, 0)),
-          outbound: S.optional(__S(19008, __c594, 0)),
+          futureInbound: S.optional(__S(19104, __c597, 0)),
+          futureOutbound: S.optional(__S(19104, __c597, 0)),
+          inbound: S.optional(__S(19104, __c597, 0)),
+          outbound: S.optional(__S(19104, __c597, 0)),
         }),
       ).annotate({ identifier: "ClusterIPAddresses" });
     case 2:
@@ -50968,6 +52008,11 @@ function __c189(j: number): any {
           cloudProvider: S.String.pipe(T.Label()),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
+          roleId: S.optional(S.String),
+          serviceUrl: S.optional(S.String),
+          storageAccountResourceId: S.optional(S.String),
+          vpcRegionName: S.optional(S.String),
+          regionName: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -51027,7 +52072,7 @@ function __c191(j: number): any {
           cloudProvider: S.optional(S.String),
           defaultStatus: S.optional(S.String),
           instanceSize: S.optional(S.Unknown),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "MdbAvailableVersion" });
@@ -51036,7 +52081,7 @@ function __c191(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(6114, __c191, 2),
           totalCount: S.optional(S.Number),
         }),
@@ -51175,7 +52220,7 @@ function __c198(j: number): any {
           hostname: S.optional(S.String),
           id: S.optional(S.String),
           lastPing: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           port: S.optional(S.Number),
           replicaSetName: S.optional(S.String),
           shardName: S.optional(S.String),
@@ -51235,7 +52280,7 @@ function __c201(j: number): any {
       return S.suspend(() =>
         S.Struct({
           databaseName: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "MesurementsDatabase" });
   }
@@ -51249,6 +52294,9 @@ function __c202(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           providerName: S.String,
+          atlasAzureAppId: S.optional(S.String),
+          servicePrincipalId: S.optional(S.String),
+          tenantId: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -51270,7 +52318,7 @@ function __c203(j: number): any {
           databaseName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          m: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          m: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           granularity: S.String.pipe(T.Query()),
           period: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
@@ -51296,7 +52344,7 @@ function __c204(j: number): any {
           granularity: S.optional(S.String),
           groupId: S.optional(S.String),
           hostId: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           measurements: S.optional(__S(5539, __c173, 3)),
           message: S.optional(S.String),
           partitionName: S.optional(S.String),
@@ -51345,7 +52393,7 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           partitionName: S.optional(S.String),
         }),
       ).annotate({ identifier: "MeasurementDiskPartition" });
@@ -51361,7 +52409,7 @@ function __c208(j: number): any {
           partitionName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          m: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          m: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           granularity: S.String.pipe(T.Query()),
           period: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
@@ -51386,7 +52434,7 @@ function __c209(j: number): any {
           processId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          m: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          m: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
           granularity: S.String.pipe(T.Query()),
           start: S.optional(S.String.pipe(T.Query())),
@@ -51493,7 +52541,7 @@ function __c214(j: number): any {
           isRealtimePerformancePanelEnabled: S.optional(S.Boolean),
           isSchemaAdvisorEnabled: S.optional(S.Boolean),
           operationsContactAlertsEnabled: S.optional(S.Boolean),
-          operationsContacts: S.optional(S.NullOr(__S(19008, __c594, 0))),
+          operationsContacts: S.optional(S.NullOr(__S(19104, __c597, 0))),
         }),
       ).annotate({ identifier: "GroupSettings" });
   }
@@ -51590,7 +52638,7 @@ function __c218(j: number): any {
           pitEnabled: S.optional(S.Boolean),
           redactClientLogData: S.optional(S.Boolean),
           replicaSetScalingStrategy: S.optional(S.String),
-          replicationSpecs: S.optional(__S(7202, __c225, 2)),
+          replicationSpecs: S.optional(__S(7234, __c226, 2)),
           retainBackups: S.optional(S.Boolean),
           rootCertType: S.optional(S.String),
           searchAutoMigration: S.optional(__S(7040, __c220, 0)),
@@ -51614,8 +52662,8 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customOpensslCipherConfigTls12: S.optional(__S(7232, __c226, 0)),
-          customOpensslCipherConfigTls13: S.optional(__S(7232, __c226, 0)),
+          customOpensslCipherConfigTls12: S.optional(__S(7200, __c225, 0)),
+          customOpensslCipherConfigTls13: S.optional(__S(7200, __c225, 0)),
           minimumEnabledTlsProtocol: S.optional(S.String),
           tlsCipherConfigMode: S.optional(S.String),
         }),
@@ -51679,7 +52727,7 @@ function __c221(j: number): any {
           id: S.optional(S.String),
           internalClusterRole: S.optional(S.String),
           labels: S.optional(__S(7137, __c223, 1)),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           mongoDBEmployeeAccessGrant: S.optional(__S(7109, __c222, 5)),
           mongoDBMajorVersion: S.optional(S.String),
           mongoDBVersion: S.optional(S.String),
@@ -51742,7 +52790,7 @@ function __c222(j: number): any {
         S.Struct({
           expirationTime: S.String,
           grantType: S.String,
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "EmployeeAccessGrantView" });
   }
@@ -51769,22 +52817,22 @@ function __c224(j: number): any {
 function __c225(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          regionConfigs: S.optional(__S(7200, __c225, 0)),
-          zoneName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReplicationSpec20240805Input" });
-    case 2:
-      return S.Array(__S(7201, __c225, 1));
+      return S.Array(S.String);
   }
 }
 function __c226(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          regionConfigs: S.optional(__S(7232, __c226, 0)),
+          zoneName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReplicationSpec20240805Input" });
+    case 2:
+      return S.Array(__S(7233, __c226, 1));
   }
 }
 function __c227(j: number): any {
@@ -51836,9 +52884,9 @@ function __c229(j: number): any {
           effectiveTier: S.String,
           eligibleForFailover: S.optional(S.Boolean),
           failoverEnabled: S.optional(S.Boolean),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           name: S.String,
-          options: S.optional(__S(18370, __c574, 2)),
+          options: S.optional(__S(18466, __c577, 2)),
           pipeline: __S(16544, __c517, 0),
           state: S.String,
           stats: S.optional(__S(10080, __c315, 0)),
@@ -51873,7 +52921,7 @@ function __c230(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(7361, __c230, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -51963,7 +53011,7 @@ function __c235(j: number): any {
           userId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          orgMembershipStatuses: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          orgMembershipStatuses: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -51996,7 +53044,7 @@ function __c236(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cas: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "DBUserTLSX509Settings" });
     case 2:
@@ -52008,7 +53056,7 @@ function __c236(j: number): any {
           bindUsername: S.optional(S.String),
           caCertificate: S.optional(S.String),
           hostname: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           port: S.optional(S.Number),
           userToDNMapping: S.optional(__S(7585, __c237, 1)),
         }),
@@ -52018,7 +53066,7 @@ function __c236(j: number): any {
         S.Struct({
           customerX509: S.optional(__S(7553, __c236, 1)),
           ldap: S.optional(__S(7554, __c236, 2)),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "UserSecurityOutput" });
   }
@@ -52065,7 +53113,7 @@ function __c239(j: number): any {
           bindUsername: S.String,
           caCertificate: S.optional(S.String),
           hostname: S.String,
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           port: S.Number,
         }),
       ).annotate({ identifier: "LDAPVerifyConnectivityJobRequestParamsOutput" });
@@ -52082,7 +53130,7 @@ function __c239(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           request: S.optional(__S(7648, __c239, 0)),
           requestId: S.optional(S.String),
           status: S.optional(S.String),
@@ -52167,7 +53215,7 @@ function __c242(j: number): any {
           exportStatus: S.optional(__S(7746, __c242, 2)),
           finishedAt: S.optional(S.String),
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           prefix: S.optional(S.String),
           snapshotId: S.optional(S.String),
           state: S.optional(S.String),
@@ -52485,14 +53533,14 @@ function __c256(j: number): any {
           cancelled: S.optional(S.Boolean),
           components: S.optional(__S(8195, __c256, 3)),
           deliveryType: S.String,
-          deliveryUrl: S.optional(__S(19008, __c594, 0)),
+          deliveryUrl: S.optional(__S(19104, __c597, 0)),
           desiredTimestamp: S.optional(__S(8196, __c256, 4)),
           expired: S.optional(S.Boolean),
           expiresAt: S.optional(S.String),
           failed: S.optional(S.Boolean),
           finishedAt: S.optional(S.String),
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           oplogInc: S.optional(S.Number),
           oplogTs: S.optional(S.Number),
           pointInTimeUTCSeconds: S.optional(S.Number),
@@ -52525,7 +53573,7 @@ function __c257(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          federatedDomains: __S(19008, __c594, 0),
+          federatedDomains: __S(19104, __c597, 0),
           hasRoleMappings: S.optional(S.Boolean),
           id: S.optional(S.String),
           identityProviderId: S.optional(S.String),
@@ -52564,7 +53612,7 @@ function __c259(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(8288, __c259, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -52594,7 +53642,7 @@ function __c260(j: number): any {
 function __c261(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(19008, __c594, 0));
+      return S.Record(S.String, __S(19104, __c597, 0));
   }
 }
 function __c262(j: number): any {
@@ -52666,7 +53714,7 @@ function __c262(j: number): any {
           id: S.optional(S.String),
           lineItems: S.optional(__S(8385, __c262, 1)),
           linkedInvoices: S.optional(__S(8386, __c262, 2)),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           orgId: S.optional(S.String),
           payments: S.optional(__S(8388, __c262, 4)),
           refunds: S.optional(__S(8390, __c262, 6)),
@@ -53004,7 +54052,7 @@ function __c275(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.optional(S.String),
-          roles: S.optional(__S(19008, __c594, 0)),
+          roles: S.optional(__S(19104, __c597, 0)),
         }),
       ).annotate({ identifier: "ServiceAccountGroup" });
     case 2:
@@ -53012,7 +54060,7 @@ function __c275(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(8802, __c275, 2),
           totalCount: S.optional(S.Number),
         }),
@@ -53057,7 +54105,7 @@ function __c277(j: number): any {
           multiFactorAuthRequired: S.optional(S.Boolean),
           operationsContact: S.optional(S.NullOr(S.String)),
           operationsContactAlertsEnabled: S.optional(S.Boolean),
-          operationsContacts: S.optional(S.NullOr(__S(19008, __c594, 0))),
+          operationsContacts: S.optional(S.NullOr(__S(19104, __c597, 0))),
           restrictEmployeeAccess: S.optional(S.Boolean),
           securityContact: S.optional(S.String),
           streamsCrossGroupEnabled: S.optional(S.Boolean),
@@ -53091,7 +54139,7 @@ function __c279(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "TeamResponse" });
@@ -53126,7 +54174,7 @@ function __c281(j: number): any {
           userId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          orgMembershipStatuses: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          orgMembershipStatuses: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -53270,7 +54318,7 @@ function __c286(j: number): any {
           appName: S.String,
           build: S.String,
           ipAddress: S.String,
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           throttling: S.Boolean,
           user: S.optional(S.NullOr(__S(9156, __c286, 4))),
         }),
@@ -53364,7 +54412,7 @@ function __c290(j: number): any {
           clientId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          roles: __S(19008, __c594, 0),
+          roles: __S(19104, __c597, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -53432,7 +54480,7 @@ function __c292(j: number): any {
           nodeCount: S.optional(S.Number),
           sslEnabled: S.optional(S.Boolean),
           type: S.optional(S.String),
-          versions: S.optional(__S(19008, __c594, 0)),
+          versions: S.optional(__S(19104, __c597, 0)),
         }),
       ).annotate({ identifier: "CloudCluster" });
     case 2:
@@ -53446,7 +54494,7 @@ function __c292(j: number): any {
           orgId: S.optional(S.String),
           orgName: S.optional(S.String),
           planType: S.optional(S.String),
-          tags: S.optional(__S(19008, __c594, 0)),
+          tags: S.optional(__S(19104, __c597, 0)),
         }),
       ).annotate({ identifier: "OrgGroup" });
     case 4:
@@ -53454,7 +54502,7 @@ function __c292(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9348, __c292, 4),
           totalCount: S.optional(S.Number),
         }),
@@ -53542,7 +54590,7 @@ function __c294(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9410, __c294, 2),
           totalCount: S.optional(S.Number),
         }),
@@ -53569,7 +54617,7 @@ function __c295(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(2080, __c65, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -53599,7 +54647,7 @@ function __c296(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9472, __c296, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -53615,8 +54663,8 @@ function __c297(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           itemsPerPage: S.optional(S.Number.pipe(T.Query())),
           pageNum: S.optional(S.Number.pipe(T.Query())),
-          protocol: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
-          idpType: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          protocol: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
+          idpType: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -53631,7 +54679,7 @@ function __c297(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9505, __c297, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -53715,7 +54763,7 @@ function __c301(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9632, __c301, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -53796,7 +54844,7 @@ function __c305(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9760, __c305, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -53828,7 +54876,7 @@ function __c306(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9793, __c306, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -53861,7 +54909,7 @@ function __c307(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9825, __c307, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -53945,7 +54993,7 @@ function __c309(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9889, __c309, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -53978,7 +55026,7 @@ function __c310(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9921, __c310, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54017,7 +55065,7 @@ function __c312(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(9984, __c312, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -54152,7 +55200,7 @@ function __c317(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10145, __c317, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54182,7 +55230,7 @@ function __c318(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10177, __c318, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54218,7 +55266,7 @@ function __c319(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10209, __c319, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54250,7 +55298,7 @@ function __c320(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10241, __c320, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54268,7 +55316,7 @@ function __c321(j: number): any {
           databaseName: S.String.pipe(T.Label()),
           collectionName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          metrics: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          metrics: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
@@ -54291,7 +55339,7 @@ function __c321(j: number): any {
           end: S.optional(S.String),
           granularity: S.optional(S.String),
           groupId: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           measurements: S.optional(__S(5539, __c173, 3)),
           processId: S.optional(S.String),
           start: S.optional(S.String),
@@ -54325,7 +55373,7 @@ function __c323(j: number): any {
         S.Struct({
           clusterId: S.optional(S.String),
           groupId: S.optional(S.String),
-          pinnedNamespaces: __S(19008, __c594, 0),
+          pinnedNamespaces: __S(19104, __c597, 0),
         }),
       ).annotate({ identifier: "PinnedNamespaces" });
   }
@@ -54356,7 +55404,7 @@ function __c324(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10369, __c324, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54388,7 +55436,7 @@ function __c325(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10401, __c325, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54420,7 +55468,7 @@ function __c326(j: number): any {
           index: S.optional(__S(0, __c0, 0)),
           name: S.optional(S.String),
           namespace: S.optional(S.String),
-          shards: S.optional(__S(19008, __c594, 0)),
+          shards: S.optional(__S(19104, __c597, 0)),
           since: S.optional(S.String),
           sizeBytes: S.optional(S.Number),
         }),
@@ -54441,8 +55489,8 @@ function __c326(j: number): any {
       return S.suspend(() =>
         S.Struct({
           content: __S(10435, __c326, 3),
-          links: S.optional(__S(19553, __c611, 1)),
-          locations: S.optional(__S(19008, __c594, 0)),
+          links: S.optional(__S(19649, __c614, 1)),
+          locations: S.optional(__S(19104, __c597, 0)),
           status: S.Number,
         }),
       ).annotate({ identifier: "EnvelopedDropIndexSuggestionsResponse" });
@@ -54582,8 +55630,8 @@ function __c329(j: number): any {
       return S.suspend(() =>
         S.Struct({
           content: __S(10535, __c329, 7),
-          links: S.optional(__S(19553, __c611, 1)),
-          locations: S.optional(__S(19008, __c594, 0)),
+          links: S.optional(__S(19649, __c614, 1)),
+          locations: S.optional(__S(19104, __c597, 0)),
           status: S.Number,
         }),
       ).annotate({ identifier: "EnvelopedSchemaAdvisorResponse" });
@@ -54597,8 +55645,8 @@ function __c330(j: number): any {
           groupId: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          processIds: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
-          namespaces: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
+          processIds: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
+          namespaces: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
           until: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -54614,8 +55662,8 @@ function __c330(j: number): any {
       return S.suspend(() =>
         S.Struct({
           content: __S(10601, __c331, 9),
-          links: S.optional(__S(19553, __c611, 1)),
-          locations: S.optional(__S(19008, __c594, 0)),
+          links: S.optional(__S(19649, __c614, 1)),
+          locations: S.optional(__S(19104, __c597, 0)),
           status: S.Number,
         }),
       ).annotate({ identifier: "EnvelopedPerformanceAdvisorResponse" });
@@ -54665,7 +55713,7 @@ function __c331(j: number): any {
           avgObjSize: S.optional(S.Number),
           collation: S.optional(__S(10080, __c315, 0)),
           id: S.optional(S.String),
-          impact: S.optional(__S(19008, __c594, 0)),
+          impact: S.optional(__S(19104, __c597, 0)),
           index: S.optional(__S(10598, __c331, 6)),
           namespace: S.optional(S.String),
           weight: S.optional(S.Number),
@@ -54695,7 +55743,7 @@ function __c332(j: number): any {
           itemsPerPage: S.optional(S.Number.pipe(T.Query())),
           pageNum: S.optional(S.Number.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          providers: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
+          providers: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
           tier: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -54736,7 +55784,7 @@ function __c332(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10630, __c332, 6),
           totalCount: S.optional(S.Number),
         }),
@@ -54752,12 +55800,12 @@ function __c333(j: number): any {
           clusterName: S.String.pipe(T.Label()),
           since: S.optional(S.Number.pipe(T.Query())),
           until: S.optional(S.Number.pipe(T.Query())),
-          processIds: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
-          namespaces: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
-          commands: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          processIds: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
+          namespaces: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
+          commands: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           nSummaries: S.optional(S.Number.pipe(T.Query())),
-          series: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
-          queryShapeHashes: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
+          series: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
+          queryShapeHashes: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -54809,7 +55857,7 @@ function __c334(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10689, __c334, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54842,7 +55890,7 @@ function __c335(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10721, __c335, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54927,7 +55975,7 @@ function __c339(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10849, __c339, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -54960,7 +56008,7 @@ function __c340(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(10881, __c340, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55014,7 +56062,7 @@ function __c343(j: number): any {
           clusterName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          m: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          m: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           granularity: S.optional(S.String.pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
@@ -55079,7 +56127,7 @@ function __c344(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11009, __c344, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55106,7 +56154,7 @@ function __c345(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupId: S.String,
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           metrics: __S(11073, __c346, 1),
         }),
       ).annotate({ identifier: "CollStatsLatencyNamespaceMetrics" });
@@ -55154,7 +56202,7 @@ function __c348(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11136, __c348, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -55236,7 +56284,7 @@ function __c351(j: number): any {
           _id: S.optional(S.Number),
           createdAt: S.optional(S.String),
           groupId: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           notAfter: S.optional(S.String),
           subject: S.optional(S.String),
         }),
@@ -55246,7 +56294,7 @@ function __c351(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11234, __c351, 2),
           totalCount: S.optional(S.Number),
         }),
@@ -55278,7 +56326,7 @@ function __c352(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11265, __c352, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55401,7 +56449,7 @@ function __c357(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11425, __c357, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55419,7 +56467,7 @@ function __c358(j: number): any {
           itemsPerPage: S.optional(S.Number.pipe(T.Query())),
           pageNum: S.optional(S.Number.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          clusterNames: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
+          clusterNames: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
           eventType: S.optional(__S(2432, __c76, 0).pipe(T.Query())),
           excludedEventType: S.optional(__S(2432, __c76, 0).pipe(T.Query())),
           includeRaw: S.optional(S.Boolean.pipe(T.Query())),
@@ -55439,7 +56487,7 @@ function __c358(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11457, __c358, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55472,7 +56520,7 @@ function __c359(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11489, __c359, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55505,7 +56553,7 @@ function __c360(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11521, __c360, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55537,7 +56585,7 @@ function __c361(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11553, __c361, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55558,7 +56606,7 @@ function __c362(j: number): any {
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          metrics: __S(7232, __c226, 0).pipe(T.Query()),
+          metrics: __S(7200, __c225, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -55582,7 +56630,7 @@ function __c363(j: number): any {
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          metrics: __S(7232, __c226, 0).pipe(T.Query()),
+          metrics: __S(7200, __c225, 0).pipe(T.Query()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -55599,7 +56647,7 @@ function __c363(j: number): any {
           granularity: S.optional(S.String),
           groupId: S.optional(S.String),
           hardwareMeasurements: S.optional(__S(5539, __c173, 3)),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           processId: S.optional(S.String),
           start: S.optional(S.String),
           statusMeasurements: S.optional(__S(5539, __c173, 3)),
@@ -55630,7 +56678,7 @@ function __c364(j: number): any {
           groupId: S.String,
           hardwareMetrics: __S(11073, __c346, 1),
           indexMetrics: __S(11073, __c346, 1),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           processId: S.String,
           statusMetrics: __S(11073, __c346, 1),
         }),
@@ -55804,7 +56852,7 @@ function __c371(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11873, __c371, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55832,11 +56880,11 @@ function __c372(j: number): any {
         ),
       ).annotate({ identifier: "ListGroupMcpConfigsRequest" });
     case 1:
-      return S.Array(__S(17280, __c540, 0));
+      return S.Array(__S(17344, __c542, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(11905, __c372, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55871,8 +56919,8 @@ function __c374(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
-          results: __S(18016, __c563, 0),
+          links: S.optional(__S(19649, __c614, 1)),
+          results: __S(18048, __c564, 0),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PaginatedMcpConfigSecretView" });
@@ -55901,11 +56949,11 @@ function __c375(j: number): any {
         ),
       ).annotate({ identifier: "ListGroupMetricIntegrationsRequest" });
     case 1:
-      return S.Array(__S(17668, __c552, 4));
+      return S.Array(__S(17732, __c554, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12001, __c375, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -55938,7 +56986,7 @@ function __c376(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12033, __c376, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56003,7 +57051,7 @@ function __c379(j: number): any {
           databaseName: S.String.pipe(T.Label()),
           collectionName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          metrics: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          metrics: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           start: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.String.pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
@@ -56024,7 +57072,7 @@ function __c379(j: number): any {
           end: S.optional(S.String),
           granularity: S.optional(S.String),
           groupId: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           measurements: S.optional(__S(5539, __c173, 3)),
           processId: S.optional(S.String),
           start: S.optional(S.String),
@@ -56058,7 +57106,7 @@ function __c380(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12161, __c380, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56091,7 +57139,7 @@ function __c381(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12193, __c381, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56144,7 +57192,7 @@ function __c383(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12257, __c383, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56198,7 +57246,7 @@ function __c385(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           duration: S.optional(S.Number.pipe(T.Query())),
-          namespaces: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
+          namespaces: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
           nLogs: S.optional(S.Number.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
           includeMetrics: S.optional(S.Boolean.pipe(T.Query())),
@@ -56265,7 +57313,7 @@ function __c386(j: number): any {
           pageNum: S.optional(S.Number.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           duration: S.optional(S.Number.pipe(T.Query())),
-          namespaces: S.optional(__S(19008, __c594, 0).pipe(T.Query())),
+          namespaces: S.optional(__S(19104, __c597, 0).pipe(T.Query())),
           nExamples: S.optional(S.Number.pipe(T.Query())),
           nIndexes: S.optional(S.Number.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
@@ -56345,11 +57393,11 @@ function __c389(j: number): any {
         ),
       ).annotate({ identifier: "ListGroupServiceAccountsRequest" });
     case 1:
-      return S.Array(__S(17984, __c562, 0));
+      return S.Array(__S(18016, __c563, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12449, __c389, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56389,7 +57437,7 @@ function __c391(j: number): any {
           cloudStatus: S.optional(S.String),
           expirationTime: S.optional(S.String),
           groupId: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           localStatus: S.optional(S.String),
           name: S.optional(S.String),
           requesterAccountId: S.optional(S.String),
@@ -56403,7 +57451,7 @@ function __c391(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12513, __c391, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56436,7 +57484,7 @@ function __c392(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12545, __c392, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56466,8 +57514,8 @@ function __c393(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
-          results: __S(18528, __c579, 0),
+          links: S.optional(__S(19649, __c614, 1)),
+          results: __S(18624, __c582, 0),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PaginatedApiStreamsConnectionViewOutput" });
@@ -56517,11 +57565,11 @@ function __c395(j: number): any {
         ),
       ).annotate({ identifier: "ListGroupStreamPrivateLinkConnectionsRequest" });
     case 1:
-      return S.Array(__S(18304, __c572, 0));
+      return S.Array(__S(18400, __c575, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12641, __c395, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56553,7 +57601,7 @@ function __c396(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12673, __c396, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56602,11 +57650,11 @@ function __c398(j: number): any {
         ),
       ).annotate({ identifier: "ListGroupStreamWorkspacesRequest" });
     case 1:
-      return S.Array(__S(18564, __c580, 4));
+      return S.Array(__S(18660, __c583, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12737, __c398, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56649,7 +57697,7 @@ function __c400(j: number): any {
           flattenTeams: S.optional(S.Boolean.pipe(T.Query())),
           includeOrgUsers: S.optional(S.Boolean.pipe(T.Query())),
           orgMembershipStatus: S.optional(S.String.pipe(T.Query())),
-          orgMembershipStatuses: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          orgMembershipStatuses: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           username: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -56665,7 +57713,7 @@ function __c400(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12801, __c400, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56767,7 +57815,7 @@ function __c404(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12929, __c404, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56783,6 +57831,10 @@ function __c405(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           providerName: S.optional(S.String),
+          atlasCidrBlock: S.optional(S.String),
+          regions: S.optional(__S(7200, __c225, 0)),
+          regionName: S.optional(S.String),
+          region: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -56816,7 +57868,7 @@ function __c406(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(12993, __c406, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56845,11 +57897,11 @@ function __c407(j: number): any {
         ),
       ).annotate({ identifier: "ListOrgInvoiceReportsRequest" });
     case 1:
-      return S.Array(__S(18944, __c592, 0));
+      return S.Array(__S(19040, __c595, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13025, __c407, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -56868,7 +57920,7 @@ function __c408(j: number): any {
           pageNum: S.optional(S.Number.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           viewLinkedInvoices: S.optional(S.Boolean.pipe(T.Query())),
-          statusNames: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          statusNames: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           fromDate: S.optional(S.String.pipe(T.Query())),
           toDate: S.optional(S.String.pipe(T.Query())),
           sortBy: S.optional(S.String.pipe(T.Query())),
@@ -56894,7 +57946,7 @@ function __c408(j: number): any {
           endDate: S.optional(S.String),
           id: S.optional(S.String),
           linkedInvoices: S.optional(__S(13057, __c408, 1)),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           orgId: S.optional(S.String),
           salesTaxCents: S.optional(S.Number),
           startDate: S.optional(S.String),
@@ -56909,7 +57961,7 @@ function __c408(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13059, __c408, 3),
           totalCount: S.optional(S.Number),
         }),
@@ -56955,7 +58007,7 @@ function __c409(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deployments: __S(13090, __c409, 2),
-          migrationHosts: __S(19008, __c594, 0),
+          migrationHosts: __S(19104, __c597, 0),
           name: S.String,
           projectId: S.String,
         }),
@@ -56992,10 +58044,10 @@ function __c410(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          logTypes: __S(7232, __c226, 0),
+          logTypes: __S(7200, __c225, 0),
           type: S.String,
           otelEndpoint: S.String,
-          otelSuppliedHeaders: __S(17697, __c553, 1),
+          otelSuppliedHeaders: __S(16929, __c529, 1),
         }),
       ).annotate({ identifier: "OrgOtelLogIntegrationResponse" });
     case 2:
@@ -57003,7 +58055,7 @@ function __c410(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13122, __c410, 2),
           totalCount: S.optional(S.Number),
         }),
@@ -57031,11 +58083,11 @@ function __c411(j: number): any {
         ),
       ).annotate({ identifier: "ListOrgMcpConfigsRequest" });
     case 1:
-      return S.Array(__S(19168, __c599, 0));
+      return S.Array(__S(19264, __c602, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13153, __c411, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -57083,7 +58135,7 @@ function __c413(j: number): any {
         ),
       ).annotate({ identifier: "ListOrgResourcePoliciesRequest" });
     case 1:
-      return S.Array(__S(19267, __c602, 3));
+      return S.Array(__S(19363, __c605, 3));
     case 2:
       return S.suspend(() => __S(13217, __c413, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListOrgResourcePoliciesResponse",
@@ -57111,11 +58163,11 @@ function __c414(j: number): any {
         ),
       ).annotate({ identifier: "ListOrgsRequest" });
     case 1:
-      return S.Array(__S(18656, __c583, 0));
+      return S.Array(__S(18752, __c586, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13249, __c414, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -57220,11 +58272,11 @@ function __c418(j: number): any {
         ),
       ).annotate({ identifier: "ListOrgServiceAccountsRequest" });
     case 1:
-      return S.Array(__S(18720, __c585, 0));
+      return S.Array(__S(18816, __c588, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13377, __c418, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -57256,7 +58308,7 @@ function __c419(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13409, __c419, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -57276,7 +58328,7 @@ function __c420(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           username: S.optional(S.String.pipe(T.Query())),
           orgMembershipStatus: S.optional(S.String.pipe(T.Query())),
-          orgMembershipStatuses: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          orgMembershipStatuses: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
           userId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -57296,7 +58348,7 @@ function __c421(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13472, __c421, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -57316,7 +58368,7 @@ function __c422(j: number): any {
           pageNum: S.optional(S.Number.pipe(T.Query())),
           username: S.optional(S.String.pipe(T.Query())),
           orgMembershipStatus: S.optional(S.String.pipe(T.Query())),
-          orgMembershipStatuses: S.optional(__S(7232, __c226, 0).pipe(T.Query())),
+          orgMembershipStatuses: S.optional(__S(7200, __c225, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -57357,7 +58409,7 @@ function __c423(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13537, __c423, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -57388,7 +58440,7 @@ function __c424(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13569, __c424, 1),
           totalCount: S.optional(S.Number),
         }),
@@ -57425,7 +58477,7 @@ function __c425(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(13602, __c425, 2),
           totalCount: S.optional(S.Number),
         }),
@@ -57461,7 +58513,7 @@ function __c427(j: number): any {
           groupId: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          namespaces: S.optional(__S(19008, __c594, 0)),
+          namespaces: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -57555,7 +58607,7 @@ function __c430(j: number): any {
           description: S.optional(S.String),
           labels: S.optional(__S(7137, __c223, 1)),
           ldapAuthType: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           oidcAuthType: S.optional(S.String),
           roles: __S(13761, __c430, 1),
           scopes: S.optional(__S(13763, __c430, 3)),
@@ -57981,10 +59033,10 @@ function __c452(j: number): any {
         S.Struct({
           billEndDate: S.optional(S.String),
           billStartDate: S.optional(S.String),
-          clusterIds: S.optional(__S(19008, __c594, 0)),
-          groupIds: S.optional(__S(19008, __c594, 0)),
+          clusterIds: S.optional(__S(19104, __c597, 0)),
+          groupIds: S.optional(__S(19104, __c597, 0)),
           includeZeroCentLineItems: S.optional(S.Boolean),
-          skuServices: S.optional(__S(19008, __c594, 0)),
+          skuServices: S.optional(__S(19104, __c597, 0)),
           usageEndDate: S.optional(S.String),
           usageStartDate: S.optional(S.String),
         }),
@@ -58037,7 +59089,7 @@ function __c452(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(14468, __c452, 4),
           totalCount: S.optional(S.Number),
         }),
@@ -58092,7 +59144,7 @@ function __c454(j: number): any {
           provenanceFieldName: S.optional(S.String),
           storeName: S.optional(S.String),
           trimLevel: S.optional(S.Number),
-          urls: S.optional(__S(19008, __c594, 0)),
+          urls: S.optional(__S(19104, __c597, 0)),
         }),
       ).annotate({ identifier: "DataLakeDatabaseDataSourceSettings" });
     case 2:
@@ -58184,7 +59236,7 @@ function __c454(j: number): any {
           cloudProviderConfig: S.optional(__S(14540, __c454, 12)),
           dataProcessRegion: S.optional(__S(14528, __c454, 0)),
           groupId: S.optional(S.String),
-          hostnames: S.optional(__S(19008, __c594, 0)),
+          hostnames: S.optional(__S(19104, __c597, 0)),
           name: S.optional(S.String),
           privateEndpointHostnames: S.optional(__S(14542, __c454, 14)),
           state: S.optional(S.String),
@@ -58331,7 +59383,7 @@ function __c460(j: number): any {
           processorName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          autoscaling: S.optional(S.NullOr(__S(18400, __c575, 0))),
+          autoscaling: S.optional(S.NullOr(__S(18496, __c578, 0))),
           failover: S.optional(__S(14720, __c460, 0)),
           resumeFromCheckpoint: S.optional(S.Boolean),
           startAtOperationTime: S.optional(S.String),
@@ -58416,7 +59468,7 @@ function __c463(j: number): any {
           pitEnabled: S.optional(S.Boolean),
           redactClientLogData: S.optional(S.Boolean),
           replicaSetScalingStrategy: S.optional(S.String),
-          replicationSpecs: S.optional(__S(7202, __c225, 2)),
+          replicationSpecs: S.optional(__S(7234, __c226, 2)),
           retainBackups: S.optional(S.Boolean),
           rootCertType: S.optional(S.String),
           searchAutoMigration: S.optional(__S(7040, __c220, 0)),
@@ -58543,7 +59595,7 @@ function __c469(j: number): any {
           groupId: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          namespaces: S.optional(__S(19008, __c594, 0)),
+          namespaces: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -58603,11 +59655,11 @@ function __c471(j: number): any {
           federationSettingsId: S.String.pipe(T.Label()),
           orgId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          dataAccessIdentityProviderIds: S.optional(__S(19008, __c594, 0)),
-          domainAllowList: S.optional(__S(19008, __c594, 0)),
+          dataAccessIdentityProviderIds: S.optional(__S(19104, __c597, 0)),
+          domainAllowList: S.optional(__S(19104, __c597, 0)),
           domainRestrictionEnabled: S.Boolean,
           identityProviderId: S.optional(S.NullOr(S.String)),
-          postAuthRoleGrants: S.optional(__S(18688, __c584, 0)),
+          postAuthRoleGrants: S.optional(__S(18784, __c587, 0)),
           roleMappings: S.optional(__S(15073, __c471, 1)),
           userConflicts: S.optional(__S(15075, __c471, 3)),
         }).pipe(
@@ -58648,6 +59700,23 @@ function __c473(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          content: S.optional(S.String),
+          notAfter: S.optional(S.String),
+          notBefore: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "X509CertificateUpdate" });
+    case 1:
+      return S.Array(__S(15136, __c473, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          certificates: S.optional(__S(15137, __c473, 1)),
+          fileName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PemFileInfoUpdate" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           federationSettingsId: S.String.pipe(T.Label()),
           identityProviderId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
@@ -58656,6 +59725,20 @@ function __c473(j: number): any {
           idpType: S.optional(S.String),
           issuerUri: S.optional(S.String),
           protocol: S.optional(S.String),
+          associatedDomains: S.optional(__S(19104, __c597, 0)),
+          pemFileInfo: S.optional(__S(15138, __c473, 2)),
+          requestBinding: S.optional(S.String),
+          responseSignatureAlgorithm: S.optional(S.String),
+          slug: S.optional(S.String),
+          ssoDebugEnabled: S.optional(S.Boolean),
+          ssoUrl: S.optional(S.String),
+          status: S.optional(S.NullOr(S.String)),
+          audience: S.optional(S.String),
+          authorizationType: S.optional(S.String),
+          clientId: S.optional(S.String),
+          groupsClaim: S.optional(S.String),
+          requestedScopes: S.optional(__S(19104, __c597, 0)),
+          userClaim: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -58801,7 +59884,7 @@ function __c478(j: number): any {
           databaseEdition: S.optional(S.String),
           groupId: S.optional(S.String),
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           mongoDBVersion: S.optional(S.String),
           name: S.optional(S.String),
           providerSettings: __S(15298, __c478, 2),
@@ -58847,7 +59930,7 @@ function __c480(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           desc: S.optional(S.String),
-          roles: S.optional(__S(19008, __c594, 0)),
+          roles: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -58974,7 +60057,7 @@ function __c485(j: number): any {
           pitEnabled: S.optional(S.Boolean),
           redactClientLogData: S.optional(S.Boolean),
           replicaSetScalingStrategy: S.optional(S.String),
-          replicationSpecs: S.optional(__S(7202, __c225, 2)),
+          replicationSpecs: S.optional(__S(7234, __c226, 2)),
           retainBackups: S.optional(S.Boolean),
           rootCertType: S.optional(S.String),
           searchAutoMigration: S.optional(__S(7040, __c220, 0)),
@@ -59023,7 +60106,7 @@ function __c487(j: number): any {
         S.Struct({
           cloudProvider: S.optional(S.String),
           copyPolicyItems: S.optional(__S(15584, __c487, 0)),
-          frequencies: S.optional(__S(7232, __c226, 0)),
+          frequencies: S.optional(__S(7200, __c225, 0)),
           lastNumberOfSnapshots: S.optional(S.Number),
           regionName: S.optional(S.String),
           shouldCopyOplogs: S.optional(S.Boolean),
@@ -59065,8 +60148,8 @@ function __c487(j: number): any {
           deleteCopiedBackups: S.optional(__S(15588, __c487, 4)),
           deleteCopySnapshots: S.optional(S.Boolean),
           deleteSnapshots: S.optional(S.Boolean),
-          export: S.optional(__S(20163, __c630, 3)),
-          extraRetentionSettings: S.optional(__S(20165, __c630, 5)),
+          export: S.optional(__S(20259, __c633, 3)),
+          extraRetentionSettings: S.optional(__S(20261, __c633, 5)),
           policies: __S(15590, __c487, 6),
           referenceHourOfDay: S.optional(S.Number),
           referenceMinuteOfHour: S.optional(S.Number),
@@ -59116,7 +60199,7 @@ function __c489(j: number): any {
           groupId: S.String.pipe(T.Label()),
           clusterName: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          namespaces: S.optional(__S(19008, __c594, 0)),
+          namespaces: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59160,7 +60243,7 @@ function __c491(j: number): any {
           expirationDate: S.optional(S.String),
           id: S.optional(S.String),
           instanceName: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           projectId: S.optional(S.String),
           restoreFinishedDate: S.optional(S.String),
           restoreScheduledDate: S.optional(S.String),
@@ -59210,8 +60293,8 @@ function __c493(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           changeStreamOptionsPreAndPostImagesExpireAfterSeconds: S.optional(S.Number),
           chunkMigrationConcurrency: S.optional(S.Number),
-          customOpensslCipherConfigTls12: S.optional(__S(7232, __c226, 0)),
-          customOpensslCipherConfigTls13: S.optional(__S(7232, __c226, 0)),
+          customOpensslCipherConfigTls12: S.optional(__S(7200, __c225, 0)),
+          customOpensslCipherConfigTls13: S.optional(__S(7200, __c225, 0)),
           defaultMaxTimeMS: S.optional(S.Number),
           defaultWriteConcern: S.optional(S.String),
           javascriptEnabled: S.optional(S.Boolean),
@@ -59336,6 +60419,10 @@ function __c498(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           providerName: S.optional(S.String),
+          atlasCidrBlock: S.optional(S.String),
+          regions: S.optional(__S(7200, __c225, 0)),
+          regionName: S.optional(S.String),
+          region: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59439,6 +60526,32 @@ function __c502(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           id: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
+          region: S.optional(S.String),
+          serviceKey: S.optional(S.String),
+          apiToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          channelName: S.optional(S.NullOr(S.String)),
+          teamName: S.optional(S.String),
+          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sendCollectionLatencyMetrics: S.optional(S.Boolean),
+          sendDatabaseMetrics: S.optional(S.Boolean),
+          sendQueryStatsMetrics: S.optional(S.Boolean),
+          sendShardingMetrics: S.optional(S.Boolean),
+          sendUserProvidedResourceTags: S.optional(S.Boolean),
+          accountId: S.optional(S.String),
+          licenseKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          writeToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          routingKey: S.optional(S.String),
+          bodyTemplate: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          headersTemplate: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          url: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sendUserProvidedResourceTagsEnabled: S.optional(S.Boolean),
+          serviceDiscovery: S.optional(S.String),
+          username: S.optional(S.String),
+          microsoftTeamsWebhookUrl: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -59457,7 +60570,7 @@ function __c503(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           results: __S(16096, __c503, 0),
           totalCount: S.optional(S.Number),
         }),
@@ -59561,6 +60674,32 @@ function __c506(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           id: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
+          region: S.optional(S.String),
+          serviceKey: S.optional(S.String),
+          apiToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          channelName: S.optional(S.NullOr(S.String)),
+          teamName: S.optional(S.String),
+          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sendCollectionLatencyMetrics: S.optional(S.Boolean),
+          sendDatabaseMetrics: S.optional(S.Boolean),
+          sendQueryStatsMetrics: S.optional(S.Boolean),
+          sendShardingMetrics: S.optional(S.Boolean),
+          sendUserProvidedResourceTags: S.optional(S.Boolean),
+          accountId: S.optional(S.String),
+          licenseKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          writeToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          routingKey: S.optional(S.String),
+          bodyTemplate: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          headersTemplate: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          url: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sendUserProvidedResourceTagsEnabled: S.optional(S.Boolean),
+          serviceDiscovery: S.optional(S.String),
+          username: S.optional(S.String),
+          microsoftTeamsWebhookUrl: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -59581,8 +60720,23 @@ function __c507(j: number): any {
           id: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          logTypes: __S(7232, __c226, 0),
+          logTypes: __S(7200, __c225, 0),
           type: S.String,
+          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          eventBackfill: S.optional(S.NullOr(__S(16960, __c530, 0))),
+          region: S.optional(S.String),
+          bucketName: S.optional(S.String),
+          prefixPath: S.optional(S.String),
+          roleId: S.optional(S.String),
+          otelEndpoint: S.optional(S.String),
+          otelSuppliedHeaders: S.optional(__S(16929, __c529, 1)),
+          hecToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          hecUrl: S.optional(S.String),
+          storageAccountName: S.optional(S.String),
+          storageContainerName: S.optional(S.String),
+          iamRoleId: S.optional(S.String),
+          kmsKey: S.optional(S.NullOr(S.String)),
+          useLegacyPathStructure: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -59626,9 +60780,9 @@ function __c509(j: number): any {
           groupId: S.String.pipe(T.Label()),
           mcpConfigId: S.String.pipe(T.Label()),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          ipAccessList: S.optional(__S(17345, __c542, 1)),
+          ipAccessList: S.optional(__S(17409, __c544, 1)),
           mcpConfigName: S.optional(S.NullOr(S.String)),
-          roles: S.optional(__S(19008, __c594, 0)),
+          roles: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59652,10 +60806,10 @@ function __c510(j: number): any {
           aggregationTemporality: S.String,
           authType: S.String,
           endpoint: S.String,
-          headers: S.optional(__S(17697, __c553, 1)),
+          headers: S.optional(__S(16929, __c529, 1)),
           integrationType: S.String,
-          metricSelection: __S(7232, __c226, 0),
-          oauth: S.optional(__S(17728, __c554, 0)),
+          metricSelection: __S(7200, __c225, 0),
+          oauth: S.optional(__S(17760, __c555, 0)),
           providerType: S.String,
         }).pipe(
           T.Http({
@@ -59679,6 +60833,16 @@ function __c511(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           containerId: S.String,
           providerName: S.optional(S.String),
+          accepterRegionName: S.optional(S.String),
+          awsAccountId: S.optional(S.String),
+          routeTableCidrBlock: S.optional(S.String),
+          vpcId: S.optional(S.String),
+          azureDirectoryId: S.optional(S.String),
+          azureSubscriptionId: S.optional(S.String),
+          resourceGroupName: S.optional(S.String),
+          vnetName: S.optional(S.String),
+          gcpProjectId: S.optional(S.String),
+          networkName: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59700,7 +60864,7 @@ function __c512(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           cloudProvider: S.String,
-          supportedRemoteRegions: S.optional(S.NullOr(__S(19008, __c594, 0))),
+          supportedRemoteRegions: S.optional(S.NullOr(__S(19104, __c597, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59723,7 +60887,7 @@ function __c513(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           description: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          roles: S.optional(__S(19008, __c594, 0)),
+          roles: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59745,7 +60909,7 @@ function __c514(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           destination: __S(16512, __c516, 0),
           dropDestinationData: S.optional(S.Boolean),
-          migrationHosts: __S(19008, __c594, 0),
+          migrationHosts: __S(19104, __c597, 0),
           sharding: S.optional(__S(16516, __c516, 4)),
           source: __S(16517, __c516, 5),
         }).pipe(
@@ -59766,7 +60930,7 @@ function __c515(j: number): any {
         S.Struct({
           _id: S.optional(S.String),
           lagTimeSeconds: S.optional(S.NullOr(S.Number)),
-          migrationHosts: S.optional(__S(19008, __c594, 0)),
+          migrationHosts: S.optional(__S(19104, __c597, 0)),
           readyForCutover: S.optional(S.Boolean),
           status: S.optional(S.NullOr(S.String)),
         }),
@@ -59848,7 +61012,7 @@ function __c518(j: number): any {
           isRealtimePerformancePanelEnabled: S.optional(S.Boolean),
           isSchemaAdvisorEnabled: S.optional(S.Boolean),
           operationsContactAlertsEnabled: S.optional(S.Boolean),
-          operationsContacts: S.optional(S.NullOr(__S(19008, __c594, 0))),
+          operationsContacts: S.optional(S.NullOr(__S(19104, __c597, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59873,6 +61037,27 @@ function __c519(j: number): any {
           name: S.optional(S.String),
           region: S.optional(S.String),
           type: S.optional(S.String),
+          clusterGroupId: S.optional(S.NullOr(S.String)),
+          clusterName: S.optional(S.String),
+          dbRoleToExecute: S.optional(__S(18240, __c570, 0)),
+          authentication: S.optional(__S(18242, __c570, 2)),
+          bootstrapServers: S.optional(S.String),
+          config: S.optional(__S(7168, __c224, 0)),
+          networking: S.optional(__S(18244, __c570, 4)),
+          security: S.optional(__S(18245, __c570, 5)),
+          headers: S.optional(__S(7168, __c224, 0)),
+          url: S.optional(S.String),
+          aws: S.optional(__S(18241, __c570, 1)),
+          publicPrivateNetworking: S.optional(__S(18209, __c569, 1)),
+          provider: S.optional(S.String),
+          schemaRegistryAuthentication: S.optional(S.Unknown),
+          schemaRegistryUrls: S.optional(__S(19104, __c597, 0)),
+          azure: S.optional(__S(18210, __c569, 2)),
+          gcp: S.optional(__S(18211, __c569, 3)),
+          catalogUrl: S.optional(S.String),
+          catalogProvider: S.optional(S.String),
+          databricks: S.optional(__S(18213, __c569, 5)),
+          snowflake: S.optional(__S(18215, __c569, 7)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59898,6 +61083,14 @@ function __c520(j: number): any {
           name: S.optional(S.String),
           region: S.optional(S.String),
           type: S.optional(S.String),
+          authentication: S.optional(__S(18242, __c570, 2)),
+          bootstrapServers: S.optional(S.String),
+          config: S.optional(__S(7168, __c224, 0)),
+          networking: S.optional(__S(18244, __c570, 4)),
+          security: S.optional(__S(18245, __c570, 5)),
+          clusterGroupId: S.optional(S.NullOr(S.String)),
+          clusterName: S.optional(S.String),
+          dbRoleToExecute: S.optional(__S(18240, __c570, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -59935,8 +61128,8 @@ function __c522(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          autoscaling: S.optional(S.NullOr(__S(18400, __c575, 0))),
-          dlq: S.optional(__S(18432, __c576, 0)),
+          autoscaling: S.optional(S.NullOr(__S(18496, __c578, 0))),
+          dlq: S.optional(__S(18528, __c579, 0)),
           resumeFromCheckpoint: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StreamsModifyStreamProcessorOptionsInput" });
@@ -59982,10 +61175,10 @@ function __c523(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           cloudProvider: S.optional(S.String),
-          failoverRegions: S.optional(__S(18593, __c581, 1)),
+          failoverRegions: S.optional(__S(18689, __c584, 1)),
           processorStatus: S.optional(__S(16736, __c523, 0)),
           region: S.optional(S.Unknown),
-          streamConfig: S.optional(S.NullOr(__S(18594, __c581, 2))),
+          streamConfig: S.optional(S.NullOr(__S(18690, __c584, 2))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60006,7 +61199,7 @@ function __c524(j: number): any {
           teamId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          roleNames: __S(19008, __c594, 0),
+          roleNames: __S(19104, __c597, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60090,7 +61283,7 @@ function __c527(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           desc: S.optional(S.String),
-          roles: S.optional(__S(18688, __c584, 0)),
+          roles: S.optional(__S(18784, __c587, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60110,8 +61303,23 @@ function __c528(j: number): any {
           groupId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          logTypes: __S(7232, __c226, 0),
+          logTypes: __S(7200, __c225, 0),
           type: S.String,
+          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          eventBackfill: S.optional(S.NullOr(__S(16960, __c530, 0))),
+          region: S.optional(S.String),
+          bucketName: S.optional(S.String),
+          prefixPath: S.optional(S.String),
+          roleId: S.optional(S.String),
+          otelEndpoint: S.optional(S.String),
+          otelSuppliedHeaders: S.optional(__S(16929, __c529, 1)),
+          hecToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          hecUrl: S.optional(S.String),
+          storageAccountName: S.optional(S.String),
+          storageContainerName: S.optional(S.String),
+          iamRoleId: S.optional(S.String),
+          kmsKey: S.optional(S.NullOr(S.String)),
+          useLegacyPathStructure: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60124,6 +61332,29 @@ function __c528(j: number): any {
   }
 }
 function __c529(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "Header" });
+    case 1:
+      return S.Array(__S(16928, __c529, 0));
+  }
+}
+function __c530(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          earliestCreatedDate: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "EventBackfillRequest" });
+  }
+}
+function __c531(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60146,7 +61377,7 @@ function __c529(j: number): any {
       ).annotate({ identifier: "UpdateOrgDelegationSettingsRequest" });
   }
 }
-function __c530(j: number): any {
+function __c532(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60155,8 +61386,11 @@ function __c530(j: number): any {
           logIntegrationId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          logTypes: __S(7232, __c226, 0),
+          logTypes: __S(7200, __c225, 0),
           type: S.String,
+          eventBackfill: S.optional(S.NullOr(__S(16960, __c530, 0))),
+          otelEndpoint: S.optional(S.String),
+          otelSuppliedHeaders: S.optional(__S(16929, __c529, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -60168,7 +61402,7 @@ function __c530(j: number): any {
       ).annotate({ identifier: "UpdateOrgLogIntegrationRequest" });
   }
 }
-function __c531(j: number): any {
+function __c533(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60188,7 +61422,7 @@ function __c531(j: number): any {
       ).annotate({ identifier: "UpdateOrgMaintenanceSettingsRequest" });
   }
 }
-function __c532(j: number): any {
+function __c534(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60196,9 +61430,9 @@ function __c532(j: number): any {
           orgId: S.String.pipe(T.Label()),
           mcpConfigId: S.String.pipe(T.Label()),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          ipAccessList: S.optional(__S(17345, __c542, 1)),
+          ipAccessList: S.optional(__S(17409, __c544, 1)),
           mcpConfigName: S.optional(S.NullOr(S.String)),
-          roles: S.optional(__S(18688, __c584, 0)),
+          roles: S.optional(__S(18784, __c587, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60210,7 +61444,7 @@ function __c532(j: number): any {
       ).annotate({ identifier: "UpdateOrgMcpConfigRequest" });
   }
 }
-function __c533(j: number): any {
+function __c535(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60221,7 +61455,7 @@ function __c533(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           description: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          policies: S.optional(__S(19297, __c603, 1)),
+          policies: S.optional(__S(19393, __c606, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60233,7 +61467,7 @@ function __c533(j: number): any {
       ).annotate({ identifier: "UpdateOrgResourcePolicyRequest" });
   }
 }
-function __c534(j: number): any {
+function __c536(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60244,7 +61478,7 @@ function __c534(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           description: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          roles: S.optional(__S(7232, __c226, 0)),
+          roles: S.optional(__S(7200, __c225, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60256,7 +61490,7 @@ function __c534(j: number): any {
       ).annotate({ identifier: "UpdateOrgServiceAccountRequest" });
   }
 }
-function __c535(j: number): any {
+function __c537(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60271,7 +61505,7 @@ function __c535(j: number): any {
           multiFactorAuthRequired: S.optional(S.Boolean),
           operationsContact: S.optional(S.NullOr(S.String)),
           operationsContactAlertsEnabled: S.optional(S.Boolean),
-          operationsContacts: S.optional(S.NullOr(__S(19008, __c594, 0))),
+          operationsContacts: S.optional(S.NullOr(__S(19104, __c597, 0))),
           restrictEmployeeAccess: S.optional(S.Boolean),
           securityContact: S.optional(S.String),
           streamsCrossGroupEnabled: S.optional(S.Boolean),
@@ -60286,7 +61520,7 @@ function __c535(j: number): any {
       ).annotate({ identifier: "UpdateOrgSettingsRequest" });
   }
 }
-function __c536(j: number): any {
+function __c538(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60295,8 +61529,8 @@ function __c536(j: number): any {
           userId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          roles: S.optional(__S(19490, __c609, 2)),
-          teamIds: S.optional(__S(19008, __c594, 0)),
+          roles: S.optional(__S(19586, __c612, 2)),
+          teamIds: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -60308,7 +61542,7 @@ function __c536(j: number): any {
       ).annotate({ identifier: "UpdateOrgUserRequest" });
   }
 }
-function __c537(j: number): any {
+function __c539(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60320,7 +61554,7 @@ function __c537(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compute: S.optional(__S(17184, __c537, 0)),
+          compute: S.optional(__S(17248, __c539, 0)),
           diskGBEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClusterAutoScalingSettings" });
@@ -60334,18 +61568,18 @@ function __c537(j: number): any {
         }),
       ).annotate({ identifier: "RegionSpec" });
     case 3:
-      return S.Record(S.String, __S(17186, __c537, 2));
+      return S.Record(S.String, __S(17250, __c539, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           numShards: S.optional(S.Number),
-          regionsConfig: S.optional(__S(17187, __c537, 3)),
+          regionsConfig: S.optional(__S(17251, __c539, 3)),
           zoneName: S.optional(S.String),
         }),
       ).annotate({ identifier: "LegacyReplicationSpec" });
     case 5:
-      return S.Array(__S(17188, __c537, 4));
+      return S.Array(__S(17252, __c539, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -60354,7 +61588,7 @@ function __c537(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           acceptDataRisksAndForceReplicaSetReconfig: S.optional(S.String),
           advancedConfiguration: S.optional(__S(7008, __c219, 0)),
-          autoScaling: S.optional(__S(17185, __c537, 1)),
+          autoScaling: S.optional(__S(17249, __c539, 1)),
           backupEnabled: S.optional(S.Boolean),
           biConnector: S.optional(__S(7009, __c219, 1)),
           clusterType: S.optional(S.String),
@@ -60376,8 +61610,8 @@ function __c537(j: number): any {
           providerSettings: S.optional(S.Unknown),
           replicaSetScalingStrategy: S.optional(S.String),
           replicationFactor: S.optional(S.Number),
-          replicationSpec: S.optional(__S(17187, __c537, 3)),
-          replicationSpecs: S.optional(__S(17189, __c537, 5)),
+          replicationSpec: S.optional(__S(17251, __c539, 3)),
+          replicationSpecs: S.optional(__S(17253, __c539, 5)),
           rootCertType: S.optional(S.String),
           tags: S.optional(__S(2945, __c92, 1)),
           terminationProtectionEnabled: S.optional(S.Boolean),
@@ -60396,7 +61630,7 @@ function __c537(j: number): any {
         S.Struct({
           acceptDataRisksAndForceReplicaSetReconfig: S.optional(S.String),
           advancedConfiguration: S.optional(__S(7008, __c219, 0)),
-          autoScaling: S.optional(__S(17185, __c537, 1)),
+          autoScaling: S.optional(__S(17249, __c539, 1)),
           backupEnabled: S.optional(S.Boolean),
           biConnector: S.optional(__S(7009, __c219, 1)),
           clusterType: S.optional(S.String),
@@ -60417,7 +61651,7 @@ function __c537(j: number): any {
           groupId: S.optional(S.String),
           id: S.optional(S.String),
           labels: S.optional(__S(7137, __c223, 1)),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           mongoDBEmployeeAccessGrant: S.optional(__S(7109, __c222, 5)),
           mongoDBMajorVersion: S.optional(S.String),
           mongoDBVersion: S.optional(S.String),
@@ -60432,8 +61666,8 @@ function __c537(j: number): any {
           providerSettings: S.optional(S.Unknown),
           replicaSetScalingStrategy: S.optional(S.String),
           replicationFactor: S.optional(S.Number),
-          replicationSpec: S.optional(__S(17187, __c537, 3)),
-          replicationSpecs: S.optional(__S(17189, __c537, 5)),
+          replicationSpec: S.optional(__S(17251, __c539, 3)),
+          replicationSpecs: S.optional(__S(17253, __c539, 5)),
           rootCertType: S.optional(S.String),
           srvAddress: S.optional(S.String),
           stateName: S.optional(S.String),
@@ -60444,7 +61678,7 @@ function __c537(j: number): any {
       ).annotate({ identifier: "LegacyAtlasCluster" });
   }
 }
-function __c538(j: number): any {
+function __c540(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60467,7 +61701,7 @@ function __c538(j: number): any {
           pitEnabled: S.optional(S.Boolean),
           redactClientLogData: S.optional(S.Boolean),
           replicaSetScalingStrategy: S.optional(S.String),
-          replicationSpecs: S.optional(__S(7202, __c225, 2)),
+          replicationSpecs: S.optional(__S(7234, __c226, 2)),
           retainBackups: S.optional(S.Boolean),
           rootCertType: S.optional(S.String),
           searchAutoMigration: S.optional(__S(7040, __c220, 0)),
@@ -60484,7 +61718,7 @@ function __c538(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           advancedConfiguration: S.optional(__S(4128, __c129, 0)),
-          clusterDescription: __S(17216, __c538, 0),
+          clusterDescription: __S(17280, __c540, 0),
           clusterName: S.optional(S.String),
           editing: S.Boolean,
           searchDeploymentSpec: S.optional(__S(11808, __c369, 0)),
@@ -60506,25 +61740,25 @@ function __c538(j: number): any {
         }),
       ).annotate({ identifier: "ClusterConfigurationValidationError" });
     case 3:
-      return S.Array(__S(17218, __c538, 2));
+      return S.Array(__S(17282, __c540, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(17219, __c538, 3)),
+          errors: S.optional(__S(17283, __c540, 3)),
           valid: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClusterConfigurationValidationResult" });
   }
 }
-function __c539(j: number): any {
+function __c541(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
-          ipAccessList: S.optional(__S(17345, __c542, 1)),
+          ipAccessList: S.optional(__S(17409, __c544, 1)),
           mcpConfigName: S.String,
-          roles: __S(19008, __c594, 0),
+          roles: __S(19104, __c597, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60536,22 +61770,22 @@ function __c539(j: number): any {
       ).annotate({ identifier: "CreateGroupMcpConfigRequest" });
   }
 }
-function __c540(j: number): any {
+function __c542(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.String),
           egressClientId: S.optional(S.String),
-          ipAccessList: S.optional(__S(17313, __c541, 1)),
+          ipAccessList: S.optional(__S(17377, __c543, 1)),
           mcpConfigId: S.optional(S.String),
           mcpConfigName: S.optional(S.NullOr(S.String)),
-          roles: S.optional(__S(19008, __c594, 0)),
+          roles: S.optional(__S(19104, __c597, 0)),
         }),
       ).annotate({ identifier: "GroupMcpConfigResponse" });
   }
 }
-function __c541(j: number): any {
+function __c543(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60565,10 +61799,10 @@ function __c541(j: number): any {
         }),
       ).annotate({ identifier: "ServiceAccountIPAccessListEntry" });
     case 1:
-      return S.Array(__S(17312, __c541, 0));
+      return S.Array(__S(17376, __c543, 0));
   }
 }
-function __c542(j: number): any {
+function __c544(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60578,10 +61812,10 @@ function __c542(j: number): any {
         }),
       ).annotate({ identifier: "ServiceAccountIPAccessListEntryInput" });
     case 1:
-      return S.Array(__S(17344, __c542, 0));
+      return S.Array(__S(17408, __c544, 0));
   }
 }
-function __c543(j: number): any {
+function __c545(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60591,7 +61825,7 @@ function __c543(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           destination: __S(16512, __c516, 0),
           dropDestinationData: S.optional(S.Boolean),
-          migrationHosts: __S(19008, __c594, 0),
+          migrationHosts: __S(19104, __c597, 0),
           sharding: S.optional(__S(16516, __c516, 4)),
           source: __S(16517, __c516, 5),
         }).pipe(
@@ -60605,7 +61839,7 @@ function __c543(j: number): any {
       ).annotate({ identifier: "ValidateGroupLiveMigrationsRequest" });
   }
 }
-function __c544(j: number): any {
+function __c546(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60615,7 +61849,7 @@ function __c544(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           description: S.optional(S.NullOr(S.String)),
           name: S.String,
-          policies: __S(19297, __c603, 1),
+          policies: __S(19393, __c606, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60627,7 +61861,7 @@ function __c544(j: number): any {
       ).annotate({ identifier: "ValidateOrgResourcePoliciesRequest" });
   }
 }
-function __c545(j: number): any {
+function __c547(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60652,7 +61886,7 @@ function __c545(j: number): any {
       ).annotate({ identifier: "VerifyGroupUserSecurityLdapRequest" });
   }
 }
-function __c546(j: number): any {
+function __c548(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60671,7 +61905,7 @@ function __c546(j: number): any {
       ).annotate({ identifier: "WithGroupStreamSampleConnectionsRequest" });
   }
 }
-function __c547(j: number): any {
+function __c549(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60692,7 +61926,7 @@ function __c547(j: number): any {
       ).annotate({ identifier: "AcceptGroupStreamVpcPeeringConnectionRequest" });
   }
 }
-function __c548(j: number): any {
+function __c550(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -60700,7 +61934,7 @@ function __c548(j: number): any {
       });
   }
 }
-function __c549(j: number): any {
+function __c551(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60719,7 +61953,7 @@ function __c549(j: number): any {
       ).annotate({ identifier: "CreateGroupMcpConfigSecretRequest" });
   }
 }
-function __c550(j: number): any {
+function __c552(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60734,7 +61968,7 @@ function __c550(j: number): any {
       ).annotate({ identifier: "ServiceAccountSecret" });
   }
 }
-function __c551(j: number): any {
+function __c553(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60745,10 +61979,10 @@ function __c551(j: number): any {
           aggregationTemporality: S.String,
           authType: S.String,
           endpoint: S.String,
-          headers: S.optional(__S(17697, __c553, 1)),
+          headers: S.optional(__S(16929, __c529, 1)),
           integrationType: S.String,
-          metricSelection: __S(7232, __c226, 0),
-          oauth: S.optional(__S(17728, __c554, 0)),
+          metricSelection: __S(7200, __c225, 0),
+          oauth: S.optional(__S(17760, __c555, 0)),
           providerType: S.String,
         }).pipe(
           T.Http({
@@ -60761,7 +61995,7 @@ function __c551(j: number): any {
       ).annotate({ identifier: "CreateGroupMetricIntegrationRequest" });
   }
 }
-function __c552(j: number): any {
+function __c554(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60771,7 +62005,7 @@ function __c552(j: number): any {
         }),
       ).annotate({ identifier: "RedactedHeader" });
     case 1:
-      return S.Array(__S(17664, __c552, 0));
+      return S.Array(__S(17728, __c554, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -60786,8 +62020,8 @@ function __c552(j: number): any {
         S.Struct({
           clientAuthMethod: S.String,
           clientId: S.String,
-          scopes: S.optional(__S(19008, __c594, 0)),
-          signingKeyInfo: S.optional(__S(17666, __c552, 2)),
+          scopes: S.optional(__S(19104, __c597, 0)),
+          signingKeyInfo: S.optional(__S(17730, __c554, 2)),
           tokenEndpoint: S.String,
           tokenRequestParams: S.optional(__S(7168, __c224, 0)),
         }),
@@ -60798,30 +62032,17 @@ function __c552(j: number): any {
           aggregationTemporality: S.String,
           authType: S.String,
           endpoint: S.String,
-          headersRedacted: S.optional(__S(17665, __c552, 1)),
+          headersRedacted: S.optional(__S(17729, __c554, 1)),
           integrationType: S.String,
           metricIntegrationId: S.String,
-          metricSelection: __S(7232, __c226, 0),
-          oauth: S.optional(__S(17667, __c552, 3)),
+          metricSelection: __S(7200, __c225, 0),
+          oauth: S.optional(__S(17731, __c554, 3)),
           providerType: S.String,
         }),
       ).annotate({ identifier: "MetricIntegrationResponse" });
   }
 }
-function __c553(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          value: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "Header" });
-    case 1:
-      return S.Array(__S(17696, __c553, 0));
-  }
-}
-function __c554(j: number): any {
+function __c555(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60829,14 +62050,14 @@ function __c554(j: number): any {
           clientAuthMethod: S.String,
           clientId: S.String,
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          scopes: S.optional(__S(19008, __c594, 0)),
+          scopes: S.optional(__S(19104, __c597, 0)),
           tokenEndpoint: S.String,
           tokenRequestParams: S.optional(__S(7168, __c224, 0)),
         }),
       ).annotate({ identifier: "OAuthConfigRequest" });
   }
 }
-function __c555(j: number): any {
+function __c556(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60846,6 +62067,16 @@ function __c555(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           containerId: S.String,
           providerName: S.optional(S.String),
+          accepterRegionName: S.optional(S.String),
+          awsAccountId: S.optional(S.String),
+          routeTableCidrBlock: S.optional(S.String),
+          vpcId: S.optional(S.String),
+          azureDirectoryId: S.optional(S.String),
+          azureSubscriptionId: S.optional(S.String),
+          resourceGroupName: S.optional(S.String),
+          vnetName: S.optional(S.String),
+          gcpProjectId: S.optional(S.String),
+          networkName: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60857,7 +62088,7 @@ function __c555(j: number): any {
       ).annotate({ identifier: "CreateGroupPeerRequest" });
   }
 }
-function __c556(j: number): any {
+function __c557(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60868,7 +62099,7 @@ function __c556(j: number): any {
           portMappingEnabled: S.optional(S.Boolean),
           providerName: S.String,
           region: S.String,
-          supportedRemoteRegions: S.optional(S.NullOr(__S(19008, __c594, 0))),
+          supportedRemoteRegions: S.optional(S.NullOr(__S(19104, __c597, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60880,9 +62111,18 @@ function __c556(j: number): any {
       ).annotate({ identifier: "CreateGroupPrivateEndpointEndpointServiceRequest" });
   }
 }
-function __c557(j: number): any {
+function __c558(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          endpointName: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateGCPForwardingRuleRequest" });
+    case 1:
+      return S.Array(__S(17856, __c558, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
@@ -60890,6 +62130,11 @@ function __c557(j: number): any {
           endpointServiceId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
+          id: S.optional(S.String),
+          privateEndpointIPAddress: S.optional(S.String),
+          endpointGroupName: S.optional(S.String),
+          endpoints: S.optional(__S(17857, __c558, 1)),
+          gcpProjectId: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60901,7 +62146,7 @@ function __c557(j: number): any {
       ).annotate({ identifier: "CreateGroupPrivateEndpointEndpointServiceEndpointRequest" });
   }
 }
-function __c558(j: number): any {
+function __c559(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60930,7 +62175,7 @@ function __c558(j: number): any {
       ).annotate({ identifier: "CreateGroupPrivateNetworkSettingEndpointIdRequest" });
   }
 }
-function __c559(j: number): any {
+function __c560(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60949,21 +62194,21 @@ function __c559(j: number): any {
       ).annotate({ identifier: "PrivateNetworkEndpointIdEntry" });
   }
 }
-function __c560(j: number): any {
+function __c561(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(17888, __c559, 0));
+      return S.Array(__S(17920, __c560, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
-          results: __S(17920, __c560, 0),
+          links: S.optional(__S(19649, __c614, 1)),
+          results: __S(17952, __c561, 0),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PaginatedPrivateNetworkEndpointIdEntryView" });
   }
 }
-function __c561(j: number): any {
+function __c562(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60973,7 +62218,7 @@ function __c561(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           description: S.String,
           name: S.String,
-          roles: __S(19008, __c594, 0),
+          roles: __S(19104, __c597, 0),
           secretExpiresAfterHours: S.optional(S.NullOr(S.Number)),
           withoutInitialSecret: S.optional(S.Boolean),
         }).pipe(
@@ -60987,7 +62232,7 @@ function __c561(j: number): any {
       ).annotate({ identifier: "CreateGroupServiceAccountRequest" });
   }
 }
-function __c562(j: number): any {
+function __c563(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -60996,20 +62241,20 @@ function __c562(j: number): any {
           createdAt: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          roles: S.optional(__S(19008, __c594, 0)),
-          secrets: S.optional(__S(18016, __c563, 0)),
+          roles: S.optional(__S(19104, __c597, 0)),
+          secrets: S.optional(__S(18048, __c564, 0)),
           systemManaged: S.Boolean,
         }),
       ).annotate({ identifier: "GroupServiceAccount" });
   }
 }
-function __c563(j: number): any {
+function __c564(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(17600, __c550, 0));
+      return S.Array(__S(17664, __c552, 0));
   }
 }
-function __c564(j: number): any {
+function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61021,7 +62266,7 @@ function __c564(j: number): any {
           itemsPerPage: S.optional(S.Number.pipe(T.Query())),
           pageNum: S.optional(S.Number.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          body: __S(17345, __c542, 1).pipe(T.HttpBody()),
+          body: __S(17409, __c544, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61033,19 +62278,19 @@ function __c564(j: number): any {
       ).annotate({ identifier: "CreateGroupServiceAccountAccessListRequest" });
   }
 }
-function __c565(j: number): any {
+function __c566(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
-          results: __S(17313, __c541, 1),
+          links: S.optional(__S(19649, __c614, 1)),
+          results: __S(17377, __c543, 1),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PaginatedServiceAccountIPAccessEntryView" });
   }
 }
-function __c566(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61066,7 +62311,7 @@ function __c566(j: number): any {
       ).annotate({ identifier: "CreateGroupServiceAccountSecretRequest" });
   }
 }
-function __c567(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61078,6 +62323,27 @@ function __c567(j: number): any {
           name: S.optional(S.String),
           region: S.optional(S.String),
           type: S.optional(S.String),
+          clusterGroupId: S.optional(S.NullOr(S.String)),
+          clusterName: S.optional(S.String),
+          dbRoleToExecute: S.optional(__S(18240, __c570, 0)),
+          authentication: S.optional(__S(18242, __c570, 2)),
+          bootstrapServers: S.optional(S.String),
+          config: S.optional(__S(7168, __c224, 0)),
+          networking: S.optional(__S(18244, __c570, 4)),
+          security: S.optional(__S(18245, __c570, 5)),
+          headers: S.optional(__S(7168, __c224, 0)),
+          url: S.optional(S.String),
+          aws: S.optional(__S(18241, __c570, 1)),
+          publicPrivateNetworking: S.optional(__S(18209, __c569, 1)),
+          provider: S.optional(S.String),
+          schemaRegistryAuthentication: S.optional(S.Unknown),
+          schemaRegistryUrls: S.optional(__S(19104, __c597, 0)),
+          azure: S.optional(__S(18210, __c569, 2)),
+          gcp: S.optional(__S(18211, __c569, 3)),
+          catalogUrl: S.optional(S.String),
+          catalogProvider: S.optional(S.String),
+          databricks: S.optional(__S(18213, __c569, 5)),
+          snowflake: S.optional(__S(18215, __c569, 7)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61089,7 +62355,124 @@ function __c567(j: number): any {
       ).annotate({ identifier: "CreateGroupStreamConnectionRequest" });
   }
 }
-function __c568(j: number): any {
+function __c569(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StreamsPublicPrivateLinkNetworkingAccessInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.optional(__S(18208, __c569, 0)),
+        }),
+      ).annotate({ identifier: "StreamsPublicPrivateLinkNetworkingInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String),
+          servicePrincipalId: S.optional(S.String),
+          storageAccountName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AzureConnectionInput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAccountId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StreamsGCPConnectionConfigInput" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String,
+          clientSecret: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "StreamsDatabricksAuthentication" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: __S(18212, __c569, 4),
+        }),
+      ).annotate({ identifier: "StreamsDatabricksConnectionConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.String,
+          privateKey: S.String.pipe(T.SensitiveValue({})),
+          role: S.String,
+          user: S.String,
+        }),
+      ).annotate({ identifier: "StreamsSnowflakeAuthentication" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          authentication: __S(18214, __c569, 6),
+        }),
+      ).annotate({ identifier: "StreamsSnowflakeConnectionConfig" });
+  }
+}
+function __c570(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DBRoleToExecuteInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          roleArn: S.optional(S.String),
+          testBucket: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StreamsAWSConnectionConfigInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          aws: S.optional(__S(18241, __c570, 1)),
+          clientId: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          mechanism: S.optional(S.String),
+          method: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          saslOauthbearerExtensions: S.optional(S.String),
+          scope: S.optional(S.String),
+          sslCertificate: S.optional(S.String),
+          sslKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sslKeyPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tokenEndpointUrl: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StreamsKafkaAuthenticationInput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.optional(S.String),
+          name: S.optional(S.String),
+          tgwRouteId: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StreamsKafkaNetworkingAccessInput" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.optional(__S(18243, __c570, 3)),
+        }),
+      ).annotate({ identifier: "StreamsKafkaNetworkingInput" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          brokerPublicCertificate: S.optional(S.String),
+          protocol: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StreamsKafkaSecurityInput" });
+  }
+}
+function __c571(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61112,7 +62495,7 @@ function __c568(j: number): any {
       ).annotate({ identifier: "AcknowledgeGroupAlertRequest" });
   }
 }
-function __c569(j: number): any {
+function __c572(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -61120,7 +62503,7 @@ function __c569(j: number): any {
       });
   }
 }
-function __c570(j: number): any {
+function __c573(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61133,6 +62516,14 @@ function __c570(j: number): any {
           name: S.optional(S.String),
           region: S.optional(S.String),
           type: S.optional(S.String),
+          authentication: S.optional(__S(18242, __c570, 2)),
+          bootstrapServers: S.optional(S.String),
+          config: S.optional(__S(7168, __c224, 0)),
+          networking: S.optional(__S(18244, __c570, 4)),
+          security: S.optional(__S(18245, __c570, 5)),
+          clusterGroupId: S.optional(S.NullOr(S.String)),
+          clusterName: S.optional(S.String),
+          dbRoleToExecute: S.optional(__S(18240, __c570, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61144,7 +62535,7 @@ function __c570(j: number): any {
       ).annotate({ identifier: "CreateGroupStreamConnectionFailoverConnectionRequest" });
   }
 }
-function __c571(j: number): any {
+function __c574(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61154,11 +62545,11 @@ function __c571(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           arn: S.optional(S.String),
           authenticationScheme: S.optional(S.String),
-          azureResourceIds: S.optional(__S(19008, __c594, 0)),
+          azureResourceIds: S.optional(__S(19104, __c597, 0)),
           dnsDomain: S.optional(S.String),
-          dnsSubDomain: S.optional(__S(19008, __c594, 0)),
-          gcpConnectionIds: S.optional(__S(19008, __c594, 0)),
-          gcpServiceAttachmentUris: S.optional(__S(19008, __c594, 0)),
+          dnsSubDomain: S.optional(__S(19104, __c597, 0)),
+          gcpConnectionIds: S.optional(__S(19104, __c597, 0)),
+          gcpServiceAttachmentUris: S.optional(__S(19104, __c597, 0)),
           provider: S.String,
           region: S.optional(S.String),
           serviceEndpointId: S.optional(S.String),
@@ -61174,7 +62565,7 @@ function __c571(j: number): any {
       ).annotate({ identifier: "CreateGroupStreamPrivateLinkConnectionRequest" });
   }
 }
-function __c572(j: number): any {
+function __c575(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61182,15 +62573,15 @@ function __c572(j: number): any {
           _id: S.optional(S.String),
           arn: S.optional(S.String),
           authenticationScheme: S.optional(S.String),
-          azureResourceIds: S.optional(__S(19008, __c594, 0)),
+          azureResourceIds: S.optional(__S(19104, __c597, 0)),
           dnsDomain: S.optional(S.String),
-          dnsSubDomain: S.optional(__S(19008, __c594, 0)),
+          dnsSubDomain: S.optional(__S(19104, __c597, 0)),
           errorMessage: S.optional(S.String),
-          gcpConnectionIds: S.optional(__S(19008, __c594, 0)),
-          gcpServiceAttachmentUris: S.optional(__S(19008, __c594, 0)),
+          gcpConnectionIds: S.optional(__S(19104, __c597, 0)),
+          gcpServiceAttachmentUris: S.optional(__S(19104, __c597, 0)),
           interfaceEndpointId: S.optional(S.String),
           interfaceEndpointName: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           provider: S.String,
           providerAccountId: S.optional(S.String),
           region: S.optional(S.String),
@@ -61201,13 +62592,13 @@ function __c572(j: number): any {
       ).annotate({ identifier: "StreamsPrivateLinkConnection" });
   }
 }
-function __c573(j: number): any {
+function __c576(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          autoscaling: S.optional(S.NullOr(__S(18400, __c575, 0))),
-          dlq: S.optional(__S(18432, __c576, 0)),
+          autoscaling: S.optional(S.NullOr(__S(18496, __c578, 0))),
+          dlq: S.optional(__S(18528, __c579, 0)),
         }),
       ).annotate({ identifier: "StreamsOptionsInput" });
     case 1:
@@ -61219,7 +62610,7 @@ function __c573(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           failoverEnabled: S.optional(S.Boolean),
           name: S.String,
-          options: S.optional(__S(18336, __c573, 0)),
+          options: S.optional(__S(18432, __c576, 0)),
           pipeline: __S(16544, __c517, 0),
           tier: S.optional(S.String),
         }).pipe(
@@ -61237,22 +62628,22 @@ function __c573(j: number): any {
           _id: S.optional(S.String),
           effectiveTier: S.String,
           failoverEnabled: S.optional(S.Boolean),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           name: S.optional(S.String),
-          options: S.optional(__S(18370, __c574, 2)),
+          options: S.optional(__S(18466, __c577, 2)),
           pipeline: S.optional(__S(16544, __c517, 0)),
           tier: S.optional(S.String),
         }),
       ).annotate({ identifier: "StreamsProcessor" });
   }
 }
-function __c574(j: number): any {
+function __c577(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           maxTier: S.optional(S.NullOr(S.String)),
           minTier: S.optional(S.NullOr(S.String)),
         }),
@@ -61263,20 +62654,20 @@ function __c574(j: number): any {
           coll: S.optional(S.String),
           connectionName: S.optional(S.String),
           db: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "StreamsDLQ" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          autoscaling: S.optional(S.NullOr(__S(18368, __c574, 0))),
-          dlq: S.optional(__S(18369, __c574, 1)),
-          links: S.optional(__S(19553, __c611, 1)),
+          autoscaling: S.optional(S.NullOr(__S(18464, __c577, 0))),
+          dlq: S.optional(__S(18465, __c577, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "StreamsOptions" });
   }
 }
-function __c575(j: number): any {
+function __c578(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61288,7 +62679,7 @@ function __c575(j: number): any {
       ).annotate({ identifier: "StreamsAutoscalingInput" });
   }
 }
-function __c576(j: number): any {
+function __c579(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61300,7 +62691,7 @@ function __c576(j: number): any {
       ).annotate({ identifier: "StreamsDLQInput" });
   }
 }
-function __c577(j: number): any {
+function __c580(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61322,7 +62713,7 @@ function __c577(j: number): any {
       ).annotate({ identifier: "CreateGroupStreamsWorkspacePrivateEndpointRequest" });
   }
 }
-function __c578(j: number): any {
+function __c581(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61336,11 +62727,11 @@ function __c578(j: number): any {
           groupId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          dataProcessRegion: S.optional(__S(18592, __c581, 0)),
-          failoverRegions: S.optional(__S(18593, __c581, 1)),
+          dataProcessRegion: S.optional(__S(18688, __c584, 0)),
+          failoverRegions: S.optional(__S(18689, __c584, 1)),
           name: S.optional(S.String),
-          sampleConnections: S.optional(__S(18496, __c578, 0)),
-          streamConfig: S.optional(S.NullOr(__S(18594, __c581, 2))),
+          sampleConnections: S.optional(__S(18592, __c581, 0)),
+          streamConfig: S.optional(S.NullOr(__S(18690, __c584, 2))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61352,35 +62743,35 @@ function __c578(j: number): any {
       ).annotate({ identifier: "CreateGroupStreamWorkspaceRequest" });
   }
 }
-function __c579(j: number): any {
+function __c582(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c580(j: number): any {
+function __c583(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cloudProvider: S.String,
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           region: S.Unknown,
         }),
       ).annotate({ identifier: "StreamsDataProcessRegion" });
     case 1:
-      return S.Array(__S(18560, __c580, 0));
+      return S.Array(__S(18656, __c583, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           solar: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StreamsSampleConnections" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           maxTierSize: S.optional(S.String),
           tier: S.optional(S.String),
         }),
@@ -61389,20 +62780,20 @@ function __c580(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _id: S.optional(S.String),
-          connections: S.optional(__S(18528, __c579, 0)),
-          dataProcessRegion: S.optional(__S(18560, __c580, 0)),
-          failoverRegions: S.optional(__S(18561, __c580, 1)),
+          connections: S.optional(__S(18624, __c582, 0)),
+          dataProcessRegion: S.optional(__S(18656, __c583, 0)),
+          failoverRegions: S.optional(__S(18657, __c583, 1)),
           groupId: S.optional(S.String),
-          hostnames: S.optional(__S(19008, __c594, 0)),
-          links: S.optional(__S(19553, __c611, 1)),
+          hostnames: S.optional(__S(19104, __c597, 0)),
+          links: S.optional(__S(19649, __c614, 1)),
           name: S.optional(S.String),
-          sampleConnections: S.optional(__S(18562, __c580, 2)),
-          streamConfig: S.optional(S.NullOr(__S(18563, __c580, 3))),
+          sampleConnections: S.optional(__S(18658, __c583, 2)),
+          streamConfig: S.optional(S.NullOr(__S(18659, __c583, 3))),
         }),
       ).annotate({ identifier: "StreamsTenantOutput" });
   }
 }
-function __c581(j: number): any {
+function __c584(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61412,7 +62803,7 @@ function __c581(j: number): any {
         }),
       ).annotate({ identifier: "StreamsDataProcessRegionInput" });
     case 1:
-      return S.Array(__S(18592, __c581, 0));
+      return S.Array(__S(18688, __c584, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -61422,13 +62813,13 @@ function __c581(j: number): any {
       ).annotate({ identifier: "StreamConfigInput" });
   }
 }
-function __c582(j: number): any {
+function __c585(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           desc: S.String,
-          roles: __S(18688, __c584, 0),
+          roles: __S(18784, __c587, 0),
         }),
       ).annotate({ identifier: "CreateAtlasOrganizationApiKey" });
     case 1:
@@ -61436,7 +62827,7 @@ function __c582(j: number): any {
         S.Struct({
           description: S.String,
           name: S.String,
-          roles: __S(7232, __c226, 0),
+          roles: __S(7200, __c225, 0),
           secretExpiresAfterHours: S.optional(S.NullOr(S.Number)),
           withoutInitialSecret: S.optional(S.Boolean),
         }),
@@ -61446,11 +62837,11 @@ function __c582(j: number): any {
         S.Struct({
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          apiKey: S.optional(__S(18624, __c582, 0)),
+          apiKey: S.optional(__S(18720, __c585, 0)),
           federationSettingsId: S.optional(S.String),
           name: S.String,
           orgOwnerId: S.optional(S.String),
-          serviceAccount: S.optional(__S(18625, __c582, 1)),
+          serviceAccount: S.optional(__S(18721, __c585, 1)),
           skipDefaultAlertsSettings: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -61467,34 +62858,34 @@ function __c582(j: number): any {
           apiKey: S.optional(__S(5056, __c158, 0)),
           federationSettingsId: S.optional(S.String),
           orgOwnerId: S.optional(S.String),
-          organization: S.optional(__S(18656, __c583, 0)),
-          serviceAccount: S.optional(__S(18720, __c585, 0)),
+          organization: S.optional(__S(18752, __c586, 0)),
+          serviceAccount: S.optional(__S(18816, __c588, 0)),
           skipDefaultAlertsSettings: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateOrganizationResponse" });
   }
 }
-function __c583(j: number): any {
+function __c586(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           isDeleted: S.optional(S.Boolean),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           name: S.String,
           skipDefaultAlertsSettings: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AtlasOrganization" });
   }
 }
-function __c584(j: number): any {
+function __c587(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c585(j: number): any {
+function __c588(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61503,14 +62894,14 @@ function __c585(j: number): any {
           createdAt: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          roles: S.optional(__S(7232, __c226, 0)),
-          secrets: S.optional(__S(18016, __c563, 0)),
+          roles: S.optional(__S(7200, __c225, 0)),
+          secrets: S.optional(__S(18048, __c564, 0)),
           systemManaged: S.Boolean,
         }),
       ).annotate({ identifier: "OrgServiceAccount" });
   }
 }
-function __c586(j: number): any {
+function __c589(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61519,7 +62910,7 @@ function __c586(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           desc: S.String,
-          roles: __S(18688, __c584, 0),
+          roles: __S(18784, __c587, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61531,7 +62922,7 @@ function __c586(j: number): any {
       ).annotate({ identifier: "CreateOrgApiKeyRequest" });
   }
 }
-function __c587(j: number): any {
+function __c590(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61541,7 +62932,7 @@ function __c587(j: number): any {
         }),
       ).annotate({ identifier: "UserAccessListRequest" });
     case 1:
-      return S.Array(__S(18784, __c587, 0));
+      return S.Array(__S(18880, __c590, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -61552,7 +62943,7 @@ function __c587(j: number): any {
           itemsPerPage: S.optional(S.Number.pipe(T.Query())),
           pageNum: S.optional(S.Number.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          body: __S(18785, __c587, 1).pipe(T.HttpBody()),
+          body: __S(18881, __c590, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61564,7 +62955,7 @@ function __c587(j: number): any {
       ).annotate({ identifier: "CreateOrgApiKeyAccessListEntryRequest" });
   }
 }
-function __c588(j: number): any {
+function __c591(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61575,39 +62966,39 @@ function __c588(j: number): any {
           ipAddress: S.optional(S.String),
           lastUsed: S.optional(S.String),
           lastUsedAddress: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
         }),
       ).annotate({ identifier: "UserAccessListResponse" });
   }
 }
-function __c589(j: number): any {
+function __c592(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(18816, __c588, 0));
+      return S.Array(__S(18912, __c591, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
-          results: __S(18848, __c589, 0),
+          links: S.optional(__S(19649, __c614, 1)),
+          results: __S(18944, __c592, 0),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PaginatedApiUserAccessListResponseView" });
   }
 }
-function __c590(j: number): any {
+function __c593(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           orgId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
-          clusters: S.optional(__S(19008, __c594, 0)),
+          clusters: S.optional(__S(19104, __c597, 0)),
           endDate: S.String,
           groupBy: S.optional(S.String),
           includePartialMatches: S.optional(S.Boolean),
-          organizations: S.optional(__S(19008, __c594, 0)),
-          projects: S.optional(__S(19008, __c594, 0)),
-          services: S.optional(__S(19008, __c594, 0)),
+          organizations: S.optional(__S(19104, __c597, 0)),
+          projects: S.optional(__S(19104, __c597, 0)),
+          services: S.optional(__S(19104, __c597, 0)),
           startDate: S.String,
         }).pipe(
           T.Http({
@@ -61620,7 +63011,7 @@ function __c590(j: number): any {
       ).annotate({ identifier: "CreateOrgBillingCostExplorerUsageProcessRequest" });
   }
 }
-function __c591(j: number): any {
+function __c594(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61641,7 +63032,7 @@ function __c591(j: number): any {
       ).annotate({ identifier: "CreateOrgInvoiceReportRequest" });
   }
 }
-function __c592(j: number): any {
+function __c595(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61659,16 +63050,16 @@ function __c592(j: number): any {
       ).annotate({ identifier: "InvoiceReportResponse" });
   }
 }
-function __c593(j: number): any {
+function __c596(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          roles: S.optional(__S(19008, __c594, 0)),
+          roles: S.optional(__S(19104, __c597, 0)),
         }),
       ).annotate({ identifier: "UserAccessRoleAssignmentInput" });
     case 1:
-      return S.Array(__S(18976, __c593, 0));
+      return S.Array(__S(19072, __c596, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -61676,7 +63067,7 @@ function __c593(j: number): any {
           apiUserId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          body: __S(18977, __c593, 1).pipe(T.HttpBody()),
+          body: __S(19073, __c596, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61688,13 +63079,13 @@ function __c593(j: number): any {
       ).annotate({ identifier: "AddGroupApiKeyRequest" });
   }
 }
-function __c594(j: number): any {
+function __c597(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c595(j: number): any {
+function __c598(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61702,7 +63093,7 @@ function __c595(j: number): any {
           orgId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          accessListIps: S.optional(__S(19008, __c594, 0)),
+          accessListIps: S.optional(__S(19104, __c597, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61720,7 +63111,7 @@ function __c595(j: number): any {
       ).annotate({ identifier: "TargetOrg" });
   }
 }
-function __c596(j: number): any {
+function __c599(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61728,8 +63119,11 @@ function __c596(j: number): any {
           orgId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          logTypes: __S(7232, __c226, 0),
+          logTypes: __S(7200, __c225, 0),
           type: S.String,
+          eventBackfill: S.optional(S.NullOr(__S(16960, __c530, 0))),
+          otelEndpoint: S.optional(S.String),
+          otelSuppliedHeaders: S.optional(__S(16929, __c529, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61741,27 +63135,27 @@ function __c596(j: number): any {
       ).annotate({ identifier: "CreateOrgLogIntegrationRequest" });
   }
 }
-function __c597(j: number): any {
+function __c600(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          logTypes: __S(7232, __c226, 0),
+          logTypes: __S(7200, __c225, 0),
           type: S.String,
         }),
       ).annotate({ identifier: "CreateOrgLogIntegrationResponse" });
   }
 }
-function __c598(j: number): any {
+function __c601(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           orgId: S.String.pipe(T.Label()),
-          ipAccessList: S.optional(__S(17345, __c542, 1)),
+          ipAccessList: S.optional(__S(17409, __c544, 1)),
           mcpConfigName: S.String,
-          roles: __S(7232, __c226, 0),
+          roles: __S(7200, __c225, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61773,22 +63167,22 @@ function __c598(j: number): any {
       ).annotate({ identifier: "CreateOrgMcpConfigRequest" });
   }
 }
-function __c599(j: number): any {
+function __c602(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.String),
           egressClientId: S.optional(S.String),
-          ipAccessList: S.optional(__S(17313, __c541, 1)),
+          ipAccessList: S.optional(__S(17377, __c543, 1)),
           mcpConfigId: S.optional(S.String),
           mcpConfigName: S.optional(S.NullOr(S.String)),
-          roles: S.optional(__S(7232, __c226, 0)),
+          roles: S.optional(__S(7200, __c225, 0)),
         }),
       ).annotate({ identifier: "OrgMcpConfigResponse" });
   }
 }
-function __c600(j: number): any {
+function __c603(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61807,7 +63201,7 @@ function __c600(j: number): any {
       ).annotate({ identifier: "CreateOrgMcpConfigSecretRequest" });
   }
 }
-function __c601(j: number): any {
+function __c604(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61817,7 +63211,7 @@ function __c601(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           description: S.optional(S.NullOr(S.String)),
           name: S.String,
-          policies: __S(19297, __c603, 1),
+          policies: __S(19393, __c606, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61829,7 +63223,7 @@ function __c601(j: number): any {
       ).annotate({ identifier: "CreateOrgResourcePolicyRequest" });
   }
 }
-function __c602(j: number): any {
+function __c605(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61846,25 +63240,25 @@ function __c602(j: number): any {
         }),
       ).annotate({ identifier: "ApiAtlasPolicyView" });
     case 2:
-      return S.Array(__S(19265, __c602, 1));
+      return S.Array(__S(19361, __c605, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          createdByUser: S.optional(__S(19264, __c602, 0)),
+          createdByUser: S.optional(__S(19360, __c605, 0)),
           createdDate: S.optional(S.String),
           description: S.optional(S.String),
           id: S.optional(S.String),
-          lastUpdatedByUser: S.optional(__S(19264, __c602, 0)),
+          lastUpdatedByUser: S.optional(__S(19360, __c605, 0)),
           lastUpdatedDate: S.optional(S.String),
           name: S.optional(S.String),
           orgId: S.optional(S.String),
-          policies: S.optional(__S(19266, __c602, 2)),
+          policies: S.optional(__S(19362, __c605, 2)),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiAtlasResourcePolicyView" });
   }
 }
-function __c603(j: number): any {
+function __c606(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61873,10 +63267,10 @@ function __c603(j: number): any {
         }),
       ).annotate({ identifier: "ApiAtlasPolicyCreateView" });
     case 1:
-      return S.Array(__S(19296, __c603, 0));
+      return S.Array(__S(19392, __c606, 0));
   }
 }
-function __c604(j: number): any {
+function __c607(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61886,7 +63280,7 @@ function __c604(j: number): any {
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           description: S.String,
           name: S.String,
-          roles: __S(7232, __c226, 0),
+          roles: __S(7200, __c225, 0),
           secretExpiresAfterHours: S.optional(S.NullOr(S.Number)),
           withoutInitialSecret: S.optional(S.Boolean),
         }).pipe(
@@ -61900,7 +63294,7 @@ function __c604(j: number): any {
       ).annotate({ identifier: "CreateOrgServiceAccountRequest" });
   }
 }
-function __c605(j: number): any {
+function __c608(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61912,7 +63306,7 @@ function __c605(j: number): any {
           itemsPerPage: S.optional(S.Number.pipe(T.Query())),
           pageNum: S.optional(S.Number.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          body: __S(17345, __c542, 1).pipe(T.HttpBody()),
+          body: __S(17409, __c544, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61924,7 +63318,7 @@ function __c605(j: number): any {
       ).annotate({ identifier: "CreateOrgServiceAccountAccessListRequest" });
   }
 }
-function __c606(j: number): any {
+function __c609(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61945,7 +63339,7 @@ function __c606(j: number): any {
       ).annotate({ identifier: "CreateOrgServiceAccountSecretRequest" });
   }
 }
-function __c607(j: number): any {
+function __c610(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61954,7 +63348,7 @@ function __c607(j: number): any {
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String,
-          usernames: __S(19008, __c594, 0),
+          usernames: __S(19104, __c597, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -61968,14 +63362,14 @@ function __c607(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          links: S.optional(__S(19553, __c611, 1)),
+          links: S.optional(__S(19649, __c614, 1)),
           name: S.String,
-          usernames: __S(19008, __c594, 0),
+          usernames: __S(19104, __c597, 0),
         }),
       ).annotate({ identifier: "Team" });
   }
 }
-function __c608(j: number): any {
+function __c611(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -61983,8 +63377,8 @@ function __c608(j: number): any {
           orgId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          roles: __S(19490, __c609, 2),
-          teamIds: S.optional(__S(19008, __c594, 0)),
+          roles: __S(19586, __c612, 2),
+          teamIds: S.optional(__S(19104, __c597, 0)),
           username: S.String,
         }).pipe(
           T.Http({
@@ -61997,44 +63391,44 @@ function __c608(j: number): any {
       ).annotate({ identifier: "CreateOrgUserRequest" });
   }
 }
-function __c609(j: number): any {
+function __c612(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           groupId: S.optional(S.String),
-          groupRoles: S.optional(__S(19008, __c594, 0)),
+          groupRoles: S.optional(__S(19104, __c597, 0)),
         }),
       ).annotate({ identifier: "GroupRoleAssignment" });
     case 1:
-      return S.Array(__S(19488, __c609, 0));
+      return S.Array(__S(19584, __c612, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          groupRoleAssignments: S.optional(__S(19489, __c609, 1)),
-          orgRoles: __S(7232, __c226, 0),
+          groupRoleAssignments: S.optional(__S(19585, __c612, 1)),
+          orgRoles: __S(7200, __c225, 0),
         }),
       ).annotate({ identifier: "OrgUserRolesRequest" });
   }
 }
-function __c610(j: number): any {
+function __c613(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          roleNames: __S(19008, __c594, 0),
+          roleNames: __S(19104, __c597, 0),
           teamId: S.String,
         }),
       ).annotate({ identifier: "TeamRoleInput" });
     case 1:
-      return S.Array(__S(19520, __c610, 0));
+      return S.Array(__S(19616, __c613, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           groupId: S.String.pipe(T.Label()),
           envelope: S.optional(S.Boolean.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
-          body: __S(19521, __c610, 1).pipe(T.HttpBody()),
+          body: __S(19617, __c613, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -62046,7 +63440,7 @@ function __c610(j: number): any {
       ).annotate({ identifier: "AddGroupTeamsRequest" });
   }
 }
-function __c611(j: number): any {
+function __c614(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62056,36 +63450,36 @@ function __c611(j: number): any {
         }),
       ).annotate({ identifier: "Link" });
     case 1:
-      return S.Array(__S(19552, __c611, 0));
+      return S.Array(__S(19648, __c614, 0));
   }
 }
-function __c612(j: number): any {
+function __c615(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
-          roleNames: __S(19008, __c594, 0),
+          links: S.optional(__S(19649, __c614, 1)),
+          roleNames: __S(19104, __c597, 0),
           teamId: S.String,
         }),
       ).annotate({ identifier: "TeamRole" });
   }
 }
-function __c613(j: number): any {
+function __c616(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(19584, __c612, 0));
+      return S.Array(__S(19680, __c615, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19553, __c611, 1)),
-          results: __S(19616, __c613, 0),
+          links: S.optional(__S(19649, __c614, 1)),
+          results: __S(19712, __c616, 0),
           totalCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PaginatedTeamRoleView" });
   }
 }
-function __c614(j: number): any {
+function __c617(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62105,7 +63499,7 @@ function __c614(j: number): any {
       ).annotate({ identifier: "CutoverGroupLiveMigrationRequest" });
   }
 }
-function __c615(j: number): any {
+function __c618(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62126,7 +63520,7 @@ function __c615(j: number): any {
       ).annotate({ identifier: "DeauthorizeGroupCloudProviderAccessRoleRequest" });
   }
 }
-function __c616(j: number): any {
+function __c619(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62144,7 +63538,7 @@ function __c616(j: number): any {
       ).annotate({ identifier: "DeferGroupMaintenanceWindowRequest" });
   }
 }
-function __c617(j: number): any {
+function __c620(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62161,7 +63555,7 @@ function __c617(j: number): any {
       ).annotate({ identifier: "DeleteFederationSettingRequest" });
   }
 }
-function __c618(j: number): any {
+function __c621(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62181,7 +63575,7 @@ function __c618(j: number): any {
       ).annotate({ identifier: "DeleteFederationSettingConnectedOrgConfigRoleMappingRequest" });
   }
 }
-function __c619(j: number): any {
+function __c622(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62200,7 +63594,7 @@ function __c619(j: number): any {
       ).annotate({ identifier: "DeleteFederationSettingIdentityProviderRequest" });
   }
 }
-function __c620(j: number): any {
+function __c623(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62219,7 +63613,7 @@ function __c620(j: number): any {
       ).annotate({ identifier: "DeleteGroupRequest" });
   }
 }
-function __c621(j: number): any {
+function __c624(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62239,7 +63633,7 @@ function __c621(j: number): any {
       ).annotate({ identifier: "DeleteGroupAccessListEntryRequest" });
   }
 }
-function __c622(j: number): any {
+function __c625(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62259,7 +63653,7 @@ function __c622(j: number): any {
       ).annotate({ identifier: "DeleteGroupAiModelApiKeyRequest" });
   }
 }
-function __c623(j: number): any {
+function __c626(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62279,7 +63673,7 @@ function __c623(j: number): any {
       ).annotate({ identifier: "DeleteGroupAlertConfigRequest" });
   }
 }
-function __c624(j: number): any {
+function __c627(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62300,7 +63694,7 @@ function __c624(j: number): any {
       ).annotate({ identifier: "AddGroupUserRoleRequest" });
   }
 }
-function __c625(j: number): any {
+function __c628(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62319,7 +63713,7 @@ function __c625(j: number): any {
       ).annotate({ identifier: "DeleteGroupBackupExportBucketRequest" });
   }
 }
-function __c626(j: number): any {
+function __c629(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62340,7 +63734,7 @@ function __c626(j: number): any {
       ).annotate({ identifier: "DeleteGroupBackupPrivateEndpointRequest" });
   }
 }
-function __c627(j: number): any {
+function __c630(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62361,7 +63755,7 @@ function __c627(j: number): any {
       ).annotate({ identifier: "DeleteGroupClusterRequest" });
   }
 }
-function __c628(j: number): any {
+function __c631(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62380,7 +63774,7 @@ function __c628(j: number): any {
       ).annotate({ identifier: "DeleteGroupClusterBackupScheduleRequest" });
   }
 }
-function __c629(j: number): any {
+function __c632(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62393,10 +63787,10 @@ function __c629(j: number): any {
         }),
       ).annotate({ identifier: "DiskBackupApiPolicyItem" });
     case 1:
-      return S.Array(__S(20128, __c629, 0));
+      return S.Array(__S(20224, __c632, 0));
   }
 }
-function __c630(j: number): any {
+function __c633(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -62404,8 +63798,8 @@ function __c630(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cloudProvider: S.optional(S.String),
-          copyPolicyItems: S.optional(__S(20160, __c630, 0)),
-          frequencies: S.optional(__S(7232, __c226, 0)),
+          copyPolicyItems: S.optional(__S(20256, __c633, 0)),
+          frequencies: S.optional(__S(7200, __c225, 0)),
           lastNumberOfSnapshots: S.optional(S.Number),
           regionName: S.optional(S.String),
           shouldCopyOplogs: S.optional(S.Boolean),
@@ -62413,7 +63807,7 @@ function __c630(j: number): any {
         }),
       ).annotate({ identifier: "DiskBackupCopySetting20240805" });
     case 2:
-      return S.Array(__S(20161, __c630, 1));
+      return S.Array(__S(20257, __c633, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -62429,16 +63823,16 @@ function __c630(j: number): any {
         }),
       ).annotate({ identifier: "ExtraRetentionSetting" });
     case 5:
-      return S.Array(__S(20164, __c630, 4));
+      return S.Array(__S(20260, __c633, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          policyItems: __S(20129, __c629, 1),
+          policyItems: __S(20225, __c632, 1),
         }),
       ).annotate({ identifier: "AdvancedDiskBackupSnapshotSchedulePolicy" });
     case 7:
-      return S.Array(__S(20166, __c630, 6));
+      return S.Array(__S(20262, __c633, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -62447,12 +63841,12 @@ function __c630(j: number): any {
           clusterId: S.optional(S.String),
           clusterName: S.optional(S.String),
           copyPolicyItemsEnabled: S.optional(S.Boolean),
-          copySettings: S.optional(__S(20162, __c630, 2)),
-          export: S.optional(__S(20163, __c630, 3)),
-          extraRetentionSettings: S.optional(__S(20165, __c630, 5)),
-          links: S.optional(__S(19553, __c611, 1)),
+          copySettings: S.optional(__S(20258, __c633, 2)),
+          export: S.optional(__S(20259, __c633, 3)),
+          extraRetentionSettings: S.optional(__S(20261, __c633, 5)),
+          links: S.optional(__S(19649, __c614, 1)),
           nextSnapshot: S.optional(S.String),
-          policies: __S(20167, __c630, 7),
+          policies: __S(20263, __c633, 7),
           referenceHourOfDay: S.optional(S.Number),
           referenceMinuteOfHour: S.optional(S.Number),
           restoreWindowDays: S.optional(S.Number),
@@ -62461,7 +63855,7 @@ function __c630(j: number): any {
       ).annotate({ identifier: "DiskBackupSnapshotSchedule20240805Output" });
   }
 }
-function __c631(j: number): any {
+function __c634(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62482,7 +63876,7 @@ function __c631(j: number): any {
       ).annotate({ identifier: "DeleteGroupClusterBackupSnapshotRequest" });
   }
 }
-function __c632(j: number): any {
+function __c635(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62503,7 +63897,7 @@ function __c632(j: number): any {
       ).annotate({ identifier: "DeleteGroupClusterBackupSnapshotShardedClusterRequest" });
   }
 }
-function __c633(j: number): any {
+function __c636(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62523,7 +63917,7 @@ function __c633(j: number): any {
       ).annotate({ identifier: "DeleteGroupClusterGlobalWriteCustomZoneMappingRequest" });
   }
 }
-function __c634(j: number): any {
+function __c637(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62545,7 +63939,7 @@ function __c634(j: number): any {
       ).annotate({ identifier: "DeleteGroupClusterGlobalWriteManagedNamespacesRequest" });
   }
 }
-function __c635(j: number): any {
+function __c638(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -62566,7 +63960,7 @@ function __c635(j: number): any {
       ).annotate({ identifier: "DeleteGroupClusterOnlineArchiveRequest" });
   }
 }
-function __c636(j: number): any {
+function __c639(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
