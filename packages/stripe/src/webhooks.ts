@@ -158,21 +158,13 @@ const hexToBytes = (hex: string): Uint8Array | undefined => {
   return bytes;
 };
 
-const hasMatchingSignature = Effect.fnUntraced(function* (
-  expectedSignature: Uint8Array,
-  signatures: ReadonlyArray<string>,
-) {
-  const timingSafeEqual = yield* TimingSafeEqual;
-  let matched = false;
-
-  for (const signature of signatures) {
-    const candidate = hexToBytes(signature) ?? new Uint8Array(0);
-    const same = yield* timingSafeEqual(expectedSignature, candidate);
-    matched = same || matched;
-  }
-
-  return matched;
-});
+/** Compares against every signature: no early exit on a match. */
+const hasMatchingSignature = (expectedSignature: Uint8Array, signatures: ReadonlyArray<string>) =>
+  Effect.flatMap(TimingSafeEqual, (timingSafeEqual) =>
+    Effect.forEach(signatures, (signature) =>
+      timingSafeEqual(expectedSignature, hexToBytes(signature) ?? new Uint8Array(0)),
+    ),
+  ).pipe(Effect.map((matches) => matches.includes(true)));
 
 const validateTolerance = (
   timestampSeconds: number,

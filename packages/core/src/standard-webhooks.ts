@@ -109,18 +109,17 @@ export const verify = /*@__PURE__*/ Effect.fn("StandardWebhooks.verify")(functio
 
   const crypto = yield* Crypto;
   const timingSafeEqual = yield* TimingSafeEqual;
-  let matched = false;
-  for (const key of options.keys) {
-    const expected = yield* crypto.importHmacKey(key).pipe(
+  // Every key against every candidate: no early exit on a match.
+  const matches = yield* Effect.forEach(options.keys, (key) =>
+    crypto.importHmacKey(key).pipe(
       Effect.flatMap((hmacKey) => crypto.hmacSha256(hmacKey, signed)),
       Effect.mapError(
         (cause) => new StandardWebhookError({ message: "Unable to compute the signature", cause }),
       ),
-    );
-    for (const candidate of candidates) {
-      const same = yield* timingSafeEqual(expected, candidate);
-      matched = same || matched;
-    }
-  }
-  if (!matched) return yield* fail("No v1 signature matches the secret");
+      Effect.flatMap((expected) =>
+        Effect.forEach(candidates, (candidate) => timingSafeEqual(expected, candidate)),
+      ),
+    ),
+  );
+  if (!matches.flat().includes(true)) return yield* fail("No v1 signature matches the secret");
 });
