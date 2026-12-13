@@ -4,6 +4,7 @@ export * as agents from "./agents.ts";
 export * as asyncTasks from "./async_tasks.ts";
 export * as blocks from "./blocks.ts";
 export * as comments from "./comments.ts";
+export * as customBlockDefinitions from "./custom_block_definitions.ts";
 export * as customEmojis from "./custom_emojis.ts";
 export * as dataSources from "./data_sources.ts";
 export * as databases from "./databases.ts";

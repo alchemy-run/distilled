@@ -87,6 +87,8 @@ const OPERATION_NAMES: Record<string, string> = {
   "POST /v1/file_uploads/{file_upload_id}/complete": "completeFileUpload",
   "GET /v1/file_uploads/{file_upload_id}": "getFileUpload",
   "GET /v1/custom_emojis": "listCustomEmojis",
+  "GET /v1/custom_block_definitions/{id}": "getCustomBlockDefinition",
+  "PATCH /v1/custom_block_definitions/{id}": "updateCustomBlockDefinition",
   "GET /v1/views": "listViews",
   "POST /v1/views": "createView",
   "GET /v1/views/{view_id}": "getView",
