@@ -140,10 +140,10 @@ export interface Subscription {
   name?: string | undefined;
   /** The name of the topic from which this subscription is receiving messages. */
   topic?: string | undefined;
-  /** For either push or pull delivery, the value is the maximum time after a subscriber receives a message before the subscriber should acknowledge or Nack the message. If the Ack deadline for a message passes without an Ack or a Nack, the Pub/Sub system will eventually redeliver the message. If a subscriber acknowledges after the deadline, the Pub/Sub system may accept the Ack, but it is possible that the message has been already delivered again. Multiple Acks to the message are allowed and will succeed. For push delivery, this value is used to set the request timeout for the call to the push endpoint. For pull delivery, this value is used as the initial value for the Ack deadline. It may be overridden for each message using its corresponding ack_id with ModifyAckDeadline. While a message is outstanding (i.e. it has been delivered to a pull subscriber and the subscriber has not yet Acked or Nacked), the Pub/Sub system will not deliver that message to another pull subscriber (on a best-effort basis). */
-  ackDeadlineSeconds?: number | undefined;
   /** If push delivery is used with this subscription, this field is used to configure it. */
   pushConfig?: PushConfig | undefined;
+  /** For either push or pull delivery, the value is the maximum time after a subscriber receives a message before the subscriber should acknowledge or Nack the message. If the Ack deadline for a message passes without an Ack or a Nack, the Pub/Sub system will eventually redeliver the message. If a subscriber acknowledges after the deadline, the Pub/Sub system may accept the Ack, but it is possible that the message has been already delivered again. Multiple Acks to the message are allowed and will succeed. For push delivery, this value is used to set the request timeout for the call to the push endpoint. For pull delivery, this value is used as the initial value for the Ack deadline. It may be overridden for each message using its corresponding ack_id with ModifyAckDeadline. While a message is outstanding (i.e. it has been delivered to a pull subscriber and the subscriber has not yet Acked or Nacked), the Pub/Sub system will not deliver that message to another pull subscriber (on a best-effort basis). */
+  ackDeadlineSeconds?: number | undefined;
 }
 export interface CreateSubscriptionsRequest extends Subscription {
   /** Selector specifying which fields to include in a partial response. */
@@ -185,12 +185,12 @@ export interface GetTopicsRequest {
 export interface ListSubscriptionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Maximum number of subscriptions to return. */
-  maxResults?: number | undefined;
-  /** A valid label query expression. */
-  query?: string | undefined;
   /** The value obtained in the last ListSubscriptionsResponse for continuation. */
   pageToken?: string | undefined;
+  /** A valid label query expression. */
+  query?: string | undefined;
+  /** Maximum number of subscriptions to return. */
+  maxResults?: number | undefined;
 }
 export type SubscriptionList = Array<Subscription>;
 /** Response for the ListSubscriptions method. */
@@ -213,17 +213,17 @@ export interface ListTopicsRequest {
 export type TopicList = Array<Topic>;
 /** Response for the ListTopics method. */
 export interface ListTopicsResponse {
-  /** The resulting topics. */
-  topic?: TopicList | undefined;
   /** If not empty, indicates that there are more topics that match the request, and this value should be passed to the next ListTopicsRequest to continue. */
   nextPageToken?: string | undefined;
+  /** The resulting topics. */
+  topic?: TopicList | undefined;
 }
 /** Request for the ModifyAckDeadline method. */
 export interface ModifyAckDeadlineRequest {
-  /** The acknowledgment ID. Either this or ack_ids must be populated, not both. */
-  ackId?: string | undefined;
   /** List of acknowledgment IDs. Either this field or ack_id should be populated, not both. */
   ackIds?: StringList | undefined;
+  /** The acknowledgment ID. Either this or ack_ids must be populated, not both. */
+  ackId?: string | undefined;
   /** The new ack deadline with respect to the time this request was sent to the Pub/Sub system. Must be >= 0. For example, if the value is 10, the new ack deadline will expire 10 seconds after the ModifyAckDeadline call was made. Specifying zero may immediately make the message available for another pull request. */
   ackDeadlineSeconds?: number | undefined;
   /** Next Index: 5 The name of the subscription from which messages are being pulled. */
@@ -246,22 +246,22 @@ export interface ModifyPushConfigSubscriptionsRequest extends ModifyPushConfigRe
 }
 /** A key-value pair applied to a given object. */
 export interface Label {
-  /** A string value. */
-  strValue?: string | undefined;
   /** An integer value. */
   numValue?: string | undefined;
   /** The key of a label is a syntactically valid URL (as per RFC 1738) with the "scheme" and initial slashes omitted and with the additional restrictions noted below. Each key should be globally unique. The "host" portion is called the "namespace" and is not necessarily resolvable to a network endpoint. Instead, the namespace indicates what system or entity defines the semantics of the label. Namespaces do not restrict the set of objects to which a label may be associated. Keys are defined by the following grammar: key = hostname "/" kpath kpath = ksegment *[ "/" ksegment ] ksegment = alphadigit | *[ alphadigit | "-" | "_" | "." ] where "hostname" and "alphadigit" are defined as in RFC 1738. Example key: spanner.google.com/universe */
   key?: string | undefined;
+  /** A string value. */
+  strValue?: string | undefined;
 }
 export type LabelList = Array<Label>;
 /** A message data and its labels. */
 export interface PubsubMessage {
-  /** The time at which the message was published. The time is milliseconds since the UNIX epoch. */
-  publishTime?: string | undefined;
   /** ID of this message assigned by the server at publication time. Guaranteed to be unique within the topic. This value may be read by a subscriber that receives a PubsubMessage via a Pull call or a push delivery. It must not be populated by a publisher in a Publish call. */
   messageId?: string | undefined;
   /** Optional list of labels for this message. Keys in this collection must be unique. */
   label?: LabelList | undefined;
+  /** The time at which the message was published. The time is milliseconds since the UNIX epoch. */
+  publishTime?: string | undefined;
   /** The message payload. */
   data?: string | undefined;
 }
@@ -297,10 +297,10 @@ export interface PublishTopicsRequest extends PublishRequest {
 export interface PullBatchRequest {
   /** The maximum number of PubsubEvents returned for this request. The Pub/Sub system may return fewer than the number of events specified. */
   maxEvents?: number | undefined;
-  /** If this is specified as true the system will respond immediately even if it is not able to return a message in the Pull response. Otherwise the system is allowed to wait until at least one message is available rather than returning no messages. The client may cancel the request if it does not wish to wait any longer for the response. */
-  returnImmediately?: boolean | undefined;
   /** The subscription from which messages should be pulled. */
   subscription?: string | undefined;
+  /** If this is specified as true the system will respond immediately even if it is not able to return a message in the Pull response. Otherwise the system is allowed to wait until at least one message is available rather than returning no messages. The client may cancel the request if it does not wish to wait any longer for the response. */
+  returnImmediately?: boolean | undefined;
 }
 export interface PullBatchSubscriptionsRequest extends PullBatchRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -310,19 +310,19 @@ export interface PullBatchSubscriptionsRequest extends PullBatchRequest {
 export interface PubsubEvent {
   /** Indicates that this subscription has been deleted. (Note that pull subscribers will always receive NOT_FOUND in response in their pull request on the subscription, rather than seeing this boolean.) */
   deleted?: boolean | undefined;
-  /** A received message. */
-  message?: PubsubMessage | undefined;
   /** The subscription that received the event. */
   subscription?: string | undefined;
   /** Indicates that this subscription has been truncated. */
   truncated?: boolean | undefined;
+  /** A received message. */
+  message?: PubsubMessage | undefined;
 }
 /** Either a PubsubMessage or a truncation event. One of these two must be populated. */
 export interface PullResponse {
-  /** This ID must be used to acknowledge the received event or message. */
-  ackId?: string | undefined;
   /** A pubsub message or truncation event. */
   pubsubEvent?: PubsubEvent | undefined;
+  /** This ID must be used to acknowledge the received event or message. */
+  ackId?: string | undefined;
 }
 export type PullResponseList = Array<PullResponse>;
 /** Response for the PullBatch method. */
@@ -650,9 +650,9 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          maxResults: S.optional(S.Number.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          maxResults: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -694,8 +694,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          topic: S.optional(__S(9, __c2, 1)),
           nextPageToken: S.optional(S.String),
+          topic: S.optional(__S(9, __c2, 1)),
         }),
       ).annotate({ identifier: "ListTopicsResponse" });
   }
@@ -705,8 +705,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ackId: S.optional(S.String),
           ackIds: S.optional(__S(48, __c12, 0)),
+          ackId: S.optional(S.String),
           ackDeadlineSeconds: S.optional(S.Number),
           subscription: S.optional(S.String),
         }),
@@ -793,9 +793,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          strValue: S.optional(S.String),
           numValue: S.optional(S.String),
           key: S.optional(S.String),
+          strValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "Label" });
     case 1:
@@ -803,9 +803,9 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          publishTime: S.optional(S.String),
           messageId: S.optional(S.String),
           label: S.optional(__S(25, __c6, 1)),
+          publishTime: S.optional(S.String),
           data: S.optional(S.String),
         }),
       ).annotate({ identifier: "PubsubMessage" });
@@ -843,8 +843,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           maxEvents: S.optional(S.Number),
-          returnImmediately: S.optional(S.Boolean),
           subscription: S.optional(S.String),
+          returnImmediately: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PullBatchRequest" });
     case 1:
@@ -878,16 +878,16 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deleted: S.optional(S.Boolean),
-          message: S.optional(__S(26, __c6, 2)),
           subscription: S.optional(S.String),
           truncated: S.optional(S.Boolean),
+          message: S.optional(__S(26, __c6, 2)),
         }),
       ).annotate({ identifier: "PubsubEvent" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ackId: S.optional(S.String),
           pubsubEvent: S.optional(__S(36, __c9, 0)),
+          ackId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullResponse" });
   }
@@ -982,8 +982,8 @@ function __c15(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           topic: S.optional(S.String),
-          ackDeadlineSeconds: S.optional(S.Number),
           pushConfig: S.optional(__S(64, __c16, 0)),
+          ackDeadlineSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Subscription" });
   }

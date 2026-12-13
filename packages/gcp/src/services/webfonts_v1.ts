@@ -85,24 +85,24 @@ export type StringList = Array<string>;
 export interface ListWebfontsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Filters by Webfont.category, if category is found in Webfont.categories. If not set, returns all families. */
+  category?: string | undefined;
   /** Controls the font urls in `Webfont.files`, by default, static ttf fonts are sent. */
   capability?: ListWebfontsCapabilityEnumList | undefined;
   /** Enables sorting of the list. */
   sort?: ListWebfontsSortEnum | (string & {}) | undefined;
-  /** Filters by Webfont.subset, if subset is found in Webfont.subsets. If not set, returns all families. */
-  subset?: string | undefined;
   /** Filters by Webfont.family, using literal match. If not set, returns all families */
   family?: StringList | undefined;
-  /** Filters by Webfont.category, if category is found in Webfont.categories. If not set, returns all families. */
-  category?: string | undefined;
+  /** Filters by Webfont.subset, if subset is found in Webfont.subsets. If not set, returns all families. */
+  subset?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Metadata for a variable font axis. */
 export interface Axis {
-  /** tag name. */
-  tag?: string | undefined;
   /** minimum value */
   start?: number | undefined;
+  /** tag name. */
+  tag?: string | undefined;
   /** maximum value */
   end?: number | undefined;
 }
@@ -117,28 +117,28 @@ export interface Tag {
 export type TagList = Array<Tag>;
 /** Metadata describing a family of fonts. */
 export interface Webfont {
-  /** The color format(s) available for this family. */
-  colorCapabilities?: StringList | undefined;
-  /** The available variants for the font. */
-  variants?: StringList | undefined;
-  /** The date (format "yyyy-MM-dd") the font was modified for the last time. */
-  lastModified?: string | undefined;
-  /** Font URL for menu subset, a subset of the font that is enough to display the font name */
-  menu?: string | undefined;
-  /** The name of the font. */
-  family?: string | undefined;
   /** The font files (with all supported scripts) for each one of the available variants, as a key : value map. */
   files?: StringMap | undefined;
+  /** The name of the font. */
+  family?: string | undefined;
+  /** The category of the font. */
+  category?: string | undefined;
   /** This kind represents a webfont object in the webfonts service. */
   kind?: string | undefined;
   /** Axis for variable fonts. */
   axes?: AxisList | undefined;
-  /** The category of the font. */
-  category?: string | undefined;
   /** The scripts supported by the font. */
   subsets?: StringList | undefined;
+  /** Font URL for menu subset, a subset of the font that is enough to display the font name */
+  menu?: string | undefined;
   /** The tags that apply to this family. */
   tags?: TagList | undefined;
+  /** The available variants for the font. */
+  variants?: StringList | undefined;
+  /** The color format(s) available for this family. */
+  colorCapabilities?: StringList | undefined;
+  /** The date (format "yyyy-MM-dd") the font was modified for the last time. */
+  lastModified?: string | undefined;
   /** The font version. */
   version?: string | undefined;
 }
@@ -179,11 +179,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          category: S.optional(S.String.pipe(T.Query())),
           capability: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
-          subset: S.optional(S.String.pipe(T.Query())),
           family: S.optional(__S(1, __c0, 1).pipe(T.Query())),
-          category: S.optional(S.String.pipe(T.Query())),
+          subset: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -197,8 +197,8 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(S.String),
           start: S.optional(S.Number),
+          tag: S.optional(S.String),
           end: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Axis" });
@@ -216,17 +216,17 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          colorCapabilities: S.optional(__S(1, __c0, 1)),
-          variants: S.optional(__S(1, __c0, 1)),
-          lastModified: S.optional(S.String),
-          menu: S.optional(S.String),
-          family: S.optional(S.String),
           files: S.optional(__S(3, __c0, 3)),
+          family: S.optional(S.String),
+          category: S.optional(S.String),
           kind: S.optional(S.String),
           axes: S.optional(__S(5, __c0, 5)),
-          category: S.optional(S.String),
           subsets: S.optional(__S(1, __c0, 1)),
+          menu: S.optional(S.String),
           tags: S.optional(__S(7, __c0, 7)),
+          variants: S.optional(__S(1, __c0, 1)),
+          colorCapabilities: S.optional(__S(1, __c0, 1)),
+          lastModified: S.optional(S.String),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "Webfont" });
