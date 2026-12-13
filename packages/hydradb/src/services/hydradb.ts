@@ -1047,7 +1047,7 @@ export interface GraphEntity {
   name?: string | undefined;
   /** Namespace grouping for the entity (e.g. `organization`, `person`). */
   namespace?: string | undefined;
-  /** Connector the entity's evidence came from, for example `slack` or `google`. Empty string when the evidence did not come from a connector. */
+  /** App provider for synced entity evidence, such as `slack` or `google`. Empty for other evidence. */
   provider?: string | undefined;
   /** Context title on both `relates_to` endpoints in `auxiliary_relations` and every subgraph relation. Omitted on other nodes; empty when a context has no title, such as a target not yet ingested. */
   title?: string | undefined;
@@ -1075,9 +1075,9 @@ export type GraphSourceSubgraphResponseRelationsList = Array<GraphTripletWithEvi
 export interface GraphSubgraphSource {
   /** Provider-assigned identifier for this source (e.g. Slack channel ID). */
   app_external_id?: string | undefined;
-  /** App integration category, populated for connector-synced sources. */
+  /** App integration category for synced sources. */
   app_kind?: string | undefined;
-  /** Provider a connector-synced context came from, for example `slack` or `github`. Absent on ingested contexts. */
+  /** App provider for synced sources, such as `slack` or `github`. Absent on directly ingested sources. */
   app_provider?: string | undefined;
   /** Collection scope. Defaults to the default collection when omitted. Formerly `sub_tenant_id`; the `sub_tenant_id` alias is still accepted (deprecated). */
   collection?: string | undefined;
@@ -1697,13 +1697,13 @@ export interface ListV2SourceItem {
   additional_metadata?: ListV2SourceItemAdditionalMetadataMap | undefined;
   /** Provider-assigned identifier, for example a Slack channel ID. */
   app_external_id?: string | null | undefined;
-  /** Connector object category. */
+  /** Object category in the source app. */
   app_kind?: string | null | undefined;
   /** Provider ID of the parent in a discussion, for example a Jira comment's issue key or a Slack reply's thread root. */
   app_parent_id?: string | undefined;
-  /** Connector the context came from, for example `slack` or `github`. Absent for context that did not come from a connector. */
+  /** App provider for synced context, such as `slack` or `github`. */
   app_provider?: string | null | undefined;
-  /** Relations derived by the connector. */
+  /** Relations derived from the source app. */
   app_relations?: unknown | undefined;
   /** Discussion grouping key shared by a thread root and its replies or comments. */
   app_thread_id?: string | undefined;
@@ -1747,13 +1747,13 @@ export interface ListV2MemoryItem {
   additional_metadata?: ListV2MemoryItemAdditionalMetadataMap | undefined;
   /** Provider-assigned identifier, for example a Slack channel ID. */
   app_external_id?: string | null | undefined;
-  /** Connector object category. */
+  /** Object category in the source app. */
   app_kind?: string | null | undefined;
   /** Provider ID of the parent in a discussion, for example a Jira comment's issue key or a Slack reply's thread root. */
   app_parent_id?: string | undefined;
-  /** Connector the context came from, for example `slack` or `github`. Absent for context that did not come from a connector. */
+  /** App provider for synced context, such as `slack` or `github`. */
   app_provider?: string | null | undefined;
-  /** Relations derived by the connector. */
+  /** Relations derived from the source app. */
   app_relations?: unknown | undefined;
   /** Discussion grouping key shared by a thread root and its replies or comments. */
   app_thread_id?: string | undefined;
@@ -1816,7 +1816,7 @@ export interface ListContextRelationsRequest {
   limit?: number | undefined;
   /** The `next_cursor` from the previous page, passed back unchanged. Omit it for the first page. */
   cursor?: number | undefined;
-  /** Optional principals for non-enforced connectors. Enforced connectors use the caller and return `acl_ignored_by_connector_enforcement` only when `acl` is supplied. */
+  /** Optional principals for caller-supplied ACL filtering. For sources that enforce access for the authenticated caller, HydraDB uses the authenticated identity and reports a warning if you supply `acl`. */
   acl?: ListContextRelationsRequestAclList | undefined;
 }
 /** The structural graph around the relations: entity appearances, comments, attachments, authors and context links. Same shape as `relations`; not paged by `limit`. */
@@ -1912,7 +1912,7 @@ export interface HandlerConnectorPauseResponse {
   /** When the connector was paused (RFC 3339). Absent after a resume. */
   paused_at?: string | undefined;
 }
-/** Optional principals for non-enforced connectors. Enforced connectors use the caller and return `acl_ignored_by_connector_enforcement` only when `acl` is supplied. */
+/** Optional principals for caller-supplied ACL filtering. For sources that enforce access for the authenticated caller, HydraDB uses the authenticated identity and reports a warning if you supply `acl`. */
 export type QueryRequestAclList = Array<string>;
 export type QueryRequestAlphaCase0 = "auto";
 /** Hybrid search balance. Use auto or a number from 0 to 1. */
@@ -1943,7 +1943,7 @@ export type QueryRequestTitlesList = Array<string>;
 /** The corpus that answered, `knowledge`, `memory`, `all` or `unified`. */
 export type SearchSourceType = "knowledge" | "memory" | "all" | "unified";
 export interface QueryRequest {
-  /** Optional principals for non-enforced connectors. Enforced connectors use the caller and return `acl_ignored_by_connector_enforcement` only when `acl` is supplied. */
+  /** Optional principals for caller-supplied ACL filtering. For sources that enforce access for the authenticated caller, HydraDB uses the authenticated identity and reports a warning if you supply `acl`. */
   acl?: QueryRequestAclList | undefined;
   /** Deprecated: use `additional_graph_context` for the retrieval hint. */
   additional_context?: string | undefined;
@@ -2716,7 +2716,7 @@ export interface UpdateContextMetadataRequest {
   id: string;
   /** Replaces the context's access-control list. Send the full list, `[]` or `null` for private, or `["__public__"]` for every identified caller. Omit to leave it unchanged. */
   acl?: UpdateContextMetadataRequestAclList | undefined;
-  /** Set to `true` to remove the context's own ACL and use its connector resource permissions again. Rejected without connector resource attribution. Do not send `acl` too. */
+  /** Set to `true` to remove the source's own ACL and inherit permissions from its parent resource. Requires a parent resource that supports inheritance. Omit `acl` when enabling inheritance. */
   acl_inherit?: boolean | undefined;
   /** Free-form values merged into the context's `additional_metadata`. At most 1 KiB as compact JSON. */
   additional_metadata?: UpdateContextMetadataRequestAdditionalMetadataMap | undefined;
@@ -3172,7 +3172,7 @@ export const getConnectorStatus: API.OperationMethod<
 }));
 
 export type GetContextStatusError = HydraDBOpError;
-/** Check processing status Return the processing status of one or more contexts by ID, including contexts synced by a connector. */
+/** Check processing status Return the processing status of one or more contexts by ID. */
 export const getContextStatus: API.OperationMethod<
   GetContextStatusRequest,
   IngestionV2BatchProcessingStatus,
