@@ -324,7 +324,8 @@ export type DependabotAlertReachabilityReason =
   | "potentially_reachable_unclassified_analysis_state"
   | "reachable_vulnerable_function_called"
   | "unreachable_vulnerable_function_not_called"
-  | "potentially_reachable_unresolved_dynamic_call";
+  | "potentially_reachable_unresolved_dynamic_call"
+  | "potentially_reachable_vulnerability_not_reviewable";
 /** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code. */
 export interface DependabotAlertReachability {
   /** The reachability verdict for the alert. - `reachable`: a path from the repository's code reaches a vulnerable function. - `unreachable`: no path from the repository's code reaches a vulnerable function. - `potentially_reachable`: reachability could not be determined with confidence; review manually. - `unavailable`: no verdict has been computed for the alert yet. - `disabled`: reachability analysis is not enabled for the repository. */
@@ -522,7 +523,8 @@ export type DependabotAlertWithRepositoryReachabilityReason =
   | "potentially_reachable_unclassified_analysis_state"
   | "reachable_vulnerable_function_called"
   | "unreachable_vulnerable_function_not_called"
-  | "potentially_reachable_unresolved_dynamic_call";
+  | "potentially_reachable_unresolved_dynamic_call"
+  | "potentially_reachable_vulnerability_not_reviewable";
 /** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code. */
 export interface DependabotAlertWithRepositoryReachability {
   /** The reachability verdict for the alert. - `reachable`: a path from the repository's code reaches a vulnerable function. - `unreachable`: no path from the repository's code reaches a vulnerable function. - `potentially_reachable`: reachability could not be determined with confidence; review manually. - `unavailable`: no verdict has been computed for the alert yet. - `disabled`: reachability analysis is not enabled for the repository. */
