@@ -9,6 +9,9 @@
  *   its `tools/list`. The server answers 401 without a token, so this needs
  *   `MOTHERDUCK_TOKEN`: in the mirror's workflow it is the repository's
  *   Actions secret, written by stacks/distilled-monorepo.
+ * - The MCP tool reference: MotherDuck's documentation of each tool, as the
+ *   one Markdown file the docs publish for it. `tools/list` declares no
+ *   result schemas; each tool's page does, under "Output schema".
  *
  * Usage:
  *   MOTHERDUCK_TOKEN=<token> node fetch-specs.ts
@@ -16,6 +19,7 @@
  * The specs are saved to:
  *   ../specs/openapi.json
  *   ../specs/mcp-tools.json
+ *   ../specs/mcp-docs.md
  */
 
 const OPENAPI_SPEC_URL = "https://api.motherduck.com/docs/specs";
@@ -23,6 +27,8 @@ const SPECS_DIR = "../specs";
 const OUTPUT_PATH = `${SPECS_DIR}/openapi.json`;
 const MCP_URL = "https://api.motherduck.com/mcp";
 const MCP_TOOLS_PATH = `${SPECS_DIR}/mcp-tools.json`;
+const MCP_DOCS_URL = "https://motherduck.com/docs/sql-reference/mcp/llms-full.txt";
+const MCP_DOCS_PATH = `${SPECS_DIR}/mcp-docs.md`;
 
 import { existsSync, mkdirSync } from "fs";
 import { writeFile } from "fs/promises";
@@ -147,7 +153,31 @@ async function fetchMcpTools() {
   console.log(`Done! ${tools.length} MCP tools`);
 }
 
+async function fetchMcpDocs() {
+  console.log(`Fetching the MCP tool reference from ${MCP_DOCS_URL}...`);
+  const response = await fetch(MCP_DOCS_URL, {
+    headers: { "user-agent": "distilled.cloud-motherduck-spec-mirror" },
+  });
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch the MCP tool reference: ${response.status} ${response.statusText}`,
+    );
+  }
+  const text = await response.text();
+  const pages = text.split("\nSource: ").length - 1;
+  if (pages === 0 || !text.includes("## Output schema")) {
+    throw new Error(
+      `${MCP_DOCS_URL} is not the MCP tool reference: no page with an "Output schema"`,
+    );
+  }
+  // The file is stamped with the day it was built; without that line an
+  // unchanged reference produces no diff.
+  await writeFile(MCP_DOCS_PATH, text.replace(/^Generated: \d{4}-\d{2}-\d{2}\n\n?/m, ""));
+  console.log(`Done! ${pages} pages`);
+}
+
 main()
+  .then(fetchMcpDocs)
   .then(fetchMcpTools)
   .catch((err) => {
     console.error("Fatal error:", err);

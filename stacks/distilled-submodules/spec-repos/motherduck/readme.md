@@ -4,6 +4,7 @@ A git mirror of MotherDuck's API descriptions, fetched and committed as JSON fil
 
 - `specs/openapi.json`: the REST API's [OpenAPI spec](https://api.motherduck.com/docs/specs).
 - `specs/mcp-tools.json`: the tools of the remote MCP server (`https://api.motherduck.com/mcp`): each tool's name, description and schemas from its `tools/list`. The server answers 401 without a token, so the workflow passes the `MOTHERDUCK_TOKEN` Actions secret, written by `stacks/distilled-monorepo`.
+- `specs/mcp-docs.md`: MotherDuck's [reference](https://motherduck.com/docs/sql-reference/mcp/) for those tools, as the one Markdown file the docs publish. Each tool's page gives its result under "Output schema", which `tools/list` does not declare.
 
 The mirror is updated every 24 hours and is designed to be used as a stable git submodule.
 

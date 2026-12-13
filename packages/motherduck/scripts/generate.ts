@@ -9,6 +9,7 @@
  * The RFC-6902 patches in patches/*.json apply to the Smithy model via
  * finalizeConvert in scripts/convert.ts -- never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -89,7 +90,7 @@ const namespaceOf = (model: { readonly shapes?: Record<string, unknown> }): stri
 
 const mcpSpec: SdkSpec = {
   ...motherDuckSpec,
-  sourceNote: ".generated-specs (specs/spec-mirror-motherduck/specs/mcp-tools.json)",
+  sourceNote: ".generated-specs (specs/spec-mirror-motherduck/specs/mcp-tools.json, mcp-docs.md)",
   operationDecl: {
     contextType: "McpOpContext",
     commonErrorType: "McpOpError",

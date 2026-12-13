@@ -126,7 +126,7 @@ them empty. They are minted and written by
 token has no Secrets permission, and minting an AWS key is an admin deploy.
 
 `motherduck` also mirrors the tools of MotherDuck's remote MCP server, from
-its `tools/list`. The server answers 401 without a token, so the
+its `tools/list`, and their public reference pages. The server answers 401 without a token, so the
 fetch step gets the repository's `MOTHERDUCK_TOKEN` Actions secret. Only
 `spec-mirror-motherduck` holds it, and `stacks/distilled-monorepo` writes it
 from `MOTHERDUCK_SPEC_MIRROR_TOKEN`.

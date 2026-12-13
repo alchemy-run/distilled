@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -60,7 +63,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The service account input failed validation; `body.issues` says why. A username starts with a letter and holds only letters, digits and underscores, at most 255 characters. */
@@ -76,7 +82,9 @@ export class InvalidServiceAccount
     [{ status: 400, message: { includes: "Input validation failed" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -92,7 +100,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** A user of the organization already has this username. Usernames are unique case-insensitively. */
@@ -108,7 +119,9 @@ export class ServiceAccountAlreadyExists
     [{ status: 400, message: { includes: "Resource already exists" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The user already has a token with this name. Token names are unique per user. */
@@ -120,7 +133,12 @@ export class TokenNameConflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: { includes: "A token with that name already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateDiveEmbedSessionRequestRequiredResourcesItem {
   url: string;

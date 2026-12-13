@@ -12,6 +12,7 @@
  *             to the operation's typed errors, then core's HTTP status
  *             classes, then {@link UnknownMotherDuckError}.
  */
+
 import type {
   DecodeArgs,
   EncodeArgs,
@@ -107,6 +108,23 @@ const synthetic = (
   );
 
 /**
+ * The JSON-RPC message of a reply. The server may send it as plain JSON or,
+ * as MCP's streamable HTTP allows, as one SSE event whose `data:` lines hold
+ * the JSON.
+ */
+const jsonRpcMessage = (text: string): Effect.Effect<unknown, unknown> => {
+  const data = text
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith("data:"))
+    .map((line) => line.slice("data:".length).trim())
+    .join("");
+  return Effect.try({
+    try: () => JSON.parse(data === "" ? text : data) as unknown,
+    catch: (cause) => cause,
+  });
+};
+
+/**
  * A JSON-RPC `tools/call` response as the REST response `restProtocol`
  * decodes: the tool's `structuredContent` as a 200, and a failed tool
  * (`isError`, or a JSON-RPC `error`) as a 400 whose body is
@@ -118,7 +136,7 @@ const fromToolResult = (
 ): Effect.Effect<HttpClientResponse.HttpClientResponse> =>
   response.status < 200 || response.status >= 300
     ? Effect.succeed(response)
-    : Effect.match(response.json, {
+    : Effect.match(Effect.flatMap(response.text, jsonRpcMessage), {
         onFailure: () => response,
         onSuccess: (envelope) => {
           if (!isRecord(envelope)) return response;

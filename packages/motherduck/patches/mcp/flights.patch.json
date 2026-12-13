@@ -1,5 +1,5 @@
 {
-  "description": "A failed Flight tool arrives as one status (McpProtocol's 400) whatever the cause, so each failure is typed by the tool's message. Observed live on 2026-12-10: `Flight \"<id>\" not found` (every tool that takes a Flight id, for an id that does not exist and for a deleted Flight), `Could not find Flight` (grant_access, revoke_access), `Version v99 of Flight \"<id>\" not found` (get_flight with `version`), `Run 7 does not exist for Flight \"<id>\"` (get_flight_run, get_flight_logs), `Flight with name \"<name>\" already exists` (create_flight, and update_flight renaming onto another Flight), `Run 1 is already in terminal state \"exited\" and cannot be cancelled` (cancel_flight_run), `Token \"<name>\" not found for user` and `user_secret not found` (an `access_token_name` or a `flight_secret_names` entry that does not exist).",
+  "description": "A failed Flight tool arrives as one status (McpProtocol's 400) whatever the cause, so each failure is typed by the tool's message. Observed live on 2026-12-10: `Flight \"<id>\" not found` (every tool that takes a Flight id, for an id that does not exist and for a deleted Flight), `Could not find Flight` (grant_access, revoke_access), `Version v99 of Flight \"<id>\" not found` (get_flight with `version`), `Run 7 does not exist for Flight \"<id>\"` (get_flight_run, get_flight_logs), `Flight with name \"<name>\" already exists` (create_flight, and update_flight renaming onto another Flight), `Run 1 is already in terminal state \"exited\" and cannot be cancelled` (cancel_flight_run), `Token \"<name>\" not found for user` and `user_secret not found` (an `access_token_name` or a `flight_secret_names` entry that does not exist). Seen again on 2026-12-13 with the id 00000000-0000-0000-0000-000000000000: get_flight, get_flight_run, list_flight_runs, list_flight_versions, get_flight_logs, and the newer edit_flight_source and view_flight_run, each failed with `{ errorType: \"CatalogError\", success: false, error: \"Flight \\\"<id>\\\" not found\" }`. On an existing Flight the same day: get_flight with `version: 99999` failed with `Version v99999 of Flight \"<id>\" not found`, and get_flight_run and get_flight_logs with `run_number: 999999` with `Run 999999 does not exist for Flight \"<id>\"`.",
   "patches": [
     {
       "op": "add",
@@ -357,6 +357,24 @@
       "value": {
         "target": "com.motherduck.mcp#FlightSecretNotFound"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#EditFlightSource/errors",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ViewFlightRun/errors",
+      "value": [
+        {
+          "target": "com.motherduck.mcp#FlightNotFound"
+        }
+      ]
     }
   ]
 }

@@ -716,6 +716,7 @@
     {
       "path": "./packages/motherduck/tsconfig.json"
     },
+    { "path": "./packages/motherduck/tsconfig.test.json" },
     {
       "path": "./packages/motherduck/tsconfig.scripts.json"
     },

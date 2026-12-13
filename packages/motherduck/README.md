@@ -3,7 +3,7 @@
 Effect-native MotherDuck SDK, in two modules:
 
 - the **REST admin API** (service accounts, access tokens, Duckling sizes, Dive embed sessions), generated from [MotherDuck's OpenAPI spec](https://api.motherduck.com/docs/specs) and exported on the package root;
-- the **remote MCP server's tools** (SQL, Dives, Flights, Guides and their grants), exported from `@distilled.cloud/motherduck/mcp`. MotherDuck has no REST API for these. The operations are generated from the server's `tools/list`, which declares each tool's input and no result schema. Results are typed by patches from the output schema on each tool's [documentation page](https://motherduck.com/docs/sql-reference/mcp/), or, for the seven tools the docs leave out, from live responses. Every member is optional.
+- the **remote MCP server's tools** (SQL, Dives, Flights, Guides and their grants), exported from `@distilled.cloud/motherduck/mcp`. MotherDuck has no REST API for these. The operations are generated from the server's `tools/list`, which declares each tool's input and no result schema. A result's type is read from the "Output schema" on the tool's [documentation page](https://motherduck.com/docs/sql-reference/mcp/), mirrored with the tool list; patches add what live responses show beyond it, and the results of the seven tools the docs leave out. Every member is optional.
 
 ## Installation
 
@@ -106,4 +106,4 @@ The MCP list tools take `limit` / `offset` and are not paginated operations.
 
 ## Spec source
 
-The REST module is generated from the spec mirrored at `specs/spec-mirror-motherduck`. The MCP module is generated from the server's `tools/list`, mirrored beside it as `mcp-tools.json`. Corrections to either are RFC 6902 patches in `patches/motherduck/` and `patches/mcp/`. From the repository root, `pnpm generate motherduck` converts, generates and formats both.
+The REST module is generated from the spec mirrored at `specs/spec-mirror-motherduck`. The MCP module is generated from the server's `tools/list` (`mcp-tools.json`) and, for results, MotherDuck's tool reference (`mcp-docs.md`), both mirrored beside it. Corrections to either are RFC 6902 patches in `patches/motherduck/` and `patches/mcp/`. From the repository root, `pnpm generate motherduck` converts, generates and formats both.

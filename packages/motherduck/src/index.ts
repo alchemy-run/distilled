@@ -6,7 +6,8 @@
  * spec (https://api.motherduck.com/docs/specs), mirrored at
  * `specs/spec-mirror-motherduck/specs/openapi.json`.
  * `./services/mcp.ts` is generated from the remote MCP server's `tools/list`
- * (SQL, Dives, Flights, Guides), mirrored as `mcp-tools.json`; import it from
+ * and tool reference (SQL, Dives, Flights, Guides), mirrored as
+ * `mcp-tools.json` and `mcp-docs.md`; import it from
  * `@distilled.cloud/motherduck/mcp`. Everything else in this folder is
  * hand-written.
  *
