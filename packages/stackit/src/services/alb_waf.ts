@@ -93,13 +93,13 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The protective stance action. ACTION_DENY forces a 403 status response code. */
+/** The disruptive action the WAF applies when the rule matches. One of: * `ACTION_DENY` - block the request and return HTTP 403 to the client. Request processing stops; no subsequent WAF rule or upstream backend is reached. * `ACTION_PASS` - allow the request to continue through the remaining WAF rule chain. This rule's match is still recorded (see `log`) but no block is issued; later rules may still deny the request. * `ACTION_ALLOW` - whitelist the request: skip all remaining WAF custom rules and forward it to the upstream backend as-is. Use sparingly - this bypasses every downstream protection. */
 export type Action = "ACTION_DENY" | "ACTION_PASS" | "ACTION_ALLOW";
 export interface Behavior {
   action: Action | (string & {});
-  /** Determines whether an entry should be generated in the security ledger upon a rule hit. */
+  /** Static text or dynamic SecLang macro expansions (e.g., %{MATCHED_VAR}, runtime engine/transaction variables) logged with each rule match (maps to SecLang logdata). Surfacing runtime values alongside threat or whitelist context speeds up operator triage. Ignored when log is false. */
   log?: boolean | undefined;
-  /** Custom notification message string mapped to underlying logdata contexts. */
+  /** Free-form message attached to every security-log entry produced by this rule (maps to SecLang `logdata`). Use it to describe the threat or whitelist intent so operators can triage hits quickly. Ignored when `log` is false. */
   logMsg?: string | undefined;
 }
 /** The operational evaluation type definition macro. */
@@ -131,7 +131,10 @@ export type Transformation =
   | "TRANSFORMATION_NONE"
   | "TRANSFORMATION_TRIM"
   | "TRANSFORMATION_UPPERCASE"
-  | "TRANSFORMATION_UTF8_TO_UNICODE";
+  | "TRANSFORMATION_UTF8_TO_UNICODE"
+  | "TRANSFORMATION_URL_DECODE"
+  | "TRANSFORMATION_HEX_DECODE"
+  | "TRANSFORMATION_BASE64_DECODE";
 /** [HINT] Ordered processing adjustments applied to clean inputs before match checking. */
 export type ConditionTransformationsList = Array<Transformation | (string & {})>;
 /** The targeted validation engine variable macro. */
@@ -169,13 +172,13 @@ export interface Condition {
   transformations?: ConditionTransformationsList | undefined;
   variable: ConditionVariable;
 }
-/** [HINT] Order matters! First condition match triggers execution. */
+/** Conjunctive (AND) list of checks against the request. The rule's behavior is applied only when every condition matches; an empty list is rejected. */
 export type CreateCustomRuleConditionsList = Array<Condition>;
 export interface CreateCustomRule {
   behavior: Behavior;
-  /** [HINT] Order matters! First condition match triggers execution. */
+  /** Conjunctive (AND) list of checks against the request. The rule's behavior is applied only when every condition matches; an empty list is rejected. */
   conditions: CreateCustomRuleConditionsList;
-  /** A clear description explaining the threat vector or criteria addressed by this rule. */
+  /** Human-readable intent of the rule (threat vector, whitelist reason, ticket reference, ...). Not evaluated by the engine; surfaces in the API and in dashboards to aid review. */
   description?: string | undefined;
 }
 /** The collection of custom rule group SecLang parameters forming this execution group. */

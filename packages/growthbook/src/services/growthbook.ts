@@ -799,6 +799,8 @@ export type DashboardBlockInputCase12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockInputCase12ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
 export interface DashboardBlockInputCase12ConfigChartSettings {
   categoryAxisLabel?: string | undefined;
   valueAxisLabel?: string | undefined;
@@ -806,6 +808,11 @@ export interface DashboardBlockInputCase12ConfigChartSettings {
   anchorYAxisToZero?: boolean | undefined;
   /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
   separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | DashboardBlockInputCase12ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
 }
 export type DashboardBlockInputCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
@@ -1052,8 +1059,21 @@ export type DashboardBlockInputCase13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockInputCase13ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockInputCase13ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockInputCase13ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | DashboardBlockInputCase13ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type DashboardBlockInputCase13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -1113,7 +1133,7 @@ export interface DashboardBlockInputCase13Config {
   dateRange: DashboardBlockInputCase13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockInputCase13ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase13ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockInputCase13ConfigDataset;
 }
@@ -1288,8 +1308,21 @@ export type DashboardBlockInputCase14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockInputCase14ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockInputCase14ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockInputCase14ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | DashboardBlockInputCase14ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type DashboardBlockInputCase14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -1361,7 +1394,7 @@ export interface DashboardBlockInputCase14Config {
   dateRange: DashboardBlockInputCase14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockInputCase14ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase14ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockInputCase14ConfigDataset;
 }
@@ -1536,8 +1569,21 @@ export type DashboardBlockInputCase15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockInputCase15ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockInputCase15ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockInputCase15ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | DashboardBlockInputCase15ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type DashboardBlockInputCase15ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -1606,7 +1652,7 @@ export interface DashboardBlockInputCase15Config {
   dateRange: DashboardBlockInputCase15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockInputCase15ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase15ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockInputCase15ConfigDataset;
 }
@@ -1782,8 +1828,21 @@ export type DashboardBlockInputCase16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockInputCase16ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockInputCase16ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockInputCase16ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | DashboardBlockInputCase16ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type DashboardBlockInputCase16ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -1856,7 +1915,7 @@ export interface DashboardBlockInputCase16Config {
   dateRange: DashboardBlockInputCase16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockInputCase16ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockInputCase16ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockInputCase16ConfigDataset;
 }
@@ -2550,7 +2609,18 @@ export type DashboardBlockCase12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockCase12ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockCase12ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockCase12ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlockCase12ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlockCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -2614,7 +2684,7 @@ export interface DashboardBlockCase12Config {
   dateRange: DashboardBlockCase12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase12ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase12ConfigDataset;
 }
@@ -2773,7 +2843,18 @@ export type DashboardBlockCase13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockCase13ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockCase13ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockCase13ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlockCase13ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlockCase13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -2829,7 +2910,7 @@ export interface DashboardBlockCase13Config {
   dateRange: DashboardBlockCase13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase13ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockCase13ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase13ConfigDataset;
 }
@@ -2988,7 +3069,18 @@ export type DashboardBlockCase14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockCase14ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockCase14ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockCase14ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlockCase14ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlockCase14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -3056,7 +3148,7 @@ export interface DashboardBlockCase14Config {
   dateRange: DashboardBlockCase14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase14ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockCase14ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase14ConfigDataset;
 }
@@ -3215,7 +3307,18 @@ export type DashboardBlockCase15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockCase15ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockCase15ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockCase15ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlockCase15ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlockCase15ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -3284,7 +3387,7 @@ export interface DashboardBlockCase15Config {
   dateRange: DashboardBlockCase15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase15ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockCase15ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase15ConfigDataset;
 }
@@ -3443,7 +3546,18 @@ export type DashboardBlockCase16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlockCase16ConfigChartSettings = DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlockCase16ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlockCase16ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlockCase16ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlockCase16ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -3509,7 +3623,7 @@ export interface DashboardBlockCase16Config {
   dateRange: DashboardBlockCase16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlockCase16ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlockCase16ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlockCase16ConfigDataset;
 }
@@ -3944,7 +4058,7 @@ export interface AppendAutoRunArtifactRequest {
   externalId?: string | null | undefined;
   action?: AppendAutoRunArtifactRequestAction | (string & {}) | undefined;
 }
-export type AutoRunSource = "cli-wizard" | "skill" | "eppo-import";
+export type AutoRunSource = "cli-wizard" | "skill" | "eppo-import" | "optimizely-import";
 export type AutoRunMetadataValue = string | number | boolean;
 /** What the wizard learned about the environment it ran in -- language, packageManager, framework, versions. Open by design; do not rely on any single key being present */
 export type AutoRunMetadataMap = { [key: string]: AutoRunMetadataValue | null | undefined };
@@ -4193,6 +4307,17 @@ export interface SavedGroupCurrentUpload {
   /** Whether the group's attribute is a number. Loaders store number IDs in their shortest form, String(Number(id)). */
   numeric: boolean;
 }
+export type SavedGroupEnvironmentOverridesValueUpload = SavedGroupCurrentUpload;
+export interface SavedGroupEnvironmentOverridesValue {
+  /** The upload this environment uses, or null for no IDs (the group matches nobody there). */
+  uploadVersion: number | null;
+  /** The upload this environment uses, or null for no IDs. Loaders serving this environment load this version. Included by the saved group endpoints, not in webhook events. */
+  upload?: SavedGroupCurrentUpload | null | undefined;
+}
+/** When type = 'remote', what each environment uses instead of `currentUpload`, keyed by environment ID. Environments not listed use `currentUpload`. */
+export type SavedGroupEnvironmentOverridesMap = {
+  [key: string]: SavedGroupEnvironmentOverridesValue | undefined;
+};
 export interface SavedGroup {
   id: string;
   type: SavedGroupType;
@@ -4215,8 +4340,10 @@ export interface SavedGroup {
   useEmptyListGroup?: boolean | undefined;
   /** When type = 'remote', the version of the upload the group uses. Absent when it uses none. */
   currentUploadVersion?: number | undefined;
-  /** When type = 'remote', the upload whose IDs the group uses, or null if it has none. Loaders load this version. */
+  /** When type = 'remote', the upload whose IDs the group uses, or null if it has none. Loaders load this version unless their environment has an override. */
   currentUpload?: SavedGroupCurrentUpload | null | undefined;
+  /** When type = 'remote', what each environment uses instead of `currentUpload`, keyed by environment ID. Environments not listed use `currentUpload`. */
+  environmentOverrides?: SavedGroupEnvironmentOverridesMap | undefined;
 }
 /** Gates that would have blocked this publish but were bypassed by the caller's authority. Present only when at least one gate was bypassed. */
 export type ArchiveSavedGroupResponseBypassedGatesList = Array<BypassedGates>;
@@ -4469,7 +4596,11 @@ export interface Attribute {
 export interface CreateAttributeResponse {
   attribute: Attribute;
 }
-export type CreateAutoRunRequestSource = "cli-wizard" | "skill" | "eppo-import";
+export type CreateAutoRunRequestSource =
+  | "cli-wizard"
+  | "skill"
+  | "eppo-import"
+  | "optimizely-import";
 export type CreateAutoRunRequestMetadataValue = string | number | boolean;
 export type CreateAutoRunRequestMetadataMap = {
   [key: string]: CreateAutoRunRequestMetadataValue | null | undefined;
@@ -7106,8 +7237,23 @@ export type CreateDashboardV2RequestBlocksItemCase12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type CreateDashboardV2RequestBlocksItemCase12ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | CreateDashboardV2RequestBlocksItemCase12ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type CreateDashboardV2RequestBlocksItemCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -7179,7 +7325,7 @@ export interface CreateDashboardV2RequestBlocksItemCase12Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase12ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: CreateDashboardV2RequestBlocksItemCase12ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase12ConfigDataset;
 }
@@ -7359,8 +7505,23 @@ export type CreateDashboardV2RequestBlocksItemCase13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type CreateDashboardV2RequestBlocksItemCase13ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type CreateDashboardV2RequestBlocksItemCase13ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface CreateDashboardV2RequestBlocksItemCase13ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | CreateDashboardV2RequestBlocksItemCase13ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type CreateDashboardV2RequestBlocksItemCase13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -7426,7 +7587,7 @@ export interface CreateDashboardV2RequestBlocksItemCase13Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase13ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: CreateDashboardV2RequestBlocksItemCase13ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase13ConfigDataset;
 }
@@ -7606,8 +7767,23 @@ export type CreateDashboardV2RequestBlocksItemCase14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type CreateDashboardV2RequestBlocksItemCase14ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type CreateDashboardV2RequestBlocksItemCase14ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface CreateDashboardV2RequestBlocksItemCase14ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | CreateDashboardV2RequestBlocksItemCase14ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type CreateDashboardV2RequestBlocksItemCase14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -7688,7 +7864,7 @@ export interface CreateDashboardV2RequestBlocksItemCase14Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase14ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: CreateDashboardV2RequestBlocksItemCase14ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase14ConfigDataset;
 }
@@ -7868,8 +8044,23 @@ export type CreateDashboardV2RequestBlocksItemCase15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type CreateDashboardV2RequestBlocksItemCase15ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type CreateDashboardV2RequestBlocksItemCase15ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface CreateDashboardV2RequestBlocksItemCase15ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | CreateDashboardV2RequestBlocksItemCase15ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type CreateDashboardV2RequestBlocksItemCase15ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -7948,7 +8139,7 @@ export interface CreateDashboardV2RequestBlocksItemCase15Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase15ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: CreateDashboardV2RequestBlocksItemCase15ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase15ConfigDataset;
 }
@@ -8129,8 +8320,23 @@ export type CreateDashboardV2RequestBlocksItemCase16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type CreateDashboardV2RequestBlocksItemCase16ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type CreateDashboardV2RequestBlocksItemCase16ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface CreateDashboardV2RequestBlocksItemCase16ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | CreateDashboardV2RequestBlocksItemCase16ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type CreateDashboardV2RequestBlocksItemCase16ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -8214,7 +8420,7 @@ export interface CreateDashboardV2RequestBlocksItemCase16Config {
   dateRange: CreateDashboardV2RequestBlocksItemCase16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: CreateDashboardV2RequestBlocksItemCase16ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: CreateDashboardV2RequestBlocksItemCase16ConfigChartSettings | undefined;
   type: string;
   dataset: CreateDashboardV2RequestBlocksItemCase16ConfigDataset;
 }
@@ -8992,8 +9198,18 @@ export type DashboardBlocksItemCase12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlocksItemCase12ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlocksItemCase12ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlocksItemCase12ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlocksItemCase12ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlocksItemCase12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -9058,7 +9274,7 @@ export interface DashboardBlocksItemCase12Config {
   dateRange: DashboardBlocksItemCase12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase12ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlocksItemCase12ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase12ConfigDataset;
 }
@@ -9226,8 +9442,18 @@ export type DashboardBlocksItemCase13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlocksItemCase13ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlocksItemCase13ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlocksItemCase13ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlocksItemCase13ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlocksItemCase13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -9287,7 +9513,7 @@ export interface DashboardBlocksItemCase13Config {
   dateRange: DashboardBlocksItemCase13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase13ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlocksItemCase13ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase13ConfigDataset;
 }
@@ -9455,8 +9681,18 @@ export type DashboardBlocksItemCase14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlocksItemCase14ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlocksItemCase14ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlocksItemCase14ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlocksItemCase14ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlocksItemCase14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -9528,7 +9764,7 @@ export interface DashboardBlocksItemCase14Config {
   dateRange: DashboardBlocksItemCase14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase14ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlocksItemCase14ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase14ConfigDataset;
 }
@@ -9696,8 +9932,18 @@ export type DashboardBlocksItemCase15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlocksItemCase15ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlocksItemCase15ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlocksItemCase15ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlocksItemCase15ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlocksItemCase15ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -9770,7 +10016,7 @@ export interface DashboardBlocksItemCase15Config {
   dateRange: DashboardBlocksItemCase15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase15ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlocksItemCase15ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase15ConfigDataset;
 }
@@ -9938,8 +10184,18 @@ export type DashboardBlocksItemCase16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type DashboardBlocksItemCase16ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type DashboardBlocksItemCase16ConfigChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface DashboardBlocksItemCase16ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: DashboardBlocksItemCase16ConfigChartSettingsBigNumberStyle | undefined;
+}
 export type DashboardBlocksItemCase16ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -10008,7 +10264,7 @@ export interface DashboardBlocksItemCase16Config {
   dateRange: DashboardBlocksItemCase16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: DashboardBlocksItemCase16ConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: DashboardBlocksItemCase16ConfigChartSettings | undefined;
   type: string;
   dataset: DashboardBlocksItemCase16ConfigDataset;
 }
@@ -12133,6 +12389,9 @@ export type HoldoutProjectsList = Array<string>;
 export type HoldoutTagsList = Array<string>;
 /** Lifecycle stage of the Holdout. Use the start, start-analysis, and stop endpoints to move through the lifecycle. */
 export type HoldoutStage = "draft" | "running" | "analysis-period" | "stopped";
+export type HoldoutTrafficSplitItem = ContextualBanditVariationWeightsItem;
+/** Per-variation weights, in the same order as `variations`. The first variation is the holdout group. */
+export type HoldoutTrafficSplitList = Array<ContextualBanditVariationWeightsItem>;
 export type HoldoutSavedGroupTargetingItemMatch = "all" | "none" | "any";
 export type HoldoutSavedGroupTargetingItemIdsList = Array<string>;
 export interface HoldoutSavedGroupTargetingItem {
@@ -12200,6 +12459,14 @@ export interface Holdout {
   holdoutSize: number;
   /** Attribute used to assign users to the Holdout. */
   hashAttribute: string;
+  /** Seed for the hash function. Defaults to the tracking key. */
+  seed: string;
+  /** Hash algorithm version for bucketing. */
+  hashVersion: number;
+  /** Proportion of traffic included in the Holdout experiment: the holdout group plus the equally sized comparison group, so 2× `holdoutSize`. */
+  coverage: number;
+  /** Per-variation weights, in the same order as `variations`. The first variation is the holdout group. */
+  trafficSplit: HoldoutTrafficSplitList;
   /** Targeting condition as a JSON string. */
   targetingCondition: string;
   savedGroupTargeting?: HoldoutSavedGroupTargetingList | undefined;
@@ -14353,12 +14620,18 @@ export type SavedGroupUploadLoadsItemStatus =
 export interface SavedGroupUploadLoadsItem {
   /** The data store's ID, such as `redis-us-east`, set in the loader's config. Loaders sharing a store (such as one Redis) use the same ID. Shown in the UI. */
   storeId: string;
+  /** The environment ID the store serves, set in the loader's config. Omitted when the loader isn't set to an environment. */
+  environment?: string | undefined;
   /** Loaders validate the file while loading it, so each store reports its own result. */
   status: SavedGroupUploadLoadsItemStatus;
   dateUpdated: string;
 }
 /** Each data store's latest report on loading this upload */
 export type SavedGroupUploadLoadsList = Array<SavedGroupUploadLoadsItem>;
+export interface SavedGroupUploadSource {
+  type: string;
+  warehouseImportId: string;
+}
 export interface SavedGroupUpload {
   savedGroupId: string;
   version: number;
@@ -14375,6 +14648,8 @@ export interface SavedGroupUpload {
   status: SavedGroupUploadStatus;
   /** Each data store's latest report on loading this upload */
   loads: SavedGroupUploadLoadsList;
+  /** The warehouse import that created this version. Null for a CSV upload. */
+  source: SavedGroupUploadSource | null;
 }
 export interface CreateSavedGroupUploadResponse {
   upload: SavedGroupUpload;
@@ -14404,6 +14679,8 @@ export interface CreateSavedGroupUploadLoadRequest {
   version: number;
   /** The data store's ID, such as `redis-us-east`, set in the loader's config. Loaders sharing a store (such as one Redis) use the same ID. Shown in the UI. */
   storeId: string;
+  /** The environment ID the store serves, set in the loader's config. Omitted when the loader isn't set to an environment. */
+  environment?: string | undefined;
   /** Loaders validate the file while loading it, so each store reports its own result. */
   status: CreateSavedGroupUploadLoadRequestStatus;
 }
@@ -17190,6 +17467,8 @@ export interface GetExperimentResultsRequest {
   phase?: string | undefined;
   dimension?: string | undefined;
 }
+/** Whether everything behind `items` has finished computing. `analyzing` means more advisories may still appear for this snapshot, so it is worth asking again; `done` means the list is complete. Absent when nothing beyond the results themselves was checked. */
+export type AdvisoriesStatus = "analyzing" | "done";
 /** How to read the finding: `caution` is something to keep in mind when reading a result, and `insight` is something worth knowing. More kinds may be added, so handle values that are not listed here. */
 export type AdvisoryKind = "caution" | "insight";
 /** What the finding relates to. Its shape depends on `type`. */
@@ -17209,12 +17488,18 @@ export interface Advisory {
   /** The data that supports the message. Its shape depends on `type`. */
   evidence?: AdvisoryEvidenceMap | undefined;
 }
-/** Interesting findings about these results that are worth a look, most important first. At most 10 are returned, so less important findings may be left out. An empty list means there is nothing to surface. */
-export type GetExperimentResultsResponseAdvisoriesList = Array<Advisory>;
+/** Interesting findings about these results that are worth a look, most important first. At most 20 are returned, so less important findings may be left out. An empty list means there is nothing to surface. */
+export type AdvisoriesItemsList = Array<Advisory>;
+export interface Advisories {
+  /** Whether everything behind `items` has finished computing. `analyzing` means more advisories may still appear for this snapshot, so it is worth asking again; `done` means the list is complete. Absent when nothing beyond the results themselves was checked. */
+  status?: AdvisoriesStatus | undefined;
+  /** Interesting findings about these results that are worth a look, most important first. At most 20 are returned, so less important findings may be left out. An empty list means there is nothing to surface. */
+  items: AdvisoriesItemsList;
+}
 export interface GetExperimentResultsResponse {
   experiment: ExperimentWithEnhancedStatus;
-  /** Interesting findings about these results that are worth a look, most important first. At most 10 are returned, so less important findings may be left out. An empty list means there is nothing to surface. */
-  advisories?: GetExperimentResultsResponseAdvisoriesList | undefined;
+  /** Interesting findings about these results, and whether the list is complete. Absent when there was nothing to check. */
+  advisories?: Advisories | undefined;
   result: ExperimentResults;
 }
 export interface GetExperimentSnapshotRequest {
@@ -18594,8 +18879,18 @@ export type AnalyticsExplorationConfigCase0ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type AnalyticsExplorationConfigCase0ChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type AnalyticsExplorationConfigCase0ChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface AnalyticsExplorationConfigCase0ChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: AnalyticsExplorationConfigCase0ChartSettingsBigNumberStyle | undefined;
+}
 export type AnalyticsExplorationConfigCase0DatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -18660,7 +18955,7 @@ export interface AnalyticsExplorationConfigCase0 {
   dateRange: AnalyticsExplorationConfigCase0DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase0ShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: AnalyticsExplorationConfigCase0ChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase0Dataset;
 }
@@ -18774,8 +19069,18 @@ export type AnalyticsExplorationConfigCase1ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type AnalyticsExplorationConfigCase1ChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type AnalyticsExplorationConfigCase1ChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface AnalyticsExplorationConfigCase1ChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: AnalyticsExplorationConfigCase1ChartSettingsBigNumberStyle | undefined;
+}
 export type AnalyticsExplorationConfigCase1DatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -18835,7 +19140,7 @@ export interface AnalyticsExplorationConfigCase1 {
   dateRange: AnalyticsExplorationConfigCase1DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase1ShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: AnalyticsExplorationConfigCase1ChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase1Dataset;
 }
@@ -18949,8 +19254,18 @@ export type AnalyticsExplorationConfigCase2ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type AnalyticsExplorationConfigCase2ChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type AnalyticsExplorationConfigCase2ChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface AnalyticsExplorationConfigCase2ChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: AnalyticsExplorationConfigCase2ChartSettingsBigNumberStyle | undefined;
+}
 export type AnalyticsExplorationConfigCase2DatasetColumnTypesValue =
   | "string"
   | "number"
@@ -19022,7 +19337,7 @@ export interface AnalyticsExplorationConfigCase2 {
   dateRange: AnalyticsExplorationConfigCase2DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase2ShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: AnalyticsExplorationConfigCase2ChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase2Dataset;
 }
@@ -19136,8 +19451,18 @@ export type AnalyticsExplorationConfigCase3ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type AnalyticsExplorationConfigCase3ChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type AnalyticsExplorationConfigCase3ChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface AnalyticsExplorationConfigCase3ChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: AnalyticsExplorationConfigCase3ChartSettingsBigNumberStyle | undefined;
+}
 export type AnalyticsExplorationConfigCase3DatasetColumnTypesValue =
   | "string"
   | "number"
@@ -19210,7 +19535,7 @@ export interface AnalyticsExplorationConfigCase3 {
   dateRange: AnalyticsExplorationConfigCase3DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase3ShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: AnalyticsExplorationConfigCase3ChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase3Dataset;
 }
@@ -19324,8 +19649,18 @@ export type AnalyticsExplorationConfigCase4ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type AnalyticsExplorationConfigCase4ChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type AnalyticsExplorationConfigCase4ChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface AnalyticsExplorationConfigCase4ChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: AnalyticsExplorationConfigCase4ChartSettingsBigNumberStyle | undefined;
+}
 export type AnalyticsExplorationConfigCase4DatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -19394,7 +19729,7 @@ export interface AnalyticsExplorationConfigCase4 {
   dateRange: AnalyticsExplorationConfigCase4DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase4ShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: AnalyticsExplorationConfigCase4ChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase4Dataset;
 }
@@ -19508,8 +19843,18 @@ export type AnalyticsExplorationConfigCase5ShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type AnalyticsExplorationConfigCase5ChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type AnalyticsExplorationConfigCase5ChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface AnalyticsExplorationConfigCase5ChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: AnalyticsExplorationConfigCase5ChartSettingsBigNumberStyle | undefined;
+}
 export type AnalyticsExplorationConfigCase5DatasetStepColumnsList = Array<string>;
 export interface AnalyticsExplorationConfigCase5DatasetStepGroupsItem {
   column: string;
@@ -19579,7 +19924,7 @@ export interface AnalyticsExplorationConfigCase5 {
   dateRange: AnalyticsExplorationConfigCase5DateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: AnalyticsExplorationConfigCase5ShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: AnalyticsExplorationConfigCase5ChartSettings | undefined;
   type: string;
   dataset: AnalyticsExplorationConfigCase5Dataset;
 }
@@ -20229,6 +20574,8 @@ export interface ListArchetypesResponse {
 export interface ListAttributesRequest {
   /** Filter to attributes available in this project -- includes org-wide attributes (no project restriction) and attributes explicitly scoped to this project. */
   projectId?: string | undefined;
+  /** Whether to include archived attributes. Defaults to `false`. */
+  includeArchived?: boolean | undefined;
 }
 export type ListAttributesResponseAttributesList = Array<Attribute>;
 export interface ListAttributesResponse {
@@ -21577,8 +21924,21 @@ export type PostDataSourceExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostDataSourceExplorationRequestChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostDataSourceExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface PostDataSourceExplorationRequestChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostDataSourceExplorationRequestChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type PostDataSourceExplorationRequestDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -21655,7 +22015,7 @@ export interface PostDataSourceExplorationRequest {
   dateRange: PostDataSourceExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostDataSourceExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostDataSourceExplorationRequestChartSettings | undefined;
   type: string;
   dataset: PostDataSourceExplorationRequestDataset;
 }
@@ -21829,8 +22189,22 @@ export type PostDataSourceExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostDataSourceExplorationResponseExplorationConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostDataSourceExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface PostDataSourceExplorationResponseExplorationConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostDataSourceExplorationResponseExplorationConfigChartSettingsBigNumberStyle
+    | undefined;
+}
 export type PostDataSourceExplorationResponseExplorationConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -21906,7 +22280,7 @@ export interface PostDataSourceExplorationResponseExplorationConfig {
   dateRange: PostDataSourceExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostDataSourceExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostDataSourceExplorationResponseExplorationConfigChartSettings | undefined;
   type: string;
   dataset: PostDataSourceExplorationResponseExplorationConfigDataset;
 }
@@ -22473,8 +22847,21 @@ export type PostFactTableExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostFactTableExplorationRequestChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostFactTableExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface PostFactTableExplorationRequestChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostFactTableExplorationRequestChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type PostFactTableExplorationRequestDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -22536,7 +22923,7 @@ export interface PostFactTableExplorationRequest {
   dateRange: PostFactTableExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostFactTableExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostFactTableExplorationRequestChartSettings | undefined;
   type: string;
   dataset: PostFactTableExplorationRequestDataset;
 }
@@ -22710,8 +23097,22 @@ export type PostFactTableExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostFactTableExplorationResponseExplorationConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostFactTableExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface PostFactTableExplorationResponseExplorationConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostFactTableExplorationResponseExplorationConfigChartSettingsBigNumberStyle
+    | undefined;
+}
 export type PostFactTableExplorationResponseExplorationConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -22773,7 +23174,7 @@ export interface PostFactTableExplorationResponseExplorationConfig {
   dateRange: PostFactTableExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostFactTableExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostFactTableExplorationResponseExplorationConfigChartSettings | undefined;
   type: string;
   dataset: PostFactTableExplorationResponseExplorationConfigDataset;
 }
@@ -23938,8 +24339,21 @@ export type PostFunnelExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostFunnelExplorationRequestChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostFunnelExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface PostFunnelExplorationRequestChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostFunnelExplorationRequestChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type PostFunnelExplorationRequestDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -24010,7 +24424,7 @@ export interface PostFunnelExplorationRequest {
   dateRange: PostFunnelExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostFunnelExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostFunnelExplorationRequestChartSettings | undefined;
   type: string;
   dataset: PostFunnelExplorationRequestDataset;
 }
@@ -24184,8 +24598,22 @@ export type PostFunnelExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostFunnelExplorationResponseExplorationConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostFunnelExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface PostFunnelExplorationResponseExplorationConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostFunnelExplorationResponseExplorationConfigChartSettingsBigNumberStyle
+    | undefined;
+}
 export type PostFunnelExplorationResponseExplorationConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -24257,7 +24685,7 @@ export interface PostFunnelExplorationResponseExplorationConfig {
   dateRange: PostFunnelExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostFunnelExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostFunnelExplorationResponseExplorationConfigChartSettings | undefined;
   type: string;
   dataset: PostFunnelExplorationResponseExplorationConfigDataset;
 }
@@ -24395,8 +24823,21 @@ export type PostJourneyExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostJourneyExplorationRequestChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostJourneyExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface PostJourneyExplorationRequestChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostJourneyExplorationRequestChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type PostJourneyExplorationRequestDatasetStepColumnsList = Array<string>;
 export type PostJourneyExplorationRequestDatasetStepGroupsItem =
   AnalyticsExplorationConfigCase5DatasetStepGroupsItem;
@@ -24465,7 +24906,7 @@ export interface PostJourneyExplorationRequest {
   dateRange: PostJourneyExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostJourneyExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostJourneyExplorationRequestChartSettings | undefined;
   type: string;
   dataset: PostJourneyExplorationRequestDataset;
 }
@@ -24639,8 +25080,22 @@ export type PostJourneyExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostJourneyExplorationResponseExplorationConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostJourneyExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface PostJourneyExplorationResponseExplorationConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostJourneyExplorationResponseExplorationConfigChartSettingsBigNumberStyle
+    | undefined;
+}
 export type PostJourneyExplorationResponseExplorationConfigDatasetStepColumnsList = Array<string>;
 export type PostJourneyExplorationResponseExplorationConfigDatasetStepGroupsItem =
   AnalyticsExplorationConfigCase5DatasetStepGroupsItem;
@@ -24716,7 +25171,7 @@ export interface PostJourneyExplorationResponseExplorationConfig {
   dateRange: PostJourneyExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostJourneyExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostJourneyExplorationResponseExplorationConfigChartSettings | undefined;
   type: string;
   dataset: PostJourneyExplorationResponseExplorationConfigDataset;
 }
@@ -24992,8 +25447,21 @@ export type PostMetricExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostMetricExplorationRequestChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostMetricExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface PostMetricExplorationRequestChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostMetricExplorationRequestChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type PostMetricExplorationRequestDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -25059,7 +25527,7 @@ export interface PostMetricExplorationRequest {
   dateRange: PostMetricExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostMetricExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostMetricExplorationRequestChartSettings | undefined;
   type: string;
   dataset: PostMetricExplorationRequestDataset;
 }
@@ -25233,8 +25701,22 @@ export type PostMetricExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostMetricExplorationResponseExplorationConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostMetricExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface PostMetricExplorationResponseExplorationConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostMetricExplorationResponseExplorationConfigChartSettingsBigNumberStyle
+    | undefined;
+}
 export type PostMetricExplorationResponseExplorationConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -25301,7 +25783,7 @@ export interface PostMetricExplorationResponseExplorationConfig {
   dateRange: PostMetricExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostMetricExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostMetricExplorationResponseExplorationConfigChartSettings | undefined;
   type: string;
   dataset: PostMetricExplorationResponseExplorationConfigDataset;
 }
@@ -25433,7 +25915,18 @@ export type PostSqlExplorationRequestShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostSqlExplorationRequestChartSettings = DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostSqlExplorationRequestChartSettingsBigNumberStyle = "cards" | "tiles";
+export interface PostSqlExplorationRequestChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?: PostSqlExplorationRequestChartSettingsBigNumberStyle | (string & {}) | undefined;
+}
 export type PostSqlExplorationRequestDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -25504,7 +25997,7 @@ export interface PostSqlExplorationRequest {
   dateRange: PostSqlExplorationRequestDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostSqlExplorationRequestShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostSqlExplorationRequestChartSettings | undefined;
   type: string;
   dataset: PostSqlExplorationRequestDataset;
 }
@@ -25678,8 +26171,22 @@ export type PostSqlExplorationResponseExplorationConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type PostSqlExplorationResponseExplorationConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type PostSqlExplorationResponseExplorationConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface PostSqlExplorationResponseExplorationConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | PostSqlExplorationResponseExplorationConfigChartSettingsBigNumberStyle
+    | undefined;
+}
 export type PostSqlExplorationResponseExplorationConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -25754,7 +26261,7 @@ export interface PostSqlExplorationResponseExplorationConfig {
   dateRange: PostSqlExplorationResponseExplorationConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: PostSqlExplorationResponseExplorationConfigShowAs | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: PostSqlExplorationResponseExplorationConfigChartSettings | undefined;
   type: string;
   dataset: PostSqlExplorationResponseExplorationConfigDataset;
 }
@@ -27436,15 +27943,34 @@ export interface PutSavedGroupRevisionMetadataRequest {
 export interface PutSavedGroupRevisionMetadataResponse {
   revision: SavedGroupRevision;
 }
-export interface PutSavedGroupRevisionUploadVersionRequest {
-  savedGroupId: string;
-  version: string;
+export interface PutSavedGroupRevisionUploadVersionRequestBodyCase0 {
   /** Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts. */
   revisionTitle?: string | undefined;
   /** Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts. */
   revisionComment?: string | undefined;
-  /** The version of the upload the group uses */
+  /** The version of the upload the group uses in environments without an override */
   currentUploadVersion: number;
+}
+export interface PutSavedGroupRevisionUploadVersionRequestBodyCase1Override {
+  uploadVersion: number | null;
+}
+export interface PutSavedGroupRevisionUploadVersionRequestBodyCase1 {
+  /** Short draft title (e.g. `Enable for beta testers`). Only used when `version` is "new"; ignored for existing drafts. */
+  revisionTitle?: string | undefined;
+  /** Markdown. What changed and why, for reviewers. Only used when `version` is "new"; ignored for existing drafts. */
+  revisionComment?: string | undefined;
+  /** The environment ID */
+  environment: string;
+  /** The upload this environment uses (`uploadVersion: null` for no IDs), or null to use the group's default upload again */
+  override: PutSavedGroupRevisionUploadVersionRequestBodyCase1Override | null;
+}
+export type PutSavedGroupRevisionUploadVersionRequestBody =
+  | PutSavedGroupRevisionUploadVersionRequestBodyCase0
+  | PutSavedGroupRevisionUploadVersionRequestBodyCase1;
+export interface PutSavedGroupRevisionUploadVersionRequest {
+  savedGroupId: string;
+  version: string;
+  body: PutSavedGroupRevisionUploadVersionRequestBody;
 }
 export interface PutSavedGroupRevisionUploadVersionResponse {
   revision: SavedGroupRevision;
@@ -29530,8 +30056,23 @@ export type UpdateDashboardRequestBlocksItemCase1Case12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase1Case12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -29603,7 +30144,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case12Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case12ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case12ConfigDataset;
 }
@@ -29786,8 +30327,23 @@ export type UpdateDashboardRequestBlocksItemCase1Case13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase1Case13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -29853,7 +30409,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case13Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case13ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case13ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case13ConfigDataset;
 }
@@ -30036,8 +30592,23 @@ export type UpdateDashboardRequestBlocksItemCase1Case14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase1Case14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -30118,7 +30689,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case14Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case14ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case14ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case14ConfigDataset;
 }
@@ -30301,8 +30872,23 @@ export type UpdateDashboardRequestBlocksItemCase1Case15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase1Case15ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -30383,7 +30969,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case15Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case15ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case15ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case15ConfigDataset;
 }
@@ -30567,8 +31153,23 @@ export type UpdateDashboardRequestBlocksItemCase1Case16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase1Case16ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -30653,7 +31254,7 @@ export interface UpdateDashboardRequestBlocksItemCase1Case16Config {
   dateRange: UpdateDashboardRequestBlocksItemCase1Case16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase1Case16ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase1Case16ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase1Case16ConfigDataset;
 }
@@ -31429,8 +32030,23 @@ export type UpdateDashboardRequestBlocksItemCase2Case12ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase2Case12ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -31502,7 +32118,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case12Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case12ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case12ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case12ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case12ConfigDataset;
 }
@@ -31682,8 +32298,23 @@ export type UpdateDashboardRequestBlocksItemCase2Case13ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase2Case13ConfigDatasetValuesItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -31749,7 +32380,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case13Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case13ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case13ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case13ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case13ConfigDataset;
 }
@@ -31929,8 +32560,23 @@ export type UpdateDashboardRequestBlocksItemCase2Case14ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase2Case14ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -32011,7 +32657,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case14Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case14ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case14ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case14ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case14ConfigDataset;
 }
@@ -32191,8 +32837,23 @@ export type UpdateDashboardRequestBlocksItemCase2Case15ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase2Case15ConfigDatasetStepsItemRowFiltersItemOperator =
   | "="
   | "!="
@@ -32273,7 +32934,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case15Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case15ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case15ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case15ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case15ConfigDataset;
 }
@@ -32454,8 +33115,23 @@ export type UpdateDashboardRequestBlocksItemCase2Case16ConfigShowAs =
   | "per_unit"
   | "percent_of_population"
   | "per_population_member";
-export type UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettings =
-  DashboardBlockInputCase12ConfigChartSettings;
+/** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+export type UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettingsBigNumberStyle =
+  | "cards"
+  | "tiles";
+export interface UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettings {
+  categoryAxisLabel?: string | undefined;
+  valueAxisLabel?: string | undefined;
+  /** Line charts only: whether the y-axis starts at 0. Defaults to true. */
+  anchorYAxisToZero?: boolean | undefined;
+  /** Charts with axes and more than one value only: draw one chart per value, each with its own y-axis. */
+  separateValueCharts?: boolean | undefined;
+  /** Big Numbers only: `cards` (default) shows separate cards; `tiles` shows joined tiles, up to 4 per row, each with its change from the comparison period. */
+  bigNumberStyle?:
+    | UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettingsBigNumberStyle
+    | (string & {})
+    | undefined;
+}
 export type UpdateDashboardRequestBlocksItemCase2Case16ConfigDatasetColumnTypesValue =
   | "string"
   | "number"
@@ -32540,7 +33216,7 @@ export interface UpdateDashboardRequestBlocksItemCase2Case16Config {
   dateRange: UpdateDashboardRequestBlocksItemCase2Case16ConfigDateRange;
   /** Deprecated: use `showAs` on each metric value. */
   showAs?: UpdateDashboardRequestBlocksItemCase2Case16ConfigShowAs | (string & {}) | undefined;
-  chartSettings?: DashboardBlockInputCase12ConfigChartSettings | undefined;
+  chartSettings?: UpdateDashboardRequestBlocksItemCase2Case16ConfigChartSettings | undefined;
   type: string;
   dataset: UpdateDashboardRequestBlocksItemCase2Case16ConfigDataset;
 }
@@ -34889,6 +35565,12 @@ export interface UpdateRampScheduleTemplateResponse {
 /** When type = 'list', this is the list of values for the attribute key */
 export type UpdateSavedGroupRequestValuesList = Array<string>;
 export type UpdateSavedGroupRequestProjectsList = Array<string>;
+export type UpdateSavedGroupRequestEnvironmentOverridesValue =
+  PutSavedGroupRevisionUploadVersionRequestBodyCase1Override;
+/** When type = 'remote', changes the upload some environments use. Each key is an environment ID: `{ uploadVersion: 13 }` uses that upload there, `{ uploadVersion: null }` loads no IDs there, and `null` goes back to the default upload. Environments not listed keep their current upload. */
+export type UpdateSavedGroupRequestEnvironmentOverridesMap = {
+  [key: string]: PutSavedGroupRevisionUploadVersionRequestBodyCase1Override | null | undefined;
+};
 export interface UpdateSavedGroupRequest {
   /** The id of the requested resource */
   id: string;
@@ -34905,6 +35587,8 @@ export interface UpdateSavedGroupRequest {
   projects?: UpdateSavedGroupRequestProjectsList | undefined;
   /** When type = 'remote', the upload whose IDs the group uses. Must be a valid upload of this group. */
   currentUploadVersion?: number | undefined;
+  /** When type = 'remote', changes the upload some environments use. Each key is an environment ID: `{ uploadVersion: 13 }` uses that upload there, `{ uploadVersion: null }` loads no IDs there, and `null` goes back to the default upload. Environments not listed keep their current upload. */
+  environmentOverrides?: UpdateSavedGroupRequestEnvironmentOverridesMap | undefined;
   /** Set to true to update the live Saved Group without approval. The caller must have Bypass draft approvals access in every current and destination Project. This field has no effect when approval is not required. */
   bypassApproval?: boolean | undefined;
 }
@@ -38908,7 +39592,7 @@ export const getExperimentResults: API.OperationMethod<
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5632, __c176, 0) as any as S.Schema<GetExperimentResultsRequest>,
-  output: __S(5635, __c176, 3) as any as S.Schema<GetExperimentResultsResponse>,
+  output: __S(5636, __c176, 4) as any as S.Schema<GetExperimentResultsResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
   protocol: GrowthBookProtocol,
@@ -42708,7 +43392,7 @@ export const putSavedGroupRevisionMetadata: API.OperationMethod<
 }));
 
 export type PutSavedGroupRevisionUploadVersionError = GrowthBookOpError;
-/** Set the upload a remote saved group draft revision uses Stages which upload the group uses. Only valid for `remote` saved groups, and the upload must be valid. Pass `version: "new"` to auto-create a draft. */
+/** Set the upload a remote saved group draft revision uses Stages which upload the group uses by default (`currentUploadVersion`), or in one environment (`environment` and `override`). Only valid for `remote` saved groups, and the upload must be valid. Pass `version: "new"` to auto-create a draft. */
 export const putSavedGroupRevisionUploadVersion: API.OperationMethod<
   PutSavedGroupRevisionUploadVersionRequest,
   PutSavedGroupRevisionUploadVersionResponse,
@@ -44119,7 +44803,7 @@ export const updateSavedGroup: API.OperationMethod<
   UpdateSavedGroupError,
   GrowthBookOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17376, __c543, 0) as any as S.Schema<UpdateSavedGroupRequest>,
+  input: __S(17378, __c543, 2) as any as S.Schema<UpdateSavedGroupRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<UpdateSavedGroupResponse>,
   errors: [],
   serviceErrors: GrowthBookServiceErrors,
@@ -44736,7 +45420,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          savedGroup: __S(737, __c23, 1),
+          savedGroup: __S(739, __c23, 3),
           bypassedGates: S.optional(__S(21409, __c669, 1)),
         }),
       ).annotate({ identifier: "ArchiveSavedGroupResponse" });
@@ -44755,6 +45439,15 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          uploadVersion: S.NullOr(S.Number),
+          upload: S.optional(S.NullOr(__S(736, __c23, 0))),
+        }),
+      ).annotate({ identifier: "SavedGroupEnvironmentOverridesValue" });
+    case 2:
+      return S.Record(S.String, __S(737, __c23, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           type: S.String,
           dateCreated: S.String,
@@ -44771,6 +45464,7 @@ function __c23(j: number): any {
           useEmptyListGroup: S.optional(S.Boolean),
           currentUploadVersion: S.optional(S.Number),
           currentUpload: S.optional(S.NullOr(__S(736, __c23, 0))),
+          environmentOverrides: S.optional(__S(738, __c23, 2)),
         }),
       ).annotate({ identifier: "SavedGroup" });
   }
@@ -47767,8 +48461,15 @@ function __c176(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          status: S.optional(S.String),
+          items: __S(5634, __c176, 2),
+        }),
+      ).annotate({ identifier: "Advisories" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           experiment: __S(18500, __c578, 4),
-          advisories: S.optional(__S(5634, __c176, 2)),
+          advisories: S.optional(__S(5635, __c176, 3)),
           result: __S(20951, __c654, 23),
         }),
       ).annotate({ identifier: "GetExperimentResultsResponse" });
@@ -49903,6 +50604,7 @@ function __c270(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.optional(S.String.pipe(T.Query())),
+          includeArchived: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/attributes", code: 200 })),
       ).annotate({ identifier: "ListAttributesRequest" });
     case 1:
@@ -51376,7 +52078,7 @@ function __c334(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/saved-groups", code: 200 })),
       ).annotate({ identifier: "ListSavedGroupsRequest" });
     case 1:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(739, __c23, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51402,7 +52104,7 @@ function __c335(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/saved-groups/{id}/uploads", code: 200 })),
       ).annotate({ identifier: "ListSavedGroupUploadsRequest" });
     case 1:
-      return S.Array(__S(21826, __c682, 2));
+      return S.Array(__S(21827, __c682, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -51851,6 +52553,7 @@ function __c355(j: number): any {
           valueAxisLabel: S.optional(S.String),
           anchorYAxisToZero: S.optional(S.Boolean),
           separateValueCharts: S.optional(S.Boolean),
+          bigNumberStyle: S.optional(S.String),
         }),
       ).annotate({ identifier: "DashboardBlockInputCase12ConfigChartSettings" });
   }
@@ -54012,9 +54715,7 @@ function __c430(j: number): any {
         S.Struct({
           savedGroupId: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          revisionTitle: S.optional(S.String),
-          revisionComment: S.optional(S.String),
-          currentUploadVersion: S.Number,
+          body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -56620,6 +57321,14 @@ function __c543(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          uploadVersion: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "PutSavedGroupRevisionUploadVersionRequestBodyCase1Override" });
+    case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(17376, __c543, 0)));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.String),
@@ -56628,6 +57337,7 @@ function __c543(j: number): any {
           owner: S.optional(S.String),
           projects: S.optional(__S(0, __c0, 0)),
           currentUploadVersion: S.optional(S.Number),
+          environmentOverrides: S.optional(__S(17377, __c543, 1)),
           bypassApproval: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/saved-groups/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateSavedGroupRequest" });
@@ -58200,6 +58910,10 @@ function __c605(j: number): any {
           skipAsDefaultHoldout: S.Boolean,
           holdoutSize: S.Number,
           hashAttribute: S.String,
+          seed: S.String,
+          hashVersion: S.Number,
+          coverage: S.Number,
+          trafficSplit: __S(15169, __c474, 1),
           targetingCondition: S.String,
           savedGroupTargeting: S.optional(__S(14049, __c439, 1)),
           datasourceId: S.String,
@@ -59658,7 +60372,7 @@ function __c659(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          savedGroup: __S(737, __c23, 1),
+          savedGroup: __S(739, __c23, 3),
         }),
       ).annotate({ identifier: "CreateSavedGroupResponse" });
   }
@@ -59729,8 +60443,8 @@ function __c661(j: number): any {
           resolution: S.optional(__S(5986, __c187, 2)),
           dateCreated: S.String,
           dateUpdated: S.String,
-          baseSavedGroup: __S(737, __c23, 1),
-          proposedSavedGroup: __S(737, __c23, 1),
+          baseSavedGroup: __S(739, __c23, 3),
+          proposedSavedGroup: __S(739, __c23, 3),
           proposedChanges: __S(21155, __c661, 3),
         }),
       ).annotate({ identifier: "SavedGroupRevision" });
@@ -60110,7 +60824,7 @@ function __c681(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          upload: __S(21826, __c682, 2),
+          upload: __S(21827, __c682, 3),
         }),
       ).annotate({ identifier: "CreateSavedGroupUploadResponse" });
   }
@@ -60121,6 +60835,7 @@ function __c682(j: number): any {
       return S.suspend(() =>
         S.Struct({
           storeId: S.String,
+          environment: S.optional(S.String),
           status: S.Unknown,
           dateUpdated: S.String,
         }),
@@ -60128,6 +60843,13 @@ function __c682(j: number): any {
     case 1:
       return S.Array(__S(21824, __c682, 0));
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          warehouseImportId: S.String,
+        }),
+      ).annotate({ identifier: "SavedGroupUploadSource" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           savedGroupId: S.String,
@@ -60139,6 +60861,7 @@ function __c682(j: number): any {
           createdBy: S.String,
           status: S.Unknown,
           loads: __S(21825, __c682, 1),
+          source: S.NullOr(__S(21826, __c682, 2)),
         }),
       ).annotate({ identifier: "SavedGroupUpload" });
   }
@@ -60151,6 +60874,7 @@ function __c683(j: number): any {
           id: S.String.pipe(T.Label()),
           version: S.Number.pipe(T.Label()),
           storeId: S.String,
+          environment: S.optional(S.String),
           status: S.Unknown,
         }).pipe(
           T.Http({

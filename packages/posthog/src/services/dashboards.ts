@@ -211,6 +211,8 @@ export interface DashboardCustomization {
 }
 export type DashboardOutputTilesItemMap = { [key: string]: unknown | undefined };
 export type DashboardOutputTilesList = Array<DashboardOutputTilesItemMap>;
+/** IDs of insights this delete or restore left unchanged because you can't edit them. Empty otherwise. */
+export type DashboardOutputSkippedInsightsList = Array<number>;
 /** Serializer mixin that handles tags for objects. */
 export interface DashboardOutput {
   id?: number | undefined;
@@ -248,6 +250,8 @@ export interface DashboardOutput {
   /** Dashboard display settings. */
   customization?: DashboardCustomization | undefined;
   tiles?: DashboardOutputTilesList | null | undefined;
+  /** IDs of insights this delete or restore left unchanged because you can't edit them. Empty otherwise. */
+  skipped_insights: DashboardOutputSkippedInsightsList;
 }
 export type CreateDashboardsReorderTileRequestFormat = "json" | "txt";
 /** Array of tile IDs in the desired display order (top to bottom, left to right). */
@@ -1270,8 +1274,12 @@ export interface HogQLQueryModifiers {
     | null
     | undefined;
   formatCsvAllowDoubleQuotes?: boolean | null | undefined;
+  /** On a query that filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), set `ignore_data_skipping_indices` to the minmax indexes of the materialized event columns that the query never reads. ClickHouse otherwise builds a condition from the whole filter for each of them. The rows returned do not change. */
+  ignoreUnreadColumnSkipIndexes?: boolean | null | undefined;
   inCohortVia?: InCohortVia | null | undefined;
   inlineCohortCalculation?: InlineCohortCalculation | null | undefined;
+  /** Print the other filters of an events read as an explicit `PREWHERE` when its WHERE filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), so ClickHouse evaluates the classification after them and does not prepare it again for every part it reads. The rows returned do not change. A read that keeps only bots reads the columns it selects for every row the other filters keep. */
+  keepBotClassificationOutOfPrewhere?: boolean | null | undefined;
   materializationMode?: MaterializationMode | null | undefined;
   /** Reuse eligible bounded event aggregates within one query execution. When unset, the server may enable it via the cloud feature flag. */
   materializeRepeatedCTEs?: boolean | null | undefined;
@@ -8514,6 +8522,8 @@ export interface ChartSettings {
   scatter?: ScatterChartSettings | null | undefined;
   seriesBreakdownColumn?: string | null | undefined;
   showAnnotations?: boolean | null | undefined;
+  /** Dashes each line and area series into its last point, for a last row whose period is still in progress. */
+  showLastPointAsIncomplete?: boolean | null | undefined;
   showLegend?: boolean | null | undefined;
   showMovingAverage?: boolean | null | undefined;
   showNullsAsZero?: boolean | null | undefined;
@@ -8708,6 +8718,7 @@ export interface BIPaneSettings {
   /** Calculate reference lines from each pane or from all returned worksheet marks. */
   referenceLines?: ReferenceLines | null | undefined;
 }
+export type PivotInitialState = "expanded" | "collapsed";
 export type BIConditionGroupFiltersList = Array<string>;
 export type BIConditionGroupGroupsList = Array<BIConditionGroup>;
 export type Operator1 = "AND" | "OR";
@@ -8816,6 +8827,8 @@ export interface BIConfig {
   missingDates?: MissingDates | null | undefined;
   /** Split the returned groups into charts using these ordered dimension IDs. */
   panes?: BIPaneSettings | null | undefined;
+  /** Initial state of row and column groups, including on dashboard tiles. Unset means expanded. */
+  pivotInitialState?: PivotInitialState | null | undefined;
   /** Executable catalog query snapshot. Dates and grouping belong to the definition, not the shelves. */
   querySnapshot?: HogQLQuery | null | undefined;
   resultFilterGroup?: BIConditionGroup | null | undefined;
@@ -9484,11 +9497,15 @@ export interface DashboardBulkDeleteSkipped {
 }
 /** Dashboards that were not deleted. */
 export type DashboardBulkDeleteResponseSkippedList = Array<DashboardBulkDeleteSkipped>;
+/** IDs of insights kept despite `delete_insights` because you can't edit them. */
+export type DashboardBulkDeleteResponseSkippedInsightsList = Array<number>;
 export interface DashboardBulkDeleteResponse {
   /** IDs of dashboards that were soft-deleted. */
   deleted: DashboardBulkDeleteResponseDeletedList;
   /** Dashboards that were not deleted. */
   skipped: DashboardBulkDeleteResponseSkippedList;
+  /** IDs of insights kept despite `delete_insights` because you can't edit them. */
+  skipped_insights: DashboardBulkDeleteResponseSkippedInsightsList;
 }
 export type DashboardsCopyGroupCreateRequestFormat = "json" | "txt";
 export interface DashboardsCopyGroupCreateRequest {
@@ -10255,6 +10272,8 @@ export interface DashboardPatchTileLayoutsOpenApi {
   /** Layout for the small (mobile) breakpoint, on a 1-column grid. The dashboard derives this layout from the sm order and heights, so a stored xs box does not change what renders. */
   xs?: DashboardPatchTileLayoutBoxOpenApi | undefined;
 }
+/** * `black` - Black * `blue` - Blue * `green` - Green * `purple` - Purple */
+export type DashboardTileColorEnum = "black" | "blue" | "green" | "purple";
 export interface DashboardPatchWidgetOpenApi {
   /** Existing widget row ID when updating a widget tile via dashboard PATCH. */
   id?: string | undefined;
@@ -10278,6 +10297,8 @@ export interface DashboardPatchTileOpenApi {
   group_key?: string | null | undefined;
   /** Badge on the tile. winner shows a crown in the top left corner, for example to mark the best tile in a group. cheeky-hog shows a hedgehog when a person hovers over the tile. Null removes the badge. More than one tile in a group can have the winner badge. * `winner` - Winner * `cheeky-hog` - Cheeky hog */
   badge?: DashboardTileBadgeEnum | (string & {}) | null | undefined;
+  /** Accent color of an insight tile, shown as a strip before its title. Other tile types do not show it. Null removes the color. A tile read back with white has no color. * `black` - Black * `blue` - Blue * `green` - Green * `purple` - Purple */
+  color?: DashboardTileColorEnum | (string & {}) | null | undefined;
   /** Nested widget row updates. */
   widget?: DashboardPatchWidgetOpenApi | undefined;
 }
@@ -10362,7 +10383,7 @@ export const createDashboard: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<CreateDashboardRequest>,
-  output: __S(406, __c25, 6) as any as S.Schema<DashboardOutput>,
+  output: __S(422, __c26, 6) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10378,8 +10399,8 @@ export const createDashboardsReorderTile: API.OperationMethod<
   CreateDashboardsReorderTileError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<CreateDashboardsReorderTileRequest>,
-  output: __S(406, __c25, 6) as any as S.Schema<DashboardOutput>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreateDashboardsReorderTileRequest>,
+  output: __S(422, __c26, 6) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10473,7 +10494,7 @@ export const dashboardsCopyGroupCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c42, 0) as any as S.Schema<DashboardsCopyGroupCreateRequest>,
-  output: __S(406, __c25, 6) as any as S.Schema<DashboardOutput>,
+  output: __S(422, __c26, 6) as any as S.Schema<DashboardOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10491,7 +10512,7 @@ export const dashboardsCopyTileCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DashboardsCopyTileCreateRequest>,
-  output: __S(406, __c25, 6) as any as S.Schema<DashboardOutput>,
+  output: __S(422, __c26, 6) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10544,7 +10565,7 @@ export const dashboardsMoveTileCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(65, __c4, 1) as any as S.Schema<DashboardsMoveTileCreateRequest>,
-  output: __S(406, __c25, 6) as any as S.Schema<DashboardOutput>,
+  output: __S(422, __c26, 6) as any as S.Schema<DashboardOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10654,7 +10675,7 @@ export const getDashboard: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<GetDashboardRequest>,
-  output: __S(406, __c25, 6) as any as S.Schema<DashboardOutput>,
+  output: __S(422, __c26, 6) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10830,7 +10851,7 @@ export const updateDashboard: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<UpdateDashboardRequest>,
-  output: __S(406, __c25, 6) as any as S.Schema<DashboardOutput>,
+  output: __S(422, __c26, 6) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10846,8 +10867,8 @@ export const updateDashboardsPartial: API.OperationMethod<
   UpdateDashboardsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(422, __c26, 6) as any as S.Schema<UpdateDashboardsPartialRequest>,
-  output: __S(406, __c25, 6) as any as S.Schema<DashboardOutput>,
+  input: __S(438, __c27, 6) as any as S.Schema<UpdateDashboardsPartialRequest>,
+  output: __S(422, __c26, 6) as any as S.Schema<DashboardOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -10864,7 +10885,7 @@ export const updateDashboardWidgetsBatch: API.OperationMethod<
   UpdateDashboardWidgetsBatchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(434, __c27, 2) as any as S.Schema<UpdateDashboardWidgetsBatchRequest>,
+  input: __S(450, __c28, 2) as any as S.Schema<UpdateDashboardWidgetsBatchRequest>,
   output: __S(609, __c38, 1) as any as S.Schema<UpdateDashboardWidgetsBatchResponseOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -11110,10 +11131,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           last_edited_at: S.NullOr(S.String),
-          last_edited_by: S.NullOr(__S(353, __c22, 1)),
+          last_edited_by: S.NullOr(__S(369, __c23, 1)),
           last_edited_client: S.NullOr(S.String),
           last_viewed_by_others_at: S.NullOr(S.String),
-          last_viewed_by_others_user: S.NullOr(__S(353, __c22, 1)),
+          last_viewed_by_others_user: S.NullOr(__S(369, __c23, 1)),
           recent_viewer_count: S.Number,
         }),
       ).annotate({ identifier: "DashboardActivitySummary" });
@@ -11146,8 +11167,8 @@ function __c12(j: number): any {
           id: S.Number,
           result: S.Unknown,
           hasMore: S.NullOr(S.Boolean),
-          columns: S.NullOr(__S(384, __c24, 0)),
-          types: S.NullOr(__S(368, __c23, 0)),
+          columns: S.NullOr(__S(400, __c25, 0)),
+          types: S.NullOr(__S(384, __c24, 0)),
           timezone: S.NullOr(S.String),
           last_refresh: S.NullOr(S.String),
           cache_target_age: S.NullOr(S.String),
@@ -11156,7 +11177,7 @@ function __c12(j: number): any {
           query_status: S.Unknown,
           resolved_date_range: S.NullOr(__S(560, __c35, 0)),
           resolved_compare_date_range: S.NullOr(__S(560, __c35, 0)),
-          action_names: S.NullOr(__S(385, __c24, 1)),
+          action_names: S.NullOr(__S(401, __c25, 1)),
           warnings: S.NullOr(__S(544, __c34, 0)),
           query_scan: S.Unknown,
           query: S.optional(S.NullOr(S.Unknown)),
@@ -11187,7 +11208,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          labels: __S(385, __c24, 1),
+          labels: __S(401, __c25, 1),
           meta: __S(195, __c12, 3),
           fields: __S(197, __c12, 5),
         }),
@@ -11403,7 +11424,7 @@ function __c18(j: number): any {
           description: S.optional(S.String),
           pinned: S.optional(S.Boolean),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(353, __c22, 1))),
+          created_by: S.optional(S.NullOr(__S(369, __c23, 1))),
           last_accessed_at: S.optional(S.NullOr(S.String)),
           last_viewed_at: S.optional(S.NullOr(S.String)),
           folder: S.optional(S.NullOr(S.String)),
@@ -11412,7 +11433,7 @@ function __c18(j: number): any {
           is_shared: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           creation_mode: S.optional(S.String),
-          tags: S.optional(__S(368, __c23, 0)),
+          tags: S.optional(__S(384, __c24, 0)),
           user_access_level: S.optional(S.NullOr(S.String)),
           last_refresh: S.optional(S.NullOr(S.String)),
           team_id: S.optional(S.Number),
@@ -11468,16 +11489,16 @@ function __c20(j: number): any {
           description: S.optional(S.String),
           pinned: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
-          breakdown_colors: S.optional(S.NullOr(__S(401, __c25, 1))),
+          breakdown_colors: S.optional(S.NullOr(__S(417, __c26, 1))),
           data_color_theme_id: S.optional(S.NullOr(S.Number)),
-          tags: S.optional(__S(368, __c23, 0)),
+          tags: S.optional(__S(384, __c24, 0)),
           last_refresh: S.optional(S.NullOr(S.String)),
-          quick_filter_ids: S.optional(S.NullOr(__S(384, __c24, 0))),
+          quick_filter_ids: S.optional(S.NullOr(__S(400, __c25, 0))),
           grid_spacing: S.optional(S.String),
           layout_compaction: S.optional(S.String),
           group_display: S.optional(S.String),
-          groups: S.optional(S.NullOr(__S(403, __c25, 3))),
-          group_titles: S.optional(S.NullOr(__S(385, __c24, 1))),
+          groups: S.optional(S.NullOr(__S(419, __c26, 3))),
+          group_titles: S.optional(S.NullOr(__S(401, __c25, 1))),
           use_template: S.optional(S.String),
           use_dashboard: S.optional(S.NullOr(S.Number)),
           delete_insights: S.optional(S.Boolean),
@@ -11500,16 +11521,16 @@ function __c21(j: number): any {
           description: S.optional(S.String),
           pinned: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
-          breakdown_colors: S.optional(S.NullOr(__S(401, __c25, 1))),
+          breakdown_colors: S.optional(S.NullOr(__S(417, __c26, 1))),
           data_color_theme_id: S.optional(S.NullOr(S.Number)),
-          tags: S.optional(__S(368, __c23, 0)),
+          tags: S.optional(__S(384, __c24, 0)),
           last_refresh: S.optional(S.NullOr(S.String)),
-          quick_filter_ids: S.optional(S.NullOr(__S(384, __c24, 0))),
+          quick_filter_ids: S.optional(S.NullOr(__S(400, __c25, 0))),
           grid_spacing: S.optional(S.String),
           layout_compaction: S.optional(S.String),
           group_display: S.optional(S.String),
-          groups: S.optional(S.NullOr(__S(403, __c25, 3))),
-          group_titles: S.optional(S.NullOr(__S(385, __c24, 1))),
+          groups: S.optional(S.NullOr(__S(419, __c26, 3))),
+          group_titles: S.optional(S.NullOr(__S(401, __c25, 1))),
           use_template: S.optional(S.String),
           use_dashboard: S.optional(S.NullOr(S.Number)),
           delete_insights: S.optional(S.Boolean),
@@ -11521,6 +11542,12 @@ function __c21(j: number): any {
   }
 }
 function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -11535,19 +11562,19 @@ function __c22(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(352, __c22, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(368, __c23, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -11555,7 +11582,7 @@ function __c24(j: number): any {
       return S.Record(S.String, S.String);
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11568,7 +11595,7 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "BreakdownColorConfig" });
     case 1:
-      return S.Array(__S(400, __c25, 0));
+      return S.Array(__S(416, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11578,19 +11605,19 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "DashboardTileGroup" });
     case 3:
-      return S.Record(S.String, __S(402, __c25, 2));
+      return S.Record(S.String, __S(418, __c26, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           tile_spacing: S.optional(S.String),
           layout_compaction: S.optional(S.String),
           group_display: S.optional(S.String),
-          groups: S.optional(__S(403, __c25, 3)),
-          group_titles: S.optional(__S(385, __c24, 1)),
+          groups: S.optional(__S(419, __c26, 3)),
+          group_titles: S.optional(__S(401, __c25, 1)),
         }),
       ).annotate({ identifier: "DashboardCustomization" });
     case 5:
-      return S.Array(__S(352, __c22, 0));
+      return S.Array(__S(368, __c23, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -11599,7 +11626,7 @@ function __c25(j: number): any {
           description: S.optional(S.String),
           pinned: S.optional(S.Boolean),
           created_at: S.optional(S.String),
-          created_by: S.optional(S.NullOr(__S(353, __c22, 1))),
+          created_by: S.optional(S.NullOr(__S(369, __c23, 1))),
           last_accessed_at: S.NullOr(S.String),
           last_viewed_at: S.optional(S.NullOr(S.String)),
           folder: S.optional(S.NullOr(S.String)),
@@ -11608,24 +11635,25 @@ function __c25(j: number): any {
           is_shared: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           creation_mode: S.optional(S.String),
-          filters: S.optional(__S(352, __c22, 0)),
-          variables: S.optional(S.NullOr(__S(352, __c22, 0))),
-          breakdown_colors: S.optional(S.NullOr(__S(401, __c25, 1))),
+          filters: S.optional(__S(368, __c23, 0)),
+          variables: S.optional(S.NullOr(__S(368, __c23, 0))),
+          breakdown_colors: S.optional(S.NullOr(__S(417, __c26, 1))),
           data_color_theme_id: S.optional(S.NullOr(S.Number)),
-          tags: S.optional(__S(368, __c23, 0)),
+          tags: S.optional(__S(384, __c24, 0)),
           user_access_level: S.optional(S.NullOr(S.String)),
           last_refresh: S.optional(S.NullOr(S.String)),
-          persisted_filters: S.optional(S.NullOr(__S(352, __c22, 0))),
-          persisted_variables: S.optional(S.NullOr(__S(352, __c22, 0))),
+          persisted_filters: S.optional(S.NullOr(__S(368, __c23, 0))),
+          persisted_variables: S.optional(S.NullOr(__S(368, __c23, 0))),
           team_id: S.optional(S.Number),
-          quick_filter_ids: S.optional(S.NullOr(__S(384, __c24, 0))),
-          customization: S.optional(__S(404, __c25, 4)),
-          tiles: S.optional(S.NullOr(__S(405, __c25, 5))),
+          quick_filter_ids: S.optional(S.NullOr(__S(400, __c25, 0))),
+          customization: S.optional(__S(420, __c26, 4)),
+          tiles: S.optional(S.NullOr(__S(421, __c26, 5))),
+          skipped_insights: __S(352, __c22, 0),
         }),
       ).annotate({ identifier: "DashboardOutput" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11651,8 +11679,8 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sm: __S(417, __c26, 1),
-          xs: S.optional(__S(417, __c26, 1)),
+          sm: __S(433, __c27, 1),
+          xs: S.optional(__S(433, __c27, 1)),
         }),
       ).annotate({ identifier: "DashboardPatchTileLayoutsOpenApi" });
     case 3:
@@ -11669,15 +11697,16 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          layouts: S.optional(__S(418, __c26, 2)),
+          layouts: S.optional(__S(434, __c27, 2)),
           show_description: S.optional(S.Boolean),
           group_key: S.optional(S.NullOr(S.String)),
           badge: S.optional(S.NullOr(S.String)),
-          widget: S.optional(__S(419, __c26, 3)),
+          color: S.optional(S.NullOr(S.String)),
+          widget: S.optional(__S(435, __c27, 3)),
         }),
       ).annotate({ identifier: "DashboardPatchTileOpenApi" });
     case 5:
-      return S.Array(__S(420, __c26, 4));
+      return S.Array(__S(436, __c27, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -11688,17 +11717,17 @@ function __c26(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
           pinned: S.optional(S.Boolean),
-          filters: S.optional(__S(416, __c26, 0)),
-          breakdown_colors: S.optional(S.NullOr(__S(401, __c25, 1))),
+          filters: S.optional(__S(432, __c27, 0)),
+          breakdown_colors: S.optional(S.NullOr(__S(417, __c26, 1))),
           data_color_theme_id: S.optional(S.NullOr(S.Number)),
-          tags: S.optional(__S(384, __c24, 0)),
-          quick_filter_ids: S.optional(S.NullOr(__S(384, __c24, 0))),
+          tags: S.optional(__S(400, __c25, 0)),
+          quick_filter_ids: S.optional(S.NullOr(__S(400, __c25, 0))),
           grid_spacing: S.optional(S.String),
           layout_compaction: S.optional(S.String),
           group_display: S.optional(S.String),
-          groups: S.optional(S.NullOr(__S(403, __c25, 3))),
-          group_titles: S.optional(S.NullOr(__S(385, __c24, 1))),
-          tiles: S.optional(__S(421, __c26, 5)),
+          groups: S.optional(S.NullOr(__S(419, __c26, 3))),
+          group_titles: S.optional(S.NullOr(__S(401, __c25, 1))),
+          tiles: S.optional(__S(437, __c27, 5)),
           use_template: S.optional(S.String),
           use_dashboard: S.optional(S.NullOr(S.Number)),
           delete_insights: S.optional(S.Boolean),
@@ -11712,7 +11741,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateDashboardsPartialRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11721,18 +11750,18 @@ function __c27(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
           widget_type: S.optional(S.String),
-          config: S.optional(__S(352, __c22, 0)),
+          config: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "UpdateDashboardWidgetRequest" });
     case 1:
-      return S.Array(__S(432, __c27, 0));
+      return S.Array(__S(448, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
-          widgets: S.optional(__S(433, __c27, 1)),
+          widgets: S.optional(__S(449, __c28, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -11743,7 +11772,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateDashboardWidgetsBatchRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11751,7 +11780,7 @@ function __c28(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
           format: S.optional(S.String.pipe(T.Query())),
-          tile_order: S.optional(__S(464, __c29, 0)),
+          tile_order: S.optional(__S(352, __c22, 0)),
           layout: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -11761,12 +11790,6 @@ function __c28(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateDashboardsReorderTileRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
   }
 }
 function __c30(j: number): any {
@@ -11828,7 +11851,7 @@ function __c32(j: number): any {
           layouts: S.optional(__S(529, __c33, 1)),
           show_description: S.optional(S.Boolean),
           widget_type: S.String,
-          config: __S(352, __c22, 0),
+          config: __S(368, __c23, 0),
         }),
       ).annotate({ identifier: "AddDashboardWidgetRequest" });
     case 1:
@@ -11943,7 +11966,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           all: S.optional(S.NullOr(S.Boolean)),
-          values: __S(384, __c24, 0),
+          values: __S(400, __c25, 0),
         }),
       ).annotate({ identifier: "MetricsDashboardVariableSelection" });
     case 4:
@@ -11951,7 +11974,7 @@ function __c37(j: number): any {
         S.Struct({
           allValue: S.optional(S.NullOr(S.String)),
           current: S.optional(S.NullOr(__S(595, __c37, 3))),
-          customValues: S.optional(S.NullOr(__S(384, __c24, 0))),
+          customValues: S.optional(S.NullOr(__S(400, __c25, 0))),
           includeAll: S.optional(S.NullOr(S.Boolean)),
           label: S.optional(S.NullOr(S.String)),
           multi: S.optional(S.NullOr(S.Boolean)),
@@ -12014,35 +12037,35 @@ function __c37(j: number): any {
           query: S.optional(S.NullOr(S.Unknown)),
           order: S.optional(S.NullOr(S.Number)),
           deleted: S.optional(S.Boolean),
-          dashboards: S.optional(__S(464, __c29, 0)),
+          dashboards: S.optional(__S(352, __c22, 0)),
           dashboard_tiles: S.optional(__S(592, __c37, 0)),
           last_refresh: S.optional(S.NullOr(S.String)),
           cache_target_age: S.optional(S.NullOr(S.String)),
           next_allowed_client_refresh: S.optional(S.NullOr(S.String)),
           result: S.optional(S.Unknown),
           hasMore: S.optional(S.NullOr(S.Boolean)),
-          columns: S.optional(S.NullOr(__S(384, __c24, 0))),
+          columns: S.optional(S.NullOr(__S(400, __c25, 0))),
           created_at: S.optional(S.NullOr(S.String)),
-          created_by: S.optional(S.NullOr(__S(353, __c22, 1))),
+          created_by: S.optional(S.NullOr(__S(369, __c23, 1))),
           description: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.String),
-          tags: S.optional(__S(368, __c23, 0)),
+          tags: S.optional(__S(384, __c24, 0)),
           favorited: S.optional(S.Boolean),
           last_modified_at: S.optional(S.String),
-          last_modified_by: S.optional(S.NullOr(__S(353, __c22, 1))),
+          last_modified_by: S.optional(S.NullOr(__S(369, __c23, 1))),
           is_sample: S.optional(S.Boolean),
           user_access_level: S.optional(S.NullOr(S.String)),
           timezone: S.optional(S.NullOr(S.String)),
           is_cached: S.optional(S.Boolean),
           query_status: S.optional(S.Unknown),
           hogql: S.optional(S.NullOr(S.String)),
-          types: S.optional(S.NullOr(__S(368, __c23, 0))),
+          types: S.optional(S.NullOr(__S(384, __c24, 0))),
           resolved_date_range: S.optional(S.NullOr(__S(560, __c35, 0))),
           resolved_compare_date_range: S.NullOr(__S(560, __c35, 0)),
-          action_names: S.NullOr(__S(385, __c24, 1)),
+          action_names: S.NullOr(__S(401, __c25, 1)),
           query_scan: S.optional(S.Unknown),
           warnings: S.optional(S.NullOr(__S(544, __c34, 0))),
-          alerts: S.optional(__S(368, __c23, 0)),
+          alerts: S.optional(__S(384, __c24, 0)),
           filter_override_context: S.optional(S.NullOr(__S(602, __c37, 10))),
           last_viewed_at: S.optional(S.NullOr(S.String)),
           search_match_type: S.optional(S.NullOr(S.String)),
@@ -12052,8 +12075,8 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
-          created_by: __S(353, __c22, 1),
-          last_modified_by: __S(353, __c22, 1),
+          created_by: __S(369, __c23, 1),
+          last_modified_by: __S(369, __c23, 1),
           body: S.optional(S.NullOr(S.String)),
           agent_context: S.optional(S.NullOr(S.String)),
           dashboard_tiles: __S(592, __c37, 0),
@@ -12065,8 +12088,8 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          created_by: __S(353, __c22, 1),
-          last_modified_by: __S(353, __c22, 1),
+          created_by: __S(369, __c23, 1),
+          last_modified_by: __S(369, __c23, 1),
           url: S.String,
           text: S.String,
           placement: S.optional(S.String),
@@ -12080,8 +12103,8 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          created_by: __S(353, __c22, 1),
-          last_modified_by: __S(353, __c22, 1),
+          created_by: __S(369, __c23, 1),
+          last_modified_by: __S(369, __c23, 1),
           widget_type: S.String,
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
@@ -12159,7 +12182,7 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(464, __c29, 0),
+          ids: __S(352, __c22, 0),
           delete_insights: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -12181,8 +12204,9 @@ function __c41(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deleted: __S(464, __c29, 0),
+          deleted: __S(352, __c22, 0),
           skipped: __S(658, __c41, 2),
+          skipped_insights: __S(352, __c22, 0),
         }),
       ).annotate({ identifier: "DashboardBulkDeleteResponse" });
   }

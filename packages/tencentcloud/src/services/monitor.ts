@@ -642,6 +642,7 @@ export interface PrometheusClusterAgentBasic {
   CollectAll?: boolean | undefined;
   PrivateLinkIP?: string | undefined;
   OpenDefaultRecord?: boolean | undefined;
+  ScrapeInterval?: string | undefined;
 }
 export type PrometheusClusterAgentBasicList = Array<PrometheusClusterAgentBasic>;
 export interface CreatePrometheusClusterAgentRequest {
@@ -3187,6 +3188,10 @@ export interface DataPoint {
   MaxValues?: DoubleList | null | undefined;
   MinValues?: DoubleList | null | undefined;
   AvgValues?: DoubleList | null | undefined;
+  P50Values?: DoubleList | null | undefined;
+  P90Values?: DoubleList | null | undefined;
+  P95Values?: DoubleList | null | undefined;
+  P99Values?: DoubleList | null | undefined;
 }
 export type DataPointList = Array<DataPoint>;
 export interface GetMonitorDataResponse {
@@ -8588,6 +8593,10 @@ function __c47(j: number): any {
           MaxValues: S.optional(S.NullOr(__S(2944, __c184, 0))),
           MinValues: S.optional(S.NullOr(__S(2944, __c184, 0))),
           AvgValues: S.optional(S.NullOr(__S(2944, __c184, 0))),
+          P50Values: S.optional(S.NullOr(__S(2944, __c184, 0))),
+          P90Values: S.optional(S.NullOr(__S(2944, __c184, 0))),
+          P95Values: S.optional(S.NullOr(__S(2944, __c184, 0))),
+          P99Values: S.optional(S.NullOr(__S(2944, __c184, 0))),
         }),
       ).annotate({ identifier: "DataPoint" });
     case 2:
@@ -10157,6 +10166,7 @@ function __c120(j: number): any {
           CollectAll: S.optional(S.Boolean),
           PrivateLinkIP: S.optional(S.String),
           OpenDefaultRecord: S.optional(S.Boolean),
+          ScrapeInterval: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrometheusClusterAgentBasic" });
     case 4:

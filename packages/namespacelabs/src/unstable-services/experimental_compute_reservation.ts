@@ -341,7 +341,7 @@ export interface VolumeRequest {
   persistencyKind?: VolumeRequestPersistencyKind | (string & {}) | undefined;
   /** If set, initializes the volume from the specified snapshot. Only supported for PERSISTENT volumes. If set on a CACHE volume, the request will fail. For persistent volumes, a new snapshot is created starting from the specified snapshot ID. */
   fromSnapshotId?: string | undefined;
-  /** The filesystem to use for a CACHE volume. Supported values are "ext4" and "xfs" on Linux. If unset, the operating system default is used. XFS requires linux/amd64 and enrollment in the instance.cache_volumes.xfs experiment; requests for XFS are rejected when it is disabled. This field is not supported for PERSISTENT volumes. */
+  /** The filesystem to use for a CACHE volume. Supported values are "ext4" and "xfs" on Linux, and "apfs" and "apfs-asif" on macOS. If unset, the operating system default is used. XFS requires linux/amd64 and enrollment in the instance.cache_volumes.xfs experiment; requests for XFS are rejected when it is disabled. APFS ASIF requires enrollment in the instance.cache_volumes.apfs_asif experiment; requests for it are rejected when it is disabled. This field is not supported for PERSISTENT volumes. */
   filesystem?: string | undefined;
 }
 export type VolumeRequestList = Array<VolumeRequest>;

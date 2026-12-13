@@ -465,68 +465,87 @@ export interface CancelDeploymentResponseFunctionsValueAffinity {
   mode: CancelDeploymentResponseFunctionsValueAffinityMode;
 }
 export type CancelDeploymentResponseFunctionsValueArchitecture = "arm64" | "x86_64";
-/** Event type - must be "queue/v1beta" (REQUIRED) */
-export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0Type =
-  "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
-export interface CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0 {
-  /** Name of the consumer group for this trigger (REQUIRED) */
-  consumer: string;
-  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
-  initialDelaySeconds?: number | undefined;
-  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxConcurrency?: number | undefined;
-  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxDeliveries?: number | undefined;
-  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
-  retryAfterSeconds?: number | undefined;
-  /** Name of the queue topic to consume from (REQUIRED) */
-  topic: string;
-  /** Event type - must be "queue/v1beta" (REQUIRED) */
-  type: CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0Type;
-}
-/** Event type - must be "queue/v2beta" (REQUIRED) */
-export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1Type =
-  "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
-export interface CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1 {
-  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
-  initialDelaySeconds?: number | undefined;
-  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxConcurrency?: number | undefined;
-  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxDeliveries?: number | undefined;
-  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
-  retryAfterSeconds?: number | undefined;
-  /** Name of the queue topic to consume from (REQUIRED) */
-  topic: string;
-  /** Event type - must be "queue/v2beta" (REQUIRED) */
-  type: CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1Type;
-}
-/** Event type - must be "schedule/v1beta" (REQUIRED) */
-export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2Type =
-  "schedule/v1beta";
-export interface CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2 {
-  /** Event type - must be "schedule/v1beta" (REQUIRED) */
-  type: CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2Type;
-}
-export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItem =
-  | CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0
-  | CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1
-  | CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2;
-export type CancelDeploymentResponseFunctionsValueExperimentalTriggersList =
-  Array<CancelDeploymentResponseFunctionsValueExperimentalTriggersItem>;
 export type CancelDeploymentResponseFunctionsValueFunctionFailoverRegionsList = Array<string>;
 export type CancelDeploymentResponseFunctionsValueMaxDurationCase1 = "max";
 export type CancelDeploymentResponseFunctionsValueMaxDuration =
   | number
   | CancelDeploymentResponseFunctionsValueMaxDurationCase1;
 export type CancelDeploymentResponseFunctionsValueRegionsList = Array<string>;
+export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0Type =
+  "queue/v1beta";
+export interface CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0 {
+  consumer: string;
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0Type;
+}
+export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1Type =
+  "queue/v2beta";
+export interface CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1 {
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1Type;
+}
+export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2 {
+  type: CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2Type;
+}
+export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase3Type = "queue/v1";
+export interface CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase3 {
+  type: CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase3Type;
+}
+export type CancelDeploymentResponseFunctionsValueExperimentalTriggersItem =
+  | CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0
+  | CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1
+  | CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2
+  | CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase3;
+export type CancelDeploymentResponseFunctionsValueExperimentalTriggersList =
+  Array<CancelDeploymentResponseFunctionsValueExperimentalTriggersItem>;
+export type CancelDeploymentResponseFunctionsValueTriggersItemCase0Type = "queue/v1beta";
+export interface CancelDeploymentResponseFunctionsValueTriggersItemCase0 {
+  consumer: string;
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: CancelDeploymentResponseFunctionsValueTriggersItemCase0Type;
+}
+export type CancelDeploymentResponseFunctionsValueTriggersItemCase1Type = "queue/v2beta";
+export interface CancelDeploymentResponseFunctionsValueTriggersItemCase1 {
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: CancelDeploymentResponseFunctionsValueTriggersItemCase1Type;
+}
+export type CancelDeploymentResponseFunctionsValueTriggersItemCase2Type = "schedule/v1beta";
+export interface CancelDeploymentResponseFunctionsValueTriggersItemCase2 {
+  type: CancelDeploymentResponseFunctionsValueTriggersItemCase2Type;
+}
+export type CancelDeploymentResponseFunctionsValueTriggersItemCase3Type = "queue/v1";
+export interface CancelDeploymentResponseFunctionsValueTriggersItemCase3 {
+  type: CancelDeploymentResponseFunctionsValueTriggersItemCase3Type;
+}
+export type CancelDeploymentResponseFunctionsValueTriggersItem =
+  | CancelDeploymentResponseFunctionsValueTriggersItemCase0
+  | CancelDeploymentResponseFunctionsValueTriggersItemCase1
+  | CancelDeploymentResponseFunctionsValueTriggersItemCase2
+  | CancelDeploymentResponseFunctionsValueTriggersItemCase3;
+export type CancelDeploymentResponseFunctionsValueTriggersList =
+  Array<CancelDeploymentResponseFunctionsValueTriggersItem>;
 export interface CancelDeploymentResponseFunctionsValue {
   affinity?: CancelDeploymentResponseFunctionsValueAffinity | undefined;
   architecture?: CancelDeploymentResponseFunctionsValueArchitecture | undefined;
   excludeFiles?: string | undefined;
-  experimentalTriggers?: CancelDeploymentResponseFunctionsValueExperimentalTriggersList | undefined;
   functionFailoverRegions?:
     | CancelDeploymentResponseFunctionsValueFunctionFailoverRegionsList
     | undefined;
@@ -540,6 +559,8 @@ export interface CancelDeploymentResponseFunctionsValue {
   regions?: CancelDeploymentResponseFunctionsValueRegionsList | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  experimentalTriggers?: CancelDeploymentResponseFunctionsValueExperimentalTriggersList | undefined;
+  triggers?: CancelDeploymentResponseFunctionsValueTriggersList | undefined;
 }
 export type CancelDeploymentResponseFunctionsMap = {
   [key: string]: CancelDeploymentResponseFunctionsValue | undefined;
@@ -1691,7 +1712,7 @@ export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValue
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -1711,7 +1732,7 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctions
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -1729,6 +1750,7 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctions
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
@@ -1737,6 +1759,7 @@ export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValue
   | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1
   | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem>;
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueFunctionFailoverRegionsList =
@@ -1748,6 +1771,57 @@ export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValue
   | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueMaxDurationCase1;
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueRegionsList =
   Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type;
+}
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItem =
+  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0
+  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1
+  | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2;
+export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersList =
+  Array<CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersItem>;
 export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValue {
   affinity?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueAffinity
@@ -1756,6 +1830,7 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctions
     | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueArchitecture
     | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList
     | undefined;
@@ -1776,6 +1851,9 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfigFunctions
     | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValueTriggersList
+    | undefined;
 }
 export type CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsMap = {
   [key: string]: CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValue | undefined;
@@ -1851,7 +1929,7 @@ export interface CancelDeploymentResponseServicesItemCase0BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
@@ -2042,7 +2120,7 @@ export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValue
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -2062,7 +2140,7 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctions
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -2080,6 +2158,7 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctions
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
@@ -2088,6 +2167,7 @@ export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValue
   | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1
   | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem>;
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueFunctionFailoverRegionsList =
@@ -2099,6 +2179,57 @@ export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValue
   | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueMaxDurationCase1;
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueRegionsList =
   Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type;
+}
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItem =
+  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0
+  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1
+  | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2;
+export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersList =
+  Array<CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersItem>;
 export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValue {
   affinity?:
     | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueAffinity
@@ -2107,6 +2238,7 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctions
     | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueArchitecture
     | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList
     | undefined;
@@ -2127,6 +2259,9 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfigFunctions
     | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValueTriggersList
+    | undefined;
 }
 export type CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsMap = {
   [key: string]: CancelDeploymentResponseServicesItemCase1BuilderConfigFunctionsValue | undefined;
@@ -2186,7 +2321,7 @@ export interface CancelDeploymentResponseServicesItemCase1BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
@@ -2217,7 +2352,7 @@ export type CancelDeploymentResponseServicesItemCase1FunctionsValueArchitecture 
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -2237,7 +2372,7 @@ export interface CancelDeploymentResponseServicesItemCase1FunctionsValueExperime
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -2255,6 +2390,7 @@ export interface CancelDeploymentResponseServicesItemCase1FunctionsValueExperime
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type;
@@ -2263,6 +2399,7 @@ export type CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalT
   | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase0
   | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase1
   | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersList =
   Array<CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersItem>;
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueFunctionFailoverRegionsList =
@@ -2272,11 +2409,63 @@ export type CancelDeploymentResponseServicesItemCase1FunctionsValueMaxDuration =
   | number
   | CancelDeploymentResponseServicesItemCase1FunctionsValueMaxDurationCase1;
 export type CancelDeploymentResponseServicesItemCase1FunctionsValueRegionsList = Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase2Type;
+}
+export type CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItem =
+  | CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase0
+  | CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase1
+  | CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItemCase2;
+export type CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersList =
+  Array<CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersItem>;
 /** Function configuration scoped to this service. */
 export interface CancelDeploymentResponseServicesItemCase1FunctionsValue {
   affinity?: CancelDeploymentResponseServicesItemCase1FunctionsValueAffinity | undefined;
   architecture?: CancelDeploymentResponseServicesItemCase1FunctionsValueArchitecture | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | CancelDeploymentResponseServicesItemCase1FunctionsValueExperimentalTriggersList
     | undefined;
@@ -2293,6 +2482,7 @@ export interface CancelDeploymentResponseServicesItemCase1FunctionsValue {
   regions?: CancelDeploymentResponseServicesItemCase1FunctionsValueRegionsList | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?: CancelDeploymentResponseServicesItemCase1FunctionsValueTriggersList | undefined;
 }
 /** Function configuration scoped to this service. */
 export type CancelDeploymentResponseServicesItemCase1FunctionsMap = {
@@ -3977,57 +4167,6 @@ export interface CreateDeploymentResponseBodyCase1FunctionsValueAffinity {
   mode: CreateDeploymentResponseBodyCase1FunctionsValueAffinityMode;
 }
 export type CreateDeploymentResponseBodyCase1FunctionsValueArchitecture = "arm64" | "x86_64";
-/** Event type - must be "queue/v1beta" (REQUIRED) */
-export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0Type =
-  "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
-export interface CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0 {
-  /** Name of the consumer group for this trigger (REQUIRED) */
-  consumer: string;
-  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
-  initialDelaySeconds?: number | undefined;
-  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxConcurrency?: number | undefined;
-  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxDeliveries?: number | undefined;
-  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
-  retryAfterSeconds?: number | undefined;
-  /** Name of the queue topic to consume from (REQUIRED) */
-  topic: string;
-  /** Event type - must be "queue/v1beta" (REQUIRED) */
-  type: CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0Type;
-}
-/** Event type - must be "queue/v2beta" (REQUIRED) */
-export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1Type =
-  "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
-export interface CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1 {
-  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
-  initialDelaySeconds?: number | undefined;
-  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxConcurrency?: number | undefined;
-  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxDeliveries?: number | undefined;
-  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
-  retryAfterSeconds?: number | undefined;
-  /** Name of the queue topic to consume from (REQUIRED) */
-  topic: string;
-  /** Event type - must be "queue/v2beta" (REQUIRED) */
-  type: CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1Type;
-}
-/** Event type - must be "schedule/v1beta" (REQUIRED) */
-export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2Type =
-  "schedule/v1beta";
-export interface CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2 {
-  /** Event type - must be "schedule/v1beta" (REQUIRED) */
-  type: CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2Type;
-}
-export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItem =
-  | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0
-  | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1
-  | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2;
-export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersList =
-  Array<CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItem>;
 export type CreateDeploymentResponseBodyCase1FunctionsValueFunctionFailoverRegionsList =
   Array<string>;
 export type CreateDeploymentResponseBodyCase1FunctionsValueMaxDurationCase1 = "max";
@@ -4035,13 +4174,83 @@ export type CreateDeploymentResponseBodyCase1FunctionsValueMaxDuration =
   | number
   | CreateDeploymentResponseBodyCase1FunctionsValueMaxDurationCase1;
 export type CreateDeploymentResponseBodyCase1FunctionsValueRegionsList = Array<string>;
+export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0Type =
+  "queue/v1beta";
+export interface CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0 {
+  consumer: string;
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0Type;
+}
+export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1Type =
+  "queue/v2beta";
+export interface CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1 {
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1Type;
+}
+export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2 {
+  type: CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2Type;
+}
+export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+export interface CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase3 {
+  type: CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase3Type;
+}
+export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItem =
+  | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0
+  | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1
+  | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2
+  | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase3;
+export type CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersList =
+  Array<CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItem>;
+export type CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase0Type = "queue/v1beta";
+export interface CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase0 {
+  consumer: string;
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase0Type;
+}
+export type CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase1Type = "queue/v2beta";
+export interface CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase1 {
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase1Type;
+}
+export type CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase2 {
+  type: CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase2Type;
+}
+export type CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase3Type = "queue/v1";
+export interface CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase3 {
+  type: CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase3Type;
+}
+export type CreateDeploymentResponseBodyCase1FunctionsValueTriggersItem =
+  | CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase0
+  | CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase1
+  | CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase2
+  | CreateDeploymentResponseBodyCase1FunctionsValueTriggersItemCase3;
+export type CreateDeploymentResponseBodyCase1FunctionsValueTriggersList =
+  Array<CreateDeploymentResponseBodyCase1FunctionsValueTriggersItem>;
 export interface CreateDeploymentResponseBodyCase1FunctionsValue {
   affinity?: CreateDeploymentResponseBodyCase1FunctionsValueAffinity | undefined;
   architecture?: CreateDeploymentResponseBodyCase1FunctionsValueArchitecture | undefined;
   excludeFiles?: string | undefined;
-  experimentalTriggers?:
-    | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersList
-    | undefined;
   functionFailoverRegions?:
     | CreateDeploymentResponseBodyCase1FunctionsValueFunctionFailoverRegionsList
     | undefined;
@@ -4055,6 +4264,10 @@ export interface CreateDeploymentResponseBodyCase1FunctionsValue {
   regions?: CreateDeploymentResponseBodyCase1FunctionsValueRegionsList | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  experimentalTriggers?:
+    | CreateDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersList
+    | undefined;
+  triggers?: CreateDeploymentResponseBodyCase1FunctionsValueTriggersList | undefined;
 }
 export type CreateDeploymentResponseBodyCase1FunctionsMap = {
   [key: string]: CreateDeploymentResponseBodyCase1FunctionsValue | undefined;
@@ -5233,7 +5446,7 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunct
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -5253,7 +5466,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -5271,6 +5484,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
@@ -5279,6 +5493,7 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunct
   | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1
   | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem>;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueFunctionFailoverRegionsList =
@@ -5290,6 +5505,57 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunct
   | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueMaxDurationCase1;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueRegionsList =
   Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type;
+}
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItem =
+  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0
+  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1
+  | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersList =
+  Array<CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItem>;
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValue {
   affinity?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueAffinity
@@ -5298,6 +5564,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueArchitecture
     | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList
     | undefined;
@@ -5318,6 +5585,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
     | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersList
+    | undefined;
 }
 export type CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsMap = {
   [key: string]:
@@ -5386,7 +5656,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
@@ -5599,7 +5869,7 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunct
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -5619,7 +5889,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -5637,6 +5907,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
@@ -5645,6 +5916,7 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunct
   | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1
   | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem>;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueFunctionFailoverRegionsList =
@@ -5656,6 +5928,57 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunct
   | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueMaxDurationCase1;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueRegionsList =
   Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type;
+}
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItem =
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersList =
+  Array<CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItem>;
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValue {
   affinity?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueAffinity
@@ -5664,6 +5987,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueArchitecture
     | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList
     | undefined;
@@ -5684,6 +6008,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
     | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersList
+    | undefined;
 }
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsMap = {
   [key: string]:
@@ -5752,7 +6079,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
@@ -5783,7 +6110,7 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueArch
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -5803,7 +6130,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValu
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -5821,6 +6148,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValu
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type;
@@ -5829,6 +6157,7 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExpe
   | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase0
   | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase1
   | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersList =
   Array<CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItem>;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueFunctionFailoverRegionsList =
@@ -5840,6 +6169,57 @@ export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueMaxD
   | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueMaxDurationCase1;
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueRegionsList =
   Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2Type;
+}
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItem =
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1
+  | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2;
+export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersList =
+  Array<CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItem>;
 /** Function configuration scoped to this service. */
 export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValue {
   affinity?: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueAffinity | undefined;
@@ -5847,6 +6227,7 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValu
     | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueArchitecture
     | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersList
     | undefined;
@@ -5865,6 +6246,9 @@ export interface CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValu
   regions?: CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueRegionsList | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersList
+    | undefined;
 }
 /** Function configuration scoped to this service. */
 export type CreateDeploymentResponseBodyCase1ServicesItemCase1FunctionsMap = {
@@ -7321,70 +7705,88 @@ export interface GetDeploymentResponseBodyCase1FunctionsValueAffinity {
   mode: GetDeploymentResponseBodyCase1FunctionsValueAffinityMode;
 }
 export type GetDeploymentResponseBodyCase1FunctionsValueArchitecture = "arm64" | "x86_64";
-/** Event type - must be "queue/v1beta" (REQUIRED) */
-export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0Type =
-  "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
-export interface GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0 {
-  /** Name of the consumer group for this trigger (REQUIRED) */
-  consumer: string;
-  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
-  initialDelaySeconds?: number | undefined;
-  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxConcurrency?: number | undefined;
-  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxDeliveries?: number | undefined;
-  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
-  retryAfterSeconds?: number | undefined;
-  /** Name of the queue topic to consume from (REQUIRED) */
-  topic: string;
-  /** Event type - must be "queue/v1beta" (REQUIRED) */
-  type: GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0Type;
-}
-/** Event type - must be "queue/v2beta" (REQUIRED) */
-export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1Type =
-  "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
-export interface GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1 {
-  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
-  initialDelaySeconds?: number | undefined;
-  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxConcurrency?: number | undefined;
-  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
-  maxDeliveries?: number | undefined;
-  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
-  retryAfterSeconds?: number | undefined;
-  /** Name of the queue topic to consume from (REQUIRED) */
-  topic: string;
-  /** Event type - must be "queue/v2beta" (REQUIRED) */
-  type: GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1Type;
-}
-/** Event type - must be "schedule/v1beta" (REQUIRED) */
-export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2Type =
-  "schedule/v1beta";
-export interface GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2 {
-  /** Event type - must be "schedule/v1beta" (REQUIRED) */
-  type: GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2Type;
-}
-export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItem =
-  | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0
-  | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1
-  | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2;
-export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersList =
-  Array<GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItem>;
 export type GetDeploymentResponseBodyCase1FunctionsValueFunctionFailoverRegionsList = Array<string>;
 export type GetDeploymentResponseBodyCase1FunctionsValueMaxDurationCase1 = "max";
 export type GetDeploymentResponseBodyCase1FunctionsValueMaxDuration =
   | number
   | GetDeploymentResponseBodyCase1FunctionsValueMaxDurationCase1;
 export type GetDeploymentResponseBodyCase1FunctionsValueRegionsList = Array<string>;
+export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0Type =
+  "queue/v1beta";
+export interface GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0 {
+  consumer: string;
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0Type;
+}
+export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1Type =
+  "queue/v2beta";
+export interface GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1 {
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1Type;
+}
+export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2 {
+  type: GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2Type;
+}
+export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase3Type =
+  "queue/v1";
+export interface GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase3 {
+  type: GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase3Type;
+}
+export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItem =
+  | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase0
+  | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase1
+  | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase2
+  | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItemCase3;
+export type GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersList =
+  Array<GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersItem>;
+export type GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase0Type = "queue/v1beta";
+export interface GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase0 {
+  consumer: string;
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase0Type;
+}
+export type GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase1Type = "queue/v2beta";
+export interface GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase1 {
+  initialDelaySeconds?: number | undefined;
+  maxConcurrency?: number | undefined;
+  maxDeliveries?: number | undefined;
+  retryAfterSeconds?: number | undefined;
+  topic: string;
+  type: GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase1Type;
+}
+export type GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase2Type = "schedule/v1beta";
+export interface GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase2 {
+  type: GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase2Type;
+}
+export type GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase3Type = "queue/v1";
+export interface GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase3 {
+  type: GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase3Type;
+}
+export type GetDeploymentResponseBodyCase1FunctionsValueTriggersItem =
+  | GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase0
+  | GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase1
+  | GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase2
+  | GetDeploymentResponseBodyCase1FunctionsValueTriggersItemCase3;
+export type GetDeploymentResponseBodyCase1FunctionsValueTriggersList =
+  Array<GetDeploymentResponseBodyCase1FunctionsValueTriggersItem>;
 export interface GetDeploymentResponseBodyCase1FunctionsValue {
   affinity?: GetDeploymentResponseBodyCase1FunctionsValueAffinity | undefined;
   architecture?: GetDeploymentResponseBodyCase1FunctionsValueArchitecture | undefined;
   excludeFiles?: string | undefined;
-  experimentalTriggers?:
-    | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersList
-    | undefined;
   functionFailoverRegions?:
     | GetDeploymentResponseBodyCase1FunctionsValueFunctionFailoverRegionsList
     | undefined;
@@ -7398,6 +7800,10 @@ export interface GetDeploymentResponseBodyCase1FunctionsValue {
   regions?: GetDeploymentResponseBodyCase1FunctionsValueRegionsList | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  experimentalTriggers?:
+    | GetDeploymentResponseBodyCase1FunctionsValueExperimentalTriggersList
+    | undefined;
+  triggers?: GetDeploymentResponseBodyCase1FunctionsValueTriggersList | undefined;
 }
 export type GetDeploymentResponseBodyCase1FunctionsMap = {
   [key: string]: GetDeploymentResponseBodyCase1FunctionsValue | undefined;
@@ -8552,7 +8958,7 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunction
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -8572,7 +8978,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFun
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -8590,6 +8996,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFun
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
@@ -8598,6 +9005,7 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunction
   | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase1
   | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersItem>;
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueFunctionFailoverRegionsList =
@@ -8609,6 +9017,57 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunction
   | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueMaxDurationCase1;
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueRegionsList =
   Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2Type;
+}
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItem =
+  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase0
+  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase1
+  | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItemCase2;
+export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersList =
+  Array<GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersItem>;
 export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValue {
   affinity?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueAffinity
@@ -8617,6 +9076,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFun
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueArchitecture
     | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueExperimentalTriggersList
     | undefined;
@@ -8637,6 +9097,9 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFun
     | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsValueTriggersList
+    | undefined;
 }
 export type GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfigFunctionsMap = {
   [key: string]:
@@ -8703,7 +9166,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase0BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
@@ -8910,7 +9373,7 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunction
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -8930,7 +9393,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFun
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -8948,6 +9411,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFun
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2Type;
@@ -8956,6 +9420,7 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunction
   | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase1
   | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersItem>;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueFunctionFailoverRegionsList =
@@ -8967,6 +9432,57 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunction
   | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueMaxDurationCase1;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueRegionsList =
   Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2Type;
+}
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItem =
+  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase0
+  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase1
+  | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItemCase2;
+export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersList =
+  Array<GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersItem>;
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValue {
   affinity?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueAffinity
@@ -8975,6 +9491,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFun
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueArchitecture
     | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueExperimentalTriggersList
     | undefined;
@@ -8995,6 +9512,9 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFun
     | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?:
+    | GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsValueTriggersList
+    | undefined;
 }
 export type GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfigFunctionsMap = {
   [key: string]:
@@ -9061,7 +9581,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1BuilderConfig {
   projectSettings?:
     | CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings
     | undefined;
-  /** When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
+  /** When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts. */
   publishContainerImages?: boolean | undefined;
   rust?: string | undefined;
   /** Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule. */
@@ -9092,7 +9612,7 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueArchite
 /** Event type - must be "queue/v1beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase0Type =
   "queue/v1beta";
-/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase0 {
   /** Name of the consumer group for this trigger (REQUIRED) */
   consumer: string;
@@ -9112,7 +9632,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueEx
 /** Event type - must be "queue/v2beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase1Type =
   "queue/v2beta";
-/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase1 {
   /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
   initialDelaySeconds?: number | undefined;
@@ -9130,6 +9650,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueEx
 /** Event type - must be "schedule/v1beta" (REQUIRED) */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type =
   "schedule/v1beta";
+/** Deprecated alias of `triggers`. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2 {
   /** Event type - must be "schedule/v1beta" (REQUIRED) */
   type: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2Type;
@@ -9138,6 +9659,7 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperim
   | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase0
   | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase1
   | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItemCase2;
+/** Deprecated alias of `triggers`. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersList =
   Array<GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersItem>;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueFunctionFailoverRegionsList =
@@ -9148,6 +9670,57 @@ export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueMaxDura
   | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueMaxDurationCase1;
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueRegionsList =
   Array<string>;
+/** Event type - must be "queue/v1beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0Type =
+  "queue/v1beta";
+/** Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0 {
+  /** Name of the consumer group for this trigger (REQUIRED) */
+  consumer: string;
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v1beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0Type;
+}
+/** Event type - must be "queue/v2beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1Type =
+  "queue/v2beta";
+/** Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed. */
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1 {
+  /** Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration. */
+  initialDelaySeconds?: number | undefined;
+  /** Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxConcurrency?: number | undefined;
+  /** Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration. */
+  maxDeliveries?: number | undefined;
+  /** Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration. */
+  retryAfterSeconds?: number | undefined;
+  /** Name of the queue topic to consume from (REQUIRED) */
+  topic: string;
+  /** Event type - must be "queue/v2beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1Type;
+}
+/** Event type - must be "schedule/v1beta" (REQUIRED) */
+export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2Type =
+  "schedule/v1beta";
+export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2 {
+  /** Event type - must be "schedule/v1beta" (REQUIRED) */
+  type: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2Type;
+}
+export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItem =
+  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase0
+  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase1
+  | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItemCase2;
+export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersList =
+  Array<GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersItem>;
 /** Function configuration scoped to this service. */
 export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValue {
   affinity?: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueAffinity | undefined;
@@ -9155,6 +9728,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValue {
     | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueArchitecture
     | undefined;
   excludeFiles?: string | undefined;
+  /** Deprecated alias of `triggers`. */
   experimentalTriggers?:
     | GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueExperimentalTriggersList
     | undefined;
@@ -9173,6 +9747,7 @@ export interface GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValue {
   regions?: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueRegionsList | undefined;
   runtime?: string | undefined;
   supportsCancellation?: boolean | undefined;
+  triggers?: GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsValueTriggersList | undefined;
 }
 /** Function configuration scoped to this service. */
 export type GetDeploymentResponseBodyCase1ServicesItemCase1FunctionsMap = {
@@ -11095,6 +11670,8 @@ export interface GetDeploymentFileContentsRequest {
 export interface GetDeploymentFileContentsResponse {}
 /** Filter deployments from the given project IDs. Cannot be used when projectId is specified. */
 export type GetDeploymentsRequestProjectIdsList = Array<string>;
+/** Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page. */
+export type GetDeploymentsRequestIdsList = Array<string>;
 export interface GetDeploymentsRequest {
   /** Name of the deployment. */
   app?: string | undefined;
@@ -11106,6 +11683,8 @@ export interface GetDeploymentsRequest {
   projectId?: string | undefined;
   /** Filter deployments from the given project IDs. Cannot be used when projectId is specified. */
   projectIds?: GetDeploymentsRequestProjectIdsList | undefined;
+  /** Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page. */
+  ids?: GetDeploymentsRequestIdsList | undefined;
   /** Filter deployments based on the environment. */
   target?: string | undefined;
   /** Gets the deployment created before this Date timestamp. (default: current time) */
@@ -11953,7 +12532,7 @@ export const cancelDeployment: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CancelDeploymentRequest>,
-  output: __S(263, __c8, 7) as any as S.Schema<CancelDeploymentResponse>,
+  output: __S(264, __c8, 8) as any as S.Schema<CancelDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -12199,6 +12778,7 @@ function __c3(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
           projectIds: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          ids: S.optional(__S(288, __c9, 0).pipe(T.Query())),
           target: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.Number.pipe(T.Query())),
           users: S.optional(S.String.pipe(T.Query())),
@@ -12563,12 +13143,13 @@ function __c7(j: number): any {
     case 18:
       return S.Array(S.Unknown);
     case 19:
+      return S.Array(S.Unknown);
+    case 20:
       return S.suspend(() =>
         S.Struct({
           affinity: S.optional(__S(241, __c7, 17)),
           architecture: S.optional(S.String),
           excludeFiles: S.optional(S.String),
-          experimentalTriggers: S.optional(__S(242, __c7, 18)),
           functionFailoverRegions: S.optional(__S(288, __c9, 0)),
           includeFiles: S.optional(S.String),
           installCommand: S.optional(S.String),
@@ -12579,22 +13160,24 @@ function __c7(j: number): any {
           regions: S.optional(__S(288, __c9, 0)),
           runtime: S.optional(S.String),
           supportsCancellation: S.optional(S.Boolean),
+          experimentalTriggers: S.optional(__S(242, __c7, 18)),
+          triggers: S.optional(__S(243, __c7, 19)),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseFunctionsValue" });
-    case 20:
-      return S.Record(S.String, __S(243, __c7, 19));
     case 21:
+      return S.Record(S.String, __S(244, __c7, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           pathname: S.optional(S.String),
           search: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseImagesLocalPatternsItem" });
-    case 22:
-      return S.Array(__S(245, __c7, 21));
     case 23:
-      return S.Array(S.Number);
+      return S.Array(__S(246, __c7, 22));
     case 24:
+      return S.Array(S.Number);
+    case 25:
       return S.suspend(() =>
         S.Struct({
           hostname: S.String,
@@ -12604,9 +13187,9 @@ function __c7(j: number): any {
           search: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseImagesRemotePatternsItem" });
-    case 25:
-      return S.Array(__S(248, __c7, 24));
     case 26:
+      return S.Array(__S(249, __c7, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           contentDispositionType: S.optional(S.String),
@@ -12614,14 +13197,14 @@ function __c7(j: number): any {
           dangerouslyAllowSVG: S.optional(S.Boolean),
           domains: S.optional(__S(288, __c9, 0)),
           formats: S.optional(__S(226, __c7, 2)),
-          localPatterns: S.optional(__S(246, __c7, 22)),
+          localPatterns: S.optional(__S(247, __c7, 23)),
           minimumCacheTTL: S.optional(S.Number),
-          qualities: S.optional(__S(247, __c7, 23)),
-          remotePatterns: S.optional(__S(249, __c7, 25)),
-          sizes: S.optional(__S(247, __c7, 23)),
+          qualities: S.optional(__S(248, __c7, 24)),
+          remotePatterns: S.optional(__S(250, __c7, 26)),
+          sizes: S.optional(__S(248, __c7, 24)),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseImages" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           claimedAt: S.optional(S.Number),
@@ -12632,16 +13215,16 @@ function __c7(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseIntegrations" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           functionName: S.String,
           path: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseLambdasItemOutputItem" });
-    case 29:
-      return S.Array(__S(252, __c7, 28));
     case 30:
+      return S.Array(__S(253, __c7, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(S.Number),
@@ -12649,16 +13232,16 @@ function __c7(j: number): any {
           id: S.String,
           readyState: S.optional(S.String),
           readyStateAt: S.optional(S.Number),
-          output: __S(253, __c7, 29),
+          output: __S(254, __c7, 30),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseLambdasItem" });
-    case 31:
-      return S.Array(__S(254, __c7, 30));
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(255, __c7, 31));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           aud: S.String,
@@ -12676,7 +13259,7 @@ function __c8(j: number): any {
           sub: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseOidcTokenClaims" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           framework: S.optional(S.NullOr(S.String)),
@@ -12684,7 +13267,7 @@ function __c8(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProject" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           buildCommand: S.optional(S.NullOr(S.String)),
@@ -12699,15 +13282,15 @@ function __c8(j: number): any {
           webAnalytics: S.optional(__S(301, __c9, 13)),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProjectSettings" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           buildMachine: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseResourceConfig" });
-    case 4:
-      return S.Array(S.Unknown);
     case 5:
+      return S.Array(S.Unknown);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           blockCode: S.String,
@@ -12717,9 +13300,9 @@ function __c8(j: number): any {
           userId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseSeatBlock" });
-    case 6:
-      return S.Array(S.Unknown);
     case 7:
+      return S.Array(S.Unknown);
+    case 8:
       return S.suspend(() =>
         S.Struct({
           alias: S.optional(__S(288, __c9, 0)),
@@ -12762,26 +13345,26 @@ function __c8(j: number): any {
           errorMessage: S.optional(S.NullOr(S.String)),
           errorStep: S.optional(S.String),
           flags: S.optional(S.Unknown),
-          functions: S.optional(S.NullOr(__S(244, __c7, 20))),
+          functions: S.optional(S.NullOr(__S(245, __c7, 21))),
           gitRepo: S.optional(S.NullOr(S.Unknown)),
           gitSource: S.optional(S.Unknown),
           id: S.String,
-          images: S.optional(__S(250, __c7, 26)),
+          images: S.optional(__S(251, __c7, 27)),
           initReadyAt: S.optional(S.Number),
           inspectorUrl: S.NullOr(S.String),
-          integrations: S.optional(__S(251, __c7, 27)),
+          integrations: S.optional(__S(252, __c7, 28)),
           isFirstBranchDeployment: S.optional(S.Boolean),
           isInConcurrentBuildsQueue: S.Boolean,
           isInstantStatic: S.optional(S.Boolean),
           isInSystemBuildsQueue: S.Boolean,
-          lambdas: S.optional(__S(255, __c7, 31)),
+          lambdas: S.optional(__S(256, __c8, 0)),
           manualProvisioning: S.optional(__S(294, __c9, 6)),
           meta: __S(320, __c10, 0),
           microfrontends: S.optional(S.Unknown),
           monorepoManager: S.optional(S.NullOr(S.String)),
           name: S.String,
           nodeVersion: S.optional(S.String),
-          oidcTokenClaims: S.optional(__S(256, __c8, 0)),
+          oidcTokenClaims: S.optional(__S(257, __c8, 1)),
           oomReport: S.optional(S.String),
           originCacheRegion: S.optional(S.String),
           ownerId: S.String,
@@ -12791,19 +13374,19 @@ function __c8(j: number): any {
           platform: S.optional(__S(298, __c9, 10)),
           prebuilt: S.optional(S.Boolean),
           previewCommentsEnabled: S.optional(S.Boolean),
-          project: S.optional(__S(257, __c8, 1)),
+          project: S.optional(__S(258, __c8, 2)),
           projectId: S.String,
-          projectSettings: __S(258, __c8, 2),
+          projectSettings: __S(259, __c8, 3),
           public: S.Boolean,
           ready: S.optional(S.Number),
           readyState: S.String,
           readyStateReason: S.optional(S.String),
           readySubstate: S.optional(S.String),
           regions: __S(288, __c9, 0),
-          resourceConfig: S.optional(__S(259, __c8, 3)),
-          routes: S.NullOr(__S(260, __c8, 4)),
-          seatBlock: S.optional(__S(261, __c8, 5)),
-          services: S.optional(__S(262, __c8, 6)),
+          resourceConfig: S.optional(__S(260, __c8, 4)),
+          routes: S.NullOr(__S(261, __c8, 5)),
+          seatBlock: S.optional(__S(262, __c8, 6)),
+          services: S.optional(__S(263, __c8, 7)),
           softDeletedByRetention: S.optional(S.Boolean),
           source: S.optional(S.String),
           status: S.String,

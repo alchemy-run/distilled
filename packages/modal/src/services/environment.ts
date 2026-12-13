@@ -265,6 +265,7 @@ export interface EnvironmentListItem {
   createdBy?: string | undefined;
   createdByAvatarUrl?: string | undefined;
   createdByUserId?: string | undefined;
+  isIsolated?: boolean | undefined;
 }
 export type EnvironmentListItemList = Array<EnvironmentListItem>;
 export interface ListEnvironmentResponse {
@@ -327,6 +328,7 @@ export interface UpdateEnvironmentResponse {
   createdBy?: string | undefined;
   createdByAvatarUrl?: string | undefined;
   createdByUserId?: string | undefined;
+  isIsolated?: boolean | undefined;
 }
 export type CreateEnvironmentError = EnvironmentAlreadyExists | ModalOpError;
 export const createEnvironment: API.OperationMethod<
@@ -656,6 +658,7 @@ function __c4(j: number): any {
           createdBy: S.optional(S.String),
           createdByAvatarUrl: S.optional(S.String),
           createdByUserId: S.optional(S.String),
+          isIsolated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EnvironmentListItem" });
   }

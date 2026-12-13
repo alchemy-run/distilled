@@ -82,9 +82,13 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "platform-efs-attestation-2026-11-05"
   | "user-profiles-billing-2026-10-01";
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
 export type AnthropicBeta = string | AnthropicBetaCase1;
@@ -301,6 +305,8 @@ export interface BetaManagedAgentsCustomTool {
   name: string;
   description: string;
   input_schema: BetaManagedAgentsCustomToolInputSchema;
+  /** Permission policy for this tool. Can be absent when none was set, which means always_allow. */
+  permission_policy?: BetaManagedAgentsPermissionPolicy | undefined;
 }
 /** Union type for tool configurations returned in API responses. */
 export type BetaManagedAgentsAgentTool =
@@ -649,7 +655,7 @@ export interface BetaManagedAgentsMCPToolsetParams {
   /** Per-tool configuration overrides. */
   configs?: BetaManagedAgentsMCPToolsetParamsConfigsList | undefined;
 }
-/** A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event. */
+/** A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`). */
 export interface BetaManagedAgentsCustomToolParams {
   type: string;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
@@ -658,6 +664,8 @@ export interface BetaManagedAgentsCustomToolParams {
   description: string;
   /** JSON Schema defining the expected input parameters for the tool. */
   input_schema: BetaManagedAgentsCustomToolInputSchema;
+  /** Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow. */
+  permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
 /** Union type for tool configurations in the tools array. */
 export type BetaManagedAgentsAgentToolParams =

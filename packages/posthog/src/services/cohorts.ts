@@ -362,7 +362,7 @@ export interface GetCohortsActivityRequest {
   project_id: string;
   /** A unique integer value identifying this cohort. */
   id: number;
-  /** Number of items per page */
+  /** Number of items per page, at most 1000 */
   limit?: number | undefined;
   /** Page number */
   page?: number | undefined;

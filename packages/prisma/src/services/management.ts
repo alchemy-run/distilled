@@ -378,10 +378,18 @@ export interface CreateDatabaseResponseDataSourceCase2 {
   type: string;
   databaseId: string;
 }
+export interface CreateDatabaseResponseDataSourceCase3 {
+  type: string;
+  /** ID of the database that was restored from */
+  databaseId: string;
+  /** The time the database was restored to, as an ISO 8601 date-time string */
+  targetTime: string;
+}
 export type CreateDatabaseResponseDataSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface CreateDatabaseResponseData {
   id: string;
   type: string;
@@ -557,10 +565,12 @@ export type CreateProjectResponseDataDatabaseRegion = CreateDatabaseResponseData
 export type CreateProjectResponseDataDatabaseSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type CreateProjectResponseDataDatabaseSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type CreateProjectResponseDataDatabaseSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type CreateProjectResponseDataDatabaseSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type CreateProjectResponseDataDatabaseSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export type CreateProjectResponseDataDatabaseApiKeysItemKind = "postgres" | "accelerate";
 export type CreateProjectResponseDataDatabaseApiKeysItemEndpointsDirect =
   CreateDatabaseRestoreResponseDataConnectionsItemEndpointsDirect;
@@ -694,10 +704,12 @@ export type CreateProjectDatabaseResponseDataRegion = CreateDatabaseResponseData
 export type CreateProjectDatabaseResponseDataSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type CreateProjectDatabaseResponseDataSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type CreateProjectDatabaseResponseDataSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type CreateProjectDatabaseResponseDataSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type CreateProjectDatabaseResponseDataSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export type CreateProjectDatabaseResponseDataApiKeysItemKind = "postgres" | "accelerate";
 export type CreateProjectDatabaseResponseDataApiKeysItemEndpointsDirect =
   CreateDatabaseRestoreResponseDataConnectionsItemEndpointsDirect;
@@ -995,10 +1007,12 @@ export type GetDatabaseResponseDataRegion = CreateDatabaseResponseDataRegion;
 export type GetDatabaseResponseDataSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type GetDatabaseResponseDataSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type GetDatabaseResponseDataSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type GetDatabaseResponseDataSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type GetDatabaseResponseDataSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface GetDatabaseResponseData {
   id: string;
   type: string;
@@ -1065,7 +1079,7 @@ export interface GetDatabaseBackupsPitrResponseData {
 }
 export interface GetDatabaseBackupsPitrResponseMeta {
   backupRetentionDays: number;
-  /** Whether the workspace's plan includes point in time recovery. It needs the Pro plan or higher. */
+  /** Whether the workspace's plan includes point in time recovery. How far back the window reaches depends on the plan. */
   availableOnPlan: boolean;
 }
 export interface GetDatabaseBackupsPitrResponse {
@@ -1159,10 +1173,12 @@ export type GetDatabasesResponseDataItemRegion = CreateDatabaseResponseDataRegio
 export type GetDatabasesResponseDataItemSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type GetDatabasesResponseDataItemSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type GetDatabasesResponseDataItemSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type GetDatabasesResponseDataItemSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type GetDatabasesResponseDataItemSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface GetDatabasesResponseDataItem {
   id: string;
   type: string;
@@ -1346,10 +1362,12 @@ export type GetProjectDatabasesResponseDataItemRegion = CreateDatabaseResponseDa
 export type GetProjectDatabasesResponseDataItemSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type GetProjectDatabasesResponseDataItemSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type GetProjectDatabasesResponseDataItemSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type GetProjectDatabasesResponseDataItemSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type GetProjectDatabasesResponseDataItemSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface GetProjectDatabasesResponseDataItem {
   id: string;
   type: string;
@@ -1574,10 +1592,12 @@ export type UpdateDatabaseResponseDataRegion = CreateDatabaseResponseDataRegion;
 export type UpdateDatabaseResponseDataSourceCase0 = CreateDatabaseRequestSourceCase0;
 export type UpdateDatabaseResponseDataSourceCase1 = CreateDatabaseResponseDataSourceCase1;
 export type UpdateDatabaseResponseDataSourceCase2 = CreateDatabaseResponseDataSourceCase2;
+export type UpdateDatabaseResponseDataSourceCase3 = CreateDatabaseResponseDataSourceCase3;
 export type UpdateDatabaseResponseDataSource =
   | CreateDatabaseRequestSourceCase0
   | CreateDatabaseResponseDataSourceCase1
-  | CreateDatabaseResponseDataSourceCase2;
+  | CreateDatabaseResponseDataSourceCase2
+  | CreateDatabaseResponseDataSourceCase3;
 export interface UpdateDatabaseResponseData {
   id: string;
   type: string;
@@ -2754,7 +2774,9 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2829,7 +2851,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateProjectDatabaseRequestFromDatabase" });
     case 1:
       return S.suspend(() =>
-        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(576, __c72, 0)]),
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
       );
     case 2:
       return S.suspend(() =>
@@ -2843,7 +2865,9 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{projectId}/databases", code: 200 })),
       ).annotate({ identifier: "CreateProjectDatabaseRequest" });
     case 3:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3171,7 +3195,9 @@ function __c30(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/databases/{databaseId}", code: 200 })),
       ).annotate({ identifier: "GetDatabaseRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3311,7 +3337,9 @@ function __c34(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/databases", code: 200 })),
       ).annotate({ identifier: "GetDatabasesRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3543,7 +3571,9 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects/{projectId}/databases", code: 200 })),
       ).annotate({ identifier: "GetProjectDatabasesRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3878,7 +3908,9 @@ function __c60(j: number): any {
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/databases/{databaseId}", code: 200 })),
       ).annotate({ identifier: "UpdateDatabaseRequest" });
     case 1:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4034,7 +4066,7 @@ function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(576, __c72, 0)]),
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
       );
     case 1:
       return S.suspend(() =>
@@ -4050,7 +4082,9 @@ function __c67(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/databases", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseRequest" });
     case 2:
-      return S.suspend(() => S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1)]));
+      return S.suspend(() =>
+        S.Union([__S(568, __c71, 0), __S(552, __c69, 0), __S(569, __c71, 1), __S(570, __c71, 2)]),
+      );
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4152,11 +4186,7 @@ function __c71(j: number): any {
           databaseId: S.String,
         }),
       ).annotate({ identifier: "CreateDatabaseRequestSourceCase2" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,

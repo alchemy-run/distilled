@@ -251,6 +251,8 @@ export interface IssueTenantTokenWithOIDCRequest {
   oidcToken?: string | Redacted.Redacted<string> | undefined;
   /** For how long the resulting credentials should be valid. */
   duration?: string | undefined;
+  /** Optional, nonempty subset of the matched trust's effective permissions. If omitted, uses the trust's permissions or tenant defaults. */
+  access?: AccessPolicy | undefined;
 }
 export interface IssueTenantTokenWithOIDCResponse {
   /** The tenant Bearer token. Pass this in the `Authorization: Bearer {token}` header when calling Namespace APIs. */
@@ -370,8 +372,8 @@ export const issueIdToken: API.OperationMethod<
   IssueIdTokenError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<IssueIdTokenRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<IssueIdTokenResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<IssueIdTokenRequest>,
+  output: __S(53, __c13, 1) as any as S.Schema<IssueIdTokenResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -578,7 +580,7 @@ function __c0(j: number): any {
           actorId: S.optional(S.String),
           durationSecs: S.optional(S.String),
           policies: S.optional(__S(37, __c9, 1)),
-          access: S.optional(__S(38, __c9, 2)),
+          access: S.optional(__S(40, __c10, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -607,6 +609,7 @@ function __c2(j: number): any {
           tenantId: S.optional(S.String),
           oidcToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           duration: S.optional(S.String),
+          access: S.optional(__S(40, __c10, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -634,7 +637,7 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListRevokableTokensRequest" });
     case 1:
-      return S.Array(__S(44, __c11, 0));
+      return S.Array(__S(48, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -662,7 +665,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          token: S.optional(__S(44, __c11, 0)),
+          token: S.optional(__S(48, __c12, 0)),
         }),
       ).annotate({ identifier: "RefreshRevokableTokenResponse" });
   }
@@ -724,7 +727,7 @@ function __c8(j: number): any {
           description: S.optional(S.String),
           expiresAt: S.optional(S.String),
           policies: S.optional(__S(37, __c9, 1)),
-          access: S.optional(__S(38, __c9, 2)),
+          access: S.optional(__S(40, __c10, 0)),
           scope: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -738,7 +741,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bearerToken: S.String.pipe(T.SensitiveValue({})),
-          token: S.optional(__S(44, __c11, 0)),
+          token: S.optional(__S(48, __c12, 0)),
         }),
       ).annotate({ identifier: "CreateRevokableTokenResponse" });
   }
@@ -754,15 +757,19 @@ function __c9(j: number): any {
       ).annotate({ identifier: "TenantTokenPolicy" });
     case 1:
       return S.Array(__S(36, __c9, 0));
-    case 2:
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          grants: S.optional(__S(41, __c10, 1)),
+          grants: S.optional(__S(45, __c11, 1)),
         }),
       ).annotate({ identifier: "AccessPolicy" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -773,10 +780,10 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "Permission" });
     case 1:
-      return S.Array(__S(40, __c10, 0));
+      return S.Array(__S(44, __c11, 0));
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -791,13 +798,13 @@ function __c11(j: number): any {
           revokedByActorId: S.String,
           creatorActorId: S.String,
           scope: S.String,
-          permissions: __S(41, __c10, 1),
+          permissions: __S(45, __c11, 1),
           state: S.String,
         }),
       ).annotate({ identifier: "RevokableToken" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

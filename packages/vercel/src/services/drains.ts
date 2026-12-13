@@ -134,8 +134,10 @@ export interface CreateDrainRequestFilterFilterCase1 {
   type: string;
   text: string;
 }
+export type CreateDrainRequestFilterFilterCase2 = CreateDrainRequestFilterFilterCase1;
 export type CreateDrainRequestFilterFilter =
   | CreateDrainRequestFilterFilterCase0
+  | CreateDrainRequestFilterFilterCase1
   | CreateDrainRequestFilterFilterCase1;
 export interface CreateDrainRequestFilter {
   version: string;
@@ -150,6 +152,24 @@ export type CreateDrainRequestSchemasMap = {
 export type CreateDrainRequestDeliveryCase0Compression = "gzip" | "none";
 export type CreateDrainRequestDeliveryCase0Encoding = "json" | "ndjson";
 export type CreateDrainRequestDeliveryCase0HeadersMap = { [key: string]: string | undefined };
+export interface CreateDrainRequestDeliveryCase0AuthCase0 {
+  type: string;
+  mode: string;
+  audience?: string | undefined;
+}
+export interface CreateDrainRequestDeliveryCase0AuthCase1 {
+  type: string;
+  mode: string;
+  tokenUrl: string;
+  audience?: string | undefined;
+  clientId?: string | undefined;
+  scope?: string | undefined;
+  resource?: string | undefined;
+  authorizationDetails?: string | undefined;
+}
+export type CreateDrainRequestDeliveryCase0Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface CreateDrainRequestDeliveryCase0 {
   type: string;
   endpoint: string;
@@ -157,18 +177,25 @@ export interface CreateDrainRequestDeliveryCase0 {
   encoding: CreateDrainRequestDeliveryCase0Encoding | (string & {});
   headers: CreateDrainRequestDeliveryCase0HeadersMap;
   secret?: string | Redacted.Redacted<string> | undefined;
+  auth?: CreateDrainRequestDeliveryCase0Auth | undefined;
 }
 export interface CreateDrainRequestDeliveryCase1Endpoint {
   traces: string;
 }
 export type CreateDrainRequestDeliveryCase1Encoding = "proto" | "json";
 export type CreateDrainRequestDeliveryCase1HeadersMap = { [key: string]: string | undefined };
+export type CreateDrainRequestDeliveryCase1AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type CreateDrainRequestDeliveryCase1AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type CreateDrainRequestDeliveryCase1Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface CreateDrainRequestDeliveryCase1 {
   type: string;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: CreateDrainRequestDeliveryCase1Encoding | (string & {});
   headers: CreateDrainRequestDeliveryCase1HeadersMap;
   secret?: string | Redacted.Redacted<string> | undefined;
+  auth?: CreateDrainRequestDeliveryCase1Auth | undefined;
 }
 export type CreateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type CreateDrainRequestDeliveryCase2Compression = "gzip" | "none";
@@ -252,6 +279,31 @@ export interface CreateDrainRequest {
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way. */
   enableAutoPause?: boolean | undefined;
 }
+export type CreateDrainResponseBodyCase0DeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type CreateDrainResponseBodyCase0DeliveryCase0AuthCase0Type = "oidc";
+export interface CreateDrainResponseBodyCase0DeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: CreateDrainResponseBodyCase0DeliveryCase0AuthCase0Mode;
+  type: CreateDrainResponseBodyCase0DeliveryCase0AuthCase0Type;
+}
+export type CreateDrainResponseBodyCase0DeliveryCase0AuthCase1Mode = "token_exchange";
+export type CreateDrainResponseBodyCase0DeliveryCase0AuthCase1Type = "oidc";
+export interface CreateDrainResponseBodyCase0DeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: CreateDrainResponseBodyCase0DeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: CreateDrainResponseBodyCase0DeliveryCase0AuthCase1Type;
+}
+export type CreateDrainResponseBodyCase0DeliveryCase0Auth =
+  | CreateDrainResponseBodyCase0DeliveryCase0AuthCase0
+  | CreateDrainResponseBodyCase0DeliveryCase0AuthCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase0Compression = "gzip" | "none";
 export type CreateDrainResponseBodyCase0DeliveryCase0Encoding = "json" | "ndjson";
 export type CreateDrainResponseBodyCase0DeliveryCase0HeadersMap = {
@@ -266,6 +318,7 @@ export type CreateDrainResponseBodyCase0DeliveryCase0Secret =
   | CreateDrainResponseBodyCase0DeliveryCase0SecretCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase0Type = "http";
 export interface CreateDrainResponseBodyCase0DeliveryCase0 {
+  auth?: CreateDrainResponseBodyCase0DeliveryCase0Auth | undefined;
   compression?: CreateDrainResponseBodyCase0DeliveryCase0Compression | undefined;
   encoding: CreateDrainResponseBodyCase0DeliveryCase0Encoding;
   endpoint: string;
@@ -273,6 +326,31 @@ export interface CreateDrainResponseBodyCase0DeliveryCase0 {
   secret?: CreateDrainResponseBodyCase0DeliveryCase0Secret | undefined;
   type: CreateDrainResponseBodyCase0DeliveryCase0Type;
 }
+export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Type = "oidc";
+export interface CreateDrainResponseBodyCase0DeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode;
+  type: CreateDrainResponseBodyCase0DeliveryCase1AuthCase0Type;
+}
+export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase1Mode = "token_exchange";
+export type CreateDrainResponseBodyCase0DeliveryCase1AuthCase1Type = "oidc";
+export interface CreateDrainResponseBodyCase0DeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: CreateDrainResponseBodyCase0DeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: CreateDrainResponseBodyCase0DeliveryCase1AuthCase1Type;
+}
+export type CreateDrainResponseBodyCase0DeliveryCase1Auth =
+  | CreateDrainResponseBodyCase0DeliveryCase1AuthCase0
+  | CreateDrainResponseBodyCase0DeliveryCase1AuthCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase1Encoding = "json" | "proto";
 export type CreateDrainResponseBodyCase0DeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -288,6 +366,7 @@ export type CreateDrainResponseBodyCase0DeliveryCase1Secret =
   | CreateDrainResponseBodyCase0DeliveryCase1SecretCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase1Type = "otlphttp";
 export interface CreateDrainResponseBodyCase0DeliveryCase1 {
+  auth?: CreateDrainResponseBodyCase0DeliveryCase1Auth | undefined;
   encoding: CreateDrainResponseBodyCase0DeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: CreateDrainResponseBodyCase0DeliveryCase1HeadersMap;
@@ -445,9 +524,15 @@ export interface CreateDrainResponseBodyCase0FilterV2FilterCase1 {
   text: string;
   type: CreateDrainResponseBodyCase0FilterV2FilterCase1Type;
 }
+export type CreateDrainResponseBodyCase0FilterV2FilterCase2Type = "kql";
+export interface CreateDrainResponseBodyCase0FilterV2FilterCase2 {
+  text: string;
+  type: CreateDrainResponseBodyCase0FilterV2FilterCase2Type;
+}
 export type CreateDrainResponseBodyCase0FilterV2Filter =
   | CreateDrainResponseBodyCase0FilterV2FilterCase0
-  | CreateDrainResponseBodyCase0FilterV2FilterCase1;
+  | CreateDrainResponseBodyCase0FilterV2FilterCase1
+  | CreateDrainResponseBodyCase0FilterV2FilterCase2;
 export type CreateDrainResponseBodyCase0FilterV2Version = "v2";
 export interface CreateDrainResponseBodyCase0FilterV2 {
   filter: CreateDrainResponseBodyCase0FilterV2Filter;
@@ -476,6 +561,31 @@ export interface CreateDrainResponseBodyCase0 {
   enableAutoPause?: boolean | undefined;
   filterV2?: CreateDrainResponseBodyCase0FilterV2 | undefined;
 }
+export type CreateDrainResponseBodyCase1DeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type CreateDrainResponseBodyCase1DeliveryCase0AuthCase0Type = "oidc";
+export interface CreateDrainResponseBodyCase1DeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: CreateDrainResponseBodyCase1DeliveryCase0AuthCase0Mode;
+  type: CreateDrainResponseBodyCase1DeliveryCase0AuthCase0Type;
+}
+export type CreateDrainResponseBodyCase1DeliveryCase0AuthCase1Mode = "token_exchange";
+export type CreateDrainResponseBodyCase1DeliveryCase0AuthCase1Type = "oidc";
+export interface CreateDrainResponseBodyCase1DeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: CreateDrainResponseBodyCase1DeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: CreateDrainResponseBodyCase1DeliveryCase0AuthCase1Type;
+}
+export type CreateDrainResponseBodyCase1DeliveryCase0Auth =
+  | CreateDrainResponseBodyCase1DeliveryCase0AuthCase0
+  | CreateDrainResponseBodyCase1DeliveryCase0AuthCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase0Compression = "gzip" | "none";
 export type CreateDrainResponseBodyCase1DeliveryCase0Encoding = "json" | "ndjson";
 export type CreateDrainResponseBodyCase1DeliveryCase0HeadersMap = {
@@ -490,6 +600,7 @@ export type CreateDrainResponseBodyCase1DeliveryCase0Secret =
   | CreateDrainResponseBodyCase1DeliveryCase0SecretCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase0Type = "http";
 export interface CreateDrainResponseBodyCase1DeliveryCase0 {
+  auth?: CreateDrainResponseBodyCase1DeliveryCase0Auth | undefined;
   compression?: CreateDrainResponseBodyCase1DeliveryCase0Compression | undefined;
   encoding: CreateDrainResponseBodyCase1DeliveryCase0Encoding;
   endpoint: string;
@@ -497,6 +608,31 @@ export interface CreateDrainResponseBodyCase1DeliveryCase0 {
   secret?: CreateDrainResponseBodyCase1DeliveryCase0Secret | undefined;
   type: CreateDrainResponseBodyCase1DeliveryCase0Type;
 }
+export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Type = "oidc";
+export interface CreateDrainResponseBodyCase1DeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode;
+  type: CreateDrainResponseBodyCase1DeliveryCase1AuthCase0Type;
+}
+export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase1Mode = "token_exchange";
+export type CreateDrainResponseBodyCase1DeliveryCase1AuthCase1Type = "oidc";
+export interface CreateDrainResponseBodyCase1DeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: CreateDrainResponseBodyCase1DeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: CreateDrainResponseBodyCase1DeliveryCase1AuthCase1Type;
+}
+export type CreateDrainResponseBodyCase1DeliveryCase1Auth =
+  | CreateDrainResponseBodyCase1DeliveryCase1AuthCase0
+  | CreateDrainResponseBodyCase1DeliveryCase1AuthCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase1Encoding = "json" | "proto";
 export type CreateDrainResponseBodyCase1DeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -512,6 +648,7 @@ export type CreateDrainResponseBodyCase1DeliveryCase1Secret =
   | CreateDrainResponseBodyCase1DeliveryCase1SecretCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase1Type = "otlphttp";
 export interface CreateDrainResponseBodyCase1DeliveryCase1 {
+  auth?: CreateDrainResponseBodyCase1DeliveryCase1Auth | undefined;
   encoding: CreateDrainResponseBodyCase1DeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: CreateDrainResponseBodyCase1DeliveryCase1HeadersMap;
@@ -660,9 +797,15 @@ export interface CreateDrainResponseBodyCase1FilterV2FilterCase1 {
   text: string;
   type: CreateDrainResponseBodyCase1FilterV2FilterCase1Type;
 }
+export type CreateDrainResponseBodyCase1FilterV2FilterCase2Type = "kql";
+export interface CreateDrainResponseBodyCase1FilterV2FilterCase2 {
+  text: string;
+  type: CreateDrainResponseBodyCase1FilterV2FilterCase2Type;
+}
 export type CreateDrainResponseBodyCase1FilterV2Filter =
   | CreateDrainResponseBodyCase1FilterV2FilterCase0
-  | CreateDrainResponseBodyCase1FilterV2FilterCase1;
+  | CreateDrainResponseBodyCase1FilterV2FilterCase1
+  | CreateDrainResponseBodyCase1FilterV2FilterCase2;
 export type CreateDrainResponseBodyCase1FilterV2Version = "v2";
 export interface CreateDrainResponseBodyCase1FilterV2 {
   filter: CreateDrainResponseBodyCase1FilterV2Filter;
@@ -732,6 +875,31 @@ export interface GetDrainRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type GetDrainResponseDeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type GetDrainResponseDeliveryCase0AuthCase0Type = "oidc";
+export interface GetDrainResponseDeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainResponseDeliveryCase0AuthCase0Mode;
+  type: GetDrainResponseDeliveryCase0AuthCase0Type;
+}
+export type GetDrainResponseDeliveryCase0AuthCase1Mode = "token_exchange";
+export type GetDrainResponseDeliveryCase0AuthCase1Type = "oidc";
+export interface GetDrainResponseDeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainResponseDeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainResponseDeliveryCase0AuthCase1Type;
+}
+export type GetDrainResponseDeliveryCase0Auth =
+  | GetDrainResponseDeliveryCase0AuthCase0
+  | GetDrainResponseDeliveryCase0AuthCase1;
 export type GetDrainResponseDeliveryCase0Compression = "gzip" | "none";
 export type GetDrainResponseDeliveryCase0Encoding = "json" | "ndjson";
 export type GetDrainResponseDeliveryCase0HeadersMap = { [key: string]: string | undefined };
@@ -742,6 +910,7 @@ export interface GetDrainResponseDeliveryCase0SecretCase1 {
 export type GetDrainResponseDeliveryCase0Secret = string | GetDrainResponseDeliveryCase0SecretCase1;
 export type GetDrainResponseDeliveryCase0Type = "http";
 export interface GetDrainResponseDeliveryCase0 {
+  auth?: GetDrainResponseDeliveryCase0Auth | undefined;
   compression?: GetDrainResponseDeliveryCase0Compression | undefined;
   encoding: GetDrainResponseDeliveryCase0Encoding;
   endpoint: string;
@@ -749,6 +918,31 @@ export interface GetDrainResponseDeliveryCase0 {
   secret?: GetDrainResponseDeliveryCase0Secret | undefined;
   type: GetDrainResponseDeliveryCase0Type;
 }
+export type GetDrainResponseDeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type GetDrainResponseDeliveryCase1AuthCase0Type = "oidc";
+export interface GetDrainResponseDeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainResponseDeliveryCase1AuthCase0Mode;
+  type: GetDrainResponseDeliveryCase1AuthCase0Type;
+}
+export type GetDrainResponseDeliveryCase1AuthCase1Mode = "token_exchange";
+export type GetDrainResponseDeliveryCase1AuthCase1Type = "oidc";
+export interface GetDrainResponseDeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainResponseDeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainResponseDeliveryCase1AuthCase1Type;
+}
+export type GetDrainResponseDeliveryCase1Auth =
+  | GetDrainResponseDeliveryCase1AuthCase0
+  | GetDrainResponseDeliveryCase1AuthCase1;
 export type GetDrainResponseDeliveryCase1Encoding = "json" | "proto";
 export type GetDrainResponseDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type GetDrainResponseDeliveryCase1HeadersMap = { [key: string]: string | undefined };
@@ -759,6 +953,7 @@ export interface GetDrainResponseDeliveryCase1SecretCase1 {
 export type GetDrainResponseDeliveryCase1Secret = string | GetDrainResponseDeliveryCase1SecretCase1;
 export type GetDrainResponseDeliveryCase1Type = "otlphttp";
 export interface GetDrainResponseDeliveryCase1 {
+  auth?: GetDrainResponseDeliveryCase1Auth | undefined;
   encoding: GetDrainResponseDeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainResponseDeliveryCase1HeadersMap;
@@ -902,9 +1097,15 @@ export interface GetDrainResponseFilterV2FilterCase1 {
   text: string;
   type: GetDrainResponseFilterV2FilterCase1Type;
 }
+export type GetDrainResponseFilterV2FilterCase2Type = "kql";
+export interface GetDrainResponseFilterV2FilterCase2 {
+  text: string;
+  type: GetDrainResponseFilterV2FilterCase2Type;
+}
 export type GetDrainResponseFilterV2Filter =
   | GetDrainResponseFilterV2FilterCase0
-  | GetDrainResponseFilterV2FilterCase1;
+  | GetDrainResponseFilterV2FilterCase1
+  | GetDrainResponseFilterV2FilterCase2;
 export type GetDrainResponseFilterV2Version = "v2";
 export interface GetDrainResponseFilterV2 {
   filter: GetDrainResponseFilterV2Filter;
@@ -943,6 +1144,31 @@ export interface GetDrainsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0Type = "oidc";
+export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0Mode;
+  type: GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0Type;
+}
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1Mode = "token_exchange";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1Type = "oidc";
+export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1Type;
+}
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Auth =
+  | GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase0
+  | GetDrainsResponseDrainsCase0ItemDeliveryCase0AuthCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Compression = "gzip" | "none";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Encoding = "json" | "ndjson";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0HeadersMap = {
@@ -957,6 +1183,7 @@ export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Secret =
   | GetDrainsResponseDrainsCase0ItemDeliveryCase0SecretCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Type = "http";
 export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0 {
+  auth?: GetDrainsResponseDrainsCase0ItemDeliveryCase0Auth | undefined;
   compression?: GetDrainsResponseDrainsCase0ItemDeliveryCase0Compression | undefined;
   encoding: GetDrainsResponseDrainsCase0ItemDeliveryCase0Encoding;
   endpoint: string;
@@ -964,6 +1191,31 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0 {
   secret?: GetDrainsResponseDrainsCase0ItemDeliveryCase0Secret | undefined;
   type: GetDrainsResponseDrainsCase0ItemDeliveryCase0Type;
 }
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Type = "oidc";
+export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Mode;
+  type: GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0Type;
+}
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1Mode = "token_exchange";
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1Type = "oidc";
+export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1Type;
+}
+export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Auth =
+  | GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase0
+  | GetDrainsResponseDrainsCase0ItemDeliveryCase1AuthCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Encoding = "json" | "proto";
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -979,6 +1231,7 @@ export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Secret =
   | GetDrainsResponseDrainsCase0ItemDeliveryCase1SecretCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Type = "otlphttp";
 export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1 {
+  auth?: GetDrainsResponseDrainsCase0ItemDeliveryCase1Auth | undefined;
   encoding: GetDrainsResponseDrainsCase0ItemDeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainsResponseDrainsCase0ItemDeliveryCase1HeadersMap;
@@ -1131,9 +1384,15 @@ export interface GetDrainsResponseDrainsCase0ItemFilterV2FilterCase1 {
   text: string;
   type: GetDrainsResponseDrainsCase0ItemFilterV2FilterCase1Type;
 }
+export type GetDrainsResponseDrainsCase0ItemFilterV2FilterCase2Type = "kql";
+export interface GetDrainsResponseDrainsCase0ItemFilterV2FilterCase2 {
+  text: string;
+  type: GetDrainsResponseDrainsCase0ItemFilterV2FilterCase2Type;
+}
 export type GetDrainsResponseDrainsCase0ItemFilterV2Filter =
   | GetDrainsResponseDrainsCase0ItemFilterV2FilterCase0
-  | GetDrainsResponseDrainsCase0ItemFilterV2FilterCase1;
+  | GetDrainsResponseDrainsCase0ItemFilterV2FilterCase1
+  | GetDrainsResponseDrainsCase0ItemFilterV2FilterCase2;
 export type GetDrainsResponseDrainsCase0ItemFilterV2Version = "v2";
 export interface GetDrainsResponseDrainsCase0ItemFilterV2 {
   filter: GetDrainsResponseDrainsCase0ItemFilterV2Filter;
@@ -1163,6 +1422,31 @@ export interface GetDrainsResponseDrainsCase0Item {
   filterV2?: GetDrainsResponseDrainsCase0ItemFilterV2 | undefined;
 }
 export type GetDrainsResponseDrainsCase0List = Array<GetDrainsResponseDrainsCase0Item>;
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0Type = "oidc";
+export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0Mode;
+  type: GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0Type;
+}
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1Mode = "token_exchange";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1Type = "oidc";
+export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1Type;
+}
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Auth =
+  | GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase0
+  | GetDrainsResponseDrainsCase1ItemDeliveryCase0AuthCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Compression = "gzip" | "none";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Encoding = "json" | "ndjson";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0HeadersMap = {
@@ -1177,6 +1461,7 @@ export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Secret =
   | GetDrainsResponseDrainsCase1ItemDeliveryCase0SecretCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Type = "http";
 export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0 {
+  auth?: GetDrainsResponseDrainsCase1ItemDeliveryCase0Auth | undefined;
   compression?: GetDrainsResponseDrainsCase1ItemDeliveryCase0Compression | undefined;
   encoding: GetDrainsResponseDrainsCase1ItemDeliveryCase0Encoding;
   endpoint: string;
@@ -1184,6 +1469,31 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0 {
   secret?: GetDrainsResponseDrainsCase1ItemDeliveryCase0Secret | undefined;
   type: GetDrainsResponseDrainsCase1ItemDeliveryCase0Type;
 }
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Type = "oidc";
+export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Mode;
+  type: GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0Type;
+}
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1Mode = "token_exchange";
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1Type = "oidc";
+export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1Type;
+}
+export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Auth =
+  | GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase0
+  | GetDrainsResponseDrainsCase1ItemDeliveryCase1AuthCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Encoding = "json" | "proto";
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -1199,6 +1509,7 @@ export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Secret =
   | GetDrainsResponseDrainsCase1ItemDeliveryCase1SecretCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Type = "otlphttp";
 export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1 {
+  auth?: GetDrainsResponseDrainsCase1ItemDeliveryCase1Auth | undefined;
   encoding: GetDrainsResponseDrainsCase1ItemDeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: GetDrainsResponseDrainsCase1ItemDeliveryCase1HeadersMap;
@@ -1351,9 +1662,15 @@ export interface GetDrainsResponseDrainsCase1ItemFilterV2FilterCase1 {
   text: string;
   type: GetDrainsResponseDrainsCase1ItemFilterV2FilterCase1Type;
 }
+export type GetDrainsResponseDrainsCase1ItemFilterV2FilterCase2Type = "kql";
+export interface GetDrainsResponseDrainsCase1ItemFilterV2FilterCase2 {
+  text: string;
+  type: GetDrainsResponseDrainsCase1ItemFilterV2FilterCase2Type;
+}
 export type GetDrainsResponseDrainsCase1ItemFilterV2Filter =
   | GetDrainsResponseDrainsCase1ItemFilterV2FilterCase0
-  | GetDrainsResponseDrainsCase1ItemFilterV2FilterCase1;
+  | GetDrainsResponseDrainsCase1ItemFilterV2FilterCase1
+  | GetDrainsResponseDrainsCase1ItemFilterV2FilterCase2;
 export type GetDrainsResponseDrainsCase1ItemFilterV2Version = "v2";
 export interface GetDrainsResponseDrainsCase1ItemFilterV2 {
   filter: GetDrainsResponseDrainsCase1ItemFilterV2Filter;
@@ -1417,6 +1734,11 @@ export type TestDrainRequestSchemasMap = {
 export type TestDrainRequestDeliveryCase0Compression = "gzip" | "none";
 export type TestDrainRequestDeliveryCase0Encoding = "json" | "ndjson";
 export type TestDrainRequestDeliveryCase0HeadersMap = { [key: string]: string | undefined };
+export type TestDrainRequestDeliveryCase0AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type TestDrainRequestDeliveryCase0AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type TestDrainRequestDeliveryCase0Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface TestDrainRequestDeliveryCase0 {
   type: string;
   endpoint: string;
@@ -1424,16 +1746,23 @@ export interface TestDrainRequestDeliveryCase0 {
   encoding: TestDrainRequestDeliveryCase0Encoding | (string & {});
   headers: TestDrainRequestDeliveryCase0HeadersMap;
   secret?: string | Redacted.Redacted<string> | undefined;
+  auth?: TestDrainRequestDeliveryCase0Auth | undefined;
 }
 export type TestDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type TestDrainRequestDeliveryCase1Encoding = "proto" | "json";
 export type TestDrainRequestDeliveryCase1HeadersMap = { [key: string]: string | undefined };
+export type TestDrainRequestDeliveryCase1AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type TestDrainRequestDeliveryCase1AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type TestDrainRequestDeliveryCase1Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface TestDrainRequestDeliveryCase1 {
   type: string;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: TestDrainRequestDeliveryCase1Encoding | (string & {});
   headers: TestDrainRequestDeliveryCase1HeadersMap;
   secret?: string | Redacted.Redacted<string> | undefined;
+  auth?: TestDrainRequestDeliveryCase1Auth | undefined;
 }
 export type TestDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type TestDrainRequestDeliveryCase2Compression = "gzip" | "none";
@@ -1516,8 +1845,10 @@ export interface UpdateDrainRequestFilterCase1FilterCase0 {
   deployment?: UpdateDrainRequestFilterCase1FilterCase0Deployment | undefined;
 }
 export type UpdateDrainRequestFilterCase1FilterCase1 = CreateDrainRequestFilterFilterCase1;
+export type UpdateDrainRequestFilterCase1FilterCase2 = CreateDrainRequestFilterFilterCase1;
 export type UpdateDrainRequestFilterCase1Filter =
   | UpdateDrainRequestFilterCase1FilterCase0
+  | CreateDrainRequestFilterFilterCase1
   | CreateDrainRequestFilterFilterCase1;
 export interface UpdateDrainRequestFilterCase1 {
   version: string;
@@ -1531,6 +1862,11 @@ export type UpdateDrainRequestSchemasMap = {
 export type UpdateDrainRequestDeliveryCase0Compression = "gzip" | "none";
 export type UpdateDrainRequestDeliveryCase0Encoding = "json" | "ndjson";
 export type UpdateDrainRequestDeliveryCase0HeadersMap = { [key: string]: string | undefined };
+export type UpdateDrainRequestDeliveryCase0AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type UpdateDrainRequestDeliveryCase0AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type UpdateDrainRequestDeliveryCase0Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface UpdateDrainRequestDeliveryCase0 {
   type: string;
   endpoint: string;
@@ -1538,16 +1874,23 @@ export interface UpdateDrainRequestDeliveryCase0 {
   encoding: UpdateDrainRequestDeliveryCase0Encoding | (string & {});
   headers: UpdateDrainRequestDeliveryCase0HeadersMap;
   secret?: string | Redacted.Redacted<string> | undefined;
+  auth?: UpdateDrainRequestDeliveryCase0Auth | undefined;
 }
 export type UpdateDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type UpdateDrainRequestDeliveryCase1Encoding = "proto" | "json";
 export type UpdateDrainRequestDeliveryCase1HeadersMap = { [key: string]: string | undefined };
+export type UpdateDrainRequestDeliveryCase1AuthCase0 = CreateDrainRequestDeliveryCase0AuthCase0;
+export type UpdateDrainRequestDeliveryCase1AuthCase1 = CreateDrainRequestDeliveryCase0AuthCase1;
+export type UpdateDrainRequestDeliveryCase1Auth =
+  | CreateDrainRequestDeliveryCase0AuthCase0
+  | CreateDrainRequestDeliveryCase0AuthCase1;
 export interface UpdateDrainRequestDeliveryCase1 {
   type: string;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   encoding: UpdateDrainRequestDeliveryCase1Encoding | (string & {});
   headers: UpdateDrainRequestDeliveryCase1HeadersMap;
   secret?: string | Redacted.Redacted<string> | undefined;
+  auth?: UpdateDrainRequestDeliveryCase1Auth | undefined;
 }
 export type UpdateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type UpdateDrainRequestDeliveryCase2Compression = "gzip" | "none";
@@ -1624,6 +1967,31 @@ export interface UpdateDrainRequest {
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way. */
   enableAutoPause?: boolean | undefined;
 }
+export type UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0Type = "oidc";
+export interface UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0Mode;
+  type: UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0Type;
+}
+export type UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1Mode = "token_exchange";
+export type UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1Type = "oidc";
+export interface UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1Type;
+}
+export type UpdateDrainResponseBodyCase0DeliveryCase0Auth =
+  | UpdateDrainResponseBodyCase0DeliveryCase0AuthCase0
+  | UpdateDrainResponseBodyCase0DeliveryCase0AuthCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase0Compression = "gzip" | "none";
 export type UpdateDrainResponseBodyCase0DeliveryCase0Encoding = "json" | "ndjson";
 export type UpdateDrainResponseBodyCase0DeliveryCase0HeadersMap = {
@@ -1638,6 +2006,7 @@ export type UpdateDrainResponseBodyCase0DeliveryCase0Secret =
   | UpdateDrainResponseBodyCase0DeliveryCase0SecretCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase0Type = "http";
 export interface UpdateDrainResponseBodyCase0DeliveryCase0 {
+  auth?: UpdateDrainResponseBodyCase0DeliveryCase0Auth | undefined;
   compression?: UpdateDrainResponseBodyCase0DeliveryCase0Compression | undefined;
   encoding: UpdateDrainResponseBodyCase0DeliveryCase0Encoding;
   endpoint: string;
@@ -1645,6 +2014,31 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase0 {
   secret?: UpdateDrainResponseBodyCase0DeliveryCase0Secret | undefined;
   type: UpdateDrainResponseBodyCase0DeliveryCase0Type;
 }
+export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Type = "oidc";
+export interface UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Mode;
+  type: UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0Type;
+}
+export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1Mode = "token_exchange";
+export type UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1Type = "oidc";
+export interface UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1Type;
+}
+export type UpdateDrainResponseBodyCase0DeliveryCase1Auth =
+  | UpdateDrainResponseBodyCase0DeliveryCase1AuthCase0
+  | UpdateDrainResponseBodyCase0DeliveryCase1AuthCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase1Encoding = "json" | "proto";
 export type UpdateDrainResponseBodyCase0DeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -1660,6 +2054,7 @@ export type UpdateDrainResponseBodyCase0DeliveryCase1Secret =
   | UpdateDrainResponseBodyCase0DeliveryCase1SecretCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase1Type = "otlphttp";
 export interface UpdateDrainResponseBodyCase0DeliveryCase1 {
+  auth?: UpdateDrainResponseBodyCase0DeliveryCase1Auth | undefined;
   encoding: UpdateDrainResponseBodyCase0DeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: UpdateDrainResponseBodyCase0DeliveryCase1HeadersMap;
@@ -1808,9 +2203,15 @@ export interface UpdateDrainResponseBodyCase0FilterV2FilterCase1 {
   text: string;
   type: UpdateDrainResponseBodyCase0FilterV2FilterCase1Type;
 }
+export type UpdateDrainResponseBodyCase0FilterV2FilterCase2Type = "kql";
+export interface UpdateDrainResponseBodyCase0FilterV2FilterCase2 {
+  text: string;
+  type: UpdateDrainResponseBodyCase0FilterV2FilterCase2Type;
+}
 export type UpdateDrainResponseBodyCase0FilterV2Filter =
   | UpdateDrainResponseBodyCase0FilterV2FilterCase0
-  | UpdateDrainResponseBodyCase0FilterV2FilterCase1;
+  | UpdateDrainResponseBodyCase0FilterV2FilterCase1
+  | UpdateDrainResponseBodyCase0FilterV2FilterCase2;
 export type UpdateDrainResponseBodyCase0FilterV2Version = "v2";
 export interface UpdateDrainResponseBodyCase0FilterV2 {
   filter: UpdateDrainResponseBodyCase0FilterV2Filter;
@@ -1839,6 +2240,31 @@ export interface UpdateDrainResponseBodyCase0 {
   enableAutoPause?: boolean | undefined;
   filterV2?: UpdateDrainResponseBodyCase0FilterV2 | undefined;
 }
+export type UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0Mode = "jwt_bearer";
+export type UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0Type = "oidc";
+export interface UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0Mode;
+  type: UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0Type;
+}
+export type UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1Mode = "token_exchange";
+export type UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1Type = "oidc";
+export interface UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1Type;
+}
+export type UpdateDrainResponseBodyCase1DeliveryCase0Auth =
+  | UpdateDrainResponseBodyCase1DeliveryCase0AuthCase0
+  | UpdateDrainResponseBodyCase1DeliveryCase0AuthCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase0Compression = "gzip" | "none";
 export type UpdateDrainResponseBodyCase1DeliveryCase0Encoding = "json" | "ndjson";
 export type UpdateDrainResponseBodyCase1DeliveryCase0HeadersMap = {
@@ -1853,6 +2279,7 @@ export type UpdateDrainResponseBodyCase1DeliveryCase0Secret =
   | UpdateDrainResponseBodyCase1DeliveryCase0SecretCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase0Type = "http";
 export interface UpdateDrainResponseBodyCase1DeliveryCase0 {
+  auth?: UpdateDrainResponseBodyCase1DeliveryCase0Auth | undefined;
   compression?: UpdateDrainResponseBodyCase1DeliveryCase0Compression | undefined;
   encoding: UpdateDrainResponseBodyCase1DeliveryCase0Encoding;
   endpoint: string;
@@ -1860,6 +2287,31 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase0 {
   secret?: UpdateDrainResponseBodyCase1DeliveryCase0Secret | undefined;
   type: UpdateDrainResponseBodyCase1DeliveryCase0Type;
 }
+export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode = "jwt_bearer";
+export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Type = "oidc";
+export interface UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  mode: UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Mode;
+  type: UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0Type;
+}
+export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1Mode = "token_exchange";
+export type UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1Type = "oidc";
+export interface UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1 {
+  /** Defaults to `https://vercel.com/<ownerSlug>` at delivery time. */
+  audience?: string | undefined;
+  /** RFC 9396 authorization details, as a JSON object or array string. */
+  authorizationDetails?: string | undefined;
+  clientId?: string | undefined;
+  mode: UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1Mode;
+  resource?: string | undefined;
+  scope?: string | undefined;
+  tokenUrl: string;
+  type: UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1Type;
+}
+export type UpdateDrainResponseBodyCase1DeliveryCase1Auth =
+  | UpdateDrainResponseBodyCase1DeliveryCase1AuthCase0
+  | UpdateDrainResponseBodyCase1DeliveryCase1AuthCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase1Encoding = "json" | "proto";
 export type UpdateDrainResponseBodyCase1DeliveryCase1Endpoint =
   CreateDrainRequestDeliveryCase1Endpoint;
@@ -1875,6 +2327,7 @@ export type UpdateDrainResponseBodyCase1DeliveryCase1Secret =
   | UpdateDrainResponseBodyCase1DeliveryCase1SecretCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase1Type = "otlphttp";
 export interface UpdateDrainResponseBodyCase1DeliveryCase1 {
+  auth?: UpdateDrainResponseBodyCase1DeliveryCase1Auth | undefined;
   encoding: UpdateDrainResponseBodyCase1DeliveryCase1Encoding;
   endpoint: CreateDrainRequestDeliveryCase1Endpoint;
   headers: UpdateDrainResponseBodyCase1DeliveryCase1HeadersMap;
@@ -2023,9 +2476,15 @@ export interface UpdateDrainResponseBodyCase1FilterV2FilterCase1 {
   text: string;
   type: UpdateDrainResponseBodyCase1FilterV2FilterCase1Type;
 }
+export type UpdateDrainResponseBodyCase1FilterV2FilterCase2Type = "kql";
+export interface UpdateDrainResponseBodyCase1FilterV2FilterCase2 {
+  text: string;
+  type: UpdateDrainResponseBodyCase1FilterV2FilterCase2Type;
+}
 export type UpdateDrainResponseBodyCase1FilterV2Filter =
   | UpdateDrainResponseBodyCase1FilterV2FilterCase0
-  | UpdateDrainResponseBodyCase1FilterV2FilterCase1;
+  | UpdateDrainResponseBodyCase1FilterV2FilterCase1
+  | UpdateDrainResponseBodyCase1FilterV2FilterCase2;
 export type UpdateDrainResponseBodyCase1FilterV2Version = "v2";
 export interface UpdateDrainResponseBodyCase1FilterV2 {
   filter: UpdateDrainResponseBodyCase1FilterV2Filter;

@@ -491,8 +491,8 @@ export interface V2AppsCreateAppResponseBody {
   meta: Meta;
   data: V2AppsCreateAppResponseData;
 }
-/** The type of the resource that an environment connects to. */
-export type ConnectionResourceType = "planetscale_database";
+/** The type of the resource that an environment connects to. `app` is another app in the same project, reached over private networking. */
+export type ConnectionResourceType = "planetscale_database" | "app";
 /** The names of the environment variables that each deployment of the environment gets. Each one has a connection URL. Leave out an optional member and deployments do not get that URL. */
 export interface PlanetscaleConnectionEnvVars {
   /** The variable with the read-write URL. On Postgres it goes through PgBouncer. */
@@ -508,12 +508,32 @@ export interface PlanetscaleDatabaseConnectionConfig {
   branch: string;
   envVars: PlanetscaleConnectionEnvVars;
 }
-/** The config of a connection. It has one member, named after the type of the resource. */
+/** The name of the environment variable that each deployment of the environment gets. Its value is the private hostname of the target app, unique to each deployment. */
+export interface AppConnectionEnvVars {
+  /** The variable with the hostname. `UNKEY`, `self`, and names that start with `UNKEY_` or `KUBERNETES_` are reserved. No variable or other connection of the environment can use the same name. */
+  host: string;
+}
+/** Automatic environment selection or an explicit target environment. */
+export type ConnectionTargetType = "automatic" | "environment";
+/** Which deployment of the target app the connection reaches. */
+export interface ConnectionTarget {
+  type: ConnectionTargetType | (string & {});
+  /** The environment of the target app that the connection reaches. Present only when `type` is `environment`. */
+  environmentId?: string | undefined;
+}
+/** How an environment connects to another app of the project over private networking. */
+export interface AppConnectionConfig {
+  envVars: AppConnectionEnvVars;
+  target: ConnectionTarget;
+}
+/** The config of a connection. It has exactly one member, named after the type of the resource. */
 export interface ConnectionConfig {
   planetscaleDatabase?: PlanetscaleDatabaseConnectionConfig | undefined;
+  app?: AppConnectionConfig | undefined;
 }
 export interface CreateConnectionRequest {
   project: string;
+  /** The resource to connect to. A PlanetScale database by its ID or name, or a target app by its ID or slug. */
   resourceId: string;
   resourceType: ConnectionResourceType | (string & {});
   app: string;
@@ -962,6 +982,8 @@ export interface EnvironmentHealthcheck {
 export type EnvironmentShutdownSignal = "SIGTERM" | "SIGINT" | "SIGQUIT" | "SIGKILL";
 /** Protocol used to reach the container. */
 export type EnvironmentUpstreamProtocol = "http1" | "h2c";
+/** Who can reach the app's deployments. `public` gives each deployment generated domains and allows custom domains. `private` gives no public domains. A change applies to the next deployment. */
+export type EnvironmentIngressMode = "public" | "private";
 /** Min and max replica bounds for autoscaling in a region. */
 export interface Replicas {
   /** Minimum number of replicas. */
@@ -1007,6 +1029,8 @@ export interface EnvironmentsUpdateSettingsRequest {
   shutdownSignal?: EnvironmentShutdownSignal | (string & {}) | undefined;
   /** Protocol used to reach the upstream container. Omit to leave unchanged. */
   upstreamProtocol?: EnvironmentUpstreamProtocol | (string & {}) | undefined;
+  /** Who can reach the app's deployments. Applies to the next deployment. `private` fails with 412 while the environment has custom domains. Omit to leave unchanged. */
+  ingressMode?: EnvironmentIngressMode | (string & {}) | undefined;
   /** Path to the OpenAPI spec file within the build. Must start with a slash. Omit to leave unchanged; set null to clear. */
   openapiSpecPath?: string | null | undefined;
   /** Desired set of regions with per-region replica bounds. Omit to leave regions unchanged; when present, this replaces the full set (regions absent from the list are removed). At least one region is required; an empty list is rejected because an environment cannot have zero regions. */
@@ -1413,6 +1437,7 @@ export interface DeploymentRuntime {
   command: DeploymentRuntimeCommandList;
   shutdownSignal: EnvironmentShutdownSignal;
   upstreamProtocol: EnvironmentUpstreamProtocol;
+  ingressMode?: EnvironmentIngressMode | undefined;
   /** HTTP health probe configuration. Omitted when no healthcheck is configured. */
   healthcheck?: EnvironmentHealthcheck | undefined;
 }
@@ -1513,6 +1538,7 @@ export interface EnvironmentRuntime {
   healthcheck?: EnvironmentHealthcheck | undefined;
   shutdownSignal: EnvironmentShutdownSignal;
   upstreamProtocol: EnvironmentUpstreamProtocol;
+  ingressMode?: EnvironmentIngressMode | undefined;
   /** Path to the OpenAPI spec served by the container, if any. */
   openapiSpecPath?: string | undefined;
 }
@@ -1871,20 +1897,20 @@ export interface V2KeysRemoveRolesResponseBody {
   data: V2KeysRemoveRolesResponseData;
 }
 export interface KeysRerollKeyRequest {
-  /** The database identifier of the key to reroll. This is the unique ID returned when creating or listing keys, NOT the actual API key token. You can find this ID in: - The response from `keys.createKey` - Key verification responses - The Unkey dashboard - API key listing endpoints */
+  /** The ID of the key to reroll. */
   keyId: string;
-  /** Duration in milliseconds until the ORIGINAL key is revoked, starting from now. This parameter controls the overlap period for key rotation: - Set to `0` to revoke the original key immediately - Positive values keep the original key active for the specified duration - Set to `null` to keep the original key active; it keeps its current expiration, if any - Allows graceful migration by giving users time to update their credentials Common overlap periods: - Immediate revocation: 0 - 1 hour grace period: 3600000 - 24 hours grace period: 86400000 - 7 days grace period: 604800000 - 30 days grace period: 2592000000 */
+  /** Milliseconds until the original key expires. `0` expires it immediately. `null` keeps its current expiration. */
   expiration: number | null;
 }
-export interface V2KeysRerollKeyResponseData {
-  /** The unique identifier for the newly created key. This is NOT the actual API key token, but a reference ID for management operations. Store this ID to: - Update or revoke the key later - Track the key in your database - Display in admin dashboards (safe to log) Note: This is a new ID - the original key retains its own ID. */
+export interface V3KeysRerollKeyResponseData {
+  /** The new key's ID. The original key keeps its own ID. */
   keyId: string;
-  /** The newly generated API key token (the actual secret that authenticates requests). **SECURITY CRITICAL:** - This is the only time you'll receive the complete key - Unkey stores only a hashed version (unless the original key was created with `recoverable=true`) - Never log, store, or expose this value in your systems - Transmit directly to the end user via secure channels only - If lost and not recoverable, you must reroll or create a new key The key format follows: `[prefix]_[random_bytes]` - Prefix is extracted from the original key or uses API default - Random bytes follow API configuration (default: 16 bytes) This is NOT the keyId - it's the actual secret token used for authentication. */
+  /** The new plaintext key. Give it to your user over a secure channel, and do not log it. This response is the only place you can get it, unless the keyspace enables recovery. */
   key: string;
 }
-export interface V2KeysRerollKeyResponseBody {
+export interface V3KeysRerollKeyResponseBody {
   meta: Meta;
-  data: V2KeysRerollKeyResponseData;
+  data: V3KeysRerollKeyResponseData;
 }
 /** The permissions to set for this key. This is a complete replacement operation - it overwrites all existing direct permissions with this new set. Key behaviors: - Providing an empty array removes all direct permissions from the key - This only affects direct permissions - permissions granted through roles are not affected - All existing direct permissions not included in this list will be removed To create missing permission slugs in the key's project, your root key must also have `unkey:v1:{workspace_id}:projects/{project_id}/rbac/permissions/*#write`. Without this grant, the operation returns HTTP 403. Setting existing permissions does not require this additional grant. */
 export type KeysSetPermissionsRequestPermissionsList = Array<string>;
@@ -1955,9 +1981,10 @@ export interface V2AppsListAppsResponseBody {
 }
 export interface ListConnectionsRequest {
   project: string;
-  /** Restrict results to the connections of a single resource, identified by its ID or name. Leave it out to list the connections of every resource of the type. */
+  /** Restrict results to the connections of a single resource, identified by its ID or name. Leave it out to list the connections of every resource of the type. Requires `resourceType` to also be set. */
   resourceId?: string | undefined;
-  resourceType: ConnectionResourceType | (string & {});
+  /** Restrict results to connections to resources of one type. Leave it out to list the connections of every type that the key can read. */
+  resourceType?: ConnectionResourceType | (string & {}) | undefined;
   /** Restrict results to the environments of a single app of the project, identified by its ID or slug. */
   app?: string | undefined;
   /** Restrict results to a single environment, identified by its ID or slug. Requires `app` to also be set. */
@@ -2643,8 +2670,9 @@ export type PortalCreateSessionRequestScopesItem =
   | "keys:read"
   | "keys:reroll"
   | "keys:create"
+  | "keys:delete"
   | "analytics:read";
-/** The capabilities granted to the end user in the Portal, from a fixed vocabulary. All capabilities are scoped to this end user: key capabilities (`keys:*`) apply only to keys the end user owns within the keyspace configured on the portal. An end user can never see another identity's keys. Rerolling, key creation, and usage analytics are all reached from the keys page, so `keys:reroll`, `keys:create`, and `analytics:read` each require `keys:read` in the same session; requesting any of them without it is rejected. `keys:create` lets the end user create keys for themselves, bounded by the `keyCreation` policy, which it requires. It is not available on a portal mapped to an app. Created keys never carry credits, so do not grant it if you bill on credits. Created keys are ordinary keys in your keyspace: they keep working after the session ends, until they expire or you revoke them. Each scope requires the equivalent permission on your own root key. See Required Permissions on this operation. */
+/** The capabilities granted to the end user in the Portal, from a fixed vocabulary. All capabilities are scoped to this end user: key capabilities (`keys:*`) apply only to keys the end user owns within the keyspace configured on the portal. An end user can never see another identity's keys. Rerolling, key creation, key deletion, and usage analytics are all reached from the keys page, so `keys:reroll`, `keys:create`, `keys:delete`, and `analytics:read` each require `keys:read` in the same session; requesting any of them without it is rejected. `keys:create` lets the end user create keys for themselves, bounded by the `keyCreation` policy, which it requires. It is not available on a portal mapped to an app. Created keys never carry credits, so do not grant it if you bill on credits. Created keys are ordinary keys in your keyspace: they keep working after the session ends, until they expire or you revoke them. `keys:delete` lets the end user delete their own keys. The key stops verifying and can't be restored, but its record is kept for audit logs and analytics. It is not available on a portal mapped to an app. Each scope requires the equivalent permission on your own root key. See Required Permissions on this operation. */
 export type PortalCreateSessionRequestScopesList = Array<
   PortalCreateSessionRequestScopesItem | (string & {})
 >;
@@ -2698,7 +2726,7 @@ export interface PortalCreateSessionRequest {
   portal: string;
   /** The end user's identifier in the customer's system. Accepts arbitrary string values (user IDs, emails, UUIDs, etc.). */
   externalId: string;
-  /** The capabilities granted to the end user in the Portal, from a fixed vocabulary. All capabilities are scoped to this end user: key capabilities (`keys:*`) apply only to keys the end user owns within the keyspace configured on the portal. An end user can never see another identity's keys. Rerolling, key creation, and usage analytics are all reached from the keys page, so `keys:reroll`, `keys:create`, and `analytics:read` each require `keys:read` in the same session; requesting any of them without it is rejected. `keys:create` lets the end user create keys for themselves, bounded by the `keyCreation` policy, which it requires. It is not available on a portal mapped to an app. Created keys never carry credits, so do not grant it if you bill on credits. Created keys are ordinary keys in your keyspace: they keep working after the session ends, until they expire or you revoke them. Each scope requires the equivalent permission on your own root key. See Required Permissions on this operation. */
+  /** The capabilities granted to the end user in the Portal, from a fixed vocabulary. All capabilities are scoped to this end user: key capabilities (`keys:*`) apply only to keys the end user owns within the keyspace configured on the portal. An end user can never see another identity's keys. Rerolling, key creation, key deletion, and usage analytics are all reached from the keys page, so `keys:reroll`, `keys:create`, `keys:delete`, and `analytics:read` each require `keys:read` in the same session; requesting any of them without it is rejected. `keys:create` lets the end user create keys for themselves, bounded by the `keyCreation` policy, which it requires. It is not available on a portal mapped to an app. Created keys never carry credits, so do not grant it if you bill on credits. Created keys are ordinary keys in your keyspace: they keep working after the session ends, until they expire or you revoke them. `keys:delete` lets the end user delete their own keys. The key stops verifying and can't be restored, but its record is kept for audit logs and analytics. It is not available on a portal mapped to an app. Each scope requires the equivalent permission on your own root key. See Required Permissions on this operation. */
   scopes: PortalCreateSessionRequestScopesList;
   keyCreation?: V2PortalCreateSessionKeyCreation | undefined;
   /** Absolute URL the end user is sent back to when they leave the portal, or when their session expires mid-visit. Set per session rather than per portal, so one portal can serve several entry points and return each user to the page they came from. When omitted, the portal shows no return link. */
@@ -2723,6 +2751,10 @@ export interface PortalDeleteDomainRequest {
 export interface V2PortalDeleteDomainResponseBody {
   meta: Meta;
   data: unknown;
+}
+export interface PortalDeleteKeyRequest {
+  /** The database identifier of the key to delete, as returned by `portal.listKeys`. The key must belong to the portal session's end user. */
+  keyId: string;
 }
 export interface PortalExchangeCodeRequest {
   /** The exchange code carried by the portal URL from `portal.createSession`. Must be valid, unexpired, and not previously redeemed. */
@@ -2919,6 +2951,16 @@ export interface PortalRerollKeyRequest {
   /** Duration in milliseconds until the ORIGINAL key is revoked, starting from now. This parameter controls the overlap period for key rotation: - Set to `0` to revoke the original key immediately - Positive values keep the original key active for the specified duration - Set to `null` to keep the original key active; it keeps its current expiration, if any - Allows graceful migration by giving users time to update their credentials Common overlap periods: - Immediate revocation: 0 - 1 hour grace period: 3600000 - 24 hours grace period: 86400000 - 7 days grace period: 604800000 - 30 days grace period: 2592000000 */
   expiration: number | null;
 }
+export interface V2KeysRerollKeyResponseData {
+  /** The unique identifier for the newly created key. This is NOT the actual API key token, but a reference ID for management operations. Store this ID to: - Update or revoke the key later - Track the key in your database - Display in admin dashboards (safe to log) Note: This is a new ID - the original key retains its own ID. */
+  keyId: string;
+  /** The newly generated API key token (the actual secret that authenticates requests). **SECURITY CRITICAL:** - This is the only time you'll receive the complete key - Unkey stores only a hashed version (unless the original key was created with `recoverable=true`) - Never log, store, or expose this value in your systems - Transmit directly to the end user via secure channels only - If lost and not recoverable, you must reroll or create a new key The key format follows: `[prefix]_[random_bytes]` - Prefix is extracted from the original key or uses API default - Random bytes follow API configuration (default: 16 bytes) This is NOT the keyId - it's the actual secret token used for authentication. */
+  key: string;
+}
+export interface V2KeysRerollKeyResponseBody {
+  meta: Meta;
+  data: V2KeysRerollKeyResponseData;
+}
 export interface PortalRevokeSessionRequest {
   portal: string;
   /** The end user's identifier in your system, as passed to `portal.createSession`. Every live session this end user holds on the portal is revoked. */
@@ -2993,7 +3035,7 @@ export interface V2RatelimitGetOverrideResponseBody {
   meta: Meta;
   data: RatelimitOverride;
 }
-/** Configure when this check persists its cost. - `IF_ALLOWED`: counts the cost only if it fits. - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened. - `NEVER`: counts nothing and only reports whether the cost fits. This is the same behavior as setting a cost of 0. */
+/** Configure when this check persists its cost. - `IF_ALLOWED`: counts the cost only if it fits. - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened. - `NEVER`: counts nothing and only reports whether the cost fits. */
 export type RatelimitLimitRequestRecord = "IF_ALLOWED" | "ALWAYS" | "NEVER";
 export interface RatelimitLimitRequest {
   /** The id or name of the namespace. */
@@ -3004,7 +3046,7 @@ export interface RatelimitLimitRequest {
   duration: number;
   /** Defines the scope of rate limiting by identifying the entity being limited. Use user IDs for per-user limits, IP addresses for anonymous limiting, or API key IDs for per-key limits. The same identifier can be used across different namespaces to apply multiple rate limit types. Choose identifiers that provide appropriate granularity for your rate limiting strategy. */
   identifier: string;
-  /** Configure when this check persists its cost. - `IF_ALLOWED`: counts the cost only if it fits. - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened. - `NEVER`: counts nothing and only reports whether the cost fits. This is the same behavior as setting a cost of 0. */
+  /** Configure when this check persists its cost. - `IF_ALLOWED`: counts the cost only if it fits. - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened. - `NEVER`: counts nothing and only reports whether the cost fits. */
   record?: RatelimitLimitRequestRecord | (string & {}) | undefined;
   /** Sets the maximum cost allowed per duration before requests are rejected. Balance user experience with resource protection when setting limits for different user tiers. */
   limit: number;
@@ -3055,7 +3097,7 @@ export interface V2RatelimitListOverridesResponseBody {
   data: V2RatelimitListOverridesResponseData;
   pagination: Pagination;
 }
-/** Configure when this check persists its cost. - `IF_ALLOWED`: counts the cost only if it fits. - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened. - `NEVER`: counts nothing and only reports whether the cost fits. This is the same behavior as setting a cost of 0. */
+/** Configure when this check persists its cost. - `IF_ALLOWED`: counts the cost only if it fits. - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened. - `NEVER`: counts nothing and only reports whether the cost fits. */
 export type V3RatelimitLimitRequestBodyRecord = "IF_ALLOWED" | "ALWAYS" | "NEVER";
 export interface V3RatelimitLimitRequestBody {
   /** The id or name of the namespace. */
@@ -3066,7 +3108,7 @@ export interface V3RatelimitLimitRequestBody {
   duration: number;
   /** Defines the scope of rate limiting by identifying the entity being limited. Use user IDs for per-user limits, IP addresses for anonymous limiting, or API key IDs for per-key limits. The same identifier can be used across different namespaces to apply multiple rate limit types. Choose identifiers that provide appropriate granularity for your rate limiting strategy. */
   identifier: string;
-  /** Configure when this check persists its cost. - `IF_ALLOWED`: counts the cost only if it fits. - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened. - `NEVER`: counts nothing and only reports whether the cost fits. This is the same behavior as setting a cost of 0. */
+  /** Configure when this check persists its cost. - `IF_ALLOWED`: counts the cost only if it fits. - `ALWAYS`: counts the cost even if it does not fit, such as for usage that already happened. - `NEVER`: counts nothing and only reports whether the cost fits. */
   record?: V3RatelimitLimitRequestBodyRecord | (string & {}) | undefined;
   /** Sets the maximum cost allowed per duration before requests are rejected. Balance user experience with resource protection when setting limits for different user tiers. */
   limit: number;
@@ -3734,8 +3776,8 @@ export const analyticsGetGatewayRequests: API.OperationMethod<
   AnalyticsGetGatewayRequestsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<AnalyticsGetGatewayRequestsRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<V2AnalyticsGetGatewayRequestsResponseBody>,
+  input: __S(3616, __c113, 0) as any as S.Schema<AnalyticsGetGatewayRequestsRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<V2AnalyticsGetGatewayRequestsResponseBody>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -3756,8 +3798,8 @@ export const analyticsGetRatelimits: API.OperationMethod<
   AnalyticsGetRatelimitsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<AnalyticsGetRatelimitsRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<V2AnalyticsGetRatelimitsResponseBody>,
+  input: __S(4256, __c133, 0) as any as S.Schema<AnalyticsGetRatelimitsRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<V2AnalyticsGetRatelimitsResponseBody>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -3778,8 +3820,8 @@ export const analyticsGetRuntimeLogs: API.OperationMethod<
   AnalyticsGetRuntimeLogsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<AnalyticsGetRuntimeLogsRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<V2AnalyticsGetRuntimeLogsResponseBody>,
+  input: __S(4832, __c151, 0) as any as S.Schema<AnalyticsGetRuntimeLogsRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<V2AnalyticsGetRuntimeLogsResponseBody>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -3800,8 +3842,8 @@ export const analyticsGetVerifications: API.OperationMethod<
   AnalyticsGetVerificationsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<AnalyticsGetVerificationsRequest>,
-  output: __S(3617, __c113, 1) as any as S.Schema<V2AnalyticsGetVerificationsResponseBody>,
+  input: __S(5184, __c162, 0) as any as S.Schema<AnalyticsGetVerificationsRequest>,
+  output: __S(3649, __c114, 1) as any as S.Schema<V2AnalyticsGetVerificationsResponseBody>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -3818,8 +3860,8 @@ export const apisCreateApi: API.OperationMethod<
   ApisCreateApiError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<ApisCreateApiRequest>,
-  output: __S(5538, __c173, 2) as any as S.Schema<V2ApisCreateApiResponseBody>,
+  input: __S(5568, __c174, 0) as any as S.Schema<ApisCreateApiRequest>,
+  output: __S(5570, __c174, 2) as any as S.Schema<V2ApisCreateApiResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -3937,8 +3979,8 @@ export const cliExchangeToken: API.OperationMethod<
   CliExchangeTokenError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<CliExchangeTokenRequest>,
-  output: __S(1986, __c62, 2) as any as S.Schema<V2CliExchangeTokenResponseBody>,
+  input: __S(2016, __c63, 0) as any as S.Schema<CliExchangeTokenRequest>,
+  output: __S(2018, __c63, 2) as any as S.Schema<V2CliExchangeTokenResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -3955,8 +3997,8 @@ export const cliGetDeviceLogin: API.OperationMethod<
   CliGetDeviceLoginError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<CliGetDeviceLoginRequest>,
-  output: __S(2019, __c63, 3) as any as S.Schema<V2CliGetDeviceLoginResponseBody>,
+  input: __S(2048, __c64, 0) as any as S.Schema<CliGetDeviceLoginRequest>,
+  output: __S(2051, __c64, 3) as any as S.Schema<V2CliGetDeviceLoginResponseBody>,
   errors: [BadRequest],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -3973,8 +4015,8 @@ export const cliListSessions: API.OperationMethod<
   CliListSessionsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<CliListSessionsRequest>,
-  output: __S(2052, __c64, 4) as any as S.Schema<V2CliListSessionsResponseBody>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CliListSessionsRequest>,
+  output: __S(2084, __c65, 4) as any as S.Schema<V2CliListSessionsResponseBody>,
   errors: [Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -3991,7 +4033,7 @@ export const cliRevokeSession: API.OperationMethod<
   CliRevokeSessionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<CliRevokeSessionRequest>,
+  input: __S(2112, __c66, 0) as any as S.Schema<CliRevokeSessionRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2CliRevokeSessionResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
@@ -4009,8 +4051,8 @@ export const cliStartDeviceLogin: API.OperationMethod<
   CliStartDeviceLoginError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<CliStartDeviceLoginRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<V2CliStartDeviceLoginResponseBody>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CliStartDeviceLoginRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<V2CliStartDeviceLoginResponseBody>,
   errors: [BadRequest],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4027,8 +4069,8 @@ export const connectDatabase: API.OperationMethod<
   ConnectDatabaseError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ConnectDatabaseRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<V2DatabasesConnectDatabaseResponseBody>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ConnectDatabaseRequest>,
+  output: __S(2210, __c69, 2) as any as S.Schema<V2DatabasesConnectDatabaseResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4045,8 +4087,8 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(2210, __c69, 2) as any as S.Schema<V2AppsCreateAppResponseBody>,
+  input: __S(2240, __c70, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(2242, __c70, 2) as any as S.Schema<V2AppsCreateAppResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4056,15 +4098,15 @@ export const createApp: API.OperationMethod<
 }));
 
 export type CreateConnectionError = BadRequest | Forbidden | NotFound | Conflict | UnkeyOpError;
-/** Create connection Connect an environment to a resource, and set what the connection gives the deployments of the environment. `config` has one member, named after the type of the resource. `app` and `environment` take an id or a slug. An environment has one connection to each resource. If the connection exists, you get a `409`. Change its config with `connections.updateConnection`. Deployments that run do not change. Start a new deployment to give the environment the connection. **`planetscale_database`** The connection gives each deployment database URLs in environment variables. `config.planetscaleDatabase.branch` takes the branch id or its name, such as `main`. The connection stores the id, so a renamed branch keeps it. `envVars` names the variable of each URL: - `url` is the read-write URL, and is required. - `unpooledUrl` is the read-write URL that skips PgBouncer. Only Postgres databases have it. - `replicaUrl` turns the read-only replica URL on. Unkey sets names that start with `UNKEY`, and app connections set names that end with `_HOST`, so a variable cannot use either. - The branch can still provision. Each deployment needs a ready branch to get its credentials, also a deployment that a Git push starts. A deployment that starts before `databases.listBranches` shows the branch `ready` can fail, and it does not restart when the branch becomes ready. Redeploy once the branch is `ready`. - A read-only replica URL needs a branch with replicas. Without them you get a `412`. - A variable name that the environment already has gets a `400` that names it. The workspace must have the `databases`, `connections` and `app_v2` flags. Without them you get a `403`. **Required Permissions** Your root key must be able to read the resource. For a `planetscale_database`, that is one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*#read` (to read the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*#read` (to read the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>#read` (to read one database) It must also be able to write the credentials of the database, because Unkey creates a credential for each deployment of the connected environment. The caller never gets the credential. That is one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*\/credentials/*#write` (for the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*\/credentials/*#write` (for the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>/credentials/*#write` (for one database) And it must be able to write the connections of the environment, with one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/apps/*\/environments/*\/connections/*#write` (to connect any environment) - `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>/environments/<environment_id>/connections/*#write` (to connect one environment) Replace `<workspace_id>` with the authenticated workspace ID. */
+/** Create connection Connect an environment to a resource, and set what the connection gives the deployments of the environment. `config` has one member, named after the type of the resource. `app` and `environment` take an id or a slug. An environment has one connection to each resource. If the connection exists, you get a `409`. Change its config with `connections.updateConnection`. Deployments that run do not change. Start a new deployment to give the environment the connection. **`app`** The connection reaches another app of the project over private networking. `config.app.envVars.host` is the full name of the variable that gets the target's private hostname, such as `PAYMENTS_HOST`. Unkey adds nothing to it. `config.app.target` selects which deployment of the target app the connection reaches: `{"type": "automatic"}`, or `{"type": "environment", "environmentId": ...}`. A variable name that the environment or another of its connections already has gets a `400` that names it. **`planetscale_database`** The connection gives each deployment database URLs in environment variables. `config.planetscaleDatabase.branch` takes the branch id or its name, such as `main`. The connection stores the id, so a renamed branch keeps it. `envVars` names the variable of each URL: - `url` is the read-write URL, and is required. - `unpooledUrl` is the read-write URL that skips PgBouncer. Only Postgres databases have it. - `replicaUrl` turns the read-only replica URL on. `UNKEY` and names that start with `UNKEY_` or `KUBERNETES_` are reserved for every connection. - The branch can still provision. Each deployment needs a ready branch to get its credentials, also a deployment that a Git push starts. A deployment that starts before `databases.listBranches` shows the branch `ready` can fail, and it does not restart when the branch becomes ready. Redeploy once the branch is `ready`. - A read-only replica URL needs a branch with replicas. Without them you get a `412`. - A variable name that the environment already has gets a `400` that names it. The workspace must have the `databases`, `connections` and `app_v2` flags. Without them you get a `403`. Connections to apps do not need them. They need the `private_network_enable` flag instead, or you get a `403`. **Required Permissions** Your root key must be able to read the resource. For an `app`, that is read on the target app, such as `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>#read`, plus read on the target environment when `target.type` is `environment`. For a `planetscale_database`, that is one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*#read` (to read the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*#read` (to read the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>#read` (to read one database) For a `planetscale_database`, it must also be able to write the credentials of the database, because Unkey creates a credential for each deployment of the connected environment. The caller never gets the credential. That is one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*\/credentials/*#write` (for the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*\/credentials/*#write` (for the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>/credentials/*#write` (for one database) And it must be able to write the connections of the environment, with one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/apps/*\/environments/*\/connections/*#write` (to connect any environment) - `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>/environments/<environment_id>/connections/*#write` (to connect one environment) Replace `<workspace_id>` with the authenticated workspace ID. */
 export const createConnection: API.OperationMethod<
   CreateConnectionRequest,
   V2ConnectionsCreateConnectionResponseBody,
   CreateConnectionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<CreateConnectionRequest>,
-  output: __S(2306, __c72, 2) as any as S.Schema<V2ConnectionsCreateConnectionResponseBody>,
+  input: __S(2336, __c73, 0) as any as S.Schema<CreateConnectionRequest>,
+  output: __S(2338, __c73, 2) as any as S.Schema<V2ConnectionsCreateConnectionResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4081,8 +4123,8 @@ export const createDatabase: API.OperationMethod<
   CreateDatabaseError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2370, __c74, 2) as any as S.Schema<CreateDatabaseRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<V2DatabasesCreateDatabaseResponseBody>,
+  input: __S(2402, __c75, 2) as any as S.Schema<CreateDatabaseRequest>,
+  output: __S(2210, __c69, 2) as any as S.Schema<V2DatabasesCreateDatabaseResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4099,8 +4141,8 @@ export const createDeploymentV3: API.OperationMethod<
   CreateDeploymentV3Error,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2402, __c75, 2) as any as S.Schema<CreateDeploymentV3Request>,
-  output: __S(2403, __c75, 3) as any as S.Schema<V3DeploymentsCreateDeploymentResponseBody>,
+  input: __S(2434, __c76, 2) as any as S.Schema<CreateDeploymentV3Request>,
+  output: __S(2435, __c76, 3) as any as S.Schema<V3DeploymentsCreateDeploymentResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4117,8 +4159,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<CreateDomainRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<V2DomainsCreateDomainResponseBody>,
+  input: __S(2464, __c77, 0) as any as S.Schema<CreateDomainRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<V2DomainsCreateDomainResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4135,8 +4177,8 @@ export const createIdentity: API.OperationMethod<
   CreateIdentityError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<CreateIdentityRequest>,
-  output: __S(2530, __c79, 2) as any as S.Schema<V2IdentitiesCreateIdentityResponseBody>,
+  input: __S(2560, __c80, 0) as any as S.Schema<CreateIdentityRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<V2IdentitiesCreateIdentityResponseBody>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4153,8 +4195,8 @@ export const createKey: API.OperationMethod<
   CreateKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<CreateKeyRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<V2KeysCreateKeyResponseBody>,
+  input: __S(2624, __c82, 0) as any as S.Schema<CreateKeyRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<V2KeysCreateKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4171,8 +4213,8 @@ export const createPortal: API.OperationMethod<
   CreatePortalError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<CreatePortalRequest>,
-  output: __S(2658, __c83, 2) as any as S.Schema<V2PortalCreatePortalResponseBody>,
+  input: __S(2688, __c84, 0) as any as S.Schema<CreatePortalRequest>,
+  output: __S(2690, __c84, 2) as any as S.Schema<V2PortalCreatePortalResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4189,8 +4231,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(2690, __c84, 2) as any as S.Schema<V2ProjectsCreateProjectResponseBody>,
+  input: __S(2720, __c85, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(2722, __c85, 2) as any as S.Schema<V2ProjectsCreateProjectResponseBody>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4212,8 +4254,8 @@ export const databasesCreateBranch: API.OperationMethod<
   DatabasesCreateBranchError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2721, __c85, 1) as any as S.Schema<DatabasesCreateBranchRequest>,
-  output: __S(2723, __c85, 3) as any as S.Schema<V2DatabasesCreateBranchResponseBody>,
+  input: __S(2753, __c86, 1) as any as S.Schema<DatabasesCreateBranchRequest>,
+  output: __S(2755, __c86, 3) as any as S.Schema<V2DatabasesCreateBranchResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4232,8 +4274,8 @@ export const databasesListBranches: API.PaginatedOperationMethod<
   DatabaseBranch
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2752, __c86, 0) as any as S.Schema<DatabasesListBranchesRequest>,
-    output: __S(2757, __c86, 5) as any as S.Schema<V2DatabasesListBranchesResponseBody>,
+    input: __S(2784, __c87, 0) as any as S.Schema<DatabasesListBranchesRequest>,
+    output: __S(2789, __c87, 5) as any as S.Schema<V2DatabasesListBranchesResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -4259,7 +4301,7 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<DeleteAppRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<DeleteAppRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<DeleteAppResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4277,7 +4319,7 @@ export const deleteConnection: API.OperationMethod<
   DeleteConnectionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<DeleteConnectionRequest>,
+  input: __S(2848, __c89, 0) as any as S.Schema<DeleteConnectionRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2ConnectionsDeleteConnectionResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4295,7 +4337,7 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<DeleteDomainRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<DeleteDomainRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2DomainsDeleteDomainResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4313,8 +4355,8 @@ export const deleteIdentity: API.OperationMethod<
   DeleteIdentityError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<DeleteIdentityRequest>,
-  output: __S(2881, __c90, 1) as any as S.Schema<V2IdentitiesDeleteIdentityResponseBody>,
+  input: __S(2912, __c91, 0) as any as S.Schema<DeleteIdentityRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<V2IdentitiesDeleteIdentityResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4331,7 +4373,7 @@ export const deleteKey: API.OperationMethod<
   DeleteKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<DeleteKeyRequest>,
+  input: __S(2944, __c92, 0) as any as S.Schema<DeleteKeyRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2KeysDeleteKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4349,7 +4391,7 @@ export const deletePortal: API.OperationMethod<
   DeletePortalError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<DeletePortalRequest>,
+  input: __S(2976, __c93, 0) as any as S.Schema<DeletePortalRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2PortalDeletePortalResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4367,7 +4409,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(3008, __c94, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4387,8 +4429,8 @@ export const deploymentsListBuildLogs: API.PaginatedOperationMethod<
   BuildLogEntry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3008, __c94, 0) as any as S.Schema<DeploymentsListBuildLogsRequest>,
-    output: __S(3011, __c94, 3) as any as S.Schema<V2DeploymentsListBuildLogsResponseBody>,
+    input: __S(3040, __c95, 0) as any as S.Schema<DeploymentsListBuildLogsRequest>,
+    output: __S(3043, __c95, 3) as any as S.Schema<V2DeploymentsListBuildLogsResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -4414,7 +4456,7 @@ export const deploymentsPromoteDeployment: API.OperationMethod<
   DeploymentsPromoteDeploymentError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<DeploymentsPromoteDeploymentRequest>,
+  input: __S(3072, __c96, 0) as any as S.Schema<DeploymentsPromoteDeploymentRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<DeploymentsPromoteDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4432,7 +4474,7 @@ export const deploymentsRollbackDeployment: API.OperationMethod<
   DeploymentsRollbackDeploymentError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<DeploymentsRollbackDeploymentRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<DeploymentsRollbackDeploymentRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<DeploymentsRollbackDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4450,7 +4492,7 @@ export const disconnectDatabase: API.OperationMethod<
   DisconnectDatabaseError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<DisconnectDatabaseRequest>,
+  input: __S(3136, __c98, 0) as any as S.Schema<DisconnectDatabaseRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<DisconnectDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4472,7 +4514,7 @@ export const environmentsSetEnvironmentVariables: API.OperationMethod<
   EnvironmentsSetEnvironmentVariablesError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3138, __c98, 2) as any as S.Schema<EnvironmentsSetEnvironmentVariablesRequest>,
+  input: __S(3170, __c99, 2) as any as S.Schema<EnvironmentsSetEnvironmentVariablesRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2EnvironmentsSetEnvironmentVariablesResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4490,7 +4532,7 @@ export const environmentsUpdateSettings: API.OperationMethod<
   EnvironmentsUpdateSettingsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<EnvironmentsUpdateSettingsRequest>,
+  input: __S(3200, __c100, 0) as any as S.Schema<EnvironmentsUpdateSettingsRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2EnvironmentsUpdateSettingsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4508,8 +4550,8 @@ export const gatewayListPolicies: API.OperationMethod<
   GatewayListPoliciesError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<GatewayListPoliciesRequest>,
-  output: __S(3267, __c102, 3) as any as S.Schema<V2GatewayListPoliciesResponseBody>,
+  input: __S(3296, __c103, 0) as any as S.Schema<GatewayListPoliciesRequest>,
+  output: __S(3299, __c103, 3) as any as S.Schema<V2GatewayListPoliciesResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4526,7 +4568,7 @@ export const gatewaySetPolicies: API.OperationMethod<
   GatewaySetPoliciesError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3362, __c105, 2) as any as S.Schema<GatewaySetPoliciesRequest>,
+  input: __S(3394, __c106, 2) as any as S.Schema<GatewaySetPoliciesRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2GatewaySetPoliciesResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4544,7 +4586,7 @@ export const gatewayUpdatePolicy: API.OperationMethod<
   GatewayUpdatePolicyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<GatewayUpdatePolicyRequest>,
+  input: __S(3424, __c107, 0) as any as S.Schema<GatewayUpdatePolicyRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2GatewayUpdatePolicyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4562,8 +4604,8 @@ export const getApp: API.OperationMethod<
   GetAppError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<GetAppRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<V2AppsGetAppResponseBody>,
+  input: __S(3456, __c108, 0) as any as S.Schema<GetAppRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<V2AppsGetAppResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4580,8 +4622,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(3521, __c110, 1) as any as S.Schema<V2DeploymentsGetDeploymentResponseBody>,
+  input: __S(3552, __c111, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(3553, __c111, 1) as any as S.Schema<V2DeploymentsGetDeploymentResponseBody>,
   errors: [BadRequest, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4598,8 +4640,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(3681, __c115, 1) as any as S.Schema<V2DomainsGetDomainResponseBody>,
+  input: __S(3712, __c116, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<V2DomainsGetDomainResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4616,8 +4658,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(3745, __c117, 1) as any as S.Schema<V2EnvironmentsGetEnvironmentResponseBody>,
+  input: __S(3776, __c118, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(3777, __c118, 1) as any as S.Schema<V2EnvironmentsGetEnvironmentResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4634,8 +4676,8 @@ export const getIdentity: API.OperationMethod<
   GetIdentityError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<GetIdentityRequest>,
-  output: __S(3809, __c119, 1) as any as S.Schema<V2IdentitiesGetIdentityResponseBody>,
+  input: __S(3840, __c120, 0) as any as S.Schema<GetIdentityRequest>,
+  output: __S(3841, __c120, 1) as any as S.Schema<V2IdentitiesGetIdentityResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4652,8 +4694,8 @@ export const getKey: API.OperationMethod<
   GetKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetKeyRequest>,
-  output: __S(3872, __c121, 0) as any as S.Schema<V2KeysGetKeyResponseBody>,
+  input: __S(3872, __c121, 0) as any as S.Schema<GetKeyRequest>,
+  output: __S(3904, __c122, 0) as any as S.Schema<V2KeysGetKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4670,8 +4712,8 @@ export const getPortal: API.OperationMethod<
   GetPortalError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<GetPortalRequest>,
-  output: __S(3938, __c123, 2) as any as S.Schema<V2PortalGetPortalResponseBody>,
+  input: __S(3936, __c123, 0) as any as S.Schema<GetPortalRequest>,
+  output: __S(3970, __c124, 2) as any as S.Schema<V2PortalGetPortalResponseBody>,
   errors: [BadRequest, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4688,8 +4730,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<V2ProjectsGetProjectResponseBody>,
+  input: __S(4000, __c125, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(4032, __c126, 0) as any as S.Schema<V2ProjectsGetProjectResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4706,8 +4748,8 @@ export const githubInstallApp: API.OperationMethod<
   GithubInstallAppError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<GithubInstallAppRequest>,
-  output: __S(4097, __c128, 1) as any as S.Schema<V2GithubInstallAppResponseBody>,
+  input: __S(4096, __c128, 0) as any as S.Schema<GithubInstallAppRequest>,
+  output: __S(4129, __c129, 1) as any as S.Schema<V2GithubInstallAppResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4724,10 +4766,10 @@ export const integrationsPlanetscaleConnectAccount: API.OperationMethod<
   IntegrationsPlanetscaleConnectAccountError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<IntegrationsPlanetscaleConnectAccountRequest>,
+  input: __S(4160, __c130, 0) as any as S.Schema<IntegrationsPlanetscaleConnectAccountRequest>,
   output: __S(
-    4097,
-    __c128,
+    4129,
+    __c129,
     1,
   ) as any as S.Schema<V2IntegrationsPlanetscaleConnectAccountResponseBody>,
   errors: [BadRequest, Forbidden],
@@ -4750,7 +4792,7 @@ export const integrationsPlanetscaleDisconnectAccount: API.OperationMethod<
   IntegrationsPlanetscaleDisconnectAccountError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<IntegrationsPlanetscaleDisconnectAccountRequest>,
+  input: __S(4192, __c131, 0) as any as S.Schema<IntegrationsPlanetscaleDisconnectAccountRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<IntegrationsPlanetscaleDisconnectAccountResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -4765,17 +4807,17 @@ export type IntegrationsPlanetscaleListClusterSizesError =
   | Forbidden
   | NotFound
   | UnkeyOpError;
-/** List the cluster sizes of a PlanetScale region List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`. `monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price. Development sizes have no `monthlyPrice` here, but a development branch can still cost money. Needs a connected PlanetScale account. **Required Permissions** One of: - `unkey:v1:<workspace_id>:planetscale/accounts/*#read` - `unkey:v1:<workspace_id>:planetscale/accounts/<account_id>#read` Without one you get a `404`. */
+/** List the cluster sizes of a PlanetScale region List the cluster sizes and prices for an engine in an AWS region. Pass `size` as `cluster.size` to `databases.createDatabase` or `databases.createBranch`. A size with `development` set to `true` is for `databases.createBranch` only. `monthlyPrice` is PlanetScale's monthly list price in USD by cluster type, not a quote. A missing key means no published price for that cluster type. Development sizes have no `monthlyPrice` here, but a development branch can still cost money. Needs a connected PlanetScale account. **Required Permissions** One of: - `unkey:v1:<workspace_id>:planetscale/accounts/*#read` - `unkey:v1:<workspace_id>:planetscale/accounts/<account_id>#read` Without one you get a `404`. */
 export const integrationsPlanetscaleListClusterSizes: API.OperationMethod<
   IntegrationsPlanetscaleListClusterSizesRequest,
   V2IntegrationsPlanetscaleListClusterSizesResponseBody,
   IntegrationsPlanetscaleListClusterSizesError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<IntegrationsPlanetscaleListClusterSizesRequest>,
+  input: __S(4224, __c132, 0) as any as S.Schema<IntegrationsPlanetscaleListClusterSizesRequest>,
   output: __S(
-    4196,
-    __c131,
+    4228,
+    __c132,
     4,
   ) as any as S.Schema<V2IntegrationsPlanetscaleListClusterSizesResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -4801,13 +4843,13 @@ export const integrationsPlanetscaleListOrganizationDatabases: API.PaginatedOper
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      4256,
-      __c133,
+      4288,
+      __c134,
       0,
     ) as any as S.Schema<IntegrationsPlanetscaleListOrganizationDatabasesRequest>,
     output: __S(
-      4259,
-      __c133,
+      4291,
+      __c134,
       3,
     ) as any as S.Schema<V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
@@ -4841,10 +4883,10 @@ export const integrationsPlanetscaleListOrganizations: API.PaginatedOperationMet
   V2IntegrationsPlanetscaleListOrganizationsResponseData
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4320, __c135, 0) as any as S.Schema<IntegrationsPlanetscaleListOrganizationsRequest>,
+    input: __S(4352, __c136, 0) as any as S.Schema<IntegrationsPlanetscaleListOrganizationsRequest>,
     output: __S(
-      4322,
-      __c135,
+      4354,
+      __c136,
       2,
     ) as any as S.Schema<V2IntegrationsPlanetscaleListOrganizationsResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
@@ -4876,8 +4918,8 @@ export const integrationsPlanetscaleListRegions: API.OperationMethod<
   IntegrationsPlanetscaleListRegionsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<IntegrationsPlanetscaleListRegionsRequest>,
-  output: __S(4355, __c136, 3) as any as S.Schema<V2IntegrationsPlanetscaleListRegionsResponseBody>,
+  input: __S(4384, __c137, 0) as any as S.Schema<IntegrationsPlanetscaleListRegionsRequest>,
+  output: __S(4387, __c137, 3) as any as S.Schema<V2IntegrationsPlanetscaleListRegionsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4894,8 +4936,8 @@ export const keysAddPermissions: API.OperationMethod<
   KeysAddPermissionsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<KeysAddPermissionsRequest>,
-  output: __S(4480, __c140, 0) as any as S.Schema<V2KeysAddPermissionsResponseBody>,
+  input: __S(4416, __c138, 0) as any as S.Schema<KeysAddPermissionsRequest>,
+  output: __S(4512, __c141, 0) as any as S.Schema<V2KeysAddPermissionsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4912,8 +4954,8 @@ export const keysAddRoles: API.OperationMethod<
   KeysAddRolesError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<KeysAddRolesRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<V2KeysAddRolesResponseBody>,
+  input: __S(4544, __c142, 0) as any as S.Schema<KeysAddRolesRequest>,
+  output: __S(4576, __c143, 0) as any as S.Schema<V2KeysAddRolesResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4930,8 +4972,8 @@ export const keysRemovePermissions: API.OperationMethod<
   KeysRemovePermissionsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<KeysRemovePermissionsRequest>,
-  output: __S(4480, __c140, 0) as any as S.Schema<V2KeysRemovePermissionsResponseBody>,
+  input: __S(4672, __c146, 0) as any as S.Schema<KeysRemovePermissionsRequest>,
+  output: __S(4512, __c141, 0) as any as S.Schema<V2KeysRemovePermissionsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4948,8 +4990,8 @@ export const keysRemoveRoles: API.OperationMethod<
   KeysRemoveRolesError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<KeysRemoveRolesRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<V2KeysRemoveRolesResponseBody>,
+  input: __S(4704, __c147, 0) as any as S.Schema<KeysRemoveRolesRequest>,
+  output: __S(4576, __c143, 0) as any as S.Schema<V2KeysRemoveRolesResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4959,15 +5001,15 @@ export const keysRemoveRoles: API.OperationMethod<
 }));
 
 export type KeysRerollKeyError = BadRequest | Forbidden | NotFound | UnkeyOpError;
-/** Reroll Key Generate a new API key while preserving the configuration from an existing key. This operation creates a fresh key with a new token while maintaining all settings from the original key: - Permissions and roles - Custom metadata - Rate limit configurations - Identity associations - Remaining credits - Recovery settings **Key Generation:** - The system attempts to extract the prefix from the original key - If prefix extraction fails, the default API prefix is used - Key length follows the API's default byte configuration (or 16 bytes if not specified) **Original Key Handling:** - The original key will be revoked after the duration specified in `expiration` - Set `expiration` to 0 to revoke immediately - This allows for graceful key rotation with an overlap period Common use cases include: - Rotating keys for security compliance - Issuing replacement keys for compromised credentials - Creating backup keys with identical permissions **Important:** Analytics and usage metrics are tracked at both the key level AND identity level. If the original key has an identity, the new key will inherit it, allowing you to track usage across both individual keys and the overall identity. **Required Permissions** Your credential must grant `write` on the original key: `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`. A matching wildcard grant also satisfies this requirement. The same permission applies to recoverable keys. */
+/** Reroll API key Create a new key that copies an existing key's name, metadata, identity, credits, rate limits, roles, permissions, expiration, and enabled state. The keyspace sets how the new key is generated and stored: - The new key uses the original key's prefix. If the original key has none, it uses the keyspace's default prefix, if any. - The random part of every key has a fixed length and about 256 bits of entropy. - Unkey always stores a hash of the key. If the keyspace enables recovery, Unkey also stores an encrypted value that allows recovering the key later. **Required Permissions** Your credential needs `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/<key_id>#write`. Without write permission, this endpoint returns 404 so the caller cannot tell whether the key exists. If your credential can read the key, it returns 403 and names the missing permission. */
 export const keysRerollKey: API.OperationMethod<
   KeysRerollKeyRequest,
-  V2KeysRerollKeyResponseBody,
+  V3KeysRerollKeyResponseBody,
   KeysRerollKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<KeysRerollKeyRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<V2KeysRerollKeyResponseBody>,
+  input: __S(4736, __c148, 0) as any as S.Schema<KeysRerollKeyRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<V3KeysRerollKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -4984,8 +5026,8 @@ export const keysSetPermissions: API.OperationMethod<
   KeysSetPermissionsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<KeysSetPermissionsRequest>,
-  output: __S(4480, __c140, 0) as any as S.Schema<V2KeysSetPermissionsResponseBody>,
+  input: __S(4768, __c149, 0) as any as S.Schema<KeysSetPermissionsRequest>,
+  output: __S(4512, __c141, 0) as any as S.Schema<V2KeysSetPermissionsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5002,8 +5044,8 @@ export const keysSetRoles: API.OperationMethod<
   KeysSetRolesError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<KeysSetRolesRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<V2KeysSetRolesResponseBody>,
+  input: __S(4800, __c150, 0) as any as S.Schema<KeysSetRolesRequest>,
+  output: __S(4576, __c143, 0) as any as S.Schema<V2KeysSetRolesResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5020,8 +5062,8 @@ export const keysUpdateCredits: API.OperationMethod<
   KeysUpdateCreditsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<KeysUpdateCreditsRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<V2KeysUpdateCreditsResponseBody>,
+  input: __S(4864, __c152, 0) as any as S.Schema<KeysUpdateCreditsRequest>,
+  output: __S(4865, __c152, 1) as any as S.Schema<V2KeysUpdateCreditsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5038,8 +5080,8 @@ export const keysWhoami: API.OperationMethod<
   KeysWhoamiError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<KeysWhoamiRequest>,
-  output: __S(3872, __c121, 0) as any as S.Schema<V2KeysWhoamiResponseBody>,
+  input: __S(4896, __c153, 0) as any as S.Schema<KeysWhoamiRequest>,
+  output: __S(3904, __c122, 0) as any as S.Schema<V2KeysWhoamiResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5058,8 +5100,8 @@ export const listApps: API.PaginatedOperationMethod<
   App
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4896, __c153, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(4898, __c153, 2) as any as S.Schema<V2AppsListAppsResponseBody>,
+    input: __S(4928, __c154, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(4930, __c154, 2) as any as S.Schema<V2AppsListAppsResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5078,7 +5120,7 @@ export const listApps: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListConnectionsError = BadRequest | Forbidden | NotFound | UnkeyOpError;
-/** List connections List the connections of a project to resources of one type. Every connection has the same fields for each resource type. `config` holds the settings of the connection, in one member named after the type of the resource. Connections of deleted environments are left out. `resourceId`, `app` and `environment` are optional filters. Set `resourceId` to list the connections of one resource, and `app`, or `app` and `environment`, to list the connections of one app or one environment. Results are ordered by connection id. Use `cursor` to page through them. The workspace must have the `databases`, `connections` and `app_v2` flags. Without them you get a `403`. **Required Permissions** Your root key must have one of the following permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*#read` (to read the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*#read` (to read the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>#read` (to read one database) The list holds only the connections the key can read: - `unkey:v1:<workspace_id>:projects/*\/apps/*\/environments/*\/connections/*#read` (to read every connection) - `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>/environments/<environment_id>/connections/*#read` (to read the connections of one environment) Replace `<workspace_id>` with the authenticated workspace ID. */
+/** List connections List the connections of a project. Set `resourceType` to list the connections to resources of one type, or leave it out to list every type. Every connection has the same fields for each resource type. `config` holds the settings of the connection, in one member named after the type of the resource. Connections of deleted environments are left out. `resourceId`, `app` and `environment` are optional filters. Set `resourceId` to list the connections of one resource, and `app`, or `app` and `environment`, to list the connections of one app or one environment. Results are ordered by connection id. Use `cursor` to page through them. **Required Permissions** For `planetscale_database`, your root key must have one of the following permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*#read` (to read the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*#read` (to read the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>#read` (to read one database) Without `resourceType`, your root key must be able to read databases or apps of the project, and the list holds only the types it can read. For `app`, your root key must be able to read apps of the project, such as `unkey:v1:<workspace_id>:projects/<project_id>/apps/*#read`. The list holds only connections to target apps the key can read. An `app` connection's `resourceId` is the target app, and its `config.app` has the connection name and target rule. The list holds only the connections the key can read: - `unkey:v1:<workspace_id>:projects/*\/apps/*\/environments/*\/connections/*#read` (to read every connection) - `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>/environments/<environment_id>/connections/*#read` (to read the connections of one environment) Replace `<workspace_id>` with the authenticated workspace ID. */
 export const listConnections: API.PaginatedOperationMethod<
   ListConnectionsRequest,
   V2ConnectionsListConnectionsResponseBody,
@@ -5087,8 +5129,8 @@ export const listConnections: API.PaginatedOperationMethod<
   Connection
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4928, __c154, 0) as any as S.Schema<ListConnectionsRequest>,
-    output: __S(4931, __c154, 3) as any as S.Schema<V2ConnectionsListConnectionsResponseBody>,
+    input: __S(4960, __c155, 0) as any as S.Schema<ListConnectionsRequest>,
+    output: __S(4963, __c155, 3) as any as S.Schema<V2ConnectionsListConnectionsResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5116,8 +5158,8 @@ export const listDatabases: API.PaginatedOperationMethod<
   Database
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4960, __c155, 0) as any as S.Schema<ListDatabasesRequest>,
-    output: __S(4974, __c155, 14) as any as S.Schema<V2DatabasesListDatabasesResponseBody>,
+    input: __S(4992, __c156, 0) as any as S.Schema<ListDatabasesRequest>,
+    output: __S(5006, __c156, 14) as any as S.Schema<V2DatabasesListDatabasesResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5145,8 +5187,8 @@ export const listDeployments: API.PaginatedOperationMethod<
   Deployment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4992, __c156, 0) as any as S.Schema<ListDeploymentsRequest>,
-    output: __S(4994, __c156, 2) as any as S.Schema<V2DeploymentsListDeploymentsResponseBody>,
+    input: __S(5024, __c157, 0) as any as S.Schema<ListDeploymentsRequest>,
+    output: __S(5026, __c157, 2) as any as S.Schema<V2DeploymentsListDeploymentsResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5174,8 +5216,8 @@ export const listDomains: API.PaginatedOperationMethod<
   Domain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5024, __c157, 0) as any as S.Schema<ListDomainsRequest>,
-    output: __S(5026, __c157, 2) as any as S.Schema<V2DomainsListDomainsResponseBody>,
+    input: __S(5056, __c158, 0) as any as S.Schema<ListDomainsRequest>,
+    output: __S(5058, __c158, 2) as any as S.Schema<V2DomainsListDomainsResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5201,8 +5243,8 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(5058, __c158, 2) as any as S.Schema<V2EnvironmentsListEnvironmentsResponseBody>,
+  input: __S(5088, __c159, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(5090, __c159, 2) as any as S.Schema<V2EnvironmentsListEnvironmentsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5221,10 +5263,10 @@ export const listEnvironmentVariables: API.PaginatedOperationMethod<
   EnvironmentVariable
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5088, __c159, 0) as any as S.Schema<ListEnvironmentVariablesRequest>,
+    input: __S(5120, __c160, 0) as any as S.Schema<ListEnvironmentVariablesRequest>,
     output: __S(
-      5091,
-      __c159,
+      5123,
+      __c160,
       3,
     ) as any as S.Schema<V2EnvironmentsListEnvironmentVariablesResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
@@ -5254,8 +5296,8 @@ export const listIdentities: API.PaginatedOperationMethod<
   Identity
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5120, __c160, 0) as any as S.Schema<ListIdentitiesRequest>,
-    output: __S(5122, __c160, 2) as any as S.Schema<V2IdentitiesListIdentitiesResponseBody>,
+    input: __S(5152, __c161, 0) as any as S.Schema<ListIdentitiesRequest>,
+    output: __S(5154, __c161, 2) as any as S.Schema<V2IdentitiesListIdentitiesResponseBody>,
     errors: [BadRequest, Forbidden],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5283,8 +5325,8 @@ export const listPermissions: API.PaginatedOperationMethod<
   Permission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5184, __c162, 0) as any as S.Schema<ListPermissionsRequest>,
-    output: __S(5185, __c162, 1) as any as S.Schema<V2PermissionsListPermissionsResponseBody>,
+    input: __S(5216, __c163, 0) as any as S.Schema<ListPermissionsRequest>,
+    output: __S(5217, __c163, 1) as any as S.Schema<V2PermissionsListPermissionsResponseBody>,
     errors: [BadRequest, Forbidden],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5312,8 +5354,8 @@ export const listProjects: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5216, __c163, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(5218, __c163, 2) as any as S.Schema<V2ProjectsListProjectsResponseBody>,
+    input: __S(5248, __c164, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(5250, __c164, 2) as any as S.Schema<V2ProjectsListProjectsResponseBody>,
     errors: [BadRequest, Forbidden],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5339,8 +5381,8 @@ export const liveness: API.OperationMethod<
   LivenessError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<LivenessRequest>,
-  output: __S(5250, __c164, 2) as any as S.Schema<V2LivenessResponseBody>,
+  input: __S(5280, __c165, 0) as any as S.Schema<LivenessRequest>,
+  output: __S(5282, __c165, 2) as any as S.Schema<V2LivenessResponseBody>,
   errors: [],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5357,8 +5399,8 @@ export const loginCliDecideDevice: API.OperationMethod<
   LoginCliDecideDeviceError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<LoginCliDecideDeviceRequest>,
-  output: __S(5282, __c165, 2) as any as S.Schema<V2CliDecideDeviceLoginResponseBody>,
+  input: __S(5312, __c166, 0) as any as S.Schema<LoginCliDecideDeviceRequest>,
+  output: __S(5314, __c166, 2) as any as S.Schema<V2CliDecideDeviceLoginResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5379,8 +5421,8 @@ export const logsGetApiRequestMetrics: API.OperationMethod<
   LogsGetApiRequestMetricsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5313, __c166, 1) as any as S.Schema<LogsGetApiRequestMetricsRequest>,
-  output: __S(5316, __c166, 4) as any as S.Schema<V2LogsGetApiRequestMetricsResponseBody>,
+  input: __S(5345, __c167, 1) as any as S.Schema<LogsGetApiRequestMetricsRequest>,
+  output: __S(5348, __c167, 4) as any as S.Schema<V2LogsGetApiRequestMetricsResponseBody>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5399,8 +5441,8 @@ export const logsListApiRequests: API.PaginatedOperationMethod<
   ApiRequestLog
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5378, __c168, 2) as any as S.Schema<LogsListApiRequestsRequest>,
-    output: __S(5381, __c168, 5) as any as S.Schema<V2LogsListApiRequestsResponseBody>,
+    input: __S(5410, __c169, 2) as any as S.Schema<LogsListApiRequestsRequest>,
+    output: __S(5413, __c169, 5) as any as S.Schema<V2LogsListApiRequestsResponseBody>,
     errors: [BadRequest, Forbidden, UnprocessableEntity],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5426,8 +5468,8 @@ export const migrateKeys: API.OperationMethod<
   MigrateKeysError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5410, __c169, 2) as any as S.Schema<MigrateKeysRequest>,
-  output: __S(5414, __c169, 6) as any as S.Schema<V2KeysMigrateKeysResponseBody>,
+  input: __S(5442, __c170, 2) as any as S.Schema<MigrateKeysRequest>,
+  output: __S(5446, __c170, 6) as any as S.Schema<V2KeysMigrateKeysResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5444,8 +5486,8 @@ export const permissionsCreatePermission: API.OperationMethod<
   PermissionsCreatePermissionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<PermissionsCreatePermissionRequest>,
-  output: __S(5442, __c170, 2) as any as S.Schema<V2PermissionsCreatePermissionResponseBody>,
+  input: __S(5472, __c171, 0) as any as S.Schema<PermissionsCreatePermissionRequest>,
+  output: __S(5474, __c171, 2) as any as S.Schema<V2PermissionsCreatePermissionResponseBody>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5462,8 +5504,8 @@ export const permissionsCreateRole: API.OperationMethod<
   PermissionsCreateRoleError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<PermissionsCreateRoleRequest>,
-  output: __S(5474, __c171, 2) as any as S.Schema<V2PermissionsCreateRoleResponseBody>,
+  input: __S(5504, __c172, 0) as any as S.Schema<PermissionsCreateRoleRequest>,
+  output: __S(5506, __c172, 2) as any as S.Schema<V2PermissionsCreateRoleResponseBody>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5480,7 +5522,7 @@ export const permissionsDeletePermission: API.OperationMethod<
   PermissionsDeletePermissionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<PermissionsDeletePermissionRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<PermissionsDeletePermissionRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2PermissionsDeletePermissionResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -5498,7 +5540,7 @@ export const permissionsDeleteRole: API.OperationMethod<
   PermissionsDeleteRoleError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<PermissionsDeleteRoleRequest>,
+  input: __S(5600, __c175, 0) as any as S.Schema<PermissionsDeleteRoleRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2PermissionsDeleteRoleResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -5516,8 +5558,8 @@ export const permissionsGetPermission: API.OperationMethod<
   PermissionsGetPermissionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<PermissionsGetPermissionRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<V2PermissionsGetPermissionResponseBody>,
+  input: __S(5632, __c176, 0) as any as S.Schema<PermissionsGetPermissionRequest>,
+  output: __S(5664, __c177, 0) as any as S.Schema<V2PermissionsGetPermissionResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5534,8 +5576,8 @@ export const permissionsGetRole: API.OperationMethod<
   PermissionsGetRoleError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<PermissionsGetRoleRequest>,
-  output: __S(5665, __c177, 1) as any as S.Schema<V2PermissionsGetRoleResponseBody>,
+  input: __S(5696, __c178, 0) as any as S.Schema<PermissionsGetRoleRequest>,
+  output: __S(5697, __c178, 1) as any as S.Schema<V2PermissionsGetRoleResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5554,8 +5596,8 @@ export const permissionsListRoles: API.PaginatedOperationMethod<
   Role
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5696, __c178, 0) as any as S.Schema<PermissionsListRolesRequest>,
-    output: __S(5697, __c178, 1) as any as S.Schema<V2PermissionsListRolesResponseBody>,
+    input: __S(5728, __c179, 0) as any as S.Schema<PermissionsListRolesRequest>,
+    output: __S(5729, __c179, 1) as any as S.Schema<V2PermissionsListRolesResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5581,8 +5623,8 @@ export const permissionsSetRolePermissions: API.OperationMethod<
   PermissionsSetRolePermissionsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<PermissionsSetRolePermissionsRequest>,
-  output: __S(4480, __c140, 0) as any as S.Schema<V2PermissionsSetRolePermissionsResponseBody>,
+  input: __S(5760, __c180, 0) as any as S.Schema<PermissionsSetRolePermissionsRequest>,
+  output: __S(4512, __c141, 0) as any as S.Schema<V2PermissionsSetRolePermissionsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5604,8 +5646,8 @@ export const permissionsUpdatePermission: API.OperationMethod<
   PermissionsUpdatePermissionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<PermissionsUpdatePermissionRequest>,
-  output: __S(5632, __c176, 0) as any as S.Schema<V2PermissionsUpdatePermissionResponseBody>,
+  input: __S(5792, __c181, 0) as any as S.Schema<PermissionsUpdatePermissionRequest>,
+  output: __S(5664, __c177, 0) as any as S.Schema<V2PermissionsUpdatePermissionResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5627,8 +5669,8 @@ export const permissionsUpdateRole: API.OperationMethod<
   PermissionsUpdateRoleError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<PermissionsUpdateRoleRequest>,
-  output: __S(5794, __c181, 2) as any as S.Schema<V2PermissionsUpdateRoleResponseBody>,
+  input: __S(5824, __c182, 0) as any as S.Schema<PermissionsUpdateRoleRequest>,
+  output: __S(5826, __c182, 2) as any as S.Schema<V2PermissionsUpdateRoleResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5645,8 +5687,8 @@ export const portalCreateDomain: API.OperationMethod<
   PortalCreateDomainError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<PortalCreateDomainRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<V2PortalCreateDomainResponseBody>,
+  input: __S(5856, __c183, 0) as any as S.Schema<PortalCreateDomainRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<V2PortalCreateDomainResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5663,8 +5705,8 @@ export const portalCreateKey: API.OperationMethod<
   PortalCreateKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<PortalCreateKeyRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<V2KeysCreateKeyResponseBody>,
+  input: __S(5888, __c184, 0) as any as S.Schema<PortalCreateKeyRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<V2KeysCreateKeyResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5674,15 +5716,15 @@ export const portalCreateKey: API.OperationMethod<
 }));
 
 export type PortalCreateSessionError = BadRequest | Forbidden | NotFound | Conflict | UnkeyOpError;
-/** Create portal session Create a portal session for an end user and get the URL to redirect them to. The URL carries a single-use exchange code valid for 15 minutes, which the portal redeems exactly once for a 24-hour access token via `portal.exchangeCode`. **Required Permissions** Authorization runs in two stages, and both must pass. First, your root key must have `unkey:v1:<workspace_id>:projects/<project_id>/portals/<portal_id>/sessions/*#write`. Write permission on the portal itself does not grant permission to mint sessions. Second, a session can never carry a capability your root key does not itself hold. Each requested scope additionally requires the equivalent permission on every keyspace the portal resolves to: - `keys:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#read` and `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>#read`. - `keys:reroll` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`, including when the keyspace stores encrypted keys. - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`, the same permission creating a key with `keys.createKey` requires. - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`. Broader URN grants that cover these resources and actions are also accepted. A grant on one concrete key cannot satisfy the `keys/*` requirement. Requesting a scope you do not hold returns 403 for the whole request rather than minting a reduced session, so a missing grant is visible instead of surfacing later as a broken portal. Missing the portal permission itself returns **404** when your root key cannot read the portal or its sessions, so a caller who cannot see a portal is not told whether it exists. A root key that can read the portal but lacks the permission gets **403**. Your root key must also be associated with a workspace that has an enabled portal. */
+/** Create portal session Create a portal session for an end user and get the URL to redirect them to. The URL carries a single-use exchange code valid for 15 minutes, which the portal redeems exactly once for a 24-hour access token via `portal.exchangeCode`. **Required Permissions** Authorization runs in two stages, and both must pass. First, your root key must have `unkey:v1:<workspace_id>:projects/<project_id>/portals/<portal_id>/sessions/*#write`. Write permission on the portal itself does not grant permission to mint sessions. Second, a session can never carry a capability your root key does not itself hold. Each requested scope additionally requires the equivalent permission on every keyspace the portal resolves to: - `keys:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#read` and `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>#read`. - `keys:reroll` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`, including when the keyspace stores encrypted keys. - `keys:create` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#write`, the same permission creating a key with `keys.createKey` requires. - `keys:delete` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/keys/*#delete`, the same permission deleting a key with `keys.deleteKey` requires. - `analytics:read` requires `unkey:v1:<workspace_id>:projects/<project_id>/keyspaces/<keyspace_id>/logs#read`. Broader URN grants that cover these resources and actions are also accepted. A grant on one concrete key cannot satisfy the `keys/*` requirement. Requesting a scope you do not hold returns 403 for the whole request rather than minting a reduced session, so a missing grant is visible instead of surfacing later as a broken portal. Missing the portal permission itself returns **404** when your root key cannot read the portal or its sessions, so a caller who cannot see a portal is not told whether it exists. A root key that can read the portal but lacks the permission gets **403**. Your root key must also be associated with a workspace that has an enabled portal. */
 export const portalCreateSession: API.OperationMethod<
   PortalCreateSessionRequest,
   V2PortalCreateSessionResponseBody,
   PortalCreateSessionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5924, __c185, 4) as any as S.Schema<PortalCreateSessionRequest>,
-  output: __S(5926, __c185, 6) as any as S.Schema<V2PortalCreateSessionResponseBody>,
+  input: __S(5956, __c186, 4) as any as S.Schema<PortalCreateSessionRequest>,
+  output: __S(5958, __c186, 6) as any as S.Schema<V2PortalCreateSessionResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5709,6 +5751,24 @@ export const portalDeleteDomain: API.OperationMethod<
   span: "PortalDeleteDomain",
 }));
 
+export type PortalDeleteKeyError = BadRequest | Forbidden | NotFound | UnkeyOpError;
+/** Delete portal key Delete an API key owned by the authenticated portal session's end user. The key stops verifying immediately. This is the portal-scoped variant of `keys.deleteKey`. It authenticates only with a portal session cookie, always soft deletes, and may only delete keys owned by the session's external identity; any other key returns 404. */
+export const portalDeleteKey: API.OperationMethod<
+  PortalDeleteKeyRequest,
+  V2KeysDeleteKeyResponseBody,
+  PortalDeleteKeyError,
+  UnkeyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c6, 0) as any as S.Schema<PortalDeleteKeyRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<V2KeysDeleteKeyResponseBody>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: UnkeyServiceErrors,
+  protocol: UnkeyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PortalDeleteKey",
+}));
+
 export type PortalExchangeCodeError = BadRequest | UnkeyOpError;
 /** Exchange portal code Exchange a short-lived code for a long-lived portal access token. This endpoint is unauthenticated. The code itself serves as proof of authorization. Each code can only be redeemed once; subsequent attempts return 401. The returned access token is valid for 24 hours and should be stored as an httpOnly cookie or used in the Authorization header for subsequent API calls. */
 export const portalExchangeCode: API.OperationMethod<
@@ -5717,8 +5777,8 @@ export const portalExchangeCode: API.OperationMethod<
   PortalExchangeCodeError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<PortalExchangeCodeRequest>,
-  output: __S(194, __c6, 2) as any as S.Schema<V2PortalExchangeCodeResponseBody>,
+  input: __S(224, __c7, 0) as any as S.Schema<PortalExchangeCodeRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<V2PortalExchangeCodeResponseBody>,
   errors: [BadRequest],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5735,8 +5795,8 @@ export const portalGetDomain: API.OperationMethod<
   PortalGetDomainError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<PortalGetDomainRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<V2PortalGetDomainResponseBody>,
+  input: __S(256, __c8, 0) as any as S.Schema<PortalGetDomainRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<V2PortalGetDomainResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5758,8 +5818,8 @@ export const portalGetVerifications: API.OperationMethod<
   PortalGetVerificationsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<PortalGetVerificationsRequest>,
-  output: __S(293, __c9, 5) as any as S.Schema<V2PortalGetVerificationsResponseBody>,
+  input: __S(320, __c10, 0) as any as S.Schema<PortalGetVerificationsRequest>,
+  output: __S(325, __c10, 5) as any as S.Schema<V2PortalGetVerificationsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5776,8 +5836,8 @@ export const portalListDomains: API.OperationMethod<
   PortalListDomainsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<PortalListDomainsRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<V2PortalListDomainsResponseBody>,
+  input: __S(352, __c11, 0) as any as S.Schema<PortalListDomainsRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<V2PortalListDomainsResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5796,8 +5856,8 @@ export const portalListKeys: API.PaginatedOperationMethod<
   KeyResponseData
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<PortalListKeysRequest>,
-    output: __S(355, __c11, 3) as any as S.Schema<V2PortalListKeysResponseBody>,
+    input: __S(384, __c12, 0) as any as S.Schema<PortalListKeysRequest>,
+    output: __S(387, __c12, 3) as any as S.Schema<V2PortalListKeysResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5825,8 +5885,8 @@ export const portalListSessions: API.PaginatedOperationMethod<
   V2PortalListSessionsResponseData
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<PortalListSessionsRequest>,
-    output: __S(389, __c12, 5) as any as S.Schema<V2PortalListSessionsResponseBody>,
+    input: __S(416, __c13, 0) as any as S.Schema<PortalListSessionsRequest>,
+    output: __S(421, __c13, 5) as any as S.Schema<V2PortalListSessionsResponseBody>,
     errors: [BadRequest, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -5852,8 +5912,8 @@ export const portalRerollKey: API.OperationMethod<
   PortalRerollKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<PortalRerollKeyRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<V2KeysRerollKeyResponseBody>,
+  input: __S(448, __c14, 0) as any as S.Schema<PortalRerollKeyRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<V2KeysRerollKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5870,8 +5930,8 @@ export const portalRevokeSession: API.OperationMethod<
   PortalRevokeSessionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<PortalRevokeSessionRequest>,
-  output: __S(450, __c14, 2) as any as S.Schema<V2PortalRevokeSessionResponseBody>,
+  input: __S(480, __c15, 0) as any as S.Schema<PortalRevokeSessionRequest>,
+  output: __S(482, __c15, 2) as any as S.Schema<V2PortalRevokeSessionResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5888,7 +5948,7 @@ export const portalVerifyDomain: API.OperationMethod<
   PortalVerifyDomainError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<PortalVerifyDomainRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<PortalVerifyDomainRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<PortalVerifyDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -5906,8 +5966,8 @@ export const ratelimitCreateNamespace: API.OperationMethod<
   RatelimitCreateNamespaceError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<RatelimitCreateNamespaceRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<V2RatelimitCreateNamespaceResponseBody>,
+  input: __S(608, __c19, 0) as any as S.Schema<RatelimitCreateNamespaceRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<V2RatelimitCreateNamespaceResponseBody>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5917,14 +5977,14 @@ export const ratelimitCreateNamespace: API.OperationMethod<
 }));
 
 export type RatelimitDeleteNamespaceError = BadRequest | Forbidden | NotFound | UnkeyOpError;
-/** Delete ratelimit namespace Delete a rate limit namespace and all of its overrides, identified by the namespace ID or name. **Important**: A deleted name cannot be reused. `ratelimit.limit` and `ratelimit.multiLimit` return 410 for it instead of creating a new namespace, so a deleted namespace does not turn into unlimited traffic. Other API nodes can take up to a minute to see the deletion. **Required Permissions** Your root key must have one of the following permissions: - `unkey:v1:<workspace_id>:projects/*\/ratelimits/namespaces/*#delete` (to delete any namespace) - `unkey:v1:<workspace_id>:projects/<project_id>/ratelimits/namespaces/<namespace_id>#delete` (to delete a specific namespace) */
+/** Delete ratelimit namespace Delete a rate limit namespace and all of its overrides, identified by the namespace ID or name. **Important**: `ratelimit.limit` and `ratelimit.multiLimit` return 410 for it instead of creating a new namespace, so a deleted namespace does not turn into unlimited traffic. Other API nodes can take up to a minute to see the deletion. **Required Permissions** Your root key must have one of the following permissions: - `unkey:v1:<workspace_id>:projects/*\/ratelimits/namespaces/*#delete` (to delete any namespace) - `unkey:v1:<workspace_id>:projects/<project_id>/ratelimits/namespaces/<namespace_id>#delete` (to delete a specific namespace) */
 export const ratelimitDeleteNamespace: API.OperationMethod<
   RatelimitDeleteNamespaceRequest,
   V2RatelimitDeleteNamespaceResponseBody,
   RatelimitDeleteNamespaceError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<RatelimitDeleteNamespaceRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<RatelimitDeleteNamespaceRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2RatelimitDeleteNamespaceResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -5942,7 +6002,7 @@ export const ratelimitDeleteOverride: API.OperationMethod<
   RatelimitDeleteOverrideError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<RatelimitDeleteOverrideRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<RatelimitDeleteOverrideRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2RatelimitDeleteOverrideResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -5960,8 +6020,8 @@ export const ratelimitGetOverride: API.OperationMethod<
   RatelimitGetOverrideError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<RatelimitGetOverrideRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<V2RatelimitGetOverrideResponseBody>,
+  input: __S(768, __c24, 0) as any as S.Schema<RatelimitGetOverrideRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<V2RatelimitGetOverrideResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5978,8 +6038,8 @@ export const ratelimitLimit: API.OperationMethod<
   RatelimitLimitError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<RatelimitLimitRequest>,
-  output: __S(802, __c25, 2) as any as S.Schema<V3RatelimitLimitResponseBody>,
+  input: __S(832, __c26, 0) as any as S.Schema<RatelimitLimitRequest>,
+  output: __S(834, __c26, 2) as any as S.Schema<V3RatelimitLimitResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -5998,8 +6058,8 @@ export const ratelimitListNamespaces: API.PaginatedOperationMethod<
   RatelimitNamespace
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(832, __c26, 0) as any as S.Schema<RatelimitListNamespacesRequest>,
-    output: __S(834, __c26, 2) as any as S.Schema<V2RatelimitListNamespacesResponseBody>,
+    input: __S(864, __c27, 0) as any as S.Schema<RatelimitListNamespacesRequest>,
+    output: __S(866, __c27, 2) as any as S.Schema<V2RatelimitListNamespacesResponseBody>,
     errors: [BadRequest],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -6027,8 +6087,8 @@ export const ratelimitListOverrides: API.PaginatedOperationMethod<
   RatelimitOverride
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c27, 0) as any as S.Schema<RatelimitListOverridesRequest>,
-    output: __S(866, __c27, 2) as any as S.Schema<V2RatelimitListOverridesResponseBody>,
+    input: __S(896, __c28, 0) as any as S.Schema<RatelimitListOverridesRequest>,
+    output: __S(898, __c28, 2) as any as S.Schema<V2RatelimitListOverridesResponseBody>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -6054,8 +6114,8 @@ export const ratelimitMultiLimit: API.OperationMethod<
   RatelimitMultiLimitError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(898, __c28, 2) as any as S.Schema<RatelimitMultiLimitRequest>,
-  output: __S(902, __c28, 6) as any as S.Schema<V3RatelimitMultiLimitResponseBody>,
+  input: __S(930, __c29, 2) as any as S.Schema<RatelimitMultiLimitRequest>,
+  output: __S(934, __c29, 6) as any as S.Schema<V3RatelimitMultiLimitResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6072,8 +6132,8 @@ export const ratelimitSetOverride: API.OperationMethod<
   RatelimitSetOverrideError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<RatelimitSetOverrideRequest>,
-  output: __S(930, __c29, 2) as any as S.Schema<V2RatelimitSetOverrideResponseBody>,
+  input: __S(960, __c30, 0) as any as S.Schema<RatelimitSetOverrideRequest>,
+  output: __S(962, __c30, 2) as any as S.Schema<V2RatelimitSetOverrideResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6095,8 +6155,8 @@ export const ratelimitUpdateNamespace: API.OperationMethod<
   RatelimitUpdateNamespaceError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<RatelimitUpdateNamespaceRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<V2RatelimitUpdateNamespaceResponseBody>,
+  input: __S(1248, __c39, 0) as any as S.Schema<RatelimitUpdateNamespaceRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<V2RatelimitUpdateNamespaceResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6113,7 +6173,7 @@ export const removeEnvironmentVariables: API.OperationMethod<
   RemoveEnvironmentVariablesError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<RemoveEnvironmentVariablesRequest>,
+  input: __S(1280, __c40, 0) as any as S.Schema<RemoveEnvironmentVariablesRequest>,
   output: __S(
     128,
     __c4,
@@ -6135,8 +6195,8 @@ export const rootKeysCreateKey: API.OperationMethod<
   RootKeysCreateKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<RootKeysCreateKeyRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<V2RootKeysCreateKeyResponseBody>,
+  input: __S(1312, __c41, 0) as any as S.Schema<RootKeysCreateKeyRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<V2RootKeysCreateKeyResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6153,7 +6213,7 @@ export const rootKeysDeleteKey: API.OperationMethod<
   RootKeysDeleteKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<RootKeysDeleteKeyRequest>,
+  input: __S(1344, __c42, 0) as any as S.Schema<RootKeysDeleteKeyRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2RootKeysDeleteKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -6173,8 +6233,8 @@ export const rootKeysListKeys: API.PaginatedOperationMethod<
   V2RootKeysListKeysResponseData
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1344, __c42, 0) as any as S.Schema<RootKeysListKeysRequest>,
-    output: __S(1347, __c42, 3) as any as S.Schema<V2RootKeysListKeysResponseBody>,
+    input: __S(1376, __c43, 0) as any as S.Schema<RootKeysListKeysRequest>,
+    output: __S(1379, __c43, 3) as any as S.Schema<V2RootKeysListKeysResponseBody>,
     errors: [BadRequest],
     serviceErrors: UnkeyServiceErrors,
     protocol: UnkeyProtocol,
@@ -6200,8 +6260,8 @@ export const rootKeysRerollKey: API.OperationMethod<
   RootKeysRerollKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<RootKeysRerollKeyRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<V2RootKeysRerollKeyResponseBody>,
+  input: __S(1408, __c44, 0) as any as S.Schema<RootKeysRerollKeyRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<V2RootKeysRerollKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6218,7 +6278,7 @@ export const rootKeysUpdateKey: API.OperationMethod<
   RootKeysUpdateKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<RootKeysUpdateKeyRequest>,
+  input: __S(1440, __c45, 0) as any as S.Schema<RootKeysUpdateKeyRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2RootKeysUpdateKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -6236,7 +6296,7 @@ export const startDeployment: API.OperationMethod<
   StartDeploymentError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<StartDeploymentRequest>,
+  input: __S(1472, __c46, 0) as any as S.Schema<StartDeploymentRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<StartDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -6254,7 +6314,7 @@ export const stopDeployment: API.OperationMethod<
   StopDeploymentError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<StopDeploymentRequest>,
+  input: __S(1504, __c47, 0) as any as S.Schema<StopDeploymentRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<StopDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -6272,8 +6332,8 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<UpdateAppRequest>,
-  output: __S(3456, __c108, 0) as any as S.Schema<V2AppsUpdateAppResponseBody>,
+  input: __S(1536, __c48, 0) as any as S.Schema<UpdateAppRequest>,
+  output: __S(3488, __c109, 0) as any as S.Schema<V2AppsUpdateAppResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6283,14 +6343,14 @@ export const updateApp: API.OperationMethod<
 }));
 
 export type UpdateConnectionError = BadRequest | Forbidden | NotFound | UnkeyOpError;
-/** Update connection Replace the config of a connection. `config` has one member, named after the type of the resource of the connection. The request replaces the whole config, so send every part you want to keep. `connections.listConnections` gives the config the connection has now. If the connection is gone, you get a `404`, and the request creates nothing. Deployments that run do not change. Start a new deployment to give the environment the new config. **`planetscale_database`** `config.planetscaleDatabase.branch` takes the branch id or its name, such as `main`. A connection stays on its branch. Another branch gets a `412`. Delete the connection and create it again to move the environment to another branch. `envVars` names the variable of each URL: - `url` is the read-write URL, and is required. - `unpooledUrl` is the read-write URL that skips PgBouncer. Only Postgres databases have it. - `replicaUrl` turns the read-only replica URL on. Send the config without it to turn it off. Unkey sets names that start with `UNKEY`, and app connections set names that end with `_HOST`, so a variable cannot use either. - A read-only replica URL needs a branch with replicas. Without them you get a `412`. - If PlanetScale deleted the branch, the request can still turn the read-only replica URL off. Send `branch` as the id the connection has. Any other change gets a `404`. - A variable name that the environment already has gets a `400` that names it. The workspace must have the `databases`, `connections` and `app_v2` flags. Without them you get a `403`. **Required Permissions** Your root key must be able to read the resource. For a `planetscale_database`, that is one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*#read` (to read the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*#read` (to read the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>#read` (to read one database) It must also be able to write the credentials of the database, because Unkey creates a credential for each deployment of the connected environment. The caller never gets the credential. That is one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*\/credentials/*#write` (for the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*\/credentials/*#write` (for the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>/credentials/*#write` (for one database) And it must be able to write the connection, with one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/apps/*\/environments/*\/connections/*#write` (to change any connection) - `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>/environments/<environment_id>/connections/*#write` (to change the connections of one environment) - `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>/environments/<environment_id>/connections/<connection_id>#write` (to change one connection) Replace `<workspace_id>` with the authenticated workspace ID. */
+/** Update connection Replace the config of a connection. `config` has one member, named after the type of the resource of the connection. The request replaces the whole config, so send every part you want to keep. `connections.listConnections` gives the config the connection has now. If the connection is gone, you get a `404`, and the request creates nothing. Deployments that run do not change. Start a new deployment to give the environment the new config. **`app`** `config.app` replaces the variable name and the target rule of a connection to another app. `envVars.host` is required, so send the current name to keep it. The target app cannot change. A variable name that the environment or another of its connections already has gets a `400` that names it. **`planetscale_database`** `config.planetscaleDatabase.branch` takes the branch id or its name, such as `main`. A connection stays on its branch. Another branch gets a `412`. Delete the connection and create it again to move the environment to another branch. `envVars` names the variable of each URL: - `url` is the read-write URL, and is required. - `unpooledUrl` is the read-write URL that skips PgBouncer. Only Postgres databases have it. - `replicaUrl` turns the read-only replica URL on. Send the config without it to turn it off. `UNKEY` and names that start with `UNKEY_` or `KUBERNETES_` are reserved for every connection. - A read-only replica URL needs a branch with replicas. Without them you get a `412`. - If PlanetScale deleted the branch, the request can still turn the read-only replica URL off. Send `branch` as the id the connection has. Any other change gets a `404`. - A variable name that the environment already has gets a `400` that names it. The workspace must have the `databases`, `connections` and `app_v2` flags. Without them you get a `403`. Connections to apps do not need them. They need the `private_network_enable` flag instead, or you get a `403`. **Required Permissions** Your root key must be able to read the resource. For an `app`, that is read on the target app, such as `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>#read`, plus read on the target environment when `target.type` is `environment`. For a `planetscale_database`, that is one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*#read` (to read the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*#read` (to read the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>#read` (to read one database) For a `planetscale_database`, it must also be able to write the credentials of the database, because Unkey creates a credential for each deployment of the connected environment. The caller never gets the credential. That is one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/databases/*\/credentials/*#write` (for the databases of any project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/*\/credentials/*#write` (for the databases of one project) - `unkey:v1:<workspace_id>:projects/<project_id>/databases/<database_id>/credentials/*#write` (for one database) And it must be able to write the connection, with one of these permissions: - `unkey:v1:<workspace_id>:projects/*\/apps/*\/environments/*\/connections/*#write` (to change any connection) - `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>/environments/<environment_id>/connections/*#write` (to change the connections of one environment) - `unkey:v1:<workspace_id>:projects/<project_id>/apps/<app_id>/environments/<environment_id>/connections/<connection_id>#write` (to change one connection) Replace `<workspace_id>` with the authenticated workspace ID. */
 export const updateConnection: API.OperationMethod<
   UpdateConnectionRequest,
   V2ConnectionsUpdateConnectionResponseBody,
   UpdateConnectionError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<UpdateConnectionRequest>,
+  input: __S(1632, __c51, 0) as any as S.Schema<UpdateConnectionRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2ConnectionsUpdateConnectionResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -6308,8 +6368,8 @@ export const updateIdentity: API.OperationMethod<
   UpdateIdentityError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<UpdateIdentityRequest>,
-  output: __S(1633, __c51, 1) as any as S.Schema<V2IdentitiesUpdateIdentityResponseBody>,
+  input: __S(1664, __c52, 0) as any as S.Schema<UpdateIdentityRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<V2IdentitiesUpdateIdentityResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6326,7 +6386,7 @@ export const updateKey: API.OperationMethod<
   UpdateKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1665, __c52, 1) as any as S.Schema<UpdateKeyRequest>,
+  input: __S(1697, __c53, 1) as any as S.Schema<UpdateKeyRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2KeysUpdateKeyResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -6344,8 +6404,8 @@ export const updatePortal: API.OperationMethod<
   UpdatePortalError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<UpdatePortalRequest>,
-  output: __S(3938, __c123, 2) as any as S.Schema<V2PortalUpdatePortalResponseBody>,
+  input: __S(1728, __c54, 0) as any as S.Schema<UpdatePortalRequest>,
+  output: __S(3970, __c124, 2) as any as S.Schema<V2PortalUpdatePortalResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6362,8 +6422,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(4000, __c125, 0) as any as S.Schema<V2ProjectsUpdateProjectResponseBody>,
+  input: __S(1760, __c55, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(4032, __c126, 0) as any as S.Schema<V2ProjectsUpdateProjectResponseBody>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6380,7 +6440,7 @@ export const verifyDomain: API.OperationMethod<
   VerifyDomainError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<VerifyDomainRequest>,
+  input: __S(1792, __c56, 0) as any as S.Schema<VerifyDomainRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<VerifyDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -6398,8 +6458,8 @@ export const verifyKey: API.OperationMethod<
   VerifyKeyError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1795, __c56, 3) as any as S.Schema<VerifyKeyRequest>,
-  output: __S(1799, __c56, 7) as any as S.Schema<V2KeysVerifyKeyResponseBody>,
+  input: __S(1827, __c57, 3) as any as S.Schema<VerifyKeyRequest>,
+  output: __S(1831, __c57, 7) as any as S.Schema<V2KeysVerifyKeyResponseBody>,
   errors: [BadRequest, NotFound],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6416,8 +6476,8 @@ export const workspaceGetFlags: API.OperationMethod<
   WorkspaceGetFlagsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<WorkspaceGetFlagsRequest>,
-  output: __S(1827, __c57, 3) as any as S.Schema<V2WorkspaceGetFlagsResponseBody>,
+  input: __S(1856, __c58, 0) as any as S.Schema<WorkspaceGetFlagsRequest>,
+  output: __S(1859, __c58, 3) as any as S.Schema<V2WorkspaceGetFlagsResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6434,8 +6494,8 @@ export const workspaceGetLimits: API.OperationMethod<
   WorkspaceGetLimitsError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<WorkspaceGetLimitsRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<V2WorkspaceGetLimitsResponseBody>,
+  input: __S(1888, __c59, 0) as any as S.Schema<WorkspaceGetLimitsRequest>,
+  output: __S(1891, __c59, 3) as any as S.Schema<V2WorkspaceGetLimitsResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6452,8 +6512,8 @@ export const workspaceGetUsage: API.OperationMethod<
   WorkspaceGetUsageError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1889, __c59, 1) as any as S.Schema<WorkspaceGetUsageRequest>,
-  output: __S(1903, __c59, 15) as any as S.Schema<V2WorkspaceGetUsageResponseBody>,
+  input: __S(1921, __c60, 1) as any as S.Schema<WorkspaceGetUsageRequest>,
+  output: __S(1935, __c60, 15) as any as S.Schema<V2WorkspaceGetUsageResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
   protocol: UnkeyProtocol,
@@ -6470,7 +6530,7 @@ export const workspaceUpdateFlag: API.OperationMethod<
   WorkspaceUpdateFlagError,
   UnkeyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<WorkspaceUpdateFlagRequest>,
+  input: __S(1984, __c62, 0) as any as S.Schema<WorkspaceUpdateFlagRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<V2WorkspaceUpdateFlagResponseBody>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: UnkeyServiceErrors,
@@ -6579,6 +6639,16 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          keyId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/portal.deleteKey", code: 200 })),
+      ).annotate({ identifier: "PortalDeleteKeyRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           code: S.String,
           host: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/portal.exchangeCode", code: 200 })),
@@ -6594,12 +6664,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(193, __c6, 1),
+          data: __S(225, __c7, 1),
         }),
       ).annotate({ identifier: "V2PortalExchangeCodeResponseBody" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6612,12 +6682,12 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(256, __c8, 0),
+          data: __S(288, __c9, 0),
         }),
       ).annotate({ identifier: "V2PortalGetDomainResponseBody" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6627,15 +6697,15 @@ function __c8(j: number): any {
           domain: S.String,
           status: S.String,
           verificationError: S.optional(S.String),
-          dnsRecords: __S(2465, __c77, 1),
-          domainConnect: S.optional(__S(2466, __c77, 2)),
+          dnsRecords: __S(2497, __c78, 1),
+          domainConnect: S.optional(__S(2498, __c78, 2)),
           createdAt: S.Number,
           updatedAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PortalDomain" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6660,27 +6730,27 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "V2PortalGetVerificationsDataPoint" });
     case 2:
-      return S.Array(__S(289, __c9, 1));
+      return S.Array(__S(321, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           keyId: S.String,
-          data: __S(290, __c9, 2),
+          data: __S(322, __c10, 2),
         }),
       ).annotate({ identifier: "V2PortalGetVerificationsKeySeries" });
     case 4:
-      return S.Array(__S(291, __c9, 3));
+      return S.Array(__S(323, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
           bucketMillis: S.Number,
-          keys: __S(292, __c9, 4),
+          keys: __S(324, __c10, 4),
         }),
       ).annotate({ identifier: "V2PortalGetVerificationsResponseBody" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6689,17 +6759,17 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/portal.listDomains", code: 200 })),
       ).annotate({ identifier: "PortalListDomainsRequest" });
     case 1:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(321, __c10, 1),
+          data: __S(353, __c11, 1),
         }),
       ).annotate({ identifier: "V2PortalListDomainsResponseBody" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6720,10 +6790,10 @@ function __c11(j: number): any {
         S.Struct({
           maxKeys: S.Number,
           liveKeyCount: S.Number,
-          ratelimits: __S(5889, __c184, 1),
+          ratelimits: __S(5921, __c185, 1),
           maxLifetime: S.optional(S.Number),
-          permissions: __S(353, __c11, 1),
-          roles: __S(353, __c11, 1),
+          permissions: __S(385, __c12, 1),
+          roles: __S(385, __c12, 1),
         }),
       ).annotate({ identifier: "V2PortalListKeysKeyCreation" });
     case 3:
@@ -6732,12 +6802,12 @@ function __c11(j: number): any {
           meta: __S(0, __c0, 0),
           data: __S(1024, __c32, 0),
           pagination: __S(1152, __c36, 0),
-          keyCreation: S.optional(__S(354, __c11, 2)),
+          keyCreation: S.optional(__S(386, __c12, 2)),
         }),
       ).annotate({ identifier: "V2PortalListKeysResponseBody" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6759,27 +6829,27 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "V2PortalListSessionsSession" });
     case 2:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           externalId: S.String,
-          sessions: __S(386, __c12, 2),
+          sessions: __S(418, __c13, 2),
         }),
       ).annotate({ identifier: "V2PortalListSessionsResponseData" });
     case 4:
-      return S.Array(__S(387, __c12, 3));
+      return S.Array(__S(419, __c13, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(388, __c12, 4),
+          data: __S(420, __c13, 4),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2PortalListSessionsResponseBody" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6790,7 +6860,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PortalRerollKeyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6809,20 +6879,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(449, __c14, 1),
+          data: __S(481, __c15, 1),
         }),
       ).annotate({ identifier: "V2PortalRevokeSessionResponseBody" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          portal: S.String,
-          domainId: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/portal.verifyDomain", code: 200 })),
-      ).annotate({ identifier: "PortalVerifyDomainRequest" });
   }
 }
 function __c16(j: number): any {
@@ -6858,12 +6917,23 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          portal: S.String,
+          domainId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/portal.verifyDomain", code: 200 })),
+      ).annotate({ identifier: "PortalVerifyDomainRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/ratelimit.createNamespace", code: 200 })),
       ).annotate({ identifier: "RatelimitCreateNamespaceRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6876,18 +6946,18 @@ function __c19(j: number): any {
       ).annotate({ identifier: "RatelimitNamespace" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(608, __c19, 0),
+          data: __S(640, __c20, 0),
         }),
       ).annotate({ identifier: "V2RatelimitCreateNamespaceResponseBody" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6897,7 +6967,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "RatelimitDeleteNamespaceRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6908,7 +6978,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "RatelimitDeleteOverrideRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6921,12 +6991,12 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(768, __c24, 0),
+          data: __S(800, __c25, 0),
         }),
       ).annotate({ identifier: "V2RatelimitGetOverrideResponseBody" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6939,7 +7009,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "RatelimitOverride" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6966,12 +7036,12 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(801, __c25, 1),
+          data: __S(833, __c26, 1),
         }),
       ).annotate({ identifier: "V3RatelimitLimitResponseBody" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6982,18 +7052,18 @@ function __c26(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/ratelimit.listNamespaces", code: 200 })),
       ).annotate({ identifier: "RatelimitListNamespacesRequest" });
     case 1:
-      return S.Array(__S(608, __c19, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(833, __c26, 1),
+          data: __S(865, __c27, 1),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2RatelimitListNamespacesResponseBody" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7004,18 +7074,18 @@ function __c27(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/ratelimit.listOverrides", code: 200 })),
       ).annotate({ identifier: "RatelimitListOverridesRequest" });
     case 1:
-      return S.Array(__S(768, __c24, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(865, __c27, 1),
+          data: __S(897, __c28, 1),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2RatelimitListOverridesResponseBody" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7029,11 +7099,11 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "V3RatelimitLimitRequestBody" });
     case 1:
-      return S.Array(__S(896, __c28, 0));
+      return S.Array(__S(928, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          body: __S(897, __c28, 1).pipe(T.HttpBody()),
+          body: __S(929, __c29, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/v3/ratelimit.multiLimit", code: 200 })),
       ).annotate({ identifier: "RatelimitMultiLimitRequest" });
     case 3:
@@ -7049,25 +7119,25 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "V3RatelimitMultiLimitCheck" });
     case 4:
-      return S.Array(__S(899, __c28, 3));
+      return S.Array(__S(931, __c29, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           allowed: S.Boolean,
           retryAfter: S.Number,
-          limits: __S(900, __c28, 4),
+          limits: __S(932, __c29, 4),
         }),
       ).annotate({ identifier: "V3RatelimitMultiLimitResponseData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(901, __c28, 5),
+          data: __S(933, __c29, 5),
         }),
       ).annotate({ identifier: "V3RatelimitMultiLimitResponseBody" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7088,20 +7158,9 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(929, __c29, 1),
+          data: __S(961, __c30, 1),
         }),
       ).annotate({ identifier: "V2RatelimitSetOverrideResponseBody" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          namespace: S.String,
-          name: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/ratelimit.updateNamespace", code: 200 })),
-      ).annotate({ identifier: "RatelimitUpdateNamespaceRequest" });
   }
 }
 function __c31(j: number): any {
@@ -7192,7 +7251,7 @@ function __c37(j: number): any {
         S.Struct({
           id: S.String,
           externalId: S.String,
-          meta: S.optional(__S(3648, __c114, 0)),
+          meta: S.optional(__S(3680, __c115, 0)),
           ratelimits: S.optional(__S(1185, __c37, 1)),
         }),
       ).annotate({ identifier: "Identity" });
@@ -7207,7 +7266,7 @@ function __c38(j: number): any {
           start: S.String,
           enabled: S.Boolean,
           name: S.optional(S.String),
-          meta: S.optional(__S(3648, __c114, 0)),
+          meta: S.optional(__S(3680, __c115, 0)),
           createdAt: S.Number,
           updatedAt: S.optional(S.Number),
           lastUsedAt: S.optional(S.Number),
@@ -7227,6 +7286,17 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          namespace: S.String,
+          name: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/ratelimit.updateNamespace", code: 200 })),
+      ).annotate({ identifier: "RatelimitUpdateNamespaceRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project: S.String,
           app: S.String,
           environment: S.String,
@@ -7237,7 +7307,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "RemoveEnvironmentVariablesRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7250,7 +7320,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "RootKeysCreateKeyRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7260,7 +7330,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "RootKeysDeleteKeyRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7285,18 +7355,18 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "V2RootKeysListKeysResponseData" });
     case 2:
-      return S.Array(__S(1345, __c42, 1));
+      return S.Array(__S(1377, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(1346, __c42, 2),
+          data: __S(1378, __c43, 2),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2RootKeysListKeysResponseBody" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7307,7 +7377,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "RootKeysRerollKeyRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7322,7 +7392,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "RootKeysUpdateKeyRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7332,7 +7402,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "StartDeploymentRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7342,7 +7412,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "StopDeploymentRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7351,22 +7421,11 @@ function __c47(j: number): any {
           app: S.String,
           name: S.optional(S.String),
           slug: S.optional(S.String),
-          git: S.optional(S.NullOr(__S(2240, __c70, 0))),
-          oci: S.optional(__S(2272, __c71, 0)),
+          git: S.optional(S.NullOr(__S(2272, __c71, 0))),
+          oci: S.optional(__S(2304, __c72, 0)),
           deleteProtection: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v2/apps.updateApp", code: 200 })),
       ).annotate({ identifier: "UpdateAppRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          connectionId: S.String,
-          config: __S(2338, __c73, 2),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/connections.updateConnection", code: 200 })),
-      ).annotate({ identifier: "UpdateConnectionRequest" });
   }
 }
 function __c49(j: number): any {
@@ -7390,9 +7449,20 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          connectionId: S.String,
+          config: __S(2373, __c74, 5),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/connections.updateConnection", code: 200 })),
+      ).annotate({ identifier: "UpdateConnectionRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           identity: S.String,
-          meta: S.optional(__S(3648, __c114, 0)),
-          ratelimits: S.optional(__S(2561, __c80, 1)),
+          meta: S.optional(__S(3680, __c115, 0)),
+          ratelimits: S.optional(__S(2593, __c81, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/identities.updateIdentity", code: 200 })),
       ).annotate({ identifier: "UpdateIdentityRequest" });
     case 1:
@@ -7404,7 +7474,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "V2IdentitiesUpdateIdentityResponseBody" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7419,10 +7489,10 @@ function __c52(j: number): any {
           keyId: S.String,
           name: S.optional(S.NullOr(S.String)),
           externalId: S.optional(S.NullOr(S.String)),
-          meta: S.optional(S.NullOr(__S(3648, __c114, 0))),
+          meta: S.optional(S.NullOr(__S(3680, __c115, 0))),
           expires: S.optional(S.NullOr(S.Number)),
-          credits: S.optional(S.NullOr(__S(1664, __c52, 0))),
-          ratelimits: S.optional(S.NullOr(__S(2561, __c80, 1))),
+          credits: S.optional(S.NullOr(__S(1696, __c53, 0))),
+          ratelimits: S.optional(S.NullOr(__S(2593, __c81, 1))),
           enabled: S.optional(S.Boolean),
           roles: S.optional(__S(1056, __c33, 0)),
           permissions: S.optional(__S(1056, __c33, 0)),
@@ -7430,7 +7500,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateKeyRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7447,7 +7517,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdatePortalRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7460,7 +7530,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7470,7 +7540,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "VerifyDomainRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7488,16 +7558,16 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "KeysVerifyKeyRatelimit" });
     case 2:
-      return S.Array(__S(1793, __c56, 1));
+      return S.Array(__S(1825, __c57, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           tags: S.optional(__S(1056, __c33, 0)),
           permissions: S.optional(S.String),
-          credits: S.optional(__S(1792, __c56, 0)),
+          credits: S.optional(__S(1824, __c57, 0)),
           keyspaces: S.optional(__S(1056, __c33, 0)),
-          ratelimits: S.optional(__S(1794, __c56, 2)),
+          ratelimits: S.optional(__S(1826, __c57, 2)),
           migrationId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/keys.verifyKey", code: 200 })),
       ).annotate({ identifier: "VerifyKeyRequest" });
@@ -7515,7 +7585,7 @@ function __c56(j: number): any {
         }),
       ).annotate({ identifier: "VerifyKeyRatelimitData" });
     case 5:
-      return S.Array(__S(1796, __c56, 4));
+      return S.Array(__S(1828, __c57, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -7524,26 +7594,26 @@ function __c56(j: number): any {
           keyId: S.optional(S.String),
           keyspaceId: S.optional(S.String),
           name: S.optional(S.String),
-          meta: S.optional(__S(3648, __c114, 0)),
+          meta: S.optional(__S(3680, __c115, 0)),
           expires: S.optional(S.Number),
           credits: S.optional(S.Number),
           enabled: S.optional(S.Boolean),
           permissions: S.optional(__S(1056, __c33, 0)),
           roles: S.optional(__S(1056, __c33, 0)),
           identity: S.optional(__S(1186, __c37, 2)),
-          ratelimits: S.optional(__S(1797, __c56, 5)),
+          ratelimits: S.optional(__S(1829, __c57, 5)),
         }),
       ).annotate({ identifier: "V2KeysVerifyKeyResponseData" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(1798, __c56, 6),
+          data: __S(1830, __c57, 6),
         }),
       ).annotate({ identifier: "V2KeysVerifyKeyResponseBody" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7559,17 +7629,17 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "V2WorkspaceGetFlagsFlag" });
     case 2:
-      return S.Record(S.String, __S(1825, __c57, 1));
+      return S.Record(S.String, __S(1857, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(1826, __c57, 2),
+          data: __S(1858, __c58, 2),
         }),
       ).annotate({ identifier: "V2WorkspaceGetFlagsResponseBody" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7585,32 +7655,32 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiBillableOperationsCountMaxPerMonth: __S(1857, __c58, 1),
-          apiRequestsCountMaxPerMinute: __S(1857, __c58, 1),
-          logsRetentionDaysMax: __S(1857, __c58, 1),
-          logsAuditRetentionDaysMax: __S(1857, __c58, 1),
-          logdrainsMax: __S(1857, __c58, 1),
-          cpuCoresMax: S.optional(__S(1857, __c58, 1)),
-          cpuCoresMaxPerInstance: S.optional(__S(1857, __c58, 1)),
-          memoryMibMax: S.optional(__S(1857, __c58, 1)),
-          memoryMibMaxPerInstance: S.optional(__S(1857, __c58, 1)),
-          storageMibMax: S.optional(__S(1857, __c58, 1)),
-          storageMibMaxPerInstance: S.optional(__S(1857, __c58, 1)),
-          buildsConcurrentMax: S.optional(__S(1857, __c58, 1)),
-          autoscalingReplicasMax: S.optional(__S(1857, __c58, 1)),
-          customDomainsMax: S.optional(__S(1857, __c58, 1)),
+          apiBillableOperationsCountMaxPerMonth: __S(1889, __c59, 1),
+          apiRequestsCountMaxPerMinute: __S(1889, __c59, 1),
+          logsRetentionDaysMax: __S(1889, __c59, 1),
+          logsAuditRetentionDaysMax: __S(1889, __c59, 1),
+          logdrainsMax: __S(1889, __c59, 1),
+          cpuCoresMax: S.optional(__S(1889, __c59, 1)),
+          cpuCoresMaxPerInstance: S.optional(__S(1889, __c59, 1)),
+          memoryMibMax: S.optional(__S(1889, __c59, 1)),
+          memoryMibMaxPerInstance: S.optional(__S(1889, __c59, 1)),
+          storageMibMax: S.optional(__S(1889, __c59, 1)),
+          storageMibMaxPerInstance: S.optional(__S(1889, __c59, 1)),
+          buildsConcurrentMax: S.optional(__S(1889, __c59, 1)),
+          autoscalingReplicasMax: S.optional(__S(1889, __c59, 1)),
+          customDomainsMax: S.optional(__S(1889, __c59, 1)),
         }),
       ).annotate({ identifier: "V2WorkspaceGetLimitsResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(1858, __c58, 2),
+          data: __S(1890, __c59, 2),
         }),
       ).annotate({ identifier: "V2WorkspaceGetLimitsResponseBody" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7622,7 +7692,7 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          period: S.optional(__S(1888, __c59, 0)),
+          period: S.optional(__S(1920, __c60, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/workspace.getUsage", code: 200 })),
       ).annotate({ identifier: "WorkspaceGetUsageRequest" });
     case 2:
@@ -7657,9 +7727,9 @@ function __c59(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          api: __S(1891, __c59, 3),
-          compute: __S(1892, __c59, 4),
-          gateway: __S(1893, __c59, 5),
+          api: __S(1923, __c60, 3),
+          compute: __S(1924, __c60, 4),
+          gateway: __S(1925, __c60, 5),
         }),
       ).annotate({ identifier: "V2WorkspaceGetUsageTotals" });
     case 7:
@@ -7679,57 +7749,46 @@ function __c59(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          project: __S(1895, __c59, 7),
-          app: S.optional(__S(1895, __c59, 7)),
-          environment: __S(1896, __c59, 8),
-          compute: __S(1892, __c59, 4),
+          project: __S(1927, __c60, 7),
+          app: S.optional(__S(1927, __c60, 7)),
+          environment: __S(1928, __c60, 8),
+          compute: __S(1924, __c60, 4),
         }),
       ).annotate({ identifier: "V2WorkspaceGetUsageByEnvironmentRow" });
     case 10:
-      return S.Array(__S(1897, __c59, 9));
+      return S.Array(__S(1929, __c60, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(__S(1895, __c59, 7)),
-          app: S.optional(__S(1895, __c59, 7)),
-          gateway: __S(1893, __c59, 5),
+          project: S.optional(__S(1927, __c60, 7)),
+          app: S.optional(__S(1927, __c60, 7)),
+          gateway: __S(1925, __c60, 5),
         }),
       ).annotate({ identifier: "V2WorkspaceGetUsageByAppRow" });
     case 12:
-      return S.Array(__S(1899, __c59, 11));
+      return S.Array(__S(1931, __c60, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          byEnvironment: __S(1898, __c59, 10),
-          byApp: __S(1900, __c59, 12),
+          byEnvironment: __S(1930, __c60, 10),
+          byApp: __S(1932, __c60, 12),
         }),
       ).annotate({ identifier: "V2WorkspaceGetUsageBreakdowns" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          period: __S(1890, __c59, 2),
-          totals: __S(1894, __c59, 6),
-          breakdowns: __S(1901, __c59, 13),
+          period: __S(1922, __c60, 2),
+          totals: __S(1926, __c60, 6),
+          breakdowns: __S(1933, __c60, 13),
         }),
       ).annotate({ identifier: "V2WorkspaceGetUsageResponseData" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(1902, __c59, 14),
+          data: __S(1934, __c60, 14),
         }),
       ).annotate({ identifier: "V2WorkspaceGetUsageResponseBody" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          slug: S.String,
-          enabled: S.Boolean,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/workspace.updateFlag", code: 200 })),
-      ).annotate({ identifier: "WorkspaceUpdateFlagRequest" });
   }
 }
 function __c61(j: number): any {
@@ -7743,6 +7802,17 @@ function __c61(j: number): any {
   }
 }
 function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String,
+          enabled: S.Boolean,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/workspace.updateFlag", code: 200 })),
+      ).annotate({ identifier: "WorkspaceUpdateFlagRequest" });
+  }
+}
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7765,12 +7835,12 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(1985, __c62, 1),
+          data: __S(2017, __c63, 1),
         }),
       ).annotate({ identifier: "V2CliExchangeTokenResponseBody" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7798,19 +7868,19 @@ function __c63(j: number): any {
           grantablePermissions: S.optional(__S(1056, __c33, 0)),
           createdAt: S.Number,
           expiresAt: S.Number,
-          oauth: S.optional(__S(2017, __c63, 1)),
+          oauth: S.optional(__S(2049, __c64, 1)),
         }),
       ).annotate({ identifier: "V2CliGetDeviceLoginResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2018, __c63, 2),
+          data: __S(2050, __c64, 2),
         }),
       ).annotate({ identifier: "V2CliGetDeviceLoginResponseBody" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7833,23 +7903,23 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "V2CliListSessionsSession" });
     case 2:
-      return S.Array(__S(2049, __c64, 1));
+      return S.Array(__S(2081, __c65, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sessions: __S(2050, __c64, 2),
+          sessions: __S(2082, __c65, 2),
         }),
       ).annotate({ identifier: "V2CliListSessionsResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2051, __c64, 3),
+          data: __S(2083, __c65, 3),
         }),
       ).annotate({ identifier: "V2CliListSessionsResponseBody" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7859,7 +7929,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CliRevokeSessionRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7881,23 +7951,23 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2113, __c66, 1),
+          data: __S(2145, __c67, 1),
         }),
       ).annotate({ identifier: "V2CliStartDeviceLoginResponseBody" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project: S.String,
-          planetscale: __S(2176, __c68, 0),
+          planetscale: __S(2208, __c69, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v2/databases.connectDatabase", code: 200 })),
       ).annotate({ identifier: "ConnectDatabaseRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7916,12 +7986,12 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2177, __c68, 1),
+          data: __S(2209, __c69, 1),
         }),
       ).annotate({ identifier: "V2DatabasesConnectDatabaseResponseBody" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7929,8 +7999,8 @@ function __c69(j: number): any {
           project: S.String,
           name: S.String,
           slug: S.String,
-          git: S.optional(__S(2240, __c70, 0)),
-          oci: S.optional(__S(2272, __c71, 0)),
+          git: S.optional(__S(2272, __c71, 0)),
+          oci: S.optional(__S(2304, __c72, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/apps.createApp", code: 200 })),
       ).annotate({ identifier: "CreateAppRequest" });
     case 1:
@@ -7943,12 +8013,12 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2209, __c69, 1),
+          data: __S(2241, __c70, 1),
         }),
       ).annotate({ identifier: "V2AppsCreateAppResponseBody" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7959,7 +8029,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "AppGitCreateInput" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7969,7 +8039,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "AppOCI" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7979,7 +8049,7 @@ function __c72(j: number): any {
           resourceType: S.String,
           app: S.String,
           environment: S.String,
-          config: __S(2338, __c73, 2),
+          config: __S(2373, __c74, 5),
         }).pipe(T.Http({ method: "POST", uri: "/v2/connections.createConnection", code: 200 })),
       ).annotate({ identifier: "CreateConnectionRequest" });
     case 1:
@@ -7992,12 +8062,12 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2305, __c72, 1),
+          data: __S(2337, __c73, 1),
         }),
       ).annotate({ identifier: "V2ConnectionsCreateConnectionResponseBody" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8011,18 +8081,39 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           branch: S.String,
-          envVars: __S(2336, __c73, 0),
+          envVars: __S(2368, __c74, 0),
         }),
       ).annotate({ identifier: "PlanetscaleDatabaseConnectionConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          planetscaleDatabase: S.optional(__S(2337, __c73, 1)),
+          host: S.String,
+        }),
+      ).annotate({ identifier: "AppConnectionEnvVars" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          environmentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectionTarget" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          envVars: __S(2370, __c74, 2),
+          target: __S(2371, __c74, 3),
+        }),
+      ).annotate({ identifier: "AppConnectionConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          planetscaleDatabase: S.optional(__S(2369, __c74, 1)),
+          app: S.optional(__S(2372, __c74, 4)),
         }),
       ).annotate({ identifier: "ConnectionConfig" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8042,16 +8133,16 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project: S.String,
-          planetscale: __S(2176, __c68, 0),
+          planetscale: __S(2208, __c69, 0),
           engine: S.String,
           region: S.String,
-          cluster: __S(2368, __c74, 0),
-          storage: S.optional(__S(2369, __c74, 1)),
+          cluster: __S(2400, __c75, 0),
+          storage: S.optional(__S(2401, __c75, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/databases.createDatabase", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8073,21 +8164,21 @@ function __c75(j: number): any {
           project: S.String,
           app: S.String,
           environment: S.String,
-          git: S.optional(__S(2400, __c75, 0)),
-          oci: S.optional(__S(2272, __c71, 0)),
-          deployment: S.optional(__S(2401, __c75, 1)),
+          git: S.optional(__S(2432, __c76, 0)),
+          oci: S.optional(__S(2304, __c72, 0)),
+          deployment: S.optional(__S(2433, __c76, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v3/deployments.createDeployment", code: 200 })),
       ).annotate({ identifier: "CreateDeploymentV3Request" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2401, __c75, 1),
+          data: __S(2433, __c76, 1),
         }),
       ).annotate({ identifier: "V3DeploymentsCreateDeploymentResponseBody" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8100,7 +8191,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateDomainRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8114,7 +8205,7 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "DnsRecord" });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(2496, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8124,33 +8215,33 @@ function __c77(j: number): any {
       ).annotate({ identifier: "DomainConnect" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domainId: S.String,
-          dnsRecords: __S(2465, __c77, 1),
-          domainConnect: S.optional(__S(2466, __c77, 2)),
+          dnsRecords: __S(2497, __c78, 1),
+          domainConnect: S.optional(__S(2498, __c78, 2)),
         }),
       ).annotate({ identifier: "V2DomainsCreateDomainResponseData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2496, __c78, 0),
+          data: __S(2528, __c79, 0),
         }),
       ).annotate({ identifier: "V2DomainsCreateDomainResponseBody" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           externalId: S.String,
-          meta: S.optional(__S(3648, __c114, 0)),
-          ratelimits: S.optional(__S(2561, __c80, 1)),
+          meta: S.optional(__S(3680, __c115, 0)),
+          ratelimits: S.optional(__S(2593, __c81, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/identities.createIdentity", code: 200 })),
       ).annotate({ identifier: "CreateIdentityRequest" });
     case 1:
@@ -8163,12 +8254,12 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2529, __c79, 1),
+          data: __S(2561, __c80, 1),
         }),
       ).annotate({ identifier: "V2IdentitiesCreateIdentityResponseBody" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8180,10 +8271,10 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "RatelimitRequest" });
     case 1:
-      return S.Array(__S(2560, __c80, 0));
+      return S.Array(__S(2592, __c81, 0));
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8193,19 +8284,19 @@ function __c81(j: number): any {
           name: S.optional(S.String),
           byteLength: S.optional(S.Number),
           externalId: S.optional(S.String),
-          meta: S.optional(__S(3648, __c114, 0)),
+          meta: S.optional(__S(3680, __c115, 0)),
           roles: S.optional(__S(1056, __c33, 0)),
           permissions: S.optional(__S(1056, __c33, 0)),
           expires: S.optional(S.Number),
           credits: S.optional(__S(1088, __c34, 0)),
-          ratelimits: S.optional(__S(2561, __c80, 1)),
+          ratelimits: S.optional(__S(2593, __c81, 1)),
           enabled: S.optional(S.Boolean),
           recoverable: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v2/keys.createKey", code: 200 })),
       ).annotate({ identifier: "CreateKeyRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8218,12 +8309,12 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2624, __c82, 0),
+          data: __S(2656, __c83, 0),
         }),
       ).annotate({ identifier: "V2KeysCreateKeyResponseBody" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8247,12 +8338,12 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2657, __c83, 1),
+          data: __S(2689, __c84, 1),
         }),
       ).annotate({ identifier: "V2PortalCreatePortalResponseBody" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8271,12 +8362,12 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2689, __c84, 1),
+          data: __S(2721, __c85, 1),
         }),
       ).annotate({ identifier: "V2ProjectsCreateProjectResponseBody" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8291,7 +8382,7 @@ function __c85(j: number): any {
           database: S.String,
           name: S.String,
           parent: S.optional(S.String),
-          cluster: __S(2720, __c85, 0),
+          cluster: __S(2752, __c86, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v2/databases.createBranch", code: 200 })),
       ).annotate({ identifier: "DatabasesCreateBranchRequest" });
     case 2:
@@ -8304,12 +8395,12 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2722, __c85, 2),
+          data: __S(2754, __c86, 2),
         }),
       ).annotate({ identifier: "V2DatabasesCreateBranchResponseBody" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8331,7 +8422,7 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           size: S.String,
-          replicas: __S(2753, __c86, 1),
+          replicas: __S(2785, __c87, 1),
         }),
       ).annotate({ identifier: "DatabaseBranchCluster" });
     case 3:
@@ -8341,23 +8432,23 @@ function __c86(j: number): any {
           name: S.String,
           production: S.Boolean,
           ready: S.Boolean,
-          cluster: __S(2754, __c86, 2),
+          cluster: __S(2786, __c87, 2),
           safeMigrations: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DatabaseBranch" });
     case 4:
-      return S.Array(__S(2755, __c86, 3));
+      return S.Array(__S(2787, __c87, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(2756, __c86, 4),
+          data: __S(2788, __c87, 4),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2DatabasesListBranchesResponseBody" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8368,7 +8459,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "DeleteAppRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8378,7 +8469,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "DeleteConnectionRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8388,7 +8479,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "DeleteDomainRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8404,7 +8495,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "V2IdentitiesDeleteIdentityResponseBody" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8415,7 +8506,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DeleteKeyRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8425,7 +8516,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "DeletePortalRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8435,7 +8526,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8457,18 +8548,18 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "BuildLogEntry" });
     case 2:
-      return S.Array(__S(3009, __c94, 1));
+      return S.Array(__S(3041, __c95, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(3010, __c94, 2),
+          data: __S(3042, __c95, 2),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2DeploymentsListBuildLogsResponseBody" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8478,7 +8569,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "DeploymentsPromoteDeploymentRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8488,7 +8579,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "DeploymentsRollbackDeploymentRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8499,7 +8590,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "DisconnectDatabaseRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8511,14 +8602,14 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "EnvironmentVariableInput" });
     case 1:
-      return S.Array(__S(3136, __c98, 0));
+      return S.Array(__S(3168, __c99, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project: S.String,
           app: S.String,
           environment: S.String,
-          variables: __S(3137, __c98, 1),
+          variables: __S(3169, __c99, 1),
           prune: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/environments.setEnvironmentVariables", code: 200 }),
@@ -8526,7 +8617,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "EnvironmentsSetEnvironmentVariablesRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8544,16 +8635,17 @@ function __c99(j: number): any {
           memoryMib: S.optional(S.Number),
           storageMib: S.optional(S.Number),
           command: S.optional(__S(1056, __c33, 0)),
-          healthcheck: S.optional(S.NullOr(__S(3200, __c100, 0))),
+          healthcheck: S.optional(S.NullOr(__S(3232, __c101, 0))),
           shutdownSignal: S.optional(S.String),
           upstreamProtocol: S.optional(S.String),
+          ingressMode: S.optional(S.String),
           openapiSpecPath: S.optional(S.NullOr(S.String)),
-          regions: S.optional(__S(3234, __c101, 2)),
+          regions: S.optional(__S(3266, __c102, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/environments.updateSettings", code: 200 })),
       ).annotate({ identifier: "EnvironmentsUpdateSettingsRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8568,7 +8660,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "EnvironmentHealthcheck" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8581,14 +8673,14 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          replicas: __S(3232, __c101, 0),
+          replicas: __S(3264, __c102, 0),
         }),
       ).annotate({ identifier: "EnvironmentRegion" });
     case 2:
-      return S.Array(__S(3233, __c101, 1));
+      return S.Array(__S(3265, __c102, 1));
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8604,26 +8696,26 @@ function __c102(j: number): any {
           id: S.String,
           name: S.String,
           enabled: S.Boolean,
-          match: S.optional(__S(3302, __c103, 6)),
-          keyauth: S.optional(__S(3309, __c103, 13)),
-          ratelimit: S.optional(__S(3313, __c103, 17)),
-          firewall: S.optional(__S(3314, __c103, 18)),
+          match: S.optional(__S(3334, __c104, 6)),
+          keyauth: S.optional(__S(3341, __c104, 13)),
+          ratelimit: S.optional(__S(3345, __c104, 17)),
+          firewall: S.optional(__S(3346, __c104, 18)),
           openapi: S.optional(S.Unknown),
-          logging: S.optional(__S(3315, __c103, 19)),
+          logging: S.optional(__S(3347, __c104, 19)),
         }),
       ).annotate({ identifier: "PolicyResponse" });
     case 2:
-      return S.Array(__S(3265, __c102, 1));
+      return S.Array(__S(3297, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(3266, __c102, 2),
+          data: __S(3298, __c103, 2),
         }),
       ).annotate({ identifier: "V2GatewayListPoliciesResponseBody" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8637,13 +8729,13 @@ function __c103(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          path: __S(3296, __c103, 0),
+          path: __S(3328, __c104, 0),
         }),
       ).annotate({ identifier: "PathMatch" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          methods: __S(3328, __c104, 0),
+          methods: __S(3360, __c105, 0),
         }),
       ).annotate({ identifier: "MethodMatch" });
     case 3:
@@ -8651,7 +8743,7 @@ function __c103(j: number): any {
         S.Struct({
           name: S.String,
           present: S.optional(S.Boolean),
-          value: S.optional(__S(3296, __c103, 0)),
+          value: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "FieldMatch" });
     case 4:
@@ -8664,15 +8756,15 @@ function __c103(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(__S(3297, __c103, 1)),
-          method: S.optional(__S(3298, __c103, 2)),
-          header: S.optional(__S(3299, __c103, 3)),
-          queryParam: S.optional(__S(3299, __c103, 3)),
-          remoteIp: S.optional(__S(3300, __c103, 4)),
+          path: S.optional(__S(3329, __c104, 1)),
+          method: S.optional(__S(3330, __c104, 2)),
+          header: S.optional(__S(3331, __c104, 3)),
+          queryParam: S.optional(__S(3331, __c104, 3)),
+          remoteIp: S.optional(__S(3332, __c104, 4)),
         }),
       ).annotate({ identifier: "MatchExpr" });
     case 6:
-      return S.Array(__S(3301, __c103, 5));
+      return S.Array(__S(3333, __c104, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -8690,12 +8782,12 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bearer: S.optional(S.Unknown),
-          header: S.optional(__S(3303, __c103, 7)),
-          queryParam: S.optional(__S(3304, __c103, 8)),
+          header: S.optional(__S(3335, __c104, 7)),
+          queryParam: S.optional(__S(3336, __c104, 8)),
         }),
       ).annotate({ identifier: "KeyLocation" });
     case 10:
-      return S.Array(__S(3305, __c103, 9));
+      return S.Array(__S(3337, __c104, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -8706,14 +8798,14 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "KeyRatelimit" });
     case 12:
-      return S.Array(__S(3307, __c103, 11));
+      return S.Array(__S(3339, __c104, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           keyspaces: __S(1056, __c33, 0),
-          locations: S.optional(__S(3306, __c103, 10)),
+          locations: S.optional(__S(3338, __c104, 10)),
           permissionQuery: S.optional(S.String),
-          ratelimits: S.optional(__S(3308, __c103, 12)),
+          ratelimits: S.optional(__S(3340, __c104, 12)),
           credits: S.optional(S.Number),
         }),
       ).annotate({ identifier: "KeyauthPolicy" });
@@ -8727,21 +8819,21 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           remoteIp: S.optional(S.Unknown),
-          header: S.optional(__S(3304, __c103, 8)),
+          header: S.optional(__S(3336, __c104, 8)),
           authenticatedSubject: S.optional(S.Unknown),
           path: S.optional(S.Unknown),
-          principalField: S.optional(__S(3310, __c103, 14)),
+          principalField: S.optional(__S(3342, __c104, 14)),
         }),
       ).annotate({ identifier: "RatelimitIdentifier" });
     case 16:
-      return S.Array(__S(3311, __c103, 15));
+      return S.Array(__S(3343, __c104, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           windowMs: S.Number,
-          identifier: S.optional(__S(3311, __c103, 15)),
-          identifiers: S.optional(__S(3312, __c103, 16)),
+          identifier: S.optional(__S(3343, __c104, 15)),
+          identifiers: S.optional(__S(3344, __c104, 16)),
         }),
       ).annotate({ identifier: "RatelimitPolicy" });
     case 18:
@@ -8762,41 +8854,41 @@ function __c103(j: number): any {
       ).annotate({ identifier: "LoggingPolicy" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           enabled: S.Boolean,
-          match: S.optional(__S(3302, __c103, 6)),
-          keyauth: S.optional(__S(3309, __c103, 13)),
-          ratelimit: S.optional(__S(3313, __c103, 17)),
-          firewall: S.optional(__S(3314, __c103, 18)),
+          match: S.optional(__S(3334, __c104, 6)),
+          keyauth: S.optional(__S(3341, __c104, 13)),
+          ratelimit: S.optional(__S(3345, __c104, 17)),
+          firewall: S.optional(__S(3346, __c104, 18)),
           openapi: S.optional(S.Unknown),
-          logging: S.optional(__S(3315, __c103, 19)),
+          logging: S.optional(__S(3347, __c104, 19)),
         }),
       ).annotate({ identifier: "Policy" });
     case 1:
-      return S.Array(__S(3360, __c105, 0));
+      return S.Array(__S(3392, __c106, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project: S.String,
           app: S.String,
           environment: S.String,
-          policies: __S(3361, __c105, 1),
+          policies: __S(3393, __c106, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v2/gateway.setPolicies", code: 200 })),
       ).annotate({ identifier: "GatewaySetPoliciesRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8807,17 +8899,17 @@ function __c106(j: number): any {
           policyId: S.String,
           name: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          match: S.optional(S.NullOr(__S(3302, __c103, 6))),
-          keyauth: S.optional(__S(3309, __c103, 13)),
-          ratelimit: S.optional(__S(3313, __c103, 17)),
-          firewall: S.optional(__S(3314, __c103, 18)),
+          match: S.optional(S.NullOr(__S(3334, __c104, 6))),
+          keyauth: S.optional(__S(3341, __c104, 13)),
+          ratelimit: S.optional(__S(3345, __c104, 17)),
+          firewall: S.optional(__S(3346, __c104, 18)),
           openapi: S.optional(S.Unknown),
-          logging: S.optional(__S(3315, __c103, 19)),
+          logging: S.optional(__S(3347, __c104, 19)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/gateway.updatePolicy", code: 200 })),
       ).annotate({ identifier: "GatewayUpdatePolicyRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8828,18 +8920,18 @@ function __c107(j: number): any {
       ).annotate({ identifier: "GetAppRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(3489, __c109, 1),
+          data: __S(3521, __c110, 1),
         }),
       ).annotate({ identifier: "V2AppsGetAppResponseBody" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8855,8 +8947,8 @@ function __c109(j: number): any {
           name: S.String,
           slug: S.String,
           sourceType: S.optional(S.String),
-          git: S.optional(__S(3488, __c109, 0)),
-          oci: S.optional(__S(2272, __c71, 0)),
+          git: S.optional(__S(3520, __c110, 0)),
+          oci: S.optional(__S(2304, __c72, 0)),
           currentDeploymentId: S.optional(S.String),
           isRolledBack: S.Boolean,
           deleteProtection: S.Boolean,
@@ -8866,7 +8958,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "App" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8878,12 +8970,12 @@ function __c110(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(3562, __c111, 10),
+          data: __S(3594, __c112, 10),
         }),
       ).annotate({ identifier: "V2DeploymentsGetDeploymentResponseBody" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8899,7 +8991,7 @@ function __c111(j: number): any {
           branch: S.optional(S.String),
           commitMessage: S.optional(S.String),
           commitTimestamp: S.optional(S.Number),
-          author: S.optional(__S(3552, __c111, 0)),
+          author: S.optional(__S(3584, __c112, 0)),
           prNumber: S.optional(S.Number),
           forkRepository: S.optional(S.String),
         }),
@@ -8922,7 +9014,7 @@ function __c111(j: number): any {
       return S.suspend(() =>
         S.Struct({
           via: S.String,
-          actor: S.optional(__S(3555, __c111, 3)),
+          actor: S.optional(__S(3587, __c112, 3)),
         }),
       ).annotate({ identifier: "DeploymentTrigger" });
     case 5:
@@ -8947,11 +9039,11 @@ function __c111(j: number): any {
           type: S.String,
           time: S.optional(S.Number),
           message: S.String,
-          meta: S.optional(__S(3558, __c111, 6)),
+          meta: S.optional(__S(3590, __c112, 6)),
         }),
       ).annotate({ identifier: "DeploymentIssue" });
     case 8:
-      return S.Array(__S(3559, __c111, 7));
+      return S.Array(__S(3591, __c112, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -8962,7 +9054,8 @@ function __c111(j: number): any {
           command: __S(1056, __c33, 0),
           shutdownSignal: S.String,
           upstreamProtocol: S.String,
-          healthcheck: S.optional(__S(3200, __c100, 0)),
+          ingressMode: S.optional(S.String),
+          healthcheck: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "DeploymentRuntime" });
     case 10:
@@ -8974,23 +9067,23 @@ function __c111(j: number): any {
           environment: S.String,
           app: S.String,
           project: S.String,
-          git: S.optional(__S(3553, __c111, 1)),
-          docker: S.optional(__S(3554, __c111, 2)),
-          trigger: __S(3556, __c111, 4),
-          availableActions: __S(3328, __c104, 0),
+          git: S.optional(__S(3585, __c112, 1)),
+          docker: S.optional(__S(3586, __c112, 2)),
+          trigger: __S(3588, __c112, 4),
+          availableActions: __S(3360, __c105, 0),
           regions: __S(1056, __c33, 0),
-          error: S.optional(__S(3557, __c111, 5)),
-          issues: __S(3560, __c111, 8),
+          error: S.optional(__S(3589, __c112, 5)),
+          issues: __S(3592, __c112, 8),
           finishedAt: S.optional(S.Number),
           domains: S.optional(__S(1056, __c33, 0)),
-          runtime: __S(3561, __c111, 9),
+          runtime: __S(3593, __c112, 9),
           createdAt: S.Number,
           updatedAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Deployment" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9000,26 +9093,26 @@ function __c112(j: number): any {
       ).annotate({ identifier: "AnalyticsGetGatewayRequestsRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3648, __c114, 0));
+      return S.Array(__S(3680, __c115, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(3616, __c113, 0),
+          data: __S(3648, __c114, 0),
         }),
       ).annotate({ identifier: "V2AnalyticsGetGatewayRequestsResponseBody" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9031,12 +9124,12 @@ function __c115(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(3712, __c116, 0),
+          data: __S(3744, __c117, 0),
         }),
       ).annotate({ identifier: "V2DomainsGetDomainResponseBody" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9048,15 +9141,15 @@ function __c116(j: number): any {
           environmentId: S.String,
           status: S.String,
           verificationError: S.optional(S.String),
-          dnsRecords: __S(2465, __c77, 1),
-          domainConnect: S.optional(__S(2466, __c77, 2)),
+          dnsRecords: __S(2497, __c78, 1),
+          domainConnect: S.optional(__S(2498, __c78, 2)),
           createdAt: S.Number,
           updatedAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Domain" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9070,12 +9163,12 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(3778, __c118, 2),
+          data: __S(3810, __c119, 2),
         }),
       ).annotate({ identifier: "V2EnvironmentsGetEnvironmentResponseBody" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9085,9 +9178,10 @@ function __c118(j: number): any {
           memoryMib: S.Number,
           storageMib: S.Number,
           command: __S(1056, __c33, 0),
-          healthcheck: S.optional(__S(3200, __c100, 0)),
+          healthcheck: S.optional(__S(3232, __c101, 0)),
           shutdownSignal: S.String,
           upstreamProtocol: S.String,
+          ingressMode: S.optional(S.String),
           openapiSpecPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentRuntime" });
@@ -9113,14 +9207,14 @@ function __c118(j: number): any {
           deleteProtection: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.optional(S.Number),
-          runtime: S.optional(__S(3776, __c118, 0)),
-          build: S.optional(__S(3777, __c118, 1)),
-          regions: S.optional(__S(3234, __c101, 2)),
+          runtime: S.optional(__S(3808, __c119, 0)),
+          build: S.optional(__S(3809, __c119, 1)),
+          regions: S.optional(__S(3266, __c102, 2)),
         }),
       ).annotate({ identifier: "Environment" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9137,7 +9231,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "V2IdentitiesGetIdentityResponseBody" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9148,7 +9242,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetKeyRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9159,7 +9253,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "V2KeysGetKeyResponseBody" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9171,7 +9265,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetPortalRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9189,7 +9283,7 @@ function __c123(j: number): any {
           enabled: S.Boolean,
           keyspaceId: S.optional(S.String),
           appId: S.optional(S.String),
-          branding: S.optional(__S(3936, __c123, 0)),
+          branding: S.optional(__S(3968, __c124, 0)),
           createdAt: S.Number,
           updatedAt: S.optional(S.Number),
         }),
@@ -9198,12 +9292,12 @@ function __c123(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(3937, __c123, 1),
+          data: __S(3969, __c124, 1),
         }),
       ).annotate({ identifier: "V2PortalGetPortalResponseBody" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9213,18 +9307,18 @@ function __c124(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4032, __c126, 0),
+          data: __S(4064, __c127, 0),
         }),
       ).annotate({ identifier: "V2ProjectsGetProjectResponseBody" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9239,7 +9333,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9247,7 +9341,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GithubInstallAppRequest" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9260,12 +9354,12 @@ function __c128(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4096, __c128, 0),
+          data: __S(4128, __c129, 0),
         }),
       ).annotate({ identifier: "V2GithubInstallAppResponseBody" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9275,7 +9369,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "IntegrationsPlanetscaleConnectAccountRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9289,7 +9383,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "IntegrationsPlanetscaleDisconnectAccountRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9322,21 +9416,21 @@ function __c131(j: number): any {
           architecture: S.optional(S.String),
           development: S.Boolean,
           router: S.optional(S.String),
-          monthlyPrice: S.optional(__S(4193, __c131, 1)),
+          monthlyPrice: S.optional(__S(4225, __c132, 1)),
         }),
       ).annotate({ identifier: "V2IntegrationsPlanetscaleListClusterSizesResponseData" });
     case 3:
-      return S.Array(__S(4194, __c131, 2));
+      return S.Array(__S(4226, __c132, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4195, __c131, 3),
+          data: __S(4227, __c132, 3),
         }),
       ).annotate({ identifier: "V2IntegrationsPlanetscaleListClusterSizesResponseBody" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9346,7 +9440,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "AnalyticsGetRatelimitsRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9369,24 +9463,24 @@ function __c133(j: number): any {
           name: S.String,
           engine: S.String,
           status: S.String,
-          region: __S(4288, __c134, 0),
+          region: __S(4320, __c135, 0),
           defaultBranch: S.String,
           createdAt: S.Number,
         }),
       ).annotate({ identifier: "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseData" });
     case 2:
-      return S.Array(__S(4257, __c133, 1));
+      return S.Array(__S(4289, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4258, __c133, 2),
+          data: __S(4290, __c134, 2),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9397,7 +9491,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "DatabaseRegion" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9418,13 +9512,13 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4321, __c135, 1),
+          data: __S(4353, __c136, 1),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2IntegrationsPlanetscaleListOrganizationsResponseBody" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9440,21 +9534,21 @@ function __c136(j: number): any {
           slug: S.String,
           displayName: S.String,
           default: S.Boolean,
-          engines: __S(3328, __c104, 0),
+          engines: __S(3360, __c105, 0),
         }),
       ).annotate({ identifier: "V2IntegrationsPlanetscaleListRegionsResponseData" });
     case 2:
-      return S.Array(__S(4353, __c136, 1));
+      return S.Array(__S(4385, __c137, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4354, __c136, 2),
+          data: __S(4386, __c137, 2),
         }),
       ).annotate({ identifier: "V2IntegrationsPlanetscaleListRegionsResponseBody" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9465,7 +9559,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "KeysAddPermissionsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9478,24 +9572,24 @@ function __c138(j: number): any {
       ).annotate({ identifier: "Permission" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4416, __c138, 0));
+      return S.Array(__S(4448, __c139, 0));
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4448, __c139, 0),
+          data: __S(4480, __c140, 0),
         }),
       ).annotate({ identifier: "V2KeysAddPermissionsResponseBody" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9506,18 +9600,18 @@ function __c141(j: number): any {
       ).annotate({ identifier: "KeysAddRolesRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4608, __c144, 0),
+          data: __S(4640, __c145, 0),
         }),
       ).annotate({ identifier: "V2KeysAddRolesResponseBody" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9525,18 +9619,18 @@ function __c143(j: number): any {
           id: S.String,
           name: S.String,
           description: S.optional(S.String),
-          permissions: S.optional(__S(4448, __c139, 0)),
+          permissions: S.optional(__S(4480, __c140, 0)),
         }),
       ).annotate({ identifier: "Role" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4576, __c143, 0));
+      return S.Array(__S(4608, __c144, 0));
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9547,7 +9641,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "KeysRemovePermissionsRequest" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9558,18 +9652,18 @@ function __c146(j: number): any {
       ).annotate({ identifier: "KeysRemoveRolesRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           keyId: S.String,
           expiration: S.NullOr(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/keys.rerollKey", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/v3/keys.rerollKey", code: 200 })),
       ).annotate({ identifier: "KeysRerollKeyRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9580,7 +9674,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "KeysSetPermissionsRequest" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9591,7 +9685,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "KeysSetRolesRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9601,7 +9695,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "AnalyticsGetRuntimeLogsRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9620,7 +9714,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "V2KeysUpdateCreditsResponseBody" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9630,7 +9724,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "KeysWhoamiRequest" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9642,25 +9736,25 @@ function __c153(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/apps.listApps", code: 200 })),
       ).annotate({ identifier: "ListAppsRequest" });
     case 1:
-      return S.Array(__S(3489, __c109, 1));
+      return S.Array(__S(3521, __c110, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4897, __c153, 1),
+          data: __S(4929, __c154, 1),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2AppsListAppsResponseBody" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project: S.String,
           resourceId: S.optional(S.String),
-          resourceType: S.String,
+          resourceType: S.optional(S.String),
           app: S.optional(S.String),
           environment: S.optional(S.String),
           limit: S.optional(S.Number),
@@ -9676,22 +9770,22 @@ function __c154(j: number): any {
           appId: S.String,
           environmentId: S.String,
           createdAt: S.Number,
-          config: __S(2338, __c73, 2),
+          config: __S(2373, __c74, 5),
         }),
       ).annotate({ identifier: "Connection" });
     case 2:
-      return S.Array(__S(4929, __c154, 1));
+      return S.Array(__S(4961, __c155, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4930, __c154, 2),
+          data: __S(4962, __c155, 2),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2ConnectionsListConnectionsResponseBody" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9731,7 +9825,7 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "DatabaseMetricsPoint" });
     case 5:
-      return S.Array(__S(4964, __c155, 4));
+      return S.Array(__S(4996, __c156, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -9754,20 +9848,20 @@ function __c155(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          queries: __S(4965, __c155, 5),
-          latency: __S(4966, __c155, 6),
-          cpu: S.optional(__S(4967, __c155, 7)),
-          storage: S.optional(__S(4968, __c155, 8)),
+          queries: __S(4997, __c156, 5),
+          latency: __S(4998, __c156, 6),
+          cpu: S.optional(__S(4999, __c156, 7)),
+          storage: S.optional(__S(5000, __c156, 8)),
           connections: S.Number,
         }),
       ).annotate({ identifier: "DatabaseMetrics" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          region: __S(4288, __c134, 0),
-          branches: __S(4962, __c155, 2),
-          schema: __S(4963, __c155, 3),
-          metrics: S.optional(__S(4969, __c155, 9)),
+          region: __S(4320, __c135, 0),
+          branches: __S(4994, __c156, 2),
+          schema: __S(4995, __c156, 3),
+          metrics: S.optional(__S(5001, __c156, 9)),
         }),
       ).annotate({ identifier: "DatabaseDetails" });
     case 11:
@@ -9785,24 +9879,24 @@ function __c155(j: number): any {
           engine: S.String,
           createdAt: S.Number,
           status: S.String,
-          planetscale: __S(4961, __c155, 1),
-          details: S.optional(__S(4970, __c155, 10)),
-          error: S.optional(__S(4971, __c155, 11)),
+          planetscale: __S(4993, __c156, 1),
+          details: S.optional(__S(5002, __c156, 10)),
+          error: S.optional(__S(5003, __c156, 11)),
         }),
       ).annotate({ identifier: "Database" });
     case 13:
-      return S.Array(__S(4972, __c155, 12));
+      return S.Array(__S(5004, __c156, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4973, __c155, 13),
+          data: __S(5005, __c156, 13),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2DatabasesListDatabasesResponseBody" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9810,7 +9904,7 @@ function __c156(j: number): any {
           project: S.optional(S.String),
           app: S.optional(S.String),
           environment: S.optional(S.String),
-          status: S.optional(__S(3328, __c104, 0)),
+          status: S.optional(__S(3360, __c105, 0)),
           branch: S.optional(__S(1056, __c33, 0)),
           startTime: S.optional(S.Number),
           endTime: S.optional(S.Number),
@@ -9819,18 +9913,18 @@ function __c156(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/deployments.listDeployments", code: 200 })),
       ).annotate({ identifier: "ListDeploymentsRequest" });
     case 1:
-      return S.Array(__S(3562, __c111, 10));
+      return S.Array(__S(3594, __c112, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4993, __c156, 1),
+          data: __S(5025, __c157, 1),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2DeploymentsListDeploymentsResponseBody" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9844,18 +9938,18 @@ function __c157(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/domains.listDomains", code: 200 })),
       ).annotate({ identifier: "ListDomainsRequest" });
     case 1:
-      return S.Array(__S(3712, __c116, 0));
+      return S.Array(__S(3744, __c117, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5025, __c157, 1),
+          data: __S(5057, __c158, 1),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2DomainsListDomainsResponseBody" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9865,17 +9959,17 @@ function __c158(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/environments.listEnvironments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(3778, __c118, 2));
+      return S.Array(__S(3810, __c119, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5057, __c158, 1),
+          data: __S(5089, __c159, 1),
         }),
       ).annotate({ identifier: "V2EnvironmentsListEnvironmentsResponseBody" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9900,18 +9994,18 @@ function __c159(j: number): any {
         }),
       ).annotate({ identifier: "EnvironmentVariable" });
     case 2:
-      return S.Array(__S(5089, __c159, 1));
+      return S.Array(__S(5121, __c160, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5090, __c159, 2),
+          data: __S(5122, __c160, 2),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2EnvironmentsListEnvironmentVariablesResponseBody" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9927,13 +10021,13 @@ function __c160(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5121, __c160, 1),
+          data: __S(5153, __c161, 1),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2IdentitiesListIdentitiesResponseBody" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9943,7 +10037,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "AnalyticsGetVerificationsRequest" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9957,13 +10051,13 @@ function __c162(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4448, __c139, 0),
+          data: __S(4480, __c140, 0),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2PermissionsListPermissionsResponseBody" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9974,18 +10068,18 @@ function __c163(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/projects.listProjects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(4032, __c126, 0));
+      return S.Array(__S(4064, __c127, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5217, __c163, 1),
+          data: __S(5249, __c164, 1),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2ProjectsListProjectsResponseBody" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10001,12 +10095,12 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5249, __c164, 1),
+          data: __S(5281, __c165, 1),
         }),
       ).annotate({ identifier: "V2LivenessResponseBody" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10026,26 +10120,26 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5281, __c165, 1),
+          data: __S(5313, __c166, 1),
         }),
       ).annotate({ identifier: "V2CliDecideDeviceLoginResponseBody" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          time: S.optional(__S(5344, __c167, 0)),
-          path: S.optional(__S(5345, __c167, 1)),
-          method: S.optional(__S(5346, __c167, 2)),
-          status: S.optional(__S(5348, __c167, 4)),
+          time: S.optional(__S(5376, __c168, 0)),
+          path: S.optional(__S(5377, __c168, 1)),
+          method: S.optional(__S(5378, __c168, 2)),
+          status: S.optional(__S(5380, __c168, 4)),
         }),
       ).annotate({ identifier: "V2LogsGetApiRequestMetricsFilters" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(__S(5312, __c166, 0)),
+          filters: S.optional(__S(5344, __c167, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/logs.getApiRequestMetrics", code: 200 })),
       ).annotate({ identifier: "LogsGetApiRequestMetricsRequest" });
     case 2:
@@ -10059,17 +10153,17 @@ function __c166(j: number): any {
         }),
       ).annotate({ identifier: "ApiRequestMetricsPoint" });
     case 3:
-      return S.Array(__S(5314, __c166, 2));
+      return S.Array(__S(5346, __c167, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5315, __c166, 3),
+          data: __S(5347, __c167, 3),
         }),
       ).annotate({ identifier: "V2LogsGetApiRequestMetricsResponseBody" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10094,8 +10188,8 @@ function __c167(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          is: S.optional(__S(3328, __c104, 0)),
-          isNot: S.optional(__S(3328, __c104, 0)),
+          is: S.optional(__S(3360, __c105, 0)),
+          isNot: S.optional(__S(3360, __c105, 0)),
         }),
       ).annotate({ identifier: "MethodFilter" });
     case 3:
@@ -10103,8 +10197,8 @@ function __c167(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          is: S.optional(__S(5347, __c167, 3)),
-          isNot: S.optional(__S(5347, __c167, 3)),
+          is: S.optional(__S(5379, __c168, 3)),
+          isNot: S.optional(__S(5379, __c168, 3)),
           gt: S.optional(S.Number),
           gte: S.optional(S.Number),
           lt: S.optional(S.Number),
@@ -10113,7 +10207,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "IntFilter" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10125,11 +10219,11 @@ function __c168(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          time: S.optional(__S(5344, __c167, 0)),
-          path: S.optional(__S(5345, __c167, 1)),
-          method: S.optional(__S(5346, __c167, 2)),
-          requestId: S.optional(__S(5376, __c168, 0)),
-          status: S.optional(__S(5348, __c167, 4)),
+          time: S.optional(__S(5376, __c168, 0)),
+          path: S.optional(__S(5377, __c168, 1)),
+          method: S.optional(__S(5378, __c168, 2)),
+          requestId: S.optional(__S(5408, __c169, 0)),
+          status: S.optional(__S(5380, __c168, 4)),
         }),
       ).annotate({ identifier: "V2LogsListApiRequestsFilters" });
     case 2:
@@ -10137,7 +10231,7 @@ function __c168(j: number): any {
         S.Struct({
           limit: S.optional(S.Number),
           cursor: S.optional(S.String),
-          filters: S.optional(__S(5377, __c168, 1)),
+          filters: S.optional(__S(5409, __c169, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/logs.listApiRequests", code: 200 })),
       ).annotate({ identifier: "LogsListApiRequestsRequest" });
     case 3:
@@ -10157,18 +10251,18 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "ApiRequestLog" });
     case 4:
-      return S.Array(__S(5379, __c168, 3));
+      return S.Array(__S(5411, __c169, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5380, __c168, 4),
+          data: __S(5412, __c169, 4),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2LogsListApiRequestsResponseBody" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10176,23 +10270,23 @@ function __c169(j: number): any {
           hash: S.String,
           name: S.optional(S.String),
           externalId: S.optional(S.String),
-          meta: S.optional(__S(3648, __c114, 0)),
+          meta: S.optional(__S(3680, __c115, 0)),
           roles: S.optional(__S(1056, __c33, 0)),
           permissions: S.optional(__S(1056, __c33, 0)),
           expires: S.optional(S.Number),
           enabled: S.optional(S.Boolean),
           credits: S.optional(__S(1088, __c34, 0)),
-          ratelimits: S.optional(__S(2561, __c80, 1)),
+          ratelimits: S.optional(__S(2593, __c81, 1)),
         }),
       ).annotate({ identifier: "V2KeysMigrateKeyData" });
     case 1:
-      return S.Array(__S(5408, __c169, 0));
+      return S.Array(__S(5440, __c170, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           migrationId: S.String,
           apiId: S.String,
-          keys: __S(5409, __c169, 1),
+          keys: __S(5441, __c170, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v2/keys.migrateKeys", code: 200 })),
       ).annotate({ identifier: "MigrateKeysRequest" });
     case 3:
@@ -10203,11 +10297,11 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "V2KeysMigrateKeysMigration" });
     case 4:
-      return S.Array(__S(5411, __c169, 3));
+      return S.Array(__S(5443, __c170, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          migrated: __S(5412, __c169, 4),
+          migrated: __S(5444, __c170, 4),
           failed: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "V2KeysMigrateKeysResponseData" });
@@ -10215,12 +10309,12 @@ function __c169(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5413, __c169, 5),
+          data: __S(5445, __c170, 5),
         }),
       ).annotate({ identifier: "V2KeysMigrateKeysResponseBody" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10240,12 +10334,12 @@ function __c170(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5441, __c170, 1),
+          data: __S(5473, __c171, 1),
         }),
       ).annotate({ identifier: "V2PermissionsCreatePermissionResponseBody" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10265,12 +10359,12 @@ function __c171(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5473, __c171, 1),
+          data: __S(5505, __c172, 1),
         }),
       ).annotate({ identifier: "V2PermissionsCreateRoleResponseBody" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10280,7 +10374,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "PermissionsDeletePermissionRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10298,12 +10392,12 @@ function __c173(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5537, __c173, 1),
+          data: __S(5569, __c174, 1),
         }),
       ).annotate({ identifier: "V2ApisCreateApiResponseBody" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10313,7 +10407,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "PermissionsDeleteRoleRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10323,18 +10417,18 @@ function __c175(j: number): any {
       ).annotate({ identifier: "PermissionsGetPermissionRequest" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4416, __c138, 0),
+          data: __S(4448, __c139, 0),
         }),
       ).annotate({ identifier: "V2PermissionsGetPermissionResponseBody" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10346,12 +10440,12 @@ function __c177(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4576, __c143, 0),
+          data: __S(4608, __c144, 0),
         }),
       ).annotate({ identifier: "V2PermissionsGetRoleResponseBody" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10365,13 +10459,13 @@ function __c178(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(4608, __c144, 0),
+          data: __S(4640, __c145, 0),
           pagination: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "V2PermissionsListRolesResponseBody" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10383,7 +10477,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "PermissionsSetRolePermissionsRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10396,7 +10490,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "PermissionsUpdatePermissionRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10418,12 +10512,12 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5793, __c181, 1),
+          data: __S(5825, __c182, 1),
         }),
       ).annotate({ identifier: "V2PermissionsUpdateRoleResponseBody" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10434,13 +10528,13 @@ function __c182(j: number): any {
       ).annotate({ identifier: "PortalCreateDomainRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          ratelimits: S.optional(__S(5889, __c184, 1)),
+          ratelimits: S.optional(__S(5921, __c185, 1)),
           expiresIn: S.optional(S.Number),
           permissions: S.optional(__S(1056, __c33, 0)),
           roles: S.optional(__S(1056, __c33, 0)),
@@ -10448,7 +10542,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "PortalCreateKeyRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10459,10 +10553,10 @@ function __c184(j: number): any {
         }),
       ).annotate({ identifier: "V2PortalCreateKeyRatelimit" });
     case 1:
-      return S.Array(__S(5888, __c184, 0));
+      return S.Array(__S(5920, __c185, 0));
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10474,7 +10568,7 @@ function __c185(j: number): any {
         }),
       ).annotate({ identifier: "V2PortalCreateSessionKeyCreationRatelimit" });
     case 1:
-      return S.Array(__S(5920, __c185, 0));
+      return S.Array(__S(5952, __c186, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -10486,10 +10580,10 @@ function __c185(j: number): any {
       return S.suspend(() =>
         S.Struct({
           maxKeys: S.Number,
-          ratelimits: S.optional(__S(5921, __c185, 1)),
+          ratelimits: S.optional(__S(5953, __c186, 1)),
           maxLifetime: S.optional(S.Number),
-          permissions: S.optional(__S(5922, __c185, 2)),
-          roles: S.optional(__S(5922, __c185, 2)),
+          permissions: S.optional(__S(5954, __c186, 2)),
+          roles: S.optional(__S(5954, __c186, 2)),
         }),
       ).annotate({ identifier: "V2PortalCreateSessionKeyCreation" });
     case 4:
@@ -10497,8 +10591,8 @@ function __c185(j: number): any {
         S.Struct({
           portal: S.String,
           externalId: S.String,
-          scopes: __S(3328, __c104, 0),
-          keyCreation: S.optional(__S(5923, __c185, 3)),
+          scopes: __S(3360, __c105, 0),
+          keyCreation: S.optional(__S(5955, __c186, 3)),
           returnUrl: S.optional(S.String),
           hostname: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/portal.createSession", code: 200 })),
@@ -10514,7 +10608,7 @@ function __c185(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: __S(0, __c0, 0),
-          data: __S(5925, __c185, 5),
+          data: __S(5957, __c186, 5),
         }),
       ).annotate({ identifier: "V2PortalCreateSessionResponseBody" });
   }

@@ -1137,8 +1137,12 @@ export interface HogQLQueryModifiers {
     | null
     | undefined;
   formatCsvAllowDoubleQuotes?: boolean | null | undefined;
+  /** On a query that filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), set `ignore_data_skipping_indices` to the minmax indexes of the materialized event columns that the query never reads. ClickHouse otherwise builds a condition from the whole filter for each of them. The rows returned do not change. */
+  ignoreUnreadColumnSkipIndexes?: boolean | null | undefined;
   inCohortVia?: InCohortVia | (string & {}) | null | undefined;
   inlineCohortCalculation?: InlineCohortCalculation | (string & {}) | null | undefined;
+  /** Print the other filters of an events read as an explicit `PREWHERE` when its WHERE filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), so ClickHouse evaluates the classification after them and does not prepare it again for every part it reads. The rows returned do not change. A read that keeps only bots reads the columns it selects for every row the other filters keep. */
+  keepBotClassificationOutOfPrewhere?: boolean | null | undefined;
   materializationMode?: MaterializationMode | (string & {}) | null | undefined;
   /** Reuse eligible bounded event aggregates within one query execution. When unset, the server may enable it via the cloud feature flag. */
   materializeRepeatedCTEs?: boolean | null | undefined;
@@ -6285,7 +6289,9 @@ export type MarketingAnalyticsRecommendationRule =
   | "spend_without_conversions"
   | "striking_distance"
   | "keyword_tracking"
-  | "conversion_mismatch";
+  | "conversion_mismatch"
+  | "search_settings"
+  | "ad_copy";
 export type MarketingAnalyticsRecommendationIdentitySourceType = "google_ads";
 export interface MarketingAnalyticsRecommendationIdentity {
   /** The Google Ads campaign id. Empty when the recommendation is not about one campaign. */
@@ -6300,7 +6306,11 @@ export interface MarketingAnalyticsRecommendationIdentity {
 }
 export type MarketingAnalyticsRecommendationImpactDirection = "save" | "gain" | "invest" | "keep";
 export type MarketingAnalyticsRecommendationImpactType = "measured" | "estimated";
-export type MarketingAnalyticsRecommendationLevel = "account" | "campaign" | "search_term";
+export type MarketingAnalyticsRecommendationLevel =
+  | "account"
+  | "campaign"
+  | "search_term"
+  | "ad_group";
 export type MarketingAnalyticsRecommendationResolutionState = "dismissed" | "applied";
 export interface MarketingAnalyticsRecommendationResolution {
   /** The resolution id. Delete it through the resolutions API to show the recommendation again. */
@@ -6401,7 +6411,9 @@ export interface MarketingAnalyticsRecommendationsQueryResponse {
 }
 export type MarketingAnalyticsRecommendationsSourceType = "GoogleAds" | "GoogleSearchConsole";
 export interface MarketingAnalyticsRecommendationsSource {
-  /** Google Ads ad group table, used to tell which ad groups are paused or removed. */
+  /** Google Ads daily ad group stats table, used for the spend of each ad group. */
+  adGroupStatsTable?: string | null | undefined;
+  /** Google Ads ad group table, used for the name and status of each ad group. */
   adGroupTable?: string | null | undefined;
   /** Google Ads ad table, used to read the ad copy and landing pages of each ad group. */
   adTable?: string | null | undefined;
@@ -8387,6 +8399,7 @@ export type MetricsDisplaySettingsGoalLinesList = Array<GoalLine>;
 export type MetricsReducer = "last" | "mean" | "min" | "max" | "sum" | "delta";
 export type MetricsDisplaySettingsLegendCalcsList = Array<MetricsReducer | (string & {})>;
 export type MetricsNullMode = "gap" | "zero" | "connect";
+export type MetricsStatGoodDirection = "up" | "down";
 export type MetricsStatSummary = "latest" | "average" | "total";
 export interface MetricsThreshold {
   /** A named color token (e.g. "green", "red"), never raw hex, so light and dark themes both work. */
@@ -8422,6 +8435,8 @@ export interface MetricsDisplaySettings {
   nullMode?: MetricsNullMode | (string & {}) | null | undefined;
   /** How scalar panels and legend calcs collapse a series to one number. */
   reduce?: MetricsReducer | (string & {}) | null | undefined;
+  /** `stat` display only: which direction of change counts as good, which sets the change pill's color. */
+  statGoodDirection?: MetricsStatGoodDirection | (string & {}) | null | undefined;
   /** `stat` display only: whether a graph of the series shows under the value. */
   statSparkline?: boolean | null | undefined;
   /** `stat` display only: which summary the headline value shows. */
@@ -8675,6 +8690,8 @@ export interface TraceSpansQuery {
   response?: TraceSpansQueryResponse | null | undefined;
   rootSpans?: boolean | null | undefined;
   serviceNames?: TraceSpansQueryServiceNamesList | null | undefined;
+  /** Only include spans whose session id attribute, under any of the team's session id keys, matches this value. */
+  sessionId?: string | null | undefined;
   statusCodes?: TraceSpansQueryStatusCodesList | null | undefined;
   tags?: QueryLogTags | null | undefined;
   traceId?: string | null | undefined;
@@ -8773,6 +8790,8 @@ export interface TraceSpansAggregationQuery {
   modifiers?: HogQLQueryModifiers | null | undefined;
   response?: TraceSpansAggregationQueryResponse | null | undefined;
   serviceNames?: TraceSpansAggregationQueryServiceNamesList | null | undefined;
+  /** Only include spans whose session id attribute, under any of the team's session id keys, matches this value. */
+  sessionId?: string | null | undefined;
   tags?: QueryLogTags | null | undefined;
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
@@ -8848,6 +8867,8 @@ export interface TraceSpansTreeQuery {
   /** Service name that scopes the returned tree. Applied to the spans CTE so the call-tree only contains spans from this service, even when matched traces span multiple services. */
   serviceName: string;
   serviceNames?: TraceSpansTreeQueryServiceNamesList | null | undefined;
+  /** Only include spans whose session id attribute, under any of the team's session id keys, matches this value. */
+  sessionId?: string | null | undefined;
   /** Span name to scope the matched trace set. Required because the `(trace_id, parent_span_id)` self-join is prohibitive without bounding the matched traces -- at high name cardinality the query becomes unsafe to run. */
   spanName: string;
   tags?: QueryLogTags | null | undefined;
@@ -8928,6 +8949,8 @@ export interface TraceSpansAttributeBreakdownQuery {
   orderBy?: TraceSpanBreakdownOrderBy | (string & {}) | null | undefined;
   response?: TraceSpansAttributeBreakdownQueryResponse | null | undefined;
   serviceNames?: TraceSpansAttributeBreakdownQueryServiceNamesList | null | undefined;
+  /** Only include spans whose session id attribute, under any of the team's session id keys, matches this value. */
+  sessionId?: string | null | undefined;
   tags?: QueryLogTags | null | undefined;
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
@@ -13094,6 +13117,8 @@ export interface ChartSettings {
   scatter?: ScatterChartSettings | null | undefined;
   seriesBreakdownColumn?: string | null | undefined;
   showAnnotations?: boolean | null | undefined;
+  /** Dashes each line and area series into its last point, for a last row whose period is still in progress. */
+  showLastPointAsIncomplete?: boolean | null | undefined;
   showLegend?: boolean | null | undefined;
   showMovingAverage?: boolean | null | undefined;
   showNullsAsZero?: boolean | null | undefined;
@@ -13288,6 +13313,7 @@ export interface BIPaneSettings {
   /** Calculate reference lines from each pane or from all returned worksheet marks. */
   referenceLines?: ReferenceLines | (string & {}) | null | undefined;
 }
+export type PivotInitialState = "expanded" | "collapsed";
 export type BIConditionGroupFiltersList = Array<string>;
 export type BIConditionGroupGroupsList = Array<BIConditionGroup>;
 export type Operator1 = "AND" | "OR";
@@ -13396,6 +13422,8 @@ export interface BIConfig {
   missingDates?: MissingDates | (string & {}) | null | undefined;
   /** Split the returned groups into charts using these ordered dimension IDs. */
   panes?: BIPaneSettings | null | undefined;
+  /** Initial state of row and column groups, including on dashboard tiles. Unset means expanded. */
+  pivotInitialState?: PivotInitialState | (string & {}) | null | undefined;
   /** Executable catalog query snapshot. Dates and grouping belong to the definition, not the shelves. */
   querySnapshot?: HogQLQuery | null | undefined;
   resultFilterGroup?: BIConditionGroup | null | undefined;

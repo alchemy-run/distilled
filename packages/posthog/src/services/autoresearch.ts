@@ -1087,6 +1087,8 @@ export interface ProjectLimits {
   live_pipelines: number;
   /** The project's monthly training budget, in whole US dollars. A training run is refused once training_spend_usd reaches it. A run in progress is never stopped. 0 means training is turned off. */
   max_training_spend_usd_per_month: number;
+  /** The most the project can set max_training_spend_usd_per_month to, in whole US dollars. Only staff can change it. */
+  training_spend_ceiling_usd_per_month: number;
   /** Token and compute cost, in US dollars, of the project's sandbox training runs created this UTC calendar month, a run in progress included. A run whose cost is not recorded yet counts as 0. */
   training_spend_usd: number;
   /** When training_spend_usd resets to 0: the start of the next UTC calendar month. */
@@ -1560,6 +1562,12 @@ export interface UpdateAutoresearchRequest {
   /** Write the champion's score to output_person_property on each scored person at every live scoring run. Default: false. Needed to target people by score in feature flags, cohorts, workflows and insights. Prediction events, validation and segments work without it. Turning it off, or archiving or deleting the pipeline while it is on, removes the property from the people it scored. */
   write_person_property?: boolean | undefined;
 }
+export interface UpdateAutoresearchLimitsPartialRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The project's own monthly training budget, in whole US dollars. It covers sandbox training runs only: at the budget a new training run is refused, a run in progress finishes, and scoring continues. Must be at most training_spend_ceiling_usd_per_month. 0 turns training off. Null clears the project's budget, so the ceiling applies. */
+  max_training_spend_usd_per_month?: number | null | undefined;
+}
 export type UpdateAutoresearchPartialRequestTargetDefinitionCase0Type = "event";
 /** Predict target_event. The default when target_definition is omitted. */
 export interface UpdateAutoresearchPartialRequestTargetDefinitionCase0 {
@@ -1628,8 +1636,8 @@ export const autoresearchArchiveCreate: API.OperationMethod<
   AutoresearchArchiveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<AutoresearchArchiveCreateRequest>,
-  output: __S(469, __c29, 5) as any as S.Schema<AutoresearchPipeline>,
+  input: __S(432, __c27, 0) as any as S.Schema<AutoresearchArchiveCreateRequest>,
+  output: __S(485, __c30, 5) as any as S.Schema<AutoresearchPipeline>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1646,8 +1654,8 @@ export const autoresearchDestroy: API.OperationMethod<
   AutoresearchDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<AutoresearchDestroyRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<AutoresearchDestroyResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<AutoresearchDestroyRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<AutoresearchDestroyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1664,8 +1672,8 @@ export const autoresearchResumeCreate: API.OperationMethod<
   AutoresearchResumeCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<AutoresearchResumeCreateRequest>,
-  output: __S(469, __c29, 5) as any as S.Schema<AutoresearchPipeline>,
+  input: __S(720, __c45, 0) as any as S.Schema<AutoresearchResumeCreateRequest>,
+  output: __S(485, __c30, 5) as any as S.Schema<AutoresearchPipeline>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1683,11 +1691,11 @@ export const autoresearchTrainingRunsArtifactsDeleteCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    704,
-    __c44,
+    736,
+    __c46,
     0,
   ) as any as S.Schema<AutoresearchTrainingRunsArtifactsDeleteCreateRequest>,
-  output: __S(705, __c44, 1) as any as S.Schema<ArtifactDeleteResult>,
+  output: __S(737, __c46, 1) as any as S.Schema<ArtifactDeleteResult>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1704,8 +1712,8 @@ export const autoresearchTrainingRunsArtifactsGetCreate: API.OperationMethod<
   AutoresearchTrainingRunsArtifactsGetCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<AutoresearchTrainingRunsArtifactsGetCreateRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<ArtifactContent>,
+  input: __S(752, __c47, 0) as any as S.Schema<AutoresearchTrainingRunsArtifactsGetCreateRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<ArtifactContent>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1723,11 +1731,11 @@ export const autoresearchTrainingRunsArtifactsUploadCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    736,
-    __c46,
+    768,
+    __c48,
     0,
   ) as any as S.Schema<AutoresearchTrainingRunsArtifactsUploadCreateRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<StoredArtifact>,
+  output: __S(769, __c48, 1) as any as S.Schema<StoredArtifact>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1748,8 +1756,8 @@ export const autoresearchTrainingRunsStopCreate: API.OperationMethod<
   AutoresearchTrainingRunsStopCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<AutoresearchTrainingRunsStopCreateRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
+  input: __S(784, __c49, 0) as any as S.Schema<AutoresearchTrainingRunsStopCreateRequest>,
+  output: __S(851, __c53, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1803,7 +1811,7 @@ export const createAutoresearch: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<CreateAutoresearchRequest>,
-  output: __S(469, __c29, 5) as any as S.Schema<AutoresearchPipeline>,
+  output: __S(485, __c30, 5) as any as S.Schema<AutoresearchPipeline>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1821,7 +1829,7 @@ export const createAutoresearchPause: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CreateAutoresearchPauseRequest>,
-  output: __S(469, __c29, 5) as any as S.Schema<AutoresearchPipeline>,
+  output: __S(485, __c30, 5) as any as S.Schema<AutoresearchPipeline>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1911,7 +1919,7 @@ export const createAutoresearchTrain: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<CreateAutoresearchTrainRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
+  output: __S(851, __c53, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1929,7 +1937,7 @@ export const createAutoresearchTrainingRun: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<CreateAutoresearchTrainingRunRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
+  output: __S(851, __c53, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1947,7 +1955,7 @@ export const createAutoresearchTrainingRunsComplete: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<CreateAutoresearchTrainingRunsCompleteRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
+  output: __S(851, __c53, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2005,7 +2013,7 @@ export const getAutoresearch: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<GetAutoresearchRequest>,
-  output: __S(469, __c29, 5) as any as S.Schema<AutoresearchPipeline>,
+  output: __S(485, __c30, 5) as any as S.Schema<AutoresearchPipeline>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2041,7 +2049,7 @@ export const getAutoresearchLimit: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<GetAutoresearchLimitRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<ProjectLimits>,
+  output: __S(336, __c21, 0) as any as S.Schema<ProjectLimits>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2058,8 +2066,8 @@ export const getAutoresearchModel: API.OperationMethod<
   GetAutoresearchModelError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetAutoresearchModelRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<AutoresearchModel>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetAutoresearchModelRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<AutoresearchModel>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2076,8 +2084,8 @@ export const getAutoresearchOnlinePerformance: API.OperationMethod<
   GetAutoresearchOnlinePerformanceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetAutoresearchOnlinePerformanceRequest>,
-  output: __S(376, __c23, 8) as any as S.Schema<OnlinePerformance>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetAutoresearchOnlinePerformanceRequest>,
+  output: __S(392, __c24, 8) as any as S.Schema<OnlinePerformance>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2094,7 +2102,7 @@ export const getAutoresearchRun: API.OperationMethod<
   GetAutoresearchRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetAutoresearchRunRequest>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetAutoresearchRunRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<AutoresearchRun>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -2112,7 +2120,7 @@ export const getAutoresearchSuggestion: API.OperationMethod<
   GetAutoresearchSuggestionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetAutoresearchSuggestionRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetAutoresearchSuggestionRequest>,
   output: __S(144, __c9, 0) as any as S.Schema<AutoresearchSuggestion>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -2130,8 +2138,8 @@ export const getAutoresearchTrainingRun: API.OperationMethod<
   GetAutoresearchTrainingRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetAutoresearchTrainingRunRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<AutoresearchTrainingRun>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetAutoresearchTrainingRunRequest>,
+  output: __S(851, __c53, 3) as any as S.Schema<AutoresearchTrainingRun>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2148,8 +2156,8 @@ export const getAutoresearchTrainingRunsArtifact: API.OperationMethod<
   GetAutoresearchTrainingRunsArtifactError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetAutoresearchTrainingRunsArtifactRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<ArtifactList>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetAutoresearchTrainingRunsArtifactRequest>,
+  output: __S(529, __c33, 1) as any as S.Schema<ArtifactList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2166,8 +2174,8 @@ export const getAutoresearchTrainingRunsHistory: API.OperationMethod<
   GetAutoresearchTrainingRunsHistoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetAutoresearchTrainingRunsHistoryRequest>,
-  output: __S(533, __c33, 5) as any as S.Schema<TrainingRunHistory>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetAutoresearchTrainingRunsHistoryRequest>,
+  output: __S(549, __c34, 5) as any as S.Schema<TrainingRunHistory>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2184,8 +2192,8 @@ export const listAutoresearch: API.OperationMethod<
   ListAutoresearchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ListAutoresearchRequest>,
-  output: __S(546, __c34, 2) as any as S.Schema<PaginatedAutoresearchPipelineList>,
+  input: __S(560, __c35, 0) as any as S.Schema<ListAutoresearchRequest>,
+  output: __S(562, __c35, 2) as any as S.Schema<PaginatedAutoresearchPipelineList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2202,8 +2210,8 @@ export const listAutoresearchModels: API.OperationMethod<
   ListAutoresearchModelsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ListAutoresearchModelsRequest>,
-  output: __S(562, __c35, 2) as any as S.Schema<PaginatedAutoresearchModelList>,
+  input: __S(576, __c36, 0) as any as S.Schema<ListAutoresearchModelsRequest>,
+  output: __S(578, __c36, 2) as any as S.Schema<PaginatedAutoresearchModelList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2220,8 +2228,8 @@ export const listAutoresearchRuns: API.OperationMethod<
   ListAutoresearchRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ListAutoresearchRunsRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<PaginatedAutoresearchRunList>,
+  input: __S(592, __c37, 0) as any as S.Schema<ListAutoresearchRunsRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<PaginatedAutoresearchRunList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2238,8 +2246,8 @@ export const listAutoresearchSuggestions: API.OperationMethod<
   ListAutoresearchSuggestionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ListAutoresearchSuggestionsRequest>,
-  output: __S(594, __c37, 2) as any as S.Schema<PaginatedAutoresearchSuggestionList>,
+  input: __S(608, __c38, 0) as any as S.Schema<ListAutoresearchSuggestionsRequest>,
+  output: __S(610, __c38, 2) as any as S.Schema<PaginatedAutoresearchSuggestionList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2256,8 +2264,8 @@ export const listAutoresearchTemplates: API.OperationMethod<
   ListAutoresearchTemplatesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ListAutoresearchTemplatesRequest>,
-  output: __S(611, __c38, 3) as any as S.Schema<ListAutoresearchTemplatesResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<ListAutoresearchTemplatesRequest>,
+  output: __S(627, __c39, 3) as any as S.Schema<ListAutoresearchTemplatesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2274,8 +2282,8 @@ export const listAutoresearchTrainingRuns: API.OperationMethod<
   ListAutoresearchTrainingRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ListAutoresearchTrainingRunsRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<PaginatedAutoresearchTrainingRunList>,
+  input: __S(640, __c40, 0) as any as S.Schema<ListAutoresearchTrainingRunsRequest>,
+  output: __S(642, __c40, 2) as any as S.Schema<PaginatedAutoresearchTrainingRunList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2292,14 +2300,32 @@ export const updateAutoresearch: API.OperationMethod<
   UpdateAutoresearchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<UpdateAutoresearchRequest>,
-  output: __S(469, __c29, 5) as any as S.Schema<AutoresearchPipeline>,
+  input: __S(656, __c41, 0) as any as S.Schema<UpdateAutoresearchRequest>,
+  output: __S(485, __c30, 5) as any as S.Schema<AutoresearchPipeline>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateAutoresearch",
+}));
+
+export type UpdateAutoresearchLimitsPartialError = BadRequest | Forbidden | PosthogOpError;
+/** Change the project's training budget Set the project's own monthly budget for sandbox training, in whole US dollars, up to the ceiling that the limits endpoint reports. At the budget a new training run is refused, a run in progress finishes, and scoring continues. The month is the UTC calendar month. Null clears the project's budget, so the ceiling applies. The other limits can only be changed by staff. The change is recorded in the activity log. */
+export const updateAutoresearchLimitsPartial: API.OperationMethod<
+  UpdateAutoresearchLimitsPartialRequest,
+  ProjectLimits,
+  UpdateAutoresearchLimitsPartialError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(688, __c43, 0) as any as S.Schema<UpdateAutoresearchLimitsPartialRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<ProjectLimits>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAutoresearchLimitsPartial",
 }));
 
 export type UpdateAutoresearchPartialError = PosthogOpError;
@@ -2310,8 +2336,8 @@ export const updateAutoresearchPartial: API.OperationMethod<
   UpdateAutoresearchPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<UpdateAutoresearchPartialRequest>,
-  output: __S(469, __c29, 5) as any as S.Schema<AutoresearchPipeline>,
+  input: __S(704, __c44, 0) as any as S.Schema<UpdateAutoresearchPartialRequest>,
+  output: __S(485, __c30, 5) as any as S.Schema<AutoresearchPipeline>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2400,8 +2426,8 @@ function __c2(j: number): any {
           run_type: S.String,
           status: S.optional(S.String),
           rows_scored: S.optional(S.NullOr(S.Number)),
-          metrics: __S(480, __c30, 0),
-          coverage: S.NullOr(__S(432, __c27, 0)),
+          metrics: __S(496, __c31, 0),
+          coverage: S.NullOr(__S(448, __c28, 0)),
           error: S.optional(S.String),
           started_at: S.optional(S.NullOr(S.String)),
           completed_at: S.optional(S.NullOr(S.String)),
@@ -2490,7 +2516,7 @@ function __c6(j: number): any {
           suggested_name: S.String,
           target_event: S.String,
           resolved_activity_event: S.NullOr(S.String),
-          activity_event_alternatives: __S(768, __c48, 0),
+          activity_event_alternatives: __S(800, __c50, 0),
           horizon_days: S.Number,
           training_lookback_days: S.Number,
           training_population: S.Unknown,
@@ -2549,8 +2575,8 @@ function __c9(j: number): any {
           status: S.String,
           source: S.String,
           agent_response: S.String,
-          created_by: S.NullOr(__S(448, __c28, 0)),
-          linked_iteration_ids: __S(768, __c48, 0),
+          created_by: S.NullOr(__S(464, __c29, 0)),
+          linked_iteration_ids: __S(800, __c50, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
@@ -2627,7 +2653,7 @@ function __c13(j: number): any {
           distillation: S.optional(S.String),
           reader_summary: S.optional(S.NullOr(S.String)),
           headline: S.optional(S.NullOr(S.String)),
-          next_steps: S.optional(S.NullOr(__S(768, __c48, 0))),
+          next_steps: S.optional(S.NullOr(__S(800, __c50, 0))),
           report_notebook_short_id: S.optional(S.String),
           verdict: S.optional(S.NullOr(S.String)),
           verdict_reason: S.optional(S.NullOr(S.String)),
@@ -2674,7 +2700,7 @@ function __c15(j: number): any {
           id: S.String.pipe(T.Label()),
           iteration_number: S.Number,
           recipe_snapshot: __S(257, __c16, 1),
-          model_spec: __S(784, __c49, 0),
+          model_spec: __S(816, __c51, 0),
           status: S.String,
           train_score: S.optional(S.NullOr(S.Number)),
           holdout_score: S.optional(S.NullOr(S.Number)),
@@ -2701,7 +2727,7 @@ function __c15(j: number): any {
           iteration_number: S.Number,
           recipe_hash: S.String,
           recipe_snapshot: __S(257, __c16, 1),
-          model_spec: __S(784, __c49, 0),
+          model_spec: __S(816, __c51, 0),
           train_score: S.optional(S.NullOr(S.Number)),
           holdout_score: S.optional(S.NullOr(S.Number)),
           status: S.String,
@@ -2756,10 +2782,10 @@ function __c17(j: number): any {
           n_train: S.Number,
           n_holdout: S.Number,
           n_features: S.Number,
-          feature_cols: __S(768, __c48, 0),
+          feature_cols: __S(800, __c50, 0),
           elapsed_s: S.Number,
           rows_read: S.Number,
-          hints: __S(768, __c48, 0),
+          hints: __S(800, __c50, 0),
         }),
       ).annotate({ identifier: "MaterializeFeaturesResponse" });
   }
@@ -2841,7 +2867,11 @@ function __c20(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetAutoresearchLimitRequest" });
-    case 1:
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           max_training_runs_per_day: S.Number,
@@ -2851,6 +2881,7 @@ function __c20(j: number): any {
           max_live_pipelines: S.Number,
           live_pipelines: S.Number,
           max_training_spend_usd_per_month: S.Number,
+          training_spend_ceiling_usd_per_month: S.Number,
           training_spend_usd: S.Number,
           training_spend_resets_at: S.String,
           max_training_runs_per_day_source: S.String,
@@ -2861,7 +2892,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ProjectLimits" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2879,7 +2910,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetAutoresearchModelRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2893,7 +2924,7 @@ function __c22(j: number): any {
           holdout_score: S.optional(S.NullOr(S.Number)),
           realized_score: S.optional(S.NullOr(S.Number)),
           calibration_error: S.optional(S.NullOr(S.Number)),
-          metrics: S.optional(__S(480, __c30, 0)),
+          metrics: S.optional(__S(496, __c31, 0)),
           source_training_run: S.NullOr(S.String),
           agent_description: S.optional(S.String),
           trained_on_start: S.optional(S.NullOr(S.String)),
@@ -2908,7 +2939,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "AutoresearchModel" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2939,9 +2970,9 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          top_10: __S(369, __c23, 1),
-          top_20: __S(369, __c23, 1),
-          likely: __S(369, __c23, 1),
+          top_10: __S(385, __c24, 1),
+          top_20: __S(385, __c24, 1),
+          likely: __S(385, __c24, 1),
         }),
       ).annotate({ identifier: "ConfusionByCutoff" });
     case 3:
@@ -2953,7 +2984,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "CalibrationBin" });
     case 4:
-      return S.Array(__S(371, __c23, 3));
+      return S.Array(__S(387, __c24, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2976,15 +3007,15 @@ function __c23(j: number): any {
           lift_at_10: S.NullOr(S.Number),
           lift_at_20: S.NullOr(S.Number),
           average_precision: S.NullOr(S.Number),
-          confusion: S.NullOr(__S(370, __c23, 2)),
+          confusion: S.NullOr(__S(386, __c24, 2)),
           likely_threshold: S.NullOr(S.Number),
-          calibration_bins: S.NullOr(__S(372, __c23, 4)),
+          calibration_bins: S.NullOr(__S(388, __c24, 4)),
           warning: S.NullOr(S.String),
           validated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "OnlinePerformanceRow" });
     case 6:
-      return S.Array(__S(373, __c23, 5));
+      return S.Array(__S(389, __c24, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3002,13 +3033,13 @@ function __c23(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          rows: __S(374, __c23, 6),
-          segment_thresholds: __S(375, __c23, 7),
+          rows: __S(390, __c24, 6),
+          segment_thresholds: __S(391, __c24, 7),
         }),
       ).annotate({ identifier: "OnlinePerformance" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3026,7 +3057,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetAutoresearchRunRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3044,7 +3075,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetAutoresearchSuggestionRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3061,7 +3092,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "AutoresearchArchiveCreateRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3078,7 +3109,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "AutoresearchPredictionCoverage" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3091,13 +3122,13 @@ function __c28(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(480, __c30, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(496, __c31, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3107,7 +3138,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "AutoresearchRealizedAucPoint" });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(480, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3116,7 +3147,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "AutoresearchTrainingTrendPoint" });
     case 3:
-      return S.Array(__S(466, __c29, 2));
+      return S.Array(__S(482, __c30, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3129,7 +3160,7 @@ function __c29(j: number): any {
           best_holdout_score: S.NullOr(S.Number),
           latest_agent_description: S.String,
           latest_summary: S.NullOr(S.String),
-          trend: __S(467, __c29, 3),
+          trend: __S(483, __c30, 3),
         }),
       ).annotate({ identifier: "AutoresearchLiveTrainingRun" });
     case 5:
@@ -3166,7 +3197,7 @@ function __c29(j: number): any {
           output_person_property: S.optional(S.String),
           write_person_property: S.Boolean,
           status: S.String,
-          created_by: __S(448, __c28, 0),
+          created_by: __S(464, __c29, 0),
           created_at: S.String,
           updated_at: S.String,
           last_scored_at: S.NullOr(S.String),
@@ -3174,27 +3205,27 @@ function __c29(j: number): any {
           champion_realized_auc: S.NullOr(S.Number),
           champion_lift_at_10: S.NullOr(S.Number),
           champion_is_preliminary: S.NullOr(S.Boolean),
-          champion_realized_auc_trend: __S(465, __c29, 1),
-          champion_training_trend: __S(467, __c29, 3),
+          champion_realized_auc_trend: __S(481, __c30, 1),
+          champion_training_trend: __S(483, __c30, 3),
           people_scored: S.NullOr(S.Number),
           likely_count: S.NullOr(S.Number),
           likely_threshold: S.NullOr(S.Number),
           first_check_expected_at: S.NullOr(S.String),
-          coverage: S.NullOr(__S(432, __c27, 0)),
+          coverage: S.NullOr(__S(448, __c28, 0)),
           training_run_count: S.Number,
           experiment_count: S.Number,
-          live_training_run: S.NullOr(__S(468, __c29, 4)),
+          live_training_run: S.NullOr(__S(484, __c30, 4)),
         }),
       ).annotate({ identifier: "AutoresearchPipeline" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3212,7 +3243,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetAutoresearchTrainingRunRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3231,13 +3262,13 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paths: __S(768, __c48, 0),
+          paths: __S(800, __c50, 0),
           count: S.Number,
         }),
       ).annotate({ identifier: "ArtifactList" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3263,12 +3294,12 @@ function __c33(j: number): any {
           agent_description: S.optional(S.String),
           summary: S.NullOr(S.String),
           headline: S.NullOr(S.String),
-          model_spec: __S(784, __c49, 0),
+          model_spec: __S(816, __c51, 0),
           recipe_snapshot: __S(257, __c16, 1),
         }),
       ).annotate({ identifier: "IterationTrailWithRecipe" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3280,24 +3311,24 @@ function __c33(j: number): any {
           best_holdout_score: S.NullOr(S.Number),
           iteration_count: S.Number,
           completed_at: S.NullOr(S.String),
-          summary: S.NullOr(__S(802, __c50, 2)),
+          summary: S.NullOr(__S(834, __c52, 2)),
           verdict: S.NullOr(S.String),
           verdict_reason: S.NullOr(S.String),
           verdict_next_run_in_days: S.NullOr(S.Number),
-          iterations: __S(530, __c33, 2),
+          iterations: __S(546, __c34, 2),
         }),
       ).annotate({ identifier: "TrainingRunHistoryEntry" });
     case 4:
-      return S.Array(__S(531, __c33, 3));
+      return S.Array(__S(547, __c34, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          runs: __S(532, __c33, 4),
+          runs: __S(548, __c34, 4),
         }),
       ).annotate({ identifier: "TrainingRunHistory" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3310,19 +3341,19 @@ function __c34(j: number): any {
         ),
       ).annotate({ identifier: "ListAutoresearchRequest" });
     case 1:
-      return S.Array(__S(469, __c29, 5));
+      return S.Array(__S(485, __c30, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(545, __c34, 1),
+          results: __S(561, __c35, 1),
         }),
       ).annotate({ identifier: "PaginatedAutoresearchPipelineList" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3340,19 +3371,19 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListAutoresearchModelsRequest" });
     case 1:
-      return S.Array(__S(352, __c22, 0));
+      return S.Array(__S(368, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(561, __c35, 1),
+          results: __S(577, __c36, 1),
         }),
       ).annotate({ identifier: "PaginatedAutoresearchModelList" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3380,7 +3411,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "PaginatedAutoresearchRunList" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3405,12 +3436,12 @@ function __c37(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(593, __c37, 1),
+          results: __S(609, __c38, 1),
         }),
       ).annotate({ identifier: "PaginatedAutoresearchSuggestionList" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3437,14 +3468,14 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "TemplateInfo" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(625, __c39, 1));
     case 3:
-      return S.suspend(() => __S(610, __c38, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(626, __c39, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAutoresearchTemplatesResponse",
       });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3462,19 +3493,19 @@ function __c39(j: number): any {
         ),
       ).annotate({ identifier: "ListAutoresearchTrainingRunsRequest" });
     case 1:
-      return S.Array(__S(819, __c51, 3));
+      return S.Array(__S(851, __c53, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(625, __c39, 1),
+          results: __S(641, __c40, 1),
         }),
       ).annotate({ identifier: "PaginatedAutoresearchTrainingRunList" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3510,7 +3541,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "UpdateAutoresearchRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3529,7 +3560,24 @@ function __c41(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "AutoresearchDestroyResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          max_training_spend_usd_per_month: S.optional(S.NullOr(S.Number)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/autoresearch/limits/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAutoresearchLimitsPartialRequest" });
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3565,7 +3613,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UpdateAutoresearchPartialRequest" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3582,7 +3630,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "AutoresearchResumeCreateRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3608,7 +3656,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ArtifactDeleteResult" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3636,7 +3684,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ArtifactContent" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3664,7 +3712,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "StoredArtifact" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3682,24 +3730,24 @@ function __c47(j: number): any {
       ).annotate({ identifier: "AutoresearchTrainingRunsStopCreateRequest" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           model_class: S.String,
-          model_params: S.optional(S.NullOr(__S(480, __c30, 0))),
+          model_params: S.optional(S.NullOr(__S(496, __c31, 0))),
         }),
       ).annotate({ identifier: "IterationTrailModelSpec" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3711,7 +3759,7 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "TrainingRunSummaryLadderItem" });
     case 1:
-      return S.Array(__S(800, __c50, 0));
+      return S.Array(__S(832, __c52, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3721,8 +3769,8 @@ function __c50(j: number): any {
           champion_promoted: S.Boolean,
           champion_refreshed: S.optional(S.Boolean),
           champion_model_class: S.String,
-          kept_ladder: __S(801, __c50, 1),
-          dead_ends: __S(801, __c50, 1),
+          kept_ladder: __S(833, __c52, 1),
+          dead_ends: __S(833, __c52, 1),
           recommended_next: S.String,
           distillation: S.String,
           report_notebook_short_id: S.optional(S.String),
@@ -3730,7 +3778,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "TrainingRunSummary" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3751,11 +3799,11 @@ function __c51(j: number): any {
           agent_description: S.optional(S.String),
           summary: S.NullOr(S.String),
           headline: S.NullOr(S.String),
-          model_spec: __S(784, __c49, 0),
+          model_spec: __S(816, __c51, 0),
         }),
       ).annotate({ identifier: "IterationTrail" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(849, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3773,16 +3821,16 @@ function __c51(j: number): any {
           iteration_budget: S.optional(S.Number),
           iteration_count: S.Number,
           best_holdout_score: S.NullOr(S.Number),
-          summary: S.NullOr(__S(802, __c50, 2)),
+          summary: S.NullOr(__S(834, __c52, 2)),
           reader_summary: S.NullOr(S.String),
           headline: S.NullOr(S.String),
-          next_steps: S.NullOr(__S(768, __c48, 0)),
+          next_steps: S.NullOr(__S(800, __c50, 0)),
           verdict: S.NullOr(S.String),
           verdict_reason: S.NullOr(S.String),
           verdict_next_run_in_days: S.NullOr(S.Number),
           verdict_applied: S.NullOr(S.Boolean),
-          research_evidence: S.NullOr(__S(816, __c51, 0)),
-          iterations: __S(818, __c51, 2),
+          research_evidence: S.NullOr(__S(848, __c53, 0)),
+          iterations: __S(850, __c53, 2),
           error: S.String,
           started_at: S.NullOr(S.String),
           completed_at: S.NullOr(S.String),

@@ -162,6 +162,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "launchdarkly",
       "growthbook",
       "vanta",
+      "braintrust",
     ],
   ],
   [
@@ -198,6 +199,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "bitbucket",
       "jira",
       "forgejo",
+      "circleci",
       "entire",
       "npm",
       "clawhub",
@@ -220,6 +222,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     "Business & analytics",
     [
       "notion",
+      "attio",
       "squarespace",
       "porkbun",
       "metabase",
@@ -261,6 +264,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   reddit:
     "reddit advertising marketing api campaigns ad groups ads reporting audiences pixels catalogs conversions",
   neon: "postgres serverless",
+  braintrust: "ai observability evals traces prompts datasets experiments llm proxy",
+  circleci: "ci cd continuous integration pipelines workflows jobs builds orbs runners",
   clawhub: "openclaw skills plugins templates registry catalog packages",
   "mcp-registry": "model context protocol mcp servers registry catalog directory discovery",
   supabase: "postgres auth storage",
@@ -297,6 +302,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   multica: "ai coding agents issues task board squads skills runtimes self-hosted",
   auth0: "auth oidc",
   clerk: "auth users platform applications",
+  attio: "crm records companies people deals lists pipelines notes tasks",
   workos: "auth sso",
   okta: "auth sso",
   "microsoft-graph": "entra azure ad active directory microsoft 365 office",

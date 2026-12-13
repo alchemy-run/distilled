@@ -1299,6 +1299,13 @@ export interface CanvasCommentsResponse {
   /** Opaque cursor for the next page, or null. */
   next: string | null;
 }
+export interface SendCanvaseAccessCheckRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A UUID string identifying this canvas. */
+  id: string;
+}
+export interface SendCanvaseAccessCheckResponse {}
 export interface SetCanvasesStateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1373,8 +1380,8 @@ export const canvasesConnectorsCall: API.OperationMethod<
   CanvasesConnectorsCallError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<CanvasesConnectorsCallRequest>,
-  output: __S(321, __c40, 1) as any as S.Schema<CanvasConnectorCallResult>,
+  input: __S(328, __c41, 0) as any as S.Schema<CanvasesConnectorsCallRequest>,
+  output: __S(329, __c41, 1) as any as S.Schema<CanvasConnectorCallResult>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1391,8 +1398,8 @@ export const canvasesDestroy: API.OperationMethod<
   CanvasesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<CanvasesDestroyRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<CanvasesDestroyResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<CanvasesDestroyRequest>,
+  output: __S(352, __c44, 0) as any as S.Schema<CanvasesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1409,8 +1416,8 @@ export const canvasesEditCreate: API.OperationMethod<
   CanvasesEditCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(354, __c44, 2) as any as S.Schema<CanvasesEditCreateRequest>,
-  output: __S(369, __c46, 1) as any as S.Schema<CanvasSourcePublishResponse>,
+  input: __S(362, __c45, 2) as any as S.Schema<CanvasesEditCreateRequest>,
+  output: __S(377, __c47, 1) as any as S.Schema<CanvasSourcePublishResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1427,8 +1434,8 @@ export const canvasesLayoutPatchCreate: API.OperationMethod<
   CanvasesLayoutPatchCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(387, __c48, 3) as any as S.Schema<CanvasesLayoutPatchCreateRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<CanvasLayoutPublishResponse>,
+  input: __S(395, __c49, 3) as any as S.Schema<CanvasesLayoutPatchCreateRequest>,
+  output: __S(400, __c50, 0) as any as S.Schema<CanvasLayoutPublishResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1445,8 +1452,8 @@ export const canvasesLayoutPublishCreate: API.OperationMethod<
   CanvasesLayoutPublishCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<CanvasesLayoutPublishCreateRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<CanvasLayoutPublishResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<CanvasesLayoutPublishCreateRequest>,
+  output: __S(400, __c50, 0) as any as S.Schema<CanvasLayoutPublishResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1463,8 +1470,8 @@ export const canvasesPublishCreate: API.OperationMethod<
   CanvasesPublishCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<CanvasesPublishCreateRequest>,
-  output: __S(369, __c46, 1) as any as S.Schema<CanvasSourcePublishResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<CanvasesPublishCreateRequest>,
+  output: __S(377, __c47, 1) as any as S.Schema<CanvasSourcePublishResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1608,7 +1615,7 @@ export const createCanvasesReportError: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<CreateCanvasesReportErrorRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<CreateCanvasesReportErrorResponse>,
+  output: __S(352, __c44, 0) as any as S.Schema<CreateCanvasesReportErrorResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1626,7 +1633,7 @@ export const createCanvasesRequestAgent: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<CreateCanvasesRequestAgentRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<CreateCanvasesRequestAgentResponse>,
+  output: __S(352, __c44, 0) as any as S.Schema<CreateCanvasesRequestAgentResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1644,7 +1651,7 @@ export const createCanvasesRequestFix: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<CreateCanvasesRequestFixRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<CreateCanvasesRequestFixResponse>,
+  output: __S(352, __c44, 0) as any as S.Schema<CreateCanvasesRequestFixResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1959,6 +1966,24 @@ export const listCanvasesComments: API.OperationMethod<
   span: "ListCanvasesComments",
 }));
 
+export type SendCanvaseAccessCheckError = Forbidden | PosthogOpError;
+/** Check, before the canvas host captures an event, that the canvas may pass data on for this viewer. The host captures events itself, so it asks here first. State, actions, tools and agent requests apply the same rule on their own endpoints. */
+export const sendCanvaseAccessCheck: API.OperationMethod<
+  SendCanvaseAccessCheckRequest,
+  SendCanvaseAccessCheckResponse,
+  SendCanvaseAccessCheckError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(304, __c38, 0) as any as S.Schema<SendCanvaseAccessCheckRequest>,
+  output: __S(352, __c44, 0) as any as S.Schema<SendCanvaseAccessCheckResponse>,
+  errors: [Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SendCanvaseAccessCheck",
+}));
+
 export type SetCanvasesStateError = BadRequest | Forbidden | PosthogOpError;
 /** Write one key of the canvas's runtime state, or delete it with a null value. */
 export const setCanvasesState: API.OperationMethod<
@@ -1967,7 +1992,7 @@ export const setCanvasesState: API.OperationMethod<
   SetCanvasesStateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<SetCanvasesStateRequest>,
+  input: __S(312, __c39, 0) as any as S.Schema<SetCanvasesStateRequest>,
   output: __S(240, __c30, 0) as any as S.Schema<CanvasStateEntry>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
@@ -1985,7 +2010,7 @@ export const updateCanvasesPartial: API.OperationMethod<
   UpdateCanvasesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<UpdateCanvasesPartialRequest>,
+  input: __S(320, __c40, 0) as any as S.Schema<UpdateCanvasesPartialRequest>,
   output: __S(64, __c8, 0) as any as S.Schema<Canvas>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
@@ -2071,12 +2096,12 @@ function __c4(j: number): any {
         S.Struct({
           entryHtml: S.String,
           assets: __S(33, __c4, 1),
-          dependencies: __S(424, __c53, 0),
+          dependencies: __S(432, __c54, 0),
           canvasSdkVersion: S.String,
           legacyComponentPath: S.optional(S.NullOr(S.String)),
           legacyCode: S.optional(S.NullOr(S.String)),
-          capabilities: __S(328, __c41, 0),
-          component: S.optional(S.NullOr(__S(328, __c41, 0))),
+          capabilities: __S(336, __c42, 0),
+          component: S.optional(S.NullOr(__S(336, __c42, 0))),
         }),
       ).annotate({ identifier: "CanvasArtifactManifest" });
     case 3:
@@ -2103,7 +2128,7 @@ function __c5(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          project: __S(442, __c55, 2),
+          project: __S(450, __c56, 2),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2149,7 +2174,7 @@ function __c7(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(328, __c41, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(336, __c42, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
@@ -2172,7 +2197,7 @@ function __c8(j: number): any {
           pinned_at: S.NullOr(S.String),
           current_version_id: S.NullOr(S.String),
           published_build_id: S.NullOr(S.String),
-          component_meta: S.NullOr(__S(433, __c54, 1)),
+          component_meta: S.NullOr(__S(441, __c55, 1)),
           created_by: __S(56, __c7, 0),
           created_at: S.String,
           updated_at: S.String,
@@ -2207,7 +2232,7 @@ function __c10(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          project: __S(442, __c55, 2),
+          project: __S(450, __c56, 2),
           prompt: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -2548,7 +2573,7 @@ function __c24(j: number): any {
           name: S.String,
           summary: S.String,
           is_read_only: S.Boolean,
-          input_schema: __S(328, __c41, 0),
+          input_schema: __S(336, __c42, 0),
           usage: S.String,
         }),
       ).annotate({ identifier: "CanvasConnectorTool" });
@@ -2629,8 +2654,8 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          canvas: __S(360, __c45, 0),
-          layout: __S(403, __c50, 3),
+          canvas: __S(368, __c46, 0),
+          layout: __S(411, __c51, 3),
           current_version_id: S.NullOr(S.String),
           component_lifecycles: S.optional(__S(217, __c27, 1)),
         }),
@@ -2672,8 +2697,8 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          canvas: __S(360, __c45, 0),
-          project: __S(442, __c55, 2),
+          canvas: __S(368, __c46, 0),
+          project: __S(450, __c56, 2),
           current_version_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CanvasSourceResponse" });
@@ -2829,8 +2854,8 @@ function __c33(j: number): any {
           published_build: S.NullOr(__S(35, __c4, 3)),
           current_version_id: S.NullOr(S.String),
           has_active_build: S.Boolean,
-          source: S.optional(S.NullOr(__S(442, __c55, 2))),
-          layout: S.optional(S.NullOr(__S(403, __c50, 3))),
+          source: S.optional(S.NullOr(__S(450, __c56, 2))),
+          layout: S.optional(S.NullOr(__S(411, __c51, 3))),
           component_lifecycles: S.optional(__S(217, __c27, 1)),
           sandbox_document_url: S.NullOr(S.String),
         }),
@@ -2845,7 +2870,7 @@ function __c34(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           verb: S.String,
-          payload: S.optional(__S(328, __c41, 0)),
+          payload: S.optional(__S(336, __c42, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2858,7 +2883,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           verb: S.String,
-          result: __S(328, __c41, 0),
+          result: __S(336, __c42, 0),
         }),
       ).annotate({ identifier: "CanvasActionResult" });
   }
@@ -2871,7 +2896,7 @@ function __c35(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           tool: S.String,
-          arguments: S.optional(__S(328, __c41, 0)),
+          arguments: S.optional(__S(336, __c42, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2884,7 +2909,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tool: S.String,
-          result: __S(328, __c41, 0),
+          result: __S(336, __c42, 0),
         }),
       ).annotate({ identifier: "CanvasToolResult" });
   }
@@ -2965,6 +2990,23 @@ function __c38(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/canvases/{id}/send_access/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SendCanvaseAccessCheckRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
           scope: S.String,
           key: S.String,
           value: S.Unknown,
@@ -2978,7 +3020,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "SetCanvasesStateRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2996,7 +3038,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "UpdateCanvasesPartialRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3006,7 +3048,7 @@ function __c40(j: number): any {
           approval_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           provider: S.String,
           tool: S.String,
-          arguments: S.optional(__S(328, __c41, 0)),
+          arguments: S.optional(__S(336, __c42, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3020,7 +3062,7 @@ function __c40(j: number): any {
         S.Struct({
           approval_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           status: S.String,
-          result: S.NullOr(__S(328, __c41, 0)),
+          result: S.NullOr(__S(336, __c42, 0)),
           detail: S.String,
           truncated: S.Boolean,
           connect_path: S.NullOr(S.String),
@@ -3028,13 +3070,13 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CanvasConnectorCallResult" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3047,13 +3089,13 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CanvasesDestroyRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CanvasesDestroyResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3068,14 +3110,14 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "CanvasSourceEditOperation" });
     case 1:
-      return S.Array(__S(352, __c44, 0));
+      return S.Array(__S(360, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          operations: S.optional(__S(353, __c44, 1)),
-          capabilities: S.optional(__S(379, __c47, 3)),
+          operations: S.optional(__S(361, __c45, 1)),
+          capabilities: S.optional(__S(387, __c48, 3)),
           prompt: S.optional(S.String),
           name: S.optional(S.String),
           expected_current_version_id: S.NullOr(S.String),
@@ -3089,7 +3131,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CanvasesEditCreateRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3106,7 +3148,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CanvasSummary" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3119,15 +3161,15 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          canvas: __S(360, __c45, 0),
+          canvas: __S(368, __c46, 0),
           current_version_id: S.String,
           diagnostics: __S(1, __c0, 1),
-          build: __S(368, __c46, 0),
+          build: __S(376, __c47, 0),
         }),
       ).annotate({ identifier: "CanvasSourcePublishResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -3137,7 +3179,7 @@ function __c47(j: number): any {
           insights: __S(128, __c16, 0),
           inlineQueries: S.Boolean,
           captureEvents: __S(128, __c16, 0),
-          state: S.optional(__S(376, __c47, 0)),
+          state: S.optional(__S(384, __c48, 0)),
           actions: S.optional(__S(128, __c16, 0)),
           tools: S.optional(__S(128, __c16, 0)),
           agentRequests: S.optional(S.Boolean),
@@ -3152,14 +3194,14 @@ function __c47(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          posthog: __S(377, __c47, 1),
-          network: __S(378, __c47, 2),
+          posthog: __S(385, __c48, 1),
+          network: __S(386, __c48, 2),
           connectors: S.optional(__S(130, __c16, 2)),
         }),
       ).annotate({ identifier: "CanvasCapabilities" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3171,7 +3213,7 @@ function __c48(j: number): any {
           y: S.optional(S.Number),
           w: S.optional(S.Number),
           h: S.optional(S.Number),
-          config: S.optional(S.NullOr(__S(328, __c41, 0))),
+          config: S.optional(S.NullOr(__S(336, __c42, 0))),
           prompt: S.optional(S.NullOr(S.String)),
           generationTaskId: S.optional(S.NullOr(S.String)),
         }),
@@ -3180,20 +3222,20 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           op: S.String,
-          grid: S.optional(__S(400, __c50, 0)),
-          placement: S.optional(__S(401, __c50, 1)),
+          grid: S.optional(__S(408, __c51, 0)),
+          placement: S.optional(__S(409, __c51, 1)),
           id: S.optional(S.String),
-          changes: S.optional(__S(384, __c48, 0)),
+          changes: S.optional(__S(392, __c49, 0)),
         }),
       ).annotate({ identifier: "CanvasLayoutPatchOperation" });
     case 2:
-      return S.Array(__S(385, __c48, 1));
+      return S.Array(__S(393, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          operations: __S(386, __c48, 2),
+          operations: __S(394, __c49, 2),
           prompt: S.optional(S.String),
           expected_current_version_id: S.NullOr(S.String),
         }).pipe(
@@ -3206,19 +3248,19 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CanvasesLayoutPatchCreateRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          canvas: __S(360, __c45, 0),
-          layout: __S(403, __c50, 3),
+          canvas: __S(368, __c46, 0),
+          layout: __S(411, __c51, 3),
           current_version_id: S.String,
         }),
       ).annotate({ identifier: "CanvasLayoutPublishResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3239,31 +3281,31 @@ function __c50(j: number): any {
           y: S.Number,
           w: S.Number,
           h: S.Number,
-          config: S.optional(S.NullOr(__S(328, __c41, 0))),
+          config: S.optional(S.NullOr(__S(336, __c42, 0))),
           prompt: S.optional(S.NullOr(S.String)),
           generationTaskId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CanvasPlacement" });
     case 2:
-      return S.Array(__S(401, __c50, 1));
+      return S.Array(__S(409, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           schemaVersion: S.Number,
-          grid: __S(400, __c50, 0),
-          placements: __S(402, __c50, 2),
+          grid: __S(408, __c51, 0),
+          placements: __S(410, __c51, 2),
         }),
       ).annotate({ identifier: "CanvasLayout" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          layout: __S(403, __c50, 3),
+          layout: __S(411, __c51, 3),
           prompt: S.optional(S.String),
           expected_current_version_id: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -3276,14 +3318,14 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CanvasesLayoutPublishCreateRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          project: __S(442, __c55, 2),
+          project: __S(450, __c56, 2),
           prompt: S.optional(S.String),
           name: S.optional(S.String),
           expected_current_version_id: S.optional(S.NullOr(S.String)),
@@ -3297,13 +3339,13 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CanvasesPublishCreateRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3319,13 +3361,13 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          size: __S(432, __c54, 0),
-          configSchema: S.optional(__S(328, __c41, 0)),
+          size: __S(440, __c55, 0),
+          configSchema: S.optional(__S(336, __c42, 0)),
         }),
       ).annotate({ identifier: "CanvasComponentMeta" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3336,18 +3378,18 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "CanvasSourceAsset" });
     case 1:
-      return S.Record(S.String, __S(440, __c55, 0));
+      return S.Record(S.String, __S(448, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           schemaVersion: S.Number,
-          files: __S(424, __c53, 0),
-          assets: S.optional(__S(441, __c55, 1)),
+          files: __S(432, __c54, 0),
+          assets: S.optional(__S(449, __c56, 1)),
           entryHtml: S.String,
-          dependencies: S.optional(__S(424, __c53, 0)),
+          dependencies: S.optional(__S(432, __c54, 0)),
           canvasSdkVersion: S.optional(S.String),
-          component: S.optional(__S(433, __c54, 1)),
-          capabilities: S.optional(__S(379, __c47, 3)),
+          component: S.optional(__S(441, __c55, 1)),
+          capabilities: S.optional(__S(387, __c48, 3)),
         }),
       ).annotate({ identifier: "CanvasSourceProject" });
   }

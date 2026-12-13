@@ -382,6 +382,7 @@ export type AgentErrorCode =
   | "CONCURRENCY_LIMIT_REACHED"
   | "INVALID_OUTPUT_SCHEMA"
   | "INVALID_DATA_SOURCE"
+  | "FEATURE_UNAVAILABLE_IN_REGION"
   | "TIMEOUT"
   | "SERVER_ERROR";
 export interface AgentError {
@@ -1046,7 +1047,7 @@ export interface SearchMonitorContents {
   extras?: SearchMonitorContentsExtras | undefined;
   /** The timeout for livecrawling in milliseconds. */
   livecrawlTimeout?: number | undefined;
-  /** Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. When omitted, only cached content of any age is used unless `livecrawl` is set. */
+  /** Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. By default, only cached content of any age is used. */
   maxAgeHours?: number | undefined;
   /** Filter out results with no content */
   filterEmptyResults?: boolean | undefined;
@@ -1208,7 +1209,7 @@ export interface SearchMonitorContentsOutput {
   extras?: SearchMonitorContentsExtras | undefined;
   /** The timeout for livecrawling in milliseconds. */
   livecrawlTimeout?: number | undefined;
-  /** Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. When omitted, only cached content of any age is used unless `livecrawl` is set. */
+  /** Maximum age of cached content, in hours, up to 720. Cached content younger than this is used, and older pages are fetched fresh. If that fetch fails, the latest cached copy, when there is one, is returned instead, whatever its age. `0` returns live content, fetched within the last 60 seconds. `-1` always uses the cache. By default, only cached content of any age is used. */
   maxAgeHours?: number | undefined;
   /** Filter out results with no content */
   filterEmptyResults?: boolean | undefined;

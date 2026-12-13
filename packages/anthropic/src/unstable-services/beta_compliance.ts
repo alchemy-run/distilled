@@ -83,9 +83,13 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "platform-efs-attestation-2026-11-05"
   | "user-profiles-billing-2026-10-01";
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
 export type AnthropicBeta = string | AnthropicBetaCase1;
@@ -147,11 +151,8 @@ export type BetaComplianceReviewPolicyCategory =
 /** Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know. */
 export type BetaComplianceReviewCasePolicyCategoriesList =
   Array<BetaComplianceReviewPolicyCategory>;
-/** An action that Anthropic took on the flagged traffic. */
-export interface BetaComplianceReviewEnforcementAction {
-  /** The kind of action. New values can appear, so accept a value that you don't know. */
-  type: string;
-}
+/** At least one listed message ended in a refusal. */
+export type BetaComplianceReviewRefusalAction = BetaComplianceReviewCaseOpen;
 /** One flagged message of a review case. */
 export interface BetaComplianceReviewTranscript {
   /** The ID of the flagged message. */
@@ -179,8 +180,8 @@ export interface BetaComplianceReviewCase {
   workspace_id: string | null;
   /** Anthropic's labels for why the messages were flagged, such as `cyber` or `fraud`. There is at least one. New values can appear, so accept a value that you don't know. */
   policy_categories: BetaComplianceReviewCasePolicyCategoriesList;
-  /** The action that Anthropic took before it sent the case. Null when it took none. */
-  enforcement_action: BetaComplianceReviewEnforcementAction | null;
+  /** The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time. */
+  enforcement_action: BetaComplianceReviewCaseOpen | null;
   /** The flagged messages. There is at least one, and the list isn't paginated. */
   transcripts: BetaComplianceReviewCaseTranscriptsList;
 }
@@ -196,7 +197,7 @@ export interface GetReviewItemRequest {
   /** The ID of the user profile that the message was recorded with (`uprof_...`). Send it for a message recorded with a user profile, and leave it out for a message recorded with none. */
   anthropicUserProfileId?: string | undefined;
 }
-/** A signed-in user. */
+/** A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace. */
 export interface BetaComplianceReviewUserActor {
   type: string;
   /** The ID of the user (`user_...`). */
@@ -204,7 +205,7 @@ export interface BetaComplianceReviewUserActor {
   /** The user's email address. Set only for a current member of an organization that the API key can read. */
   email_address: string | null;
 }
-/** An API key. */
+/** An API key, when the message is attributed to no user or service account. */
 export interface BetaComplianceReviewApiActor {
   type: string;
   /** The ID of the API key (`apikey_...`). */
@@ -216,7 +217,7 @@ export interface BetaComplianceReviewServiceAccountActor {
   /** The ID of the service account (`svac_...`). */
   service_account_id: string;
 }
-/** Who sent a message. */
+/** Who a message is attributed to. */
 export type BetaComplianceReviewActor =
   | BetaComplianceReviewUserActor
   | BetaComplianceReviewApiActor
@@ -1443,6 +1444,16 @@ export interface BetaMCPToolset {
   tools?: BetaMCPToolsetToolsList | null | undefined;
   type: string;
 }
+/** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
+export interface BetaWaitTool20261101 {
+  /** Create a cache control breakpoint at this content block. */
+  cache_control?: BetaCacheControlEphemeral | null | undefined;
+  /** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. */
+  max_wait_seconds?: number | undefined;
+  /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+  name: string;
+  type: string;
+}
 export type BetaResponseToolUnion =
   | BetaResponseTool
   | BetaBashTool20241022
@@ -1471,7 +1482,8 @@ export type BetaResponseToolUnion =
   | BetaAdvisorTool20260301
   | BetaToolSearchToolBM2520251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset;
+  | BetaMCPToolset
+  | BetaWaitTool20261101;
 /** A tool defined by value, as a `compaction` block's `tool_changes` entry reports it: `definition` is the tool's definition as it was sent, in the form of a `tools` entry, without `cache_control`. Send it back unchanged with the block. */
 export interface BetaResponseToolChangeToolDefinition {
   definition: BetaResponseToolUnion;
@@ -1916,7 +1928,7 @@ export interface BetaComplianceReviewItem {
   content_expires_at: string;
   /** The ID of the workspace (`wrkspc_...`). Null when the item isn't attributed to a workspace. */
   workspace_id: string | null;
-  /** For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know. */
+  /** For a message, who it is attributed to. Null when no sender was recorded. New types can appear, so accept a type that you don't know. */
   actor: BetaComplianceReviewActor | null;
   /** The ID of the user profile that the item was attributed to (`uprof_...`). Null when none was recorded. */
   user_profile_id: string | null;

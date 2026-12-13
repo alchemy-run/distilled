@@ -110,6 +110,10 @@ export interface PinnedSceneTabs {
   tabs?: PinnedSceneTabsTabsList | undefined;
   /** Tab descriptor for the user's chosen home page -- the destination opened when they click the PostHog logo or hit `/`. Set to a tab descriptor to pick a homepage, send `null` or `{}` to clear it and fall back to the project default. */
   homepage?: PinnedSceneTab | null | undefined;
+  /** ID of the dashboard on the user's Today page in the current project. Setting it, or sending `null` for no dashboard, applies to this user only and replaces the project's `primary_dashboard` for them. The dashboard must belong to the current project and be visible to the user. */
+  primary_dashboard?: number | null | undefined;
+  /** Whether the user has chosen their own Today dashboard. When false, `primary_dashboard` is null and the project's `primary_dashboard` applies. */
+  primary_dashboard_is_personal: boolean;
 }
 /** Ordered list of pinned navigation tabs shown in the sidebar for the authenticated user within the current team. Send the full list to replace the existing pins; omit to leave them unchanged. */
 export type UpdateUserHomeSettingsPartialRequestTabsList = Array<PinnedSceneTab>;
@@ -119,9 +123,11 @@ export interface UpdateUserHomeSettingsPartialRequest {
   tabs?: UpdateUserHomeSettingsPartialRequestTabsList | undefined;
   /** Tab descriptor for the user's chosen home page -- the destination opened when they click the PostHog logo or hit `/`. Set to a tab descriptor to pick a homepage, send `null` or `{}` to clear it and fall back to the project default. */
   homepage?: PinnedSceneTab | null | undefined;
+  /** ID of the dashboard on the user's Today page in the current project. Setting it, or sending `null` for no dashboard, applies to this user only and replaces the project's `primary_dashboard` for them. The dashboard must belong to the current project and be visible to the user. */
+  primary_dashboard?: number | null | undefined;
 }
 export type GetUserHomeSettingsError = Forbidden | NotFound | PosthogOpError;
-/** Get the authenticated user's pinned sidebar tabs and configured homepage for the current team. Pass `@me` as the UUID. */
+/** Get the authenticated user's pinned sidebar tabs, configured homepage and Today dashboard for the current team. Pass `@me` as the UUID. */
 export const getUserHomeSettings: API.OperationMethod<
   GetUserHomeSettingsRequest,
   PinnedSceneTabs,
@@ -139,7 +145,7 @@ export const getUserHomeSettings: API.OperationMethod<
 }));
 
 export type UpdateUserHomeSettingsPartialError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Update the authenticated user's pinned sidebar tabs and/or homepage for the current team. Pass `@me` as the UUID. Send `tabs` to replace the pinned tab list, `homepage` to set the home destination (any PostHog URL -- dashboard, insight, search results, scene). Either field may be omitted to leave it unchanged; sending `homepage: null` or `{}` clears the homepage. */
+/** Update the authenticated user's pinned sidebar tabs, homepage and/or Today dashboard for the current team. Pass `@me` as the UUID. Send `tabs` to replace the pinned tab list, `homepage` to set the home destination (any PostHog URL -- dashboard, insight, search results, scene), and `primary_dashboard` to choose the user's own Today dashboard. Any field may be omitted to leave it unchanged; sending `homepage: null` or `{}` clears the homepage. */
 export const updateUserHomeSettingsPartial: API.OperationMethod<
   UpdateUserHomeSettingsPartialRequest,
   PinnedSceneTabs,
@@ -192,6 +198,8 @@ function __c1(j: number): any {
         S.Struct({
           tabs: S.optional(__S(5, __c1, 1)),
           homepage: S.optional(S.NullOr(__S(4, __c1, 0))),
+          primary_dashboard: S.optional(S.NullOr(S.Number)),
+          primary_dashboard_is_personal: S.Boolean,
         }),
       ).annotate({ identifier: "PinnedSceneTabs" });
   }
@@ -204,6 +212,7 @@ function __c2(j: number): any {
           uuid: S.String.pipe(T.Label()),
           tabs: S.optional(__S(5, __c1, 1)),
           homepage: S.optional(S.NullOr(__S(4, __c1, 0))),
+          primary_dashboard: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/user_home_settings/{uuid}/", code: 200 })),
       ).annotate({ identifier: "UpdateUserHomeSettingsPartialRequest" });
   }

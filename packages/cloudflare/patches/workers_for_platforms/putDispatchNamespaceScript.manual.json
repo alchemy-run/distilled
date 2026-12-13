@@ -2589,6 +2589,9 @@
           },
           "issues": {
             "target": "com.cloudflare.workers_for_platforms#PutDispatchNamespaceScriptObservabilityIssues"
+          },
+          "redact_query_string": {
+            "target": "smithy.api#Boolean"
           }
         }
       }

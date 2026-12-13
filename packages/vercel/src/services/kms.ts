@@ -276,6 +276,12 @@ export type CreateKmsIssuerResponsePoliciesItem =
   | CreateKmsIssuerResponsePoliciesItemCase1
   | CreateKmsIssuerResponsePoliciesItemCase2;
 export type CreateKmsIssuerResponsePoliciesList = Array<CreateKmsIssuerResponsePoliciesItem>;
+export interface CreateKmsIssuerResponseRotationPolicy {
+  activationDelayHours: number;
+  intervalHours: number;
+  nextRotationAt: string;
+  revokePreviousAfterHours: number;
+}
 export type CreateKmsIssuerResponseSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type CreateKmsIssuerResponseSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -324,6 +330,7 @@ export interface CreateKmsIssuerResponse {
   origin: CreateKmsIssuerResponseOrigin;
   ownerId: string;
   policies: CreateKmsIssuerResponsePoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: CreateKmsIssuerResponseSigningKeysList;
   updatedAt: string;
 }
@@ -541,6 +548,7 @@ export type GetKmsIssuerResponsePoliciesItem =
   | GetKmsIssuerResponsePoliciesItemCase1
   | GetKmsIssuerResponsePoliciesItemCase2;
 export type GetKmsIssuerResponsePoliciesList = Array<GetKmsIssuerResponsePoliciesItem>;
+export type GetKmsIssuerResponseRotationPolicy = CreateKmsIssuerResponseRotationPolicy;
 export type GetKmsIssuerResponseSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type GetKmsIssuerResponseSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -589,6 +597,7 @@ export interface GetKmsIssuerResponse {
   origin: GetKmsIssuerResponseOrigin;
   ownerId: string;
   policies: GetKmsIssuerResponsePoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: GetKmsIssuerResponseSigningKeysList;
   updatedAt: string;
 }
@@ -662,6 +671,7 @@ export type ListKmsIssuersResponseIssuersItemPoliciesItem =
   | ListKmsIssuersResponseIssuersItemPoliciesItemCase2;
 export type ListKmsIssuersResponseIssuersItemPoliciesList =
   Array<ListKmsIssuersResponseIssuersItemPoliciesItem>;
+export type ListKmsIssuersResponseIssuersItemRotationPolicy = CreateKmsIssuerResponseRotationPolicy;
 export type ListKmsIssuersResponseIssuersItemSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type ListKmsIssuersResponseIssuersItemSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -714,6 +724,7 @@ export interface ListKmsIssuersResponseIssuersItem {
   origin: ListKmsIssuersResponseIssuersItemOrigin;
   ownerId: string;
   policies: ListKmsIssuersResponseIssuersItemPoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: ListKmsIssuersResponseIssuersItemSigningKeysList;
   updatedAt: string;
 }
@@ -794,6 +805,7 @@ export type RevokeKmsSigningKeyResponsePoliciesItem =
   | RevokeKmsSigningKeyResponsePoliciesItemCase2;
 export type RevokeKmsSigningKeyResponsePoliciesList =
   Array<RevokeKmsSigningKeyResponsePoliciesItem>;
+export type RevokeKmsSigningKeyResponseRotationPolicy = CreateKmsIssuerResponseRotationPolicy;
 export type RevokeKmsSigningKeyResponseSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type RevokeKmsSigningKeyResponseSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -843,6 +855,7 @@ export interface RevokeKmsSigningKeyResponse {
   origin: RevokeKmsSigningKeyResponseOrigin;
   ownerId: string;
   policies: RevokeKmsSigningKeyResponsePoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: RevokeKmsSigningKeyResponseSigningKeysList;
   updatedAt: string;
 }
@@ -953,6 +966,7 @@ export type UpdateKmsIssuerResponsePoliciesItem =
   | UpdateKmsIssuerResponsePoliciesItemCase1
   | UpdateKmsIssuerResponsePoliciesItemCase2;
 export type UpdateKmsIssuerResponsePoliciesList = Array<UpdateKmsIssuerResponsePoliciesItem>;
+export type UpdateKmsIssuerResponseRotationPolicy = CreateKmsIssuerResponseRotationPolicy;
 export type UpdateKmsIssuerResponseSigningKeysItemPublicKeyKeyOpsList = Array<string>;
 /** The X.509 certificate chain (RFC 7517 §4.7). Each entry is the base64 DER (not base64url) of a certificate. For keys minted with a stored certificate this holds the single self-signed cert as `[x5c]`. */
 export type UpdateKmsIssuerResponseSigningKeysItemPublicKeyX5cList = Array<string>;
@@ -1001,6 +1015,7 @@ export interface UpdateKmsIssuerResponse {
   origin: UpdateKmsIssuerResponseOrigin;
   ownerId: string;
   policies: UpdateKmsIssuerResponsePoliciesList;
+  rotationPolicy?: CreateKmsIssuerResponseRotationPolicy | undefined;
   signingKeys: UpdateKmsIssuerResponseSigningKeysList;
   updatedAt: string;
 }
@@ -1273,7 +1288,7 @@ export const signKmsToken: API.OperationMethod<
   span: "SignKmsToken",
 }));
 
-export type UpdateKmsIssuerError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type UpdateKmsIssuerError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Update an issuer Update a KMS issuer's name or claims schema. */
 export const updateKmsIssuer: API.OperationMethod<
   UpdateKmsIssuerRequest,
@@ -1283,7 +1298,7 @@ export const updateKmsIssuer: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<UpdateKmsIssuerRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<UpdateKmsIssuerResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1335,7 +1350,8 @@ function __c0(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(1, __c0, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "GetKmsIssuerResponse" });
@@ -1367,7 +1383,8 @@ function __c1(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(9, __c1, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "ListKmsIssuersResponseIssuersItem" });
@@ -1421,7 +1438,8 @@ function __c2(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(17, __c2, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "RevokeKmsSigningKeyResponse" });
@@ -1500,7 +1518,8 @@ function __c5(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(41, __c5, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "UpdateKmsIssuerResponse" });
@@ -1623,7 +1642,8 @@ function __c10(j: number): any {
           origin: S.String,
           ownerId: S.String,
           policies: __S(81, __c10, 1),
-          signingKeys: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(88, __c11, 0)),
+          signingKeys: __S(89, __c11, 1),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "CreateKmsIssuerResponse" });
@@ -1632,6 +1652,15 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          activationDelayHours: S.Number,
+          intervalHours: S.Number,
+          nextRotationAt: S.String,
+          revokePreviousAfterHours: S.Number,
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerResponseRotationPolicy" });
+    case 1:
       return S.Array(__S(73, __c9, 1));
   }
 }

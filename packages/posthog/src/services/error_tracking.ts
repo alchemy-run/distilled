@@ -809,13 +809,13 @@ export interface ErrorTrackingGroupingRule {
   created_at?: string | undefined;
   updated_at?: string | undefined;
 }
-/** IDs of the issues to merge into the current issue. */
+/** IDs of the issues to merge into the current issue. At most 500 per request. */
 export type CreateErrorTrackingIssuesMergeRequestIdsList = Array<string>;
 export interface CreateErrorTrackingIssuesMergeRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
-  /** IDs of the issues to merge into the current issue. */
+  /** IDs of the issues to merge into the current issue. At most 500 per request. */
   ids?: CreateErrorTrackingIssuesMergeRequestIdsList | undefined;
 }
 export interface ErrorTrackingIssueMergeResponse {
@@ -830,14 +830,14 @@ export interface ErrorTrackingIssueSplitFingerprint {
   /** Optional description for the new issue created from this fingerprint. */
   description?: string | undefined;
 }
-/** Fingerprints to split into new issues. Each fingerprint becomes its own new issue. */
+/** Fingerprints to split into new issues. Each fingerprint becomes its own new issue. At most 500 per request. */
 export type CreateErrorTrackingIssuesSplitRequestFingerprintsList =
   Array<ErrorTrackingIssueSplitFingerprint>;
 export interface CreateErrorTrackingIssuesSplitRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
-  /** Fingerprints to split into new issues. Each fingerprint becomes its own new issue. */
+  /** Fingerprints to split into new issues. Each fingerprint becomes its own new issue. At most 500 per request. */
   fingerprints?: CreateErrorTrackingIssuesSplitRequestFingerprintsList | undefined;
 }
 /** IDs of the new issues created by the split. */
@@ -1653,7 +1653,7 @@ export interface ErrorTrackingIssueAssignResponse {
 }
 /** * `set_status` - set_status * `assign` - assign */
 export type ErrorTrackingIssueBulkRequestActionEnum = "set_status" | "assign";
-/** IDs of the issues to update. */
+/** IDs of the issues to update. At most 500 per request. */
 export type ErrorTrackingIssuesBulkCreateRequestIdsList = Array<string>;
 /** * `active` - active * `resolved` - resolved * `suppressed` - suppressed */
 export type ErrorTrackingIssueWritableStatusEnum = "active" | "resolved" | "suppressed";
@@ -1664,7 +1664,7 @@ export interface ErrorTrackingIssuesBulkCreateRequest {
   project_id: string;
   /** Which mutation to apply to every listed issue. * `set_status` - set_status * `assign` - assign */
   action: ErrorTrackingIssueBulkRequestActionEnum | (string & {});
-  /** IDs of the issues to update. */
+  /** IDs of the issues to update. At most 500 per request. */
   ids: ErrorTrackingIssuesBulkCreateRequestIdsList;
   /** Status to set. Required when action is set_status. * `active` - active * `resolved` - resolved * `suppressed` - suppressed */
   status?: ErrorTrackingIssueWritableStatusEnum | (string & {}) | undefined;

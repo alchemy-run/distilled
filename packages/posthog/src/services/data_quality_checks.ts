@@ -39,7 +39,7 @@ export type CheckTypeEnum =
 export type CreateDataQualityCheckRequestConfigMap = { [key: string]: unknown | undefined };
 /** * `error` - error * `warn` - warn */
 export type DataQualityCheckSeverityEnum = "error" | "warn";
-/** Free-form string labels for grouping and filtering. */
+/** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
 export type CreateDataQualityCheckRequestTagsList = Array<string>;
 /** * `user` - user * `ai_generated` - ai_generated */
 export type CreatedSourceEnum = "user" | "ai_generated";
@@ -64,7 +64,7 @@ export interface CreateDataQualityCheckRequest {
   severity?: DataQualityCheckSeverityEnum | (string & {}) | undefined;
   /** Disabled checks are never run by any trigger. */
   enabled?: boolean | undefined;
-  /** Free-form string labels for grouping and filtering. */
+  /** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
   tags?: CreateDataQualityCheckRequestTagsList | undefined;
   /** Whether a human ('user') or an agent ('ai_generated') authored this check. * `user` - user * `ai_generated` - ai_generated */
   created_source?: CreatedSourceEnum | (string & {}) | undefined;
@@ -77,7 +77,7 @@ export interface CreateDataQualityCheckRequest {
 }
 /** Type-specific configuration, validated against the check type's JSON schema. */
 export type DataQualityCheckCreateConfigMap = { [key: string]: unknown | undefined };
-/** Free-form string labels for grouping and filtering. */
+/** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
 export type DataQualityCheckCreateTagsList = Array<string>;
 /** * `human` - Human * `service_account` - Service account */
 export type UserTypeEnum = "human" | "service_account";
@@ -133,7 +133,7 @@ export interface DataQualityCheckCreate {
   severity?: DataQualityCheckSeverityEnum | undefined;
   /** Disabled checks are never run by any trigger. */
   enabled?: boolean | undefined;
-  /** Free-form string labels for grouping and filtering. */
+  /** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
   tags?: DataQualityCheckCreateTagsList | undefined;
   /** Email of the human accountable for this check, or null. */
   owner: string | null;
@@ -202,7 +202,7 @@ export interface GetDataQualityCheckRequest {
 }
 /** Type-specific configuration, validated against the check type's JSON schema. */
 export type DataQualityCheckConfigMap = { [key: string]: unknown | undefined };
-/** Free-form string labels for grouping and filtering. */
+/** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
 export type DataQualityCheckTagsList = Array<string>;
 /** A check as it reads back, and everything an edit may change about it. The subject is not one of those: it is writable only on ``DataQualityCheckCreate``. */
 export interface DataQualityCheck {
@@ -229,7 +229,7 @@ export interface DataQualityCheck {
   severity?: DataQualityCheckSeverityEnum | undefined;
   /** Disabled checks are never run by any trigger. */
   enabled?: boolean | undefined;
-  /** Free-form string labels for grouping and filtering. */
+  /** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
   tags?: DataQualityCheckTagsList | undefined;
   /** Email of the human accountable for this check, or null. */
   owner: string | null;
@@ -343,7 +343,7 @@ export interface ListDataQualityChecksRequest {
 }
 /** Type-specific configuration, validated against the check type's JSON schema. */
 export type DataQualityOverviewCheckConfigMap = { [key: string]: unknown | undefined };
-/** Free-form string labels for grouping and filtering. */
+/** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
 export type DataQualityOverviewCheckTagsList = Array<string>;
 /** A check plus where its subject can be opened, for the project-wide list. The per-subject surfaces already know their parent; only this one lists checks across every table and view, so only this one needs to say where each subject lives. The ids are resolved for a whole page at once and handed in through ``subject_locations`` in the context. */
 export interface DataQualityOverviewCheck {
@@ -370,7 +370,7 @@ export interface DataQualityOverviewCheck {
   severity?: DataQualityCheckSeverityEnum | undefined;
   /** Disabled checks are never run by any trigger. */
   enabled?: boolean | undefined;
-  /** Free-form string labels for grouping and filtering. */
+  /** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
   tags?: DataQualityOverviewCheckTagsList | undefined;
   /** Email of the human accountable for this check, or null. */
   owner: string | null;
@@ -593,7 +593,7 @@ export type ListDataQualityChecksSubjectsResponseBodyList = Array<DataQualitySub
 export type ListDataQualityChecksSubjectsResponse = ListDataQualityChecksSubjectsResponseBodyList;
 /** Type-specific configuration, validated against the check type's JSON schema. */
 export type UpdateDataQualityCheckRequestConfigMap = { [key: string]: unknown | undefined };
-/** Free-form string labels for grouping and filtering. */
+/** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
 export type UpdateDataQualityCheckRequestTagsList = Array<string>;
 export interface UpdateDataQualityCheckRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -614,7 +614,7 @@ export interface UpdateDataQualityCheckRequest {
   severity?: DataQualityCheckSeverityEnum | (string & {}) | undefined;
   /** Disabled checks are never run by any trigger. */
   enabled?: boolean | undefined;
-  /** Free-form string labels for grouping and filtering. */
+  /** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
   tags?: UpdateDataQualityCheckRequestTagsList | undefined;
   /** Whether a human ('user') or an agent ('ai_generated') authored this check. * `user` - user * `ai_generated` - ai_generated */
   created_source?: CreatedSourceEnum | (string & {}) | undefined;
@@ -627,7 +627,7 @@ export interface UpdateDataQualityCheckRequest {
 }
 /** Type-specific configuration, validated against the check type's JSON schema. */
 export type UpdateDataQualityChecksPartialRequestConfigMap = { [key: string]: unknown | undefined };
-/** Free-form string labels for grouping and filtering. */
+/** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
 export type UpdateDataQualityChecksPartialRequestTagsList = Array<string>;
 export interface UpdateDataQualityChecksPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -648,7 +648,7 @@ export interface UpdateDataQualityChecksPartialRequest {
   severity?: DataQualityCheckSeverityEnum | (string & {}) | undefined;
   /** Disabled checks are never run by any trigger. */
   enabled?: boolean | undefined;
-  /** Free-form string labels for grouping and filtering. */
+  /** The check's tags, lowercased and sorted. Writing them replaces every tag the check has. */
   tags?: UpdateDataQualityChecksPartialRequestTagsList | undefined;
   /** Whether a human ('user') or an agent ('ai_generated') authored this check. * `user` - user * `ai_generated` - ai_generated */
   created_source?: CreatedSourceEnum | (string & {}) | undefined;

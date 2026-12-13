@@ -132,8 +132,8 @@ export interface CreateDataWarehouseMyHoglakeCredentialsRequest {
 export interface CreateDataWarehouseOnboardTeamRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Schema name for this project's data in the organization's warehouse. Lowercase letters, numbers, and underscores only, max 63 characters. Must be unique within the organization and cannot be changed later. */
-  schema_name: string;
+  /** Schema name for this project's data in legacy DuckLake warehouses. Lowercase letters, numbers, and underscores only, max 63 characters. Optional -- Hoglake warehouses default to team_<project_id>. */
+  schema_name?: string | null | undefined;
 }
 export interface OnboardWarehouseTeamResponse {
   /** Whether this project is now onboarded onto the managed warehouse */
@@ -146,8 +146,8 @@ export interface CreateDataWarehouseProvisionRequest {
   project_id: string;
   /** Name for the new database */
   database_name: string;
-  /** Schema name for the provisioning project's data in the warehouse. Lowercase letters, numbers, and underscores only, max 63 characters. Cannot be changed later. Required -- the first project gets its own schema, and other projects pick theirs when they join. */
-  schema_name: string;
+  /** Schema name for the provisioning project's data in legacy DuckLake warehouses. Lowercase letters, numbers, and underscores only, max 63 characters. Optional -- Hoglake warehouses default to team_<project_id>. */
+  schema_name?: string | null | undefined;
 }
 export interface CreateDataWarehouseProvisionResponse {}
 export interface DataWarehouseHoglakeCredentialsDestroyRequest {
@@ -975,6 +975,10 @@ export interface WarehouseTrinoStatus {
   ready_at: string | null;
   /** Whether the organization's Trino catalog is backed by hoglake. Hoglake credentials reach nothing otherwise. */
   hoglake: boolean;
+  /** Whether the organization's Trino logins can also read the `hoglake` catalog, read-only, next to their own catalog. */
+  shared_hoglake_access: boolean;
+  /** Schema in the shared `hoglake` catalog that holds this project's events and warehouse source imports. Null unless `shared_hoglake_access` is true. */
+  shared_hoglake_schema: string | null;
   /** Trino connection target. Null until Trino is ready and reachable. */
   connection: WarehouseTrinoConnection | null;
 }
@@ -2598,6 +2602,8 @@ function __c32(j: number): any {
           state: S.String,
           ready_at: S.NullOr(S.String),
           hoglake: S.Boolean,
+          shared_hoglake_access: S.Boolean,
+          shared_hoglake_schema: S.NullOr(S.String),
           connection: S.NullOr(__S(514, __c32, 2)),
         }),
       ).annotate({ identifier: "WarehouseTrinoStatus" });
@@ -2706,7 +2712,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          schema_name: S.String,
+          schema_name: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2731,7 +2737,7 @@ function __c39(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           database_name: S.String,
-          schema_name: S.String,
+          schema_name: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",

@@ -1364,9 +1364,17 @@ export interface StartCmdInfo {
   PsStartCmd?: string | undefined;
   WorkerStartCmd?: string | undefined;
 }
+export interface ResourceReservationConfig {
+  Enable: boolean;
+  ReserveDurationInHours?: number | undefined;
+}
 export interface SchedulePolicy {
   PriorityClass?: string | null | undefined;
   BackOffLimit?: number | null | undefined;
+  CrossResourceGroupScheduling?: boolean | undefined;
+  DisableTaskFailureAsRestartTrigger?: boolean | undefined;
+  CheckNodeFailureAsRestartTrigger?: boolean | undefined;
+  ResourceReservationConfig?: ResourceReservationConfig | undefined;
 }
 export interface EncodedStartCmdInfo {
   StartCmdInfo?: string | undefined;
@@ -12791,7 +12799,7 @@ function __c130(j: number): any {
           TrainingTaskId: S.String,
           TiProjectId: S.optional(S.String),
           CrossResourceGroupScheduling: S.optional(S.Boolean),
-          SchedulePolicy: S.optional(__S(5312, __c166, 0)),
+          SchedulePolicy: S.optional(__S(5313, __c166, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -13452,7 +13460,7 @@ function __c161(j: number): any {
           Remark: S.optional(S.String),
           DataSource: S.optional(S.String),
           CallbackUrl: S.optional(S.String),
-          SchedulePolicy: S.optional(__S(5312, __c166, 0)),
+          SchedulePolicy: S.optional(__S(5313, __c166, 1)),
           EncodedStartCmdInfo: S.optional(__S(5152, __c161, 0)),
           CodeRepos: S.optional(__S(5218, __c163, 2)),
           ExposeNetworkConfig: S.optional(__S(5219, __c163, 3)),
@@ -13543,8 +13551,19 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Enable: S.Boolean,
+          ReserveDurationInHours: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ResourceReservationConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           PriorityClass: S.optional(S.NullOr(S.String)),
           BackOffLimit: S.optional(S.NullOr(S.Number)),
+          CrossResourceGroupScheduling: S.optional(S.Boolean),
+          DisableTaskFailureAsRestartTrigger: S.optional(S.Boolean),
+          CheckNodeFailureAsRestartTrigger: S.optional(S.Boolean),
+          ResourceReservationConfig: S.optional(__S(5312, __c166, 0)),
         }),
       ).annotate({ identifier: "SchedulePolicy" });
   }

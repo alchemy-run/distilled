@@ -107,7 +107,8 @@ export interface ErrorTrackingPlatformAlertFilters {
 export type ErrorTrackingPlatformAlertTrigger =
   | "issue_created"
   | "issue_reopened"
-  | "issue_assigned";
+  | "issue_assigned"
+  | "issue_spiking";
 /** The issue changes the alert announces. Each matching change is announced once. */
 export type ErrorTrackingPlatformAlertConditionTriggersList = Array<
   ErrorTrackingPlatformAlertTrigger | (string & {})

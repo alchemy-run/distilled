@@ -814,7 +814,7 @@ export interface ListAiGatewayByokCredentialsRequest {
   ownerId?: string | undefined;
   /** Optional provider slug to filter credentials by */
   providerSlug?: string | undefined;
-  /** Whether to include soft-deleted credentials */
+  /** Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial. */
   includeDeleted?: boolean | undefined;
   /** Not supported. Credential values are never returned. */
   decrypt?: boolean | undefined;

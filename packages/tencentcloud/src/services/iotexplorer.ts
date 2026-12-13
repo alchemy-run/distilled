@@ -3337,6 +3337,8 @@ export interface VodCloudStorageEvent {
   EventEndTime?: number | undefined;
   VideoList?: VideoListList | undefined;
   IsStaticEvent?: boolean | undefined;
+  Data?: string | undefined;
+  UploadStatus?: string | undefined;
 }
 export type VodCloudStorageEventList = Array<VodCloudStorageEvent>;
 export interface GetVodCloudStorageEventListResponse {
@@ -11913,6 +11915,8 @@ function __c108(j: number): any {
           EventEndTime: S.optional(S.Number),
           VideoList: S.optional(__S(1745, __c109, 1)),
           IsStaticEvent: S.optional(S.Boolean),
+          Data: S.optional(S.String),
+          UploadStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "VodCloudStorageEvent" });
     case 2:

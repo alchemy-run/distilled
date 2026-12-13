@@ -238,6 +238,8 @@ export type AuthTokenScopesItemCase0SudoOrigin =
   | "totp"
   | "webauthn";
 export interface AuthTokenScopesItemCase0Sudo {
+  /** The address an `email-otp` sudo code was sent to. */
+  email?: string | undefined;
   expiresAt: number;
   /** Possible step-up auth origins */
   origin: AuthTokenScopesItemCase0SudoOrigin;

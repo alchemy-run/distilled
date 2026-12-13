@@ -359,6 +359,8 @@ export interface AcquireLeaseRequest {
 export interface BlueprintRef {
   blueprintName: string;
   blueprintId: string;
+  /** Version whose configuration was used at creation; zero if unknown. */
+  version: string;
 }
 export interface BlueprintSpecPortForward {
   port?: number | undefined;
@@ -407,7 +409,7 @@ export interface BlueprintSpec {
   workspaceDir?: string | undefined;
   /** Terminal sessions to create at startup. */
   sessions?: BlueprintSpecSessionSpecList | undefined;
-  /** The init system the image runs as PID 1. Honored only for tenants in the devbox.accept_image_init_system experiment. */
+  /** The init system the image runs as PID 1. */
   initSystem?: BlueprintSpecInitSystem | (string & {}) | undefined;
 }
 export interface DevBoxResolvedImage {
@@ -4158,6 +4160,7 @@ function __c63(j: number): any {
         S.Struct({
           blueprintName: S.String,
           blueprintId: S.String,
+          version: S.String,
         }),
       ).annotate({ identifier: "BlueprintRef" });
     case 1:

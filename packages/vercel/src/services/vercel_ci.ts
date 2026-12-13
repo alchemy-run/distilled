@@ -810,7 +810,8 @@ export type ListVercelCiInvocationsRequestProvider =
   | "gitlab"
   | "bitbucket"
   | "vercel"
-  | "cursor-origin";
+  | "cursor-origin"
+  | "entire";
 export type ListVercelCiInvocationsRequestStatusItem =
   | "new"
   | "awaiting_admission"

@@ -350,6 +350,14 @@ export interface SavedQueryPlanClamp {
   /** When the refresh interval was rewritten. */
   at: string;
 }
+export interface SavedQueryScheduleOverrun {
+  /** The refresh interval, in seconds, of the view's schedule. */
+  interval_seconds: number;
+  /** How many scheduled refreshes did not run between the view's last two scheduled runs. */
+  skipped_refreshes: number;
+  /** When the view's last scheduled run was due. */
+  at: string;
+}
 export type DataWarehouseSavedQueryOutputColumnsItemMap = { [key: string]: unknown | undefined };
 export type DataWarehouseSavedQueryOutputColumnsList =
   Array<DataWarehouseSavedQueryOutputColumnsItemMap>;
@@ -432,6 +440,8 @@ export interface DataWarehouseSavedQueryOutput {
   sync_frequency_bounds?: SyncFrequencyBounds | undefined;
   /** Set when a scheduled run slowed this view's refresh interval to the fastest one the organization's plan allows. Saving a different interval clears it. Null when no such rewrite stands. */
   plan_clamp: SavedQueryPlanClamp | null;
+  /** Set when the schedule skipped refreshes between this view's last two scheduled runs because the earlier run was still going when the next refresh was due. Null once two scheduled runs in a row are on time, when the last run was due more than a day ago, or when the view's refresh interval has changed since. */
+  schedule_overrun: SavedQueryScheduleOverrun | null;
   columns?: DataWarehouseSavedQueryOutputColumnsList | undefined;
   status?: DataWarehouseSavedQueryStatusEnum | null | undefined;
   last_run_at?: string | null | undefined;
@@ -792,12 +802,12 @@ export interface SavedQueryResume {
   /** False when the query's materialization was not suspended. */
   resumed: boolean;
 }
-/** Ids of the saved queries to resume. An id is ignored when it is not in this project, has been deleted, or you cannot edit it. */
+/** Ids of the saved queries to resume, at most 20. An id is ignored when it is not in this project, has been deleted, is not suspended, or you cannot edit it. It is also ignored when its query reads a table or property you cannot read, or no longer resolves. */
 export type WarehouseSavedQueriesResumeSchedulesCreateRequestViewIdsList = Array<string>;
 export interface WarehouseSavedQueriesResumeSchedulesCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Ids of the saved queries to resume. An id is ignored when it is not in this project, has been deleted, or you cannot edit it. */
+  /** Ids of the saved queries to resume, at most 20. An id is ignored when it is not in this project, has been deleted, is not suspended, or you cannot edit it. It is also ignored when its query reads a table or property you cannot read, or no longer resolves. */
   view_ids: WarehouseSavedQueriesResumeSchedulesCreateRequestViewIdsList;
 }
 export interface WarehouseSavedQueriesResumeSchedulesCreateResponse {}
@@ -902,7 +912,7 @@ export const createWarehouseSavedQueriesRevertMaterialization: API.OperationMeth
     __c20,
     0,
   ) as any as S.Schema<CreateWarehouseSavedQueriesRevertMaterializationRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -942,7 +952,7 @@ export const createWarehouseSavedQuery: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateWarehouseSavedQueryRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -960,7 +970,7 @@ export const getWarehouseSavedQueriesActivity: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<GetWarehouseSavedQueriesActivityRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -996,7 +1006,7 @@ export const getWarehouseSavedQueriesRunHistory: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<GetWarehouseSavedQueriesRunHistoryRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1014,7 +1024,7 @@ export const getWarehouseSavedQuery: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetWarehouseSavedQueryRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1054,7 +1064,7 @@ export const updateWarehouseSavedQueriesPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<UpdateWarehouseSavedQueriesPartialRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1072,7 +1082,7 @@ export const updateWarehouseSavedQuery: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<UpdateWarehouseSavedQueryRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1094,7 +1104,7 @@ export const warehouseSavedQueriesCancelCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<WarehouseSavedQueriesCancelCreateRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1130,7 +1140,7 @@ export const warehouseSavedQueriesRenameCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<WarehouseSavedQueriesRenameCreateRequest>,
-  output: __S(362, __c22, 10) as any as S.Schema<DataWarehouseSavedQueryOutput>,
+  output: __S(363, __c22, 11) as any as S.Schema<DataWarehouseSavedQueryOutput>,
   errors: [Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1854,6 +1864,14 @@ function __c22(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
+          interval_seconds: S.Number,
+          skipped_refreshes: S.Number,
+          at: S.String,
+        }),
+      ).annotate({ identifier: "SavedQueryScheduleOverrun" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           deleted: S.optional(S.NullOr(S.Boolean)),
           name: S.optional(S.String),
@@ -1868,6 +1886,7 @@ function __c22(j: number): any {
           sync_frequency: S.optional(S.NullOr(S.String)),
           sync_frequency_bounds: S.optional(__S(360, __c22, 8)),
           plan_clamp: S.NullOr(__S(361, __c22, 9)),
+          schedule_overrun: S.NullOr(__S(362, __c22, 10)),
           columns: S.optional(__S(338, __c21, 2)),
           status: S.optional(S.NullOr(S.String)),
           last_run_at: S.optional(S.NullOr(S.String)),

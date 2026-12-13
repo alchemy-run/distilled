@@ -1344,6 +1344,8 @@ export interface TaskCommentDetail {
 export interface GetTasksModelRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** Also list the models a run may still use that no picker offers, such as older versions of a model family. Each row's `offered` field tells the two apart. Defaults to false. */
+  include_unoffered?: boolean | undefined;
 }
 /** Reasoning efforts this model accepts, in ascending order. Empty for a model with no effort control. */
 export type ModelChoiceSupportedEffortsList = Array<ReasoningEffortEnum>;
@@ -1358,16 +1360,28 @@ export interface ModelChoice {
   supported_efforts: ModelChoiceSupportedEffortsList;
   /** Per-token cost against the catalogue baseline, ready to display, such as '2.5x' or '~0.55x'. Prefixed when the input and output rates diverge enough that one number flatters either. Null for a model the catalogue quotes no rate for. */
   cost_multiplier?: string | null | undefined;
+  /** The list rates behind the multiplier, ready to display, such as 'Input $2 · Output $10 per 1M tokens'. Null wherever cost_multiplier is null. */
+  cost_summary?: string | null | undefined;
+  /** Whether a picker should offer this model. False for an older version a run may still use, which is listed only when include_unoffered is set. */
+  offered: boolean;
   /** Largest context window the model accepts, in tokens. */
   context_window?: number | undefined;
   /** Whether the project's plan may run this model. A free plan may run only the free-tier models. */
   allowed?: boolean | undefined;
+  /** List price of input in US dollars per million tokens. Null for a model the catalogue quotes no rate for. */
+  input_per_mtok?: number | null | undefined;
+  /** List price of output in US dollars per million tokens. Null wherever input_per_mtok is null. */
+  output_per_mtok?: number | null | undefined;
+  /** Whether the gateway describes this model's reasoning efforts. When false, supported_efforts is empty because the efforts are unknown, and a run may still set one. */
+  efforts_known?: boolean | undefined;
 }
 /** Every model a run may use, newest catalogue from the LLM gateway. Empty when the gateway is unreachable. */
 export type ModelCatalogueResponseModelsList = Array<ModelChoice>;
 export interface ModelCatalogueResponse {
   /** Every model a run may use, newest catalogue from the LLM gateway. Empty when the gateway is unreachable. */
   models: ModelCatalogueResponseModelsList;
+  /** Display name of the model every cost_multiplier is measured against, such as 'Claude Sonnet 5'. */
+  cost_baseline: string;
 }
 export interface GetTasksPinnedRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -4030,6 +4044,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          include_unoffered: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/tasks/models/", code: 200 }),
         ),
@@ -4042,8 +4057,13 @@ function __c27(j: number): any {
           display_name: S.String,
           supported_efforts: __S(224, __c28, 0),
           cost_multiplier: S.optional(S.NullOr(S.String)),
+          cost_summary: S.optional(S.NullOr(S.String)),
+          offered: S.Boolean,
           context_window: S.optional(S.Number),
           allowed: S.optional(S.Boolean),
+          input_per_mtok: S.optional(S.NullOr(S.Number)),
+          output_per_mtok: S.optional(S.NullOr(S.Number)),
+          efforts_known: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ModelChoice" });
     case 2:
@@ -4052,6 +4072,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           models: __S(218, __c27, 2),
+          cost_baseline: S.String,
         }),
       ).annotate({ identifier: "ModelCatalogueResponse" });
   }

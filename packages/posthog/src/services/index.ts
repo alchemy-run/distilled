@@ -79,6 +79,7 @@ export * as field_notes from "./field_notes.ts";
 export * as file_system_shortcut from "./file_system_shortcut.ts";
 export * as file_system from "./file_system.ts";
 export * as flag_value from "./flag_value.ts";
+export * as flag_windows from "./flag_windows.ts";
 export * as groups_types from "./groups_types.ts";
 export * as groups from "./groups.ts";
 export * as health_issues from "./health_issues.ts";

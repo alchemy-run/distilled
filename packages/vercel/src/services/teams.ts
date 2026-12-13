@@ -325,7 +325,9 @@ export type TeamDefaultRolesTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -445,7 +447,10 @@ export type TeamDeploymentStorageRolloutCohort =
   | "high"
   | "low"
   | "medium"
+  | "medium_no_billing_history"
   | "medium_plus"
+  | "medium_under_50g"
+  | "medium_under_5_percent"
   | "metered_opt_in";
 export type TeamDeploymentStorageRolloutMeterReason =
   | "low_scheduled"
@@ -547,7 +552,9 @@ export type TeamMembershipTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -678,7 +685,9 @@ export type TeamSamlRolesValueCase1TeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -976,7 +985,9 @@ export type GetTeamMembersResponseEmailInviteCodesItemTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1220,7 +1231,9 @@ export type TeamLimitedMembershipTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1399,7 +1412,9 @@ export type InvitedTeamMemberTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1942,6 +1957,7 @@ export interface UpdateTeamRequest {
 }
 export type UpdateTeamMemberRequestTeamPermissionsItem =
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "IntegrationManager"
   | "CreateProject"
   | "FullProductionDeployment"
@@ -1957,6 +1973,7 @@ export type UpdateTeamMemberRequestTeamPermissionsItem =
   | "AiGatewayBudgetManager"
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
+  | "AiTranscriptsFromTeamViewer"
   | "V0Builder"
   | "V0Chatter"
   | "V0Viewer";
@@ -1997,7 +2014,7 @@ export interface UpdateTeamMemberResponse {
   id: string;
 }
 export type CreateTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Create a Team Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. */
+/** Create a Team Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. To create a team in an organization, use `POST /v1/organizations/{organizationId}/teams`. */
 export const createTeam: API.OperationMethod<
   CreateTeamRequest,
   CreateTeamResponse,

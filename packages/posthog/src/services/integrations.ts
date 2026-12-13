@@ -376,7 +376,7 @@ export interface GetIntegrationsEmailStatusRequest {
   project_id: string;
   /** A unique integer value identifying this integration. */
   id: number;
-  /** Skip the 10 second status cache and read SES and DNS again. Use it after changing DNS records. */
+  /** Skip the 10 second status cache and read SES and DNS again. Use it after changing DNS records. When the project has checked too often, it answers with the last recorded status. */
   refresh?: boolean | undefined;
 }
 /** * `not_started` - Not started * `pending` - Waiting for DNS records * `records_found` - Records found, waiting for verification * `verified` - Verified * `temporary_failure` - Temporary failure * `failed` - Failed */
@@ -433,7 +433,7 @@ export interface EmailDomainStatus {
   status: EmailDomainSetupStatusEnum;
   /** Whether the sender can send email. Set by email/verify once SES verifies the domain. */
   verified: boolean;
-  /** When SES and DNS were read. Responses are cached for 10 seconds unless refresh is set. */
+  /** When SES and DNS were read. Responses are cached for 10 seconds unless refresh is set. When the project has checked too often, this is the time of the last recorded status. */
   checked_at: string;
   /** The three setup steps, in order. */
   steps: EmailDomainStatusStepsList;
