@@ -1,0 +1,25 @@
+{
+  "description": "The spec keys the response of `list-integration-event-deliveries` (and of `get-integration-event-deliveries`) as the schema `ListIntegrationEventDeliveries`, the operation's own name, with a `title` equal to that key. scripts/convert.ts re-keys such schemas under their `title`, which does not help here, so the operation generated as `listIntegrationEventDeliveries2`. Rename the response structure to `IntegrationEventDeliveryList`, like `IntegrationList` for `list-integrations`, so the operation keeps its name.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.revenuecat.api#ListIntegrationEventDeliveries",
+      "path": "/shapes/com.revenuecat.api#IntegrationEventDeliveryList"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.revenuecat.api#ListIntegrationEventDeliveries2/output/target",
+      "value": "com.revenuecat.api#IntegrationEventDeliveryList"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.revenuecat.api#GetIntegrationEventDeliveries/output/target",
+      "value": "com.revenuecat.api#IntegrationEventDeliveryList"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.revenuecat.api#ListIntegrationEventDeliveries2",
+      "path": "/shapes/com.revenuecat.api#ListIntegrationEventDeliveries"
+    }
+  ]
+}
