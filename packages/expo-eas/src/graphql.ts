@@ -537,6 +537,13 @@ export type CustomDomainStatus = "ACTIVE" | "ERROR" | "PENDING" | "TIMED_OUT";
 
 export type DashboardViewPin = "ACTIVITY" | "OVERVIEW";
 
+/** Why a client stopped a session, as reported by that client. Recorded for analytics only
+and never used for authorization. */
+export type DeviceRunSessionClientStopReason =
+  | "CLIENT_ERROR"
+  | "CLIENT_STARTUP_TIMEOUT"
+  | "USER_STOPPED";
+
 /** Where the virtual device's proxied network traffic exits to the internet. When
 unset, all traffic exits from EAS infrastructure. */
 export type DeviceRunSessionEgress = "LOCAL";
@@ -1335,6 +1342,11 @@ export interface AppObserveEngagementInput {
   readonly startTime: string;
 }
 
+export interface AppObserveErrorAttributeFilter {
+  readonly key: string;
+  readonly value: string;
+}
+
 /** Filters for the per-group breakdown. Same release/time/platform filters used across Observe. */
 export interface AppObserveErrorGroupBreakdownInput {
   readonly appBuildNumber?: string | null | undefined;
@@ -1382,6 +1394,7 @@ export interface AppObserveErrorOccurrencesFilter {
   readonly appEasBuildId?: string | null | undefined;
   readonly appUpdateId?: string | null | undefined;
   readonly appVersion?: string | null | undefined;
+  readonly attributeFilters?: ReadonlyArray<AppObserveErrorAttributeFilter> | null | undefined;
   readonly countryCode?: string | null | undefined;
   readonly deviceModel?: string | null | undefined;
   readonly easClientId?: string | null | undefined;
@@ -4626,6 +4639,7 @@ export interface AppObserve {
     AppObserveErrorGroups,
     { readonly input: AppObserveErrorGroupsInput }
   >;
+  readonly errorQueryAccess: AppObserveQueryAccess;
   readonly errors: AppObserveErrors;
   readonly errorStats: FieldWithArgs<
     AppObserveErrorStats,
@@ -5210,6 +5224,11 @@ export interface AppObserveOverviewVersionSummary {
   readonly appVersion: string;
   readonly firstSeenAt: string;
   readonly uniqueUserCount: number;
+}
+
+export interface AppObserveQueryAccess {
+  readonly earliestAccessibleTime: string | null;
+  readonly maxLookbackDays: number | null;
 }
 
 export interface AppObserveSession {
@@ -6967,7 +6986,15 @@ export interface DeviceRunSessionMutation {
   >;
   readonly ensureDeviceRunSessionStopped: FieldWithArgs<
     DeviceRunSession,
-    { readonly deviceRunSessionId: string }
+    {
+      readonly deviceRunSessionId: string;
+      readonly reason?:
+        | "CLIENT_ERROR"
+        | "CLIENT_STARTUP_TIMEOUT"
+        | "USER_STOPPED"
+        | null
+        | undefined;
+    }
   >;
   readonly updateDeviceRunSession: FieldWithArgs<
     DeviceRunSession,
@@ -11487,6 +11514,12 @@ export const AppObserveOverviewVersionSummary: TypeMeta = {
     return AppObserveOverviewVersionSummaryFields;
   },
 };
+export const AppObserveQueryAccess: TypeMeta = {
+  name: "AppObserveQueryAccess",
+  get fields() {
+    return AppObserveQueryAccessFields;
+  },
+};
 export const AppObserveSession: TypeMeta = {
   name: "AppObserveSession",
   get fields() {
@@ -15989,6 +16022,7 @@ const AppObserveFields: TypeMeta["fields"] = {
   errorGroups: objectField("errorGroups", AppObserveErrorGroups, {
     input: "AppObserveErrorGroupsInput!",
   }),
+  errorQueryAccess: objectField("errorQueryAccess", AppObserveQueryAccess),
   errors: objectField("errors", AppObserveErrors),
   errorStats: objectField("errorStats", AppObserveErrorStats, {
     input: "AppObserveErrorStatsInput!",
@@ -16582,6 +16616,11 @@ const AppObserveOverviewVersionSummaryFields: TypeMeta["fields"] = {
   appVersion: scalarField("appVersion"),
   firstSeenAt: scalarField("firstSeenAt"),
   uniqueUserCount: scalarField("uniqueUserCount"),
+};
+
+const AppObserveQueryAccessFields: TypeMeta["fields"] = {
+  earliestAccessibleTime: scalarField("earliestAccessibleTime"),
+  maxLookbackDays: scalarField("maxLookbackDays"),
 };
 
 const AppObserveSessionFields: TypeMeta["fields"] = {
@@ -18154,6 +18193,7 @@ const DeviceRunSessionMutationFields: TypeMeta["fields"] = {
   }),
   ensureDeviceRunSessionStopped: objectField("ensureDeviceRunSessionStopped", DeviceRunSession, {
     deviceRunSessionId: "ID!",
+    reason: "DeviceRunSessionClientStopReason",
   }),
   updateDeviceRunSession: objectField("updateDeviceRunSession", DeviceRunSession, {
     deviceRunSessionId: "ID!",
@@ -19678,7 +19718,7 @@ const StatuspageIncidentUpdateFields: TypeMeta["fields"] = {
 const StatuspageServiceFields: TypeMeta["fields"] = {
   description: scalarField("description"),
   id: scalarField("id"),
-  incidents: listField("incidents", StatuspageIncident),
+  incidents: listField("incidents", StatuspageIncident, { activeOnly: "Boolean!" }),
   name: scalarField("name"),
   status: scalarField("status"),
 };
