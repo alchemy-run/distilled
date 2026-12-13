@@ -193,6 +193,8 @@ export interface Image {
   os?: Os | (string & {}) | undefined;
   /** OCI platform "<os>/<arch>", e.g. "linux/arm64". The server parses it into os and arch and clears it. */
   platform?: string | undefined;
+  /** Do not set default CFLAGS or CPPFLAGS environment variables during image builds. */
+  omitDefaultCompilerFlags?: boolean | undefined;
 }
 export type DeploymentNamespace =
   | "DEPLOYMENT_NAMESPACE_UNSPECIFIED"
@@ -788,6 +790,7 @@ function __c8(j: number): any {
           arch: S.optional(S.String),
           os: S.optional(S.String),
           platform: S.optional(S.String),
+          omitDefaultCompilerFlags: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Image" });
     case 11:
