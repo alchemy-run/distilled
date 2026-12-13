@@ -391,7 +391,9 @@ export interface Market {
   volume1yrClob?: number | null | undefined;
   volumeClob?: number | null | undefined;
   liquidityClob?: number | null | undefined;
+  /** Deprecated. Legacy maker base fee, `1000` when the market charges fees. Not a fee rate; use `feesEnabled` to check whether the market charges fees and `feeSchedule` for the rate. */
   makerBaseFee?: number | null | undefined;
+  /** Deprecated. Legacy taker base fee, `1000` when the market charges fees. Not a fee rate; use `feesEnabled` to check whether the market charges fees and `feeSchedule` for the rate. */
   takerBaseFee?: number | null | undefined;
   customLiveness?: number | null | undefined;
   acceptingOrders?: boolean | null | undefined;
@@ -441,6 +443,7 @@ export interface Market {
   scheduledDeploymentTimestamp?: string | null | undefined;
   rfqEnabled?: boolean | null | undefined;
   eventStartTime?: string | null | undefined;
+  /** Whether the market charges trading fees. Read the rate from `feeSchedule`. */
   feesEnabled?: boolean | null | undefined;
   feeSchedule?: FeeSchedule | undefined;
 }
