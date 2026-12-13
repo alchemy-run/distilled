@@ -1282,6 +1282,53 @@ describe("Credentials layers", () => {
     expect(Redacted.value(resolved.accessKeyId)).toBe("AKIA-env");
   });
 
+  test("every build of one layer value shares its credentials cache", async () => {
+    // `Effect.provide(layer)` on each request builds the layer again; the
+    // lazily loaded providers and fromSSO must still mint once.
+    const { layer: http, calls } = recordingHttp(() =>
+      assumeRoleXml("AssumeRoleWithWebIdentity", `ASIA-${calls.length}`),
+    );
+    const webToken = Credentials.fromWebToken({
+      roleArn: "arn:aws:iam::123456789012:role/Web",
+      webIdentityToken: Redacted.make("jwt-token"),
+      region: "us-east-1",
+    });
+    let ssoMints = 0;
+    const sso = Credentials.fromSSO("dev").pipe(
+      Layer.provide(
+        Layer.succeed(Auth.Auth, {
+          loadProfile: () => Effect.fail(new CredentialSourceError({ message: "unused" })) as any,
+          loadProfileCredentials: () =>
+            Effect.sync(() =>
+              Credentials.fromAwsCredentialIdentity(
+                {
+                  accessKeyId: `ASIA-sso-${++ssoMints}`,
+                  secretAccessKey: "secret",
+                  expiration: inOneHour(),
+                },
+                "us-east-1",
+              ),
+            ),
+        }),
+      ),
+    );
+    for (const layer of [webToken, sso]) {
+      const keys = await Promise.all(
+        Array.from({ length: 4 }, () =>
+          run(
+            resolveLayer(layer).pipe(
+              Effect.map((creds) => Redacted.value(creds.accessKeyId)),
+              Effect.provide(http),
+            ),
+          ),
+        ),
+      );
+      expect(new Set(keys).size).toBe(1);
+    }
+    expect(calls.length).toBe(1);
+    expect(ssoMints).toBe(1);
+  });
+
   test("createCredentialChain reports the last failure with chain hints", async () => {
     const error = await runFail(
       resolveLayer(

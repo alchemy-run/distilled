@@ -11,17 +11,17 @@ import { createCachedCredentialsEffect, Credentials } from "../credentials-servi
  * SSO credential resolution is deferred until the Effect is run,
  * and credentials are cached until they expire.
  */
-export const fromSSO = (profileName: string = "default") =>
-  Layer.effect(
-    Credentials,
-    Auth.use((auth) =>
-      Effect.succeed(
-        createCachedCredentialsEffect(
-          // The resolved credentials carry the profile's own region -- see
-          // `loadProfileCredentials` in auth.ts.
-          auth.loadProfileCredentials(profileName),
-          { provider: "sso" },
-        ),
-      ),
-    ),
+export const fromSSO = (profileName: string = "default") => {
+  // One cache per layer value, outside `Layer.effect`, so every build of the
+  // layer shares it. Each build supplies its own `Auth`.
+  const cached = createCachedCredentialsEffect(
+    // The resolved credentials carry the profile's own region -- see
+    // `loadProfileCredentials` in auth.ts.
+    Auth.use((auth) => auth.loadProfileCredentials(profileName)),
+    { provider: "sso" },
   );
+  return Layer.effect(
+    Credentials,
+    Effect.map(Effect.context<Auth>(), (context) => Effect.provide(cached, context)),
+  );
+};

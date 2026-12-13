@@ -25,85 +25,105 @@ import type * as __from_token_file from "./credential-providers/from-token-file.
 type WithLoadError<F> = F extends (...args: infer A) => Layer.Layer<infer S, infer E, infer R>
   ? (...args: A) => Layer.Layer<S, E | SdkError, R>
   : never;
-export const fromHttp: WithLoadError<typeof __from_http_node.fromHttp> = (...args: any[]) =>
-  Layer.unwrap(
+export const fromHttp: WithLoadError<typeof __from_http_node.fromHttp> = (...args: any[]) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-http.node.ts")),
-      (m) => (m.fromHttp as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromHttp as (...a: any[]) => any)(...args)),
     ),
   ) as any;
-export const fromIni: WithLoadError<typeof __from_ini.fromIni> = (...args: any[]) =>
-  Layer.unwrap(
+};
+export const fromIni: WithLoadError<typeof __from_ini.fromIni> = (...args: any[]) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-ini.ts")),
-      (m) => (m.fromIni as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromIni as (...a: any[]) => any)(...args)),
     ),
   ) as any;
+};
 export const fromInstanceMetadata: WithLoadError<
   typeof __from_instance_metadata_node.fromInstanceMetadata
-> = (...args: any[]) =>
-  Layer.unwrap(
+> = (...args: any[]) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-instance-metadata.node.ts")),
-      (m) => (m.fromInstanceMetadata as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromInstanceMetadata as (...a: any[]) => any)(...args)),
     ),
   ) as any;
+};
 export const fromLoginCredentials: WithLoadError<
   typeof __from_login_credentials.fromLoginCredentials
-> = (...args: any[]) =>
-  Layer.unwrap(
+> = (...args: any[]) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-login-credentials.ts")),
-      (m) => (m.fromLoginCredentials as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromLoginCredentials as (...a: any[]) => any)(...args)),
     ),
   ) as any;
+};
 export const fromChain: WithLoadError<typeof __from_node_provider_chain.fromChain> = (
   ...args: any[]
-) =>
-  Layer.unwrap(
+) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-node-provider-chain.ts")),
-      (m) => (m.fromChain as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromChain as (...a: any[]) => any)(...args)),
     ),
   ) as any;
+};
 export const fromNodeProviderChain: WithLoadError<
   typeof __from_node_provider_chain.fromNodeProviderChain
-> = (...args: any[]) =>
-  Layer.unwrap(
+> = (...args: any[]) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-node-provider-chain.ts")),
-      (m) => (m.fromNodeProviderChain as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromNodeProviderChain as (...a: any[]) => any)(...args)),
     ),
   ) as any;
-export const fromProcess: WithLoadError<typeof __from_process.fromProcess> = (...args: any[]) =>
-  Layer.unwrap(
+};
+export const fromProcess: WithLoadError<typeof __from_process.fromProcess> = (...args: any[]) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-process.ts")),
-      (m) => (m.fromProcess as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromProcess as (...a: any[]) => any)(...args)),
     ),
   ) as any;
-export const fromSSO: WithLoadError<typeof __from_sso.fromSSO> = (...args: any[]) =>
-  Layer.unwrap(
+};
+export const fromSSO: WithLoadError<typeof __from_sso.fromSSO> = (...args: any[]) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-sso.ts")),
-      (m) => (m.fromSSO as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromSSO as (...a: any[]) => any)(...args)),
     ),
   ) as any;
+};
 export const fromTemporaryCredentials: WithLoadError<
   typeof __from_temporary_credentials_node.fromTemporaryCredentials
-> = (...args: any[]) =>
-  Layer.unwrap(
+> = (...args: any[]) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-temporary-credentials.node.ts")),
-      (m) => (m.fromTemporaryCredentials as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromTemporaryCredentials as (...a: any[]) => any)(...args)),
     ),
   ) as any;
+};
 export const fromTokenFile: WithLoadError<typeof __from_token_file.fromTokenFile> = (
   ...args: any[]
-) =>
-  Layer.unwrap(
+) => {
+  let layer: any;
+  return Layer.unwrap(
     Effect.map(
       loadModule(() => import("./credential-providers/from-token-file.ts")),
-      (m) => (m.fromTokenFile as (...a: any[]) => any)(...args),
+      (m) => (layer ??= (m.fromTokenFile as (...a: any[]) => any)(...args)),
     ),
   ) as any;
+};
