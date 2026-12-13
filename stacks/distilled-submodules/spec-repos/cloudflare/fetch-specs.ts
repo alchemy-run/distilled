@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Fetch every Cloudflare API doc page as Markdown into ../specs.
+ * Fetch Cloudflare's OpenAPI description (`../specs/openapi.json`, from
+ * https://github.com/cloudflare/api-schemas) and every Cloudflare API doc
+ * page as Markdown into ../specs.
  *
  * Usage:
  *   node fetch-specs.ts
@@ -199,10 +201,40 @@ const fetchPage = async (entry: PageEntry): Promise<Outcome> => {
 
 // ---------------------------------------------------------------------------
 
+/**
+ * Cloudflare's own OpenAPI description, published several times a day at
+ * https://github.com/cloudflare/api-schemas. The generator reads
+ * `../specs/openapi.json`; the docs pages stay for comparison.
+ */
+const OPENAPI_URL = "https://raw.githubusercontent.com/cloudflare/api-schemas/main/openapi.json";
+
+/** Download `openapi.json`; refuse a file that is not an OpenAPI document. */
+const fetchOpenApi = async (): Promise<void> => {
+  const fetched = await fetchText(OPENAPI_URL);
+  if (!fetched.ok) {
+    throw new Error(`Could not fetch ${OPENAPI_URL} (${describe(fetched)})`);
+  }
+  let doc: { openapi?: unknown; paths?: unknown };
+  try {
+    doc = JSON.parse(fetched.text);
+  } catch (cause) {
+    throw new Error(`${OPENAPI_URL} is not JSON`, { cause });
+  }
+  if (typeof doc.openapi !== "string" || typeof doc.paths !== "object" || doc.paths === null) {
+    throw new Error(`${OPENAPI_URL} is not an OpenAPI document`);
+  }
+  await mkdir(SPECS_DIR, { recursive: true });
+  await writeFile(join(SPECS_DIR, "openapi.json"), fetched.text);
+  console.log(`   openapi.json: ${Object.keys(doc.paths).length} paths`);
+};
+
 const main = async () => {
   console.log(`🌩️  Cloudflare API docs mirror`);
+  console.log(`   OpenAPI:    ${OPENAPI_URL}`);
   console.log(`   Page index: ${INDEX_URL}`);
   console.log(`   Output:     ${SPECS_DIR}`);
+
+  await fetchOpenApi();
 
   const index = await walkIndex();
   if (index.pages.length === 0) {

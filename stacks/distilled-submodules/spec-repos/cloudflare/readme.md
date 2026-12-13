@@ -1,9 +1,11 @@
 # spec-mirror-cloudflare
 
-A mirror of the [Cloudflare API documentation](https://developers.cloudflare.com/api/), reduced to the files the
-[`@distilled.cloud/cloudflare`](https://github.com/alchemy-run/distilled) generator reads:
+A mirror of Cloudflare's [OpenAPI description](https://github.com/cloudflare/api-schemas) and its
+[API documentation](https://developers.cloudflare.com/api/), for the
+[`@distilled.cloud/cloudflare`](https://github.com/alchemy-run/distilled) generator:
 
-- `specs/api/**/index.md` — the Markdown twin of every page in the API docs' page index
+- `specs/openapi.json` — Cloudflare's official OpenAPI description, which the generator reads
+- `specs/api/**/index.md` — the Markdown twin of every page in the API docs' page index, kept for comparison
 - `specs/_manifest.json` — every page URL, the ones missing upstream and the ones only present here
 
 Each docs page has a Markdown twin at `<page>/index.md`, and the docs publish
