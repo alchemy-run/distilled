@@ -108,6 +108,8 @@ export type GrantServiceAccountAccessRequestResourceType = "repo" | "project";
 export type GrantServiceAccountAccessRequestRole = "reader" | "writer" | "admin";
 export interface GrantServiceAccountAccessRequest {
   accountId: string;
+  /** Repo grants only. Create the grant only if the account holds no direct grant on the repo. Otherwise answer 409 with type https://entire.com/errors/service-account/grant-exists and change nothing. Omit it to set the role of an existing grant. */
+  create_only?: boolean | undefined;
   /** Permissions to hold beside the role, such as deployments:write. Repo grants only. Omit it to keep the permissions the grant holds; send [] to remove them all. */
   permissions?: GrantServiceAccountAccessRequestPermissionsList | undefined;
   resourceId: string;
@@ -209,6 +211,8 @@ export interface ListServiceAccountsRequest {
   orgId?: string | undefined;
   /** List the project's service accounts. */
   project_id?: string | undefined;
+  /** With project_id, leave out accounts that Entire manages (system_managed true) before counting and paging. Ignored for orgId. */
+  exclude_system_managed?: boolean | undefined;
 }
 export type ServiceAccountWithGrantsGrantsList = Array<string>;
 export interface ServiceAccountWithGrants {
@@ -687,6 +691,7 @@ function __c5(j: number): any {
           pageToken: S.optional(S.String.pipe(T.Query())),
           orgId: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
+          exclude_system_managed: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/service-accounts", code: 200 })),
       ).annotate({ identifier: "ListServiceAccountsRequest" });
     case 1:
@@ -882,6 +887,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label()),
+          create_only: S.optional(S.Boolean),
           permissions: S.optional(__S(120, __c15, 0)),
           resourceId: S.String,
           resourceType: S.String,

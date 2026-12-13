@@ -36,18 +36,22 @@ export class RepoNotInRegion
     [{ status: 404, message: { includes: "not in this region" } }],
   ) {}
 
+/** Bucket size for activity: week (default, 52 weeks) or day (30 days). */
+export type BatchReposRequestActivityInterval = "week" | "day";
 /** Repo IDs to look up. */
 export type BatchReposRequestIdsList = Array<string>;
 export type BatchReposRequestIncludeItem = "activity";
 /** Extra computed fields to include; supported: activity */
 export type BatchReposRequestIncludeList = Array<BatchReposRequestIncludeItem | (string & {})>;
 export interface BatchReposRequest {
+  /** Bucket size for activity: week (default, 52 weeks) or day (30 days). */
+  activity_interval?: BatchReposRequestActivityInterval | (string & {}) | undefined;
   /** Repo IDs to look up. */
   ids: BatchReposRequestIdsList | null;
   /** Extra computed fields to include; supported: activity */
   include?: BatchReposRequestIncludeList | null | undefined;
 }
-/** Default-branch commits per week for the last 52 weeks, oldest first, weeks starting Monday UTC. Present only when include has activity. */
+/** Default-branch commits, oldest first. By default, 52 weeks starting Monday UTC. With activity_interval=day, 30 UTC days ending today. Present only when include has activity. */
 export type RepoListItemActivityList = Array<number>;
 export interface RepoListItemCapabilities {
   /** Whether the caller can manage who has access to the repository. Always false for a repository mirrored from GitHub, whose access GitHub controls. */
@@ -60,7 +64,7 @@ export interface RepoListItemCapabilities {
 export interface RepoListItem {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  /** Default-branch commits per week for the last 52 weeks, oldest first, weeks starting Monday UTC. Present only when include has activity. */
+  /** Default-branch commits, oldest first. By default, 52 weeks starting Monday UTC. With activity_interval=day, 30 UTC days ending today. Present only when include has activity. */
   activity?: RepoListItemActivityList | null | undefined;
   /** Whether the repository is archived on GitHub; false until GitHub reports it. */
   archived: boolean;
@@ -406,7 +410,7 @@ export const getRepoActivity: API.OperationMethod<
 }));
 
 export type GetRepoMetaError = RepoNotInRegion | EntireOpError;
-/** Metadata for one repository **Accepted credentials:** User token, Plugin installation token. Returns one repository's display metadata and its settings flags. Access fields describe the caller: for a plugin installation token, the installation's access. An anonymous caller reads the read tier, with runners_enabled, auto_run_on_push and public_sharing_enabled false and is_provider_admin omitted; trails_enabled is the stored value. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read when the repository is public and anonymous signing is configured. This exception is outside the user/plugin credential labels. */
+/** Metadata for one repository **Accepted credentials:** User token, Plugin installation token. Returns one repository's display metadata and its settings flags. Access fields describe the caller: for a plugin installation token, the installation's access. An anonymous caller reads the read tier, with runners_enabled, auto_run_on_push and public_sharing_enabled false and is_provider_admin omitted; trails_enabled is the stored value. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read on the isolated anonymous deployment when the repository is public. This exception is outside the user/plugin credential labels. */
 export const getRepoMeta: API.OperationMethod<
   GetRepoMetaRequest,
   RepoListItem,
@@ -549,6 +553,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          activity_interval: S.optional(S.String),
           ids: S.NullOr(__S(16, __c1, 0)),
           include: S.optional(S.NullOr(__S(0, __c0, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/repos/batch", code: 200 })),

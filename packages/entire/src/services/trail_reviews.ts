@@ -554,6 +554,7 @@ export interface RetryChangeReviewRequest {
 export interface ReviewRerunBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** The runs this re-run started: agents' (dashboard and workflow) and native review runners'. A run already active or complete at the head is kept, not counted; a workflow agent that waits for others with after starts later and is not counted. */
   launched: number;
 }
 export interface StartChangeReviewRequest {
@@ -760,7 +761,7 @@ export const getReviewBySlug: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListChangeReviewCommentsError = EntireOpError;
-/** List all review comments for a change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull or read_findings permission (contents:read or findings:read for plugin installations). Findings can include code excerpts: location selected_text and nearby_text, and suggested changes. Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read when the repository is public and anonymous signing is configured; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
+/** List all review comments for a change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull or read_findings permission (contents:read or findings:read for plugin installations). Findings can include code excerpts: location selected_text and nearby_text, and suggested changes. Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read on the isolated anonymous deployment when the repository is public; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
 export const listChangeReviewComments: API.PaginatedOperationMethod<
   ListChangeReviewCommentsRequest,
   ReviewCommentsPage,
@@ -890,7 +891,7 @@ export const listTrailReviewCommentsBySlug: API.PaginatedOperationMethod<
 ) as any;
 
 export type RetryChangeReviewError = EntireOpError;
-/** Change: Re-run configured native review runners and saved agent reviewers Re-runs every configured native review runner against the trail's current head and also fires the trail's saved agent reviewers the way a push would, so a stuck agent reviewer recovers alongside any runner reruns. Already active same-head runs and completed reviews are preserved rather than duplicated; only newly accepted runner runs count in the response's Launched. If any runner's run is recorded failed at launch because its prompt is over the 64 KiB launch limit, the response is 422 with the message that run records, even when other runners launched. A launch refused for billing answers 422 with a message saying what to do next, and records no run. A repo whose only reviewers are saved agents answers 202 with Launched: 0; a repo with no reviewer of either kind answers 422. */
+/** Change: Re-run configured native review runners and saved agent reviewers Re-runs every configured native review runner against the trail's current head and also fires the trail's saved agent reviewers the way a push would, so a stuck agent reviewer recovers alongside any runner reruns. Already active same-head runs and completed reviews are preserved rather than duplicated; the response's launched counts every run this re-run started, agent runs (dashboard and workflow agents) and runner runs alike. A workflow agent that waits for others with after starts once they finish and is not counted. If any runner's run is recorded failed at launch because its prompt is over the 64 KiB launch limit, the response is 422 with the message that run records, even when other runners launched. A launch refused for billing answers 422 with a message saying what to do next, and records no run. A repo whose only reviewers are agents answers 202, with launched 0 when every agent's review of the head is already active or complete; a repo with no reviewer of either kind answers 422. */
 export const retryChangeReview: API.OperationMethod<
   RetryChangeReviewRequest,
   ReviewRerunBody,

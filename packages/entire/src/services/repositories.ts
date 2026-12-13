@@ -149,6 +149,8 @@ export interface CreateBranchResponse {
 export type CreateMergeRequestStrategy = "merge" | "noFastForward" | "fastForwardOnly" | "squash";
 export interface CreateMergeRequest {
   repoId: string;
+  /** entire-api only: the auto-merge delegation the merge is made under. */
+  entireAutoMergeDelegation?: string | undefined;
   baseRef: string;
   commitMessage?: string | undefined;
   expectedBaseSHA: string;
@@ -212,6 +214,8 @@ export interface DeleteBranchRequest {
   branch___: string;
   /** Commit the branch must point at. The delete fails with 412 when the branch has moved. */
   expectedSHA: string;
+  /** entire-api only: the auto-merge delegation the delete is made under. */
+  entireAutoMergeDelegation?: string | undefined;
 }
 export interface DeleteBranchResponse {}
 export interface GetBranchProtectionRequest {
@@ -1895,6 +1899,9 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repoId: S.String.pipe(T.Label()),
+          entireAutoMergeDelegation: S.optional(
+            S.String.pipe(T.Header("Entire-Auto-Merge-Delegation")),
+          ),
           baseRef: S.String,
           commitMessage: S.optional(S.String),
           expectedBaseSHA: S.String,
@@ -1972,6 +1979,9 @@ function __c31(j: number): any {
           repoId: S.String.pipe(T.Label()),
           branch___: S.String.pipe(T.Label()),
           expectedSHA: S.String.pipe(T.Query()),
+          entireAutoMergeDelegation: S.optional(
+            S.String.pipe(T.Header("Entire-Auto-Merge-Delegation")),
+          ),
         }).pipe(
           T.Http({
             method: "DELETE",
