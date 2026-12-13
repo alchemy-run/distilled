@@ -117,7 +117,7 @@ export class UnprocessableEntity
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(6002, __c375, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(6034, __c377, 2)),
           S.String,
         ]),
       ),
@@ -474,6 +474,8 @@ export type ChartDataQueryObjectAnnotationLayersList = Array<AnnotationLayer>;
 export type ChartDataQueryObjectColumnsList = Array<unknown>;
 /** Ordered list of column names for result ordering. Used to preserve user's column reordering (including mixed dimension columns and metrics) */
 export type ChartDataExtrasColumnOrderList = Array<string>;
+/** Explicit semantic dimension grains; null selects native. */
+export type ChartDataExtrasDimensionGrainsMap = { [key: string]: string | null | undefined };
 /** End time for relative time deltas. Default: `config["DEFAULT_RELATIVE_START_TIME"]` */
 export type ChartDataExtrasRelativeEnd = "today" | "now";
 /** Start time for relative time deltas. Default: `config["DEFAULT_RELATIVE_START_TIME"]` */
@@ -481,6 +483,8 @@ export type ChartDataExtrasRelativeStart = "today" | "now";
 export interface ChartDataExtras {
   /** Ordered list of column names for result ordering. Used to preserve user's column reordering (including mixed dimension columns and metrics) */
   column_order?: ChartDataExtrasColumnOrderList | null | undefined;
+  /** Explicit semantic dimension grains; null selects native. */
+  dimension_grains?: ChartDataExtrasDimensionGrainsMap | undefined;
   /** HAVING clause to be added to aggregate queries using AND operator. */
   having?: string | undefined;
   /** This is only set using the new time comparison controls that is made available in some plugins behind the experimental feature flag. */
@@ -529,8 +533,8 @@ export type ChartDataFilterOp =
 export interface ChartDataFilter {
   /** The column to filter by. Can be either a string (physical or saved expression) or an object (adhoc column) */
   col: unknown;
-  /** Optional time grain for temporal filters */
-  grain?: string | undefined;
+  /** Optional time grain for temporal filters. Omit it to use the dimension's default; null compares the native value. */
+  grain?: string | null | undefined;
   /** Indicates if the filter has been added by a filter component as opposed to being a part of the original query. */
   isExtra?: boolean | undefined;
   /** The comparison operator. */
@@ -1153,21 +1157,33 @@ export interface CreateDatasetResponse {
   id?: number | undefined;
   result?: DatasetRestApiPost | undefined;
 }
+/** Selected dimension names mapped to ISO durations; null explicitly requests native values. */
+export type CreateDatasourceCompatibleRequestDimensionGrainsMap = {
+  [key: string]: string | null | undefined;
+};
 export type CreateDatasourceCompatibleRequestSelectedDimensionsList = Array<string>;
 export type CreateDatasourceCompatibleRequestSelectedMetricsList = Array<string>;
 export interface CreateDatasourceCompatibleRequest {
   datasource_type: string;
   datasource_id: number;
+  /** Selected dimension names mapped to ISO durations; null explicitly requests native values. */
+  dimension_grains?: CreateDatasourceCompatibleRequestDimensionGrainsMap | undefined;
   selected_dimensions?: CreateDatasourceCompatibleRequestSelectedDimensionsList | undefined;
   selected_metrics?: CreateDatasourceCompatibleRequestSelectedMetricsList | undefined;
 }
 export type CreateDatasourceCompatibleResponseResultCompatibleDimensionsList = Array<string>;
 export type CreateDatasourceCompatibleResponseResultCompatibleMetricsList = Array<string>;
+/** Per-dimension supported grains and omission defaults. */
+export type CreateDatasourceCompatibleResponseResultDimensionSupportMap = {
+  [key: string]: unknown | undefined;
+};
 export interface CreateDatasourceCompatibleResponseResult {
   compatible_dimensions?:
     | CreateDatasourceCompatibleResponseResultCompatibleDimensionsList
     | undefined;
   compatible_metrics?: CreateDatasourceCompatibleResponseResultCompatibleMetricsList | undefined;
+  /** Per-dimension supported grains and omission defaults. */
+  dimension_support?: CreateDatasourceCompatibleResponseResultDimensionSupportMap | undefined;
 }
 export interface CreateDatasourceCompatibleResponse {
   result?: CreateDatasourceCompatibleResponseResult | undefined;
@@ -6099,8 +6115,6 @@ export interface GetSemanticLayerConnectionsRequest {
   q?: string | undefined;
 }
 export interface GetSemanticLayerConnectionsResponse {}
-export interface GetSemanticLayerTypesRequest {}
-export interface GetSemanticLayerTypesResponse {}
 export interface GetSemanticViewRequest {
   q?: string | undefined;
 }
@@ -6395,6 +6409,8 @@ export interface ImportAssetRequest {
   bundle?: string | undefined;
   /** JSON map of secret values for masked encrypted_extra fields. Each key is a database file path and the value is a map of JSONPath expressions to secret values. For example: `{"databases/db.yaml": {"$.credentials_info.secret": "foo"}}`. */
   encrypted_extra_secrets?: string | undefined;
+  /** skip fields this Superset version doesn't recognise; skipped fields are returned in `warnings` */
+  ignore_unknown_fields?: boolean | undefined;
   /** overwrite existing assets? Defaults to ``true`` for backwards compatibility. When ``false``, the import fails if any of the assets already exist. */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
@@ -6408,14 +6424,20 @@ export interface ImportAssetRequest {
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
+/** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+export type ImportAssetResponseWarningsList = Array<string>;
 export interface ImportAssetResponse {
   message?: string | undefined;
+  /** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+  warnings?: ImportAssetResponseWarningsList | undefined;
 }
 export interface ImportChartRequest {
   /** JSON map of sensitive values for masked_encrypted_extra fields of featured databases. Keys are file paths (e.g., "databases/db.yaml") and values are JSON objects mapping JSONPath expressions to secrets. */
   encrypted_extra_secrets?: string | undefined;
   /** upload file (ZIP) */
   formData?: string | undefined;
+  /** skip fields this Superset version doesn't recognise; skipped fields are returned in `warnings` */
+  ignore_unknown_fields?: boolean | undefined;
   /** overwrite existing charts? */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
@@ -6427,8 +6449,12 @@ export interface ImportChartRequest {
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
+/** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+export type ImportChartResponseWarningsList = Array<string>;
 export interface ImportChartResponse {
   message?: string | undefined;
+  /** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+  warnings?: ImportChartResponseWarningsList | undefined;
 }
 /** One or more `.css` files to import */
 export type ImportCssTemplateRequestFormDataList = Array<string>;
@@ -6444,6 +6470,8 @@ export interface ImportDashboardRequest {
   encrypted_extra_secrets?: string | undefined;
   /** upload file (ZIP or JSON) */
   formData?: string | undefined;
+  /** skip fields this Superset version doesn't recognise; skipped fields are returned in `warnings` */
+  ignore_unknown_fields?: boolean | undefined;
   /** overwrite existing dashboards? */
   overwrite?: boolean | undefined;
   /** overwrite all existing assets within the dashboard? */
@@ -6457,14 +6485,20 @@ export interface ImportDashboardRequest {
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
+/** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+export type ImportDashboardResponseWarningsList = Array<string>;
 export interface ImportDashboardResponse {
   message?: string | undefined;
+  /** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+  warnings?: ImportDashboardResponseWarningsList | undefined;
 }
 export interface ImportDatabaseRequest {
   /** JSON map of sensitive values for masked_encrypted_extra fields. Keys are file paths (e.g., "databases/db.yaml") and values are JSON objects mapping JSONPath expressions to secrets. (e.g., `{"databases/MyDatabase.yaml": {"$.credentials_info.private_key": "actual_key"}}`). */
   encrypted_extra_secrets?: string | undefined;
   /** upload file (ZIP) */
   formData?: string | undefined;
+  /** skip fields this Superset version doesn't recognise; skipped fields are returned in `warnings` */
+  ignore_unknown_fields?: boolean | undefined;
   /** overwrite existing databases? */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
@@ -6476,14 +6510,20 @@ export interface ImportDatabaseRequest {
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
+/** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+export type ImportDatabaseResponseWarningsList = Array<string>;
 export interface ImportDatabaseResponse {
   message?: string | undefined;
+  /** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+  warnings?: ImportDatabaseResponseWarningsList | undefined;
 }
 export interface ImportDatasetRequest {
   /** JSON map of sensitive values for masked_encrypted_extra fields of featured databases. Keys are file paths (e.g., "databases/db.yaml") and values are JSON objects mapping JSONPath expressions to secrets. */
   encrypted_extra_secrets?: string | undefined;
   /** upload file (ZIP or YAML) */
   formData?: string | undefined;
+  /** skip fields this Superset version doesn't recognise; skipped fields are returned in `warnings` */
+  ignore_unknown_fields?: boolean | undefined;
   /** overwrite existing datasets? */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
@@ -6499,14 +6539,20 @@ export interface ImportDatasetRequest {
   /** sync metrics? */
   sync_metrics?: boolean | undefined;
 }
+/** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+export type ImportDatasetResponseWarningsList = Array<string>;
 export interface ImportDatasetResponse {
   message?: string | undefined;
+  /** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+  warnings?: ImportDatasetResponseWarningsList | undefined;
 }
 export interface ImportSavedQueryRequest {
   /** JSON map of sensitive values for masked_encrypted_extra fields of featured databases. Keys are file paths (e.g., "databases/db.yaml") and values are JSON objects mapping JSONPath expressions to secrets. */
   encrypted_extra_secrets?: string | undefined;
   /** upload file (ZIP) */
   formData?: string | undefined;
+  /** skip fields this Superset version doesn't recognise; skipped fields are returned in `warnings` */
+  ignore_unknown_fields?: boolean | undefined;
   /** overwrite existing saved queries? */
   overwrite?: boolean | undefined;
   /** JSON map of passwords for each featured database in the ZIP file. If the ZIP includes a database config in the path `databases/MyDatabase.yaml`, the password should be provided in the following format: `{"databases/MyDatabase.yaml": "my_password"}`. */
@@ -6518,15 +6564,25 @@ export interface ImportSavedQueryRequest {
   /** JSON map of private_keys for each ssh_tunnel associated to a featured database in the ZIP file. If the ZIP includes a ssh_tunnel config in the path `databases/MyDatabase.yaml`, the private_key should be provided in the following format: `{"databases/MyDatabase.yaml": "my_private_key"}`. */
   ssh_tunnel_private_keys?: string | undefined;
 }
+/** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+export type ImportSavedQueryResponseWarningsList = Array<string>;
 export interface ImportSavedQueryResponse {
   message?: string | undefined;
+  /** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+  warnings?: ImportSavedQueryResponseWarningsList | undefined;
 }
 export interface ImportThemeRequest {
   formData?: string | undefined;
+  /** skip fields this Superset version doesn't recognise; skipped fields are returned in `warnings` */
+  ignore_unknown_fields?: boolean | undefined;
   overwrite?: string | undefined;
 }
+/** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+export type ImportThemeResponseWarningsList = Array<string>;
 export interface ImportThemeResponse {
   message?: string | undefined;
+  /** fields skipped because this Superset version doesn't recognise them, as `<file>: <field path>` */
+  warnings?: ImportThemeResponseWarningsList | undefined;
 }
 /** The uid of the dataset/datasource this new chart will use. A complete datasource identification needs `datasource_uid` */
 export type InvalidateCachekeyRequestDatasourceUidsList = Array<string>;
@@ -7727,6 +7783,21 @@ export interface ListSecurityUserRegistrationInfoResponse {
   /** The user permissions for this API resource */
   permissions?: ListSecurityUserRegistrationInfoResponsePermissionsList | undefined;
 }
+export interface ListSemanticLayerTypesRequest {}
+export interface ListSemanticLayerTypesResponseResultItem {
+  description?: string | null | undefined;
+  id?: string | undefined;
+  /** Path of the provider's logo on this server, relative to the application root (clients prefix it as they do other API paths), or null when the provider declares none. */
+  logo_url?: string | null | undefined;
+  name?: string | undefined;
+  /** Short display name the provider declares, for compact UI such as a provider picker. */
+  short_name?: string | null | undefined;
+}
+export type ListSemanticLayerTypesResponseResultList =
+  Array<ListSemanticLayerTypesResponseResultItem>;
+export interface ListSemanticLayerTypesResponse {
+  result?: ListSemanticLayerTypesResponseResultList | undefined;
+}
 export interface ListSqllabRequest {}
 export interface Table {
   database_id?: number | undefined;
@@ -7809,6 +7880,13 @@ export interface TagGetResponseSchema {
   type?: string | undefined;
 }
 export type TaggedObjectEntityResponseSchemaTagsList = Array<TagGetResponseSchema>;
+export interface SubjectResponse1 {
+  id?: number | undefined;
+  img?: string | undefined;
+  label?: string | undefined;
+  type?: number | undefined;
+}
+export type TaggedObjectEntityResponseSchemaViewersList = Array<SubjectResponse1>;
 export interface TaggedObjectEntityResponseSchema {
   changed_on?: string | undefined;
   created_by?: VersionChangedBy | undefined;
@@ -7819,6 +7897,7 @@ export interface TaggedObjectEntityResponseSchema {
   tags?: TaggedObjectEntityResponseSchemaTagsList | undefined;
   type?: string | undefined;
   url?: string | undefined;
+  viewers?: TaggedObjectEntityResponseSchemaViewersList | undefined;
 }
 export type ListTagGetObjectsResponseResultList = Array<TaggedObjectEntityResponseSchema>;
 export interface ListTagGetObjectsResponse {
@@ -10262,10 +10341,12 @@ export interface PutSemanticLayerResponse {}
 export interface PutSemanticViewRequest {
   pk: number;
   cache_timeout?: number | null | undefined;
+  configuration?: unknown | undefined;
   description?: string | null | undefined;
 }
 export interface SemanticViewRestApiPut {
   cache_timeout?: number | null | undefined;
+  configuration?: unknown | undefined;
   description?: string | null | undefined;
 }
 export interface PutSemanticViewResponse {
@@ -11472,8 +11553,8 @@ export const bulkTagCreate: API.OperationMethod<
   BulkTagCreateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6225, __c389, 1) as any as S.Schema<BulkTagCreateRequest>,
-  output: __S(6227, __c389, 3) as any as S.Schema<TagPostBulkResponseSchema>,
+  input: __S(6257, __c391, 1) as any as S.Schema<BulkTagCreateRequest>,
+  output: __S(6259, __c391, 3) as any as S.Schema<TagPostBulkResponseSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11495,8 +11576,8 @@ export const clearSemanticLayerCache: API.OperationMethod<
   ClearSemanticLayerCacheError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6544, __c409, 0) as any as S.Schema<ClearSemanticLayerCacheRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<ClearSemanticLayerCacheResponse>,
+  input: __S(6576, __c411, 0) as any as S.Schema<ClearSemanticLayerCacheRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<ClearSemanticLayerCacheResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11517,8 +11598,8 @@ export const commitCanvasDraft: API.OperationMethod<
   CommitCanvasDraftError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6736, __c421, 0) as any as S.Schema<CommitCanvasDraftRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CommitCanvasDraftResponse>,
+  input: __S(6768, __c423, 0) as any as S.Schema<CommitCanvasDraftRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CommitCanvasDraftResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11540,8 +11621,8 @@ export const copyDashboard: API.OperationMethod<
   CopyDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c432, 0) as any as S.Schema<CopyDashboardRequest>,
-  output: __S(6913, __c432, 1) as any as S.Schema<CopyDashboardResponse>,
+  input: __S(6944, __c434, 0) as any as S.Schema<CopyDashboardRequest>,
+  output: __S(6945, __c434, 1) as any as S.Schema<CopyDashboardResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11558,8 +11639,8 @@ export const createAnnotationLayer: API.OperationMethod<
   CreateAnnotationLayerError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7088, __c443, 0) as any as S.Schema<CreateAnnotationLayerRequest>,
-  output: __S(7090, __c443, 2) as any as S.Schema<CreateAnnotationLayerResponse>,
+  input: __S(7120, __c445, 0) as any as S.Schema<CreateAnnotationLayerRequest>,
+  output: __S(7122, __c445, 2) as any as S.Schema<CreateAnnotationLayerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11613,7 +11694,7 @@ export const createCanvasDraft: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(528, __c33, 0) as any as S.Schema<CreateCanvasDraftRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateCanvasDraftResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateCanvasDraftResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11631,7 +11712,7 @@ export const createCanvasDraftRedo: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c48, 0) as any as S.Schema<CreateCanvasDraftRedoRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateCanvasDraftRedoResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateCanvasDraftRedoResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11649,7 +11730,7 @@ export const createCanvasDraftUndo: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c60, 0) as any as S.Schema<CreateCanvasDraftUndoRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateCanvasDraftUndoResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateCanvasDraftUndoResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11725,8 +11806,8 @@ export const createChartFavorite: API.OperationMethod<
   CreateChartFavoriteError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<CreateChartFavoriteRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<CreateChartFavoriteResponse>,
+  input: __S(1920, __c120, 0) as any as S.Schema<CreateChartFavoriteRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<CreateChartFavoriteResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11743,8 +11824,8 @@ export const createCssTemplate: API.OperationMethod<
   CreateCssTemplateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<CreateCssTemplateRequest>,
-  output: __S(2161, __c135, 1) as any as S.Schema<CreateCssTemplateResponse>,
+  input: __S(2176, __c136, 0) as any as S.Schema<CreateCssTemplateRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<CreateCssTemplateResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11761,8 +11842,8 @@ export const createDashboard: API.OperationMethod<
   CreateDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2386, __c149, 2) as any as S.Schema<CreateDashboardRequest>,
-  output: __S(2390, __c149, 6) as any as S.Schema<CreateDashboardResponse>,
+  input: __S(2402, __c150, 2) as any as S.Schema<CreateDashboardRequest>,
+  output: __S(2406, __c150, 6) as any as S.Schema<CreateDashboardResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11782,8 +11863,8 @@ export const createDashboardCacheDashboardScreenshot: API.OperationMethod<
   CreateDashboardCacheDashboardScreenshotError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<CreateDashboardCacheDashboardScreenshotRequest>,
-  output: __S(2657, __c166, 1) as any as S.Schema<DashboardCacheScreenshotResponseSchema>,
+  input: __S(2672, __c167, 0) as any as S.Schema<CreateDashboardCacheDashboardScreenshotRequest>,
+  output: __S(2673, __c167, 1) as any as S.Schema<DashboardCacheScreenshotResponseSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11800,8 +11881,8 @@ export const createDashboardEmbedded: API.OperationMethod<
   CreateDashboardEmbeddedError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c180, 0) as any as S.Schema<CreateDashboardEmbeddedRequest>,
-  output: __S(2898, __c181, 2) as any as S.Schema<CreateDashboardEmbeddedResponse>,
+  input: __S(2896, __c181, 0) as any as S.Schema<CreateDashboardEmbeddedRequest>,
+  output: __S(2914, __c182, 2) as any as S.Schema<CreateDashboardEmbeddedResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11818,8 +11899,8 @@ export const createDashboardFavorite: API.OperationMethod<
   CreateDashboardFavoriteError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3088, __c193, 0) as any as S.Schema<CreateDashboardFavoriteRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<CreateDashboardFavoriteResponse>,
+  input: __S(3104, __c194, 0) as any as S.Schema<CreateDashboardFavoriteRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<CreateDashboardFavoriteResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11839,8 +11920,8 @@ export const createDashboardFilterState: API.OperationMethod<
   CreateDashboardFilterStateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c204, 0) as any as S.Schema<CreateDashboardFilterStateRequest>,
-  output: __S(3280, __c205, 0) as any as S.Schema<CreateDashboardFilterStateResponse>,
+  input: __S(3296, __c206, 0) as any as S.Schema<CreateDashboardFilterStateRequest>,
+  output: __S(3312, __c207, 0) as any as S.Schema<CreateDashboardFilterStateResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11860,8 +11941,8 @@ export const createDashboardPermalink: API.OperationMethod<
   CreateDashboardPermalinkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3457, __c216, 1) as any as S.Schema<CreateDashboardPermalinkRequest>,
-  output: __S(3473, __c217, 1) as any as S.Schema<CreateDashboardPermalinkResponse>,
+  input: __S(3505, __c219, 1) as any as S.Schema<CreateDashboardPermalinkRequest>,
+  output: __S(3521, __c220, 1) as any as S.Schema<CreateDashboardPermalinkResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11878,8 +11959,8 @@ export const createDatabase: API.OperationMethod<
   CreateDatabaseError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3728, __c233, 0) as any as S.Schema<CreateDatabaseRequest>,
-  output: __S(3730, __c233, 2) as any as S.Schema<CreateDatabaseResponse>,
+  input: __S(3760, __c235, 0) as any as S.Schema<CreateDatabaseRequest>,
+  output: __S(3762, __c235, 2) as any as S.Schema<CreateDatabaseResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11901,8 +11982,8 @@ export const createDatabaseOauth2TokenAll: API.OperationMethod<
   CreateDatabaseOauth2TokenAllError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c246, 0) as any as S.Schema<CreateDatabaseOauth2TokenAllRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateDatabaseOauth2TokenAllResponse>,
+  input: __S(3968, __c248, 0) as any as S.Schema<CreateDatabaseOauth2TokenAllRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateDatabaseOauth2TokenAllResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11919,8 +12000,8 @@ export const createDataset: API.OperationMethod<
   CreateDatasetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4113, __c257, 1) as any as S.Schema<CreateDatasetRequest>,
-  output: __S(4116, __c257, 4) as any as S.Schema<CreateDatasetResponse>,
+  input: __S(4145, __c259, 1) as any as S.Schema<CreateDatasetRequest>,
+  output: __S(4148, __c259, 4) as any as S.Schema<CreateDatasetResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11933,6 +12014,7 @@ export type CreateDatasourceCompatibleError =
   | BadRequest
   | Forbidden
   | NotFound
+  | UnprocessableEntity
   | ApacheSupersetOpError;
 /** Get compatible metrics and dimensions */
 export const createDatasourceCompatible: API.OperationMethod<
@@ -11941,9 +12023,9 @@ export const createDatasourceCompatible: API.OperationMethod<
   CreateDatasourceCompatibleError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c268, 0) as any as S.Schema<CreateDatasourceCompatibleRequest>,
-  output: __S(4290, __c268, 2) as any as S.Schema<CreateDatasourceCompatibleResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(4320, __c270, 0) as any as S.Schema<CreateDatasourceCompatibleRequest>,
+  output: __S(4322, __c270, 2) as any as S.Schema<CreateDatasourceCompatibleResponse>,
+  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -11959,8 +12041,8 @@ export const createDatasourceQuery: API.OperationMethod<
   CreateDatasourceQueryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4466, __c279, 2) as any as S.Schema<CreateDatasourceQueryRequest>,
-  output: __S(4480, __c280, 0) as any as S.Schema<CreateDatasourceQueryResponse>,
+  input: __S(4498, __c281, 2) as any as S.Schema<CreateDatasourceQueryRequest>,
+  output: __S(4512, __c282, 0) as any as S.Schema<CreateDatasourceQueryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11977,8 +12059,8 @@ export const createExploreFormData: API.OperationMethod<
   CreateExploreFormDataError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4656, __c291, 0) as any as S.Schema<CreateExploreFormDataRequest>,
-  output: __S(3280, __c205, 0) as any as S.Schema<CreateExploreFormDataResponse>,
+  input: __S(4688, __c293, 0) as any as S.Schema<CreateExploreFormDataRequest>,
+  output: __S(3312, __c207, 0) as any as S.Schema<CreateExploreFormDataResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -11999,8 +12081,8 @@ export const createExplorePermalink: API.OperationMethod<
   CreateExplorePermalinkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c302, 0) as any as S.Schema<CreateExplorePermalinkRequest>,
-  output: __S(3473, __c217, 1) as any as S.Schema<CreateExplorePermalinkResponse>,
+  input: __S(4864, __c304, 0) as any as S.Schema<CreateExplorePermalinkRequest>,
+  output: __S(3521, __c220, 1) as any as S.Schema<CreateExplorePermalinkResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12016,8 +12098,8 @@ export const createLog: API.OperationMethod<
   CreateLogError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c314, 0) as any as S.Schema<CreateLogRequest>,
-  output: __S(5025, __c314, 1) as any as S.Schema<CreateLogResponse>,
+  input: __S(5056, __c316, 0) as any as S.Schema<CreateLogRequest>,
+  output: __S(5057, __c316, 1) as any as S.Schema<CreateLogResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12034,8 +12116,8 @@ export const createReport: API.OperationMethod<
   CreateReportError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5217, __c326, 1) as any as S.Schema<CreateReportRequest>,
-  output: __S(5250, __c328, 2) as any as S.Schema<CreateReportResponse>,
+  input: __S(5249, __c328, 1) as any as S.Schema<CreateReportRequest>,
+  output: __S(5282, __c330, 2) as any as S.Schema<CreateReportResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12057,8 +12139,8 @@ export const createRowlevelsecurity: API.OperationMethod<
   CreateRowlevelsecurityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c340, 0) as any as S.Schema<CreateRowlevelsecurityRequest>,
-  output: __S(5442, __c340, 2) as any as S.Schema<CreateRowlevelsecurityResponse>,
+  input: __S(5472, __c342, 0) as any as S.Schema<CreateRowlevelsecurityRequest>,
+  output: __S(5474, __c342, 2) as any as S.Schema<CreateRowlevelsecurityResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12075,8 +12157,8 @@ export const createSavedQuery: API.OperationMethod<
   CreateSavedQueryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c352, 0) as any as S.Schema<CreateSavedQueryRequest>,
-  output: __S(5633, __c352, 1) as any as S.Schema<CreateSavedQueryResponse>,
+  input: __S(5664, __c354, 0) as any as S.Schema<CreateSavedQueryRequest>,
+  output: __S(5665, __c354, 1) as any as S.Schema<CreateSavedQueryResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12092,8 +12174,8 @@ export const createSecurityGroup: API.OperationMethod<
   CreateSecurityGroupError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c364, 0) as any as S.Schema<CreateSecurityGroupRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateSecurityGroupResponse>,
+  input: __S(5856, __c366, 0) as any as S.Schema<CreateSecurityGroupRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateSecurityGroupResponse>,
   errors: [BadRequest],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12110,8 +12192,8 @@ export const createSecurityGuestToken: API.OperationMethod<
   CreateSecurityGuestTokenError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5973, __c373, 5) as any as S.Schema<CreateSecurityGuestTokenRequest>,
-  output: __S(5974, __c373, 6) as any as S.Schema<CreateSecurityGuestTokenResponse>,
+  input: __S(6005, __c375, 5) as any as S.Schema<CreateSecurityGuestTokenRequest>,
+  output: __S(6006, __c375, 6) as any as S.Schema<CreateSecurityGuestTokenResponse>,
   errors: [BadRequest],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12128,7 +12210,7 @@ export const createSecurityPasswordRecovery: API.OperationMethod<
   CreateSecurityPasswordRecoveryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c374, 0) as any as S.Schema<CreateSecurityPasswordRecoveryRequest>,
+  input: __S(6016, __c376, 0) as any as S.Schema<CreateSecurityPasswordRecoveryRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<CreateSecurityPasswordRecoveryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12148,8 +12230,8 @@ export const createSecurityPermissionsResource: API.OperationMethod<
   CreateSecurityPermissionsResourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c376, 0) as any as S.Schema<CreateSecurityPermissionsResourceRequest>,
-  output: __S(6017, __c376, 1) as any as S.Schema<CreateSecurityPermissionsResourceResponse>,
+  input: __S(6048, __c378, 0) as any as S.Schema<CreateSecurityPermissionsResourceRequest>,
+  output: __S(6049, __c378, 1) as any as S.Schema<CreateSecurityPermissionsResourceResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12165,8 +12247,8 @@ export const createSecurityResource: API.OperationMethod<
   CreateSecurityResourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c378, 0) as any as S.Schema<CreateSecurityResourceRequest>,
-  output: __S(6064, __c379, 0) as any as S.Schema<CreateSecurityResourceResponse>,
+  input: __S(6080, __c380, 0) as any as S.Schema<CreateSecurityResourceRequest>,
+  output: __S(6096, __c381, 0) as any as S.Schema<CreateSecurityResourceResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12182,8 +12264,8 @@ export const createSecurityRole: API.OperationMethod<
   CreateSecurityRoleError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6096, __c381, 0) as any as S.Schema<CreateSecurityRoleRequest>,
-  output: __S(6064, __c379, 0) as any as S.Schema<CreateSecurityRoleResponse>,
+  input: __S(6128, __c383, 0) as any as S.Schema<CreateSecurityRoleRequest>,
+  output: __S(6096, __c381, 0) as any as S.Schema<CreateSecurityRoleResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12203,8 +12285,8 @@ export const createSecurityRolePermissions: API.OperationMethod<
   CreateSecurityRolePermissionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c382, 0) as any as S.Schema<CreateSecurityRolePermissionsRequest>,
-  output: __S(6114, __c382, 2) as any as S.Schema<CreateSecurityRolePermissionsResponse>,
+  input: __S(6144, __c384, 0) as any as S.Schema<CreateSecurityRolePermissionsRequest>,
+  output: __S(6146, __c384, 2) as any as S.Schema<CreateSecurityRolePermissionsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12220,8 +12302,8 @@ export const createSecurityUser: API.OperationMethod<
   CreateSecurityUserError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6128, __c383, 0) as any as S.Schema<CreateSecurityUserRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateSecurityUserResponse>,
+  input: __S(6160, __c385, 0) as any as S.Schema<CreateSecurityUserRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateSecurityUserResponse>,
   errors: [BadRequest],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12238,8 +12320,8 @@ export const createSemanticLayer: API.OperationMethod<
   CreateSemanticLayerError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c384, 0) as any as S.Schema<CreateSemanticLayerRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateSemanticLayerResponse>,
+  input: __S(6176, __c386, 0) as any as S.Schema<CreateSemanticLayerRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateSemanticLayerResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12256,8 +12338,8 @@ export const createSemanticLayerSchemaConfiguration: API.OperationMethod<
   CreateSemanticLayerSchemaConfigurationError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6160, __c385, 0) as any as S.Schema<CreateSemanticLayerSchemaConfigurationRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateSemanticLayerSchemaConfigurationResponse>,
+  input: __S(6192, __c387, 0) as any as S.Schema<CreateSemanticLayerSchemaConfigurationRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateSemanticLayerSchemaConfigurationResponse>,
   errors: [BadRequest],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12274,8 +12356,8 @@ export const createSemanticLayerSchemaRuntime: API.OperationMethod<
   CreateSemanticLayerSchemaRuntimeError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c386, 0) as any as S.Schema<CreateSemanticLayerSchemaRuntimeRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateSemanticLayerSchemaRuntimeResponse>,
+  input: __S(6208, __c388, 0) as any as S.Schema<CreateSemanticLayerSchemaRuntimeRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateSemanticLayerSchemaRuntimeResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12292,8 +12374,8 @@ export const createSemanticLayerView: API.OperationMethod<
   CreateSemanticLayerViewError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6192, __c387, 0) as any as S.Schema<CreateSemanticLayerViewRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateSemanticLayerViewResponse>,
+  input: __S(6224, __c389, 0) as any as S.Schema<CreateSemanticLayerViewRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateSemanticLayerViewResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12310,8 +12392,8 @@ export const createSemanticView: API.OperationMethod<
   CreateSemanticViewError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6210, __c388, 2) as any as S.Schema<CreateSemanticViewRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<CreateSemanticViewResponse>,
+  input: __S(6242, __c390, 2) as any as S.Schema<CreateSemanticViewRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<CreateSemanticViewResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12328,8 +12410,8 @@ export const createSqllabEstimate: API.OperationMethod<
   CreateSqllabEstimateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c392, 0) as any as S.Schema<CreateSqllabEstimateRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<CreateSqllabEstimateResponse>,
+  input: __S(6304, __c394, 0) as any as S.Schema<CreateSqllabEstimateRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<CreateSqllabEstimateResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12346,8 +12428,8 @@ export const createSqllabFormatSql: API.OperationMethod<
   CreateSqllabFormatSqlError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6288, __c393, 0) as any as S.Schema<CreateSqllabFormatSqlRequest>,
-  output: __S(6304, __c394, 0) as any as S.Schema<CreateSqllabFormatSqlResponse>,
+  input: __S(6320, __c395, 0) as any as S.Schema<CreateSqllabFormatSqlRequest>,
+  output: __S(6336, __c396, 0) as any as S.Schema<CreateSqllabFormatSqlResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12364,8 +12446,8 @@ export const createSqllabPermalink: API.OperationMethod<
   CreateSqllabPermalinkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6320, __c395, 0) as any as S.Schema<CreateSqllabPermalinkRequest>,
-  output: __S(3473, __c217, 1) as any as S.Schema<CreateSqllabPermalinkResponse>,
+  input: __S(6352, __c397, 0) as any as S.Schema<CreateSqllabPermalinkRequest>,
+  output: __S(3521, __c220, 1) as any as S.Schema<CreateSqllabPermalinkResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12382,8 +12464,8 @@ export const createTag: API.OperationMethod<
   CreateTagError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c396, 0) as any as S.Schema<CreateTagRequest>,
-  output: __S(6352, __c397, 0) as any as S.Schema<CreateTagResponse>,
+  input: __S(6368, __c398, 0) as any as S.Schema<CreateTagRequest>,
+  output: __S(6384, __c399, 0) as any as S.Schema<CreateTagResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12400,8 +12482,8 @@ export const createTagFavorite: API.OperationMethod<
   CreateTagFavoriteError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c398, 0) as any as S.Schema<CreateTagFavoriteRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<CreateTagFavoriteResponse>,
+  input: __S(6400, __c400, 0) as any as S.Schema<CreateTagFavoriteRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<CreateTagFavoriteResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12418,8 +12500,8 @@ export const createTheme: API.OperationMethod<
   CreateThemeError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6384, __c399, 0) as any as S.Schema<CreateThemeRequest>,
-  output: __S(6401, __c400, 1) as any as S.Schema<CreateThemeResponse>,
+  input: __S(6416, __c401, 0) as any as S.Schema<CreateThemeRequest>,
+  output: __S(6433, __c402, 1) as any as S.Schema<CreateThemeResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12436,8 +12518,8 @@ export const createWidget: API.OperationMethod<
   CreateWidgetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6416, __c401, 0) as any as S.Schema<CreateWidgetRequest>,
-  output: __S(6480, __c405, 0) as any as S.Schema<CreateWidgetResponse>,
+  input: __S(6448, __c403, 0) as any as S.Schema<CreateWidgetRequest>,
+  output: __S(6512, __c407, 0) as any as S.Schema<CreateWidgetResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12454,8 +12536,8 @@ export const createWidgetTypeControlSchema: API.OperationMethod<
   CreateWidgetTypeControlSchemaError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c406, 0) as any as S.Schema<CreateWidgetTypeControlSchemaRequest>,
-  output: __S(6497, __c406, 1) as any as S.Schema<CreateWidgetTypeControlSchemaResponse>,
+  input: __S(6528, __c408, 0) as any as S.Schema<CreateWidgetTypeControlSchemaRequest>,
+  output: __S(6529, __c408, 1) as any as S.Schema<CreateWidgetTypeControlSchemaResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12472,7 +12554,7 @@ export const deleteAnnotationLayer: API.OperationMethod<
   DeleteAnnotationLayerError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6512, __c407, 0) as any as S.Schema<DeleteAnnotationLayerRequest>,
+  input: __S(6544, __c409, 0) as any as S.Schema<DeleteAnnotationLayerRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteAnnotationLayerResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12493,7 +12575,7 @@ export const deleteAnnotationLayerAnnotation: API.OperationMethod<
   DeleteAnnotationLayerAnnotationError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c408, 0) as any as S.Schema<DeleteAnnotationLayerAnnotationRequest>,
+  input: __S(6560, __c410, 0) as any as S.Schema<DeleteAnnotationLayerAnnotationRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteAnnotationLayerAnnotationResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12515,8 +12597,8 @@ export const deleteAnnotationLayerAnnotationByAnnotationId: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6576,
-    __c411,
+    6608,
+    __c413,
     0,
   ) as any as S.Schema<DeleteAnnotationLayerAnnotationByAnnotationIdRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteAnnotationLayerAnnotationByAnnotationIdResponse>,
@@ -12536,7 +12618,7 @@ export const deleteAnnotationLayerByPk: API.OperationMethod<
   DeleteAnnotationLayerByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c412, 0) as any as S.Schema<DeleteAnnotationLayerByPkRequest>,
+  input: __S(6624, __c414, 0) as any as S.Schema<DeleteAnnotationLayerByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteAnnotationLayerByPkResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12554,8 +12636,8 @@ export const deleteCanvas: API.OperationMethod<
   DeleteCanvasError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6608, __c413, 0) as any as S.Schema<DeleteCanvasRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<DeleteCanvasResponse>,
+  input: __S(6640, __c415, 0) as any as S.Schema<DeleteCanvasRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<DeleteCanvasResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12576,8 +12658,8 @@ export const deleteCanvasByPk: API.OperationMethod<
   DeleteCanvasByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c414, 0) as any as S.Schema<DeleteCanvasByPkRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<DeleteCanvasByPkResponse>,
+  input: __S(6656, __c416, 0) as any as S.Schema<DeleteCanvasByPkRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<DeleteCanvasByPkResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12594,8 +12676,8 @@ export const deleteCanvasDraft: API.OperationMethod<
   DeleteCanvasDraftError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6640, __c415, 0) as any as S.Schema<DeleteCanvasDraftRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<DeleteCanvasDraftResponse>,
+  input: __S(6672, __c417, 0) as any as S.Schema<DeleteCanvasDraftRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<DeleteCanvasDraftResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12612,7 +12694,7 @@ export const deleteChart: API.OperationMethod<
   DeleteChartError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c416, 0) as any as S.Schema<DeleteChartRequest>,
+  input: __S(6688, __c418, 0) as any as S.Schema<DeleteChartRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteChartResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12634,7 +12716,7 @@ export const deleteChartByPk: API.OperationMethod<
   DeleteChartByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6672, __c417, 0) as any as S.Schema<DeleteChartByPkRequest>,
+  input: __S(6704, __c419, 0) as any as S.Schema<DeleteChartByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteChartByPkResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12652,8 +12734,8 @@ export const deleteChartFavorites: API.OperationMethod<
   DeleteChartFavoritesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c418, 0) as any as S.Schema<DeleteChartFavoritesRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<DeleteChartFavoritesResponse>,
+  input: __S(6720, __c420, 0) as any as S.Schema<DeleteChartFavoritesRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<DeleteChartFavoritesResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12670,7 +12752,7 @@ export const deleteCssTemplate: API.OperationMethod<
   DeleteCssTemplateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6704, __c419, 0) as any as S.Schema<DeleteCssTemplateRequest>,
+  input: __S(6736, __c421, 0) as any as S.Schema<DeleteCssTemplateRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteCssTemplateResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12688,7 +12770,7 @@ export const deleteCssTemplateByPk: API.OperationMethod<
   DeleteCssTemplateByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c420, 0) as any as S.Schema<DeleteCssTemplateByPkRequest>,
+  input: __S(6752, __c422, 0) as any as S.Schema<DeleteCssTemplateByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteCssTemplateByPkResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12710,7 +12792,7 @@ export const deleteDashboard: API.OperationMethod<
   DeleteDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c422, 0) as any as S.Schema<DeleteDashboardRequest>,
+  input: __S(6784, __c424, 0) as any as S.Schema<DeleteDashboardRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDashboardResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12732,7 +12814,7 @@ export const deleteDashboardByPk: API.OperationMethod<
   DeleteDashboardByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6768, __c423, 0) as any as S.Schema<DeleteDashboardByPkRequest>,
+  input: __S(6800, __c425, 0) as any as S.Schema<DeleteDashboardByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDashboardByPkResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12750,7 +12832,7 @@ export const deleteDashboardEmbedded: API.OperationMethod<
   DeleteDashboardEmbeddedError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c424, 0) as any as S.Schema<DeleteDashboardEmbeddedRequest>,
+  input: __S(6816, __c426, 0) as any as S.Schema<DeleteDashboardEmbeddedRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDashboardEmbeddedResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12768,8 +12850,8 @@ export const deleteDashboardFavorites: API.OperationMethod<
   DeleteDashboardFavoritesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6800, __c425, 0) as any as S.Schema<DeleteDashboardFavoritesRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<DeleteDashboardFavoritesResponse>,
+  input: __S(6832, __c427, 0) as any as S.Schema<DeleteDashboardFavoritesRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<DeleteDashboardFavoritesResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12790,7 +12872,7 @@ export const deleteDashboardFilterState: API.OperationMethod<
   DeleteDashboardFilterStateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c426, 0) as any as S.Schema<DeleteDashboardFilterStateRequest>,
+  input: __S(6848, __c428, 0) as any as S.Schema<DeleteDashboardFilterStateRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDashboardFilterStateResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12812,7 +12894,7 @@ export const deleteDatabase: API.OperationMethod<
   DeleteDatabaseError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6832, __c427, 0) as any as S.Schema<DeleteDatabaseRequest>,
+  input: __S(6864, __c429, 0) as any as S.Schema<DeleteDatabaseRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDatabaseResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12835,8 +12917,8 @@ export const deleteDatabaseOauth2Token: API.OperationMethod<
   DeleteDatabaseOauth2TokenError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c428, 0) as any as S.Schema<DeleteDatabaseOauth2TokenRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<DeleteDatabaseOauth2TokenResponse>,
+  input: __S(6880, __c430, 0) as any as S.Schema<DeleteDatabaseOauth2TokenRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<DeleteDatabaseOauth2TokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12858,7 +12940,7 @@ export const deleteDataset: API.OperationMethod<
   DeleteDatasetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6864, __c429, 0) as any as S.Schema<DeleteDatasetRequest>,
+  input: __S(6896, __c431, 0) as any as S.Schema<DeleteDatasetRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDatasetResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12880,7 +12962,7 @@ export const deleteDatasetByPk: API.OperationMethod<
   DeleteDatasetByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c430, 0) as any as S.Schema<DeleteDatasetByPkRequest>,
+  input: __S(6912, __c432, 0) as any as S.Schema<DeleteDatasetByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDatasetByPkResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12902,7 +12984,7 @@ export const deleteDatasetColumn: API.OperationMethod<
   DeleteDatasetColumnError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6896, __c431, 0) as any as S.Schema<DeleteDatasetColumnRequest>,
+  input: __S(6928, __c433, 0) as any as S.Schema<DeleteDatasetColumnRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDatasetColumnResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12924,7 +13006,7 @@ export const deleteDatasetMetric: API.OperationMethod<
   DeleteDatasetMetricError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6928, __c433, 0) as any as S.Schema<DeleteDatasetMetricRequest>,
+  input: __S(6960, __c435, 0) as any as S.Schema<DeleteDatasetMetricRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteDatasetMetricResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12946,7 +13028,7 @@ export const deleteExploreFormData: API.OperationMethod<
   DeleteExploreFormDataError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c434, 0) as any as S.Schema<DeleteExploreFormDataRequest>,
+  input: __S(6976, __c436, 0) as any as S.Schema<DeleteExploreFormDataRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteExploreFormDataResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12964,7 +13046,7 @@ export const deleteReport: API.OperationMethod<
   DeleteReportError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6960, __c435, 0) as any as S.Schema<DeleteReportRequest>,
+  input: __S(6992, __c437, 0) as any as S.Schema<DeleteReportRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteReportResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -12986,7 +13068,7 @@ export const deleteReportByPk: API.OperationMethod<
   DeleteReportByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c436, 0) as any as S.Schema<DeleteReportByPkRequest>,
+  input: __S(7008, __c438, 0) as any as S.Schema<DeleteReportByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteReportByPkResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13008,7 +13090,7 @@ export const deleteRowlevelsecurity: API.OperationMethod<
   DeleteRowlevelsecurityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6992, __c437, 0) as any as S.Schema<DeleteRowlevelsecurityRequest>,
+  input: __S(7024, __c439, 0) as any as S.Schema<DeleteRowlevelsecurityRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteRowlevelsecurityResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13030,7 +13112,7 @@ export const deleteRowlevelsecurityByPk: API.OperationMethod<
   DeleteRowlevelsecurityByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c438, 0) as any as S.Schema<DeleteRowlevelsecurityByPkRequest>,
+  input: __S(7040, __c440, 0) as any as S.Schema<DeleteRowlevelsecurityByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteRowlevelsecurityByPkResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13048,7 +13130,7 @@ export const deleteSavedQuery: API.OperationMethod<
   DeleteSavedQueryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7024, __c439, 0) as any as S.Schema<DeleteSavedQueryRequest>,
+  input: __S(7056, __c441, 0) as any as S.Schema<DeleteSavedQueryRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSavedQueryResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13066,7 +13148,7 @@ export const deleteSavedQueryByPk: API.OperationMethod<
   DeleteSavedQueryByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c440, 0) as any as S.Schema<DeleteSavedQueryByPkRequest>,
+  input: __S(7072, __c442, 0) as any as S.Schema<DeleteSavedQueryByPkRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSavedQueryByPkResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13083,7 +13165,7 @@ export const deleteSecurityGroup: API.OperationMethod<
   DeleteSecurityGroupError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7056, __c441, 0) as any as S.Schema<DeleteSecurityGroupRequest>,
+  input: __S(7088, __c443, 0) as any as S.Schema<DeleteSecurityGroupRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSecurityGroupResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13103,7 +13185,7 @@ export const deleteSecurityPermissionsResource: API.OperationMethod<
   DeleteSecurityPermissionsResourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c442, 0) as any as S.Schema<DeleteSecurityPermissionsResourceRequest>,
+  input: __S(7104, __c444, 0) as any as S.Schema<DeleteSecurityPermissionsResourceRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSecurityPermissionsResourceResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13120,7 +13202,7 @@ export const deleteSecurityResource: API.OperationMethod<
   DeleteSecurityResourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c444, 0) as any as S.Schema<DeleteSecurityResourceRequest>,
+  input: __S(7136, __c446, 0) as any as S.Schema<DeleteSecurityResourceRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSecurityResourceResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13137,7 +13219,7 @@ export const deleteSecurityRole: API.OperationMethod<
   DeleteSecurityRoleError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7120, __c445, 0) as any as S.Schema<DeleteSecurityRoleRequest>,
+  input: __S(7152, __c447, 0) as any as S.Schema<DeleteSecurityRoleRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSecurityRoleResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13154,7 +13236,7 @@ export const deleteSecurityUser: API.OperationMethod<
   DeleteSecurityUserError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c446, 0) as any as S.Schema<DeleteSecurityUserRequest>,
+  input: __S(7168, __c448, 0) as any as S.Schema<DeleteSecurityUserRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSecurityUserResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13174,7 +13256,7 @@ export const deleteSecurityUserRegistration: API.OperationMethod<
   DeleteSecurityUserRegistrationError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7152, __c447, 0) as any as S.Schema<DeleteSecurityUserRegistrationRequest>,
+  input: __S(7184, __c449, 0) as any as S.Schema<DeleteSecurityUserRegistrationRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSecurityUserRegistrationResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13191,8 +13273,8 @@ export const deleteSecurityUserSessions: API.OperationMethod<
   DeleteSecurityUserSessionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c448, 0) as any as S.Schema<DeleteSecurityUserSessionsRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<DeleteSecurityUserSessionsResponse>,
+  input: __S(7200, __c450, 0) as any as S.Schema<DeleteSecurityUserSessionsRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<DeleteSecurityUserSessionsResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13213,8 +13295,8 @@ export const deleteSemanticLayer: API.OperationMethod<
   DeleteSemanticLayerError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7184, __c449, 0) as any as S.Schema<DeleteSemanticLayerRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<DeleteSemanticLayerResponse>,
+  input: __S(7216, __c451, 0) as any as S.Schema<DeleteSemanticLayerRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<DeleteSemanticLayerResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13236,7 +13318,7 @@ export const deleteSemanticView: API.OperationMethod<
   DeleteSemanticViewError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c450, 0) as any as S.Schema<DeleteSemanticViewRequest>,
+  input: __S(7232, __c452, 0) as any as S.Schema<DeleteSemanticViewRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteSemanticViewResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13259,8 +13341,8 @@ export const deleteSemanticViewByPk: API.OperationMethod<
   DeleteSemanticViewByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7216, __c451, 0) as any as S.Schema<DeleteSemanticViewByPkRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<DeleteSemanticViewByPkResponse>,
+  input: __S(7248, __c453, 0) as any as S.Schema<DeleteSemanticViewByPkRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<DeleteSemanticViewByPkResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13277,7 +13359,7 @@ export const deleteTag: API.OperationMethod<
   DeleteTagError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c452, 0) as any as S.Schema<DeleteTagRequest>,
+  input: __S(7264, __c454, 0) as any as S.Schema<DeleteTagRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteTagResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13295,7 +13377,7 @@ export const deleteTag2: API.OperationMethod<
   DeleteTag2Error,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7248, __c453, 0) as any as S.Schema<DeleteTagRequest2>,
+  input: __S(7280, __c455, 0) as any as S.Schema<DeleteTagRequest2>,
   output: __S(0, __c0, 0) as any as S.Schema<DeleteTagResponse2>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -13332,7 +13414,7 @@ export const deleteTagFavorites: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<DeleteTagFavoritesRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<DeleteTagFavoritesResponse>,
+  output: __S(1936, __c121, 0) as any as S.Schema<DeleteTagFavoritesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13390,7 +13472,7 @@ export const deleteThemeUnsetSystemDark: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<DeleteThemeUnsetSystemDarkRequest>,
-  output: __S(6304, __c394, 0) as any as S.Schema<DeleteThemeUnsetSystemDarkResponse>,
+  output: __S(6336, __c396, 0) as any as S.Schema<DeleteThemeUnsetSystemDarkResponse>,
   errors: [Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13408,7 +13490,7 @@ export const deleteThemeUnsetSystemDefault: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<DeleteThemeUnsetSystemDefaultRequest>,
-  output: __S(6304, __c394, 0) as any as S.Schema<DeleteThemeUnsetSystemDefaultResponse>,
+  output: __S(6336, __c396, 0) as any as S.Schema<DeleteThemeUnsetSystemDefaultResponse>,
   errors: [Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13426,7 +13508,7 @@ export const deleteWidget: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<DeleteWidgetRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<DeleteWidgetResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<DeleteWidgetResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13503,7 +13585,7 @@ export const exportDashboardXlsx: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ExportDashboardXlsxRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<ExportDashboardXlsxResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<ExportDashboardXlsxResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13521,7 +13603,7 @@ export const exportSqllabStreaming: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<ExportSqllabStreamingRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<ExportSqllabStreamingResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<ExportSqllabStreamingResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13623,7 +13705,7 @@ export const getAssetExport: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(464, __c29, 0) as any as S.Schema<GetAssetExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetAssetExportResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetAssetExportResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13721,7 +13803,7 @@ export const getCanvasDefinitionChanges: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<GetCanvasDefinitionChangesRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetCanvasDefinitionChangesResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetCanvasDefinitionChangesResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13739,7 +13821,7 @@ export const getCanvasDraft: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c36, 0) as any as S.Schema<GetCanvasDraftRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetCanvasDraftResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetCanvasDraftResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13775,7 +13857,7 @@ export const getCanvasSchema: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<GetCanvasSchemaRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetCanvasSchemaResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetCanvasSchemaResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13852,7 +13934,7 @@ export const getChartExport: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c46, 0) as any as S.Schema<GetChartExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetChartExportResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetChartExportResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13888,7 +13970,7 @@ export const getChartScreenshot: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(784, __c49, 0) as any as S.Schema<GetChartScreenshotRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetChartScreenshotResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetChartScreenshotResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13906,7 +13988,7 @@ export const getChartThumbnail: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c50, 0) as any as S.Schema<GetChartThumbnailRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetChartThumbnailResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetChartThumbnailResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -13982,7 +14064,7 @@ export const getCssTemplateExport: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(880, __c55, 0) as any as S.Schema<GetCssTemplateExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetCssTemplateExportResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetCssTemplateExportResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14036,7 +14118,7 @@ export const getDashboardEmbedded: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c58, 0) as any as S.Schema<GetDashboardEmbeddedRequest>,
-  output: __S(2898, __c181, 2) as any as S.Schema<GetDashboardEmbeddedResponse>,
+  output: __S(2914, __c182, 2) as any as S.Schema<GetDashboardEmbeddedResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14059,7 +14141,7 @@ export const getDashboardExport: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(944, __c59, 0) as any as S.Schema<GetDashboardExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDashboardExportResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDashboardExportResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14081,7 +14163,7 @@ export const getDashboardExportAsExample: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(976, __c61, 0) as any as S.Schema<GetDashboardExportAsExampleRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDashboardExportAsExampleResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDashboardExportAsExampleResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14099,7 +14181,7 @@ export const getDashboardExportXlsxDownload: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c62, 0) as any as S.Schema<GetDashboardExportXlsxDownloadRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDashboardExportXlsxDownloadResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDashboardExportXlsxDownloadResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14117,7 +14199,7 @@ export const getDashboardExportXlsxStatus: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1008, __c63, 0) as any as S.Schema<GetDashboardExportXlsxStatusRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDashboardExportXlsxStatusResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDashboardExportXlsxStatusResponse>,
   errors: [Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14197,7 +14279,7 @@ export const getDashboardScreenshot: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c68, 0) as any as S.Schema<GetDashboardScreenshotRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDashboardScreenshotResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDashboardScreenshotResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14215,7 +14297,7 @@ export const getDashboardThumbnail: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1104, __c69, 0) as any as S.Schema<GetDashboardThumbnailRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDashboardThumbnailResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDashboardThumbnailResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14305,7 +14387,7 @@ export const getDatabaseExport: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1216, __c76, 0) as any as S.Schema<GetDatabaseExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDatabaseExportResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDatabaseExportResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14323,7 +14405,7 @@ export const getDatabaseOauth2: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1232, __c77, 0) as any as S.Schema<GetDatabaseOauth2Request>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDatabaseOauth2Response>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDatabaseOauth2Response>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14381,7 +14463,7 @@ export const getDatabaseSelectStar: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c82, 0) as any as S.Schema<GetDatabaseSelectStarRequest>,
-  output: __S(6304, __c394, 0) as any as S.Schema<SelectStarResponseSchema>,
+  output: __S(6336, __c396, 0) as any as S.Schema<SelectStarResponseSchema>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14403,7 +14485,7 @@ export const getDatabaseSelectStar2: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1328, __c83, 0) as any as S.Schema<GetDatabaseSelectStarRequest2>,
-  output: __S(6304, __c394, 0) as any as S.Schema<SelectStarResponseSchema>,
+  output: __S(6336, __c396, 0) as any as S.Schema<SelectStarResponseSchema>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14559,7 +14641,7 @@ export const getDatasetDrillInfo: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c94, 0) as any as S.Schema<GetDatasetDrillInfoRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<GetDatasetDrillInfoResponse>,
+  output: __S(1936, __c121, 0) as any as S.Schema<GetDatasetDrillInfoResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14577,7 +14659,7 @@ export const getDatasetExport: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1520, __c95, 0) as any as S.Schema<GetDatasetExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDatasetExportResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDatasetExportResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14648,8 +14730,8 @@ export const getDatasetRelatedObjects: API.OperationMethod<
   GetDatasetRelatedObjectsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<GetDatasetRelatedObjectsRequest>,
-  output: __S(1714, __c107, 2) as any as S.Schema<DatasetRelatedObjectsResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<GetDatasetRelatedObjectsRequest>,
+  output: __S(1730, __c108, 2) as any as S.Schema<DatasetRelatedObjectsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14666,8 +14748,8 @@ export const getDatasetRelatedObjects2: API.OperationMethod<
   GetDatasetRelatedObjects2Error,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<GetDatasetRelatedObjectsRequest2>,
-  output: __S(1714, __c107, 2) as any as S.Schema<DatasetRelatedObjectsResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<GetDatasetRelatedObjectsRequest2>,
+  output: __S(1730, __c108, 2) as any as S.Schema<DatasetRelatedObjectsResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14684,7 +14766,7 @@ export const getDatasetVersion: API.OperationMethod<
   GetDatasetVersionError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<GetDatasetVersionRequest>,
+  input: __S(1760, __c110, 0) as any as S.Schema<GetDatasetVersionRequest>,
   output: __S(833, __c52, 1) as any as S.Schema<GetDatasetVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -14702,8 +14784,8 @@ export const getDatasource: API.OperationMethod<
   GetDatasourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<GetDatasourceRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetDatasourceResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<GetDatasourceRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetDatasourceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14724,8 +14806,8 @@ export const getDatasourceByDatasourceId: API.OperationMethod<
   GetDatasourceByDatasourceIdError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<GetDatasourceByDatasourceIdRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<GetDatasourceByDatasourceIdResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<GetDatasourceByDatasourceIdRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<GetDatasourceByDatasourceIdResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14742,8 +14824,8 @@ export const getEmbeddedDashboard: API.OperationMethod<
   GetEmbeddedDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<GetEmbeddedDashboardRequest>,
-  output: __S(2898, __c181, 2) as any as S.Schema<GetEmbeddedDashboardResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<GetEmbeddedDashboardRequest>,
+  output: __S(2914, __c182, 2) as any as S.Schema<GetEmbeddedDashboardResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14760,8 +14842,8 @@ export const getExplore: API.OperationMethod<
   GetExploreError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<GetExploreRequest>,
-  output: __S(1814, __c113, 6) as any as S.Schema<ExploreContextSchema>,
+  input: __S(1824, __c114, 0) as any as S.Schema<GetExploreRequest>,
+  output: __S(1830, __c114, 6) as any as S.Schema<ExploreContextSchema>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14782,8 +14864,8 @@ export const getExploreFormData: API.OperationMethod<
   GetExploreFormDataError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<GetExploreFormDataRequest>,
-  output: __S(1841, __c115, 1) as any as S.Schema<GetExploreFormDataResponse>,
+  input: __S(1856, __c116, 0) as any as S.Schema<GetExploreFormDataRequest>,
+  output: __S(1857, __c116, 1) as any as S.Schema<GetExploreFormDataResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14805,7 +14887,7 @@ export const getExplorePermalink: API.OperationMethod<
   GetExplorePermalinkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<GetExplorePermalinkRequest>,
+  input: __S(1872, __c117, 0) as any as S.Schema<GetExplorePermalinkRequest>,
   output: __S(1056, __c66, 0) as any as S.Schema<GetExplorePermalinkResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -14823,8 +14905,8 @@ export const getLog: API.OperationMethod<
   GetLogError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<GetLogRequest>,
-  output: __S(1874, __c117, 2) as any as S.Schema<GetLogResponse>,
+  input: __S(1888, __c118, 0) as any as S.Schema<GetLogRequest>,
+  output: __S(1890, __c118, 2) as any as S.Schema<GetLogResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14841,8 +14923,8 @@ export const getLogByPk: API.OperationMethod<
   GetLogByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<GetLogByPkRequest>,
-  output: __S(1937, __c121, 1) as any as S.Schema<GetLogByPkResponse>,
+  input: __S(1952, __c122, 0) as any as S.Schema<GetLogByPkRequest>,
+  output: __S(1953, __c122, 1) as any as S.Schema<GetLogByPkResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14859,8 +14941,8 @@ export const getMe: API.OperationMethod<
   GetMeError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<GetMeRequest>,
-  output: __S(1969, __c123, 1) as any as S.Schema<GetMeResponse>,
+  input: __S(1968, __c123, 0) as any as S.Schema<GetMeRequest>,
+  output: __S(1985, __c124, 1) as any as S.Schema<GetMeResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14877,8 +14959,8 @@ export const getMeRoles: API.OperationMethod<
   GetMeRolesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<GetMeRolesRequest>,
-  output: __S(1969, __c123, 1) as any as S.Schema<GetMeRolesResponse>,
+  input: __S(2000, __c125, 0) as any as S.Schema<GetMeRolesRequest>,
+  output: __S(1985, __c124, 1) as any as S.Schema<GetMeRolesResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14895,8 +14977,8 @@ export const getQuery: API.OperationMethod<
   GetQueryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetQueryRequest>,
-  output: __S(2004, __c125, 4) as any as S.Schema<GetQueryResponse>,
+  input: __S(2016, __c126, 0) as any as S.Schema<GetQueryRequest>,
+  output: __S(2020, __c126, 4) as any as S.Schema<GetQueryResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14913,8 +14995,8 @@ export const getQueryByPk: API.OperationMethod<
   GetQueryByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<GetQueryByPkRequest>,
-  output: __S(2017, __c126, 1) as any as S.Schema<GetQueryByPkResponse>,
+  input: __S(2032, __c127, 0) as any as S.Schema<GetQueryByPkRequest>,
+  output: __S(2033, __c127, 1) as any as S.Schema<GetQueryByPkResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14931,7 +15013,7 @@ export const getQueryDistinct: API.OperationMethod<
   GetQueryDistinctError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<GetQueryDistinctRequest>,
+  input: __S(2064, __c129, 0) as any as S.Schema<GetQueryDistinctRequest>,
   output: __S(1490, __c93, 2) as any as S.Schema<DistincResponseSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -14949,7 +15031,7 @@ export const getQueryRelated: API.OperationMethod<
   GetQueryRelatedError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<GetQueryRelatedRequest>,
+  input: __S(2080, __c130, 0) as any as S.Schema<GetQueryRelatedRequest>,
   output: __S(450, __c28, 2) as any as S.Schema<RelatedResponseSchema>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -14967,8 +15049,8 @@ export const getReport: API.OperationMethod<
   GetReportError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<GetReportRequest>,
-  output: __S(2085, __c130, 5) as any as S.Schema<GetReportResponse>,
+  input: __S(2096, __c131, 0) as any as S.Schema<GetReportRequest>,
+  output: __S(2101, __c131, 5) as any as S.Schema<GetReportResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -14989,8 +15071,8 @@ export const getReportByPk: API.OperationMethod<
   GetReportByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<GetReportByPkRequest>,
-  output: __S(2102, __c131, 6) as any as S.Schema<GetReportByPkResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<GetReportByPkRequest>,
+  output: __S(2118, __c132, 6) as any as S.Schema<GetReportByPkResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15007,8 +15089,8 @@ export const getReportConfiguration: API.OperationMethod<
   GetReportConfigurationError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<GetReportConfigurationRequest>,
-  output: __S(2129, __c133, 1) as any as S.Schema<GetReportConfigurationResponse>,
+  input: __S(2144, __c134, 0) as any as S.Schema<GetReportConfigurationRequest>,
+  output: __S(2145, __c134, 1) as any as S.Schema<GetReportConfigurationResponse>,
   errors: [Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15025,8 +15107,8 @@ export const getReportLog: API.OperationMethod<
   GetReportLogError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<GetReportLogRequest>,
-  output: __S(2193, __c137, 1) as any as S.Schema<GetReportLogResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<GetReportLogRequest>,
+  output: __S(2209, __c138, 1) as any as S.Schema<GetReportLogResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15043,7 +15125,7 @@ export const getReportRelated: API.OperationMethod<
   GetReportRelatedError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<GetReportRelatedRequest>,
+  input: __S(2240, __c140, 0) as any as S.Schema<GetReportRelatedRequest>,
   output: __S(450, __c28, 2) as any as S.Schema<RelatedResponseSchema>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -15061,8 +15143,8 @@ export const getRowlevelsecurity: API.OperationMethod<
   GetRowlevelsecurityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<GetRowlevelsecurityRequest>,
-  output: __S(2243, __c140, 3) as any as S.Schema<GetRowlevelsecurityResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<GetRowlevelsecurityRequest>,
+  output: __S(2259, __c141, 3) as any as S.Schema<GetRowlevelsecurityResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15083,8 +15165,8 @@ export const getRowlevelsecurityByPk: API.OperationMethod<
   GetRowlevelsecurityByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<GetRowlevelsecurityByPkRequest>,
-  output: __S(2258, __c141, 2) as any as S.Schema<GetRowlevelsecurityByPkResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<GetRowlevelsecurityByPkRequest>,
+  output: __S(2274, __c142, 2) as any as S.Schema<GetRowlevelsecurityByPkResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15105,7 +15187,7 @@ export const getRowlevelsecurityRelated: API.OperationMethod<
   GetRowlevelsecurityRelatedError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<GetRowlevelsecurityRelatedRequest>,
+  input: __S(2288, __c143, 0) as any as S.Schema<GetRowlevelsecurityRelatedRequest>,
   output: __S(450, __c28, 2) as any as S.Schema<RelatedResponseSchema>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -15123,8 +15205,8 @@ export const getSavedQuery: API.OperationMethod<
   GetSavedQueryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<GetSavedQueryRequest>,
-  output: __S(2291, __c143, 3) as any as S.Schema<GetSavedQueryResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<GetSavedQueryRequest>,
+  output: __S(2307, __c144, 3) as any as S.Schema<GetSavedQueryResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15145,8 +15227,8 @@ export const getSavedQueryByPk: API.OperationMethod<
   GetSavedQueryByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<GetSavedQueryByPkRequest>,
-  output: __S(2322, __c145, 2) as any as S.Schema<GetSavedQueryByPkResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<GetSavedQueryByPkRequest>,
+  output: __S(2338, __c146, 2) as any as S.Schema<GetSavedQueryByPkResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15163,7 +15245,7 @@ export const getSavedQueryDistinct: API.OperationMethod<
   GetSavedQueryDistinctError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<GetSavedQueryDistinctRequest>,
+  input: __S(2352, __c147, 0) as any as S.Schema<GetSavedQueryDistinctRequest>,
   output: __S(1490, __c93, 2) as any as S.Schema<DistincResponseSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -15181,8 +15263,8 @@ export const getSavedQueryExport: API.OperationMethod<
   GetSavedQueryExportError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<GetSavedQueryExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSavedQueryExportResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<GetSavedQueryExportRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetSavedQueryExportResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15199,7 +15281,7 @@ export const getSavedQueryRelated: API.OperationMethod<
   GetSavedQueryRelatedError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<GetSavedQueryRelatedRequest>,
+  input: __S(2384, __c149, 0) as any as S.Schema<GetSavedQueryRelatedRequest>,
   output: __S(450, __c28, 2) as any as S.Schema<RelatedResponseSchema>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -15217,8 +15299,8 @@ export const getSecurityCsrfToken: API.OperationMethod<
   GetSecurityCsrfTokenError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<GetSecurityCsrfTokenRequest>,
-  output: __S(6304, __c394, 0) as any as S.Schema<GetSecurityCsrfTokenResponse>,
+  input: __S(2416, __c151, 0) as any as S.Schema<GetSecurityCsrfTokenRequest>,
+  output: __S(6336, __c396, 0) as any as S.Schema<GetSecurityCsrfTokenResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15239,8 +15321,8 @@ export const getSecurityGroup: API.OperationMethod<
   GetSecurityGroupError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<GetSecurityGroupRequest>,
-  output: __S(2417, __c151, 1) as any as S.Schema<GetSecurityGroupResponse>,
+  input: __S(2432, __c152, 0) as any as S.Schema<GetSecurityGroupRequest>,
+  output: __S(2433, __c152, 1) as any as S.Schema<GetSecurityGroupResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15257,8 +15339,8 @@ export const getSecurityGroups: API.OperationMethod<
   GetSecurityGroupsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<GetSecurityGroupsRequest>,
-  output: __S(2482, __c155, 2) as any as S.Schema<GetSecurityGroupsResponse>,
+  input: __S(2496, __c156, 0) as any as S.Schema<GetSecurityGroupsRequest>,
+  output: __S(2498, __c156, 2) as any as S.Schema<GetSecurityGroupsResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15275,8 +15357,8 @@ export const getSecurityPermissions: API.OperationMethod<
   GetSecurityPermissionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<GetSecurityPermissionsRequest>,
-  output: __S(2512, __c157, 0) as any as S.Schema<GetSecurityPermissionsResponse>,
+  input: __S(2512, __c157, 0) as any as S.Schema<GetSecurityPermissionsRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<GetSecurityPermissionsResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15297,8 +15379,8 @@ export const getSecurityPermissionsByPk: API.OperationMethod<
   GetSecurityPermissionsByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c158, 0) as any as S.Schema<GetSecurityPermissionsByPkRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<GetSecurityPermissionsByPkResponse>,
+  input: __S(2544, __c159, 0) as any as S.Schema<GetSecurityPermissionsByPkRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<GetSecurityPermissionsByPkResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15319,8 +15401,8 @@ export const getSecurityPermissionsResource: API.OperationMethod<
   GetSecurityPermissionsResourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<GetSecurityPermissionsResourceRequest>,
-  output: __S(2561, __c160, 1) as any as S.Schema<GetSecurityPermissionsResourceResponse>,
+  input: __S(2576, __c161, 0) as any as S.Schema<GetSecurityPermissionsResourceRequest>,
+  output: __S(2577, __c161, 1) as any as S.Schema<GetSecurityPermissionsResourceResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15340,8 +15422,8 @@ export const getSecurityPermissionsResources: API.OperationMethod<
   GetSecurityPermissionsResourcesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c162, 0) as any as S.Schema<GetSecurityPermissionsResourcesRequest>,
-  output: __S(2594, __c162, 2) as any as S.Schema<GetSecurityPermissionsResourcesResponse>,
+  input: __S(2608, __c163, 0) as any as S.Schema<GetSecurityPermissionsResourcesRequest>,
+  output: __S(2610, __c163, 2) as any as S.Schema<GetSecurityPermissionsResourcesResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15362,8 +15444,8 @@ export const getSecurityResource: API.OperationMethod<
   GetSecurityResourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<GetSecurityResourceRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<GetSecurityResourceResponse>,
+  input: __S(2624, __c164, 0) as any as S.Schema<GetSecurityResourceRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<GetSecurityResourceResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15380,8 +15462,8 @@ export const getSecurityResources: API.OperationMethod<
   GetSecurityResourcesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c164, 0) as any as S.Schema<GetSecurityResourcesRequest>,
-  output: __S(2512, __c157, 0) as any as S.Schema<GetSecurityResourcesResponse>,
+  input: __S(2640, __c165, 0) as any as S.Schema<GetSecurityResourcesRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<GetSecurityResourcesResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15402,8 +15484,8 @@ export const getSecurityRole: API.OperationMethod<
   GetSecurityRoleError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<GetSecurityRoleRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<GetSecurityRoleResponse>,
+  input: __S(2656, __c166, 0) as any as S.Schema<GetSecurityRoleRequest>,
+  output: __S(2560, __c160, 0) as any as S.Schema<GetSecurityRoleResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15420,8 +15502,8 @@ export const getSecurityRoles: API.OperationMethod<
   GetSecurityRolesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<GetSecurityRolesRequest>,
-  output: __S(2512, __c157, 0) as any as S.Schema<GetSecurityRolesResponse>,
+  input: __S(2704, __c169, 0) as any as S.Schema<GetSecurityRolesRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<GetSecurityRolesResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15438,8 +15520,8 @@ export const getSecuritySubject: API.OperationMethod<
   GetSecuritySubjectError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<GetSecuritySubjectRequest>,
-  output: __S(2707, __c169, 3) as any as S.Schema<GetSecuritySubjectResponse>,
+  input: __S(2720, __c170, 0) as any as S.Schema<GetSecuritySubjectRequest>,
+  output: __S(2723, __c170, 3) as any as S.Schema<GetSecuritySubjectResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15460,8 +15542,8 @@ export const getSecuritySubjectByPk: API.OperationMethod<
   GetSecuritySubjectByPkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<GetSecuritySubjectByPkRequest>,
-  output: __S(2723, __c170, 3) as any as S.Schema<GetSecuritySubjectByPkResponse>,
+  input: __S(2736, __c171, 0) as any as S.Schema<GetSecuritySubjectByPkRequest>,
+  output: __S(2739, __c171, 3) as any as S.Schema<GetSecuritySubjectByPkResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15482,8 +15564,8 @@ export const getSecurityUser: API.OperationMethod<
   GetSecurityUserError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<GetSecurityUserRequest>,
-  output: __S(2753, __c172, 1) as any as S.Schema<GetSecurityUserResponse>,
+  input: __S(2768, __c173, 0) as any as S.Schema<GetSecurityUserRequest>,
+  output: __S(2769, __c173, 1) as any as S.Schema<GetSecurityUserResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15504,8 +15586,8 @@ export const getSecurityUserRegistration: API.OperationMethod<
   GetSecurityUserRegistrationError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<GetSecurityUserRegistrationRequest>,
-  output: __S(2785, __c174, 1) as any as S.Schema<GetSecurityUserRegistrationResponse>,
+  input: __S(2800, __c175, 0) as any as S.Schema<GetSecurityUserRegistrationRequest>,
+  output: __S(2801, __c175, 1) as any as S.Schema<GetSecurityUserRegistrationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15525,8 +15607,8 @@ export const getSecurityUserRegistrations: API.OperationMethod<
   GetSecurityUserRegistrationsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<GetSecurityUserRegistrationsRequest>,
-  output: __S(2803, __c175, 3) as any as S.Schema<GetSecurityUserRegistrationsResponse>,
+  input: __S(2816, __c176, 0) as any as S.Schema<GetSecurityUserRegistrationsRequest>,
+  output: __S(2819, __c176, 3) as any as S.Schema<GetSecurityUserRegistrationsResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15543,8 +15625,8 @@ export const getSecurityUsers: API.OperationMethod<
   GetSecurityUsersError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c176, 0) as any as S.Schema<GetSecurityUsersRequest>,
-  output: __S(2818, __c176, 2) as any as S.Schema<GetSecurityUsersResponse>,
+  input: __S(2832, __c177, 0) as any as S.Schema<GetSecurityUsersRequest>,
+  output: __S(2834, __c177, 2) as any as S.Schema<GetSecurityUsersResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15561,8 +15643,8 @@ export const getSemanticLayer: API.OperationMethod<
   GetSemanticLayerError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<GetSemanticLayerRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSemanticLayerResponse>,
+  input: __S(2848, __c178, 0) as any as S.Schema<GetSemanticLayerRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetSemanticLayerResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15579,8 +15661,8 @@ export const getSemanticLayerByUuid: API.OperationMethod<
   GetSemanticLayerByUuidError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<GetSemanticLayerByUuidRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSemanticLayerByUuidResponse>,
+  input: __S(2864, __c179, 0) as any as S.Schema<GetSemanticLayerByUuidRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetSemanticLayerByUuidResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15597,32 +15679,14 @@ export const getSemanticLayerConnections: API.OperationMethod<
   GetSemanticLayerConnectionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<GetSemanticLayerConnectionsRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSemanticLayerConnectionsResponse>,
+  input: __S(2880, __c180, 0) as any as S.Schema<GetSemanticLayerConnectionsRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetSemanticLayerConnectionsResponse>,
   errors: [Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSemanticLayerConnections",
-}));
-
-export type GetSemanticLayerTypesError = ApacheSupersetOpError;
-/** List available semantic layer types */
-export const getSemanticLayerTypes: API.OperationMethod<
-  GetSemanticLayerTypesRequest,
-  GetSemanticLayerTypesResponse,
-  GetSemanticLayerTypesError,
-  ApacheSupersetOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c182, 0) as any as S.Schema<GetSemanticLayerTypesRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSemanticLayerTypesResponse>,
-  errors: [],
-  serviceErrors: ApacheSupersetServiceErrors,
-  protocol: ApacheSupersetProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSemanticLayerTypes",
 }));
 
 export type GetSemanticViewError = Forbidden | NotFound | ApacheSupersetOpError;
@@ -15634,7 +15698,7 @@ export const getSemanticView: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2928, __c183, 0) as any as S.Schema<GetSemanticViewRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSemanticViewResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetSemanticViewResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15652,7 +15716,7 @@ export const getSemanticViewInfo: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2944, __c184, 0) as any as S.Schema<GetSemanticViewInfoRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSemanticViewInfoResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetSemanticViewInfoResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15692,7 +15756,7 @@ export const getSemanticViewStructure: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2976, __c186, 0) as any as S.Schema<GetSemanticViewStructureRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSemanticViewStructureResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetSemanticViewStructureResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15710,7 +15774,7 @@ export const getSqllabExport: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2992, __c187, 0) as any as S.Schema<GetSqllabExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetSqllabExportResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetSqllabExportResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15803,8 +15867,8 @@ export const getTheme: API.OperationMethod<
   GetThemeError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c194, 0) as any as S.Schema<GetThemeRequest>,
-  output: __S(3107, __c194, 3) as any as S.Schema<GetThemeResponse>,
+  input: __S(3088, __c193, 0) as any as S.Schema<GetThemeRequest>,
+  output: __S(3091, __c193, 3) as any as S.Schema<GetThemeResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15844,7 +15908,7 @@ export const getThemeExport: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3136, __c196, 0) as any as S.Schema<GetThemeExportRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetThemeExportResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetThemeExportResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15898,7 +15962,7 @@ export const getUserAvatarPng: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3184, __c199, 0) as any as S.Schema<GetUserAvatarPngRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<GetUserAvatarPngResponse>,
+  output: __S(6592, __c412, 0) as any as S.Schema<GetUserAvatarPngResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15934,7 +15998,7 @@ export const getWidgetByWidgetUuid: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3216, __c201, 0) as any as S.Schema<GetWidgetByWidgetUuidRequest>,
-  output: __S(6480, __c405, 0) as any as S.Schema<GetWidgetByWidgetUuidResponse>,
+  output: __S(6512, __c407, 0) as any as S.Schema<GetWidgetByWidgetUuidResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15970,7 +16034,7 @@ export const getWidgetTypeControlSchema: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3248, __c203, 0) as any as S.Schema<GetWidgetTypeControlSchemaRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<GetWidgetTypeControlSchemaResponse>,
+  output: __S(1936, __c121, 0) as any as S.Schema<GetWidgetTypeControlSchemaResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -15987,8 +16051,8 @@ export const importAsset: API.OperationMethod<
   ImportAssetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c206, 0) as any as S.Schema<ImportAssetRequest>,
-  output: __S(0, __c0, 0) as any as S.Schema<ImportAssetResponse>,
+  input: __S(3264, __c204, 0) as any as S.Schema<ImportAssetRequest>,
+  output: __S(3280, __c205, 0) as any as S.Schema<ImportAssetResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16005,8 +16069,8 @@ export const importChart: API.OperationMethod<
   ImportChartError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3312, __c207, 0) as any as S.Schema<ImportChartRequest>,
-  output: __S(0, __c0, 0) as any as S.Schema<ImportChartResponse>,
+  input: __S(3328, __c208, 0) as any as S.Schema<ImportChartRequest>,
+  output: __S(3280, __c205, 0) as any as S.Schema<ImportChartResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16027,7 +16091,7 @@ export const importCssTemplate: API.OperationMethod<
   ImportCssTemplateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c208, 0) as any as S.Schema<ImportCssTemplateRequest>,
+  input: __S(3344, __c209, 0) as any as S.Schema<ImportCssTemplateRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<ImportCssTemplateResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -16045,8 +16109,8 @@ export const importDashboard: API.OperationMethod<
   ImportDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3344, __c209, 0) as any as S.Schema<ImportDashboardRequest>,
-  output: __S(0, __c0, 0) as any as S.Schema<ImportDashboardResponse>,
+  input: __S(3360, __c210, 0) as any as S.Schema<ImportDashboardRequest>,
+  output: __S(3280, __c205, 0) as any as S.Schema<ImportDashboardResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16063,8 +16127,8 @@ export const importDatabase: API.OperationMethod<
   ImportDatabaseError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c210, 0) as any as S.Schema<ImportDatabaseRequest>,
-  output: __S(0, __c0, 0) as any as S.Schema<ImportDatabaseResponse>,
+  input: __S(3376, __c211, 0) as any as S.Schema<ImportDatabaseRequest>,
+  output: __S(3280, __c205, 0) as any as S.Schema<ImportDatabaseResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16081,8 +16145,8 @@ export const importDataset: API.OperationMethod<
   ImportDatasetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3376, __c211, 0) as any as S.Schema<ImportDatasetRequest>,
-  output: __S(0, __c0, 0) as any as S.Schema<ImportDatasetResponse>,
+  input: __S(3392, __c212, 0) as any as S.Schema<ImportDatasetRequest>,
+  output: __S(3280, __c205, 0) as any as S.Schema<ImportDatasetResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16099,8 +16163,8 @@ export const importSavedQuery: API.OperationMethod<
   ImportSavedQueryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c212, 0) as any as S.Schema<ImportSavedQueryRequest>,
-  output: __S(0, __c0, 0) as any as S.Schema<ImportSavedQueryResponse>,
+  input: __S(3408, __c213, 0) as any as S.Schema<ImportSavedQueryRequest>,
+  output: __S(3280, __c205, 0) as any as S.Schema<ImportSavedQueryResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16117,8 +16181,8 @@ export const importTheme: API.OperationMethod<
   ImportThemeError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3408, __c213, 0) as any as S.Schema<ImportThemeRequest>,
-  output: __S(0, __c0, 0) as any as S.Schema<ImportThemeResponse>,
+  input: __S(3424, __c214, 0) as any as S.Schema<ImportThemeRequest>,
+  output: __S(3280, __c205, 0) as any as S.Schema<ImportThemeResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16135,8 +16199,8 @@ export const invalidateCachekey: API.OperationMethod<
   InvalidateCachekeyError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3426, __c214, 2) as any as S.Schema<InvalidateCachekeyRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<InvalidateCachekeyResponse>,
+  input: __S(3442, __c215, 2) as any as S.Schema<InvalidateCachekeyRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<InvalidateCachekeyResponse>,
   errors: [BadRequest],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16157,8 +16221,8 @@ export const listAdvancedDataTypeConvert: API.OperationMethod<
   ListAdvancedDataTypeConvertError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3440, __c215, 0) as any as S.Schema<ListAdvancedDataTypeConvertRequest>,
-  output: __S(3441, __c215, 1) as any as S.Schema<AdvancedDataTypeSchema>,
+  input: __S(3456, __c216, 0) as any as S.Schema<ListAdvancedDataTypeConvertRequest>,
+  output: __S(3457, __c216, 1) as any as S.Schema<AdvancedDataTypeSchema>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16175,8 +16239,8 @@ export const listAdvancedDataTypeTypes: API.OperationMethod<
   ListAdvancedDataTypeTypesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c218, 0) as any as S.Schema<ListAdvancedDataTypeTypesRequest>,
-  output: __S(3504, __c219, 0) as any as S.Schema<ListAdvancedDataTypeTypesResponse>,
+  input: __S(3472, __c217, 0) as any as S.Schema<ListAdvancedDataTypeTypesRequest>,
+  output: __S(3488, __c218, 0) as any as S.Schema<ListAdvancedDataTypeTypesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16196,8 +16260,8 @@ export const listAnnotationLayerAnnotation: API.OperationMethod<
   ListAnnotationLayerAnnotationError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c220, 0) as any as S.Schema<ListAnnotationLayerAnnotationRequest>,
-  output: __S(3524, __c220, 4) as any as S.Schema<ListAnnotationLayerAnnotationResponse>,
+  input: __S(3536, __c221, 0) as any as S.Schema<ListAnnotationLayerAnnotationRequest>,
+  output: __S(3540, __c221, 4) as any as S.Schema<ListAnnotationLayerAnnotationResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16214,8 +16278,8 @@ export const listAnnotationLayerInfo: API.OperationMethod<
   ListAnnotationLayerInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3536, __c221, 0) as any as S.Schema<ListAnnotationLayerInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListAnnotationLayerInfoResponse>,
+  input: __S(3552, __c222, 0) as any as S.Schema<ListAnnotationLayerInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListAnnotationLayerInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16232,8 +16296,8 @@ export const listCanvasInfo: API.OperationMethod<
   ListCanvasInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3568, __c223, 0) as any as S.Schema<ListCanvasInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListCanvasInfoResponse>,
+  input: __S(3584, __c224, 0) as any as S.Schema<ListCanvasInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListCanvasInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16250,8 +16314,8 @@ export const listCanvasVersions: API.OperationMethod<
   ListCanvasVersionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c224, 0) as any as S.Schema<ListCanvasVersionsRequest>,
-  output: __S(3601, __c225, 1) as any as S.Schema<ListCanvasVersionsResponse>,
+  input: __S(3600, __c225, 0) as any as S.Schema<ListCanvasVersionsRequest>,
+  output: __S(3617, __c226, 1) as any as S.Schema<ListCanvasVersionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16268,8 +16332,8 @@ export const listChart: API.OperationMethod<
   ListChartError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c226, 0) as any as S.Schema<ListChartRequest>,
-  output: __S(3622, __c226, 6) as any as S.Schema<ListChartResponse>,
+  input: __S(3632, __c227, 0) as any as S.Schema<ListChartRequest>,
+  output: __S(3638, __c227, 6) as any as S.Schema<ListChartResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16286,8 +16350,8 @@ export const listChartActivity: API.OperationMethod<
   ListChartActivityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3632, __c227, 0) as any as S.Schema<ListChartActivityRequest>,
-  output: __S(3651, __c228, 3) as any as S.Schema<ActivityResponse>,
+  input: __S(3648, __c228, 0) as any as S.Schema<ListChartActivityRequest>,
+  output: __S(3667, __c229, 3) as any as S.Schema<ActivityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16304,7 +16368,7 @@ export const listChartData: API.OperationMethod<
   ListChartDataError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3664, __c229, 0) as any as S.Schema<ListChartDataRequest>,
+  input: __S(3680, __c230, 0) as any as S.Schema<ListChartDataRequest>,
   output: __S(1656, __c103, 8) as any as S.Schema<ChartDataResponseSchema>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -16322,8 +16386,8 @@ export const listChartDeckLayers: API.OperationMethod<
   ListChartDeckLayersError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c230, 0) as any as S.Schema<ListChartDeckLayersRequest>,
-  output: __S(3683, __c230, 3) as any as S.Schema<ListChartDeckLayersResponse>,
+  input: __S(3696, __c231, 0) as any as S.Schema<ListChartDeckLayersRequest>,
+  output: __S(3699, __c231, 3) as any as S.Schema<ListChartDeckLayersResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16340,8 +16404,8 @@ export const listChartFavoriteStatus: API.OperationMethod<
   ListChartFavoriteStatusError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3696, __c231, 0) as any as S.Schema<ListChartFavoriteStatusRequest>,
-  output: __S(3714, __c232, 2) as any as S.Schema<GetFavStarIdsSchema>,
+  input: __S(3712, __c232, 0) as any as S.Schema<ListChartFavoriteStatusRequest>,
+  output: __S(3730, __c233, 2) as any as S.Schema<GetFavStarIdsSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16358,8 +16422,8 @@ export const listChartInfo: API.OperationMethod<
   ListChartInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c236, 0) as any as S.Schema<ListChartInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListChartInfoResponse>,
+  input: __S(3744, __c234, 0) as any as S.Schema<ListChartInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListChartInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16376,8 +16440,8 @@ export const listChartVersions: API.OperationMethod<
   ListChartVersionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3792, __c237, 0) as any as S.Schema<ListChartVersionsRequest>,
-  output: __S(3601, __c225, 1) as any as S.Schema<ListChartVersionsResponse>,
+  input: __S(3808, __c238, 0) as any as S.Schema<ListChartVersionsRequest>,
+  output: __S(3617, __c226, 1) as any as S.Schema<ListChartVersionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16394,8 +16458,8 @@ export const listCssTemplateInfo: API.OperationMethod<
   ListCssTemplateInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c238, 0) as any as S.Schema<ListCssTemplateInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListCssTemplateInfoResponse>,
+  input: __S(3824, __c239, 0) as any as S.Schema<ListCssTemplateInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListCssTemplateInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16412,8 +16476,8 @@ export const listDashboard: API.OperationMethod<
   ListDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3824, __c239, 0) as any as S.Schema<ListDashboardRequest>,
-  output: __S(3827, __c239, 3) as any as S.Schema<ListDashboardResponse>,
+  input: __S(3840, __c240, 0) as any as S.Schema<ListDashboardRequest>,
+  output: __S(3843, __c240, 3) as any as S.Schema<ListDashboardResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16430,8 +16494,8 @@ export const listDashboardActivity: API.OperationMethod<
   ListDashboardActivityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c240, 0) as any as S.Schema<ListDashboardActivityRequest>,
-  output: __S(3651, __c228, 3) as any as S.Schema<ActivityResponse>,
+  input: __S(3856, __c241, 0) as any as S.Schema<ListDashboardActivityRequest>,
+  output: __S(3667, __c229, 3) as any as S.Schema<ActivityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16448,8 +16512,8 @@ export const listDashboardCharts: API.OperationMethod<
   ListDashboardChartsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3856, __c241, 0) as any as S.Schema<ListDashboardChartsRequest>,
-  output: __S(3859, __c241, 3) as any as S.Schema<ListDashboardChartsResponse>,
+  input: __S(3872, __c242, 0) as any as S.Schema<ListDashboardChartsRequest>,
+  output: __S(3875, __c242, 3) as any as S.Schema<ListDashboardChartsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16466,8 +16530,8 @@ export const listDashboardDatasets: API.OperationMethod<
   ListDashboardDatasetsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c242, 0) as any as S.Schema<ListDashboardDatasetsRequest>,
-  output: __S(3877, __c242, 5) as any as S.Schema<ListDashboardDatasetsResponse>,
+  input: __S(3888, __c243, 0) as any as S.Schema<ListDashboardDatasetsRequest>,
+  output: __S(3893, __c243, 5) as any as S.Schema<ListDashboardDatasetsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16484,8 +16548,8 @@ export const listDashboardFavoriteStatus: API.OperationMethod<
   ListDashboardFavoriteStatusError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3888, __c243, 0) as any as S.Schema<ListDashboardFavoriteStatusRequest>,
-  output: __S(3714, __c232, 2) as any as S.Schema<GetFavStarIdsSchema>,
+  input: __S(3904, __c244, 0) as any as S.Schema<ListDashboardFavoriteStatusRequest>,
+  output: __S(3730, __c233, 2) as any as S.Schema<GetFavStarIdsSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16502,8 +16566,8 @@ export const listDashboardInfo: API.OperationMethod<
   ListDashboardInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c244, 0) as any as S.Schema<ListDashboardInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListDashboardInfoResponse>,
+  input: __S(3920, __c245, 0) as any as S.Schema<ListDashboardInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListDashboardInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16520,8 +16584,8 @@ export const listDashboardTabs: API.OperationMethod<
   ListDashboardTabsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3920, __c245, 0) as any as S.Schema<ListDashboardTabsRequest>,
-  output: __S(1920, __c120, 0) as any as S.Schema<ListDashboardTabsResponse>,
+  input: __S(3936, __c246, 0) as any as S.Schema<ListDashboardTabsRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<ListDashboardTabsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16539,7 +16603,7 @@ export const listDashboardVersions: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3952, __c247, 0) as any as S.Schema<ListDashboardVersionsRequest>,
-  output: __S(3601, __c225, 1) as any as S.Schema<ListDashboardVersionsResponse>,
+  output: __S(3617, __c226, 1) as any as S.Schema<ListDashboardVersionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16556,8 +16620,8 @@ export const listDatabaseAvailable: API.OperationMethod<
   ListDatabaseAvailableError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c248, 0) as any as S.Schema<ListDatabaseAvailableRequest>,
-  output: __S(3972, __c248, 4) as any as S.Schema<ListDatabaseAvailableResponse>,
+  input: __S(3984, __c249, 0) as any as S.Schema<ListDatabaseAvailableRequest>,
+  output: __S(3988, __c249, 4) as any as S.Schema<ListDatabaseAvailableResponse>,
   errors: [BadRequest],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16578,8 +16642,8 @@ export const listDatabaseCatalogs: API.OperationMethod<
   ListDatabaseCatalogsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3984, __c249, 0) as any as S.Schema<ListDatabaseCatalogsRequest>,
-  output: __S(3504, __c219, 0) as any as S.Schema<CatalogsResponseSchema>,
+  input: __S(4000, __c250, 0) as any as S.Schema<ListDatabaseCatalogsRequest>,
+  output: __S(3488, __c218, 0) as any as S.Schema<CatalogsResponseSchema>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16596,8 +16660,8 @@ export const listDatabaseEncryptedExtraHints: API.OperationMethod<
   ListDatabaseEncryptedExtraHintsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c250, 0) as any as S.Schema<ListDatabaseEncryptedExtraHintsRequest>,
-  output: __S(4003, __c250, 3) as any as S.Schema<EncryptedExtraHintsResponseSchema>,
+  input: __S(4016, __c251, 0) as any as S.Schema<ListDatabaseEncryptedExtraHintsRequest>,
+  output: __S(4019, __c251, 3) as any as S.Schema<EncryptedExtraHintsResponseSchema>,
   errors: [Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16614,8 +16678,8 @@ export const listDatabaseFunctionNames: API.OperationMethod<
   ListDatabaseFunctionNamesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4016, __c251, 0) as any as S.Schema<ListDatabaseFunctionNamesRequest>,
-  output: __S(4017, __c251, 1) as any as S.Schema<DatabaseFunctionNamesResponse>,
+  input: __S(4032, __c252, 0) as any as S.Schema<ListDatabaseFunctionNamesRequest>,
+  output: __S(4033, __c252, 1) as any as S.Schema<DatabaseFunctionNamesResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16632,8 +16696,8 @@ export const listDatabaseInfo: API.OperationMethod<
   ListDatabaseInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c252, 0) as any as S.Schema<ListDatabaseInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListDatabaseInfoResponse>,
+  input: __S(4048, __c253, 0) as any as S.Schema<ListDatabaseInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListDatabaseInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16655,8 +16719,8 @@ export const listDatabaseOauth2Tokens: API.OperationMethod<
   ListDatabaseOauth2TokensError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4048, __c253, 0) as any as S.Schema<ListDatabaseOauth2TokensRequest>,
-  output: __S(4052, __c253, 4) as any as S.Schema<ListDatabaseOauth2TokensResponse>,
+  input: __S(4064, __c254, 0) as any as S.Schema<ListDatabaseOauth2TokensRequest>,
+  output: __S(4068, __c254, 4) as any as S.Schema<ListDatabaseOauth2TokensResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16677,8 +16741,8 @@ export const listDatabaseSchemas: API.OperationMethod<
   ListDatabaseSchemasError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c254, 0) as any as S.Schema<ListDatabaseSchemasRequest>,
-  output: __S(3504, __c219, 0) as any as S.Schema<SchemasResponseSchema>,
+  input: __S(4080, __c255, 0) as any as S.Schema<ListDatabaseSchemasRequest>,
+  output: __S(3488, __c218, 0) as any as S.Schema<SchemasResponseSchema>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16695,8 +16759,8 @@ export const listDatabaseSchemasAccessForFileUpload: API.OperationMethod<
   ListDatabaseSchemasAccessForFileUploadError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4080, __c255, 0) as any as S.Schema<ListDatabaseSchemasAccessForFileUploadRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<DatabaseSchemaAccessForFileUploadResponse>,
+  input: __S(4096, __c256, 0) as any as S.Schema<ListDatabaseSchemasAccessForFileUploadRequest>,
+  output: __S(4097, __c256, 1) as any as S.Schema<DatabaseSchemaAccessForFileUploadResponse>,
   errors: [NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16717,8 +16781,8 @@ export const listDatabaseTables: API.OperationMethod<
   ListDatabaseTablesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c256, 0) as any as S.Schema<ListDatabaseTablesRequest>,
-  output: __S(4099, __c256, 3) as any as S.Schema<ListDatabaseTablesResponse>,
+  input: __S(4112, __c257, 0) as any as S.Schema<ListDatabaseTablesRequest>,
+  output: __S(4115, __c257, 3) as any as S.Schema<ListDatabaseTablesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16736,7 +16800,7 @@ export const listDatasetActivity: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4128, __c258, 0) as any as S.Schema<ListDatasetActivityRequest>,
-  output: __S(3651, __c228, 3) as any as S.Schema<ActivityResponse>,
+  output: __S(3667, __c229, 3) as any as S.Schema<ActivityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16753,8 +16817,8 @@ export const listDatasetInfo: API.OperationMethod<
   ListDatasetInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4144, __c259, 0) as any as S.Schema<ListDatasetInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListDatasetInfoResponse>,
+  input: __S(4160, __c260, 0) as any as S.Schema<ListDatasetInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListDatasetInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16771,8 +16835,8 @@ export const listDatasetVersions: API.OperationMethod<
   ListDatasetVersionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c260, 0) as any as S.Schema<ListDatasetVersionsRequest>,
-  output: __S(3601, __c225, 1) as any as S.Schema<ListDatasetVersionsResponse>,
+  input: __S(4176, __c261, 0) as any as S.Schema<ListDatasetVersionsRequest>,
+  output: __S(3617, __c226, 1) as any as S.Schema<ListDatasetVersionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16793,8 +16857,8 @@ export const listDatasourceColumnValues: API.OperationMethod<
   ListDatasourceColumnValuesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4176, __c261, 0) as any as S.Schema<ListDatasourceColumnValuesRequest>,
-  output: __S(4178, __c261, 2) as any as S.Schema<ListDatasourceColumnValuesResponse>,
+  input: __S(4192, __c262, 0) as any as S.Schema<ListDatasourceColumnValuesRequest>,
+  output: __S(4194, __c262, 2) as any as S.Schema<ListDatasourceColumnValuesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16811,8 +16875,8 @@ export const listLogRecentActivity: API.OperationMethod<
   ListLogRecentActivityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c262, 0) as any as S.Schema<ListLogRecentActivityRequest>,
-  output: __S(4195, __c262, 3) as any as S.Schema<RecentActivityResponseSchema>,
+  input: __S(4208, __c263, 0) as any as S.Schema<ListLogRecentActivityRequest>,
+  output: __S(4211, __c263, 3) as any as S.Schema<RecentActivityResponseSchema>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16829,8 +16893,8 @@ export const listMeApiKeyScopes: API.OperationMethod<
   ListMeApiKeyScopesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4208, __c263, 0) as any as S.Schema<ListMeApiKeyScopesRequest>,
-  output: __S(3504, __c219, 0) as any as S.Schema<ListMeApiKeyScopesResponse>,
+  input: __S(4224, __c264, 0) as any as S.Schema<ListMeApiKeyScopesRequest>,
+  output: __S(3488, __c218, 0) as any as S.Schema<ListMeApiKeyScopesResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16847,8 +16911,8 @@ export const listMenu: API.OperationMethod<
   ListMenuError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c264, 0) as any as S.Schema<ListMenuRequest>,
-  output: __S(4227, __c264, 3) as any as S.Schema<ListMenuResponse>,
+  input: __S(4240, __c265, 0) as any as S.Schema<ListMenuRequest>,
+  output: __S(4243, __c265, 3) as any as S.Schema<ListMenuResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16865,8 +16929,8 @@ export const listQueryUpdatedSince: API.OperationMethod<
   ListQueryUpdatedSinceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4240, __c265, 0) as any as S.Schema<ListQueryUpdatedSinceRequest>,
-  output: __S(4242, __c265, 2) as any as S.Schema<ListQueryUpdatedSinceResponse>,
+  input: __S(4256, __c266, 0) as any as S.Schema<ListQueryUpdatedSinceRequest>,
+  output: __S(4258, __c266, 2) as any as S.Schema<ListQueryUpdatedSinceResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16883,8 +16947,8 @@ export const listReportInfo: API.OperationMethod<
   ListReportInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c266, 0) as any as S.Schema<ListReportInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListReportInfoResponse>,
+  input: __S(4272, __c267, 0) as any as S.Schema<ListReportInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListReportInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16901,8 +16965,8 @@ export const listReportLog: API.OperationMethod<
   ListReportLogError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4272, __c267, 0) as any as S.Schema<ListReportLogRequest>,
-  output: __S(4274, __c267, 2) as any as S.Schema<ListReportLogResponse>,
+  input: __S(4288, __c268, 0) as any as S.Schema<ListReportLogRequest>,
+  output: __S(4290, __c268, 2) as any as S.Schema<ListReportLogResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16941,8 +17005,8 @@ export const listReportTeamsDestinations: API.OperationMethod<
   ListReportTeamsDestinationsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c270, 0) as any as S.Schema<ListReportTeamsDestinationsRequest>,
-  output: __S(4323, __c270, 3) as any as S.Schema<ListReportTeamsDestinationsResponse>,
+  input: __S(4336, __c271, 0) as any as S.Schema<ListReportTeamsDestinationsRequest>,
+  output: __S(4339, __c271, 3) as any as S.Schema<ListReportTeamsDestinationsResponse>,
   errors: [Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16962,8 +17026,8 @@ export const listRowlevelsecurityInfo: API.OperationMethod<
   ListRowlevelsecurityInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4336, __c271, 0) as any as S.Schema<ListRowlevelsecurityInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListRowlevelsecurityInfoResponse>,
+  input: __S(4352, __c272, 0) as any as S.Schema<ListRowlevelsecurityInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListRowlevelsecurityInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16980,8 +17044,8 @@ export const listSavedQueryInfo: API.OperationMethod<
   ListSavedQueryInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c272, 0) as any as S.Schema<ListSavedQueryInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSavedQueryInfoResponse>,
+  input: __S(4368, __c273, 0) as any as S.Schema<ListSavedQueryInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSavedQueryInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -16998,8 +17062,8 @@ export const listSecurityGroupInfo: API.OperationMethod<
   ListSecurityGroupInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4368, __c273, 0) as any as S.Schema<ListSecurityGroupInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSecurityGroupInfoResponse>,
+  input: __S(4384, __c274, 0) as any as S.Schema<ListSecurityGroupInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSecurityGroupInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17019,8 +17083,8 @@ export const listSecurityPermissionsInfo: API.OperationMethod<
   ListSecurityPermissionsInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c274, 0) as any as S.Schema<ListSecurityPermissionsInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSecurityPermissionsInfoResponse>,
+  input: __S(4400, __c275, 0) as any as S.Schema<ListSecurityPermissionsInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSecurityPermissionsInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17040,8 +17104,8 @@ export const listSecurityPermissionsResourceInfo: API.OperationMethod<
   ListSecurityPermissionsResourceInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4400, __c275, 0) as any as S.Schema<ListSecurityPermissionsResourceInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSecurityPermissionsResourceInfoResponse>,
+  input: __S(4416, __c276, 0) as any as S.Schema<ListSecurityPermissionsResourceInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSecurityPermissionsResourceInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17061,8 +17125,8 @@ export const listSecurityResourceInfo: API.OperationMethod<
   ListSecurityResourceInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c276, 0) as any as S.Schema<ListSecurityResourceInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSecurityResourceInfoResponse>,
+  input: __S(4432, __c277, 0) as any as S.Schema<ListSecurityResourceInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSecurityResourceInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17079,8 +17143,8 @@ export const listSecurityRoleInfo: API.OperationMethod<
   ListSecurityRoleInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4432, __c277, 0) as any as S.Schema<ListSecurityRoleInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSecurityRoleInfoResponse>,
+  input: __S(4448, __c278, 0) as any as S.Schema<ListSecurityRoleInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSecurityRoleInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17100,8 +17164,8 @@ export const listSecurityRolePermissions: API.OperationMethod<
   ListSecurityRolePermissionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c278, 0) as any as S.Schema<ListSecurityRolePermissionsRequest>,
-  output: __S(4451, __c278, 3) as any as S.Schema<ListSecurityRolePermissionsResponse>,
+  input: __S(4464, __c279, 0) as any as S.Schema<ListSecurityRolePermissionsRequest>,
+  output: __S(4467, __c279, 3) as any as S.Schema<ListSecurityRolePermissionsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17118,8 +17182,8 @@ export const listSecurityRoleSearch: API.OperationMethod<
   ListSecurityRoleSearchError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4499, __c281, 3) as any as S.Schema<ListSecurityRoleSearchRequest>,
-  output: __S(4502, __c281, 6) as any as S.Schema<RolesResponseSchema>,
+  input: __S(4483, __c280, 3) as any as S.Schema<ListSecurityRoleSearchRequest>,
+  output: __S(4486, __c280, 6) as any as S.Schema<RolesResponseSchema>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17136,8 +17200,8 @@ export const listSecuritySubjectInfo: API.OperationMethod<
   ListSecuritySubjectInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c282, 0) as any as S.Schema<ListSecuritySubjectInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSecuritySubjectInfoResponse>,
+  input: __S(4528, __c283, 0) as any as S.Schema<ListSecuritySubjectInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSecuritySubjectInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17154,8 +17218,8 @@ export const listSecurityUserInfo: API.OperationMethod<
   ListSecurityUserInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4528, __c283, 0) as any as S.Schema<ListSecurityUserInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSecurityUserInfoResponse>,
+  input: __S(4544, __c284, 0) as any as S.Schema<ListSecurityUserInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSecurityUserInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17175,14 +17239,32 @@ export const listSecurityUserRegistrationInfo: API.OperationMethod<
   ListSecurityUserRegistrationInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c284, 0) as any as S.Schema<ListSecurityUserRegistrationInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListSecurityUserRegistrationInfoResponse>,
+  input: __S(4560, __c285, 0) as any as S.Schema<ListSecurityUserRegistrationInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListSecurityUserRegistrationInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSecurityUserRegistrationInfo",
+}));
+
+export type ListSemanticLayerTypesError = ApacheSupersetOpError;
+/** List available semantic layer types */
+export const listSemanticLayerTypes: API.OperationMethod<
+  ListSemanticLayerTypesRequest,
+  ListSemanticLayerTypesResponse,
+  ListSemanticLayerTypesError,
+  ApacheSupersetOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4576, __c286, 0) as any as S.Schema<ListSemanticLayerTypesRequest>,
+  output: __S(4579, __c286, 3) as any as S.Schema<ListSemanticLayerTypesResponse>,
+  errors: [],
+  serviceErrors: ApacheSupersetServiceErrors,
+  protocol: ApacheSupersetProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSemanticLayerTypes",
 }));
 
 export type ListSqllabError = BadRequest | Forbidden | ApacheSupersetOpError;
@@ -17193,8 +17275,8 @@ export const listSqllab: API.OperationMethod<
   ListSqllabError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4560, __c285, 0) as any as S.Schema<ListSqllabRequest>,
-  output: __S(4567, __c285, 7) as any as S.Schema<SQLLabBootstrapSchema>,
+  input: __S(4592, __c287, 0) as any as S.Schema<ListSqllabRequest>,
+  output: __S(4599, __c287, 7) as any as S.Schema<SQLLabBootstrapSchema>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17211,7 +17293,7 @@ export const listSqllabResults: API.OperationMethod<
   ListSqllabResultsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c286, 0) as any as S.Schema<ListSqllabResultsRequest>,
+  input: __S(4608, __c288, 0) as any as S.Schema<ListSqllabResultsRequest>,
   output: __S(288, __c18, 0) as any as S.Schema<QueryExecutionResponseSchema>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -17229,8 +17311,8 @@ export const listTagFavoriteStatus: API.OperationMethod<
   ListTagFavoriteStatusError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4592, __c287, 0) as any as S.Schema<ListTagFavoriteStatusRequest>,
-  output: __S(3714, __c232, 2) as any as S.Schema<GetFavStarIdsSchema>,
+  input: __S(4624, __c289, 0) as any as S.Schema<ListTagFavoriteStatusRequest>,
+  output: __S(3730, __c233, 2) as any as S.Schema<GetFavStarIdsSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17247,8 +17329,8 @@ export const listTagGetObjects: API.OperationMethod<
   ListTagGetObjectsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c288, 0) as any as S.Schema<ListTagGetObjectsRequest>,
-  output: __S(4613, __c288, 5) as any as S.Schema<ListTagGetObjectsResponse>,
+  input: __S(4640, __c290, 0) as any as S.Schema<ListTagGetObjectsRequest>,
+  output: __S(4647, __c290, 7) as any as S.Schema<ListTagGetObjectsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17265,8 +17347,8 @@ export const listTagInfo: API.OperationMethod<
   ListTagInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4624, __c289, 0) as any as S.Schema<ListTagInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListTagInfoResponse>,
+  input: __S(4656, __c291, 0) as any as S.Schema<ListTagInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListTagInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17283,8 +17365,8 @@ export const listThemeInfo: API.OperationMethod<
   ListThemeInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c290, 0) as any as S.Schema<ListThemeInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListThemeInfoResponse>,
+  input: __S(4672, __c292, 0) as any as S.Schema<ListThemeInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListThemeInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17301,8 +17383,8 @@ export const listWidgetInfo: API.OperationMethod<
   ListWidgetInfoError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c292, 0) as any as S.Schema<ListWidgetInfoRequest>,
-  output: __S(3555, __c222, 3) as any as S.Schema<ListWidgetInfoResponse>,
+  input: __S(4704, __c294, 0) as any as S.Schema<ListWidgetInfoRequest>,
+  output: __S(3571, __c223, 3) as any as S.Schema<ListWidgetInfoResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17319,8 +17401,8 @@ export const listWidgetTypes: API.OperationMethod<
   ListWidgetTypesError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4688, __c293, 0) as any as S.Schema<ListWidgetTypesRequest>,
-  output: __S(4480, __c280, 0) as any as S.Schema<ListWidgetTypesResponse>,
+  input: __S(4720, __c295, 0) as any as S.Schema<ListWidgetTypesRequest>,
+  output: __S(4512, __c282, 0) as any as S.Schema<ListWidgetTypesResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17337,8 +17419,8 @@ export const loginSecurity: API.OperationMethod<
   LoginSecurityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c294, 0) as any as S.Schema<LoginSecurityRequest>,
-  output: __S(4705, __c294, 1) as any as S.Schema<LoginSecurityResponse>,
+  input: __S(4736, __c296, 0) as any as S.Schema<LoginSecurityRequest>,
+  output: __S(4737, __c296, 1) as any as S.Schema<LoginSecurityResponse>,
   errors: [BadRequest],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17359,8 +17441,8 @@ export const previewDatasetPartitionMapping: API.OperationMethod<
   PreviewDatasetPartitionMappingError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4720, __c295, 0) as any as S.Schema<PreviewDatasetPartitionMappingRequest>,
-  output: __S(4725, __c295, 5) as any as S.Schema<PreviewDatasetPartitionMappingResponse>,
+  input: __S(4752, __c297, 0) as any as S.Schema<PreviewDatasetPartitionMappingRequest>,
+  output: __S(4757, __c297, 5) as any as S.Schema<PreviewDatasetPartitionMappingResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17377,7 +17459,7 @@ export const purgeChart: API.OperationMethod<
   PurgeChartError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c296, 0) as any as S.Schema<PurgeChartRequest>,
+  input: __S(4768, __c298, 0) as any as S.Schema<PurgeChartRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<PurgeChartResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -17399,7 +17481,7 @@ export const purgeDashboard: API.OperationMethod<
   PurgeDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4752, __c297, 0) as any as S.Schema<PurgeDashboardRequest>,
+  input: __S(4784, __c299, 0) as any as S.Schema<PurgeDashboardRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<PurgeDashboardResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -17423,7 +17505,7 @@ export const purgeDataset: API.OperationMethod<
   PurgeDatasetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c298, 0) as any as S.Schema<PurgeDatasetRequest>,
+  input: __S(4800, __c300, 0) as any as S.Schema<PurgeDatasetRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<PurgeDatasetResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -17445,8 +17527,8 @@ export const purgeSemanticView: API.OperationMethod<
   PurgeSemanticViewError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4784, __c299, 0) as any as S.Schema<PurgeSemanticViewRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<PurgeSemanticViewResponse>,
+  input: __S(4816, __c301, 0) as any as S.Schema<PurgeSemanticViewRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<PurgeSemanticViewResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17463,8 +17545,8 @@ export const putAnnotationLayer: API.OperationMethod<
   PutAnnotationLayerError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c300, 0) as any as S.Schema<PutAnnotationLayerRequest>,
-  output: __S(4802, __c300, 2) as any as S.Schema<PutAnnotationLayerResponse>,
+  input: __S(4832, __c302, 0) as any as S.Schema<PutAnnotationLayerRequest>,
+  output: __S(4834, __c302, 2) as any as S.Schema<PutAnnotationLayerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17481,8 +17563,8 @@ export const putAnnotationLayerAnnotation: API.OperationMethod<
   PutAnnotationLayerAnnotationError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4816, __c301, 0) as any as S.Schema<PutAnnotationLayerAnnotationRequest>,
-  output: __S(4818, __c301, 2) as any as S.Schema<PutAnnotationLayerAnnotationResponse>,
+  input: __S(4848, __c303, 0) as any as S.Schema<PutAnnotationLayerAnnotationRequest>,
+  output: __S(4850, __c303, 2) as any as S.Schema<PutAnnotationLayerAnnotationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17504,8 +17586,8 @@ export const putCanvas: API.OperationMethod<
   PutCanvasError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4848, __c303, 0) as any as S.Schema<PutCanvasRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<PutCanvasResponse>,
+  input: __S(4880, __c305, 0) as any as S.Schema<PutCanvasRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<PutCanvasResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17527,8 +17609,8 @@ export const putChart: API.OperationMethod<
   PutChartError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4868, __c304, 4) as any as S.Schema<PutChartRequest>,
-  output: __S(4872, __c304, 8) as any as S.Schema<PutChartResponse>,
+  input: __S(4900, __c306, 4) as any as S.Schema<PutChartRequest>,
+  output: __S(4904, __c306, 8) as any as S.Schema<PutChartResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17545,8 +17627,8 @@ export const putChartWarmUpCache: API.OperationMethod<
   PutChartWarmUpCacheError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4880, __c305, 0) as any as S.Schema<PutChartWarmUpCacheRequest>,
-  output: __S(4898, __c306, 2) as any as S.Schema<ChartCacheWarmUpResponseSchema>,
+  input: __S(4912, __c307, 0) as any as S.Schema<PutChartWarmUpCacheRequest>,
+  output: __S(4930, __c308, 2) as any as S.Schema<ChartCacheWarmUpResponseSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17567,8 +17649,8 @@ export const putCssTemplate: API.OperationMethod<
   PutCssTemplateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4912, __c307, 0) as any as S.Schema<PutCssTemplateRequest>,
-  output: __S(4913, __c307, 1) as any as S.Schema<PutCssTemplateResponse>,
+  input: __S(4944, __c309, 0) as any as S.Schema<PutCssTemplateRequest>,
+  output: __S(4945, __c309, 1) as any as S.Schema<PutCssTemplateResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17590,8 +17672,8 @@ export const putDashboard: API.OperationMethod<
   PutDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4931, __c308, 3) as any as S.Schema<PutDashboardRequest>,
-  output: __S(4935, __c308, 7) as any as S.Schema<PutDashboardResponse>,
+  input: __S(4963, __c310, 3) as any as S.Schema<PutDashboardRequest>,
+  output: __S(4967, __c310, 7) as any as S.Schema<PutDashboardResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17613,8 +17695,8 @@ export const putDashboardChartCustomizations: API.OperationMethod<
   PutDashboardChartCustomizationsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4944, __c309, 0) as any as S.Schema<PutDashboardChartCustomizationsRequest>,
-  output: __S(4480, __c280, 0) as any as S.Schema<PutDashboardChartCustomizationsResponse>,
+  input: __S(4976, __c311, 0) as any as S.Schema<PutDashboardChartCustomizationsRequest>,
+  output: __S(4512, __c282, 0) as any as S.Schema<PutDashboardChartCustomizationsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17636,8 +17718,8 @@ export const putDashboardColors: API.OperationMethod<
   PutDashboardColorsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c310, 0) as any as S.Schema<PutDashboardColorsRequest>,
-  output: __S(4480, __c280, 0) as any as S.Schema<PutDashboardColorsResponse>,
+  input: __S(4992, __c312, 0) as any as S.Schema<PutDashboardColorsRequest>,
+  output: __S(4512, __c282, 0) as any as S.Schema<PutDashboardColorsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17654,8 +17736,8 @@ export const putDashboardEmbedded: API.OperationMethod<
   PutDashboardEmbeddedError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4976, __c311, 0) as any as S.Schema<PutDashboardEmbeddedRequest>,
-  output: __S(2898, __c181, 2) as any as S.Schema<PutDashboardEmbeddedResponse>,
+  input: __S(5008, __c313, 0) as any as S.Schema<PutDashboardEmbeddedRequest>,
+  output: __S(2914, __c182, 2) as any as S.Schema<PutDashboardEmbeddedResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17677,8 +17759,8 @@ export const putDashboardFilters: API.OperationMethod<
   PutDashboardFiltersError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c312, 0) as any as S.Schema<PutDashboardFiltersRequest>,
-  output: __S(4480, __c280, 0) as any as S.Schema<PutDashboardFiltersResponse>,
+  input: __S(5024, __c314, 0) as any as S.Schema<PutDashboardFiltersRequest>,
+  output: __S(4512, __c282, 0) as any as S.Schema<PutDashboardFiltersResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17699,8 +17781,8 @@ export const putDashboardFilterState: API.OperationMethod<
   PutDashboardFilterStateError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5008, __c313, 0) as any as S.Schema<PutDashboardFilterStateRequest>,
-  output: __S(3280, __c205, 0) as any as S.Schema<PutDashboardFilterStateResponse>,
+  input: __S(5040, __c315, 0) as any as S.Schema<PutDashboardFilterStateRequest>,
+  output: __S(3312, __c207, 0) as any as S.Schema<PutDashboardFilterStateResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17722,8 +17804,8 @@ export const putDatabase: API.OperationMethod<
   PutDatabaseError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c316, 0) as any as S.Schema<PutDatabaseRequest>,
-  output: __S(5058, __c316, 2) as any as S.Schema<PutDatabaseResponse>,
+  input: __S(5088, __c318, 0) as any as S.Schema<PutDatabaseRequest>,
+  output: __S(5090, __c318, 2) as any as S.Schema<PutDatabaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17746,8 +17828,8 @@ export const putDataset: API.OperationMethod<
   PutDatasetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5081, __c317, 9) as any as S.Schema<PutDatasetRequest>,
-  output: __S(5084, __c317, 12) as any as S.Schema<PutDatasetResponse>,
+  input: __S(5113, __c319, 9) as any as S.Schema<PutDatasetRequest>,
+  output: __S(5116, __c319, 12) as any as S.Schema<PutDatasetResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17768,7 +17850,7 @@ export const putDatasetRefresh: API.OperationMethod<
   PutDatasetRefreshError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c318, 0) as any as S.Schema<PutDatasetRefreshRequest>,
+  input: __S(5120, __c320, 0) as any as S.Schema<PutDatasetRefreshRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<PutDatasetRefreshResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -17786,8 +17868,8 @@ export const putDatasetWarmUpCache: API.OperationMethod<
   PutDatasetWarmUpCacheError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5104, __c319, 0) as any as S.Schema<PutDatasetWarmUpCacheRequest>,
-  output: __S(4898, __c306, 2) as any as S.Schema<DatasetCacheWarmUpResponseSchema>,
+  input: __S(5136, __c321, 0) as any as S.Schema<PutDatasetWarmUpCacheRequest>,
+  output: __S(4930, __c308, 2) as any as S.Schema<DatasetCacheWarmUpResponseSchema>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17808,8 +17890,8 @@ export const putExploreFormData: API.OperationMethod<
   PutExploreFormDataError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c320, 0) as any as S.Schema<PutExploreFormDataRequest>,
-  output: __S(3280, __c205, 0) as any as S.Schema<PutExploreFormDataResponse>,
+  input: __S(5152, __c322, 0) as any as S.Schema<PutExploreFormDataRequest>,
+  output: __S(3312, __c207, 0) as any as S.Schema<PutExploreFormDataResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17826,8 +17908,8 @@ export const putMe: API.OperationMethod<
   PutMeError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5136, __c321, 0) as any as S.Schema<PutMeRequest>,
-  output: __S(1969, __c123, 1) as any as S.Schema<PutMeResponse>,
+  input: __S(5168, __c323, 0) as any as S.Schema<PutMeRequest>,
+  output: __S(1985, __c124, 1) as any as S.Schema<PutMeResponse>,
   errors: [BadRequest],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17849,8 +17931,8 @@ export const putReport: API.OperationMethod<
   PutReportError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5153, __c322, 1) as any as S.Schema<PutReportRequest>,
-  output: __S(5156, __c322, 4) as any as S.Schema<PutReportResponse>,
+  input: __S(5185, __c324, 1) as any as S.Schema<PutReportRequest>,
+  output: __S(5188, __c324, 4) as any as S.Schema<PutReportResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17871,8 +17953,8 @@ export const putReportConfiguration: API.OperationMethod<
   PutReportConfigurationError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5168, __c323, 0) as any as S.Schema<PutReportConfigurationRequest>,
-  output: __S(5169, __c323, 1) as any as S.Schema<PutReportConfigurationResponse>,
+  input: __S(5200, __c325, 0) as any as S.Schema<PutReportConfigurationRequest>,
+  output: __S(5201, __c325, 1) as any as S.Schema<PutReportConfigurationResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17894,8 +17976,8 @@ export const putRowlevelsecurity: API.OperationMethod<
   PutRowlevelsecurityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c324, 0) as any as S.Schema<PutRowlevelsecurityRequest>,
-  output: __S(5186, __c324, 2) as any as S.Schema<PutRowlevelsecurityResponse>,
+  input: __S(5216, __c326, 0) as any as S.Schema<PutRowlevelsecurityRequest>,
+  output: __S(5218, __c326, 2) as any as S.Schema<PutRowlevelsecurityResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17916,8 +17998,8 @@ export const putSavedQuery: API.OperationMethod<
   PutSavedQueryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5200, __c325, 0) as any as S.Schema<PutSavedQueryRequest>,
-  output: __S(5201, __c325, 1) as any as S.Schema<PutSavedQueryResponse>,
+  input: __S(5232, __c327, 0) as any as S.Schema<PutSavedQueryRequest>,
+  output: __S(5233, __c327, 1) as any as S.Schema<PutSavedQueryResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17933,8 +18015,8 @@ export const putSecurityGroup: API.OperationMethod<
   PutSecurityGroupError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5264, __c329, 0) as any as S.Schema<PutSecurityGroupRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<PutSecurityGroupResponse>,
+  input: __S(5296, __c331, 0) as any as S.Schema<PutSecurityGroupRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<PutSecurityGroupResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17954,8 +18036,8 @@ export const putSecurityPermissionsResource: API.OperationMethod<
   PutSecurityPermissionsResourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c330, 0) as any as S.Schema<PutSecurityPermissionsResourceRequest>,
-  output: __S(5281, __c330, 1) as any as S.Schema<PutSecurityPermissionsResourceResponse>,
+  input: __S(5312, __c332, 0) as any as S.Schema<PutSecurityPermissionsResourceRequest>,
+  output: __S(5313, __c332, 1) as any as S.Schema<PutSecurityPermissionsResourceResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17975,8 +18057,8 @@ export const putSecurityResource: API.OperationMethod<
   PutSecurityResourceError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5296, __c331, 0) as any as S.Schema<PutSecurityResourceRequest>,
-  output: __S(5312, __c332, 0) as any as S.Schema<PutSecurityResourceResponse>,
+  input: __S(5328, __c333, 0) as any as S.Schema<PutSecurityResourceRequest>,
+  output: __S(5344, __c334, 0) as any as S.Schema<PutSecurityResourceResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -17996,8 +18078,8 @@ export const putSecurityRole: API.OperationMethod<
   PutSecurityRoleError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5328, __c333, 0) as any as S.Schema<PutSecurityRoleRequest>,
-  output: __S(5312, __c332, 0) as any as S.Schema<PutSecurityRoleResponse>,
+  input: __S(5360, __c335, 0) as any as S.Schema<PutSecurityRoleRequest>,
+  output: __S(5344, __c334, 0) as any as S.Schema<PutSecurityRoleResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18017,8 +18099,8 @@ export const putSecurityRoleGroups: API.OperationMethod<
   PutSecurityRoleGroupsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c334, 0) as any as S.Schema<PutSecurityRoleGroupsRequest>,
-  output: __S(5346, __c334, 2) as any as S.Schema<PutSecurityRoleGroupsResponse>,
+  input: __S(5376, __c336, 0) as any as S.Schema<PutSecurityRoleGroupsRequest>,
+  output: __S(5378, __c336, 2) as any as S.Schema<PutSecurityRoleGroupsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18038,8 +18120,8 @@ export const putSecurityRoleUsers: API.OperationMethod<
   PutSecurityRoleUsersError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5360, __c335, 0) as any as S.Schema<PutSecurityRoleUsersRequest>,
-  output: __S(5362, __c335, 2) as any as S.Schema<PutSecurityRoleUsersResponse>,
+  input: __S(5392, __c337, 0) as any as S.Schema<PutSecurityRoleUsersRequest>,
+  output: __S(5394, __c337, 2) as any as S.Schema<PutSecurityRoleUsersResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18055,8 +18137,8 @@ export const putSecurityUser: API.OperationMethod<
   PutSecurityUserError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c336, 0) as any as S.Schema<PutSecurityUserRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<PutSecurityUserResponse>,
+  input: __S(5408, __c338, 0) as any as S.Schema<PutSecurityUserRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<PutSecurityUserResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18078,8 +18160,8 @@ export const putSemanticLayer: API.OperationMethod<
   PutSemanticLayerError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5392, __c337, 0) as any as S.Schema<PutSemanticLayerRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<PutSemanticLayerResponse>,
+  input: __S(5424, __c339, 0) as any as S.Schema<PutSemanticLayerRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<PutSemanticLayerResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18101,8 +18183,8 @@ export const putSemanticView: API.OperationMethod<
   PutSemanticViewError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c338, 0) as any as S.Schema<PutSemanticViewRequest>,
-  output: __S(5410, __c338, 2) as any as S.Schema<PutSemanticViewResponse>,
+  input: __S(5440, __c340, 0) as any as S.Schema<PutSemanticViewRequest>,
+  output: __S(5442, __c340, 2) as any as S.Schema<PutSemanticViewResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18124,8 +18206,8 @@ export const putTag: API.OperationMethod<
   PutTagError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5424, __c339, 0) as any as S.Schema<PutTagRequest>,
-  output: __S(6352, __c397, 0) as any as S.Schema<PutTagResponse>,
+  input: __S(5456, __c341, 0) as any as S.Schema<PutTagRequest>,
+  output: __S(6384, __c399, 0) as any as S.Schema<PutTagResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18147,8 +18229,8 @@ export const putTheme: API.OperationMethod<
   PutThemeError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5456, __c341, 0) as any as S.Schema<PutThemeRequest>,
-  output: __S(6401, __c400, 1) as any as S.Schema<PutThemeResponse>,
+  input: __S(5488, __c343, 0) as any as S.Schema<PutThemeRequest>,
+  output: __S(6433, __c402, 1) as any as S.Schema<PutThemeResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18170,8 +18252,8 @@ export const putThemeSetSystemDark: API.OperationMethod<
   PutThemeSetSystemDarkError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c342, 0) as any as S.Schema<PutThemeSetSystemDarkRequest>,
-  output: __S(5488, __c343, 0) as any as S.Schema<PutThemeSetSystemDarkResponse>,
+  input: __S(5504, __c344, 0) as any as S.Schema<PutThemeSetSystemDarkRequest>,
+  output: __S(5520, __c345, 0) as any as S.Schema<PutThemeSetSystemDarkResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18193,8 +18275,8 @@ export const putThemeSetSystemDefault: API.OperationMethod<
   PutThemeSetSystemDefaultError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c344, 0) as any as S.Schema<PutThemeSetSystemDefaultRequest>,
-  output: __S(5488, __c343, 0) as any as S.Schema<PutThemeSetSystemDefaultResponse>,
+  input: __S(5536, __c346, 0) as any as S.Schema<PutThemeSetSystemDefaultRequest>,
+  output: __S(5520, __c345, 0) as any as S.Schema<PutThemeSetSystemDefaultResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18217,8 +18299,8 @@ export const putWidget: API.OperationMethod<
   PutWidgetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5520, __c345, 0) as any as S.Schema<PutWidgetRequest>,
-  output: __S(6480, __c405, 0) as any as S.Schema<PutWidgetResponse>,
+  input: __S(5552, __c347, 0) as any as S.Schema<PutWidgetRequest>,
+  output: __S(6512, __c407, 0) as any as S.Schema<PutWidgetResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18235,8 +18317,8 @@ export const refreshSecurity: API.OperationMethod<
   RefreshSecurityError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c346, 0) as any as S.Schema<RefreshSecurityRequest>,
-  output: __S(5537, __c346, 1) as any as S.Schema<RefreshSecurityResponse>,
+  input: __S(5568, __c348, 0) as any as S.Schema<RefreshSecurityRequest>,
+  output: __S(5569, __c348, 1) as any as S.Schema<RefreshSecurityResponse>,
   errors: [],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18253,7 +18335,7 @@ export const resetSecurityPasswordRecovery: API.OperationMethod<
   ResetSecurityPasswordRecoveryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5552, __c347, 0) as any as S.Schema<ResetSecurityPasswordRecoveryRequest>,
+  input: __S(5584, __c349, 0) as any as S.Schema<ResetSecurityPasswordRecoveryRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<ResetSecurityPasswordRecoveryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18276,8 +18358,8 @@ export const restoreCanvasVersion: API.OperationMethod<
   RestoreCanvasVersionError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c348, 0) as any as S.Schema<RestoreCanvasVersionRequest>,
-  output: __S(5570, __c348, 2) as any as S.Schema<RestoreCanvasVersionResponse>,
+  input: __S(5600, __c350, 0) as any as S.Schema<RestoreCanvasVersionRequest>,
+  output: __S(5602, __c350, 2) as any as S.Schema<RestoreCanvasVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18294,7 +18376,7 @@ export const restoreChart: API.OperationMethod<
   RestoreChartError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5584, __c349, 0) as any as S.Schema<RestoreChartRequest>,
+  input: __S(5616, __c351, 0) as any as S.Schema<RestoreChartRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestoreChartResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18317,7 +18399,7 @@ export const restoreChartVersion: API.OperationMethod<
   RestoreChartVersionError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c350, 0) as any as S.Schema<RestoreChartVersionRequest>,
+  input: __S(5632, __c352, 0) as any as S.Schema<RestoreChartVersionRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestoreChartVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18339,7 +18421,7 @@ export const restoreDashboard: API.OperationMethod<
   RestoreDashboardError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5616, __c351, 0) as any as S.Schema<RestoreDashboardRequest>,
+  input: __S(5648, __c353, 0) as any as S.Schema<RestoreDashboardRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestoreDashboardResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18363,7 +18445,7 @@ export const restoreDashboardVersion: API.OperationMethod<
   RestoreDashboardVersionError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c354, 0) as any as S.Schema<RestoreDashboardVersionRequest>,
+  input: __S(5696, __c356, 0) as any as S.Schema<RestoreDashboardVersionRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestoreDashboardVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18385,7 +18467,7 @@ export const restoreDataset: API.OperationMethod<
   RestoreDatasetError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5680, __c355, 0) as any as S.Schema<RestoreDatasetRequest>,
+  input: __S(5712, __c357, 0) as any as S.Schema<RestoreDatasetRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestoreDatasetResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18408,7 +18490,7 @@ export const restoreDatasetVersion: API.OperationMethod<
   RestoreDatasetVersionError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c356, 0) as any as S.Schema<RestoreDatasetVersionRequest>,
+  input: __S(5728, __c358, 0) as any as S.Schema<RestoreDatasetVersionRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<RestoreDatasetVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18430,8 +18512,8 @@ export const restoreSemanticView: API.OperationMethod<
   RestoreSemanticViewError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5712, __c357, 0) as any as S.Schema<RestoreSemanticViewRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<RestoreSemanticViewResponse>,
+  input: __S(5744, __c359, 0) as any as S.Schema<RestoreSemanticViewRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<RestoreSemanticViewResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18448,8 +18530,8 @@ export const stopChartData: API.OperationMethod<
   StopChartDataError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c358, 0) as any as S.Schema<StopChartDataRequest>,
-  output: __S(5730, __c358, 2) as any as S.Schema<StopChartDataResponse>,
+  input: __S(5760, __c360, 0) as any as S.Schema<StopChartDataRequest>,
+  output: __S(5762, __c360, 2) as any as S.Schema<StopChartDataResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18466,8 +18548,8 @@ export const stopQuery: API.OperationMethod<
   StopQueryError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5744, __c359, 0) as any as S.Schema<StopQueryRequest>,
-  output: __S(6304, __c394, 0) as any as S.Schema<StopQueryResponse>,
+  input: __S(5776, __c361, 0) as any as S.Schema<StopQueryRequest>,
+  output: __S(6336, __c396, 0) as any as S.Schema<StopQueryResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18484,8 +18566,8 @@ export const subscribeReport: API.OperationMethod<
   SubscribeReportError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5761, __c360, 1) as any as S.Schema<SubscribeReportRequest>,
-  output: __S(5250, __c328, 2) as any as S.Schema<SubscribeReportResponse>,
+  input: __S(5793, __c362, 1) as any as S.Schema<SubscribeReportRequest>,
+  output: __S(5282, __c330, 2) as any as S.Schema<SubscribeReportResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18502,7 +18584,7 @@ export const syncDatabasePermissions: API.OperationMethod<
   SyncDatabasePermissionsError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5776, __c361, 0) as any as S.Schema<SyncDatabasePermissionsRequest>,
+  input: __S(5808, __c363, 0) as any as S.Schema<SyncDatabasePermissionsRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<SyncDatabasePermissionsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18520,7 +18602,7 @@ export const testDatabaseConnection: API.OperationMethod<
   TestDatabaseConnectionError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c362, 0) as any as S.Schema<TestDatabaseConnectionRequest>,
+  input: __S(5824, __c364, 0) as any as S.Schema<TestDatabaseConnectionRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<TestDatabaseConnectionResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18542,8 +18624,8 @@ export const updateCanvasDraft: API.OperationMethod<
   UpdateCanvasDraftError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5808, __c363, 0) as any as S.Schema<UpdateCanvasDraftRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<UpdateCanvasDraftResponse>,
+  input: __S(5840, __c365, 0) as any as S.Schema<UpdateCanvasDraftRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<UpdateCanvasDraftResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18560,8 +18642,8 @@ export const updateTag: API.OperationMethod<
   UpdateTagError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5840, __c365, 0) as any as S.Schema<UpdateTagRequest>,
-  output: __S(6560, __c410, 0) as any as S.Schema<UpdateTagResponse>,
+  input: __S(5872, __c367, 0) as any as S.Schema<UpdateTagRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<UpdateTagResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18582,7 +18664,7 @@ export const uploadDatabase: API.OperationMethod<
   UploadDatabaseError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c366, 0) as any as S.Schema<UploadDatabaseRequest>,
+  input: __S(5888, __c368, 0) as any as S.Schema<UploadDatabaseRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<UploadDatabaseResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18600,8 +18682,8 @@ export const uploadDatabaseMetadata: API.OperationMethod<
   UploadDatabaseMetadataError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5872, __c367, 0) as any as S.Schema<UploadDatabaseMetadataRequest>,
-  output: __S(5876, __c367, 4) as any as S.Schema<UploadDatabaseMetadataResponse>,
+  input: __S(5904, __c369, 0) as any as S.Schema<UploadDatabaseMetadataRequest>,
+  output: __S(5908, __c369, 4) as any as S.Schema<UploadDatabaseMetadataResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18621,7 +18703,7 @@ export const validateDatabaseParameters: API.OperationMethod<
   ValidateDatabaseParametersError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5889, __c368, 1) as any as S.Schema<ValidateDatabaseParametersRequest>,
+  input: __S(5921, __c370, 1) as any as S.Schema<ValidateDatabaseParametersRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<ValidateDatabaseParametersResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
@@ -18639,8 +18721,8 @@ export const validateDatabaseSql: API.OperationMethod<
   ValidateDatabaseSqlError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5904, __c369, 0) as any as S.Schema<ValidateDatabaseSqlRequest>,
-  output: __S(5922, __c370, 2) as any as S.Schema<ValidateDatabaseSqlResponse>,
+  input: __S(5936, __c371, 0) as any as S.Schema<ValidateDatabaseSqlRequest>,
+  output: __S(5954, __c372, 2) as any as S.Schema<ValidateDatabaseSqlResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18661,8 +18743,8 @@ export const validateDatasourceExpression: API.OperationMethod<
   ValidateDatasourceExpressionError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5936, __c371, 0) as any as S.Schema<ValidateDatasourceExpressionRequest>,
-  output: __S(5922, __c370, 2) as any as S.Schema<ValidateDatasourceExpressionResponse>,
+  input: __S(5968, __c373, 0) as any as S.Schema<ValidateDatasourceExpressionRequest>,
+  output: __S(5954, __c372, 2) as any as S.Schema<ValidateDatasourceExpressionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18679,8 +18761,8 @@ export const validateWidgetsType: API.OperationMethod<
   ValidateWidgetsTypeError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c372, 0) as any as S.Schema<ValidateWidgetsTypeRequest>,
-  output: __S(5954, __c372, 2) as any as S.Schema<ValidateWidgetsTypeResponse>,
+  input: __S(5984, __c374, 0) as any as S.Schema<ValidateWidgetsTypeRequest>,
+  output: __S(5986, __c374, 2) as any as S.Schema<ValidateWidgetsTypeResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -19024,12 +19106,12 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(6240, __c390, 0)),
-          data: S.optional(__S(6240, __c390, 0)),
-          expanded_columns: S.optional(__S(6240, __c390, 0)),
+          columns: S.optional(__S(6272, __c392, 0)),
+          data: S.optional(__S(6272, __c392, 0)),
+          expanded_columns: S.optional(__S(6272, __c392, 0)),
           query: S.optional(__S(272, __c17, 0)),
           query_id: S.optional(S.Number),
-          selected_columns: S.optional(__S(6240, __c390, 0)),
+          selected_columns: S.optional(__S(6272, __c392, 0)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryExecutionResponseSchema" });
@@ -19070,7 +19152,7 @@ function __c20(j: number): any {
         S.Struct({
           pk: S.Number.pipe(T.Label()),
           download_reason: S.optional(S.String.pipe(T.Query())),
-          active_data_mask: S.optional(__S(2672, __c167, 0)),
+          active_data_mask: S.optional(__S(2688, __c168, 0)),
           mode: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/{pk}/export_xlsx/", code: 200 })),
       ).annotate({ identifier: "ExportDashboardXlsxRequest" });
@@ -19301,12 +19383,12 @@ function __c31(j: number): any {
         S.Struct({
           certification_details: S.optional(S.NullOr(S.String)),
           certified_by: S.optional(S.NullOr(S.String)),
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on: S.optional(S.NullOr(S.String)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           id: S.optional(S.Number),
           slug: S.optional(S.NullOr(S.String)),
           title: S.String,
@@ -19353,12 +19435,12 @@ function __c32(j: number): any {
         S.Struct({
           certification_details: S.optional(S.NullOr(S.String)),
           certified_by: S.optional(S.NullOr(S.String)),
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           css: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           external_url: S.optional(S.NullOr(S.String)),
           id: S.optional(S.Number),
           is_managed_externally: S.optional(S.Boolean),
@@ -19369,7 +19451,7 @@ function __c32(j: number): any {
           title: S.String,
           url: S.optional(S.Unknown),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(6449, __c403, 1)),
+          viewers: S.optional(__S(6481, __c405, 1)),
         }),
       ).annotate({ identifier: "CanvasRestApiGet" });
     case 3:
@@ -19756,9 +19838,9 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           created_on: S.optional(S.NullOr(S.String)),
           css: S.optional(S.NullOr(S.String)),
           id: S.optional(S.Number),
@@ -19794,9 +19876,9 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           css: S.optional(S.NullOr(S.String)),
           id: S.optional(S.Number),
           template_name: S.optional(S.NullOr(S.String)),
@@ -20152,7 +20234,7 @@ function __c72(j: number): any {
         S.Struct({
           id_or_uuid: S.String.pipe(T.Label()),
           placement_id: S.String.pipe(T.Label()),
-          runtime_filters: S.optional(__S(6240, __c390, 0)),
+          runtime_filters: S.optional(__S(6272, __c392, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -20164,7 +20246,7 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          inline_data: S.optional(__S(6240, __c390, 0)),
+          inline_data: S.optional(__S(6272, __c392, 0)),
           language: S.optional(S.String),
           name: S.optional(S.String),
           query: S.optional(S.String),
@@ -20230,11 +20312,11 @@ function __c74(j: number): any {
           impersonate_user: S.optional(S.Boolean),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           masked_encrypted_extra: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(2672, __c167, 0)),
-          parameters_schema: S.optional(__S(2672, __c167, 0)),
+          parameters: S.optional(__S(2688, __c168, 0)),
+          parameters_schema: S.optional(__S(2688, __c168, 0)),
           server_cert: S.optional(S.NullOr(S.String)),
           sqlalchemy_uri: S.optional(S.String),
-          ssh_tunnel: S.optional(S.NullOr(__S(3744, __c234, 0))),
+          ssh_tunnel: S.optional(S.NullOr(__S(3776, __c236, 0))),
           uuid: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseConnectionSchemaOutput" });
@@ -20645,7 +20727,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           catalog: S.optional(S.NullOr(S.String)),
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_by_name: S.optional(S.Unknown),
           changed_on_delta_humanized: S.optional(S.Unknown),
           changed_on_utc: S.optional(S.Unknown),
@@ -20653,7 +20735,7 @@ function __c90(j: number): any {
           datasource_type: S.optional(S.Unknown),
           default_endpoint: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           explore_url: S.optional(S.Unknown),
           extra: S.optional(S.NullOr(S.String)),
           id: S.optional(S.Number),
@@ -20775,7 +20857,7 @@ function __c91(j: number): any {
           datasource_type: S.optional(S.Unknown),
           default_endpoint: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           extra: S.optional(S.NullOr(S.String)),
           fetch_values_predicate: S.optional(S.NullOr(S.String)),
           filter_select_enabled: S.optional(S.NullOr(S.Boolean)),
@@ -20937,7 +21019,7 @@ function __c99(j: number): any {
           intervalEndColumn: S.optional(S.NullOr(S.String)),
           name: S.String,
           opacity: S.optional(S.NullOr(S.String)),
-          overrides: S.optional(S.NullOr(__S(1680, __c105, 0))),
+          overrides: S.optional(S.NullOr(__S(1696, __c106, 0))),
           show: S.Boolean,
           showLabel: S.optional(S.NullOr(S.Boolean)),
           showMarkers: S.Boolean,
@@ -20955,6 +21037,7 @@ function __c99(j: number): any {
       return S.suspend(() =>
         S.Struct({
           column_order: S.optional(S.NullOr(__S(1632, __c102, 0))),
+          dimension_grains: S.optional(__S(1664, __c104, 0)),
           having: S.optional(S.String),
           instant_time_comparison_range: S.optional(S.NullOr(S.String)),
           relative_end: S.optional(S.String),
@@ -20980,28 +21063,28 @@ function __c99(j: number): any {
           annotation_layers: S.optional(S.NullOr(__S(1586, __c99, 2))),
           applied_time_extras: S.optional(S.NullOr(S.Unknown)),
           apply_fetch_values_predicate: S.optional(S.NullOr(S.Boolean)),
-          columns: S.optional(S.NullOr(__S(6240, __c390, 0))),
+          columns: S.optional(S.NullOr(__S(6272, __c392, 0))),
           datasource: S.optional(S.NullOr(__S(1584, __c99, 0))),
           extras: S.optional(S.NullOr(__S(1587, __c99, 3))),
-          filters: S.optional(S.NullOr(__S(1665, __c104, 1))),
+          filters: S.optional(S.NullOr(__S(1681, __c105, 1))),
           force_nonce: S.optional(S.NullOr(S.String)),
           granularity: S.optional(S.NullOr(S.String)),
           granularity_sqla: S.optional(S.NullOr(S.String)),
           group_others_when_limit_reached: S.optional(S.NullOr(S.Boolean)),
-          groupby: S.optional(S.NullOr(__S(6240, __c390, 0))),
+          groupby: S.optional(S.NullOr(__S(6272, __c392, 0))),
           grouping_sets: S.optional(S.NullOr(__S(1616, __c101, 0))),
           having: S.optional(S.NullOr(S.String)),
           is_rowcount: S.optional(S.NullOr(S.Boolean)),
           is_timeseries: S.optional(S.NullOr(S.Boolean)),
           is_window_totals: S.optional(S.NullOr(S.Boolean)),
-          metrics: S.optional(S.NullOr(__S(6240, __c390, 0))),
+          metrics: S.optional(S.NullOr(__S(6272, __c392, 0))),
           order_desc: S.optional(S.NullOr(S.Boolean)),
-          orderby: S.optional(S.NullOr(__S(6240, __c390, 0))),
+          orderby: S.optional(S.NullOr(__S(6272, __c392, 0))),
           post_processing: S.optional(S.NullOr(__S(1589, __c99, 5))),
           result_type: S.optional(S.NullOr(S.String)),
           row_limit: S.optional(S.NullOr(S.Number)),
           row_offset: S.optional(S.NullOr(S.Number)),
-          series_columns: S.optional(S.NullOr(__S(6240, __c390, 0))),
+          series_columns: S.optional(S.NullOr(__S(6272, __c392, 0))),
           series_limit: S.optional(S.NullOr(S.Number)),
           series_limit_metric: S.optional(S.NullOr(S.Unknown)),
           time_compare_full_range: S.optional(S.NullOr(S.Boolean)),
@@ -21095,20 +21178,20 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           annotation_data: S.optional(S.NullOr(__S(1651, __c103, 3))),
-          applied_filters: S.optional(__S(6240, __c390, 0)),
+          applied_filters: S.optional(__S(6272, __c392, 0)),
           cache_key: S.NullOr(S.String),
           cache_timeout: S.NullOr(S.Number),
           cached_dttm: S.NullOr(S.String),
           colnames: S.optional(__S(1632, __c102, 0)),
           coltypes: S.optional(__S(48, __c3, 0)),
-          data: S.optional(__S(6240, __c390, 0)),
+          data: S.optional(__S(6272, __c392, 0)),
           detected_currency: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(S.String)),
           from_dttm: S.optional(S.NullOr(S.Number)),
           is_cached: S.Boolean,
           queried_dttm: S.NullOr(S.String),
           query: S.optional(S.NullOr(S.String)),
-          rejected_filters: S.optional(__S(6240, __c390, 0)),
+          rejected_filters: S.optional(__S(6272, __c392, 0)),
           rowcount: S.optional(S.Number),
           semantic_cache_status: S.optional(S.NullOr(S.String)),
           stacktrace: S.optional(S.NullOr(S.String)),
@@ -21132,26 +21215,32 @@ function __c103(j: number): any {
 function __c104(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+  }
+}
+function __c105(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           col: S.Unknown,
-          grain: S.optional(S.String),
+          grain: S.optional(S.NullOr(S.String)),
           isExtra: S.optional(S.Boolean),
           op: S.String,
           val: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "ChartDataFilter" });
     case 1:
-      return S.Array(__S(1664, __c104, 0));
+      return S.Array(__S(1680, __c105, 0));
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21161,7 +21250,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GetDatasetRelatedObjectsRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21182,13 +21271,13 @@ function __c107(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          charts: S.optional(__S(1712, __c107, 0)),
-          dashboards: S.optional(__S(1713, __c107, 1)),
+          charts: S.optional(__S(1728, __c108, 0)),
+          dashboards: S.optional(__S(1729, __c108, 1)),
         }),
       ).annotate({ identifier: "DatasetRelatedObjectsResponse" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21200,7 +21289,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "GetDatasetRelatedObjectsRequest2" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21217,7 +21306,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "GetDatasetVersionRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21227,7 +21316,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetDatasourceRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21244,7 +21333,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetDatasourceByDatasourceIdRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21259,7 +21348,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetEmbeddedDashboardRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21272,7 +21361,7 @@ function __c113(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/explore/", code: 200 })),
       ).annotate({ identifier: "GetExploreRequest" });
     case 1:
-      return S.Array(__S(6240, __c390, 0));
+      return S.Array(__S(6272, __c392, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21282,17 +21371,17 @@ function __c113(j: number): any {
           id: S.optional(S.Number),
           inherited: S.optional(S.Boolean),
           name: S.optional(S.String),
-          roles: S.optional(__S(1825, __c114, 1)),
+          roles: S.optional(__S(1841, __c115, 1)),
         }),
       ).annotate({ identifier: "RlsFilter" });
     case 3:
-      return S.Array(__S(1810, __c113, 2));
+      return S.Array(__S(1826, __c114, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           cache_timeout: S.optional(S.Number),
           column_formats: S.optional(S.Unknown),
-          columns: S.optional(__S(6240, __c390, 0)),
+          columns: S.optional(__S(6272, __c392, 0)),
           database: S.optional(S.Unknown),
           datasource_name: S.optional(S.String),
           default_endpoint: S.optional(S.String),
@@ -21303,18 +21392,18 @@ function __c113(j: number): any {
           fetch_values_predicate: S.optional(S.String),
           filter_select: S.optional(S.Boolean),
           filter_select_enabled: S.optional(S.Boolean),
-          granularity_sqla: S.optional(__S(1809, __c113, 1)),
+          granularity_sqla: S.optional(__S(1825, __c114, 1)),
           health_check_message: S.optional(S.String),
           id: S.optional(S.Number),
           is_sqllab_view: S.optional(S.Boolean),
           main_dttm_col: S.optional(S.String),
-          metrics: S.optional(__S(6240, __c390, 0)),
+          metrics: S.optional(__S(6272, __c392, 0)),
           name: S.optional(S.String),
           offset: S.optional(S.Number),
           order_by_choices: S.optional(__S(1616, __c101, 0)),
           params: S.optional(S.Unknown),
           perm: S.optional(S.String),
-          rls_filters: S.optional(__S(1811, __c113, 3)),
+          rls_filters: S.optional(__S(1827, __c114, 3)),
           schema: S.optional(S.String),
           select_star: S.optional(S.String),
           sql: S.optional(S.String),
@@ -21352,15 +21441,15 @@ function __c113(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dataset: S.optional(__S(1812, __c113, 4)),
+          dataset: S.optional(__S(1828, __c114, 4)),
           form_data: S.optional(S.Unknown),
           message: S.optional(S.String),
-          slice: S.optional(__S(1813, __c113, 5)),
+          slice: S.optional(__S(1829, __c114, 5)),
         }),
       ).annotate({ identifier: "ExploreContextSchema" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21370,10 +21459,10 @@ function __c114(j: number): any {
         }),
       ).annotate({ identifier: "RlsRole" });
     case 1:
-      return S.Array(__S(1824, __c114, 0));
+      return S.Array(__S(1840, __c115, 0));
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21389,7 +21478,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetExploreFormDataResponse" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21399,7 +21488,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetExplorePermalinkRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21408,7 +21497,7 @@ function __c117(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/log/", code: 200 })),
       ).annotate({ identifier: "GetLogRequest" });
     case 1:
-      return S.Array(__S(1889, __c118, 1));
+      return S.Array(__S(1905, __c119, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21419,12 +21508,12 @@ function __c117(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(1873, __c117, 1)),
+          result: S.optional(__S(1889, __c118, 1)),
         }),
       ).annotate({ identifier: "GetLogResponse" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21445,13 +21534,13 @@ function __c118(j: number): any {
           json: S.optional(S.NullOr(S.String)),
           referrer: S.optional(S.NullOr(S.String)),
           slice_id: S.optional(S.NullOr(S.Number)),
-          user: S.optional(__S(1888, __c118, 0)),
+          user: S.optional(__S(1904, __c119, 0)),
           user_id: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "LogRestApiGetList" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21461,7 +21550,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CreateChartFavoriteRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21471,7 +21560,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CreateChartFavoriteResponse" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21486,14 +21575,14 @@ function __c121(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(1889, __c118, 1)),
+          result: S.optional(__S(1905, __c119, 1)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetLogByPkResponse" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21501,14 +21590,14 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetMeRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
           first_name: S.optional(S.String),
-          groups: S.optional(__S(1825, __c114, 1)),
+          groups: S.optional(__S(1841, __c115, 1)),
           id: S.optional(S.Number),
           is_active: S.optional(S.Boolean),
           is_anonymous: S.optional(S.Boolean),
@@ -21520,12 +21609,12 @@ function __c123(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(1968, __c123, 0)),
+          result: S.optional(__S(1984, __c124, 0)),
         }),
       ).annotate({ identifier: "GetMeResponse" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21533,7 +21622,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "GetMeRolesRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21551,7 +21640,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           changed_on: S.optional(S.String),
-          database: S.optional(__S(2001, __c125, 1)),
+          database: S.optional(__S(2017, __c126, 1)),
           end_time: S.optional(S.Number),
           executed_sql: S.optional(S.String),
           id: S.optional(S.Number),
@@ -21569,7 +21658,7 @@ function __c125(j: number): any {
         }),
       ).annotate({ identifier: "QueryRestApiGetList" });
     case 3:
-      return S.Array(__S(2002, __c125, 2));
+      return S.Array(__S(2018, __c126, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -21580,12 +21669,12 @@ function __c125(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2003, __c125, 3)),
+          result: S.optional(__S(2019, __c126, 3)),
         }),
       ).annotate({ identifier: "GetQueryResponse" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21600,21 +21689,21 @@ function __c126(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2032, __c127, 0)),
+          result: S.optional(__S(2048, __c128, 0)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetQueryByPkResponse" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           changed_on: S.optional(S.NullOr(S.String)),
           client_id: S.String,
-          database: __S(5040, __c315, 0),
+          database: __S(5072, __c317, 0),
           end_result_backend_time: S.optional(S.NullOr(S.Number)),
           end_time: S.optional(S.NullOr(S.Number)),
           error_message: S.optional(S.NullOr(S.String)),
@@ -21641,7 +21730,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "QueryRestApiGet" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21652,7 +21741,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "GetQueryDistinctRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21663,7 +21752,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "GetQueryRelatedRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21679,7 +21768,7 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "ReportScheduleRestApiGetListReportRecipients" });
     case 2:
-      return S.Array(__S(2081, __c130, 1));
+      return S.Array(__S(2097, __c131, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -21695,19 +21784,19 @@ function __c130(j: number): any {
           crontab_humanized: S.optional(S.Unknown),
           dashboard_id: S.optional(S.NullOr(S.Unknown)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           extra: S.optional(S.Unknown),
           id: S.optional(S.Number),
           last_eval_dttm: S.optional(S.NullOr(S.String)),
           last_state: S.optional(S.NullOr(S.String)),
           name: S.String,
-          recipients: __S(2082, __c130, 2),
+          recipients: __S(2098, __c131, 2),
           report_format: S.optional(S.NullOr(S.String)),
           retry_max_attempts: S.optional(S.Number),
           retry_notify_owners: S.optional(S.Boolean),
           retry_notify_recipients: S.optional(S.Boolean),
           retry_on_failure: S.optional(S.Boolean),
-          run_as: S.optional(__S(5040, __c315, 0)),
+          run_as: S.optional(__S(5072, __c317, 0)),
           run_as_type: S.optional(S.NullOr(S.String)),
           send_failed_reports: S.optional(S.Boolean),
           timezone: S.optional(S.String),
@@ -21715,7 +21804,7 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "ReportScheduleRestApiGetList" });
     case 4:
-      return S.Array(__S(2083, __c130, 3));
+      return S.Array(__S(2099, __c131, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -21726,12 +21815,12 @@ function __c130(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2084, __c130, 4)),
+          result: S.optional(__S(2100, __c131, 4)),
         }),
       ).annotate({ identifier: "GetReportResponse" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21764,20 +21853,20 @@ function __c131(j: number): any {
         }),
       ).annotate({ identifier: "ReportScheduleRestApiGetReportRecipients" });
     case 4:
-      return S.Array(__S(2099, __c131, 3));
+      return S.Array(__S(2115, __c132, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.NullOr(S.Boolean)),
-          chart: S.optional(__S(2097, __c131, 1)),
+          chart: S.optional(__S(2113, __c132, 1)),
           context_markdown: S.optional(S.NullOr(S.String)),
           creation_method: S.optional(S.NullOr(S.String)),
           crontab: S.String,
           custom_width: S.optional(S.NullOr(S.Number)),
-          dashboard: S.optional(__S(2098, __c131, 2)),
-          database: S.optional(__S(2112, __c132, 0)),
+          dashboard: S.optional(__S(2114, __c132, 2)),
+          database: S.optional(__S(2128, __c133, 0)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           email_subject: S.optional(S.NullOr(S.String)),
           extra: S.optional(S.Unknown),
           force_screenshot: S.optional(S.NullOr(S.Boolean)),
@@ -21790,15 +21879,15 @@ function __c131(j: number): any {
           last_value_row_json: S.optional(S.NullOr(S.String)),
           log_retention: S.optional(S.NullOr(S.Number)),
           name: S.String,
-          recipients: __S(2100, __c131, 4),
+          recipients: __S(2116, __c132, 4),
           report_format: S.optional(S.NullOr(S.String)),
           retry_max_attempts: S.optional(S.Number),
           retry_notify_owners: S.optional(S.Boolean),
           retry_notify_recipients: S.optional(S.Boolean),
           retry_on_failure: S.optional(S.Boolean),
-          run_alert_query_as: S.optional(__S(6432, __c402, 0)),
+          run_alert_query_as: S.optional(__S(6464, __c404, 0)),
           run_alert_query_as_type: S.optional(S.NullOr(S.String)),
-          run_as: S.optional(__S(6432, __c402, 0)),
+          run_as: S.optional(__S(6464, __c404, 0)),
           run_as_type: S.optional(S.NullOr(S.String)),
           send_failed_reports: S.optional(S.Boolean),
           sql: S.optional(S.NullOr(S.String)),
@@ -21815,14 +21904,14 @@ function __c131(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2101, __c131, 5)),
+          result: S.optional(__S(2117, __c132, 5)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetReportByPkResponse" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21833,7 +21922,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "ReportScheduleRestApiGetDatabase" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21845,12 +21934,12 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           default_executor: S.optional(S.NullOr(S.String)),
-          result: S.optional(__S(2144, __c134, 0)),
+          result: S.optional(__S(2160, __c135, 0)),
         }),
       ).annotate({ identifier: "GetReportConfigurationResponse" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21865,7 +21954,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "ReportConfigurationSchema" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21878,12 +21967,12 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          result: S.optional(__S(2176, __c136, 0)),
+          result: S.optional(__S(2192, __c137, 0)),
         }),
       ).annotate({ identifier: "CreateCssTemplateResponse" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21894,7 +21983,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "CssTemplateRestApiPost" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21908,12 +21997,12 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          result: S.optional(__S(2208, __c138, 0)),
+          result: S.optional(__S(2224, __c139, 0)),
         }),
       ).annotate({ identifier: "GetReportLogResponse" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21931,7 +22020,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "ReportExecutionLogRestApiGet" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21942,7 +22031,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "GetReportRelatedRequest" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21966,7 +22055,7 @@ function __c140(j: number): any {
         }),
       ).annotate({ identifier: "RLSRestApiGetList" });
     case 2:
-      return S.Array(__S(2241, __c140, 1));
+      return S.Array(__S(2257, __c141, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -21977,12 +22066,12 @@ function __c140(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2242, __c140, 2)),
+          result: S.optional(__S(2258, __c141, 2)),
         }),
       ).annotate({ identifier: "GetRowlevelsecurityResponse" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22010,14 +22099,14 @@ function __c141(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2257, __c141, 1)),
+          result: S.optional(__S(2273, __c142, 1)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetRowlevelsecurityByPkResponse" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22034,7 +22123,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "GetRowlevelsecurityRelatedRequest" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22046,12 +22135,12 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           catalog: S.optional(S.NullOr(S.String)),
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on: S.optional(S.NullOr(S.String)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           created_on: S.optional(S.NullOr(S.String)),
-          database: S.optional(__S(2112, __c132, 0)),
+          database: S.optional(__S(2128, __c133, 0)),
           db_id: S.optional(S.NullOr(S.Unknown)),
           description: S.optional(S.NullOr(S.String)),
           extra: S.optional(S.Unknown),
@@ -22062,11 +22151,11 @@ function __c143(j: number): any {
           schema: S.optional(S.NullOr(S.String)),
           sql: S.optional(S.NullOr(S.String)),
           sql_tables: S.optional(S.Unknown),
-          tags: S.optional(__S(2305, __c144, 1)),
+          tags: S.optional(__S(2321, __c145, 1)),
         }),
       ).annotate({ identifier: "SavedQueryRestApiGetList" });
     case 2:
-      return S.Array(__S(2289, __c143, 1));
+      return S.Array(__S(2305, __c144, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22077,12 +22166,12 @@ function __c143(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2290, __c143, 2)),
+          result: S.optional(__S(2306, __c144, 2)),
         }),
       ).annotate({ identifier: "GetSavedQueryResponse" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22093,10 +22182,10 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "SavedQueryRestApiGetListTag" });
     case 1:
-      return S.Array(__S(2304, __c144, 0));
+      return S.Array(__S(2320, __c145, 0));
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22109,11 +22198,11 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           catalog: S.optional(S.NullOr(S.String)),
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on: S.optional(S.NullOr(S.String)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
-          database: S.optional(__S(2112, __c132, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
+          database: S.optional(__S(2128, __c133, 0)),
           description: S.optional(S.NullOr(S.String)),
           id: S.optional(S.Number),
           label: S.optional(S.NullOr(S.String)),
@@ -22129,14 +22218,14 @@ function __c145(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2321, __c145, 1)),
+          result: S.optional(__S(2337, __c146, 1)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSavedQueryByPkResponse" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22149,7 +22238,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "GetSavedQueryDistinctRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22159,7 +22248,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "GetSavedQueryExportRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22172,7 +22261,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "GetSavedQueryRelatedRequest" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -22186,7 +22275,7 @@ function __c149(j: number): any {
           css: S.optional(S.String),
           dashboard_title: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(2384, __c149, 0)),
+          editors: S.optional(__S(2400, __c150, 0)),
           external_url: S.optional(S.NullOr(S.String)),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           json_metadata: S.optional(S.String),
@@ -22195,7 +22284,7 @@ function __c149(j: number): any {
           slug: S.optional(S.NullOr(S.String)),
           theme_id: S.optional(S.NullOr(S.Number)),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(2385, __c149, 1)),
+          viewers: S.optional(__S(2401, __c150, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/", code: 200 })),
       ).annotate({ identifier: "CreateDashboardRequest" });
     case 3:
@@ -22210,7 +22299,7 @@ function __c149(j: number): any {
           css: S.optional(S.String),
           dashboard_title: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(2387, __c149, 3)),
+          editors: S.optional(__S(2403, __c150, 3)),
           external_url: S.optional(S.NullOr(S.String)),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           json_metadata: S.optional(S.String),
@@ -22219,19 +22308,19 @@ function __c149(j: number): any {
           slug: S.optional(S.NullOr(S.String)),
           theme_id: S.optional(S.NullOr(S.Number)),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(2388, __c149, 4)),
+          viewers: S.optional(__S(2404, __c150, 4)),
         }),
       ).annotate({ identifier: "DashboardRestApiPost" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(2389, __c149, 5)),
+          result: S.optional(__S(2405, __c150, 5)),
         }),
       ).annotate({ identifier: "CreateDashboardResponse" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22241,7 +22330,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "GetSecurityCsrfTokenRequest" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22256,14 +22345,14 @@ function __c151(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2434, __c152, 2)),
+          result: S.optional(__S(2450, __c153, 2)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSecurityGroupResponse" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22273,7 +22362,7 @@ function __c152(j: number): any {
         }),
       ).annotate({ identifier: "SupersetGroupApiGetUser" });
     case 1:
-      return S.Array(__S(2432, __c152, 0));
+      return S.Array(__S(2448, __c153, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22281,13 +22370,13 @@ function __c152(j: number): any {
           id: S.optional(S.Number),
           label: S.optional(S.NullOr(S.String)),
           name: S.String,
-          roles: S.optional(__S(2464, __c154, 0)),
-          users: S.optional(__S(2433, __c152, 1)),
+          roles: S.optional(__S(2480, __c155, 0)),
+          users: S.optional(__S(2449, __c153, 1)),
         }),
       ).annotate({ identifier: "SupersetGroupApiGet" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22298,13 +22387,13 @@ function __c153(j: number): any {
       ).annotate({ identifier: "SupersetGroupApiGetRole" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2448, __c153, 0));
+      return S.Array(__S(2464, __c154, 0));
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22313,7 +22402,7 @@ function __c155(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/security/groups/", code: 200 })),
       ).annotate({ identifier: "GetSecurityGroupsRequest" });
     case 1:
-      return S.Array(__S(2434, __c152, 2));
+      return S.Array(__S(2450, __c153, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22324,12 +22413,12 @@ function __c155(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2481, __c155, 1)),
+          result: S.optional(__S(2497, __c156, 1)),
         }),
       ).annotate({ identifier: "GetSecurityGroupsResponse" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22339,7 +22428,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "GetSecurityPermissionsRequest" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22351,12 +22440,12 @@ function __c157(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2464, __c154, 0)),
+          result: S.optional(__S(2480, __c155, 0)),
         }),
       ).annotate({ identifier: "GetSecurityPermissionsResponse" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22367,7 +22456,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "GetSecurityPermissionsByPkRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22375,14 +22464,14 @@ function __c159(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2448, __c153, 0)),
+          result: S.optional(__S(2464, __c154, 0)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSecurityPermissionsByPkResponse" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22399,26 +22488,26 @@ function __c160(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2576, __c161, 0)),
+          result: S.optional(__S(2592, __c162, 0)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSecurityPermissionsResourceResponse" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          permission: __S(6080, __c380, 0),
-          view_menu: __S(6080, __c380, 0),
+          permission: __S(6112, __c382, 0),
+          view_menu: __S(6112, __c382, 0),
         }),
       ).annotate({ identifier: "SupersetPermissionViewMenuApiGet" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22429,7 +22518,7 @@ function __c162(j: number): any {
         ),
       ).annotate({ identifier: "GetSecurityPermissionsResourcesRequest" });
     case 1:
-      return S.Array(__S(2576, __c161, 0));
+      return S.Array(__S(2592, __c162, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22440,12 +22529,12 @@ function __c162(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2593, __c162, 1)),
+          result: S.optional(__S(2609, __c163, 1)),
         }),
       ).annotate({ identifier: "GetSecurityPermissionsResourcesResponse" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22456,7 +22545,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "GetSecurityResourceRequest" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22466,7 +22555,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "GetSecurityResourcesRequest" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22477,7 +22566,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "GetSecurityRoleRequest" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22485,8 +22574,8 @@ function __c166(j: number): any {
           pk: S.Number.pipe(T.Label()),
           activeTabs: S.optional(__S(1632, __c102, 0)),
           anchor: S.optional(S.String),
-          dataMask: S.optional(__S(2672, __c167, 0)),
-          urlParams: S.optional(__S(6240, __c390, 0)),
+          dataMask: S.optional(__S(2688, __c168, 0)),
+          urlParams: S.optional(__S(6272, __c392, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -22508,13 +22597,13 @@ function __c166(j: number): any {
       ).annotate({ identifier: "DashboardCacheScreenshotResponseSchema" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22524,7 +22613,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "GetSecurityRolesRequest" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22552,7 +22641,7 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "SubjectRestApiGetList" });
     case 2:
-      return S.Array(__S(2705, __c169, 1));
+      return S.Array(__S(2721, __c170, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22563,12 +22652,12 @@ function __c169(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2706, __c169, 2)),
+          result: S.optional(__S(2722, __c170, 2)),
         }),
       ).annotate({ identifier: "GetSecuritySubjectResponse" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22596,16 +22685,16 @@ function __c170(j: number): any {
           changed_on: S.optional(S.NullOr(S.String)),
           created_on: S.optional(S.NullOr(S.String)),
           extra_search: S.optional(S.NullOr(S.String)),
-          group: S.optional(__S(2736, __c171, 0)),
+          group: S.optional(__S(2752, __c172, 0)),
           group_id: S.optional(S.NullOr(S.Unknown)),
           id: S.optional(S.Number),
           img: S.optional(S.Unknown),
           label: S.String,
-          role: S.optional(__S(2448, __c153, 0)),
+          role: S.optional(__S(2464, __c154, 0)),
           role_id: S.optional(S.NullOr(S.Unknown)),
           secondary_label: S.optional(S.NullOr(S.String)),
           type: S.Number,
-          user: S.optional(__S(2721, __c170, 1)),
+          user: S.optional(__S(2737, __c171, 1)),
           user_id: S.optional(S.NullOr(S.Unknown)),
           uuid: S.optional(S.NullOr(S.String)),
         }),
@@ -22616,14 +22705,14 @@ function __c170(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2722, __c170, 2)),
+          result: S.optional(__S(2738, __c171, 2)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSecuritySubjectByPkResponse" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22636,7 +22725,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "SubjectRestApiGetGroup" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22651,40 +22740,40 @@ function __c172(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(2769, __c173, 1)),
+          result: S.optional(__S(2785, __c174, 1)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSecurityUserResponse" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2736, __c171, 0));
+      return S.Array(__S(2752, __c172, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           active: S.optional(S.NullOr(S.Boolean)),
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on: S.optional(S.NullOr(S.String)),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           created_on: S.optional(S.NullOr(S.String)),
           email: S.String,
           fail_login_count: S.optional(S.NullOr(S.Number)),
           first_name: S.String,
-          groups: S.optional(__S(2768, __c173, 0)),
+          groups: S.optional(__S(2784, __c174, 0)),
           id: S.optional(S.Number),
           last_login: S.optional(S.NullOr(S.String)),
           last_name: S.String,
           login_count: S.optional(S.NullOr(S.Number)),
-          roles: S.optional(__S(2464, __c154, 0)),
+          roles: S.optional(__S(2480, __c155, 0)),
           username: S.String,
         }),
       ).annotate({ identifier: "SupersetUserApiGet" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22701,14 +22790,14 @@ function __c174(j: number): any {
           description_columns: S.optional(__S(368, __c23, 0)),
           id: S.optional(S.String),
           label_columns: S.optional(__S(368, __c23, 0)),
-          result: S.optional(__S(5040, __c315, 0)),
+          result: S.optional(__S(5072, __c317, 0)),
           show_columns: S.optional(__S(1632, __c102, 0)),
           show_title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSecurityUserRegistrationResponse" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22728,7 +22817,7 @@ function __c175(j: number): any {
         }),
       ).annotate({ identifier: "UserRegistrationsRestAPIGetList" });
     case 2:
-      return S.Array(__S(2801, __c175, 1));
+      return S.Array(__S(2817, __c176, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22739,12 +22828,12 @@ function __c175(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2802, __c175, 2)),
+          result: S.optional(__S(2818, __c176, 2)),
         }),
       ).annotate({ identifier: "GetSecurityUserRegistrationsResponse" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22753,7 +22842,7 @@ function __c176(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/security/users/", code: 200 })),
       ).annotate({ identifier: "GetSecurityUsersRequest" });
     case 1:
-      return S.Array(__S(2769, __c173, 1));
+      return S.Array(__S(2785, __c174, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22764,12 +22853,12 @@ function __c176(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(2817, __c176, 1)),
+          result: S.optional(__S(2833, __c177, 1)),
         }),
       ).annotate({ identifier: "GetSecurityUsersResponse" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22777,7 +22866,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GetSemanticLayerRequest" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22787,7 +22876,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetSemanticLayerByUuidRequest" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22797,7 +22886,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "GetSemanticLayerConnectionsRequest" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22810,7 +22899,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "CreateDashboardEmbeddedRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22825,7 +22914,7 @@ function __c181(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allowed_domains: S.optional(__S(1632, __c102, 0)),
-          changed_by: S.optional(__S(2896, __c181, 0)),
+          changed_by: S.optional(__S(2912, __c182, 0)),
           changed_on: S.optional(S.String),
           dashboard_id: S.optional(S.String),
           uuid: S.optional(S.String),
@@ -22834,19 +22923,9 @@ function __c181(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(2897, __c181, 1)),
+          result: S.optional(__S(2913, __c182, 1)),
         }),
       ).annotate({ identifier: "CreateDashboardEmbeddedResponse" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/api/v1/semantic_layer/types", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetSemanticLayerTypesRequest" });
   }
 }
 function __c183(j: number): any {
@@ -22882,7 +22961,7 @@ function __c185(j: number): any {
         S.Struct({
           archived_count: S.optional(S.Number),
           blocking_reports: S.optional(S.Unknown),
-          dependents: S.optional(__S(6240, __c390, 0)),
+          dependents: S.optional(__S(6272, __c392, 0)),
           inaccessible_count: S.optional(S.Number),
           total: S.optional(S.Number),
         }),
@@ -23000,28 +23079,18 @@ function __c193(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pk: S.Number.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/{pk}/favorites/", code: 200 })),
-      ).annotate({ identifier: "CreateDashboardFavoriteRequest" });
-  }
-}
-function __c194(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           q: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/theme/", code: 200 })),
       ).annotate({ identifier: "GetThemeRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_by_name: S.optional(S.Unknown),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           created_on: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           id: S.optional(S.Number),
           is_system: S.optional(S.Boolean),
           is_system_dark: S.optional(S.Boolean),
@@ -23032,7 +23101,7 @@ function __c194(j: number): any {
         }),
       ).annotate({ identifier: "ThemeRestApiGetList" });
     case 2:
-      return S.Array(__S(3105, __c194, 1));
+      return S.Array(__S(3089, __c193, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23043,9 +23112,19 @@ function __c194(j: number): any {
           list_columns: S.optional(__S(1632, __c102, 0)),
           list_title: S.optional(S.String),
           order_columns: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(3106, __c194, 2)),
+          result: S.optional(__S(3090, __c193, 2)),
         }),
       ).annotate({ identifier: "GetThemeResponse" });
+  }
+}
+function __c194(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pk: S.Number.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/{pk}/favorites/", code: 200 })),
+      ).annotate({ identifier: "CreateDashboardFavoriteRequest" });
   }
 }
 function __c195(j: number): any {
@@ -23060,10 +23139,10 @@ function __c195(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          created_by: S.optional(__S(6464, __c404, 0)),
+          editors: S.optional(__S(6481, __c405, 1)),
           id: S.optional(S.Number),
           is_system: S.optional(S.Boolean),
           is_system_dark: S.optional(S.Boolean),
@@ -23149,7 +23228,7 @@ function __c200(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/widget/", code: 200 })),
       ).annotate({ identifier: "GetWidgetRequest" });
     case 1:
-      return S.Array(__S(6464, __c404, 0));
+      return S.Array(__S(6496, __c406, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23207,30 +23286,9 @@ function __c204(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pk: S.Number.pipe(T.Label()),
-          tab_id: S.optional(S.Number.pipe(T.Query())),
-          value: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/{pk}/filter_state", code: 200 })),
-      ).annotate({ identifier: "CreateDashboardFilterStateRequest" });
-  }
-}
-function __c205(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDashboardFilterStateResponse" });
-  }
-}
-function __c206(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           bundle: S.optional(S.String),
           encrypted_extra_secrets: S.optional(S.String),
+          ignore_unknown_fields: S.optional(S.Boolean),
           overwrite: S.optional(S.Boolean),
           passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
           sparse: S.optional(S.Boolean),
@@ -23248,13 +23306,47 @@ function __c206(j: number): any {
       ).annotate({ identifier: "ImportAssetRequest" });
   }
 }
+function __c205(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          warnings: S.optional(__S(1632, __c102, 0)),
+        }),
+      ).annotate({ identifier: "ImportAssetResponse" });
+  }
+}
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pk: S.Number.pipe(T.Label()),
+          tab_id: S.optional(S.Number.pipe(T.Query())),
+          value: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/{pk}/filter_state", code: 200 })),
+      ).annotate({ identifier: "CreateDashboardFilterStateRequest" });
+  }
+}
 function __c207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDashboardFilterStateResponse" });
+  }
+}
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           encrypted_extra_secrets: S.optional(S.String),
           formData: S.optional(S.String),
+          ignore_unknown_fields: S.optional(S.Boolean),
           overwrite: S.optional(S.Boolean),
           passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ssh_tunnel_passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -23271,7 +23363,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "ImportChartRequest" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23288,13 +23380,14 @@ function __c208(j: number): any {
       ).annotate({ identifier: "ImportCssTemplateRequest" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           encrypted_extra_secrets: S.optional(S.String),
           formData: S.optional(S.String),
+          ignore_unknown_fields: S.optional(S.Boolean),
           overwrite: S.optional(S.Boolean),
           overwrite_all: S.optional(S.Boolean),
           passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -23312,13 +23405,14 @@ function __c209(j: number): any {
       ).annotate({ identifier: "ImportDashboardRequest" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           encrypted_extra_secrets: S.optional(S.String),
           formData: S.optional(S.String),
+          ignore_unknown_fields: S.optional(S.Boolean),
           overwrite: S.optional(S.Boolean),
           passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ssh_tunnel_passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -23335,13 +23429,14 @@ function __c210(j: number): any {
       ).annotate({ identifier: "ImportDatabaseRequest" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           encrypted_extra_secrets: S.optional(S.String),
           formData: S.optional(S.String),
+          ignore_unknown_fields: S.optional(S.Boolean),
           overwrite: S.optional(S.Boolean),
           passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ssh_tunnel_passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -23360,13 +23455,14 @@ function __c211(j: number): any {
       ).annotate({ identifier: "ImportDatasetRequest" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           encrypted_extra_secrets: S.optional(S.String),
           formData: S.optional(S.String),
+          ignore_unknown_fields: S.optional(S.Boolean),
           overwrite: S.optional(S.Boolean),
           passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ssh_tunnel_passwords: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -23383,12 +23479,13 @@ function __c212(j: number): any {
       ).annotate({ identifier: "ImportSavedQueryRequest" });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           formData: S.optional(S.String),
+          ignore_unknown_fields: S.optional(S.Boolean),
           overwrite: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -23401,7 +23498,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "ImportThemeRequest" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23414,17 +23511,17 @@ function __c214(j: number): any {
         }),
       ).annotate({ identifier: "Datasource" });
     case 1:
-      return S.Array(__S(3424, __c214, 0));
+      return S.Array(__S(3440, __c215, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           datasource_uids: S.optional(__S(1632, __c102, 0)),
-          datasources: S.optional(__S(3425, __c214, 1)),
+          datasources: S.optional(__S(3441, __c215, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/cachekey/invalidate", code: 200 })),
       ).annotate({ identifier: "InvalidateCachekeyRequest" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23443,7 +23540,27 @@ function __c215(j: number): any {
       ).annotate({ identifier: "AdvancedDataTypeSchema" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/v1/advanced_data_type/types", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListAdvancedDataTypeTypesRequest" });
+  }
+}
+function __c218(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.optional(__S(1632, __c102, 0)),
+        }),
+      ).annotate({ identifier: "ListAdvancedDataTypeTypesResponse" });
+  }
+}
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
@@ -23451,16 +23568,16 @@ function __c216(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pk: S.String.pipe(T.Label()),
-          activeTabs: S.optional(S.NullOr(__S(3456, __c216, 0))),
+          activeTabs: S.optional(S.NullOr(__S(3504, __c219, 0))),
           anchor: S.optional(S.NullOr(S.String)),
           chartStates: S.optional(S.NullOr(S.Unknown)),
           dataMask: S.optional(S.NullOr(S.Unknown)),
-          urlParams: S.optional(S.NullOr(__S(3472, __c217, 0))),
+          urlParams: S.optional(S.NullOr(__S(3520, __c220, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/{pk}/permalink", code: 200 })),
       ).annotate({ identifier: "CreateDashboardPermalinkRequest" });
   }
 }
-function __c217(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.Unknown));
@@ -23473,27 +23590,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "CreateDashboardPermalinkResponse" });
   }
 }
-function __c218(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({ method: "GET", uri: "/api/v1/advanced_data_type/types", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListAdvancedDataTypeTypesRequest" });
-  }
-}
-function __c219(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          result: S.optional(__S(1632, __c102, 0)),
-        }),
-      ).annotate({ identifier: "ListAdvancedDataTypeTypesResponse" });
-  }
-}
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23514,9 +23611,9 @@ function __c220(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changed_by: S.optional(__S(3521, __c220, 1)),
+          changed_by: S.optional(__S(3537, __c221, 1)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(3521, __c220, 1)),
+          created_by: S.optional(__S(3537, __c221, 1)),
           end_dttm: S.optional(S.NullOr(S.String)),
           id: S.optional(S.Number),
           long_descr: S.optional(S.NullOr(S.String)),
@@ -23525,18 +23622,18 @@ function __c220(j: number): any {
         }),
       ).annotate({ identifier: "AnnotationRestApiGetList" });
     case 3:
-      return S.Array(__S(3522, __c220, 2));
+      return S.Array(__S(3538, __c221, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           ids: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(3523, __c220, 3)),
+          result: S.optional(__S(3539, __c221, 3)),
         }),
       ).annotate({ identifier: "ListAnnotationLayerAnnotationResponse" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23546,7 +23643,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "ListAnnotationLayerInfoRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23556,11 +23653,11 @@ function __c222(j: number): any {
         }),
       ).annotate({ identifier: "ListAnnotationLayerInfoResponseFiltersColumnNameItem" });
     case 1:
-      return S.Array(__S(3552, __c222, 0));
+      return S.Array(__S(3568, __c223, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          column_name: S.optional(__S(3553, __c222, 1)),
+          column_name: S.optional(__S(3569, __c223, 1)),
         }),
       ).annotate({ identifier: "ListAnnotationLayerInfoResponseFilters" });
     case 3:
@@ -23568,13 +23665,13 @@ function __c222(j: number): any {
         S.Struct({
           add_columns: S.optional(S.Unknown),
           edit_columns: S.optional(S.Unknown),
-          filters: S.optional(__S(3554, __c222, 2)),
+          filters: S.optional(__S(3570, __c223, 2)),
           permissions: S.optional(__S(1632, __c102, 0)),
         }),
       ).annotate({ identifier: "ListAnnotationLayerInfoResponse" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23584,7 +23681,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "ListCanvasInfoRequest" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23594,7 +23691,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "ListCanvasVersionsRequest" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(658, __c41, 2));
@@ -23602,12 +23699,12 @@ function __c225(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          result: S.optional(__S(3600, __c225, 0)),
+          result: S.optional(__S(3616, __c226, 0)),
         }),
       ).annotate({ identifier: "ListCanvasVersionsResponse" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23624,7 +23721,7 @@ function __c226(j: number): any {
         }),
       ).annotate({ identifier: "ListChartResponseResultItemDashboardsItem" });
     case 2:
-      return S.Array(__S(3617, __c226, 1));
+      return S.Array(__S(3633, __c227, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23638,15 +23735,15 @@ function __c226(j: number): any {
           cache_timeout: S.optional(S.NullOr(S.Number)),
           certification_details: S.optional(S.NullOr(S.String)),
           certified_by: S.optional(S.NullOr(S.String)),
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_by_name: S.optional(S.Unknown),
           changed_on_delta_humanized: S.optional(S.Unknown),
           changed_on_dttm: S.optional(S.Unknown),
           changed_on_utc: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           created_by_name: S.optional(S.Unknown),
           created_on_delta_humanized: S.optional(S.Unknown),
-          dashboards: S.optional(__S(3618, __c226, 2)),
+          dashboards: S.optional(__S(3634, __c227, 2)),
           datasource_id: S.optional(S.NullOr(S.Number)),
           datasource_name_text: S.optional(S.Unknown),
           datasource_type: S.optional(S.NullOr(S.String)),
@@ -23654,38 +23751,38 @@ function __c226(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           description_markeddown: S.optional(S.Unknown),
           edit_url: S.optional(S.Unknown),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           form_data: S.optional(S.Unknown),
           id: S.optional(S.Number),
           is_managed_externally: S.optional(S.Boolean),
           last_saved_at: S.optional(S.NullOr(S.String)),
-          last_saved_by: S.optional(__S(6432, __c402, 0)),
+          last_saved_by: S.optional(__S(6464, __c404, 0)),
           localized_name: S.optional(S.Unknown),
           params: S.optional(S.NullOr(S.String)),
           slice_name: S.optional(S.NullOr(S.String)),
           slice_url: S.optional(S.Unknown),
-          table: S.optional(__S(3619, __c226, 3)),
-          tags: S.optional(__S(2305, __c144, 1)),
+          table: S.optional(__S(3635, __c227, 3)),
+          tags: S.optional(__S(2321, __c145, 1)),
           thumbnail_url: S.optional(S.Unknown),
           url: S.optional(S.Unknown),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(6449, __c403, 1)),
+          viewers: S.optional(__S(6481, __c405, 1)),
           viz_type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListChartResponseResultItem" });
     case 5:
-      return S.Array(__S(3620, __c226, 4));
+      return S.Array(__S(3636, __c227, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           ids: S.optional(__S(48, __c3, 0)),
-          result: S.optional(__S(3621, __c226, 5)),
+          result: S.optional(__S(3637, __c227, 5)),
         }),
       ).annotate({ identifier: "ListChartResponse" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23701,12 +23798,12 @@ function __c227(j: number): any {
       ).annotate({ identifier: "ListChartActivityRequest" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          affected_charts: S.optional(__S(1825, __c114, 1)),
+          affected_charts: S.optional(__S(1841, __c115, 1)),
           charts: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ActivityImpact" });
@@ -23723,7 +23820,7 @@ function __c228(j: number): any {
           entity_uuid: S.optional(S.NullOr(S.String)),
           first_tracked_save: S.optional(S.Boolean),
           from_value: S.optional(S.NullOr(S.Unknown)),
-          impact: S.optional(S.NullOr(__S(3648, __c228, 0))),
+          impact: S.optional(S.NullOr(__S(3664, __c229, 0))),
           issued_at: S.optional(S.String),
           kind: S.optional(S.String),
           operation: S.optional(S.String),
@@ -23736,18 +23833,18 @@ function __c228(j: number): any {
         }),
       ).annotate({ identifier: "ActivityRecord" });
     case 2:
-      return S.Array(__S(3649, __c228, 1));
+      return S.Array(__S(3665, __c229, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          result: S.optional(__S(3650, __c228, 2)),
+          result: S.optional(__S(3666, __c229, 2)),
           truncated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ActivityResponse" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23762,7 +23859,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "ListChartDataRequest" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23781,16 +23878,16 @@ function __c230(j: number): any {
         }),
       ).annotate({ identifier: "ListChartDeckLayersResponseResultItem" });
     case 2:
-      return S.Array(__S(3681, __c230, 1));
+      return S.Array(__S(3697, __c231, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(3682, __c230, 2)),
+          result: S.optional(__S(3698, __c231, 2)),
         }),
       ).annotate({ identifier: "ListChartDeckLayersResponse" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23800,7 +23897,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "ListChartFavoriteStatusRequest" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23810,16 +23907,26 @@ function __c232(j: number): any {
         }),
       ).annotate({ identifier: "ChartFavStarResponseResult" });
     case 1:
-      return S.Array(__S(3712, __c232, 0));
+      return S.Array(__S(3728, __c233, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(3713, __c232, 1)),
+          result: S.optional(__S(3729, __c233, 1)),
         }),
       ).annotate({ identifier: "GetFavStarIdsSchema" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          q: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/chart/_info", code: 200 })),
+      ).annotate({ identifier: "ListChartInfoRequest" });
+  }
+}
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23841,10 +23948,10 @@ function __c233(j: number): any {
           impersonate_user: S.optional(S.Boolean),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           masked_encrypted_extra: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(2672, __c167, 0)),
+          parameters: S.optional(__S(2688, __c168, 0)),
           server_cert: S.optional(S.NullOr(S.String)),
           sqlalchemy_uri: S.optional(S.String),
-          ssh_tunnel: S.optional(S.NullOr(__S(3760, __c235, 0))),
+          ssh_tunnel: S.optional(S.NullOr(__S(3792, __c237, 0))),
           uuid: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/database/", code: 200 })),
       ).annotate({ identifier: "CreateDatabaseRequest" });
@@ -23868,10 +23975,10 @@ function __c233(j: number): any {
           impersonate_user: S.optional(S.Boolean),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           masked_encrypted_extra: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(2672, __c167, 0)),
+          parameters: S.optional(__S(2688, __c168, 0)),
           server_cert: S.optional(S.NullOr(S.String)),
           sqlalchemy_uri: S.optional(S.String),
-          ssh_tunnel: S.optional(S.NullOr(__S(3744, __c234, 0))),
+          ssh_tunnel: S.optional(S.NullOr(__S(3776, __c236, 0))),
           uuid: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseRestApiPostOutput" });
@@ -23879,12 +23986,12 @@ function __c233(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(3729, __c233, 1)),
+          result: S.optional(__S(3761, __c235, 1)),
         }),
       ).annotate({ identifier: "CreateDatabaseResponse" });
   }
 }
-function __c234(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23898,7 +24005,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "DatabaseSSHTunnelOutput" });
   }
 }
-function __c235(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23915,17 +24022,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "DatabaseSSHTunnel" });
   }
 }
-function __c236(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          q: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/chart/_info", code: 200 })),
-      ).annotate({ identifier: "ListChartInfoRequest" });
-  }
-}
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23935,7 +24032,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "ListChartVersionsRequest" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23945,7 +24042,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "ListCssTemplateInfoRequest" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23958,40 +24055,40 @@ function __c239(j: number): any {
         S.Struct({
           certification_details: S.optional(S.NullOr(S.String)),
           certified_by: S.optional(S.NullOr(S.String)),
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_by_name: S.optional(S.Unknown),
           changed_on_delta_humanized: S.optional(S.Unknown),
           changed_on_utc: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           created_on_delta_humanized: S.optional(S.Unknown),
           dashboard_title: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           id: S.optional(S.Number),
           is_managed_externally: S.optional(S.Boolean),
           localized_title: S.optional(S.Unknown),
           published: S.optional(S.NullOr(S.Boolean)),
           slug: S.optional(S.NullOr(S.String)),
           status: S.optional(S.Unknown),
-          tags: S.optional(__S(2305, __c144, 1)),
+          tags: S.optional(__S(2321, __c145, 1)),
           url: S.optional(S.Unknown),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(6449, __c403, 1)),
+          viewers: S.optional(__S(6481, __c405, 1)),
         }),
       ).annotate({ identifier: "DashboardRestApiGetList" });
     case 2:
-      return S.Array(__S(3825, __c239, 1));
+      return S.Array(__S(3841, __c240, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           ids: S.optional(__S(48, __c3, 0)),
-          result: S.optional(__S(3826, __c239, 2)),
+          result: S.optional(__S(3842, __c240, 2)),
         }),
       ).annotate({ identifier: "ListDashboardResponse" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24009,7 +24106,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "ListDashboardActivityRequest" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24034,16 +24131,16 @@ function __c241(j: number): any {
         }),
       ).annotate({ identifier: "ChartEntityResponseSchema" });
     case 2:
-      return S.Array(__S(3857, __c241, 1));
+      return S.Array(__S(3873, __c242, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(3858, __c241, 2)),
+          result: S.optional(__S(3874, __c242, 2)),
         }),
       ).annotate({ identifier: "ListDashboardChartsResponse" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24075,13 +24172,13 @@ function __c242(j: number): any {
         S.Struct({
           always_filter_main_dttm: S.optional(S.Boolean),
           cache_timeout: S.optional(S.Number),
-          chart_display_labels: S.optional(__S(3873, __c242, 1)),
+          chart_display_labels: S.optional(__S(3889, __c243, 1)),
           column_formats: S.optional(S.Unknown),
           column_names: S.optional(__S(1632, __c102, 0)),
           column_types: S.optional(__S(48, __c3, 0)),
-          columns: S.optional(__S(6240, __c390, 0)),
+          columns: S.optional(__S(6272, __c392, 0)),
           currency_code_column: S.optional(S.String),
-          database: S.optional(__S(3874, __c242, 2)),
+          database: S.optional(__S(3890, __c243, 2)),
           datasource_name: S.optional(S.String),
           default_endpoint: S.optional(S.String),
           edit_url: S.optional(S.String),
@@ -24095,7 +24192,7 @@ function __c242(j: number): any {
           is_sqllab_view: S.optional(S.Boolean),
           main_dttm_col: S.optional(S.String),
           metadata_error: S.optional(S.String),
-          metrics: S.optional(__S(6240, __c390, 0)),
+          metrics: S.optional(__S(6272, __c392, 0)),
           name: S.optional(S.String),
           normalize_columns: S.optional(S.Boolean),
           offset: S.optional(S.Number),
@@ -24121,16 +24218,16 @@ function __c242(j: number): any {
         }),
       ).annotate({ identifier: "DashboardDatasetSchema" });
     case 4:
-      return S.Array(__S(3875, __c242, 3));
+      return S.Array(__S(3891, __c243, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(3876, __c242, 4)),
+          result: S.optional(__S(3892, __c243, 4)),
         }),
       ).annotate({ identifier: "ListDashboardDatasetsResponse" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24140,7 +24237,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "ListDashboardFavoriteStatusRequest" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24150,7 +24247,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "ListDashboardInfoRequest" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24158,18 +24255,6 @@ function __c245(j: number): any {
           id_or_slug: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/dashboard/{id_or_slug}/tabs", code: 200 })),
       ).annotate({ identifier: "ListDashboardTabsRequest" });
-  }
-}
-function __c246(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pk: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/api/v1/database/{pk}/oauth2_tokens/all/", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateDatabaseOauth2TokenAllRequest" });
   }
 }
 function __c247(j: number): any {
@@ -24185,6 +24270,18 @@ function __c247(j: number): any {
   }
 }
 function __c248(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pk: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v1/database/{pk}/oauth2_tokens/all/", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateDatabaseOauth2TokenAllRequest" });
+  }
+}
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24204,7 +24301,7 @@ function __c248(j: number): any {
           available_drivers: S.optional(__S(1632, __c102, 0)),
           default_driver: S.optional(S.String),
           engine: S.optional(S.String),
-          engine_information: S.optional(__S(3969, __c248, 1)),
+          engine_information: S.optional(__S(3985, __c249, 1)),
           name: S.optional(S.String),
           parameters: S.optional(S.Unknown),
           preferred: S.optional(S.Boolean),
@@ -24212,14 +24309,14 @@ function __c248(j: number): any {
         }),
       ).annotate({ identifier: "ListDatabaseAvailableResponseBodyItem" });
     case 3:
-      return S.Array(__S(3970, __c248, 2));
+      return S.Array(__S(3986, __c249, 2));
     case 4:
-      return S.suspend(() => __S(3971, __c248, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3987, __c249, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDatabaseAvailableResponse",
       });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24230,7 +24327,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "ListDatabaseCatalogsRequest" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24251,16 +24348,16 @@ function __c250(j: number): any {
         }),
       ).annotate({ identifier: "EncryptedExtraHintSchema" });
     case 2:
-      return S.Array(__S(4001, __c250, 1));
+      return S.Array(__S(4017, __c251, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4002, __c250, 2)),
+          result: S.optional(__S(4018, __c251, 2)),
         }),
       ).annotate({ identifier: "EncryptedExtraHintsResponseSchema" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24276,7 +24373,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "DatabaseFunctionNamesResponse" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24286,7 +24383,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "ListDatabaseInfoRequest" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24309,22 +24406,22 @@ function __c253(j: number): any {
         S.Struct({
           access_token_expiration: S.optional(S.NullOr(S.String)),
           id: S.optional(S.Number),
-          user: __S(4049, __c253, 1),
+          user: __S(4065, __c254, 1),
         }),
       ).annotate({ identifier: "DatabaseOAuth2TokensRestApiGetList" });
     case 3:
-      return S.Array(__S(4050, __c253, 2));
+      return S.Array(__S(4066, __c254, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           ids: S.optional(__S(48, __c3, 0)),
-          result: S.optional(__S(4051, __c253, 3)),
+          result: S.optional(__S(4067, __c254, 3)),
         }),
       ).annotate({ identifier: "ListDatabaseOauth2TokensResponse" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24335,7 +24432,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "ListDatabaseSchemasRequest" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24357,7 +24454,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "DatabaseSchemaAccessForFileUploadResponse" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24375,69 +24472,14 @@ function __c256(j: number): any {
         }),
       ).annotate({ identifier: "DatabaseTablesResponse" });
     case 2:
-      return S.Array(__S(4097, __c256, 1));
+      return S.Array(__S(4113, __c257, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          result: S.optional(__S(4098, __c256, 2)),
+          result: S.optional(__S(4114, __c257, 2)),
         }),
       ).annotate({ identifier: "ListDatabaseTablesResponse" });
-  }
-}
-function __c257(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          always_filter_main_dttm: S.optional(S.Boolean),
-          catalog: S.optional(S.NullOr(S.String)),
-          currency_code_column: S.optional(S.NullOr(S.String)),
-          database: S.Number,
-          editors: S.optional(__S(4112, __c257, 0)),
-          external_url: S.optional(S.NullOr(S.String)),
-          is_managed_externally: S.optional(S.NullOr(S.Boolean)),
-          normalize_columns: S.optional(S.Boolean),
-          partition_column: S.optional(S.NullOr(S.String)),
-          partition_mapped_column: S.optional(S.NullOr(S.String)),
-          schema: S.optional(S.NullOr(S.String)),
-          sql: S.optional(S.NullOr(S.String)),
-          table_name: S.String,
-          template_params: S.optional(S.NullOr(S.String)),
-          uuid: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v1/dataset/", code: 200 })),
-      ).annotate({ identifier: "CreateDatasetRequest" });
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          always_filter_main_dttm: S.optional(S.Boolean),
-          catalog: S.optional(S.NullOr(S.String)),
-          currency_code_column: S.optional(S.NullOr(S.String)),
-          database: S.Number,
-          editors: S.optional(__S(4114, __c257, 2)),
-          external_url: S.optional(S.NullOr(S.String)),
-          is_managed_externally: S.optional(S.NullOr(S.Boolean)),
-          normalize_columns: S.optional(S.Boolean),
-          partition_column: S.optional(S.NullOr(S.String)),
-          partition_mapped_column: S.optional(S.NullOr(S.String)),
-          schema: S.optional(S.NullOr(S.String)),
-          sql: S.optional(S.NullOr(S.String)),
-          table_name: S.String,
-          template_params: S.optional(S.NullOr(S.String)),
-          uuid: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DatasetRestApiPost" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          result: S.optional(__S(4115, __c257, 3)),
-        }),
-      ).annotate({ identifier: "CreateDatasetResponse" });
   }
 }
 function __c258(j: number): any {
@@ -24459,6 +24501,61 @@ function __c258(j: number): any {
 function __c259(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          always_filter_main_dttm: S.optional(S.Boolean),
+          catalog: S.optional(S.NullOr(S.String)),
+          currency_code_column: S.optional(S.NullOr(S.String)),
+          database: S.Number,
+          editors: S.optional(__S(4144, __c259, 0)),
+          external_url: S.optional(S.NullOr(S.String)),
+          is_managed_externally: S.optional(S.NullOr(S.Boolean)),
+          normalize_columns: S.optional(S.Boolean),
+          partition_column: S.optional(S.NullOr(S.String)),
+          partition_mapped_column: S.optional(S.NullOr(S.String)),
+          schema: S.optional(S.NullOr(S.String)),
+          sql: S.optional(S.NullOr(S.String)),
+          table_name: S.String,
+          template_params: S.optional(S.NullOr(S.String)),
+          uuid: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/dataset/", code: 200 })),
+      ).annotate({ identifier: "CreateDatasetRequest" });
+    case 2:
+      return S.Array(S.Unknown);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          always_filter_main_dttm: S.optional(S.Boolean),
+          catalog: S.optional(S.NullOr(S.String)),
+          currency_code_column: S.optional(S.NullOr(S.String)),
+          database: S.Number,
+          editors: S.optional(__S(4146, __c259, 2)),
+          external_url: S.optional(S.NullOr(S.String)),
+          is_managed_externally: S.optional(S.NullOr(S.Boolean)),
+          normalize_columns: S.optional(S.Boolean),
+          partition_column: S.optional(S.NullOr(S.String)),
+          partition_mapped_column: S.optional(S.NullOr(S.String)),
+          schema: S.optional(S.NullOr(S.String)),
+          sql: S.optional(S.NullOr(S.String)),
+          table_name: S.String,
+          template_params: S.optional(S.NullOr(S.String)),
+          uuid: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DatasetRestApiPost" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          result: S.optional(__S(4147, __c259, 3)),
+        }),
+      ).annotate({ identifier: "CreateDatasetResponse" });
+  }
+}
+function __c260(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           q: S.optional(S.String.pipe(T.Query())),
@@ -24466,7 +24563,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "ListDatasetInfoRequest" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24476,7 +24573,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "ListDatasetVersionsRequest" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24499,13 +24596,13 @@ function __c261(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4177, __c261, 1)),
+          result: S.optional(__S(4193, __c262, 1)),
           suggestions_status: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDatasourceColumnValuesResponse" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24525,16 +24622,16 @@ function __c262(j: number): any {
         }),
       ).annotate({ identifier: "RecentActivity" });
     case 2:
-      return S.Array(__S(4193, __c262, 1));
+      return S.Array(__S(4209, __c263, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4194, __c262, 2)),
+          result: S.optional(__S(4210, __c263, 2)),
         }),
       ).annotate({ identifier: "RecentActivityResponseSchema" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24542,7 +24639,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "ListMeApiKeyScopesRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24551,7 +24648,7 @@ function __c264(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          childs: S.optional(__S(6240, __c390, 0)),
+          childs: S.optional(__S(6272, __c392, 0)),
           icon: S.optional(S.String),
           label: S.optional(S.String),
           name: S.optional(S.String),
@@ -24559,16 +24656,16 @@ function __c264(j: number): any {
         }),
       ).annotate({ identifier: "ListMenuResponseResultItem" });
     case 2:
-      return S.Array(__S(4225, __c264, 1));
+      return S.Array(__S(4241, __c265, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4226, __c264, 2)),
+          result: S.optional(__S(4242, __c265, 2)),
         }),
       ).annotate({ identifier: "ListMenuResponse" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24577,16 +24674,16 @@ function __c265(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/query/updated_since", code: 200 })),
       ).annotate({ identifier: "ListQueryUpdatedSinceRequest" });
     case 1:
-      return S.Array(__S(2032, __c127, 0));
+      return S.Array(__S(2048, __c128, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4241, __c265, 1)),
+          result: S.optional(__S(4257, __c266, 1)),
         }),
       ).annotate({ identifier: "ListQueryUpdatedSinceResponse" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24596,7 +24693,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "ListReportInfoRequest" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24606,47 +24703,15 @@ function __c267(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/report/{pk}/log/", code: 200 })),
       ).annotate({ identifier: "ListReportLogRequest" });
     case 1:
-      return S.Array(__S(2208, __c138, 0));
+      return S.Array(__S(2224, __c139, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           ids: S.optional(__S(1632, __c102, 0)),
-          result: S.optional(__S(4273, __c267, 1)),
-        }),
-      ).annotate({ identifier: "ListReportLogResponse" });
-  }
-}
-function __c268(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datasource_type: S.String.pipe(T.Label()),
-          datasource_id: S.Number.pipe(T.Label()),
-          selected_dimensions: S.optional(__S(1632, __c102, 0)),
-          selected_metrics: S.optional(__S(1632, __c102, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v1/datasource/{datasource_type}/{datasource_id}/compatible",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateDatasourceCompatibleRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          compatible_dimensions: S.optional(__S(1632, __c102, 0)),
-          compatible_metrics: S.optional(__S(1632, __c102, 0)),
-        }),
-      ).annotate({ identifier: "CreateDatasourceCompatibleResponseResult" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           result: S.optional(__S(4289, __c268, 1)),
         }),
-      ).annotate({ identifier: "CreateDatasourceCompatibleResponse" });
+      ).annotate({ identifier: "ListReportLogResponse" });
   }
 }
 function __c269(j: number): any {
@@ -24678,6 +24743,40 @@ function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          datasource_type: S.String.pipe(T.Label()),
+          datasource_id: S.Number.pipe(T.Label()),
+          dimension_grains: S.optional(__S(1664, __c104, 0)),
+          selected_dimensions: S.optional(__S(1632, __c102, 0)),
+          selected_metrics: S.optional(__S(1632, __c102, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/datasource/{datasource_type}/{datasource_id}/compatible",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDatasourceCompatibleRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          compatible_dimensions: S.optional(__S(1632, __c102, 0)),
+          compatible_metrics: S.optional(__S(1632, __c102, 0)),
+          dimension_support: S.optional(__S(2688, __c168, 0)),
+        }),
+      ).annotate({ identifier: "CreateDatasourceCompatibleResponseResult" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.optional(__S(4321, __c270, 1)),
+        }),
+      ).annotate({ identifier: "CreateDatasourceCompatibleResponse" });
+  }
+}
+function __c271(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(
           T.Http({ method: "GET", uri: "/api/v1/report/teams_destinations/", code: 200 }),
         ),
@@ -24691,16 +24790,16 @@ function __c270(j: number): any {
         }),
       ).annotate({ identifier: "ListReportTeamsDestinationsResponseResultItem" });
     case 2:
-      return S.Array(__S(4321, __c270, 1));
+      return S.Array(__S(4337, __c271, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4322, __c270, 2)),
+          result: S.optional(__S(4338, __c271, 2)),
         }),
       ).annotate({ identifier: "ListReportTeamsDestinationsResponse" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24710,7 +24809,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "ListRowlevelsecurityInfoRequest" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24720,7 +24819,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "ListSavedQueryInfoRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24730,7 +24829,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "ListSecurityGroupInfoRequest" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24740,7 +24839,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "ListSecurityPermissionsInfoRequest" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24752,7 +24851,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "ListSecurityPermissionsResourceInfoRequest" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24762,7 +24861,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "ListSecurityResourceInfoRequest" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24772,7 +24871,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "ListSecurityRoleInfoRequest" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24795,16 +24894,64 @@ function __c278(j: number): any {
         }),
       ).annotate({ identifier: "RolePermissionListSchema" });
     case 2:
-      return S.Array(__S(4449, __c278, 1));
+      return S.Array(__S(4465, __c279, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4450, __c278, 2)),
+          result: S.optional(__S(4466, __c279, 2)),
         }),
       ).annotate({ identifier: "ListSecurityRolePermissionsResponse" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          col: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListSecurityRoleSearchRequestQFiltersItem" });
+    case 1:
+      return S.Array(__S(4480, __c280, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          filters: S.optional(__S(4481, __c280, 1)),
+          order_column: S.optional(S.String),
+          order_direction: S.optional(S.String),
+          page: S.optional(S.Number),
+          page_size: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListSecurityRoleSearchRequestQ" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          q: S.optional(__S(4482, __c280, 2).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/security/roles/search/", code: 200 })),
+      ).annotate({ identifier: "ListSecurityRoleSearchRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          name: S.optional(S.String),
+          permission_ids: S.optional(__S(48, __c3, 0)),
+          user_ids: S.optional(__S(48, __c3, 0)),
+        }),
+      ).annotate({ identifier: "RoleResponseSchema" });
+    case 5:
+      return S.Array(__S(4484, __c280, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          ids: S.optional(__S(48, __c3, 0)),
+          result: S.optional(__S(4485, __c280, 5)),
+        }),
+      ).annotate({ identifier: "RolesResponseSchema" });
+  }
+}
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24814,20 +24961,20 @@ function __c279(j: number): any {
         }),
       ).annotate({ identifier: "DatasourceQueryOrder" });
     case 1:
-      return S.Array(__S(4464, __c279, 0));
+      return S.Array(__S(4496, __c281, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           datasource_type: S.String.pipe(T.Label()),
           datasource_id: S.Number.pipe(T.Label()),
           cache_timeout: S.optional(S.NullOr(S.Number)),
-          dimensions: S.optional(__S(6240, __c390, 0)),
-          filters: S.optional(__S(1665, __c104, 1)),
+          dimensions: S.optional(__S(6272, __c392, 0)),
+          filters: S.optional(__S(1681, __c105, 1)),
           force: S.optional(S.Boolean),
           limit: S.optional(S.NullOr(S.Number)),
-          metrics: S.optional(__S(6240, __c390, 0)),
+          metrics: S.optional(__S(6272, __c392, 0)),
           offset: S.optional(S.Number),
-          order: S.optional(__S(4465, __c279, 1)),
+          order: S.optional(__S(4497, __c281, 1)),
           result_format: S.optional(S.String),
           semantic_selection_version: S.optional(S.NullOr(S.String)),
           time_column: S.optional(S.NullOr(S.String)),
@@ -24844,65 +24991,17 @@ function __c279(j: number): any {
       ).annotate({ identifier: "CreateDatasourceQueryRequest" });
   }
 }
-function __c280(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(6240, __c390, 0)),
+          result: S.optional(__S(6272, __c392, 0)),
         }),
       ).annotate({ identifier: "CreateDatasourceQueryResponse" });
   }
 }
-function __c281(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          col: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListSecurityRoleSearchRequestQFiltersItem" });
-    case 1:
-      return S.Array(__S(4496, __c281, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          filters: S.optional(__S(4497, __c281, 1)),
-          order_column: S.optional(S.String),
-          order_direction: S.optional(S.String),
-          page: S.optional(S.Number),
-          page_size: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListSecurityRoleSearchRequestQ" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          q: S.optional(__S(4498, __c281, 2).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/security/roles/search/", code: 200 })),
-      ).annotate({ identifier: "ListSecurityRoleSearchRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          name: S.optional(S.String),
-          permission_ids: S.optional(__S(48, __c3, 0)),
-          user_ids: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "RoleResponseSchema" });
-    case 5:
-      return S.Array(__S(4500, __c281, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          ids: S.optional(__S(48, __c3, 0)),
-          result: S.optional(__S(4501, __c281, 5)),
-        }),
-      ).annotate({ identifier: "RolesResponseSchema" });
-  }
-}
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24912,7 +25011,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "ListSecuritySubjectInfoRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24922,7 +25021,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "ListSecurityUserInfoRequest" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24934,7 +25033,35 @@ function __c284(j: number): any {
       ).annotate({ identifier: "ListSecurityUserRegistrationInfoRequest" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/api/v1/semantic_layer/types", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSemanticLayerTypesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.String),
+          logo_url: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.String),
+          short_name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListSemanticLayerTypesResponseResultItem" });
+    case 2:
+      return S.Array(__S(4577, __c286, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.optional(__S(4578, __c286, 2)),
+        }),
+      ).annotate({ identifier: "ListSemanticLayerTypesResponse" });
+  }
+}
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24953,7 +25080,7 @@ function __c285(j: number): any {
         }),
       ).annotate({ identifier: "Table" });
     case 2:
-      return S.Array(__S(4561, __c285, 1));
+      return S.Array(__S(4593, __c287, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -24969,7 +25096,7 @@ function __c285(j: number): any {
           saved_query: S.optional(S.NullOr(S.Unknown)),
           schema: S.optional(S.String),
           sql: S.optional(S.String),
-          table_schemas: S.optional(__S(4562, __c285, 2)),
+          table_schemas: S.optional(__S(4594, __c287, 2)),
           user_id: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TabState" });
@@ -24996,21 +25123,21 @@ function __c285(j: number): any {
         }),
       ).annotate({ identifier: "SQLLabBootstrapDatabase" });
     case 5:
-      return S.Record(S.String, __S(4564, __c285, 4));
+      return S.Record(S.String, __S(4596, __c287, 4));
     case 6:
       return S.Record(S.String, __S(272, __c17, 0));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          active_tab: S.optional(__S(4563, __c285, 3)),
-          databases: S.optional(__S(4565, __c285, 5)),
-          queries: S.optional(__S(4566, __c285, 6)),
+          active_tab: S.optional(__S(4595, __c287, 3)),
+          databases: S.optional(__S(4597, __c287, 5)),
+          queries: S.optional(__S(4598, __c287, 6)),
           tab_state_ids: S.optional(__S(1632, __c102, 0)),
         }),
       ).annotate({ identifier: "SQLLabBootstrapSchema" });
   }
 }
-function __c286(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25020,7 +25147,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "ListSqllabResultsRequest" });
   }
 }
-function __c287(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25030,7 +25157,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "ListTagFavoriteStatusRequest" });
   }
 }
-function __c288(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25049,8 +25176,19 @@ function __c288(j: number): any {
         }),
       ).annotate({ identifier: "TagGetResponseSchema" });
     case 2:
-      return S.Array(__S(4609, __c288, 1));
+      return S.Array(__S(4641, __c290, 1));
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          img: S.optional(S.String),
+          label: S.optional(S.String),
+          type: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SubjectResponse1" });
+    case 4:
+      return S.Array(__S(4643, __c290, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           changed_on: S.optional(S.String),
@@ -25059,22 +25197,23 @@ function __c288(j: number): any {
           editors: S.optional(__S(705, __c44, 1)),
           id: S.optional(S.Number),
           name: S.optional(S.String),
-          tags: S.optional(__S(4610, __c288, 2)),
+          tags: S.optional(__S(4642, __c290, 2)),
           type: S.optional(S.String),
           url: S.optional(S.String),
+          viewers: S.optional(__S(4644, __c290, 4)),
         }),
       ).annotate({ identifier: "TaggedObjectEntityResponseSchema" });
-    case 4:
-      return S.Array(__S(4611, __c288, 3));
-    case 5:
+    case 6:
+      return S.Array(__S(4645, __c290, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4612, __c288, 4)),
+          result: S.optional(__S(4646, __c290, 6)),
         }),
       ).annotate({ identifier: "ListTagGetObjectsResponse" });
   }
 }
-function __c289(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25084,7 +25223,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "ListTagInfoRequest" });
   }
 }
-function __c290(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25094,7 +25233,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "ListThemeInfoRequest" });
   }
 }
-function __c291(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25108,7 +25247,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "CreateExploreFormDataRequest" });
   }
 }
-function __c292(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25118,7 +25257,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "ListWidgetInfoRequest" });
   }
 }
-function __c293(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25126,7 +25265,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "ListWidgetTypesRequest" });
   }
 }
-function __c294(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25146,7 +25285,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "LoginSecurityResponse" });
   }
 }
-function __c295(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25178,12 +25317,12 @@ function __c295(j: number): any {
         identifier: "PreviewDatasetPartitionMappingResponseResultDataValidationExamplesItem",
       });
     case 2:
-      return S.Array(__S(4721, __c295, 1));
+      return S.Array(__S(4753, __c297, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           checked_rows: S.optional(S.Number),
-          examples: S.optional(__S(4722, __c295, 2)),
+          examples: S.optional(__S(4754, __c297, 2)),
           inconclusive_keys: S.optional(__S(1632, __c102, 0)),
           message: S.optional(S.String),
           mismatch_count: S.optional(S.Number),
@@ -25196,7 +25335,7 @@ function __c295(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data_validation: S.optional(__S(4723, __c295, 3)),
+          data_validation: S.optional(__S(4755, __c297, 3)),
           emitted_predicate: S.optional(S.String),
           error: S.optional(S.String),
           reason: S.optional(S.String),
@@ -25207,12 +25346,12 @@ function __c295(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4724, __c295, 4)),
+          result: S.optional(__S(4756, __c297, 4)),
         }),
       ).annotate({ identifier: "PreviewDatasetPartitionMappingResponse" });
   }
 }
-function __c296(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25222,7 +25361,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "PurgeChartRequest" });
   }
 }
-function __c297(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25232,7 +25371,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "PurgeDashboardRequest" });
   }
 }
-function __c298(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25243,7 +25382,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "PurgeDatasetRequest" });
   }
 }
-function __c299(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25253,7 +25392,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "PurgeSemanticViewRequest" });
   }
 }
-function __c300(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25274,12 +25413,12 @@ function __c300(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(4801, __c300, 1)),
+          result: S.optional(__S(4833, __c302, 1)),
         }),
       ).annotate({ identifier: "PutAnnotationLayerResponse" });
   }
 }
-function __c301(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25313,24 +25452,24 @@ function __c301(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(4817, __c301, 1)),
+          result: S.optional(__S(4849, __c303, 1)),
         }),
       ).annotate({ identifier: "PutAnnotationLayerAnnotationResponse" });
   }
 }
-function __c302(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           chartState: S.optional(S.NullOr(S.Unknown)),
           formData: S.Unknown,
-          urlParams: S.optional(S.NullOr(__S(3472, __c217, 0))),
+          urlParams: S.optional(S.NullOr(__S(3520, __c220, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/explore/permalink", code: 200 })),
       ).annotate({ identifier: "CreateExplorePermalinkRequest" });
   }
 }
-function __c303(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25351,7 +25490,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "PutCanvasRequest" });
   }
 }
-function __c304(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -25366,7 +25505,7 @@ function __c304(j: number): any {
         }),
       ).annotate({ identifier: "PutChartRequestNormalizationChangesItem" });
     case 2:
-      return S.Array(__S(4865, __c304, 1));
+      return S.Array(__S(4897, __c306, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
@@ -25380,17 +25519,17 @@ function __c304(j: number): any {
           datasource_id: S.optional(S.NullOr(S.Number)),
           datasource_type: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(4864, __c304, 0)),
+          editors: S.optional(__S(4896, __c306, 0)),
           external_url: S.optional(S.NullOr(S.String)),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
-          normalization_changes: S.optional(S.NullOr(__S(4866, __c304, 2))),
+          normalization_changes: S.optional(S.NullOr(__S(4898, __c306, 2))),
           params: S.optional(S.NullOr(S.String)),
           query_context: S.optional(S.NullOr(S.String)),
           query_context_generation: S.optional(S.NullOr(S.Boolean)),
           slice_name: S.optional(S.NullOr(S.String)),
           tags: S.optional(__S(48, __c3, 0)),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(4867, __c304, 3)),
+          viewers: S.optional(__S(4899, __c306, 3)),
           viz_type: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/chart/{pk}", code: 200 })),
       ).annotate({ identifier: "PutChartRequest" });
@@ -25408,7 +25547,7 @@ function __c304(j: number): any {
           datasource_id: S.optional(S.NullOr(S.Number)),
           datasource_type: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(4869, __c304, 5)),
+          editors: S.optional(__S(4901, __c306, 5)),
           external_url: S.optional(S.NullOr(S.String)),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           params: S.optional(S.NullOr(S.String)),
@@ -25417,7 +25556,7 @@ function __c304(j: number): any {
           slice_name: S.optional(S.NullOr(S.String)),
           tags: S.optional(__S(48, __c3, 0)),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(4870, __c304, 6)),
+          viewers: S.optional(__S(4902, __c306, 6)),
           viz_type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ChartRestApiPutOutput" });
@@ -25431,12 +25570,12 @@ function __c304(j: number): any {
           old_transaction_id: S.optional(S.NullOr(S.Number)),
           old_version: S.optional(S.NullOr(S.Number)),
           old_version_uuid: S.optional(S.NullOr(S.String)),
-          result: S.optional(__S(4871, __c304, 7)),
+          result: S.optional(__S(4903, __c306, 7)),
         }),
       ).annotate({ identifier: "PutChartResponse" });
   }
 }
-function __c305(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25448,7 +25587,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "PutChartWarmUpCacheRequest" });
   }
 }
-function __c306(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25459,16 +25598,16 @@ function __c306(j: number): any {
         }),
       ).annotate({ identifier: "ChartCacheWarmUpResponseSingle" });
     case 1:
-      return S.Array(__S(4896, __c306, 0));
+      return S.Array(__S(4928, __c308, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(4897, __c306, 1)),
+          result: S.optional(__S(4929, __c308, 1)),
         }),
       ).annotate({ identifier: "ChartCacheWarmUpResponseSchema" });
   }
 }
-function __c307(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25481,12 +25620,12 @@ function __c307(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(2176, __c136, 0)),
+          result: S.optional(__S(2192, __c137, 0)),
         }),
       ).annotate({ identifier: "PutCssTemplateResponse" });
   }
 }
-function __c308(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.Unknown));
@@ -25503,17 +25642,17 @@ function __c308(j: number): any {
           css: S.optional(S.NullOr(S.String)),
           dashboard_title: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(4928, __c308, 0)),
+          editors: S.optional(__S(4960, __c310, 0)),
           external_url: S.optional(S.NullOr(S.String)),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           json_metadata: S.optional(S.NullOr(S.String)),
           position_json: S.optional(S.NullOr(S.String)),
           published: S.optional(S.NullOr(S.Boolean)),
           slug: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4929, __c308, 1)),
+          tags: S.optional(__S(4961, __c310, 1)),
           theme_id: S.optional(S.NullOr(S.Number)),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(4930, __c308, 2)),
+          viewers: S.optional(__S(4962, __c310, 2)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/dashboard/{pk}", code: 200 })),
       ).annotate({ identifier: "PutDashboardRequest" });
     case 4:
@@ -25528,17 +25667,17 @@ function __c308(j: number): any {
           css: S.optional(S.NullOr(S.String)),
           dashboard_title: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(4932, __c308, 4)),
+          editors: S.optional(__S(4964, __c310, 4)),
           external_url: S.optional(S.NullOr(S.String)),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           json_metadata: S.optional(S.NullOr(S.String)),
           position_json: S.optional(S.NullOr(S.String)),
           published: S.optional(S.NullOr(S.Boolean)),
           slug: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(4929, __c308, 1)),
+          tags: S.optional(__S(4961, __c310, 1)),
           theme_id: S.optional(S.NullOr(S.Number)),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(4933, __c308, 5)),
+          viewers: S.optional(__S(4965, __c310, 5)),
         }),
       ).annotate({ identifier: "DashboardRestApiPut" });
     case 7:
@@ -25552,19 +25691,19 @@ function __c308(j: number): any {
           old_transaction_id: S.optional(S.NullOr(S.Number)),
           old_version: S.optional(S.NullOr(S.Number)),
           old_version_uuid: S.optional(S.NullOr(S.String)),
-          result: S.optional(__S(4934, __c308, 6)),
+          result: S.optional(__S(4966, __c310, 6)),
         }),
       ).annotate({ identifier: "PutDashboardResponse" });
   }
 }
-function __c309(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pk: S.Number.pipe(T.Label()),
           deleted: S.optional(__S(1632, __c102, 0)),
-          modified: S.optional(__S(6240, __c390, 0)),
+          modified: S.optional(__S(6272, __c392, 0)),
           reordered: S.optional(__S(1632, __c102, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v1/dashboard/{pk}/chart_customizations", code: 200 }),
@@ -25572,7 +25711,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "PutDashboardChartCustomizationsRequest" });
   }
 }
-function __c310(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25589,7 +25728,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "PutDashboardColorsRequest" });
   }
 }
-function __c311(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25602,20 +25741,20 @@ function __c311(j: number): any {
       ).annotate({ identifier: "PutDashboardEmbeddedRequest" });
   }
 }
-function __c312(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pk: S.Number.pipe(T.Label()),
           deleted: S.optional(__S(1632, __c102, 0)),
-          modified: S.optional(__S(6240, __c390, 0)),
+          modified: S.optional(__S(6272, __c392, 0)),
           reordered: S.optional(__S(1632, __c102, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/dashboard/{pk}/filters", code: 200 })),
       ).annotate({ identifier: "PutDashboardFiltersRequest" });
   }
 }
-function __c313(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25630,7 +25769,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "PutDashboardFilterStateRequest" });
   }
 }
-function __c314(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25642,12 +25781,12 @@ function __c314(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          result: S.optional(__S(5040, __c315, 0)),
+          result: S.optional(__S(5072, __c317, 0)),
         }),
       ).annotate({ identifier: "CreateLogResponse" });
   }
 }
-function __c315(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25657,7 +25796,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "LogRestApiPost" });
   }
 }
-function __c316(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25680,10 +25819,10 @@ function __c316(j: number): any {
           impersonate_user: S.optional(S.Boolean),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           masked_encrypted_extra: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(2672, __c167, 0)),
+          parameters: S.optional(__S(2688, __c168, 0)),
           server_cert: S.optional(S.NullOr(S.String)),
           sqlalchemy_uri: S.optional(S.String),
-          ssh_tunnel: S.optional(S.NullOr(__S(3760, __c235, 0))),
+          ssh_tunnel: S.optional(S.NullOr(__S(3792, __c237, 0))),
           uuid: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/database/{pk}", code: 200 })),
       ).annotate({ identifier: "PutDatabaseRequest" });
@@ -25707,10 +25846,10 @@ function __c316(j: number): any {
           impersonate_user: S.optional(S.Boolean),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           masked_encrypted_extra: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(2672, __c167, 0)),
+          parameters: S.optional(__S(2688, __c168, 0)),
           server_cert: S.optional(S.NullOr(S.String)),
           sqlalchemy_uri: S.optional(S.String),
-          ssh_tunnel: S.optional(S.NullOr(__S(3744, __c234, 0))),
+          ssh_tunnel: S.optional(S.NullOr(__S(3776, __c236, 0))),
           uuid: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseRestApiPutOutput" });
@@ -25718,12 +25857,12 @@ function __c316(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(5057, __c316, 1)),
+          result: S.optional(__S(5089, __c318, 1)),
         }),
       ).annotate({ identifier: "PutDatabaseResponse" });
   }
 }
-function __c317(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25752,15 +25891,15 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "DatasetColumnsPut" });
     case 1:
-      return S.Array(__S(5072, __c317, 0));
+      return S.Array(__S(5104, __c319, 0));
     case 2:
       return S.Array(S.Unknown);
     case 3:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5076, __c317, 4)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5108, __c319, 4)));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          children: S.optional(S.NullOr(__S(5075, __c317, 3))),
+          children: S.optional(S.NullOr(__S(5107, __c319, 3))),
           description: S.optional(S.NullOr(S.String)),
           name: S.optional(S.String),
           type: S.optional(S.String),
@@ -25768,7 +25907,7 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "Folder" });
     case 5:
-      return S.Array(__S(5076, __c317, 4));
+      return S.Array(__S(5108, __c319, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -25781,7 +25920,7 @@ function __c317(j: number): any {
         S.Struct({
           certification_details: S.optional(S.NullOr(S.String)),
           certified_by: S.optional(S.NullOr(S.String)),
-          currency: S.optional(S.NullOr(__S(5078, __c317, 6))),
+          currency: S.optional(S.NullOr(__S(5110, __c319, 6))),
           d3format: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           expression: S.String,
@@ -25797,7 +25936,7 @@ function __c317(j: number): any {
         }),
       ).annotate({ identifier: "DatasetMetricsPut" });
     case 8:
-      return S.Array(__S(5079, __c317, 7));
+      return S.Array(__S(5111, __c319, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -25806,21 +25945,21 @@ function __c317(j: number): any {
           always_filter_main_dttm: S.optional(S.Boolean),
           cache_timeout: S.optional(S.NullOr(S.Number)),
           catalog: S.optional(S.NullOr(S.String)),
-          columns: S.optional(__S(5073, __c317, 1)),
+          columns: S.optional(__S(5105, __c319, 1)),
           currency_code_column: S.optional(S.NullOr(S.String)),
           database_id: S.optional(S.Number),
           default_endpoint: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(5074, __c317, 2)),
+          editors: S.optional(__S(5106, __c319, 2)),
           external_url: S.optional(S.NullOr(S.String)),
           extra: S.optional(S.NullOr(S.String)),
           fetch_values_predicate: S.optional(S.NullOr(S.String)),
           filter_select_enabled: S.optional(S.NullOr(S.Boolean)),
-          folders: S.optional(__S(5077, __c317, 5)),
+          folders: S.optional(__S(5109, __c319, 5)),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           is_sqllab_view: S.optional(S.NullOr(S.Boolean)),
           main_dttm_col: S.optional(S.NullOr(S.String)),
-          metrics: S.optional(__S(5080, __c317, 8)),
+          metrics: S.optional(__S(5112, __c319, 8)),
           normalize_columns: S.optional(S.NullOr(S.Boolean)),
           offset: S.optional(S.NullOr(S.Number)),
           partition_column: S.optional(S.NullOr(S.String)),
@@ -25840,21 +25979,21 @@ function __c317(j: number): any {
           always_filter_main_dttm: S.optional(S.Boolean),
           cache_timeout: S.optional(S.NullOr(S.Number)),
           catalog: S.optional(S.NullOr(S.String)),
-          columns: S.optional(__S(5073, __c317, 1)),
+          columns: S.optional(__S(5105, __c319, 1)),
           currency_code_column: S.optional(S.NullOr(S.String)),
           database_id: S.optional(S.Number),
           default_endpoint: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(5082, __c317, 10)),
+          editors: S.optional(__S(5114, __c319, 10)),
           external_url: S.optional(S.NullOr(S.String)),
           extra: S.optional(S.NullOr(S.String)),
           fetch_values_predicate: S.optional(S.NullOr(S.String)),
           filter_select_enabled: S.optional(S.NullOr(S.Boolean)),
-          folders: S.optional(__S(5077, __c317, 5)),
+          folders: S.optional(__S(5109, __c319, 5)),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           is_sqllab_view: S.optional(S.NullOr(S.Boolean)),
           main_dttm_col: S.optional(S.NullOr(S.String)),
-          metrics: S.optional(__S(5080, __c317, 8)),
+          metrics: S.optional(__S(5112, __c319, 8)),
           normalize_columns: S.optional(S.NullOr(S.Boolean)),
           offset: S.optional(S.NullOr(S.Number)),
           partition_column: S.optional(S.NullOr(S.String)),
@@ -25876,12 +26015,12 @@ function __c317(j: number): any {
           old_transaction_id: S.optional(S.NullOr(S.Number)),
           old_version: S.optional(S.NullOr(S.Number)),
           old_version_uuid: S.optional(S.NullOr(S.String)),
-          result: S.optional(__S(5083, __c317, 11)),
+          result: S.optional(__S(5115, __c319, 11)),
         }),
       ).annotate({ identifier: "PutDatasetResponse" });
   }
 }
-function __c318(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25891,7 +26030,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "PutDatasetRefreshRequest" });
   }
 }
-function __c319(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25904,7 +26043,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "PutDatasetWarmUpCacheRequest" });
   }
 }
-function __c320(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25919,7 +26058,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "PutExploreFormDataRequest" });
   }
 }
-function __c321(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25932,7 +26071,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "PutMeRequest" });
   }
 }
-function __c322(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -25949,7 +26088,7 @@ function __c322(j: number): any {
           dashboard: S.optional(S.NullOr(S.Number)),
           database: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(5152, __c322, 0)),
+          editors: S.optional(__S(5184, __c324, 0)),
           email_subject: S.optional(S.NullOr(S.String)),
           extra: S.optional(S.Unknown),
           force_screenshot: S.optional(S.Boolean),
@@ -25957,7 +26096,7 @@ function __c322(j: number): any {
           include_cta: S.optional(S.NullOr(S.Boolean)),
           log_retention: S.optional(S.Number),
           name: S.optional(S.String),
-          recipients: S.optional(__S(5234, __c327, 2)),
+          recipients: S.optional(__S(5266, __c329, 2)),
           report_format: S.optional(S.String),
           retry_max_attempts: S.optional(S.Number),
           retry_notify_owners: S.optional(S.Boolean),
@@ -25971,7 +26110,7 @@ function __c322(j: number): any {
           sql: S.optional(S.NullOr(S.String)),
           timezone: S.optional(S.String),
           type: S.optional(S.String),
-          validator_config_json: S.optional(__S(5235, __c327, 3)),
+          validator_config_json: S.optional(__S(5267, __c329, 3)),
           validator_type: S.optional(S.NullOr(S.String)),
           working_timeout: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/report/{pk}", code: 200 })),
@@ -25990,7 +26129,7 @@ function __c322(j: number): any {
           dashboard: S.optional(S.NullOr(S.Number)),
           database: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(5154, __c322, 2)),
+          editors: S.optional(__S(5186, __c324, 2)),
           email_subject: S.optional(S.NullOr(S.String)),
           extra: S.optional(S.Unknown),
           force_screenshot: S.optional(S.Boolean),
@@ -25998,7 +26137,7 @@ function __c322(j: number): any {
           include_cta: S.optional(S.NullOr(S.Boolean)),
           log_retention: S.optional(S.Number),
           name: S.optional(S.String),
-          recipients: S.optional(__S(5234, __c327, 2)),
+          recipients: S.optional(__S(5266, __c329, 2)),
           report_format: S.optional(S.String),
           retry_max_attempts: S.optional(S.Number),
           retry_notify_owners: S.optional(S.Boolean),
@@ -26012,7 +26151,7 @@ function __c322(j: number): any {
           sql: S.optional(S.NullOr(S.String)),
           timezone: S.optional(S.String),
           type: S.optional(S.String),
-          validator_config_json: S.optional(__S(5235, __c327, 3)),
+          validator_config_json: S.optional(__S(5267, __c329, 3)),
           validator_type: S.optional(S.NullOr(S.String)),
           working_timeout: S.optional(S.NullOr(S.Number)),
         }),
@@ -26021,12 +26160,12 @@ function __c322(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(5155, __c322, 3)),
+          result: S.optional(__S(5187, __c324, 3)),
         }),
       ).annotate({ identifier: "PutReportResponse" });
   }
 }
-function __c323(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26042,12 +26181,12 @@ function __c323(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(2144, __c134, 0)),
+          result: S.optional(__S(2160, __c135, 0)),
         }),
       ).annotate({ identifier: "PutReportConfigurationResponse" });
   }
 }
-function __c324(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26078,12 +26217,12 @@ function __c324(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(5185, __c324, 1)),
+          result: S.optional(__S(5217, __c326, 1)),
         }),
       ).annotate({ identifier: "PutRowlevelsecurityResponse" });
   }
 }
-function __c325(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26102,82 +26241,9 @@ function __c325(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(5648, __c353, 0)),
+          result: S.optional(__S(5680, __c355, 0)),
         }),
       ).annotate({ identifier: "PutSavedQueryResponse" });
-  }
-}
-function __c326(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.optional(S.Boolean),
-          chart: S.optional(S.NullOr(S.Number)),
-          context_markdown: S.optional(S.NullOr(S.String)),
-          creation_method: S.optional(S.String),
-          crontab: S.String,
-          custom_width: S.optional(S.NullOr(S.Number)),
-          dashboard: S.optional(S.NullOr(S.Number)),
-          database: S.optional(S.Number),
-          description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(5216, __c326, 0)),
-          email_subject: S.optional(S.NullOr(S.String)),
-          extra: S.optional(S.Unknown),
-          force_screenshot: S.optional(S.Boolean),
-          grace_period: S.optional(S.Number),
-          include_cta: S.optional(S.NullOr(S.Boolean)),
-          log_retention: S.optional(S.Number),
-          name: S.String,
-          recipients: S.optional(__S(5234, __c327, 2)),
-          report_format: S.optional(S.String),
-          retry_max_attempts: S.optional(S.Number),
-          retry_notify_owners: S.optional(S.Boolean),
-          retry_notify_recipients: S.optional(S.Boolean),
-          retry_on_failure: S.optional(S.Boolean),
-          run_alert_query_as: S.optional(S.NullOr(S.Number)),
-          run_alert_query_as_type: S.optional(S.NullOr(S.String)),
-          run_as: S.optional(S.NullOr(S.Number)),
-          run_as_type: S.optional(S.NullOr(S.String)),
-          send_failed_reports: S.optional(S.Boolean),
-          sql: S.optional(S.String),
-          timezone: S.optional(S.String),
-          type: S.String,
-          validator_config_json: S.optional(__S(5235, __c327, 3)),
-          validator_type: S.optional(S.String),
-          working_timeout: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v1/report/", code: 200 })),
-      ).annotate({ identifier: "CreateReportRequest" });
-  }
-}
-function __c327(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bccTarget: S.optional(S.String),
-          ccTarget: S.optional(S.String),
-          target: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReportRecipientConfigJSON" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          recipient_config_json: S.optional(__S(5232, __c327, 0)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ReportRecipient" });
-    case 2:
-      return S.Array(__S(5233, __c327, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          op: S.optional(S.String),
-          threshold: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ValidatorConfigJSON" });
   }
 }
 function __c328(j: number): any {
@@ -26204,7 +26270,7 @@ function __c328(j: number): any {
           include_cta: S.optional(S.NullOr(S.Boolean)),
           log_retention: S.optional(S.Number),
           name: S.String,
-          recipients: S.optional(__S(5234, __c327, 2)),
+          recipients: S.optional(__S(5266, __c329, 2)),
           report_format: S.optional(S.String),
           retry_max_attempts: S.optional(S.Number),
           retry_notify_owners: S.optional(S.Boolean),
@@ -26218,7 +26284,80 @@ function __c328(j: number): any {
           sql: S.optional(S.String),
           timezone: S.optional(S.String),
           type: S.String,
-          validator_config_json: S.optional(__S(5235, __c327, 3)),
+          validator_config_json: S.optional(__S(5267, __c329, 3)),
+          validator_type: S.optional(S.String),
+          working_timeout: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v1/report/", code: 200 })),
+      ).annotate({ identifier: "CreateReportRequest" });
+  }
+}
+function __c329(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bccTarget: S.optional(S.String),
+          ccTarget: S.optional(S.String),
+          target: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReportRecipientConfigJSON" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          recipient_config_json: S.optional(__S(5264, __c329, 0)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ReportRecipient" });
+    case 2:
+      return S.Array(__S(5265, __c329, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          op: S.optional(S.String),
+          threshold: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ValidatorConfigJSON" });
+  }
+}
+function __c330(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.optional(S.Boolean),
+          chart: S.optional(S.NullOr(S.Number)),
+          context_markdown: S.optional(S.NullOr(S.String)),
+          creation_method: S.optional(S.String),
+          crontab: S.String,
+          custom_width: S.optional(S.NullOr(S.Number)),
+          dashboard: S.optional(S.NullOr(S.Number)),
+          database: S.optional(S.Number),
+          description: S.optional(S.NullOr(S.String)),
+          editors: S.optional(__S(5280, __c330, 0)),
+          email_subject: S.optional(S.NullOr(S.String)),
+          extra: S.optional(S.Unknown),
+          force_screenshot: S.optional(S.Boolean),
+          grace_period: S.optional(S.Number),
+          include_cta: S.optional(S.NullOr(S.Boolean)),
+          log_retention: S.optional(S.Number),
+          name: S.String,
+          recipients: S.optional(__S(5266, __c329, 2)),
+          report_format: S.optional(S.String),
+          retry_max_attempts: S.optional(S.Number),
+          retry_notify_owners: S.optional(S.Boolean),
+          retry_notify_recipients: S.optional(S.Boolean),
+          retry_on_failure: S.optional(S.Boolean),
+          run_alert_query_as: S.optional(S.NullOr(S.Number)),
+          run_alert_query_as_type: S.optional(S.NullOr(S.String)),
+          run_as: S.optional(S.NullOr(S.Number)),
+          run_as_type: S.optional(S.NullOr(S.String)),
+          send_failed_reports: S.optional(S.Boolean),
+          sql: S.optional(S.String),
+          timezone: S.optional(S.String),
+          type: S.String,
+          validator_config_json: S.optional(__S(5267, __c329, 3)),
           validator_type: S.optional(S.String),
           working_timeout: S.optional(S.Number),
         }),
@@ -26227,12 +26366,12 @@ function __c328(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(5249, __c328, 1)),
+          result: S.optional(__S(5281, __c330, 1)),
         }),
       ).annotate({ identifier: "CreateReportResponse" });
   }
 }
-function __c329(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26242,7 +26381,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "PutSecurityGroupRequest" });
   }
 }
-function __c330(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26257,12 +26396,12 @@ function __c330(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(6032, __c377, 0)),
+          result: S.optional(__S(6064, __c379, 0)),
         }),
       ).annotate({ identifier: "PutSecurityPermissionsResourceResponse" });
   }
 }
-function __c331(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26273,17 +26412,17 @@ function __c331(j: number): any {
       ).annotate({ identifier: "PutSecurityResourceRequest" });
   }
 }
-function __c332(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(6080, __c380, 0)),
+          result: S.optional(__S(6112, __c382, 0)),
         }),
       ).annotate({ identifier: "PutSecurityResourceResponse" });
   }
 }
-function __c333(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26294,7 +26433,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "PutSecurityRoleRequest" });
   }
 }
-function __c334(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26314,12 +26453,12 @@ function __c334(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(5345, __c334, 1)),
+          result: S.optional(__S(5377, __c336, 1)),
         }),
       ).annotate({ identifier: "PutSecurityRoleGroupsResponse" });
   }
 }
-function __c335(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26339,12 +26478,12 @@ function __c335(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(5361, __c335, 1)),
+          result: S.optional(__S(5393, __c337, 1)),
         }),
       ).annotate({ identifier: "PutSecurityRoleUsersResponse" });
   }
 }
-function __c336(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26354,7 +26493,7 @@ function __c336(j: number): any {
       ).annotate({ identifier: "PutSecurityUserRequest" });
   }
 }
-function __c337(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26368,13 +26507,14 @@ function __c337(j: number): any {
       ).annotate({ identifier: "PutSemanticLayerRequest" });
   }
 }
-function __c338(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pk: S.Number.pipe(T.Label()),
           cache_timeout: S.optional(S.NullOr(S.Number)),
+          configuration: S.optional(S.Unknown),
           description: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/semantic_view/{pk}", code: 200 })),
       ).annotate({ identifier: "PutSemanticViewRequest" });
@@ -26382,6 +26522,7 @@ function __c338(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cache_timeout: S.optional(S.NullOr(S.Number)),
+          configuration: S.optional(S.Unknown),
           description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SemanticViewRestApiPut" });
@@ -26389,12 +26530,12 @@ function __c338(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(5409, __c338, 1)),
+          result: S.optional(__S(5441, __c340, 1)),
         }),
       ).annotate({ identifier: "PutSemanticViewResponse" });
   }
 }
-function __c339(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26402,12 +26543,12 @@ function __c339(j: number): any {
           pk: S.Number.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
           name: S.String,
-          objects_to_tag: S.optional(__S(6240, __c390, 0)),
+          objects_to_tag: S.optional(__S(6272, __c392, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/tag/{pk}", code: 200 })),
       ).annotate({ identifier: "PutTagRequest" });
   }
 }
-function __c340(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26437,12 +26578,12 @@ function __c340(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(5441, __c340, 1)),
+          result: S.optional(__S(5473, __c342, 1)),
         }),
       ).annotate({ identifier: "CreateRowlevelsecurityResponse" });
   }
 }
-function __c341(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26455,7 +26596,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "PutThemeRequest" });
   }
 }
-function __c342(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26465,7 +26606,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "PutThemeSetSystemDarkRequest" });
   }
 }
-function __c343(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26476,7 +26617,7 @@ function __c343(j: number): any {
       ).annotate({ identifier: "PutThemeSetSystemDarkResponse" });
   }
 }
-function __c344(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26486,7 +26627,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "PutThemeSetSystemDefaultRequest" });
   }
 }
-function __c345(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26502,7 +26643,7 @@ function __c345(j: number): any {
       ).annotate({ identifier: "PutWidgetRequest" });
   }
 }
-function __c346(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26516,7 +26657,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "RefreshSecurityResponse" });
   }
 }
-function __c347(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26529,7 +26670,7 @@ function __c347(j: number): any {
       ).annotate({ identifier: "ResetSecurityPasswordRecoveryRequest" });
   }
 }
-function __c348(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26554,12 +26695,12 @@ function __c348(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(5569, __c348, 1)),
+          result: S.optional(__S(5601, __c350, 1)),
         }),
       ).annotate({ identifier: "RestoreCanvasVersionResponse" });
   }
 }
-function __c349(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26569,7 +26710,7 @@ function __c349(j: number): any {
       ).annotate({ identifier: "RestoreChartRequest" });
   }
 }
-function __c350(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26586,7 +26727,7 @@ function __c350(j: number): any {
       ).annotate({ identifier: "RestoreChartVersionRequest" });
   }
 }
-function __c351(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26596,7 +26737,7 @@ function __c351(j: number): any {
       ).annotate({ identifier: "RestoreDashboardRequest" });
   }
 }
-function __c352(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26615,12 +26756,12 @@ function __c352(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          result: S.optional(__S(5648, __c353, 0)),
+          result: S.optional(__S(5680, __c355, 0)),
         }),
       ).annotate({ identifier: "CreateSavedQueryResponse" });
   }
 }
-function __c353(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26637,7 +26778,7 @@ function __c353(j: number): any {
       ).annotate({ identifier: "SavedQueryRestApiPost" });
   }
 }
-function __c354(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26654,7 +26795,7 @@ function __c354(j: number): any {
       ).annotate({ identifier: "RestoreDashboardVersionRequest" });
   }
 }
-function __c355(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26664,7 +26805,7 @@ function __c355(j: number): any {
       ).annotate({ identifier: "RestoreDatasetRequest" });
   }
 }
-function __c356(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26681,7 +26822,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "RestoreDatasetVersionRequest" });
   }
 }
-function __c357(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26691,7 +26832,7 @@ function __c357(j: number): any {
       ).annotate({ identifier: "RestoreSemanticViewRequest" });
   }
 }
-function __c358(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26708,12 +26849,12 @@ function __c358(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(5729, __c358, 1)),
+          result: S.optional(__S(5761, __c360, 1)),
         }),
       ).annotate({ identifier: "StopChartDataResponse" });
   }
 }
-function __c359(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26723,7 +26864,7 @@ function __c359(j: number): any {
       ).annotate({ identifier: "StopQueryRequest" });
   }
 }
-function __c360(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -26739,7 +26880,7 @@ function __c360(j: number): any {
           dashboard: S.optional(S.NullOr(S.Number)),
           database: S.optional(S.Number),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(5760, __c360, 0)),
+          editors: S.optional(__S(5792, __c362, 0)),
           email_subject: S.optional(S.NullOr(S.String)),
           extra: S.optional(S.Unknown),
           force_screenshot: S.optional(S.Boolean),
@@ -26747,7 +26888,7 @@ function __c360(j: number): any {
           include_cta: S.optional(S.NullOr(S.Boolean)),
           log_retention: S.optional(S.Number),
           name: S.String,
-          recipients: S.optional(__S(5234, __c327, 2)),
+          recipients: S.optional(__S(5266, __c329, 2)),
           report_format: S.optional(S.String),
           retry_max_attempts: S.optional(S.Number),
           retry_notify_owners: S.optional(S.Boolean),
@@ -26761,14 +26902,14 @@ function __c360(j: number): any {
           sql: S.optional(S.String),
           timezone: S.optional(S.String),
           type: S.String,
-          validator_config_json: S.optional(__S(5235, __c327, 3)),
+          validator_config_json: S.optional(__S(5267, __c329, 3)),
           validator_type: S.optional(S.String),
           working_timeout: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/report/subscribe", code: 200 })),
       ).annotate({ identifier: "SubscribeReportRequest" });
   }
 }
-function __c361(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26780,7 +26921,7 @@ function __c361(j: number): any {
       ).annotate({ identifier: "SyncDatabasePermissionsRequest" });
   }
 }
-function __c362(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26792,15 +26933,15 @@ function __c362(j: number): any {
           extra: S.optional(S.String),
           impersonate_user: S.optional(S.Boolean),
           masked_encrypted_extra: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(2672, __c167, 0)),
+          parameters: S.optional(__S(2688, __c168, 0)),
           server_cert: S.optional(S.NullOr(S.String)),
           sqlalchemy_uri: S.optional(S.String),
-          ssh_tunnel: S.optional(S.NullOr(__S(3760, __c235, 0))),
+          ssh_tunnel: S.optional(S.NullOr(__S(3792, __c237, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/database/test_connection/", code: 200 })),
       ).annotate({ identifier: "TestDatabaseConnectionRequest" });
   }
 }
-function __c363(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26808,7 +26949,7 @@ function __c363(j: number): any {
       ).annotate({ identifier: "UpdateCanvasDraftRequest" });
   }
 }
-function __c364(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26816,7 +26957,7 @@ function __c364(j: number): any {
       ).annotate({ identifier: "CreateSecurityGroupRequest" });
   }
 }
-function __c365(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26830,7 +26971,7 @@ function __c365(j: number): any {
       ).annotate({ identifier: "UpdateTagRequest" });
   }
 }
-function __c366(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26868,7 +27009,7 @@ function __c366(j: number): any {
       ).annotate({ identifier: "UploadDatabaseRequest" });
   }
 }
-function __c367(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26894,22 +27035,22 @@ function __c367(j: number): any {
         }),
       ).annotate({ identifier: "UploadFileMetadataItem" });
     case 2:
-      return S.Array(__S(5873, __c367, 1));
+      return S.Array(__S(5905, __c369, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(5874, __c367, 2)),
+          items: S.optional(__S(5906, __c369, 2)),
         }),
       ).annotate({ identifier: "UploadFileMetadata" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(5875, __c367, 3)),
+          result: S.optional(__S(5907, __c369, 3)),
         }),
       ).annotate({ identifier: "UploadDatabaseMetadataResponse" });
   }
 }
-function __c368(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26927,7 +27068,7 @@ function __c368(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          catalog: S.optional(__S(1680, __c105, 0)),
+          catalog: S.optional(__S(1696, __c106, 0)),
           configuration_method: S.String,
           database_name: S.optional(S.NullOr(S.String)),
           driver: S.optional(S.NullOr(S.String)),
@@ -26936,16 +27077,16 @@ function __c368(j: number): any {
           id: S.optional(S.NullOr(S.Number)),
           impersonate_user: S.optional(S.Boolean),
           masked_encrypted_extra: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(__S(1680, __c105, 0)),
+          parameters: S.optional(__S(1696, __c106, 0)),
           server_cert: S.optional(S.NullOr(S.String)),
-          ssh_tunnel: S.optional(S.NullOr(__S(5888, __c368, 0))),
+          ssh_tunnel: S.optional(S.NullOr(__S(5920, __c370, 0))),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v1/database/validate_parameters/", code: 200 }),
         ),
       ).annotate({ identifier: "ValidateDatabaseParametersRequest" });
   }
 }
-function __c369(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26959,7 +27100,7 @@ function __c369(j: number): any {
       ).annotate({ identifier: "ValidateDatabaseSqlRequest" });
   }
 }
-function __c370(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26971,16 +27112,16 @@ function __c370(j: number): any {
         }),
       ).annotate({ identifier: "ValidateSQLResponse" });
     case 1:
-      return S.Array(__S(5920, __c370, 0));
+      return S.Array(__S(5952, __c372, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(5921, __c370, 1)),
+          result: S.optional(__S(5953, __c372, 1)),
         }),
       ).annotate({ identifier: "ValidateDatabaseSqlResponse" });
   }
 }
-function __c371(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27000,7 +27141,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "ValidateDatasourceExpressionRequest" });
   }
 }
-function __c372(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27014,19 +27155,19 @@ function __c372(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(6240, __c390, 0)),
+          errors: S.optional(__S(6272, __c392, 0)),
           values: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "ValidateWidgetsTypeResponseResult" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(5953, __c372, 1)),
+          result: S.optional(__S(5985, __c374, 1)),
         }),
       ).annotate({ identifier: "ValidateWidgetsTypeResponse" });
   }
 }
-function __c373(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27036,7 +27177,7 @@ function __c373(j: number): any {
         }),
       ).annotate({ identifier: "Resource" });
     case 1:
-      return S.Array(__S(5968, __c373, 0));
+      return S.Array(__S(6000, __c375, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -27045,11 +27186,11 @@ function __c373(j: number): any {
         }),
       ).annotate({ identifier: "RlsRule" });
     case 3:
-      return S.Array(__S(5970, __c373, 2));
+      return S.Array(__S(6002, __c375, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(S.NullOr(__S(1680, __c105, 0))),
+          attributes: S.optional(S.NullOr(__S(1696, __c106, 0))),
           first_name: S.optional(S.String),
           last_name: S.optional(S.String),
           username: S.optional(S.String),
@@ -27059,9 +27200,9 @@ function __c373(j: number): any {
       return S.suspend(() =>
         S.Struct({
           datasets: S.optional(S.NullOr(__S(48, __c3, 0))),
-          resources: __S(5969, __c373, 1),
-          rls: __S(5971, __c373, 3),
-          user: S.optional(__S(5972, __c373, 4)),
+          resources: __S(6001, __c375, 1),
+          rls: __S(6003, __c375, 3),
+          user: S.optional(__S(6004, __c375, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/security/guest_token/", code: 200 })),
       ).annotate({ identifier: "CreateSecurityGuestTokenRequest" });
     case 6:
@@ -27072,7 +27213,7 @@ function __c373(j: number): any {
       ).annotate({ identifier: "CreateSecurityGuestTokenResponse" });
   }
 }
-function __c374(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27082,7 +27223,7 @@ function __c374(j: number): any {
       ).annotate({ identifier: "CreateSecurityPasswordRecoveryRequest" });
   }
 }
-function __c375(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27095,17 +27236,17 @@ function __c375(j: number): any {
         }),
       ).annotate({ identifier: "ReportConfigImpactedSchema" });
     case 1:
-      return S.Array(__S(6000, __c375, 0));
+      return S.Array(__S(6032, __c377, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          impacted_schedules: S.optional(__S(6001, __c375, 1)),
+          impacted_schedules: S.optional(__S(6033, __c377, 1)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Error422Body" });
   }
 }
-function __c376(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27120,12 +27261,12 @@ function __c376(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          result: S.optional(__S(6032, __c377, 0)),
+          result: S.optional(__S(6064, __c379, 0)),
         }),
       ).annotate({ identifier: "CreateSecurityPermissionsResourceResponse" });
   }
 }
-function __c377(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27136,7 +27277,7 @@ function __c377(j: number): any {
       ).annotate({ identifier: "SupersetPermissionViewMenuApiPost" });
   }
 }
-function __c378(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27146,18 +27287,18 @@ function __c378(j: number): any {
       ).annotate({ identifier: "CreateSecurityResourceRequest" });
   }
 }
-function __c379(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          result: S.optional(__S(6080, __c380, 0)),
+          result: S.optional(__S(6112, __c382, 0)),
         }),
       ).annotate({ identifier: "CreateSecurityResourceResponse" });
   }
 }
-function __c380(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27167,7 +27308,7 @@ function __c380(j: number): any {
       ).annotate({ identifier: "ViewMenuApiPost" });
   }
 }
-function __c381(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27177,7 +27318,7 @@ function __c381(j: number): any {
       ).annotate({ identifier: "CreateSecurityRoleRequest" });
   }
 }
-function __c382(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27201,12 +27342,12 @@ function __c382(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(6113, __c382, 1)),
+          result: S.optional(__S(6145, __c384, 1)),
         }),
       ).annotate({ identifier: "CreateSecurityRolePermissionsResponse" });
   }
 }
-function __c383(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27214,7 +27355,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "CreateSecurityUserRequest" });
   }
 }
-function __c384(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27228,7 +27369,7 @@ function __c384(j: number): any {
       ).annotate({ identifier: "CreateSemanticLayerRequest" });
   }
 }
-function __c385(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27241,7 +27382,7 @@ function __c385(j: number): any {
       ).annotate({ identifier: "CreateSemanticLayerSchemaConfigurationRequest" });
   }
 }
-function __c386(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27258,7 +27399,7 @@ function __c386(j: number): any {
       ).annotate({ identifier: "CreateSemanticLayerSchemaRuntimeRequest" });
   }
 }
-function __c387(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27269,7 +27410,7 @@ function __c387(j: number): any {
       ).annotate({ identifier: "CreateSemanticLayerViewRequest" });
   }
 }
-function __c388(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27282,59 +27423,59 @@ function __c388(j: number): any {
         }),
       ).annotate({ identifier: "CreateSemanticViewRequestViewsItem" });
     case 1:
-      return S.Array(__S(6208, __c388, 0));
+      return S.Array(__S(6240, __c390, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          views: S.optional(__S(6209, __c388, 1)),
+          views: S.optional(__S(6241, __c390, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/semantic_view/", code: 200 })),
       ).annotate({ identifier: "CreateSemanticViewRequest" });
   }
 }
-function __c389(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6256, __c391, 0));
+      return S.Array(__S(6288, __c393, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tags: S.optional(__S(6224, __c389, 0)),
+          tags: S.optional(__S(6256, __c391, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/tag/bulk_create", code: 200 })),
       ).annotate({ identifier: "BulkTagCreateRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          objects_skipped: S.optional(__S(6240, __c390, 0)),
-          objects_tagged: S.optional(__S(6240, __c390, 0)),
+          objects_skipped: S.optional(__S(6272, __c392, 0)),
+          objects_tagged: S.optional(__S(6272, __c392, 0)),
         }),
       ).annotate({ identifier: "TagPostBulkResponseObject" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(6226, __c389, 2)),
+          result: S.optional(__S(6258, __c391, 2)),
         }),
       ).annotate({ identifier: "TagPostBulkResponseSchema" });
   }
 }
-function __c390(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c391(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
           name: S.String,
-          objects_to_tag: S.optional(__S(6240, __c390, 0)),
+          objects_to_tag: S.optional(__S(6272, __c392, 0)),
         }),
       ).annotate({ identifier: "TagObject" });
   }
 }
-function __c392(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27348,7 +27489,7 @@ function __c392(j: number): any {
       ).annotate({ identifier: "CreateSqllabEstimateRequest" });
   }
 }
-function __c393(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27361,7 +27502,7 @@ function __c393(j: number): any {
       ).annotate({ identifier: "CreateSqllabFormatSqlRequest" });
   }
 }
-function __c394(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27371,42 +27512,42 @@ function __c394(j: number): any {
       ).annotate({ identifier: "CreateSqllabFormatSqlResponse" });
   }
 }
-function __c395(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           chartState: S.optional(S.NullOr(S.Unknown)),
           formData: S.Unknown,
-          urlParams: S.optional(S.NullOr(__S(3472, __c217, 0))),
+          urlParams: S.optional(S.NullOr(__S(3520, __c220, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/sqllab/permalink", code: 200 })),
       ).annotate({ identifier: "CreateSqllabPermalinkRequest" });
   }
 }
-function __c396(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
           name: S.String,
-          objects_to_tag: S.optional(__S(6240, __c390, 0)),
+          objects_to_tag: S.optional(__S(6272, __c392, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/tag/", code: 200 })),
       ).annotate({ identifier: "CreateTagRequest" });
   }
 }
-function __c397(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(6256, __c391, 0)),
+          result: S.optional(__S(6288, __c393, 0)),
         }),
       ).annotate({ identifier: "CreateTagResponse" });
   }
 }
-function __c398(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27416,7 +27557,7 @@ function __c398(j: number): any {
       ).annotate({ identifier: "CreateTagFavoriteRequest" });
   }
 }
-function __c399(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27428,7 +27569,7 @@ function __c399(j: number): any {
       ).annotate({ identifier: "CreateThemeRequest" });
   }
 }
-function __c400(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27442,12 +27583,12 @@ function __c400(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(6400, __c400, 0)),
+          result: S.optional(__S(6432, __c402, 0)),
         }),
       ).annotate({ identifier: "CreateThemeResponse" });
   }
 }
-function __c401(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27463,7 +27604,7 @@ function __c401(j: number): any {
       ).annotate({ identifier: "CreateWidgetRequest" });
   }
 }
-function __c402(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27475,7 +27616,7 @@ function __c402(j: number): any {
       ).annotate({ identifier: "WidgetRestApiGetUser1" });
   }
 }
-function __c403(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27486,45 +27627,45 @@ function __c403(j: number): any {
         }),
       ).annotate({ identifier: "WidgetRestApiGetSubject" });
     case 1:
-      return S.Array(__S(6448, __c403, 0));
+      return S.Array(__S(6480, __c405, 0));
   }
 }
-function __c404(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changed_by: S.optional(__S(6432, __c402, 0)),
+          changed_by: S.optional(__S(6464, __c404, 0)),
           changed_on: S.optional(S.NullOr(S.String)),
           changed_on_delta_humanized: S.optional(S.Unknown),
-          created_by: S.optional(__S(6432, __c402, 0)),
+          created_by: S.optional(__S(6464, __c404, 0)),
           created_on: S.optional(S.NullOr(S.String)),
           created_on_delta_humanized: S.optional(S.Unknown),
           description: S.optional(S.NullOr(S.String)),
-          editors: S.optional(__S(6449, __c403, 1)),
+          editors: S.optional(__S(6481, __c405, 1)),
           id: S.optional(S.Number),
           name: S.String,
           props: S.optional(S.Unknown),
           revision: S.optional(S.Number),
           schema_version: S.optional(S.Number),
           uuid: S.optional(S.NullOr(S.String)),
-          viewers: S.optional(__S(6449, __c403, 1)),
+          viewers: S.optional(__S(6481, __c405, 1)),
           widget_type: S.String,
         }),
       ).annotate({ identifier: "WidgetRestApiGet" });
   }
 }
-function __c405(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(6464, __c404, 0)),
+          result: S.optional(__S(6496, __c406, 0)),
         }),
       ).annotate({ identifier: "CreateWidgetResponse" });
   }
 }
-function __c406(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27550,7 +27691,7 @@ function __c406(j: number): any {
       ).annotate({ identifier: "CreateWidgetTypeControlSchemaResponse" });
   }
 }
-function __c407(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27560,7 +27701,7 @@ function __c407(j: number): any {
       ).annotate({ identifier: "DeleteAnnotationLayerRequest" });
   }
 }
-function __c408(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27573,7 +27714,7 @@ function __c408(j: number): any {
       ).annotate({ identifier: "DeleteAnnotationLayerAnnotationRequest" });
   }
 }
-function __c409(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27585,7 +27726,7 @@ function __c409(j: number): any {
       ).annotate({ identifier: "ClearSemanticLayerCacheRequest" });
   }
 }
-function __c410(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -27593,7 +27734,7 @@ function __c410(j: number): any {
       });
   }
 }
-function __c411(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27610,7 +27751,7 @@ function __c411(j: number): any {
       ).annotate({ identifier: "DeleteAnnotationLayerAnnotationByAnnotationIdRequest" });
   }
 }
-function __c412(j: number): any {
+function __c414(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27620,7 +27761,7 @@ function __c412(j: number): any {
       ).annotate({ identifier: "DeleteAnnotationLayerByPkRequest" });
   }
 }
-function __c413(j: number): any {
+function __c415(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27630,7 +27771,7 @@ function __c413(j: number): any {
       ).annotate({ identifier: "DeleteCanvasRequest" });
   }
 }
-function __c414(j: number): any {
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27640,7 +27781,7 @@ function __c414(j: number): any {
       ).annotate({ identifier: "DeleteCanvasByPkRequest" });
   }
 }
-function __c415(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27648,7 +27789,7 @@ function __c415(j: number): any {
       ).annotate({ identifier: "DeleteCanvasDraftRequest" });
   }
 }
-function __c416(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27658,7 +27799,7 @@ function __c416(j: number): any {
       ).annotate({ identifier: "DeleteChartRequest" });
   }
 }
-function __c417(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27668,7 +27809,7 @@ function __c417(j: number): any {
       ).annotate({ identifier: "DeleteChartByPkRequest" });
   }
 }
-function __c418(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27678,7 +27819,7 @@ function __c418(j: number): any {
       ).annotate({ identifier: "DeleteChartFavoritesRequest" });
   }
 }
-function __c419(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27688,7 +27829,7 @@ function __c419(j: number): any {
       ).annotate({ identifier: "DeleteCssTemplateRequest" });
   }
 }
-function __c420(j: number): any {
+function __c422(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27698,7 +27839,7 @@ function __c420(j: number): any {
       ).annotate({ identifier: "DeleteCssTemplateByPkRequest" });
   }
 }
-function __c421(j: number): any {
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27708,7 +27849,7 @@ function __c421(j: number): any {
       ).annotate({ identifier: "CommitCanvasDraftRequest" });
   }
 }
-function __c422(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27718,7 +27859,7 @@ function __c422(j: number): any {
       ).annotate({ identifier: "DeleteDashboardRequest" });
   }
 }
-function __c423(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27728,7 +27869,7 @@ function __c423(j: number): any {
       ).annotate({ identifier: "DeleteDashboardByPkRequest" });
   }
 }
-function __c424(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27740,7 +27881,7 @@ function __c424(j: number): any {
       ).annotate({ identifier: "DeleteDashboardEmbeddedRequest" });
   }
 }
-function __c425(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27750,7 +27891,7 @@ function __c425(j: number): any {
       ).annotate({ identifier: "DeleteDashboardFavoritesRequest" });
   }
 }
-function __c426(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27764,7 +27905,7 @@ function __c426(j: number): any {
       ).annotate({ identifier: "DeleteDashboardFilterStateRequest" });
   }
 }
-function __c427(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27774,7 +27915,7 @@ function __c427(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseRequest" });
   }
 }
-function __c428(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27787,7 +27928,7 @@ function __c428(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseOauth2TokenRequest" });
   }
 }
-function __c429(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27797,7 +27938,7 @@ function __c429(j: number): any {
       ).annotate({ identifier: "DeleteDatasetRequest" });
   }
 }
-function __c430(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27807,7 +27948,7 @@ function __c430(j: number): any {
       ).annotate({ identifier: "DeleteDatasetByPkRequest" });
   }
 }
-function __c431(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27820,7 +27961,7 @@ function __c431(j: number): any {
       ).annotate({ identifier: "DeleteDatasetColumnRequest" });
   }
 }
-function __c432(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27842,7 +27983,7 @@ function __c432(j: number): any {
       ).annotate({ identifier: "CopyDashboardResponse" });
   }
 }
-function __c433(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27855,7 +27996,7 @@ function __c433(j: number): any {
       ).annotate({ identifier: "DeleteDatasetMetricRequest" });
   }
 }
-function __c434(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27866,7 +28007,7 @@ function __c434(j: number): any {
       ).annotate({ identifier: "DeleteExploreFormDataRequest" });
   }
 }
-function __c435(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27876,7 +28017,7 @@ function __c435(j: number): any {
       ).annotate({ identifier: "DeleteReportRequest" });
   }
 }
-function __c436(j: number): any {
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27886,7 +28027,7 @@ function __c436(j: number): any {
       ).annotate({ identifier: "DeleteReportByPkRequest" });
   }
 }
-function __c437(j: number): any {
+function __c439(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27896,7 +28037,7 @@ function __c437(j: number): any {
       ).annotate({ identifier: "DeleteRowlevelsecurityRequest" });
   }
 }
-function __c438(j: number): any {
+function __c440(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27906,7 +28047,7 @@ function __c438(j: number): any {
       ).annotate({ identifier: "DeleteRowlevelsecurityByPkRequest" });
   }
 }
-function __c439(j: number): any {
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27916,7 +28057,7 @@ function __c439(j: number): any {
       ).annotate({ identifier: "DeleteSavedQueryRequest" });
   }
 }
-function __c440(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27926,7 +28067,7 @@ function __c440(j: number): any {
       ).annotate({ identifier: "DeleteSavedQueryByPkRequest" });
   }
 }
-function __c441(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27936,7 +28077,7 @@ function __c441(j: number): any {
       ).annotate({ identifier: "DeleteSecurityGroupRequest" });
   }
 }
-function __c442(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27952,7 +28093,7 @@ function __c442(j: number): any {
       ).annotate({ identifier: "DeleteSecurityPermissionsResourceRequest" });
   }
 }
-function __c443(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27972,12 +28113,12 @@ function __c443(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          result: S.optional(__S(7089, __c443, 1)),
+          result: S.optional(__S(7121, __c445, 1)),
         }),
       ).annotate({ identifier: "CreateAnnotationLayerResponse" });
   }
 }
-function __c444(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27987,7 +28128,7 @@ function __c444(j: number): any {
       ).annotate({ identifier: "DeleteSecurityResourceRequest" });
   }
 }
-function __c445(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27997,7 +28138,7 @@ function __c445(j: number): any {
       ).annotate({ identifier: "DeleteSecurityRoleRequest" });
   }
 }
-function __c446(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28007,7 +28148,7 @@ function __c446(j: number): any {
       ).annotate({ identifier: "DeleteSecurityUserRequest" });
   }
 }
-function __c447(j: number): any {
+function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28019,7 +28160,7 @@ function __c447(j: number): any {
       ).annotate({ identifier: "DeleteSecurityUserRegistrationRequest" });
   }
 }
-function __c448(j: number): any {
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28031,7 +28172,7 @@ function __c448(j: number): any {
       ).annotate({ identifier: "DeleteSecurityUserSessionsRequest" });
   }
 }
-function __c449(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28041,7 +28182,7 @@ function __c449(j: number): any {
       ).annotate({ identifier: "DeleteSemanticLayerRequest" });
   }
 }
-function __c450(j: number): any {
+function __c452(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28051,7 +28192,7 @@ function __c450(j: number): any {
       ).annotate({ identifier: "DeleteSemanticViewRequest" });
   }
 }
-function __c451(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28061,7 +28202,7 @@ function __c451(j: number): any {
       ).annotate({ identifier: "DeleteSemanticViewByPkRequest" });
   }
 }
-function __c452(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28071,7 +28212,7 @@ function __c452(j: number): any {
       ).annotate({ identifier: "DeleteTagRequest" });
   }
 }
-function __c453(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
