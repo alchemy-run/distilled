@@ -332,6 +332,8 @@ export type UserChatTurnWireStatus = "pending" | "succeeded" | "failed";
 export interface UserChatTurnWire {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
+  /** The account that sent the prompt. */
+  author_id: string;
   /** When the reply or failure was recorded, if known. */
   completed_at?: string | undefined;
   /** When the account sent the prompt. */
@@ -2033,6 +2035,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          author_id: S.String,
           completed_at: S.optional(S.String),
           created_at: S.String,
           error_code: S.optional(S.String),
