@@ -223,9 +223,35 @@ export interface CheckContactsCompatibilityRequest {
   /** New contact to check as the domain's technical contact. Precisely one of technical_contact_id, technical_contact can be set. */
   technical_contact?: NewContact | null | undefined;
 }
+export type ContactCheckState =
+  | "unknown_contact_check_state"
+  | "compatible"
+  | "missing_parameters"
+  | "incompatible";
+export interface CheckContactsCompatibilityResponseContactCheckFinding {
+  /** Name of the evaluated rule. */
+  rule?: string | undefined;
+  /** TLD the rule applies to. */
+  tld?: string | undefined;
+  /** State of the finding. */
+  state?: ContactCheckState | undefined;
+  /** Name of the missing contact field (e.g. extension_it.pin). */
+  missing_field?: string | undefined;
+  /** Message helping the user fix the incompatibility or provide the missing information. */
+  help_message?: string | undefined;
+}
+/** Detailed findings of the check, one per evaluated rule. */
+export type CheckContactsCompatibilityResponseContactCheckResultFindingsList =
+  Array<CheckContactsCompatibilityResponseContactCheckFinding>;
 export interface CheckContactsCompatibilityResponseContactCheckResult {
+  /** Indicates whether the contact is compatible with the domains or TLDs. */
   compatible?: boolean | undefined;
+  /** Error message when the contact is not compatible. Superseded by state and findings. */
   error_message?: string | null | undefined;
+  /** State of the contact check (compatible, missing_parameters or incompatible). */
+  state?: ContactCheckState | undefined;
+  /** Detailed findings of the check, one per evaluated rule. */
+  findings?: CheckContactsCompatibilityResponseContactCheckResultFindingsList | undefined;
 }
 export interface CheckContactsCompatibilityResponse {
   /** Indicates whether all contacts are compatible with the domains or TLDs. */
@@ -297,6 +323,10 @@ export type ContactQuestionsList = Array<ContactQuestion>;
 export interface Contact {
   /** The unique identifier of the contact. */
   id?: string | undefined;
+  /** The organization ID associated with the contact. (UUID format) */
+  organization_id?: string | undefined;
+  /** The project ID associated with the contact. (UUID format) */
+  project_id?: string | undefined;
   /** Legal form of the contact (individual, corporate, association, other). */
   legal_form?: ContactLegalForm | undefined;
   /** First name of the contact. */
@@ -615,7 +645,10 @@ export type ListContactsRequestOrderBy =
   | "created_at_asc"
   | "created_at_desc"
   | "email_asc"
-  | "email_desc";
+  | "email_desc"
+  | "domains_count_asc"
+  | "domains_count_desc";
+export type ListContactsRequestCompatibilityDomainsList = Array<string>;
 export interface ListContactsRequest {
   /** Page number for the returned contacts. */
   page?: number | undefined;
@@ -641,6 +674,10 @@ export interface ListContactsRequest {
   email?: string | undefined;
   /** Fuzzy search in firstname, lastname, email, and company_name. */
   search?: string | undefined;
+  /** Reference domains to evaluate each listed contact against. Does not filter the list. */
+  compatibility_domains?: ListContactsRequestCompatibilityDomainsList | undefined;
+  /** Role the listed contacts are evaluated as, only meaningful with compatibility_domains. Defaults to owner. */
+  compatibility_role?: ListContactsRequestRole | (string & {}) | undefined;
 }
 export interface ContactRolesRoles {
   /** Indicates whether the contact is the owner of the domain. */
@@ -652,11 +689,17 @@ export interface ContactRolesRoles {
 }
 /** Map of domain names to the contact's roles on each domain. */
 export type ContactRolesRolesMap = { [key: string]: ContactRolesRoles | undefined };
+/** Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role. */
+export type ContactRolesCompatibilityStatesMap = { [key: string]: ContactCheckState | undefined };
 export interface ContactRoles {
   /** The contact information. */
   contact?: Contact | undefined;
   /** Map of domain names to the contact's roles on each domain. */
   roles?: ContactRolesRolesMap | undefined;
+  /** Number of domains the contact is linked to. */
+  domains_count?: number | undefined;
+  /** Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role. */
+  compatibility_states?: ContactRolesCompatibilityStatesMap | undefined;
 }
 /** List of contacts with their associated roles. */
 export type ListContactsResponseContactsList = Array<ContactRoles>;
@@ -1164,7 +1207,7 @@ export const checkContactsCompatibility: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CheckContactsCompatibilityRequest>,
-  output: __S(82, __c5, 2) as any as S.Schema<CheckContactsCompatibilityResponse>,
+  output: __S(84, __c5, 4) as any as S.Schema<CheckContactsCompatibilityResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1382,7 +1425,7 @@ export const listContacts: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(144, __c9, 0) as any as S.Schema<ListContactsRequest>,
-    output: __S(149, __c9, 5) as any as S.Schema<ListContactsResponse>,
+    output: __S(150, __c9, 6) as any as S.Schema<ListContactsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1954,17 +1997,31 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compatible: S.optional(S.Boolean),
-          error_message: S.optional(S.NullOr(S.String)),
+          rule: S.optional(S.String),
+          tld: S.optional(S.String),
+          state: S.optional(S.String),
+          missing_field: S.optional(S.String),
+          help_message: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CheckContactsCompatibilityResponseContactCheckResult" });
+      ).annotate({ identifier: "CheckContactsCompatibilityResponseContactCheckFinding" });
     case 2:
+      return S.Array(__S(81, __c5, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           compatible: S.optional(S.Boolean),
-          owner_check_result: S.optional(__S(81, __c5, 1)),
-          administrative_check_result: S.optional(__S(81, __c5, 1)),
-          technical_check_result: S.optional(__S(81, __c5, 1)),
+          error_message: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.String),
+          findings: S.optional(__S(82, __c5, 2)),
+        }),
+      ).annotate({ identifier: "CheckContactsCompatibilityResponseContactCheckResult" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          compatible: S.optional(S.Boolean),
+          owner_check_result: S.optional(__S(83, __c5, 3)),
+          administrative_check_result: S.optional(__S(83, __c5, 3)),
+          technical_check_result: S.optional(__S(83, __c5, 3)),
         }),
       ).annotate({ identifier: "CheckContactsCompatibilityResponse" });
   }
@@ -2043,6 +2100,8 @@ function __c9(j: number): any {
           legal_form: S.optional(S.String.pipe(T.Query())),
           email: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
+          compatibility_domains: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          compatibility_role: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2063,19 +2122,23 @@ function __c9(j: number): any {
     case 2:
       return S.Record(S.String, __S(145, __c9, 1));
     case 3:
+      return S.Record(S.String, S.String);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           contact: S.optional(__S(272, __c17, 0)),
           roles: S.optional(__S(146, __c9, 2)),
+          domains_count: S.optional(S.Number),
+          compatibility_states: S.optional(__S(147, __c9, 3)),
         }),
       ).annotate({ identifier: "ContactRoles" });
-    case 4:
-      return S.Array(__S(147, __c9, 3));
     case 5:
+      return S.Array(__S(148, __c9, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
-          contacts: __S(148, __c9, 4),
+          contacts: __S(149, __c9, 5),
         }),
       ).annotate({ identifier: "ListContactsResponse" });
   }
@@ -2376,6 +2439,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
+          organization_id: S.optional(S.String),
+          project_id: S.optional(S.String),
           legal_form: S.optional(S.String),
           firstname: S.optional(S.String),
           lastname: S.optional(S.String),

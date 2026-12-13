@@ -337,6 +337,8 @@ export interface InvoiceLine {
   organization_id?: string | undefined;
   /** Organization name of the consumer for this line. */
   organization_name?: string | undefined;
+  /** External identifier of the consumer for this line. */
+  external_identifier?: string | undefined;
   /** Project ID of the line. (UUID format) */
   project_id?: string | undefined;
   /** Project name of the line. */
@@ -1138,6 +1140,7 @@ function __c15(j: number): any {
           invoice_id: S.optional(S.String),
           organization_id: S.optional(S.String),
           organization_name: S.optional(S.String),
+          external_identifier: S.optional(S.String),
           project_id: S.optional(S.String),
           project_name: S.optional(S.String),
           sku: S.optional(S.String),

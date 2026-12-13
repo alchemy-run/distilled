@@ -371,49 +371,6 @@ export interface ListGroupsResponse {
   /** Total number of groups. */
   total_count?: number | undefined;
 }
-export type ListLogsRequestZone =
-  | "fr-par-1"
-  | "fr-par-2"
-  | "fr-par-3"
-  | "nl-ams-1"
-  | "nl-ams-2"
-  | "nl-ams-3"
-  | "pl-waw-1"
-  | "pl-waw-2"
-  | "pl-waw-3"
-  | "it-mil-1"
-  | "it-mil-2"
-  | "it-mil-3";
-export interface ListLogsRequest {
-  /** The zone you want to target */
-  zone?: ListLogsRequestZone | (string & {}) | undefined;
-  group_id: string;
-  page_token?: string | undefined;
-  page_size?: number | undefined;
-  /** (RFC 3339 format) */
-  start_time?: string | undefined;
-  /** (RFC 3339 format) */
-  end_time?: string | undefined;
-}
-export type LogLogLevel = "unknown_log_level" | "info" | "warning" | "error";
-export interface Log {
-  /** Timestamp of the log entry. (RFC 3339 format) */
-  timestamp?: string | null | undefined;
-  /** Log level (info, warning, error). */
-  level?: LogLogLevel | undefined;
-  /** Log message content. */
-  message?: string | undefined;
-}
-/** List of log entries. */
-export type ListLogsResponseLogsList = Array<Log>;
-export interface ListLogsResponse {
-  /** List of log entries. */
-  logs: ListLogsResponseLogsList;
-  /** Token for the next page of results. */
-  next_page_token?: string | null | undefined;
-  /** Total number of logs. */
-  total_count?: number | undefined;
-}
 export type ListServersRequestZone =
   | "fr-par-1"
   | "fr-par-2"
@@ -609,35 +566,6 @@ export const listGroups: API.PaginatedOperationMethod<
   paginateToken,
 ) as any;
 
-export type ListLogsError = ScalewayOpError;
-/** List autoscaling group logs List logs for a specified autoscaling group to view scaling events and activities. */
-export const listLogs: API.PaginatedOperationMethod<
-  ListLogsRequest,
-  ListLogsResponse,
-  ListLogsError,
-  ScalewayOpContext,
-  Log
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListLogsRequest>,
-    output: __S(75, __c9, 3) as any as S.Schema<ListLogsResponse>,
-    errors: [],
-    serviceErrors: ScalewayServiceErrors,
-    protocol: ScalewayProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListLogs",
-    pagination: {
-      mode: "token",
-      inputToken: "page_token",
-      outputToken: "next_page_token",
-      items: "logs",
-      pageSize: "page_size",
-    } as const,
-  }),
-  paginateToken,
-) as any;
-
 export type ListServersError = ScalewayOpError;
 /** List autoscaling group servers List all Instances belonging to a specified autoscaling group. */
 export const listServers: API.PaginatedOperationMethod<
@@ -648,8 +576,8 @@ export const listServers: API.PaginatedOperationMethod<
   Server
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<ListServersRequest>,
-    output: __S(83, __c10, 3) as any as S.Schema<ListServersResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListServersRequest>,
+    output: __S(75, __c9, 3) as any as S.Schema<ListServersResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -675,7 +603,7 @@ export const refreshGroup: API.OperationMethod<
   RefreshGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<RefreshGroupRequest>,
+  input: __S(80, __c10, 0) as any as S.Schema<RefreshGroupRequest>,
   output: __S(31, __c3, 7) as any as S.Schema<Group>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -693,7 +621,7 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(97, __c12, 1) as any as S.Schema<UpdateGroupRequest>,
+  input: __S(89, __c11, 1) as any as S.Schema<UpdateGroupRequest>,
   output: __S(31, __c3, 7) as any as S.Schema<Group>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -987,46 +915,6 @@ function __c9(j: number): any {
           group_id: S.String.pipe(T.Query()),
           page_token: S.optional(S.String.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
-          start_time: S.optional(S.String.pipe(T.Query())),
-          end_time: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/autoscaling/v1alpha2/zones/{zone}/logs",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "ListLogsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          timestamp: S.optional(S.NullOr(S.String)),
-          level: S.optional(S.String),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Log" });
-    case 2:
-      return S.Array(__S(73, __c9, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          logs: __S(74, __c9, 2),
-          next_page_token: S.optional(S.NullOr(S.String)),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListLogsResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          group_id: S.String.pipe(T.Query()),
-          page_token: S.optional(S.String.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1043,18 +931,18 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "Server" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          servers: __S(82, __c10, 2),
+          servers: __S(74, __c9, 2),
           next_page_token: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListServersResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1072,7 +960,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "RefreshGroupRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -1082,7 +970,7 @@ function __c12(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           group_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(96, __c12, 0))),
+          tags: S.optional(S.NullOr(__S(88, __c11, 0))),
           template_id: S.optional(S.NullOr(S.String)),
           scaling_policy_spec: S.optional(__S(32, __c4, 0)),
           load_balancer_configuration_spec: S.optional(__S(34, __c4, 2)),

@@ -118,9 +118,12 @@ export interface ScalewayLb {
 }
 /** Load Balancer information. */
 export type ScalewayLbBackendConfigLbsList = Array<ScalewayLb>;
+export type ScalewayLbBackendConfigHealthCheckMode = "unknown_healthcheck" | "tcp" | "http";
 export interface ScalewayLbBackendConfig {
   /** Load Balancer information. */
   lbs?: ScalewayLbBackendConfigLbsList | undefined;
+  /** Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`). By default (`tcp`), health checks establish a TCP connection to the Load Balancer. In `http` mode, health checks send an HTTP request to the Load Balancer. */
+  health_check_mode?: ScalewayLbBackendConfigHealthCheckMode | (string & {}) | undefined;
 }
 export interface ScalewayServerlessContainerBackendConfig {
   /** The region you want to target */
@@ -2268,6 +2271,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lbs: S.optional(__S(34, __c4, 2)),
+          health_check_mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScalewayLbBackendConfig" });
     case 4:
