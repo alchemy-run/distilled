@@ -1,5 +1,6 @@
-import { Crypto, hex, timingSafeEqual } from "@distilled.cloud/core/crypto";
+import { Crypto, hex } from "@distilled.cloud/core/crypto";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 /**
  * GitHub webhook verification -- hand-written.
  *
@@ -65,7 +66,8 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("GitHub.Webhooks.verifySi
       ),
     );
     const expected = encoder.encode(`sha256=${hex(digest)}`);
-    if (!timingSafeEqual(expected, encoder.encode(signature.toLowerCase()))) {
+    const timing = yield* TimingSafeEqual;
+    if (!timing.equal(expected, encoder.encode(signature.toLowerCase()))) {
       return yield* fail("The signature doesn't match the webhook secret");
     }
   },

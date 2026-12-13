@@ -12,7 +12,8 @@ import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import { fromBase64 } from "./base64.ts";
-import { Crypto, timingSafeEqual } from "./crypto.ts";
+import { Crypto } from "./crypto.ts";
+import { TimingSafeEqual } from "./timing-safe-equal.ts";
 import { payloadBytes, type WebhookPayload } from "./webhooks.ts";
 
 /** Standard Webhooks rejects deliveries more than five minutes off the clock. */
@@ -107,6 +108,7 @@ export const verify = /*@__PURE__*/ Effect.fn("StandardWebhooks.verify")(functio
   signed.set(body, prefix.byteLength);
 
   const crypto = yield* Crypto;
+  const timing = yield* TimingSafeEqual;
   let matched = false;
   for (const key of options.keys) {
     const expected = yield* crypto.importHmacKey(key).pipe(
@@ -115,7 +117,7 @@ export const verify = /*@__PURE__*/ Effect.fn("StandardWebhooks.verify")(functio
         (cause) => new StandardWebhookError({ message: "Unable to compute the signature", cause }),
       ),
     );
-    for (const candidate of candidates) matched = timingSafeEqual(expected, candidate) || matched;
+    for (const candidate of candidates) matched = timing.equal(expected, candidate) || matched;
   }
   if (!matched) return yield* fail("No v1 signature matches the secret");
 });
