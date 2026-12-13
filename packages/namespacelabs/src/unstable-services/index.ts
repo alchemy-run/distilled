@@ -22,6 +22,7 @@ export * as iamTenant from "./iam_tenant.ts";
 export * as iamToken from "./iam_token.ts";
 export * as image from "./image.ts";
 export * as privateDevbox from "./private_devbox.ts";
+export * as privateGitManager from "./private_git_manager.ts";
 export * as privateUserSessions from "./private_user_sessions.ts";
 export * as registry from "./registry.ts";
 export * as testing from "./testing.ts";
