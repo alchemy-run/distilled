@@ -231,15 +231,6 @@ export interface CancelTeamMemberInviteRequest {
   email: string;
 }
 export interface CancelTeamMemberInviteResponse {}
-export interface CreateAgentGuestTeamRequest {}
-export interface AgentGuestTeamResponse {
-  /** The guest team, which has no members. */
-  teamId: number;
-  teamSlug: string;
-  /** The guest team project. The agent may create one dev deployment in it. */
-  projectId: number;
-  projectSlug: string;
-}
 export type RequestDestination = "convexCloud" | "convexSite";
 export interface CreateCustomDomainRequest {
   /** Deployment name */
@@ -363,7 +354,8 @@ export type RoleStatementAction =
   | "deployment:usageLimits:view"
   | "deployment:usageLimits:write"
   | "deployment:usage:view"
-  | "deployment:aiGateway:use";
+  | "deployment:aiGateway:use"
+  | "deployment:integrations:createIdentityToken";
 export type RoleStatementActionsCase1List = Array<RoleStatementAction | (string & {})>;
 export type RoleStatementActions = RoleStatementWildcardAction | RoleStatementActionsCase1List;
 /** A single permission rule within a custom role. */
@@ -419,7 +411,8 @@ export type CreateDeployKeyRequestAllowedActionsItem =
   | "deployment:usage:view"
   | "deployment:aiGateway:use"
   | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic";
+  | "deployment:backups:disablePeriodic"
+  | "deployment:integrations:createIdentityToken";
 /** Optional list of allowed operations for this deploy key. If omitted, the key is allowed every action the caller is currently allowed to perform on this deployment. Must contain at least one action if provided. */
 export type CreateDeployKeyRequestAllowedActionsList = Array<
   CreateDeployKeyRequestAllowedActionsItem | (string & {})
@@ -830,7 +823,9 @@ export type ListAuditLogEventsRequestAction =
   | "deployment:update"
   | "customRole:create"
   | "customRole:update"
-  | "customRole:delete";
+  | "customRole:delete"
+  | "agent:authorize"
+  | "agent:delete";
 export interface ListAuditLogEventsRequest {
   /** Team ID */
   teamId: number;
@@ -963,7 +958,9 @@ export type AuditLogEventResponseAction =
   | "deployment:update"
   | "customRole:create"
   | "customRole:update"
-  | "customRole:delete";
+  | "customRole:delete"
+  | "agent:authorize"
+  | "agent:delete";
 export interface AuditLogEventResponse {
   /** Team ID */
   teamId: number;
@@ -1129,7 +1126,8 @@ export type PlatformDeployKeyResponseAllowedActionsItem =
   | "deployment:usage:view"
   | "deployment:aiGateway:use"
   | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic";
+  | "deployment:backups:disablePeriodic"
+  | "deployment:integrations:createIdentityToken";
 /** The same operations as `allowedOperations`, in the colon-based action format (e.g. `"deployment:data:view"`). Unlike `allowedOperations`, this is always present: an unrestricted key (where `allowedOperations` is omitted) lists every deployment action here. */
 export type PlatformDeployKeyResponseAllowedActionsList =
   Array<PlatformDeployKeyResponseAllowedActionsItem>;
@@ -1482,24 +1480,6 @@ export const cancelTeamMemberInvite: API.OperationMethod<
   span: "CancelTeamMemberInvite",
 }));
 
-export type CreateAgentGuestTeamError = ConvexOpError;
-/** Create agent guest team Gives an AI agent that registered with WorkOS anonymously a team and a project to build in before any Convex user claims it. The agent may then create one dev deployment in the project, which expires after a few days, and deploy keys for that deployment. Calling this again returns the same guest team. When a Convex user claims the agent, the project moves into their team. */
-export const createAgentGuestTeam: API.OperationMethod<
-  CreateAgentGuestTeamRequest,
-  AgentGuestTeamResponse,
-  CreateAgentGuestTeamError,
-  ConvexOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CreateAgentGuestTeamRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<AgentGuestTeamResponse>,
-  errors: [],
-  serviceErrors: ConvexServiceErrors,
-  protocol: ConvexProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateAgentGuestTeam",
-}));
-
 export type CreateCustomDomainError =
   | DeploymentNotFound
   | VanityDomainsDisabled
@@ -1514,7 +1494,7 @@ export const createCustomDomain: API.OperationMethod<
   CreateCustomDomainError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CreateCustomDomainRequest>,
+  input: __S(8, __c2, 0) as any as S.Schema<CreateCustomDomainRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<CreateCustomDomainResponse>,
   errors: [
     DeploymentNotFound,
@@ -1542,8 +1522,8 @@ export const createCustomRole: API.OperationMethod<
   CreateCustomRoleError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CreateCustomRoleRequest>,
-  output: __S(22, __c5, 2) as any as S.Schema<CustomRoleResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<CreateCustomRoleRequest>,
+  output: __S(18, __c4, 2) as any as S.Schema<CustomRoleResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -1566,8 +1546,8 @@ export const createDeployKey: API.OperationMethod<
   CreateDeployKeyError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CreateDeployKeyRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<PlatformCreateDeployKeyResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<CreateDeployKeyRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<PlatformCreateDeployKeyResponse>,
   errors: [
     DeploymentNotFound,
     AccessTokenInvalid,
@@ -1598,8 +1578,8 @@ export const createDeployment: API.OperationMethod<
   CreateDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<CreateDeploymentRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<CreateDeploymentResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<CreateDeploymentRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<CreateDeploymentResponse>,
   errors: [
     ProjectNotFound,
     DeploymentAlreadyExists,
@@ -1628,8 +1608,8 @@ export const createPersonalAccessToken: API.OperationMethod<
   CreatePersonalAccessTokenError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<CreatePersonalAccessTokenRequest>,
-  output: __S(41, __c10, 1) as any as S.Schema<CreatePersonalAccessTokenResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<CreatePersonalAccessTokenRequest>,
+  output: __S(37, __c9, 1) as any as S.Schema<CreatePersonalAccessTokenResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -1651,8 +1631,8 @@ export const createPreviewDeployKey: API.OperationMethod<
   CreatePreviewDeployKeyError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<CreatePreviewDeployKeyRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<PlatformCreatePreviewDeployKeyResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<CreatePreviewDeployKeyRequest>,
+  output: __S(41, __c10, 1) as any as S.Schema<PlatformCreatePreviewDeployKeyResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -1674,8 +1654,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<PlatformCreateProjectResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(45, __c11, 1) as any as S.Schema<PlatformCreateProjectResponse>,
   errors: [
     InvalidProjectTag,
     AccessTokenInvalid,
@@ -1701,8 +1681,8 @@ export const createTeam: API.OperationMethod<
   CreateTeamError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<CreateTeamRequest>,
-  output: __S(57, __c14, 1) as any as S.Schema<TeamResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<CreateTeamRequest>,
+  output: __S(53, __c13, 1) as any as S.Schema<TeamResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -1723,8 +1703,8 @@ export const createTeamAccessToken: API.OperationMethod<
   CreateTeamAccessTokenError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(61, __c15, 1) as any as S.Schema<CreateTeamAccessTokenRequest>,
-  output: __S(62, __c15, 2) as any as S.Schema<CreateTeamAccessTokenResponse>,
+  input: __S(57, __c14, 1) as any as S.Schema<CreateTeamAccessTokenRequest>,
+  output: __S(58, __c14, 2) as any as S.Schema<CreateTeamAccessTokenResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -1746,7 +1726,7 @@ export const deleteCustomDomain: API.OperationMethod<
   DeleteCustomDomainError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<DeleteCustomDomainRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<DeleteCustomDomainRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteCustomDomainResponse>,
   errors: [
     DeploymentNotFound,
@@ -1773,7 +1753,7 @@ export const deleteCustomRole: API.OperationMethod<
   DeleteCustomRoleError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<DeleteCustomRoleRequest>,
+  input: __S(64, __c16, 0) as any as S.Schema<DeleteCustomRoleRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteCustomRoleResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
@@ -1797,7 +1777,7 @@ export const deleteDeployKey: API.OperationMethod<
   DeleteDeployKeyError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<DeleteDeployKeyRequest>,
+  input: __S(68, __c17, 0) as any as S.Schema<DeleteDeployKeyRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteDeployKeyResponse>,
   errors: [
     DeploymentNotFound,
@@ -1826,7 +1806,7 @@ export const deleteDeployment: API.OperationMethod<
   DeleteDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<DeleteDeploymentRequest>,
+  input: __S(72, __c18, 0) as any as S.Schema<DeleteDeploymentRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteDeploymentResponse>,
   errors: [
     DeploymentNotFound,
@@ -1853,7 +1833,7 @@ export const deletePersonalAccessToken: API.OperationMethod<
   DeletePersonalAccessTokenError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<DeletePersonalAccessTokenRequest>,
+  input: __S(76, __c19, 0) as any as S.Schema<DeletePersonalAccessTokenRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeletePersonalAccessTokenResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
@@ -1877,7 +1857,7 @@ export const deletePreviewDeployKey: API.OperationMethod<
   DeletePreviewDeployKeyError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<DeletePreviewDeployKeyRequest>,
+  input: __S(80, __c20, 0) as any as S.Schema<DeletePreviewDeployKeyRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeletePreviewDeployKeyResponse>,
   errors: [
     ProjectNotFound,
@@ -1906,7 +1886,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(84, __c21, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
@@ -1928,7 +1908,7 @@ export const deleteTeamAccessToken: API.OperationMethod<
   DeleteTeamAccessTokenError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<DeleteTeamAccessTokenRequest>,
+  input: __S(88, __c22, 0) as any as S.Schema<DeleteTeamAccessTokenRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<DeleteTeamAccessTokenResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
@@ -1951,8 +1931,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetDeploymentResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetDeploymentResponse>,
   errors: [
     DeploymentNotFound,
     AccessTokenInvalid,
@@ -1979,8 +1959,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<ProjectResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<ProjectResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2002,8 +1982,8 @@ export const getProjectBySlug: API.OperationMethod<
   GetProjectBySlugError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<GetProjectBySlugRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<ProjectResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<GetProjectBySlugRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<ProjectResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2026,8 +2006,8 @@ export const getProjectDeployment: API.OperationMethod<
   GetProjectDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<GetProjectDeploymentRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetProjectDeploymentResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<GetProjectDeploymentRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetProjectDeploymentResponse>,
   errors: [
     ProjectNotFound,
     DeploymentNotFound,
@@ -2056,8 +2036,8 @@ export const getProjectDeploymentBySlug: API.OperationMethod<
   GetProjectDeploymentBySlugError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<GetProjectDeploymentBySlugRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetProjectDeploymentBySlugResponse>,
+  input: __S(112, __c28, 0) as any as S.Schema<GetProjectDeploymentBySlugRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetProjectDeploymentBySlugResponse>,
   errors: [
     ProjectNotFound,
     DeploymentNotFound,
@@ -2084,8 +2064,8 @@ export const getTokenDetails: API.OperationMethod<
   GetTokenDetailsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<GetTokenDetailsRequest>,
-  output: __S(121, __c30, 1) as any as S.Schema<GetTokenDetailsResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<GetTokenDetailsRequest>,
+  output: __S(117, __c29, 1) as any as S.Schema<GetTokenDetailsResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2106,7 +2086,7 @@ export const inviteTeamMember: API.OperationMethod<
   InviteTeamMemberError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<InviteTeamMemberRequest>,
+  input: __S(120, __c30, 0) as any as S.Schema<InviteTeamMemberRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<InviteTeamMemberResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
@@ -2130,8 +2110,8 @@ export const listAuditLogEvents: API.PaginatedOperationMethod<
   AuditLogEventResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(132, __c33, 0) as any as S.Schema<ListAuditLogEventsRequest>,
-    output: __S(135, __c33, 3) as any as S.Schema<ListAuditLogEventsResponse>,
+    input: __S(128, __c32, 0) as any as S.Schema<ListAuditLogEventsRequest>,
+    output: __S(131, __c32, 3) as any as S.Schema<ListAuditLogEventsResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2163,8 +2143,8 @@ export const listCustomDomains: API.OperationMethod<
   ListCustomDomainsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<ListCustomDomainsRequest>,
-  output: __S(143, __c35, 3) as any as S.Schema<PlatformListCustomDomainsResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<ListCustomDomainsRequest>,
+  output: __S(139, __c34, 3) as any as S.Schema<PlatformListCustomDomainsResponse>,
   errors: [
     VanityDomainsDisabled,
     DeploymentNotFound,
@@ -2193,8 +2173,8 @@ export const listCustomRoles: API.PaginatedOperationMethod<
   CustomRoleResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c36, 0) as any as S.Schema<ListCustomRolesRequest>,
-    output: __S(146, __c36, 2) as any as S.Schema<ListCustomRolesResponse>,
+    input: __S(140, __c35, 0) as any as S.Schema<ListCustomRolesRequest>,
+    output: __S(142, __c35, 2) as any as S.Schema<ListCustomRolesResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2225,8 +2205,8 @@ export const listDefaultEnvironmentVariables: API.OperationMethod<
   ListDefaultEnvironmentVariablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<ListDefaultEnvironmentVariablesRequest>,
-  output: __S(151, __c37, 3) as any as S.Schema<PaginatedDefaultEnvironmentVariablesResponse>,
+  input: __S(144, __c36, 0) as any as S.Schema<ListDefaultEnvironmentVariablesRequest>,
+  output: __S(147, __c36, 3) as any as S.Schema<PaginatedDefaultEnvironmentVariablesResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2245,8 +2225,8 @@ export const listDeletedDeployments: API.PaginatedOperationMethod<
   DeletedDeployment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(152, __c38, 0) as any as S.Schema<ListDeletedDeploymentsRequest>,
-    output: __S(155, __c38, 3) as any as S.Schema<PaginatedDeletedDeploymentsResponse>,
+    input: __S(148, __c37, 0) as any as S.Schema<ListDeletedDeploymentsRequest>,
+    output: __S(151, __c37, 3) as any as S.Schema<PaginatedDeletedDeploymentsResponse>,
     errors: [],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2274,8 +2254,8 @@ export const listDeletedProjects: API.PaginatedOperationMethod<
   DeletedProject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(156, __c39, 0) as any as S.Schema<ListDeletedProjectsRequest>,
-    output: __S(159, __c39, 3) as any as S.Schema<PaginatedDeletedProjectsResponse>,
+    input: __S(152, __c38, 0) as any as S.Schema<ListDeletedProjectsRequest>,
+    output: __S(155, __c38, 3) as any as S.Schema<PaginatedDeletedProjectsResponse>,
     errors: [],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2306,8 +2286,8 @@ export const listDeployKeys: API.OperationMethod<
   ListDeployKeysError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c40, 0) as any as S.Schema<ListDeployKeysRequest>,
-  output: __S(161, __c40, 1) as any as S.Schema<ListDeployKeysResponse>,
+  input: __S(156, __c39, 0) as any as S.Schema<ListDeployKeysRequest>,
+  output: __S(157, __c39, 1) as any as S.Schema<ListDeployKeysResponse>,
   errors: [
     DeploymentNotFound,
     AccessTokenInvalid,
@@ -2333,8 +2313,8 @@ export const listDeploymentClasses: API.OperationMethod<
   ListDeploymentClassesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<ListDeploymentClassesRequest>,
-  output: __S(171, __c42, 3) as any as S.Schema<ListDeploymentClassesResponse>,
+  input: __S(164, __c41, 0) as any as S.Schema<ListDeploymentClassesRequest>,
+  output: __S(167, __c41, 3) as any as S.Schema<ListDeploymentClassesResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2355,8 +2335,8 @@ export const listDeploymentRegions: API.OperationMethod<
   ListDeploymentRegionsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<ListDeploymentRegionsRequest>,
-  output: __S(175, __c43, 3) as any as S.Schema<ListDeploymentRegionsResponse>,
+  input: __S(168, __c42, 0) as any as S.Schema<ListDeploymentRegionsRequest>,
+  output: __S(171, __c42, 3) as any as S.Schema<ListDeploymentRegionsResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2378,8 +2358,8 @@ export const listDeployments: API.OperationMethod<
   ListDeploymentsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<ListDeploymentsRequest>,
-  output: __S(177, __c44, 1) as any as S.Schema<ListDeploymentsResponse>,
+  input: __S(172, __c43, 0) as any as S.Schema<ListDeploymentsRequest>,
+  output: __S(173, __c43, 1) as any as S.Schema<ListDeploymentsResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2400,8 +2380,8 @@ export const listLocalDeployments: API.OperationMethod<
   ListLocalDeploymentsError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c46, 0) as any as S.Schema<ListLocalDeploymentsRequest>,
-  output: __S(185, __c46, 1) as any as S.Schema<ListLocalDeploymentsResponse>,
+  input: __S(180, __c45, 0) as any as S.Schema<ListLocalDeploymentsRequest>,
+  output: __S(181, __c45, 1) as any as S.Schema<ListLocalDeploymentsResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2422,8 +2402,8 @@ export const listPendingTeamInvites: API.OperationMethod<
   ListPendingTeamInvitesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(188, __c47, 0) as any as S.Schema<ListPendingTeamInvitesRequest>,
-  output: __S(191, __c47, 3) as any as S.Schema<PlatformListInvitationsResponse>,
+  input: __S(184, __c46, 0) as any as S.Schema<ListPendingTeamInvitesRequest>,
+  output: __S(187, __c46, 3) as any as S.Schema<PlatformListInvitationsResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2446,8 +2426,8 @@ export const listPersonalAccessTokens: API.PaginatedOperationMethod<
   PersonalAccessTokenResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(196, __c49, 0) as any as S.Schema<ListPersonalAccessTokensRequest>,
-    output: __S(199, __c49, 3) as any as S.Schema<PaginatedPersonalAccessTokensResponse>,
+    input: __S(192, __c48, 0) as any as S.Schema<ListPersonalAccessTokensRequest>,
+    output: __S(195, __c48, 3) as any as S.Schema<PaginatedPersonalAccessTokensResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2478,8 +2458,8 @@ export const listPreviewDeployKeys: API.OperationMethod<
   ListPreviewDeployKeysError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c50, 0) as any as S.Schema<ListPreviewDeployKeysRequest>,
-  output: __S(201, __c50, 1) as any as S.Schema<PlatformListPreviewDeployKeysResponse>,
+  input: __S(196, __c49, 0) as any as S.Schema<ListPreviewDeployKeysRequest>,
+  output: __S(197, __c49, 1) as any as S.Schema<PlatformListPreviewDeployKeysResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2502,8 +2482,8 @@ export const listProjects: API.PaginatedOperationMethod<
   ProjectResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(204, __c51, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(206, __c51, 2) as any as S.Schema<PlatformPaginatedProjectsResponse>,
+    input: __S(200, __c50, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(202, __c50, 2) as any as S.Schema<PlatformPaginatedProjectsResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2535,8 +2515,8 @@ export const listProjectTags: API.PaginatedOperationMethod<
   ProjectTagResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c52, 0) as any as S.Schema<ListProjectTagsRequest>,
-    output: __S(211, __c52, 3) as any as S.Schema<ProjectTagsResponse>,
+    input: __S(204, __c51, 0) as any as S.Schema<ListProjectTagsRequest>,
+    output: __S(207, __c51, 3) as any as S.Schema<ProjectTagsResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2568,8 +2548,8 @@ export const listTeamAccessTokens: API.PaginatedOperationMethod<
   TeamAccessTokenResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(212, __c53, 0) as any as S.Schema<ListTeamAccessTokensRequest>,
-    output: __S(215, __c53, 3) as any as S.Schema<ListTeamAccessTokensResponse>,
+    input: __S(208, __c52, 0) as any as S.Schema<ListTeamAccessTokensRequest>,
+    output: __S(211, __c52, 3) as any as S.Schema<ListTeamAccessTokensResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2601,8 +2581,8 @@ export const listTeamDeployments: API.PaginatedOperationMethod<
   PlatformDeploymentResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(216, __c54, 0) as any as S.Schema<ListTeamDeploymentsRequest>,
-    output: __S(217, __c54, 1) as any as S.Schema<PaginatedDeploymentsResponse>,
+    input: __S(212, __c53, 0) as any as S.Schema<ListTeamDeploymentsRequest>,
+    output: __S(213, __c53, 1) as any as S.Schema<PaginatedDeploymentsResponse>,
     errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
     serviceErrors: ConvexServiceErrors,
     protocol: ConvexProtocol,
@@ -2632,8 +2612,8 @@ export const listTeamMembers: API.OperationMethod<
   ListTeamMembersError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(220, __c55, 0) as any as S.Schema<ListTeamMembersRequest>,
-  output: __S(223, __c55, 3) as any as S.Schema<PlatformListTeamMembersResponse>,
+  input: __S(216, __c54, 0) as any as S.Schema<ListTeamMembersRequest>,
+  output: __S(219, __c54, 3) as any as S.Schema<PlatformListTeamMembersResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2655,8 +2635,8 @@ export const mintAiGatewayJwt: API.OperationMethod<
   MintAiGatewayJwtError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(225, __c56, 1) as any as S.Schema<MintAiGatewayJwtRequest>,
-  output: __S(226, __c56, 2) as any as S.Schema<MintLocalAiGatewayJwtResponse>,
+  input: __S(221, __c55, 1) as any as S.Schema<MintAiGatewayJwtRequest>,
+  output: __S(222, __c55, 2) as any as S.Schema<MintLocalAiGatewayJwtResponse>,
   errors: [
     DeploymentNotFound,
     AccessTokenInvalid,
@@ -2678,7 +2658,7 @@ export const recoverDeployment: API.OperationMethod<
   RecoverDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(228, __c57, 0) as any as S.Schema<RecoverDeploymentRequest>,
+  input: __S(224, __c56, 0) as any as S.Schema<RecoverDeploymentRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<RecoverDeploymentResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
@@ -2696,7 +2676,7 @@ export const recoverProject: API.OperationMethod<
   RecoverProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c58, 0) as any as S.Schema<RecoverProjectRequest>,
+  input: __S(228, __c57, 0) as any as S.Schema<RecoverProjectRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<RecoverProjectResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
@@ -2720,7 +2700,7 @@ export const transferDeployment: API.OperationMethod<
   TransferDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(236, __c59, 0) as any as S.Schema<TransferDeploymentRequest>,
+  input: __S(232, __c58, 0) as any as S.Schema<TransferDeploymentRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<TransferDeploymentResponse>,
   errors: [
     ProjectNotFound,
@@ -2748,8 +2728,8 @@ export const updateCustomRole: API.OperationMethod<
   UpdateCustomRoleError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c60, 0) as any as S.Schema<UpdateCustomRoleRequest>,
-  output: __S(22, __c5, 2) as any as S.Schema<CustomRoleResponse>,
+  input: __S(236, __c59, 0) as any as S.Schema<UpdateCustomRoleRequest>,
+  output: __S(18, __c4, 2) as any as S.Schema<CustomRoleResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexProtocol,
@@ -2771,7 +2751,7 @@ export const updateDefaultEnvironmentVariables: API.OperationMethod<
   UpdateDefaultEnvironmentVariablesError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(246, __c61, 2) as any as S.Schema<UpdateDefaultEnvironmentVariablesRequest>,
+  input: __S(242, __c60, 2) as any as S.Schema<UpdateDefaultEnvironmentVariablesRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<UpdateDefaultEnvironmentVariablesResponse>,
   errors: [ProjectNotFound, AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
@@ -2796,7 +2776,7 @@ export const updateDeployment: API.OperationMethod<
   UpdateDeploymentError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c62, 0) as any as S.Schema<UpdateDeploymentRequest>,
+  input: __S(244, __c61, 0) as any as S.Schema<UpdateDeploymentRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<UpdateDeploymentResponse>,
   errors: [
     DeploymentNotFound,
@@ -2827,8 +2807,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(252, __c63, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(104, __c26, 0) as any as S.Schema<ProjectResponse>,
+  input: __S(248, __c62, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<ProjectResponse>,
   errors: [
     ProjectNotFound,
     InvalidProjectTag,
@@ -2855,7 +2835,7 @@ export const updateTeamMemberRole: API.OperationMethod<
   UpdateTeamMemberRoleError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c64, 0) as any as S.Schema<UpdateTeamMemberRoleRequest>,
+  input: __S(252, __c63, 0) as any as S.Schema<UpdateTeamMemberRoleRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<UpdateTeamMemberRoleResponse>,
   errors: [AccessTokenInvalid, OperationNotPermitted, UnexpectedAuthHeaderFormat],
   serviceErrors: ConvexServiceErrors,
@@ -2891,23 +2871,6 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/agents/create_guest_team", code: 200 })),
-      ).annotate({ identifier: "CreateAgentGuestTeamRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.Number,
-          teamSlug: S.String,
-          projectId: S.Number,
-          projectSlug: S.String,
-        }),
-      ).annotate({ identifier: "AgentGuestTeamResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Struct({
           deploymentName: S.String.pipe(T.Label("deployment_name")),
           requestDestination: S.String,
@@ -2922,7 +2885,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateCustomDomainRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2930,12 +2893,12 @@ function __c4(j: number): any {
           teamId: S.Number.pipe(T.Label("team_id")),
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          statements: __S(21, __c5, 1),
+          statements: __S(17, __c4, 1),
         }).pipe(T.Http({ method: "POST", uri: "/teams/{team_id}/create_custom_role", code: 200 })),
       ).annotate({ identifier: "CreateCustomRoleRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2946,7 +2909,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "RoleStatement" });
     case 1:
-      return S.Array(__S(20, __c5, 0));
+      return S.Array(__S(16, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2954,21 +2917,21 @@ function __c5(j: number): any {
           teamId: S.Number,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          statements: __S(21, __c5, 1),
+          statements: __S(17, __c4, 1),
           creator: S.optional(S.NullOr(S.Number)),
           createTime: S.Number,
         }),
       ).annotate({ identifier: "CustomRoleResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deploymentName: S.String.pipe(T.Label("deployment_name")),
           name: S.String,
-          allowedActions: S.optional(__S(28, __c7, 0)),
+          allowedActions: S.optional(__S(24, __c6, 0)),
           expiresAt: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
@@ -2986,13 +2949,13 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PlatformCreateDeployKeyResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3010,7 +2973,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateDeploymentRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -3018,7 +2981,7 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3035,7 +2998,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreatePersonalAccessTokenResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3059,7 +3022,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PlatformCreatePreviewDeployKeyResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3069,7 +3032,7 @@ function __c12(j: number): any {
           deploymentType: S.optional(S.NullOr(S.String)),
           deploymentClass: S.optional(S.NullOr(S.String)),
           deploymentRegion: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(52, __c13, 0))),
+          tags: S.optional(S.NullOr(__S(48, __c12, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/teams/{team_id}/create_project", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
     case 1:
@@ -3084,13 +3047,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PlatformCreateProjectResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3117,7 +3080,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "TeamResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3130,7 +3093,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamId: S.Number.pipe(T.Label("team_id")),
-          body: S.optional(S.NullOr(__S(60, __c15, 0)).pipe(T.HttpBody())),
+          body: S.optional(S.NullOr(__S(56, __c14, 0)).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/teams/{team_id}/create_access_token", code: 200 })),
       ).annotate({ identifier: "CreateTeamAccessTokenRequest" });
     case 2:
@@ -3142,7 +3105,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateTeamAccessTokenResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3160,7 +3123,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteCustomDomainRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3171,7 +3134,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteCustomRoleRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3188,7 +3151,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteDeployKeyRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3200,7 +3163,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteDeploymentRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3210,7 +3173,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeletePersonalAccessTokenRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3227,7 +3190,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeletePreviewDeployKeyRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3237,7 +3200,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3248,7 +3211,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteTeamAccessTokenRequest" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3258,7 +3221,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetDeploymentRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3268,7 +3231,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3283,12 +3246,12 @@ function __c26(j: number): any {
           devDeploymentName: S.optional(S.NullOr(S.String)),
           prodDeploymentReference: S.optional(S.NullOr(S.String)),
           devDeploymentReference: S.optional(S.NullOr(S.String)),
-          tags: __S(52, __c13, 0),
+          tags: __S(48, __c12, 0),
         }),
       ).annotate({ identifier: "ProjectResponse" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3305,7 +3268,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetProjectBySlugRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3318,7 +3281,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetProjectDeploymentRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3338,7 +3301,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetProjectDeploymentBySlugRequest" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3350,7 +3313,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3358,18 +3321,18 @@ function __c31(j: number): any {
           teamId: S.String.pipe(T.Label("team_id")),
           email: S.String,
           role: S.String,
-          customRoles: S.optional(S.NullOr(__S(128, __c32, 0))),
+          customRoles: S.optional(S.NullOr(__S(124, __c31, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/teams/{team_id}/invite_team_member", code: 200 })),
       ).annotate({ identifier: "InviteTeamMemberRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3400,17 +3363,17 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogEventResponse" });
     case 2:
-      return S.Array(__S(133, __c33, 1));
+      return S.Array(__S(129, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(134, __c33, 2),
-          pagination: __S(136, __c34, 0),
+          items: __S(130, __c32, 2),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "ListAuditLogEventsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3421,7 +3384,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PaginationMetadata" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3446,16 +3409,16 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "PlatformCustomDomainResponse" });
     case 2:
-      return S.Array(__S(141, __c35, 1));
+      return S.Array(__S(137, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(142, __c35, 2),
+          domains: __S(138, __c34, 2),
         }),
       ).annotate({ identifier: "PlatformListCustomDomainsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3466,17 +3429,17 @@ function __c36(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/teams/{team_id}/list_custom_roles", code: 200 })),
       ).annotate({ identifier: "ListCustomRolesRequest" });
     case 1:
-      return S.Array(__S(22, __c5, 2));
+      return S.Array(__S(18, __c4, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(145, __c36, 1),
-          pagination: __S(136, __c34, 0),
+          items: __S(141, __c35, 1),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "ListCustomRolesResponse" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3497,21 +3460,21 @@ function __c37(j: number): any {
         S.Struct({
           name: S.String,
           value: S.String,
-          deploymentTypes: __S(52, __c13, 0),
+          deploymentTypes: __S(48, __c12, 0),
         }),
       ).annotate({ identifier: "DefaultEnvironmentVariableResponse" });
     case 2:
-      return S.Array(__S(149, __c37, 1));
+      return S.Array(__S(145, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(150, __c37, 2),
-          pagination: __S(136, __c34, 0),
+          items: __S(146, __c36, 2),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedDefaultEnvironmentVariablesResponse" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3542,17 +3505,17 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "DeletedDeployment" });
     case 2:
-      return S.Array(__S(153, __c38, 1));
+      return S.Array(__S(149, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(154, __c38, 2),
-          pagination: __S(136, __c34, 0),
+          items: __S(150, __c37, 2),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedDeletedDeploymentsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3575,17 +3538,17 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "DeletedProject" });
     case 2:
-      return S.Array(__S(157, __c39, 1));
+      return S.Array(__S(153, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(158, __c39, 2),
-          pagination: __S(136, __c34, 0),
+          items: __S(154, __c38, 2),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedDeletedProjectsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3600,12 +3563,12 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListDeployKeysRequest" });
     case 1:
-      return S.suspend(() => __S(165, __c41, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(161, __c40, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDeployKeysResponse",
       });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3617,14 +3580,14 @@ function __c41(j: number): any {
           expiresAt: S.optional(S.NullOr(S.Number)),
           creator: S.optional(S.NullOr(S.Number)),
           managedBy: S.optional(S.NullOr(S.Unknown)),
-          allowedActions: __S(28, __c7, 0),
+          allowedActions: __S(24, __c6, 0),
         }),
       ).annotate({ identifier: "PlatformDeployKeyResponse" });
     case 1:
-      return S.Array(__S(164, __c41, 0));
+      return S.Array(__S(160, __c40, 0));
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3642,16 +3605,16 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentClassMetadata" });
     case 2:
-      return S.Array(__S(169, __c42, 1));
+      return S.Array(__S(165, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(170, __c42, 2),
+          items: __S(166, __c41, 2),
         }),
       ).annotate({ identifier: "ListDeploymentClassesResponse" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3670,16 +3633,16 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentRegionMetadata" });
     case 2:
-      return S.Array(__S(173, __c43, 1));
+      return S.Array(__S(169, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(174, __c43, 2),
+          items: __S(170, __c42, 2),
         }),
       ).annotate({ identifier: "ListDeploymentRegionsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3693,18 +3656,18 @@ function __c44(j: number): any {
         ),
       ).annotate({ identifier: "ListDeploymentsRequest" });
     case 1:
-      return S.suspend(() => __S(180, __c45, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(176, __c44, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDeploymentsResponse",
       });
   }
 }
-function __c45(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3717,12 +3680,12 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(180, __c45, 0),
+          items: __S(176, __c44, 0),
         }),
       ).annotate({ identifier: "ListLocalDeploymentsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3736,20 +3699,20 @@ function __c47(j: number): any {
           email: S.String,
           expired: S.Boolean,
           role: S.String,
-          customRoles: S.optional(S.NullOr(__S(193, __c48, 1))),
+          customRoles: S.optional(S.NullOr(__S(189, __c47, 1))),
         }),
       ).annotate({ identifier: "InvitationResponse" });
     case 2:
-      return S.Array(__S(189, __c47, 1));
+      return S.Array(__S(185, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(190, __c47, 2),
+          items: __S(186, __c46, 2),
         }),
       ).annotate({ identifier: "PlatformListInvitationsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3759,10 +3722,10 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "TeamMemberCustomRole" });
     case 1:
-      return S.Array(__S(192, __c48, 0));
+      return S.Array(__S(188, __c47, 0));
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3783,17 +3746,17 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "PersonalAccessTokenResponse" });
     case 2:
-      return S.Array(__S(197, __c49, 1));
+      return S.Array(__S(193, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(198, __c49, 2),
-          pagination: __S(136, __c34, 0),
+          items: __S(194, __c48, 2),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedPersonalAccessTokensResponse" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3811,12 +3774,12 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(165, __c41, 1),
+          items: __S(161, __c40, 1),
         }),
       ).annotate({ identifier: "PlatformListPreviewDeployKeysResponse" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3825,21 +3788,21 @@ function __c51(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
-          tag: S.optional(__S(52, __c13, 0).pipe(T.Query())),
+          tag: S.optional(__S(48, __c12, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/teams/{team_id}/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(104, __c26, 0));
+      return S.Array(__S(100, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(205, __c51, 1),
-          pagination: __S(136, __c34, 0),
+          items: __S(201, __c50, 1),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PlatformPaginatedProjectsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3856,17 +3819,17 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "ProjectTagResponse" });
     case 2:
-      return S.Array(__S(209, __c52, 1));
+      return S.Array(__S(205, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(210, __c52, 2),
-          pagination: __S(136, __c34, 0),
+          items: __S(206, __c51, 2),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "ProjectTagsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3888,17 +3851,17 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "TeamAccessTokenResponse" });
     case 2:
-      return S.Array(__S(213, __c53, 1));
+      return S.Array(__S(209, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(214, __c53, 2),
-          pagination: __S(136, __c34, 0),
+          items: __S(210, __c52, 2),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "ListTeamAccessTokensResponse" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3918,13 +3881,13 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(180, __c45, 0),
-          pagination: __S(136, __c34, 0),
+          items: __S(176, __c44, 0),
+          pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedDeploymentsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3939,22 +3902,22 @@ function __c55(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           email: S.String,
           role: S.String,
-          customRoles: S.optional(S.NullOr(__S(193, __c48, 1))),
+          customRoles: S.optional(S.NullOr(__S(189, __c47, 1))),
           directoryManaged: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "TeamMember" });
     case 2:
-      return S.Array(__S(221, __c55, 1));
+      return S.Array(__S(217, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(222, __c55, 2),
+          items: __S(218, __c54, 2),
           directorySynced: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "PlatformListTeamMembersResponse" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3968,7 +3931,7 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deploymentName: S.String.pipe(T.Label("deployment_name")),
-          attribution: __S(224, __c56, 0),
+          attribution: __S(220, __c55, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3985,7 +3948,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "MintLocalAiGatewayJwtResponse" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4002,7 +3965,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "RecoverDeploymentRequest" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4019,7 +3982,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "RecoverProjectRequest" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4032,7 +3995,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "TransferDeploymentRequest" });
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4041,12 +4004,12 @@ function __c60(j: number): any {
           id: S.Number,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          statements: __S(21, __c5, 1),
+          statements: __S(17, __c4, 1),
         }).pipe(T.Http({ method: "POST", uri: "/teams/{team_id}/update_custom_role", code: 200 })),
       ).annotate({ identifier: "UpdateCustomRoleRequest" });
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4058,12 +4021,12 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "DefaultEnvironmentVariableChangeArgs" });
     case 1:
-      return S.Array(__S(244, __c61, 0));
+      return S.Array(__S(240, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           projectId: S.Number.pipe(T.Label("project_id")),
-          changes: __S(245, __c61, 1),
+          changes: __S(241, __c60, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4074,7 +4037,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateDefaultEnvironmentVariablesRequest" });
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4091,7 +4054,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdateDeploymentRequest" });
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4099,12 +4062,12 @@ function __c63(j: number): any {
           projectId: S.Number.pipe(T.Label("project_id")),
           name: S.optional(S.NullOr(S.String)),
           slug: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(52, __c13, 0))),
+          tags: S.optional(S.NullOr(__S(48, __c12, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/projects/{project_id}", code: 200 })),
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4112,7 +4075,7 @@ function __c64(j: number): any {
           teamId: S.Number.pipe(T.Label("team_id")),
           memberId: S.Number,
           role: S.optional(S.NullOr(S.String)),
-          customRoles: S.optional(S.NullOr(__S(128, __c32, 0))),
+          customRoles: S.optional(S.NullOr(__S(124, __c31, 0))),
         }).pipe(
           T.Http({ method: "POST", uri: "/teams/{team_id}/update_team_member_role", code: 200 }),
         ),

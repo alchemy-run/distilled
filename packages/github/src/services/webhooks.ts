@@ -44334,6 +44334,62 @@ export interface SecretScanningAlertValidatedEvent {
   repository: RepositoryWebhooks;
   sender?: NullableSimpleUser | undefined;
 }
+export type BulkSecretScanningCustomPatternDryRunCompletedEventAction = "bulk_dry_run_completed";
+/** The overall status of the dry run. */
+export type SecretScanningCustomPatternBulkDryRunStatusStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The status of the dry run for this pattern. */
+export type SecretScanningCustomPatternDryRunResultStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The result of a dry run for a single secret scanning custom pattern. */
+export interface SecretScanningCustomPatternDryRunResult {
+  /** The ID of the custom pattern. */
+  id: number;
+  /** The current name of the custom pattern. */
+  name: string;
+  custom_pattern_version: string | null;
+  /** The status of the dry run for this pattern. */
+  status: SecretScanningCustomPatternDryRunResultStatus;
+  /** The number of matches found so far. */
+  match_count: number;
+  /** Why the dry run for this pattern finished early. `result_cap_reached` means the match count reached the maximum that is recorded. `null` otherwise. */
+  reason: string | null;
+}
+/** The results for each custom pattern in the dry run. Deleted patterns are not included. */
+export type SecretScanningCustomPatternBulkDryRunStatusPatternsList =
+  Array<SecretScanningCustomPatternDryRunResult>;
+/** The status of a bulk dry run, including the dry run result for each custom pattern in the run. */
+export interface SecretScanningCustomPatternBulkDryRunStatus {
+  /** The ID of the dry run. */
+  dry_run_id: number;
+  /** The overall status of the dry run. */
+  status: SecretScanningCustomPatternBulkDryRunStatusStatus;
+  /** The number of repositories being scanned by the dry run. */
+  total_repos: number;
+  /** The date and time the dry run started in ISO 8601 format. `null` if it has not started. */
+  started_at: string | null;
+  /** The date and time the dry run finished in ISO 8601 format. `null` if it has not finished. */
+  finished_at: string | null;
+  /** The results for each custom pattern in the dry run. Deleted patterns are not included. */
+  patterns: SecretScanningCustomPatternBulkDryRunStatusPatternsList;
+}
+export interface BulkSecretScanningCustomPatternDryRunCompletedEvent {
+  action: BulkSecretScanningCustomPatternDryRunCompletedEventAction;
+  dry_run: SecretScanningCustomPatternBulkDryRunStatus;
+  enterprise?: EnterpriseWebhooks | undefined;
+  installation?: SimpleInstallation | undefined;
+  organization?: OrganizationSimpleWebhooks | undefined;
+  repository?: RepositoryWebhooks | undefined;
+  sender: NullableSimpleUser;
+}
 export type SecretScanningScanCompletedEventAction = "completed";
 /** What type of scan was completed */
 export type SecretScanningScanCompletedEventType =
@@ -47571,6 +47627,7 @@ export interface WebhookEvents {
     | SecretScanningAlertUnassignedEvent
     | SecretScanningAlertValidatedEvent;
   secret_scanning_alert_location: SecretScanningAlertLocationCreatedEvent;
+  secret_scanning_custom_pattern: BulkSecretScanningCustomPatternDryRunCompletedEvent;
   secret_scanning_scan: SecretScanningScanCompletedEvent;
   security_advisory:
     | SecurityAdvisoryPublishedEvent

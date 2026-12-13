@@ -96,6 +96,8 @@ export interface GetOrganizationRequest {
 export type GetOrganizationResponse = unknown;
 export interface GetOrganizationActiveRequest {}
 export type GetOrganizationActiveResponse = unknown;
+export interface GetOrganizationSignInComplianceRequest {}
+export type GetOrganizationSignInComplianceResponse = unknown;
 export interface InviteOrganizationMemberRequest {
   email: string;
   role: string;
@@ -129,6 +131,14 @@ export interface UpdateOrganizationSensitiveActionVerificationRequest {
   enabled: boolean;
 }
 export type UpdateOrganizationSensitiveActionVerificationResponse = unknown;
+export type UpdateOrganizationSignInRequirementRequestRequirement =
+  | "none"
+  | "two_factor"
+  | "passkey";
+export interface UpdateOrganizationSignInRequirementRequest {
+  requirement: UpdateOrganizationSignInRequirementRequestRequirement | (string & {});
+}
+export type UpdateOrganizationSignInRequirementResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {
   message: string;
 }
@@ -174,8 +184,8 @@ export const createOrganization: API.OperationMethod<
   CreateOrganizationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CreateOrganizationRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CreateOrganizationResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<CreateOrganizationRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<CreateOrganizationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -191,8 +201,8 @@ export const deleteOrganization: API.OperationMethod<
   DeleteOrganizationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<DeleteOrganizationRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteOrganizationResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<DeleteOrganizationRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<DeleteOrganizationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -208,8 +218,8 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetOrganizationResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GetOrganizationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -225,14 +235,35 @@ export const getOrganizationActive: API.OperationMethod<
   GetOrganizationActiveError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetOrganizationActiveRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetOrganizationActiveResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetOrganizationActiveRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GetOrganizationActiveResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrganizationActive",
+}));
+
+export type GetOrganizationSignInComplianceError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | DokployOpError;
+export const getOrganizationSignInCompliance: API.OperationMethod<
+  GetOrganizationSignInComplianceRequest,
+  GetOrganizationSignInComplianceResponse,
+  GetOrganizationSignInComplianceError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(52, __c13, 0) as any as S.Schema<GetOrganizationSignInComplianceRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GetOrganizationSignInComplianceResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOrganizationSignInCompliance",
 }));
 
 export type InviteOrganizationMemberError = BadRequest | Forbidden | DokployOpError;
@@ -242,8 +273,8 @@ export const inviteOrganizationMember: API.OperationMethod<
   InviteOrganizationMemberError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<InviteOrganizationMemberRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<InviteOrganizationMemberResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<InviteOrganizationMemberRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<InviteOrganizationMemberResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -259,8 +290,8 @@ export const listOrganizationInvitations: API.OperationMethod<
   ListOrganizationInvitationsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<ListOrganizationInvitationsRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<ListOrganizationInvitationsResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<ListOrganizationInvitationsRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<ListOrganizationInvitationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -276,8 +307,8 @@ export const listOrganizations: API.OperationMethod<
   ListOrganizationsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<ListOrganizationsRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<ListOrganizationsResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<ListOrganizationsRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<ListOrganizationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -293,8 +324,8 @@ export const removeOrganizationInvitation: API.OperationMethod<
   RemoveOrganizationInvitationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<RemoveOrganizationInvitationRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<RemoveOrganizationInvitationResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<RemoveOrganizationInvitationRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<RemoveOrganizationInvitationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -310,8 +341,8 @@ export const setOrganizationDefault: API.OperationMethod<
   SetOrganizationDefaultError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<SetOrganizationDefaultRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<SetOrganizationDefaultResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<SetOrganizationDefaultRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<SetOrganizationDefaultResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -327,8 +358,8 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<UpdateOrganizationResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<UpdateOrganizationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -344,8 +375,8 @@ export const updateOrganizationMemberRole: API.OperationMethod<
   UpdateOrganizationMemberRoleError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<UpdateOrganizationMemberRoleRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<UpdateOrganizationMemberRoleResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateOrganizationMemberRoleRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<UpdateOrganizationMemberRoleResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -364,10 +395,10 @@ export const updateOrganizationSensitiveActionVerification: API.OperationMethod<
   UpdateOrganizationSensitiveActionVerificationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<UpdateOrganizationSensitiveActionVerificationRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<UpdateOrganizationSensitiveActionVerificationRequest>,
   output: __S(
-    28,
-    __c7,
+    36,
+    __c9,
     0,
   ) as any as S.Schema<UpdateOrganizationSensitiveActionVerificationResponse>,
   errors: [BadRequest, Forbidden],
@@ -376,6 +407,23 @@ export const updateOrganizationSensitiveActionVerification: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateOrganizationSensitiveActionVerification",
+}));
+
+export type UpdateOrganizationSignInRequirementError = BadRequest | Forbidden | DokployOpError;
+export const updateOrganizationSignInRequirement: API.OperationMethod<
+  UpdateOrganizationSignInRequirementRequest,
+  UpdateOrganizationSignInRequirementResponse,
+  UpdateOrganizationSignInRequirementError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<UpdateOrganizationSignInRequirementRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<UpdateOrganizationSignInRequirementResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateOrganizationSignInRequirement",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -403,13 +451,21 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/organization.all", code: 200 })),
+      ).annotate({ identifier: "ListOrganizationsRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           invitationId: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/organization.removeInvitation", code: 200 })),
       ).annotate({ identifier: "RemoveOrganizationInvitationRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -419,7 +475,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "SetOrganizationDefaultRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -432,7 +488,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -443,7 +499,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationMemberRoleRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -459,7 +515,19 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationSensitiveActionVerificationRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          requirement: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/organization.updateSignInRequirement", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateOrganizationSignInRequirementRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -470,7 +538,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateOrganizationRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -478,7 +546,7 @@ function __c7(j: number): any {
       });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -488,7 +556,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -498,7 +566,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetOrganizationRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -506,7 +574,17 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetOrganizationActiveRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/organization.signInCompliance", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetOrganizationSignInComplianceRequest" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -517,7 +595,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "InviteOrganizationMemberRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -525,14 +603,6 @@ function __c12(j: number): any {
           T.Http({ method: "GET", uri: "/organization.allInvitations", code: 200 }),
         ),
       ).annotate({ identifier: "ListOrganizationInvitationsRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/organization.all", code: 200 })),
-      ).annotate({ identifier: "ListOrganizationsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

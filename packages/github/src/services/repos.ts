@@ -6213,6 +6213,14 @@ export interface TestPushWebhookRequest {
   hook_id: number;
 }
 export interface TestPushWebhookResponse {}
+export type TransferRequestCustomPropertiesValueCase1List = Array<string>;
+export type TransferRequestCustomPropertiesValue =
+  | string
+  | TransferRequestCustomPropertiesValueCase1List;
+/** Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values. */
+export type TransferRequestCustomPropertiesMap = {
+  [key: string]: TransferRequestCustomPropertiesValue | null | undefined;
+};
 /** ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories. */
 export type TransferRequestTeamIdsList = Array<number>;
 export interface TransferRequest {
@@ -6224,6 +6232,8 @@ export interface TransferRequest {
   new_owner: string;
   /** The new name to be given to the repository. */
   new_name?: string | undefined;
+  /** Custom property values to set when the transfer does not require approval from the new owner. The keys are custom property names, and the values are the corresponding custom property values. */
+  custom_properties?: TransferRequestCustomPropertiesMap | undefined;
   /** ID of the team or teams to add to the repository. Teams can only be added to organization-owned repositories. */
   team_ids?: TransferRequestTeamIdsList | undefined;
 }
@@ -9974,7 +9984,7 @@ export const listPagesBuilds: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPlanningStatusesError = GithubOpError;
-/** List planning statuses for a repository Lists the selectable planning statuses available. Planning statuses are returned in deterministic display order: Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate. Clients should expect new keys to be added. Returns `404 Not Found` when issue statuses aren't available in the repository. > [!NOTE] > Issue statuses are in public preview and subject to change. You need read access to the repository's issues to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. Fine-grained access tokens require the "Issues" repository permission (read). */
+/** List planning statuses for a repository Lists the selectable planning statuses available. Planning statuses are returned in deterministic display order: Draft, Backlog, Todo, In progress, In review, Done, Not planned, and Duplicate. Clients should expect new keys to be added. Returns `404 Not Found` when issue statuses aren't available in the repository. > [!NOTE] > Issue statuses are in public preview and subject to change. You need read access to the repository's issues to use this endpoint. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with a private repository. Fine-grained access tokens require the "Issues" repository permission (read). */
 export const listPlanningStatuses: API.OperationMethod<
   ListPlanningStatusesRequest,
   ListPlanningStatusesResponse,
@@ -10511,7 +10521,7 @@ export const transfer: API.OperationMethod<
   TransferError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<TransferRequest>,
+  input: __S(1889, __c118, 1) as any as S.Schema<TransferRequest>,
   output: __S(2080, __c130, 0) as any as S.Schema<TransferResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -13290,12 +13300,15 @@ function __c117(j: number): any {
 function __c118(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
           new_owner: S.String,
           new_name: S.optional(S.String),
+          custom_properties: S.optional(__S(1888, __c118, 0)),
           team_ids: S.optional(__S(4208, __c263, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/repos/{owner}/{repo}/transfer", code: 200 })),
       ).annotate({ identifier: "TransferRequest" });

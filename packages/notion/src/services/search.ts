@@ -787,6 +787,19 @@ export interface ExternalPageCoverResponse {
   external: InternalOrExternalFileWithNameResponseExternal;
 }
 export type PageCoverResponse = FilePageCoverResponse | ExternalPageCoverResponse;
+export type CustomBlockDataSourceResponsePropertyIdsByKeyMap = {
+  [key: string]: string | undefined;
+};
+export interface CustomBlockDataSourceResponse {
+  key: string;
+  data_source_id: string;
+  property_ids_by_key?: CustomBlockDataSourceResponsePropertyIdsByKeyMap | undefined;
+}
+export type CustomBlockConfigurationResponseDataSourcesList = Array<CustomBlockDataSourceResponse>;
+export interface CustomBlockConfigurationResponse {
+  data_sources: CustomBlockConfigurationResponseDataSourcesList;
+  definition_id?: string | undefined;
+}
 export interface PageObjectResponse {
   /** The page object type name. */
   object: string;
@@ -818,6 +831,8 @@ export interface PageObjectResponse {
   created_by: PartialUserObjectResponse;
   /** User who last edited the page. */
   last_edited_by: PartialUserObjectResponse;
+  /** Definition and data source bindings for a custom page. */
+  custom_page?: CustomBlockConfigurationResponse | undefined;
 }
 export interface PartialPageObjectResponse {
   /** The page object type name. */

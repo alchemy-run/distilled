@@ -332,7 +332,8 @@ export interface Bucket {
 export interface BucketResponse {
   bucket: Bucket;
 }
-export type CreateProjectBranchFunctionDeploymentRequestRuntime = "nodejs24";
+/** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
+export type CreateProjectBranchFunctionDeploymentRequestRuntime = "nodejs24" | "python314";
 export interface CreateProjectBranchFunctionDeploymentRequest {
   /** The Neon project ID */
   project_id: string;
@@ -342,6 +343,7 @@ export interface CreateProjectBranchFunctionDeploymentRequest {
   slug: string;
   /** Optional ZIP archive of the function source code. Omit to reuse the latest successful deployment's bundle (a config-only change). Required for the first deployment of a function. Place `index.mjs` or `index.js` at the archive root, without a containing directory. If both exist, `index.mjs` is loaded. Export a request handler function or an object with a `fetch` method. Use `export default` for ESM or `module.exports` for CommonJS; prefer `index.mjs` for ESM. Upload JavaScript ready to run on Node.js 24. Compile TypeScript before uploading. Bundle dependencies into the entry module, or include the required modules and assets in the archive with their relative paths preserved (including `node_modules` for external packages). Node.js built-in modules do not need to be bundled. The API does not transpile, bundle, or install dependencies. The ZIP is limited to 256 MiB compressed and 1 GiB extracted, with at most 262,144 entries and 262,144 directories (counting those its file paths imply). A single file may be as large as the whole 1 GiB. Archives with more than 65,535 entries need ZIP64, which standard zip tools write automatically. Bundle large dependency trees to keep the archive small. ZIPs larger than 256 MiB are rejected with HTTP 413 before creating a deployment. The extracted-size, entry and directory limits are enforced during the asynchronous build; an accepted upload that exceeds them fails the build. The build also repackages the files into a compressed image that must fit in the build's 256 MiB of scratch space, so a little under 256 MiB in practice. The image is usually no larger than the ZIP, but large, highly compressible files (such as big source maps or generated JavaScript) can make it a few percent larger, so a ZIP close to 256 MiB made mostly of such files can fail the build with an `image_too_large` error. Remove files the function does not need, or split the code across several functions. For example, a self-contained ESM bundle needs only `index.mjs` at the ZIP root. The Neon CLI bundles source into this layout by default; `neon function deploy --no-bundle` packages a prebuilt directory or an entry file named `index.mjs` or `index.js`. */
   zip?: Blob | Uint8Array | ArrayBuffer | undefined;
+  /** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
   runtime?: CreateProjectBranchFunctionDeploymentRequestRuntime | (string & {}) | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's SECRET variables, e.g. {"KEY":"VALUE"}: a non-empty value upserts, an empty string deletes, and names absent from the patch are inherited from the latest successful deployment. Carried as a JSON-encoded string because multipart form data does not support typed object parts. Secret values are write-only: they are encrypted at rest, and responses carry only their names (the `secrets` array and the `environment` union), never the values. Setting a value here for a name that is currently config moves it to the secret set. A name given in both `environment` and `config` is rejected (400). */
   environment?: string | Redacted.Redacted<string> | undefined;
@@ -1159,7 +1161,7 @@ export interface QueryProjectBranchLogsRequest {
   start_time?: string | undefined;
   /** Exclusive end of the query window. Defaults to the current time. */
   end_time?: string | undefined;
-  /** Maximum number of log records to return per page. */
+  /** Requested maximum number of log records per page. A complete timestamp group can cause a response to exceed this value, up to a maximum of 2,000 records. */
   limit?: number | undefined;
   /** Opaque pagination cursor returned as `next_cursor` by a previous call. Resume the query after the last record of the previous page, repeating the time range and every filter unchanged. */
   cursor?: string | undefined;
@@ -1177,10 +1179,10 @@ export interface QueryProjectBranchLogsRequest {
   body_contains?: string | undefined;
   /** Match records associated with this OpenTelemetry trace ID. W3C Trace Context defines a trace ID as 32 lowercase hex digits, and that is what is stored, so an uppercase value is rejected rather than silently matching nothing. */
   trace_id?: string | undefined;
-  /** Escape hatch for selections the structured filters cannot express: a raw LogQL expression, evaluated against this branch's log stream. Only stream selectors and line filters are accepted -- no aggregations and no parser stages. Supplying this alongside any structured filter is rejected with `conflicting_filters` rather than silently ignoring one of them. `limit`, `sort_order`, and the time window still apply. This field passes the underlying query language through to the caller, so unlike the rest of this contract it may change as that backend changes. Prefer the structured filters where they suffice. */
+  /** Escape hatch for selections the structured filters cannot express: a raw LogQL expression, evaluated against this branch's log stream. Supported forms include one stream selector with `=`, `!=`, `=~`, and `!~` matchers, followed by optional line filters using `|=`, `!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings. For example, `{service_name="postgres"} |= "ERROR"` selects matching log lines containing `ERROR`. Parser stages such as `| json` and `| logfmt`, aggregations, formatting stages such as `label_format`, `unwrap`, binary expressions, and multiple stream selectors are not supported. Unsupported expressions return `invalid_logql`. Supplying this alongside any structured filter is rejected with `conflicting_filters`. `limit`, `sort_order`, and the time window still apply. The supported query-language subset may evolve; prefer structured filters where they suffice. */
   logql?: string | undefined;
 }
-/** Customer-defined OpenTelemetry log and resource attributes. */
+/** Original OpenTelemetry log and resource attributes when available from the backend, preserving their keys and JSON types. Empty when no attributes are available. */
 export type ProjectBranchLogRecordAttributesMap = { [key: string]: unknown | undefined };
 export interface ProjectBranchLogRecord {
   /** The OpenTelemetry record timestamp in UTC. */
@@ -1194,7 +1196,7 @@ export interface ProjectBranchLogRecord {
   service_name?: string | undefined;
   /** The OpenTelemetry instrumentation scope name. */
   scope_name?: string | undefined;
-  /** The numeric OpenTelemetry severity. */
+  /** The numeric OpenTelemetry severity, when valid and available from the backend. */
   severity_number?: number | undefined;
   /** The original OpenTelemetry severity text. */
   severity_text?: string | undefined;
@@ -1202,15 +1204,16 @@ export interface ProjectBranchLogRecord {
   trace_id?: string | undefined;
   /** The OpenTelemetry span ID, when the record belongs to a span. */
   span_id?: string | undefined;
-  /** Customer-defined OpenTelemetry log and resource attributes. */
+  /** Original OpenTelemetry log and resource attributes when available from the backend, preserving their keys and JSON types. Empty when no attributes are available. */
   attributes: ProjectBranchLogRecordAttributesMap;
 }
 export type ProjectBranchLogsQueryResponseLogsList = Array<ProjectBranchLogRecord>;
+/** A response contains at most 2,000 records. Each read used to construct a page has a 10 MiB encoded-response limit and a 1 MiB aggregate limit on serialized original attributes, including records fetched to determine the page boundary and cursor. Every page request, including a request with `cursor`, starts by reading records for that page. If this first read exceeds a budget, the request returns HTTP 400 with `response_too_large`. If that read fits but a later read to complete its timestamp group exceeds a budget, the request returns HTTP 200 with the fitting records, `is_truncated=true`, and no `next_cursor`. A group with more than 2,000 records, or one cut short by a scan limit, can also produce this terminal truncated response. Without a cursor, the same sequence cannot resume the remaining group or later records in the requested window. A record whose original attributes exceed 1 MiB cannot be returned. Such a record is not skipped, and valid attributes are not omitted or trimmed to make it fit. Smaller page limits can reduce aggregate overflow, but cannot make one oversized record or a whole over-budget timestamp group fit. Smaller time windows cannot split identical timestamps. More selective filters can help only when records have distinguishing fields. */
 export interface ProjectBranchLogsQueryResponse {
   logs: ProjectBranchLogsQueryResponseLogsList;
-  /** Pagination cursor to pass as `cursor` on the next request. Empty when the response is not truncated. */
+  /** Pagination cursor to pass as `cursor` on the next request when safe continuation is possible. It can be absent even when `is_truncated` is true, including when a timestamp group exceeds a read budget. Without a cursor, that query cannot resume the remaining group. */
   next_cursor?: string | undefined;
-  /** True when more records matched than were returned. */
+  /** True when more records may remain; a continuation request can be empty. This does not guarantee resumability: `next_cursor` can be absent when a timestamp group cannot fit within a read budget. */
   is_truncated: boolean;
 }
 export interface RecoverProjectRequest {
@@ -1277,6 +1280,8 @@ export interface PreloadLibraries {
   enabled_libraries?: PreloadLibrariesEnabledLibrariesList | undefined;
 }
 export interface ProjectSettingsData {
+  /** Postgres telemetry preference for the project. Saving this preference in a project update restarts active computes, even when the value is unchanged. */
+  postgres_telemetry_enabled?: boolean | undefined;
   quota?: ProjectQuota | undefined;
   allowed_ips?: AllowedIps | undefined;
   /** Sets wal_level=logical for all compute endpoints in this project. All active endpoints will be suspended. Once enabled, logical replication cannot be disabled. */
@@ -1887,7 +1892,7 @@ export interface UpdateProjectBranchTriggerRequest {
   trigger_id: string;
   body: TriggerUpdateRequest;
 }
-/** Machine-readable reason why the request was rejected: - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the supplied `logql` expression does not parse, or uses a construct this endpoint does not accept. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. */
+/** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
 export type ProjectBranchLogsInvalidQueryReason =
   | "time_range_too_large"
   | "invalid_time_range"
@@ -1895,11 +1900,12 @@ export type ProjectBranchLogsInvalidQueryReason =
   | "invalid_cursor"
   | "unknown_field"
   | "invalid_logql"
-  | "conflicting_filters";
+  | "conflicting_filters"
+  | "response_too_large";
 export interface ProjectBranchLogsInvalidQuery {
   code: string;
   message: string;
-  /** Machine-readable reason why the request was rejected: - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the supplied `logql` expression does not parse, or uses a construct this endpoint does not accept. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. */
+  /** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
   reason: ProjectBranchLogsInvalidQueryReason;
 }
 export interface GeneralError {
@@ -2841,7 +2847,7 @@ export const presignProjectBranchBucketObject: API.OperationMethod<
 }));
 
 export type QueryProjectBranchLogsError = BadRequest | NotFound | NeonOpError;
-/** Query branch logs Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw LogQL expression. Combining it with any structured filter is rejected rather than silently ignored; `limit`, `sort_order`, and the time window still apply, because those bound the query rather than form part of the expression. `source=neon_auth` returns a 404 `telemetry_not_enabled` response when Neon Auth logs are not enabled for this project. `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when AI Gateway logs are not enabled for this project. Give the window either as `since` -- a duration ending at `end_time`, or at the current time when `end_time` is omitted -- or as an explicit `start_time`. Supplying both is rejected. A single response holds at most 1,000 records. When `is_truncated` is `true`, pass the returned `next_cursor` back as `cursor` to fetch the next page, repeating the time range and every filter unchanged. If no time range is supplied, the query covers the previous hour. The maximum supported time range is seven days. `end_time` is exclusive. **Note**: This endpoint is currently in Private Beta. */
+/** Query branch logs Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw LogQL expression. Combining it with any structured filter is rejected rather than silently ignored; `limit`, `sort_order`, and the time window still apply, because those bound the query rather than form part of the expression. `source=neon_auth` returns a 404 `telemetry_not_enabled` response when Neon Auth logs are not enabled for this project. `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when AI Gateway logs are not enabled for this project. Give the window either as `since` -- a duration ending at `end_time`, or at the current time when `end_time` is omitted -- or as an explicit `start_time`. Supplying both is rejected. A response can exceed the requested `limit` to keep a timestamp group whole, up to a maximum of 2,000 records. When `next_cursor` is present, pass it back as `cursor` to fetch the next page, repeating the time range and every filter unchanged. A truncated response can have no `next_cursor` when a timestamp group exceeds 2,000 records or a read budget. That cursor sequence then cannot resume the remaining group or later records. A smaller page or time window cannot split records at the same timestamp. If no time range is supplied, the query covers the previous hour. The maximum supported time range is seven days. `end_time` is exclusive. **Note**: This endpoint is currently in Private Beta. */
 export const queryProjectBranchLogs: API.OperationMethod<
   QueryProjectBranchLogsRequest,
   ProjectBranchLogsQueryResponse,
@@ -4647,6 +4653,7 @@ function __c64(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          postgres_telemetry_enabled: S.optional(S.Boolean),
           quota: S.optional(__S(1026, __c64, 2)),
           allowed_ips: S.optional(__S(1027, __c64, 3)),
           enable_logical_replication: S.optional(S.Boolean),

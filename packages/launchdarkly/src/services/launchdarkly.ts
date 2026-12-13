@@ -2202,8 +2202,10 @@ export interface CreateTokenRequest {
   serviceToken?: boolean | undefined;
   /** The default API version for this token */
   defaultApiVersion?: number | undefined;
-  /** Timestamp of when the access token should expire, as a Unix epoch time in milliseconds. Omit for a token that does not expire. */
+  /** Timestamp of when the access token should expire, as a Unix epoch time in milliseconds. If omitted, the token gets the account's default expiry for its token type, if one is set, and otherwise does not expire. */
   expiry?: number | undefined;
+  /** Set to true to create a token that does not expire, instead of one that gets the account's default expiry. Cannot be combined with expiry. Rejected when the account requires tokens of this type to expire. */
+  neverExpires?: boolean | undefined;
 }
 /** A list of custom role IDs to use as access limits for the access token */
 export type TokenCustomRoleIdsList = Array<string>;
@@ -5613,7 +5615,7 @@ export interface GetFeatureFlagsRequest {
   sort?: string | undefined;
   /** Deprecated, unavailable in API version `20240415`. A boolean to filter results by only flags that have differences between environments. */
   compare?: boolean | undefined;
-  /** A comma-separated list of fields to expand in the response. Supported fields are explained above. */
+  /** A comma-separated list of fields to expand in the response. Supported fields are `archiveChecks`, `codeReferences`, `evaluation`, and `migrationSettings`. Include `archiveChecks` to return the `stale` object, with `readyToArchive` and `readyForCodeRemoval`, for each flag. Without it, `stale` is not returned. */
   expand?: string | undefined;
 }
 /** An array of feature flags */
@@ -5896,7 +5898,7 @@ export interface IpList {
 export interface GetLayersRequest {
   /** The project key */
   projectKey: string;
-  /** A comma-separated list of filters. This endpoint only accepts filtering by `experimentKey`. The filter returns layers which include that experiment for the selected environment(s). For example: `filter=reservations.experimentKey contains expKey`. */
+  /** A comma-separated list of filters. Supported fields: `query` (case-insensitive match against layer name or key; for example `filter=query equals \ */
   filter?: string | undefined;
 }
 /** The layers in the project */
@@ -6662,7 +6664,7 @@ export interface Tokens {
   /** An array of access tokens */
   items?: TokensItemsList | undefined;
   _links?: TokensLinksMap | undefined;
-  /** The number of access tokens returned */
+  /** The number of access tokens that match the request, before limit and offset are applied */
   totalCount?: number | undefined;
 }
 export interface GetTriggerWorkflowByIdRequest {
@@ -6729,7 +6731,7 @@ export interface GetViewRequest {
   limit?: number | undefined;
   /** Where to start in the list. Use this with pagination. For example, an offset of 10 skips the first ten items and then returns the next items in the list, up to the query `limit`. */
   offset?: number | undefined;
-  /** A filter to apply to the list of views. Supports the following fields and operators: `name` (equals, notEquals, startsWith, contains, anyOf), `key` (equals, notEquals, startsWith, contains, anyOf), `tag` (equals, anyOf), `maintainerId` (equals, anyOf), `isPayloadView` (equals). */
+  /** A filter to apply to the list of views. Supports the following fields and operators: `name` (equals, notEquals, startsWith, contains, anyOf), `key` (equals, notEquals, startsWith, contains, anyOf), `tag` (equals, anyOf), `maintainerId` (equals, anyOf), `createdBy` (equals, anyOf), `isPayloadView` (equals). `createdBy` is a member ID, or `me` for the authenticated member. Views created before this was recorded match their member maintainer. */
   filter?: string | undefined;
   /** A comma-separated list of fields to expand. */
   expand?: GetViewRequestExpandList | undefined;
@@ -6750,7 +6752,7 @@ export interface GetViewsRequest {
   limit?: number | undefined;
   /** Where to start in the list. Use this with pagination. For example, an offset of 10 skips the first ten items and then returns the next items in the list, up to the query `limit`. */
   offset?: number | undefined;
-  /** A filter to apply to the list of views. Supports the following fields and operators: `name` (equals, notEquals, startsWith, contains, anyOf), `key` (equals, notEquals, startsWith, contains, anyOf), `tag` (equals, anyOf), `maintainerId` (equals, anyOf), `isPayloadView` (equals). */
+  /** A filter to apply to the list of views. Supports the following fields and operators: `name` (equals, notEquals, startsWith, contains, anyOf), `key` (equals, notEquals, startsWith, contains, anyOf), `tag` (equals, anyOf), `maintainerId` (equals, anyOf), `createdBy` (equals, anyOf), `isPayloadView` (equals). `createdBy` is a member ID, or `me` for the authenticated member. Views created before this was recorded match their member maintainer. */
   filter?: string | undefined;
   /** A comma-separated list of fields to expand. */
   expand?: GetViewsRequestExpandList | undefined;
@@ -11144,7 +11146,7 @@ export const getFeatureFlag: API.OperationMethod<
 }));
 
 export type GetFeatureFlagsError = BadRequest | Forbidden | NotFound | LaunchDarklyOpError;
-/** List feature flags Get a list of all feature flags in the given project. You can include information specific to different environments by adding `env` query parameter. For example, setting `env=production` adds configuration details about your production environment to the response. You can also filter feature flags by tag with the `tag` query parameter. > #### Recommended use > > This endpoint can return a large amount of information. We recommend using some or all of these query parameters to decrease response time and overall payload size: `limit`, `env`, `query`, and `filter=creationDate`. ### Filtering flags You can filter on certain fields using the `filter` query parameter. For example, setting `filter=query:dark-mode,tags:beta+test` matches flags with the string `dark-mode` in their key or name, ignoring case, which also have the tags `beta` and `test`. The `filter` query parameter supports the following arguments: The documented values for the `filter` query are prior to URL encoding. For example, the `+` in `filter=tags:beta+test` must be encoded to `%2B`. By default, this endpoint returns all flags. You can page through the list with the `limit` parameter and by following the `first`, `prev`, `next`, and `last` links in the returned `_links` field. These links will not be present if the pages they refer to don't exist. For example, the `first` and `prev` links will be missing from the response on the first page. ### Sorting flags You can sort flags based on the following fields: - `creationDate` sorts by the creation date of the flag. - `key` sorts by the key of the flag. - `maintainerId` sorts by the flag maintainer. - `name` sorts by flag name. - `tags` sorts by tags. - `targetingModifiedDate` sorts by the date that the flag's targeting rules were last modified in a given environment. It must be used with `env` parameter and it can not be combined with any other sort. If multiple `env` values are provided, it will perform sort using the first one. For example, `sort=-targetingModifiedDate&env=production&env=staging` returns results sorted by `targetingModifiedDate` for the `production` environment. - `type` sorts by flag type All fields are sorted in ascending order by default. To sort in descending order, prefix the field with a dash ( - ). For example, `sort=-name` sorts the response by flag name in descending order. ### Expanding response LaunchDarkly supports the `expand` query param to include additional fields in the response, with the following fields: - `codeReferences` includes code references for the feature flag - `evaluation` includes evaluation information within returned environments, including which context kinds the flag has been evaluated for in the past 30 days - `migrationSettings` includes migration settings information within the flag and within returned environments. These settings are only included for migration flags, that is, where `purpose` is `migration`. For example, `expand=evaluation` includes the `evaluation` field in the response. ### Migration flags For migration flags, the cohort information is included in the `rules` property of a flag's response, and default cohort information is included in the `fallthrough` property of a flag's response. To learn more, read [Migration Flags](https://launchdarkly.com/docs/home/flags/migration). */
+/** List feature flags Get a list of all feature flags in the given project. You can include information specific to different environments by adding `env` query parameter. For example, setting `env=production` adds configuration details about your production environment to the response. You can also filter feature flags by tag with the `tag` query parameter. > #### Recommended use > > This endpoint can return a large amount of information. We recommend using some or all of these query parameters to decrease response time and overall payload size: `limit`, `env`, `query`, and `filter=creationDate`. ### Filtering flags You can filter on certain fields using the `filter` query parameter. For example, setting `filter=query:dark-mode,tags:beta+test` matches flags with the string `dark-mode` in their key or name, ignoring case, which also have the tags `beta` and `test`. The `filter` query parameter supports the following arguments: The documented values for the `filter` query are prior to URL encoding. For example, the `+` in `filter=tags:beta+test` must be encoded to `%2B`. By default, this endpoint returns all flags. You can page through the list with the `limit` parameter and by following the `first`, `prev`, `next`, and `last` links in the returned `_links` field. These links will not be present if the pages they refer to don't exist. For example, the `first` and `prev` links will be missing from the response on the first page. ### Sorting flags You can sort flags based on the following fields: - `creationDate` sorts by the creation date of the flag. - `key` sorts by the key of the flag. - `maintainerId` sorts by the flag maintainer. - `name` sorts by flag name. - `tags` sorts by tags. - `targetingModifiedDate` sorts by the date that the flag's targeting rules were last modified in a given environment. It must be used with `env` parameter and it can not be combined with any other sort. If multiple `env` values are provided, it will perform sort using the first one. For example, `sort=-targetingModifiedDate&env=production&env=staging` returns results sorted by `targetingModifiedDate` for the `production` environment. - `type` sorts by flag type All fields are sorted in ascending order by default. To sort in descending order, prefix the field with a dash ( - ). For example, `sort=-name` sorts the response by flag name in descending order. ### Expanding response LaunchDarkly supports the `expand` query param to include additional fields in the response, with the following fields: - `archiveChecks` includes the `stale` object, with `readyToArchive` and `readyForCodeRemoval`, for each flag. The `stale` object is not returned unless you include this expand parameter - `codeReferences` includes code references for the feature flag - `evaluation` includes evaluation information within returned environments, including which context kinds the flag has been evaluated for in the past 30 days - `migrationSettings` includes migration settings information within the flag and within returned environments. These settings are only included for migration flags, that is, where `purpose` is `migration`. For example, `expand=evaluation` includes the `evaluation` field in the response. ### Migration flags For migration flags, the cohort information is included in the `rules` property of a flag's response, and default cohort information is included in the `fallthrough` property of a flag's response. To learn more, read [Migration Flags](https://launchdarkly.com/docs/home/flags/migration). */
 export const getFeatureFlags: API.OperationMethod<
   GetFeatureFlagsRequest,
   FeatureFlags,
@@ -18483,6 +18485,7 @@ function __c188(j: number): any {
           serviceToken: S.optional(S.Boolean),
           defaultApiVersion: S.optional(S.Number),
           expiry: S.optional(S.Number),
+          neverExpires: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/v2/tokens", code: 200 })),
       ).annotate({ identifier: "CreateTokenRequest" });
   }

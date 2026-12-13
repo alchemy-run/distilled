@@ -419,6 +419,8 @@ export interface PreloadLibraries {
   enabled_libraries?: PreloadLibrariesEnabledLibrariesList | undefined;
 }
 export interface ProjectSettingsData {
+  /** Postgres telemetry preference for the project. Saving this preference in a project update restarts active computes, even when the value is unchanged. */
+  postgres_telemetry_enabled?: boolean | undefined;
   quota?: ProjectQuota | undefined;
   allowed_ips?: AllowedIps | undefined;
   /** Sets wal_level=logical for all compute endpoints in this project. All active endpoints will be suspended. Once enabled, logical replication cannot be disabled. */
@@ -957,7 +959,7 @@ export interface DataAPISettings {
   db_max_rows?: number | undefined;
   /** List of schemas to expose via the API. Default: ["public"] */
   db_schemas?: DataAPISettingsDbSchemasList | undefined;
-  /** JWT claim key to use for role extraction */
+  /** JSON path to the JWT claim that holds the database role: `$` followed by `.name`, `["key"]` or `[n]` segments, such as `$.role` or `$.user.role`. */
   jwt_role_claim_key?: string | undefined;
   /** Maximum lifetime of the Data API's JWT cache, in seconds. */
   jwt_cache_max_lifetime?: number | undefined;
@@ -1361,6 +1363,8 @@ export type GetConsumptionHistoryPerBranchV2RequestProjectIdsList = Array<string
 export type GetConsumptionHistoryPerBranchV2RequestBranchIdsList = Array<string>;
 export type ConsumptionHistoryGranularity = "hourly" | "daily" | "monthly";
 export type ConsumptionHistoryQueryMetrics = Array<string>;
+/** Dimension to split AI Gateway metrics by. `model` returns one value per model. Only available to organizations that have it enabled. */
+export type ConsumptionHistoryGroupBy = "model";
 export interface GetConsumptionHistoryPerBranchV2Request {
   /** Cursor from the previous response (`pagination.cursor`). Pass it to fetch the next page of branches. Pages are ordered by project ID, then branch ID. */
   cursor?: string | undefined;
@@ -1380,12 +1384,16 @@ export interface GetConsumptionHistoryPerBranchV2Request {
   org_id: string;
   /** Required. List the metrics to return. Only these values are supported: - `compute_unit_seconds` - `root_branch_bytes_month` - `child_branch_bytes_month` - `instant_restore_bytes_month` - `public_network_transfer_bytes` - `private_network_transfer_bytes` - `functions_active_capacity_microseconds` - `functions_waiting_capacity_microseconds` - `functions_invocations` - `functions_egress_bytes` - `ai_gateway_input_tokens` - `ai_gateway_output_tokens` - `ai_gateway_total_tokens` - `ai_gateway_cached_input_tokens` - `ai_gateway_cache_creation_tokens` - `ai_gateway_reasoning_tokens` - `object_storage_network_transfer_bytes` Not supported on this endpoint: `extra_branches_month`, `snapshot_storage_bytes_month`, `object_storage_bytes_month`. Use `GET /consumption_history/v2/projects` for those. Pass multiple values as repeated query parameters or a comma-separated list: - `metrics=compute_unit_seconds&metrics=public_network_transfer_bytes` - `metrics=compute_unit_seconds,public_network_transfer_bytes` */
   metrics: ConsumptionHistoryQueryMetrics;
+  /** Optional. `model` returns each AI Gateway metric once per model, with the model name in each metric value's `model` field. Every requested metric must be an `ai_gateway_*` metric, and summing a metric over its models gives the ungrouped value. Omit it for the default response, which has no `model` field. Only available to organizations that have it enabled. An account without an organization, or an organization without it, gets a 400 with the message "group_by is not available" when the request would read AI Gateway metrics; a request with nothing to read returns an empty 200. */
+  group_by?: ConsumptionHistoryGroupBy | (string & {}) | undefined;
 }
 export interface ConsumptionMetricValue {
   /** Name of the consumption metric, such as compute_time or data_storage_bytes_hour. */
   metric_name: string;
   /** Measured quantity for the metric named by `metric_name`. */
   value: number;
+  /** AI Gateway model the value belongs to, as the model's short id listed by `/v1/models` (for example `claude-opus-4-8`). Present only when the request sets `group_by=model`. Usage that has no model name is reported as `unknown`. */
+  model?: string | undefined;
 }
 /** Consumption metric values recorded for the timeframe. */
 export type ConsumptionHistoryPerTimeframeV2MetricsList = Array<ConsumptionMetricValue>;
@@ -1527,6 +1535,8 @@ export interface GetConsumptionHistoryPerProjectV2Request {
   org_id: string;
   /** Required. List the metrics to return. Supported values: - `compute_unit_seconds` - `root_branch_bytes_month` - `child_branch_bytes_month` - `instant_restore_bytes_month` - `public_network_transfer_bytes` - `private_network_transfer_bytes` - `extra_branches_month` - `snapshot_storage_bytes_month` - `functions_active_capacity_microseconds` - `functions_waiting_capacity_microseconds` - `functions_invocations` - `functions_egress_bytes` - `ai_gateway_input_tokens` - `ai_gateway_output_tokens` - `ai_gateway_total_tokens` - `ai_gateway_cached_input_tokens` - `ai_gateway_cache_creation_tokens` - `ai_gateway_reasoning_tokens` - `object_storage_bytes_month` - `object_storage_network_transfer_bytes` Pass multiple values as repeated query parameters or a comma-separated list: - `metrics=compute_unit_seconds&metrics=extra_branches_month` - `metrics=compute_unit_seconds,extra_branches_month` */
   metrics: ConsumptionHistoryQueryMetrics;
+  /** Optional. `model` returns each AI Gateway metric once per model, with the model name in each metric value's `model` field. Every requested metric must be an `ai_gateway_*` metric, and summing a metric over its models gives the ungrouped value. Omit it for the default response, which has no `model` field. Only available to organizations that have it enabled. An account without an organization, or an organization without it, gets a 400 with the message "group_by is not available" when the request would read AI Gateway metrics; a request with nothing to read returns an empty 200. */
+  group_by?: ConsumptionHistoryGroupBy | (string & {}) | undefined;
 }
 /** Consumption periods recorded for this project. */
 export type ConsumptionHistoryPerProjectV2PeriodsList = Array<ConsumptionHistoryPerPeriodV2>;
@@ -3031,10 +3041,14 @@ export interface UpdateProjectRequest {
   project: UpdateProjectRequestProject;
 }
 export type UpdateProjectResponseOperationsList = Array<Operation>;
+/** IDs of compute endpoints whose restarts could not be scheduled. */
+export type UpdateProjectResponseFailedRestartEndpointIdsList = Array<string>;
 export interface UpdateProjectResponse {
   /** Full details of the project, including configuration, consumption metrics, and ownership. */
   project: Project;
   operations: UpdateProjectResponseOperationsList;
+  /** IDs of compute endpoints whose restarts could not be scheduled. */
+  failed_restart_endpoint_ids?: UpdateProjectResponseFailedRestartEndpointIdsList | undefined;
 }
 /** Branch attributes to update. Supply only the fields you want to change, for example `name` or `protected`. */
 export interface UpdateProjectBranchRequestBranch {
@@ -5633,6 +5647,7 @@ function __c14(j: number): any {
         S.Struct({
           project: __S(545, __c34, 1),
           operations: __S(1856, __c116, 0),
+          failed_restart_endpoint_ids: S.optional(__S(1824, __c114, 0)),
         }),
       ).annotate({ identifier: "UpdateProjectResponse" });
   }
@@ -6185,6 +6200,7 @@ function __c35(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          postgres_telemetry_enabled: S.optional(S.Boolean),
           quota: S.optional(__S(560, __c35, 0)),
           allowed_ips: S.optional(__S(561, __c35, 1)),
           enable_logical_replication: S.optional(S.Boolean),
@@ -6924,6 +6940,7 @@ function __c73(j: number): any {
           granularity: S.String.pipe(T.Query()),
           org_id: S.String.pipe(T.Query()),
           metrics: __S(1824, __c114, 0).pipe(T.Query()),
+          group_by: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/consumption_history/v2/branches", code: 200 })),
       ).annotate({ identifier: "GetConsumptionHistoryPerBranchV2Request" });
     case 1:
@@ -6963,6 +6980,7 @@ function __c75(j: number): any {
         S.Struct({
           metric_name: S.String,
           value: S.Number,
+          model: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConsumptionMetricValue" });
     case 1:
@@ -7091,6 +7109,7 @@ function __c79(j: number): any {
           granularity: S.String.pipe(T.Query()),
           org_id: S.String.pipe(T.Query()),
           metrics: __S(1824, __c114, 0).pipe(T.Query()),
+          group_by: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/consumption_history/v2/projects", code: 200 })),
       ).annotate({ identifier: "GetConsumptionHistoryPerProjectV2Request" });
     case 1:

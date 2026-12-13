@@ -32,7 +32,7 @@ export interface ConnectSandboxRequest {
   timeout?: number | undefined;
   /** Defaults to true. When false and the sandbox is paused, resume from disk state only: the sandbox cold-boots fresh and any memory in the snapshot is ignored, never modified or deleted. Disk state has crash-recovery semantics -- writes not flushed before the pause may be lost. A no-op for snapshots that contain no memory. Rejected with an error in environments where this capability is not enabled, never silently downgraded to a memory restore. A snapshot taken while the sandbox guest agent was not responding (envdUnresponsiveAtPause) can only be resumed this way, and needs no enablement. */
   memory?: boolean | undefined;
-  /** Memory for the sandbox in MiB when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB. A sandbox that is already running keeps its size and the field is ignored. For a paused sandbox, a size the snapshot or the team cannot take is refused with 400; a size it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's memoryMB reports the size the sandbox runs with. */
+  /** Memory for the sandbox in MiB when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the memory the sandbox had when it was paused; at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB. A size below the one the sandbox paused with, down to the template's memoryMB, is accepted only where resuming with less memory is enabled, and is best effort: the sandbox may keep more memory than asked for, never less. A sandbox that is already running keeps its size and the field is ignored. For a paused sandbox, a size the snapshot or the team cannot take is refused with 400; a size it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's memoryMB reports the size the sandbox runs with. */
   memoryMB?: number | undefined;
   /** Online vCPU target for the sandbox when this connect resumes it, from its memory snapshot or by cold-booting (memory false). Defaults to the snapshot's cpuCount; for a resizable template (one with maxCpuCount) that count is lowered to the team's vCPU limit when above it. A requested count is at most the template's maxCpuCount (fixed-size templates accept only their cpuCount) and the team's vCPU limit, and is refused when resizable templates are not enabled for the team. Like memoryMB: a sandbox that is already running keeps its count and the field is ignored. For a paused sandbox, a count the snapshot or the team cannot take is refused with 400; a count it can take applies only when this connect resumes the sandbox, and is ignored when another request is already resuming it. The response's cpuCount reports the count the sandbox runs with. */
   cpuCount?: number | undefined;
@@ -55,7 +55,7 @@ export interface Sandbox {
   domain?: string | null | undefined;
   /** Online vCPUs the sandbox runs with. A connect reports the count of the sandbox it returns, which differs from a requested cpuCount when the request was ignored. Absent from older API versions. */
   cpuCount?: number | undefined;
-  /** Memory the sandbox runs with in MiB. A connect reports the size of the sandbox it returns, which differs from a requested memoryMB when the request was ignored. While the API does not know a sandbox's size (it was started by an older API version, for example), this reports its boot RAM. Absent from older API versions. */
+  /** Memory the sandbox runs with in MiB. A connect reports the size of the sandbox it returns, which differs from a requested memoryMB when the request was ignored. A resume or connect that asked for less memory than the sandbox paused with reports the size the sandbox kept, which can be more than asked. While the API does not know a sandbox's size (it was started by an older API version, for example), this reports its boot RAM. Absent from older API versions. */
   memoryMB?: number | undefined;
 }
 /** Auto-resume configuration for paused sandboxes. */
@@ -89,11 +89,11 @@ export interface SandboxEgressProxyConfig {
 }
 /** Sandbox ports that serve HTTPS rather than plaintext HTTP. Affects how the proxy reaches the service inside the sandbox; the public URL is HTTPS either way. Certificates are not verified, so self-signed ones work. The envd port (49983) cannot be listed. */
 export type SandboxNetworkConfigHttpsPortsList = Array<number>;
-/** HTTP headers to inject or override in matching requests. An existing header with the same name is replaced. Values are plain strings; secret resolution happens client-side before sending to the API. */
+/** HTTP headers to inject or override in matching requests. An existing header with the same name is replaced. A value may contain secret placeholders, which the egress proxy resolves when it forwards the request. A value that contains a randomized placeholder (${e2b.secrets.v2.<random>}) is applied only to a request that sends this header with exactly the configured value, and the header is removed from any other request. The API trims spaces and tabs from the ends of the configured value before matching. The value must not reference a workload identity token, and its header name must not repeat in the domain's rules in any letter case. The API stores the complete value and sends it to the sandbox's node, which compares it with the header of the request. Sandbox details omit the header. */
 export type SandboxNetworkTransformHeadersMap = { [key: string]: string | undefined };
 /** Transformations applied to matching egress requests before forwarding. */
 export interface SandboxNetworkTransform {
-  /** HTTP headers to inject or override in matching requests. An existing header with the same name is replaced. Values are plain strings; secret resolution happens client-side before sending to the API. */
+  /** HTTP headers to inject or override in matching requests. An existing header with the same name is replaced. A value may contain secret placeholders, which the egress proxy resolves when it forwards the request. A value that contains a randomized placeholder (${e2b.secrets.v2.<random>}) is applied only to a request that sends this header with exactly the configured value, and the header is removed from any other request. The API trims spaces and tabs from the ends of the configured value before matching. The value must not reference a workload identity token, and its header name must not repeat in the domain's rules in any letter case. The API stores the complete value and sends it to the sandbox's node, which compares it with the header of the request. Sandbox details omit the header. */
   headers?: SandboxNetworkTransformHeadersMap | undefined;
 }
 /** Transform rule applied to egress requests matching a domain pattern. */
@@ -250,7 +250,11 @@ export interface SandboxDetail {
   /** Base domain where the sandbox traffic is accessible */
   domain?: string | null | undefined;
   cpuCount: number;
+  /** Maximum CPU count for a sandbox of a resizable template; absent for fixed-size templates. */
+  maxCpuCount?: number | undefined;
   memoryMB: number;
+  /** Memory the sandbox can grow to, in MiB; absent for templates whose memory cannot grow. */
+  maxMemoryMB?: number | undefined;
   diskSizeMB: number;
   metadata?: SandboxMetadata | undefined;
   state: SandboxState;
@@ -1039,7 +1043,9 @@ function __c17(j: number): any {
           allowInternetAccess: S.optional(S.NullOr(S.Boolean)),
           domain: S.optional(S.NullOr(S.String)),
           cpuCount: S.Number,
+          maxCpuCount: S.optional(S.Number),
           memoryMB: S.Number,
+          maxMemoryMB: S.optional(S.Number),
           diskSizeMB: S.Number,
           metadata: S.optional(__S(56, __c7, 0)),
           state: S.String,
