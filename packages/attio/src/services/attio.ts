@@ -79,6 +79,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body30
     | Error400Body13
@@ -119,6 +121,7 @@ export class BadRequest
     | Error400Body27
     | Error400Body18
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -147,6 +150,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error409Body3
     | Error409Body8
@@ -160,6 +165,7 @@ export class Conflict
     | Error409Body2
     | Error409Body10
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -215,6 +221,8 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error403Body7
     | Error403Body23
@@ -255,6 +263,7 @@ export class Forbidden
     | Error403Body37
     | Error403Body21
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -304,6 +313,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error404Body4
     | Error404Body5
@@ -338,6 +349,7 @@ export class NotFound
     | Error404Body17
     | Error404Body10
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class PayloadTooLarge
@@ -353,7 +365,10 @@ export class PayloadTooLarge
     [{ status: 413 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error413Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -369,7 +384,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error422Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The email addresses to add to the unsubscribe list. A maximum of 1000 email addresses can be provided per request. Email addresses are normalized before they are stored. */

@@ -51,6 +51,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body3
     | Error400Body2
@@ -58,6 +60,7 @@ export class BadRequest
     | Error400Body5
     | Error400Body4
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The manifest names asset blobs that are not uploaded. `body.missing` lists up to 100 of their digests, `body.missing_count` how many there are. Upload them with `putAssetBlob`, then the manifest again. */
@@ -73,7 +76,9 @@ export class BlobsMissing
     [{ status: 409, body: { "/reason": "blobs-missing" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorBlobsMissing | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -100,6 +105,8 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | ErrorHostClaimed
     | Error409Body2
@@ -111,6 +118,7 @@ export class Conflict
     | Error409Body4
     | Error409Body3
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** An app of the team still routes this domain. Remove those routes with `patchRoutes`, then release the domain. */
@@ -126,7 +134,9 @@ export class DomainInUse
     [{ status: 409, body: { "/reason": "domain-in-use" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorDomainInUse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -148,7 +158,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorForbidden | Error403Body2 | Error403Body3 | Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** A route is neither under the team's own `<name>.<team slug>.sproutboat.app` nor on a custom domain the team has verified. */
@@ -169,7 +182,9 @@ export class HostNotYours
     [{ status: 403, body: { "/reason": "host-not-yours" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error403Body2 | Error403Body3 | Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** `module.sha256` is neither the module the app runs nor one the team's builds produced. A team key cannot place other modules; ship new code with `createBuild`. */
@@ -185,7 +200,9 @@ export class ModuleUploadDisabled
     [{ status: 403, body: { "/error": "module-upload-disabled" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -206,7 +223,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | Error404Body2 | Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class PayloadTooLarge
@@ -227,7 +247,10 @@ export class PayloadTooLarge
     [{ status: 413 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error413Body | Error413Body2 | Error413Body3 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Another app of the team (or of another team) already holds one of the routes. Remove it there first, or pick another route. */
@@ -248,7 +271,9 @@ export class RouteTaken
     [{ status: 409, body: { "/reason": "route-taken" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error409Body2 | ErrorRouteTaken | Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The build names a `source_sha256` that is not uploaded. Upload it with `putSource`, then start the build again. */
@@ -264,7 +289,9 @@ export class SourceMissing
     [{ status: 409, body: { "/reason": "source-missing" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error409Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -280,7 +307,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorMemoryLimit | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddDomainRequest {

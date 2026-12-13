@@ -58,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GenericJsonResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound

@@ -36,7 +36,12 @@ export class AuthConfigMissingEnvironmentVariable
       },
     ).pipe(C.withBadRequestError),
     [{ body: { "/code": "AuthConfigMissingEnvironmentVariable" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BadAdminKey
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +51,12 @@ export class BadAdminKey
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "BadAdminKey" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BadJsonBody
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +66,12 @@ export class BadJsonBody
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "BadJsonBody" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidConfig
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -66,7 +81,12 @@ export class InvalidConfig
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "InvalidConfig" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MalformedAccessToken
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -76,7 +96,12 @@ export class MalformedAccessToken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "MalformedAccessToken" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OperationNotPermitted
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -86,7 +111,12 @@ export class OperationNotPermitted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "OperationNotPermitted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PushMessageTooLong
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -96,7 +126,12 @@ export class PushMessageTooLong
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "PushMessageTooLong" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The deployment changed between `startPush` and `finishPush`, for example an environment variable, or a component that another push created. Nothing was committed. Start the push again. */
 export class RaceDetected
@@ -107,7 +142,12 @@ export class RaceDetected
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "RaceDetected" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Another push replaced the schema that this push saved with `startPush`. Nothing was committed. Start the push again. */
 export class SchemaAlreadyOverwritten
@@ -118,7 +158,12 @@ export class SchemaAlreadyOverwritten
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "SchemaAlreadyOverwritten" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Where a module runs: the Convex runtime, or Node.js for a `"use node"` module. */
 export type ModuleEnvironment = "isolate" | "node";
