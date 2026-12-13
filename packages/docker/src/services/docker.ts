@@ -3145,7 +3145,13 @@ export interface ServiceEndpoint {
   Ports?: ServiceEndpointPortsList | undefined;
   VirtualIPs?: ServiceEndpointVirtualIPsList | undefined;
 }
-export type ServiceUpdateStatusState = "updating" | "paused" | "completed";
+export type ServiceUpdateStatusState =
+  | "updating"
+  | "paused"
+  | "completed"
+  | "rollback_started"
+  | "rollback_paused"
+  | "rollback_completed";
 /** The status of a service update. */
 export interface ServiceUpdateStatus {
   State?: ServiceUpdateStatusState | undefined;
@@ -3175,6 +3181,8 @@ export interface Service {
   CreatedAt?: string | undefined;
   UpdatedAt?: string | undefined;
   Spec?: ServiceSpec | undefined;
+  /** The spec the service had before its most recent update. This is the spec that is restored when rolling back the service (see the `rollback` parameter of `POST /services/{id}/update`). This field is omitted if the service has not been updated. */
+  PreviousSpec?: ServiceSpec | undefined;
   Endpoint?: ServiceEndpoint | undefined;
   /** The status of a service update. */
   UpdateStatus?: ServiceUpdateStatus | undefined;
@@ -9216,6 +9224,7 @@ function __c100(j: number): any {
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
           Spec: S.optional(__S(3200, __c100, 0)),
+          PreviousSpec: S.optional(__S(3200, __c100, 0)),
           Endpoint: S.optional(__S(3203, __c100, 3)),
           UpdateStatus: S.optional(__S(3204, __c100, 4)),
           ServiceStatus: S.optional(__S(3205, __c100, 5)),
