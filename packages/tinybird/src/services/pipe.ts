@@ -393,7 +393,7 @@ export const queryPipe: API.OperationMethod<
 }));
 
 export type QueryPipeWithBodyError = TinybirdOpError;
-/** Returns the published node data in a particular format, passing the parameters in the request body. Use this endpoint when the query is too long to be passed as a query string parameter. When using the post endpoint, there are no traces of the parameters in the pipe_stats_rt Data Source. See the get endpoint for more information. Reference: https://www.tinybird.co/docs/api-reference/pipe-api */
+/** Returns the published node data in a particular format, passing the parameters in the request body. Use this endpoint when the query is too long to be passed as a query string parameter. The parameters sent in the request body are logged in the `parameters` column of the `tinybird.pipe_stats_rt` and `organization.pipe_stats_rt` Service Data Sources, the same as query string parameters in the get endpoint. The `token` parameter is not logged. See the get endpoint for more information. Reference: https://www.tinybird.co/docs/api-reference/pipe-api */
 export const queryPipeWithBody: API.OperationMethod<
   QueryPipeWithBodyRequest,
   QueryPipeWithBodyResponse,
