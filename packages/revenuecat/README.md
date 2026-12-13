@@ -44,15 +44,9 @@ List operations follow `next_page` with `.pages()` and `.items()`.
 
 ## Beta operations
 
-Operations the spec marks `x-release-status: beta` (`getBenchmarks`, the chart subscriber list
-exports, and the blocked-customer operations) are not in the root export. Import them from
-`unstable/`:
-
-```ts
-import * as RevenueCatBeta from "@distilled.cloud/revenuecat/unstable/revenuecat";
-
-const blocked = yield* RevenueCatBeta.listBlockedCustomers({ project_id });
-```
+Operations the spec marks `x-release-status: beta` go to
+`@distilled.cloud/revenuecat/unstable/revenuecat`, out of the root export. The current spec marks
+none, so every operation is in the root export.
 
 ## Auth
 
