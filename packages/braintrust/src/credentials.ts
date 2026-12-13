@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Braintrust credentials -- hand-written.
  *
@@ -6,93 +5,102 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * credentials on every request (the protocol resolves it per request on the
  * calling fiber).
  *
- * A layer here reads and checks its configuration when it is built: a missing
- * or blank `BRAINTRUST_API_KEY` or malformed `BRAINTRUST_API_URL` is a
- * `ConfigError` at setup, and no call fails for it.
+ * A layer reads and checks its configuration once, when it is built
+ * ({@link check}): a missing or blank `BRAINTRUST_API_KEY` or a malformed
+ * `BRAINTRUST_API_URL` is a `ConfigError` at setup, and no call fails for it
+ * (`AGENTS.md` rule 18).
  */
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
+/** The US Braintrust API origin. EU Cloud is `https://api-eu.braintrust.dev`. */
 export const DEFAULT_API_BASE_URL = "https://api.braintrust.dev";
 
 export interface Config {
   readonly apiKey: Redacted.Redacted<string>;
+  /** Braintrust API origin, without a trailing slash. */
   readonly apiBaseUrl: string;
 }
 
-const normalizeBaseUrl = (raw: string): Effect.Effect<string, ConfigError> => {
-  const trimmed = raw.trim().replace(/\/+$/, "");
-  try {
-    const parsed = new URL(trimmed);
-    const local = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
-    if (
-      parsed.username ||
-      parsed.password ||
-      parsed.search ||
-      parsed.hash ||
-      (parsed.protocol !== "https:" && !(local && parsed.protocol === "http:"))
-    ) {
-      return Effect.fail(
-        new ConfigError({
-          message:
-            "Use an HTTPS Braintrust base URL without credentials, query or fragment (HTTP allowed on loopback).",
-        }),
-      );
-    }
-    return Effect.succeed(trimmed);
-  } catch {
-    return Effect.fail(new ConfigError({ message: "Invalid BRAINTRUST_API_URL" }));
-  }
-};
-
+/** What the service resolves: a {@link Config} that passed {@link check}. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>>>()(
     "BraintrustCredentials",
   ) {}
 
-/** Validate credentials supplied by an external profile or runtime host. */
-export const validateCredentials = Effect.fn("Braintrust.validateCredentials")(function* (config: {
+/** An `http://` origin on a loopback host, the only place plain HTTP is allowed. */
+const LOOPBACK = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
+
+/**
+ * Check `config`: the API key must not be blank, and `apiBaseUrl` (default
+ * {@link DEFAULT_API_BASE_URL}) must be an `https://` origin (`http://` only
+ * on loopback). For a `Credentials` layer of your own.
+ */
+export const check = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}) {
-  if (!Redacted.value(config.apiKey).trim()) {
-    return yield* new ConfigError({ message: "Braintrust API key must not be empty" });
+}): Effect.Effect<Checked<Config>, ConfigError> => {
+  if (Redacted.value(config.apiKey).trim() === "") {
+    return Effect.fail(new ConfigError({ message: "The Braintrust API key must not be empty" }));
   }
-  const apiBaseUrl = yield* normalizeBaseUrl(config.apiBaseUrl ?? DEFAULT_API_BASE_URL);
-  return { apiKey: config.apiKey, apiBaseUrl };
-});
+  const apiBaseUrl = originFromConfig(
+    "Braintrust API URL",
+    (config.apiBaseUrl ?? DEFAULT_API_BASE_URL).trim(),
+  );
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
+  if (apiBaseUrl.startsWith("http:") && !LOOPBACK.test(apiBaseUrl)) {
+    return Effect.fail(
+      new ConfigError({
+        message: `Braintrust API URL "${apiBaseUrl}" must use https:// (http:// is allowed only on loopback)`,
+      }),
+    );
+  }
+  return Effect.succeed({ apiKey: config.apiKey, apiBaseUrl } as Checked<Config>);
+};
 
-/** Layer from a redacted API key and optional base URL. */
+/** The same function as {@link check}. */
+export const validateCredentials = check;
+
+/** Layer from a redacted API key and optional base URL, checked when it is built. */
 export const fromApiKey = (
-  config: Parameters<typeof validateCredentials>[0],
+  config: Parameters<typeof check>[0],
 ): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(Credentials, validateCredentials(config).pipe(Effect.map(Effect.succeed)));
+  Layer.effect(
+    Credentials,
+    Effect.map(check(config), (checked) => Effect.succeed(checked)),
+  );
+
+const envConfig = /*@__PURE__*/ EffectConfig.all({
+  apiKey: /*@__PURE__*/ EffectConfig.Redacted("BRAINTRUST_API_KEY"),
+  apiBaseUrl: /*@__PURE__*/ EffectConfig.String("BRAINTRUST_API_URL").pipe(
+    /*@__PURE__*/ EffectConfig.orElse(() => EffectConfig.String("BRAINTRUST_API_BASE_URL")),
+    /*@__PURE__*/ EffectConfig.withDefault(DEFAULT_API_BASE_URL),
+  ),
+});
 
 /**
  * Reads `BRAINTRUST_API_KEY` (required) and `BRAINTRUST_API_URL` /
- * `BRAINTRUST_API_BASE_URL` (optional), once when the layer is built.
- * A missing or invalid value fails the layer with `ConfigError`.
+ * `BRAINTRUST_API_BASE_URL` (optional, default {@link DEFAULT_API_BASE_URL}),
+ * once when the layer is built. A missing or invalid value fails the layer
+ * with `ConfigError`.
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey = process.env.BRAINTRUST_API_KEY?.trim();
-
-    if (!apiKey) {
-      return yield* new ConfigError({
-        message: "BRAINTRUST_API_KEY environment variable is required",
-      });
-    }
-
-    const apiBaseUrl = yield* normalizeBaseUrl(
-      process.env.BRAINTRUST_API_URL ?? process.env.BRAINTRUST_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-    );
-
-    return Effect.succeed({
-      apiKey: Redacted.make(apiKey),
-      apiBaseUrl,
-    });
-  }),
+  /*@__PURE__*/ envConfig.pipe(
+    /*@__PURE__*/ Effect.mapError((cause) =>
+      cause instanceof ConfigError
+        ? cause
+        : new ConfigError({
+            message: `Braintrust credentials could not be read: ${cause.message}`,
+          }),
+    ),
+    /*@__PURE__*/ Effect.flatMap(check),
+    /*@__PURE__*/ Effect.map((checked) => Effect.succeed(checked)),
+  ),
 );
