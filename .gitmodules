@@ -768,6 +768,11 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-attio.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/braintrust/specs/spec-mirror-braintrust"]
+	path = packages/braintrust/specs/spec-mirror-braintrust
+	url = https://github.com/distilled-mirror/spec-mirror-braintrust.git
+	ignore = dirty
+	shallow = true
 [submodule "packages/circleci/specs/spec-mirror-circleci"]
 	path = packages/circleci/specs/spec-mirror-circleci
 	url = https://github.com/distilled-mirror/spec-mirror-circleci.git
