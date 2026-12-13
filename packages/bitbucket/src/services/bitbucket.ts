@@ -1068,18 +1068,12 @@ export interface CreateCommitCommentRequestContent {
   /** The user's content rendered as HTML. */
   html?: string | undefined;
 }
-export type PullrequestCommentType = "pullrequest_comment";
-/** The type of markup language the raw content is to be interpreted in. */
-export type PullrequestCommentContentMarkup = "markdown" | "creole" | "plaintext";
-export interface PullrequestCommentContent {
-  /** The text as it was typed by a user. */
-  raw?: string | undefined;
-  /** The type of markup language the raw content is to be interpreted in. */
-  markup?: PullrequestCommentContentMarkup | (string & {}) | undefined;
-  /** The user's content rendered as HTML. */
-  html?: string | undefined;
+/** The comment that a new comment replies to. Bitbucket accepts only its `id`. */
+export interface CommentParent {
+  /** The ID of the comment this comment replies to. */
+  id: number;
 }
-export interface PullrequestCommentInline {
+export interface CreateCommitCommentRequestInline {
   /** The comment's anchor line in the old version of the file. If the comment is a multi-line comment, this is the ending line number in the old version of the file. */
   from?: number | undefined;
   /** The comment's anchor line in the new version of the file. If the comment is a multi-line comment, this is the ending line number in the new version of the file. */
@@ -1092,12 +1086,12 @@ export interface PullrequestCommentInline {
   path: string;
 }
 /** A link to a resource related to this object. */
-export type PullrequestCommentLinksSelf = Link;
+export type CreateCommitCommentRequestLinksSelf = Link;
 /** A link to a resource related to this object. */
-export type PullrequestCommentLinksHtml = Link;
+export type CreateCommitCommentRequestLinksHtml = Link;
 /** A link to a resource related to this object. */
-export type PullrequestCommentLinksCode = Link;
-export interface PullrequestCommentLinks {
+export type CreateCommitCommentRequestLinksCode = Link;
+export interface CreateCommitCommentRequestLinks {
   /** A link to a resource related to this object. */
   self?: Link | undefined;
   /** A link to a resource related to this object. */
@@ -1105,242 +1099,6 @@ export interface PullrequestCommentLinks {
   /** A link to a resource related to this object. */
   code?: Link | undefined;
 }
-export type PullrequestType = "pullrequest";
-/** A link to a resource related to this object. */
-export type PullrequestLinksSelf = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksHtml = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksCommits = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksApprove = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksDiff = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksDiffstat = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksComments = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksActivity = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksMerge = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksDecline = Link;
-/** A link to a resource related to this object. */
-export type PullrequestLinksMergeabilityChecks = Link;
-export interface PullrequestLinks {
-  /** A link to a resource related to this object. */
-  self?: Link | undefined;
-  /** A link to a resource related to this object. */
-  html?: Link | undefined;
-  /** A link to a resource related to this object. */
-  commits?: Link | undefined;
-  /** A link to a resource related to this object. */
-  approve?: Link | undefined;
-  /** A link to a resource related to this object. */
-  diff?: Link | undefined;
-  /** A link to a resource related to this object. */
-  diffstat?: Link | undefined;
-  /** A link to a resource related to this object. */
-  comments?: Link | undefined;
-  /** A link to a resource related to this object. */
-  activity?: Link | undefined;
-  /** A link to a resource related to this object. */
-  merge?: Link | undefined;
-  /** A link to a resource related to this object. */
-  decline?: Link | undefined;
-  /** A link to a resource related to this object. */
-  mergeability_checks?: Link | undefined;
-}
-/** The type of markup language the raw content is to be interpreted in. */
-export type PullrequestRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
-export interface PullrequestRenderedTitle {
-  /** The text as it was typed by a user. */
-  raw?: string | undefined;
-  /** The type of markup language the raw content is to be interpreted in. */
-  markup?: PullrequestRenderedTitleMarkup | (string & {}) | undefined;
-  /** The user's content rendered as HTML. */
-  html?: string | undefined;
-}
-/** The type of markup language the raw content is to be interpreted in. */
-export type PullrequestRenderedDescriptionMarkup = "markdown" | "creole" | "plaintext";
-export interface PullrequestRenderedDescription {
-  /** The text as it was typed by a user. */
-  raw?: string | undefined;
-  /** The type of markup language the raw content is to be interpreted in. */
-  markup?: PullrequestRenderedDescriptionMarkup | (string & {}) | undefined;
-  /** The user's content rendered as HTML. */
-  html?: string | undefined;
-}
-/** The type of markup language the raw content is to be interpreted in. */
-export type PullrequestRenderedReasonMarkup = "markdown" | "creole" | "plaintext";
-export interface PullrequestRenderedReason {
-  /** The text as it was typed by a user. */
-  raw?: string | undefined;
-  /** The type of markup language the raw content is to be interpreted in. */
-  markup?: PullrequestRenderedReasonMarkup | (string & {}) | undefined;
-  /** The user's content rendered as HTML. */
-  html?: string | undefined;
-}
-/** User provided pull request text, interpreted in a markup language and rendered in HTML */
-export interface PullrequestRendered {
-  title?: PullrequestRenderedTitle | undefined;
-  description?: PullrequestRenderedDescription | undefined;
-  reason?: PullrequestRenderedReason | undefined;
-}
-/** The type of markup language the raw content is to be interpreted in. */
-export type PullrequestSummaryMarkup = "markdown" | "creole" | "plaintext";
-export interface PullrequestSummary {
-  /** The text as it was typed by a user. */
-  raw?: string | undefined;
-  /** The type of markup language the raw content is to be interpreted in. */
-  markup?: PullrequestSummaryMarkup | (string & {}) | undefined;
-  /** The user's content rendered as HTML. */
-  html?: string | undefined;
-}
-/** The pull request's current status. */
-export type PullrequestState = "OPEN" | "MERGED" | "DECLINED" | "SUPERSEDED";
-export type PullrequestEndpointBranchMergeStrategiesItem =
-  | "merge_commit"
-  | "squash"
-  | "fast_forward"
-  | "squash_fast_forward"
-  | "rebase_fast_forward"
-  | "rebase_merge";
-/** Available merge strategies, when this endpoint is the destination of the pull request. */
-export type PullrequestEndpointBranchMergeStrategiesList = Array<
-  PullrequestEndpointBranchMergeStrategiesItem | (string & {})
->;
-export interface PullrequestEndpointBranch {
-  name?: string | undefined;
-  /** Available merge strategies, when this endpoint is the destination of the pull request. */
-  merge_strategies?: PullrequestEndpointBranchMergeStrategiesList | undefined;
-  /** The default merge strategy, when this endpoint is the destination of the pull request. */
-  default_merge_strategy?: string | undefined;
-}
-export interface PullrequestEndpointCommit {
-  hash?: string | undefined;
-}
-export interface PullrequestEndpoint {
-  repository?: Repository | undefined;
-  branch?: PullrequestEndpointBranch | undefined;
-  commit?: PullrequestEndpointCommit | undefined;
-}
-export type PullrequestMergeCommit = PullrequestEndpointCommit;
-/** The list of users that were added as reviewers on this pull request when it was created. For performance reasons, the API only includes this list on a pull request's `self` URL. */
-export type PullrequestReviewersList = Array<Account>;
-/** The list of users that are collaborating on this pull request. Collaborators are user that: * are added to the pull request as a reviewer (part of the reviewers list) * are not explicit reviewers, but have commented on the pull request * are not explicit reviewers, but have approved the pull request Each user is wrapped in an object that indicates the user's role and whether they have approved the pull request. For performance reasons, the API only returns this list when an API requests a pull request by id. */
-export type PullrequestParticipantsList = Array<Participant>;
-/** A pull request object. */
-export interface Pullrequest {
-  type: PullrequestType;
-  links?: PullrequestLinks | undefined;
-  /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
-  id?: number | undefined;
-  /** Title of the pull request. */
-  title?: string | undefined;
-  /** User provided pull request text, interpreted in a markup language and rendered in HTML */
-  rendered?: PullrequestRendered | undefined;
-  summary?: PullrequestSummary | undefined;
-  /** The pull request's current status. */
-  state?: PullrequestState | (string & {}) | undefined;
-  author?: Account | undefined;
-  source?: PullrequestEndpoint | undefined;
-  destination?: PullrequestEndpoint | undefined;
-  merge_commit?: PullrequestEndpointCommit | undefined;
-  /** The number of comments for a specific pull request. */
-  comment_count?: number | undefined;
-  /** The number of open tasks for a specific pull request. */
-  task_count?: number | undefined;
-  /** A boolean flag indicating if merging the pull request closes the source branch. */
-  close_source_branch?: boolean | undefined;
-  closed_by?: Account | undefined;
-  /** Explains why a pull request was declined. This field is only applicable to pull requests in rejected state. */
-  reason?: string | undefined;
-  /** The ISO8601 timestamp the request was created. */
-  created_on?: string | undefined;
-  /** The ISO8601 timestamp the request was last updated. */
-  updated_on?: string | undefined;
-  /** The ISO8601 timestamp the request was merged, declined or superseded. Null while the request is open or a draft. While the request is in a merge queue, this is the time it was queued. Merge and decline responses always include it. Other responses include it only when requested with the `fields` query parameter, for example `fields=+values.closed_on` on a list of pull requests or `fields=+closed_on` on a single pull request. List endpoints can filter and sort on it, for example `q=closed_on >= 2025-01-01` and `sort=-closed_on`. */
-  closed_on?: string | undefined;
-  /** The list of users that were added as reviewers on this pull request when it was created. For performance reasons, the API only includes this list on a pull request's `self` URL. */
-  reviewers?: PullrequestReviewersList | undefined;
-  /** The list of users that are collaborating on this pull request. Collaborators are user that: * are added to the pull request as a reviewer (part of the reviewers list) * are not explicit reviewers, but have commented on the pull request * are not explicit reviewers, but have approved the pull request Each user is wrapped in an object that indicates the user's role and whether they have approved the pull request. For performance reasons, the API only returns this list when an API requests a pull request by id. */
-  participants?: PullrequestParticipantsList | undefined;
-  /** A boolean flag indicating whether the pull request is a draft. */
-  draft?: boolean | undefined;
-  /** A boolean flag indicating whether the pull request is queued */
-  queued?: boolean | undefined;
-  [key: string]: unknown;
-}
-/** The resolution object for a Comment. */
-export interface CommentResolution {
-  type: string;
-  user?: Account | undefined;
-  /** The ISO8601 timestamp the resolution was created. */
-  created_on?: string | undefined;
-  [key: string]: unknown;
-}
-/** A pullrequest comment. */
-export interface PullrequestComment {
-  type: PullrequestCommentType;
-  id?: number | undefined;
-  created_on?: string | undefined;
-  updated_on?: string | undefined;
-  content?: PullrequestCommentContent | undefined;
-  user?: Account | undefined;
-  deleted?: boolean | undefined;
-  parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
-  pullrequest?: Pullrequest | undefined;
-  resolution?: CommentResolution | undefined;
-  pending?: boolean | undefined;
-  [key: string]: unknown;
-}
-export type CommitCommentType = "commit_comment";
-/** The type of markup language the raw content is to be interpreted in. */
-export type CommitCommentContentMarkup = "markdown" | "creole" | "plaintext";
-export interface CommitCommentContent {
-  /** The text as it was typed by a user. */
-  raw?: string | undefined;
-  /** The type of markup language the raw content is to be interpreted in. */
-  markup?: CommitCommentContentMarkup | (string & {}) | undefined;
-  /** The user's content rendered as HTML. */
-  html?: string | undefined;
-}
-export type CommitCommentInline = PullrequestCommentInline;
-/** A link to a resource related to this object. */
-export type CommitCommentLinksSelf = Link;
-/** A link to a resource related to this object. */
-export type CommitCommentLinksHtml = Link;
-/** A link to a resource related to this object. */
-export type CommitCommentLinksCode = Link;
-export type CommitCommentLinks = PullrequestCommentLinks;
-/** A commit comment. */
-export interface CommitComment {
-  type: CommitCommentType;
-  id?: number | undefined;
-  created_on?: string | undefined;
-  updated_on?: string | undefined;
-  content?: CommitCommentContent | undefined;
-  user?: Account | undefined;
-  deleted?: boolean | undefined;
-  parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
-  commit?: Commit | undefined;
-  [key: string]: unknown;
-}
-export type Comment = PullrequestComment | CommitComment;
-export type CreateCommitCommentRequestInline = PullrequestCommentInline;
-/** A link to a resource related to this object. */
-export type CreateCommitCommentRequestLinksSelf = Link;
-/** A link to a resource related to this object. */
-export type CreateCommitCommentRequestLinksHtml = Link;
-/** A link to a resource related to this object. */
-export type CreateCommitCommentRequestLinksCode = Link;
-export type CreateCommitCommentRequestLinks = PullrequestCommentLinks;
 export interface CreateCommitCommentRequest {
   /** This can either be the workspace ID (slug) or the workspace UUID surrounded by curly-braces, for example: `{workspace UUID}`. */
   workspace: string;
@@ -1355,9 +1113,9 @@ export interface CreateCommitCommentRequest {
   content?: CreateCommitCommentRequestContent | undefined;
   user?: Account | undefined;
   deleted?: boolean | undefined;
-  parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
+  parent?: CommentParent | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
 }
 export interface CreateCommitCommentResponse {}
 export interface CreateCommitFromFilesRequest {
@@ -2004,7 +1762,30 @@ export type CreatePullRequestRequestLinksMerge = Link;
 export type CreatePullRequestRequestLinksDecline = Link;
 /** A link to a resource related to this object. */
 export type CreatePullRequestRequestLinksMergeabilityChecks = Link;
-export type CreatePullRequestRequestLinks = PullrequestLinks;
+export interface CreatePullRequestRequestLinks {
+  /** A link to a resource related to this object. */
+  self?: Link | undefined;
+  /** A link to a resource related to this object. */
+  html?: Link | undefined;
+  /** A link to a resource related to this object. */
+  commits?: Link | undefined;
+  /** A link to a resource related to this object. */
+  approve?: Link | undefined;
+  /** A link to a resource related to this object. */
+  diff?: Link | undefined;
+  /** A link to a resource related to this object. */
+  diffstat?: Link | undefined;
+  /** A link to a resource related to this object. */
+  comments?: Link | undefined;
+  /** A link to a resource related to this object. */
+  activity?: Link | undefined;
+  /** A link to a resource related to this object. */
+  merge?: Link | undefined;
+  /** A link to a resource related to this object. */
+  decline?: Link | undefined;
+  /** A link to a resource related to this object. */
+  mergeability_checks?: Link | undefined;
+}
 /** The type of markup language the raw content is to be interpreted in. */
 export type CreatePullRequestRequestRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
 export interface CreatePullRequestRequestRenderedTitle {
@@ -2053,6 +1834,32 @@ export interface CreatePullRequestRequestSummary {
 }
 /** The pull request's current status. */
 export type CreatePullRequestRequestState = "OPEN" | "MERGED" | "DECLINED" | "SUPERSEDED";
+export type PullrequestEndpointBranchMergeStrategiesItem =
+  | "merge_commit"
+  | "squash"
+  | "fast_forward"
+  | "squash_fast_forward"
+  | "rebase_fast_forward"
+  | "rebase_merge";
+/** Available merge strategies, when this endpoint is the destination of the pull request. */
+export type PullrequestEndpointBranchMergeStrategiesList = Array<
+  PullrequestEndpointBranchMergeStrategiesItem | (string & {})
+>;
+export interface PullrequestEndpointBranch {
+  name?: string | undefined;
+  /** Available merge strategies, when this endpoint is the destination of the pull request. */
+  merge_strategies?: PullrequestEndpointBranchMergeStrategiesList | undefined;
+  /** The default merge strategy, when this endpoint is the destination of the pull request. */
+  default_merge_strategy?: string | undefined;
+}
+export interface PullrequestEndpointCommit {
+  hash?: string | undefined;
+}
+export interface PullrequestEndpoint {
+  repository?: Repository | undefined;
+  branch?: PullrequestEndpointBranch | undefined;
+  commit?: PullrequestEndpointCommit | undefined;
+}
 export type CreatePullRequestRequestMergeCommit = PullrequestEndpointCommit;
 /** The list of users that were added as reviewers on this pull request when it was created. For performance reasons, the API only includes this list on a pull request's `self` URL. */
 export type CreatePullRequestRequestReviewersList = Array<Account>;
@@ -2064,7 +1871,7 @@ export interface CreatePullRequestRequest {
   /** This can either be the repository slug or the UUID of the repository, surrounded by curly-braces, for example: `{repository UUID}`. */
   repo_slug: string;
   type?: CreatePullRequestRequestType | (string & {}) | undefined;
-  links?: PullrequestLinks | undefined;
+  links?: CreatePullRequestRequestLinks | undefined;
   /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
   id?: number | undefined;
   /** Title of the pull request. */
@@ -2125,7 +1932,7 @@ export type CreatePullRequestResponseLinksMerge = Link;
 export type CreatePullRequestResponseLinksDecline = Link;
 /** A link to a resource related to this object. */
 export type CreatePullRequestResponseLinksMergeabilityChecks = Link;
-export type CreatePullRequestResponseLinks = PullrequestLinks;
+export type CreatePullRequestResponseLinks = CreatePullRequestRequestLinks;
 /** The type of markup language the raw content is to be interpreted in. */
 export type CreatePullRequestResponseRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
 export interface CreatePullRequestResponseRenderedTitle {
@@ -2184,7 +1991,7 @@ export type CreatePullRequestResponseReviewersList = Array<Account>;
 export type CreatePullRequestResponseParticipantsList = Array<Participant>;
 export interface CreatePullRequestResponse {
   type: CreatePullRequestResponseType;
-  links?: PullrequestLinks | undefined;
+  links?: CreatePullRequestRequestLinks | undefined;
   /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
   id?: number | undefined;
   /** Title of the pull request. */
@@ -2233,14 +2040,141 @@ export interface CreatePullRequestCommentRequestContent {
   /** The user's content rendered as HTML. */
   html?: string | undefined;
 }
-export type CreatePullRequestCommentRequestInline = PullrequestCommentInline;
+export type CreatePullRequestCommentRequestInline = CreateCommitCommentRequestInline;
 /** A link to a resource related to this object. */
 export type CreatePullRequestCommentRequestLinksSelf = Link;
 /** A link to a resource related to this object. */
 export type CreatePullRequestCommentRequestLinksHtml = Link;
 /** A link to a resource related to this object. */
 export type CreatePullRequestCommentRequestLinksCode = Link;
-export type CreatePullRequestCommentRequestLinks = PullrequestCommentLinks;
+export type CreatePullRequestCommentRequestLinks = CreateCommitCommentRequestLinks;
+export type PullrequestType = "pullrequest";
+/** A link to a resource related to this object. */
+export type PullrequestLinksSelf = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksHtml = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksCommits = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksApprove = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksDiff = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksDiffstat = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksComments = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksActivity = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksMerge = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksDecline = Link;
+/** A link to a resource related to this object. */
+export type PullrequestLinksMergeabilityChecks = Link;
+export type PullrequestLinks = CreatePullRequestRequestLinks;
+/** The type of markup language the raw content is to be interpreted in. */
+export type PullrequestRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
+export interface PullrequestRenderedTitle {
+  /** The text as it was typed by a user. */
+  raw?: string | undefined;
+  /** The type of markup language the raw content is to be interpreted in. */
+  markup?: PullrequestRenderedTitleMarkup | (string & {}) | undefined;
+  /** The user's content rendered as HTML. */
+  html?: string | undefined;
+}
+/** The type of markup language the raw content is to be interpreted in. */
+export type PullrequestRenderedDescriptionMarkup = "markdown" | "creole" | "plaintext";
+export interface PullrequestRenderedDescription {
+  /** The text as it was typed by a user. */
+  raw?: string | undefined;
+  /** The type of markup language the raw content is to be interpreted in. */
+  markup?: PullrequestRenderedDescriptionMarkup | (string & {}) | undefined;
+  /** The user's content rendered as HTML. */
+  html?: string | undefined;
+}
+/** The type of markup language the raw content is to be interpreted in. */
+export type PullrequestRenderedReasonMarkup = "markdown" | "creole" | "plaintext";
+export interface PullrequestRenderedReason {
+  /** The text as it was typed by a user. */
+  raw?: string | undefined;
+  /** The type of markup language the raw content is to be interpreted in. */
+  markup?: PullrequestRenderedReasonMarkup | (string & {}) | undefined;
+  /** The user's content rendered as HTML. */
+  html?: string | undefined;
+}
+/** User provided pull request text, interpreted in a markup language and rendered in HTML */
+export interface PullrequestRendered {
+  title?: PullrequestRenderedTitle | undefined;
+  description?: PullrequestRenderedDescription | undefined;
+  reason?: PullrequestRenderedReason | undefined;
+}
+/** The type of markup language the raw content is to be interpreted in. */
+export type PullrequestSummaryMarkup = "markdown" | "creole" | "plaintext";
+export interface PullrequestSummary {
+  /** The text as it was typed by a user. */
+  raw?: string | undefined;
+  /** The type of markup language the raw content is to be interpreted in. */
+  markup?: PullrequestSummaryMarkup | (string & {}) | undefined;
+  /** The user's content rendered as HTML. */
+  html?: string | undefined;
+}
+/** The pull request's current status. */
+export type PullrequestState = "OPEN" | "MERGED" | "DECLINED" | "SUPERSEDED";
+export type PullrequestMergeCommit = PullrequestEndpointCommit;
+/** The list of users that were added as reviewers on this pull request when it was created. For performance reasons, the API only includes this list on a pull request's `self` URL. */
+export type PullrequestReviewersList = Array<Account>;
+/** The list of users that are collaborating on this pull request. Collaborators are user that: * are added to the pull request as a reviewer (part of the reviewers list) * are not explicit reviewers, but have commented on the pull request * are not explicit reviewers, but have approved the pull request Each user is wrapped in an object that indicates the user's role and whether they have approved the pull request. For performance reasons, the API only returns this list when an API requests a pull request by id. */
+export type PullrequestParticipantsList = Array<Participant>;
+/** A pull request object. */
+export interface Pullrequest {
+  type: PullrequestType;
+  links?: CreatePullRequestRequestLinks | undefined;
+  /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
+  id?: number | undefined;
+  /** Title of the pull request. */
+  title?: string | undefined;
+  /** User provided pull request text, interpreted in a markup language and rendered in HTML */
+  rendered?: PullrequestRendered | undefined;
+  summary?: PullrequestSummary | undefined;
+  /** The pull request's current status. */
+  state?: PullrequestState | (string & {}) | undefined;
+  author?: Account | undefined;
+  source?: PullrequestEndpoint | undefined;
+  destination?: PullrequestEndpoint | undefined;
+  merge_commit?: PullrequestEndpointCommit | undefined;
+  /** The number of comments for a specific pull request. */
+  comment_count?: number | undefined;
+  /** The number of open tasks for a specific pull request. */
+  task_count?: number | undefined;
+  /** A boolean flag indicating if merging the pull request closes the source branch. */
+  close_source_branch?: boolean | undefined;
+  closed_by?: Account | undefined;
+  /** Explains why a pull request was declined. This field is only applicable to pull requests in rejected state. */
+  reason?: string | undefined;
+  /** The ISO8601 timestamp the request was created. */
+  created_on?: string | undefined;
+  /** The ISO8601 timestamp the request was last updated. */
+  updated_on?: string | undefined;
+  /** The ISO8601 timestamp the request was merged, declined or superseded. Null while the request is open or a draft. While the request is in a merge queue, this is the time it was queued. Merge and decline responses always include it. Other responses include it only when requested with the `fields` query parameter, for example `fields=+values.closed_on` on a list of pull requests or `fields=+closed_on` on a single pull request. List endpoints can filter and sort on it, for example `q=closed_on >= 2025-01-01` and `sort=-closed_on`. */
+  closed_on?: string | undefined;
+  /** The list of users that were added as reviewers on this pull request when it was created. For performance reasons, the API only includes this list on a pull request's `self` URL. */
+  reviewers?: PullrequestReviewersList | undefined;
+  /** The list of users that are collaborating on this pull request. Collaborators are user that: * are added to the pull request as a reviewer (part of the reviewers list) * are not explicit reviewers, but have commented on the pull request * are not explicit reviewers, but have approved the pull request Each user is wrapped in an object that indicates the user's role and whether they have approved the pull request. For performance reasons, the API only returns this list when an API requests a pull request by id. */
+  participants?: PullrequestParticipantsList | undefined;
+  /** A boolean flag indicating whether the pull request is a draft. */
+  draft?: boolean | undefined;
+  /** A boolean flag indicating whether the pull request is queued */
+  queued?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The resolution object for a Comment. */
+export interface CommentResolution {
+  type: string;
+  user?: Account | undefined;
+  /** The ISO8601 timestamp the resolution was created. */
+  created_on?: string | undefined;
+  [key: string]: unknown;
+}
 export interface CreatePullRequestCommentRequest {
   /** This can either be the workspace ID (slug) or the workspace UUID surrounded by curly-braces, for example: `{workspace UUID}`. */
   workspace: string;
@@ -2255,9 +2189,9 @@ export interface CreatePullRequestCommentRequest {
   content?: CreatePullRequestCommentRequestContent | undefined;
   user?: Account | undefined;
   deleted?: boolean | undefined;
-  parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
+  parent?: CommentParent | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
   pullrequest?: Pullrequest | undefined;
   resolution?: CommentResolution | undefined;
   pending?: boolean | undefined;
@@ -2273,14 +2207,85 @@ export interface CreatePullRequestCommentResponseContent {
   /** The user's content rendered as HTML. */
   html?: string | undefined;
 }
-export type CreatePullRequestCommentResponseInline = PullrequestCommentInline;
+export type PullrequestCommentType = "pullrequest_comment";
+/** The type of markup language the raw content is to be interpreted in. */
+export type PullrequestCommentContentMarkup = "markdown" | "creole" | "plaintext";
+export interface PullrequestCommentContent {
+  /** The text as it was typed by a user. */
+  raw?: string | undefined;
+  /** The type of markup language the raw content is to be interpreted in. */
+  markup?: PullrequestCommentContentMarkup | (string & {}) | undefined;
+  /** The user's content rendered as HTML. */
+  html?: string | undefined;
+}
+export type PullrequestCommentInline = CreateCommitCommentRequestInline;
+/** A link to a resource related to this object. */
+export type PullrequestCommentLinksSelf = Link;
+/** A link to a resource related to this object. */
+export type PullrequestCommentLinksHtml = Link;
+/** A link to a resource related to this object. */
+export type PullrequestCommentLinksCode = Link;
+export type PullrequestCommentLinks = CreateCommitCommentRequestLinks;
+/** A pullrequest comment. */
+export interface PullrequestComment {
+  type: PullrequestCommentType;
+  id?: number | undefined;
+  created_on?: string | undefined;
+  updated_on?: string | undefined;
+  content?: PullrequestCommentContent | undefined;
+  user?: Account | undefined;
+  deleted?: boolean | undefined;
+  parent?: Comment | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
+  pullrequest?: Pullrequest | undefined;
+  resolution?: CommentResolution | undefined;
+  pending?: boolean | undefined;
+  [key: string]: unknown;
+}
+export type CommitCommentType = "commit_comment";
+/** The type of markup language the raw content is to be interpreted in. */
+export type CommitCommentContentMarkup = "markdown" | "creole" | "plaintext";
+export interface CommitCommentContent {
+  /** The text as it was typed by a user. */
+  raw?: string | undefined;
+  /** The type of markup language the raw content is to be interpreted in. */
+  markup?: CommitCommentContentMarkup | (string & {}) | undefined;
+  /** The user's content rendered as HTML. */
+  html?: string | undefined;
+}
+export type CommitCommentInline = CreateCommitCommentRequestInline;
+/** A link to a resource related to this object. */
+export type CommitCommentLinksSelf = Link;
+/** A link to a resource related to this object. */
+export type CommitCommentLinksHtml = Link;
+/** A link to a resource related to this object. */
+export type CommitCommentLinksCode = Link;
+export type CommitCommentLinks = CreateCommitCommentRequestLinks;
+/** A commit comment. */
+export interface CommitComment {
+  type: CommitCommentType;
+  id?: number | undefined;
+  created_on?: string | undefined;
+  updated_on?: string | undefined;
+  content?: CommitCommentContent | undefined;
+  user?: Account | undefined;
+  deleted?: boolean | undefined;
+  parent?: Comment | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
+  commit?: Commit | undefined;
+  [key: string]: unknown;
+}
+export type Comment = PullrequestComment | CommitComment;
+export type CreatePullRequestCommentResponseInline = CreateCommitCommentRequestInline;
 /** A link to a resource related to this object. */
 export type CreatePullRequestCommentResponseLinksSelf = Link;
 /** A link to a resource related to this object. */
 export type CreatePullRequestCommentResponseLinksHtml = Link;
 /** A link to a resource related to this object. */
 export type CreatePullRequestCommentResponseLinksCode = Link;
-export type CreatePullRequestCommentResponseLinks = PullrequestCommentLinks;
+export type CreatePullRequestCommentResponseLinks = CreateCommitCommentRequestLinks;
 export interface CreatePullRequestCommentResponse {
   type: CreatePullRequestCommentResponseType;
   id?: number | undefined;
@@ -2290,8 +2295,8 @@ export interface CreatePullRequestCommentResponse {
   user?: Account | undefined;
   deleted?: boolean | undefined;
   parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
   pullrequest?: Pullrequest | undefined;
   resolution?: CommentResolution | undefined;
   pending?: boolean | undefined;
@@ -4007,7 +4012,7 @@ export type DeclinePullRequestResponseLinksMerge = Link;
 export type DeclinePullRequestResponseLinksDecline = Link;
 /** A link to a resource related to this object. */
 export type DeclinePullRequestResponseLinksMergeabilityChecks = Link;
-export type DeclinePullRequestResponseLinks = PullrequestLinks;
+export type DeclinePullRequestResponseLinks = CreatePullRequestRequestLinks;
 /** The type of markup language the raw content is to be interpreted in. */
 export type DeclinePullRequestResponseRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
 export interface DeclinePullRequestResponseRenderedTitle {
@@ -4066,7 +4071,7 @@ export type DeclinePullRequestResponseReviewersList = Array<Account>;
 export type DeclinePullRequestResponseParticipantsList = Array<Participant>;
 export interface DeclinePullRequestResponse {
   type: DeclinePullRequestResponseType;
-  links?: PullrequestLinks | undefined;
+  links?: CreatePullRequestRequestLinks | undefined;
   /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
   id?: number | undefined;
   /** Title of the pull request. */
@@ -4844,14 +4849,14 @@ export interface GetCommitCommentResponseContent {
   /** The user's content rendered as HTML. */
   html?: string | undefined;
 }
-export type GetCommitCommentResponseInline = PullrequestCommentInline;
+export type GetCommitCommentResponseInline = CreateCommitCommentRequestInline;
 /** A link to a resource related to this object. */
 export type GetCommitCommentResponseLinksSelf = Link;
 /** A link to a resource related to this object. */
 export type GetCommitCommentResponseLinksHtml = Link;
 /** A link to a resource related to this object. */
 export type GetCommitCommentResponseLinksCode = Link;
-export type GetCommitCommentResponseLinks = PullrequestCommentLinks;
+export type GetCommitCommentResponseLinks = CreateCommitCommentRequestLinks;
 export interface GetCommitCommentResponse {
   type: GetCommitCommentResponseType;
   id?: number | undefined;
@@ -4861,8 +4866,8 @@ export interface GetCommitCommentResponse {
   user?: Account | undefined;
   deleted?: boolean | undefined;
   parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
   commit?: Commit | undefined;
 }
 export interface GetCurrentUserRequest {}
@@ -5869,7 +5874,7 @@ export type GetPullRequestResponseLinksMerge = Link;
 export type GetPullRequestResponseLinksDecline = Link;
 /** A link to a resource related to this object. */
 export type GetPullRequestResponseLinksMergeabilityChecks = Link;
-export type GetPullRequestResponseLinks = PullrequestLinks;
+export type GetPullRequestResponseLinks = CreatePullRequestRequestLinks;
 /** The type of markup language the raw content is to be interpreted in. */
 export type GetPullRequestResponseRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
 export interface GetPullRequestResponseRenderedTitle {
@@ -5925,7 +5930,7 @@ export type GetPullRequestResponseReviewersList = Array<Account>;
 export type GetPullRequestResponseParticipantsList = Array<Participant>;
 export interface GetPullRequestResponse {
   type: GetPullRequestResponseType;
-  links?: PullrequestLinks | undefined;
+  links?: CreatePullRequestRequestLinks | undefined;
   /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
   id?: number | undefined;
   /** Title of the pull request. */
@@ -5984,14 +5989,14 @@ export interface GetPullRequestCommentResponseContent {
   /** The user's content rendered as HTML. */
   html?: string | undefined;
 }
-export type GetPullRequestCommentResponseInline = PullrequestCommentInline;
+export type GetPullRequestCommentResponseInline = CreateCommitCommentRequestInline;
 /** A link to a resource related to this object. */
 export type GetPullRequestCommentResponseLinksSelf = Link;
 /** A link to a resource related to this object. */
 export type GetPullRequestCommentResponseLinksHtml = Link;
 /** A link to a resource related to this object. */
 export type GetPullRequestCommentResponseLinksCode = Link;
-export type GetPullRequestCommentResponseLinks = PullrequestCommentLinks;
+export type GetPullRequestCommentResponseLinks = CreateCommitCommentRequestLinks;
 export interface GetPullRequestCommentResponse {
   type: GetPullRequestCommentResponseType;
   id?: number | undefined;
@@ -6001,8 +6006,8 @@ export interface GetPullRequestCommentResponse {
   user?: Account | undefined;
   deleted?: boolean | undefined;
   parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
   pullrequest?: Pullrequest | undefined;
   resolution?: CommentResolution | undefined;
   pending?: boolean | undefined;
@@ -8534,7 +8539,7 @@ export type MergePullRequestResponseLinksMerge = Link;
 export type MergePullRequestResponseLinksDecline = Link;
 /** A link to a resource related to this object. */
 export type MergePullRequestResponseLinksMergeabilityChecks = Link;
-export type MergePullRequestResponseLinks = PullrequestLinks;
+export type MergePullRequestResponseLinks = CreatePullRequestRequestLinks;
 /** The type of markup language the raw content is to be interpreted in. */
 export type MergePullRequestResponseRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
 export interface MergePullRequestResponseRenderedTitle {
@@ -8590,7 +8595,7 @@ export type MergePullRequestResponseReviewersList = Array<Account>;
 export type MergePullRequestResponseParticipantsList = Array<Participant>;
 export interface MergePullRequestResponse {
   type: MergePullRequestResponseType;
-  links?: PullrequestLinks | undefined;
+  links?: CreatePullRequestRequestLinks | undefined;
   /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
   id?: number | undefined;
   /** Title of the pull request. */
@@ -8965,14 +8970,14 @@ export interface UpdateCommitCommentRequestContent {
   /** The user's content rendered as HTML. */
   html?: string | undefined;
 }
-export type UpdateCommitCommentRequestInline = PullrequestCommentInline;
+export type UpdateCommitCommentRequestInline = CreateCommitCommentRequestInline;
 /** A link to a resource related to this object. */
 export type UpdateCommitCommentRequestLinksSelf = Link;
 /** A link to a resource related to this object. */
 export type UpdateCommitCommentRequestLinksHtml = Link;
 /** A link to a resource related to this object. */
 export type UpdateCommitCommentRequestLinksCode = Link;
-export type UpdateCommitCommentRequestLinks = PullrequestCommentLinks;
+export type UpdateCommitCommentRequestLinks = CreateCommitCommentRequestLinks;
 export interface UpdateCommitCommentRequest {
   /** This can either be the workspace ID (slug) or the workspace UUID surrounded by curly-braces, for example: `{workspace UUID}`. */
   workspace: string;
@@ -8989,9 +8994,9 @@ export interface UpdateCommitCommentRequest {
   content?: UpdateCommitCommentRequestContent | undefined;
   user?: Account | undefined;
   deleted?: boolean | undefined;
-  parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
+  parent?: CommentParent | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
 }
 export interface UpdateCommitCommentResponse {}
 export type UpdateDeploymentVariableRequestType = "deployment_variable";
@@ -9207,7 +9212,7 @@ export type UpdatePullRequestRequestLinksMerge = Link;
 export type UpdatePullRequestRequestLinksDecline = Link;
 /** A link to a resource related to this object. */
 export type UpdatePullRequestRequestLinksMergeabilityChecks = Link;
-export type UpdatePullRequestRequestLinks = PullrequestLinks;
+export type UpdatePullRequestRequestLinks = CreatePullRequestRequestLinks;
 /** The type of markup language the raw content is to be interpreted in. */
 export type UpdatePullRequestRequestRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
 export interface UpdatePullRequestRequestRenderedTitle {
@@ -9269,7 +9274,7 @@ export interface UpdatePullRequestRequest {
   /** The id of the pull request. */
   pull_request_id: number;
   type?: UpdatePullRequestRequestType | (string & {}) | undefined;
-  links?: PullrequestLinks | undefined;
+  links?: CreatePullRequestRequestLinks | undefined;
   /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
   id?: number | undefined;
   /** Title of the pull request. */
@@ -9330,7 +9335,7 @@ export type UpdatePullRequestResponseLinksMerge = Link;
 export type UpdatePullRequestResponseLinksDecline = Link;
 /** A link to a resource related to this object. */
 export type UpdatePullRequestResponseLinksMergeabilityChecks = Link;
-export type UpdatePullRequestResponseLinks = PullrequestLinks;
+export type UpdatePullRequestResponseLinks = CreatePullRequestRequestLinks;
 /** The type of markup language the raw content is to be interpreted in. */
 export type UpdatePullRequestResponseRenderedTitleMarkup = "markdown" | "creole" | "plaintext";
 export interface UpdatePullRequestResponseRenderedTitle {
@@ -9389,7 +9394,7 @@ export type UpdatePullRequestResponseReviewersList = Array<Account>;
 export type UpdatePullRequestResponseParticipantsList = Array<Participant>;
 export interface UpdatePullRequestResponse {
   type: UpdatePullRequestResponseType;
-  links?: PullrequestLinks | undefined;
+  links?: CreatePullRequestRequestLinks | undefined;
   /** The pull request's unique ID. Note that pull request IDs are only unique within their associated repository. */
   id?: number | undefined;
   /** Title of the pull request. */
@@ -9438,14 +9443,14 @@ export interface UpdatePullRequestCommentRequestContent {
   /** The user's content rendered as HTML. */
   html?: string | undefined;
 }
-export type UpdatePullRequestCommentRequestInline = PullrequestCommentInline;
+export type UpdatePullRequestCommentRequestInline = CreateCommitCommentRequestInline;
 /** A link to a resource related to this object. */
 export type UpdatePullRequestCommentRequestLinksSelf = Link;
 /** A link to a resource related to this object. */
 export type UpdatePullRequestCommentRequestLinksHtml = Link;
 /** A link to a resource related to this object. */
 export type UpdatePullRequestCommentRequestLinksCode = Link;
-export type UpdatePullRequestCommentRequestLinks = PullrequestCommentLinks;
+export type UpdatePullRequestCommentRequestLinks = CreateCommitCommentRequestLinks;
 export interface UpdatePullRequestCommentRequest {
   /** This can either be the workspace ID (slug) or the workspace UUID surrounded by curly-braces, for example: `{workspace UUID}`. */
   workspace: string;
@@ -9462,9 +9467,9 @@ export interface UpdatePullRequestCommentRequest {
   content?: UpdatePullRequestCommentRequestContent | undefined;
   user?: Account | undefined;
   deleted?: boolean | undefined;
-  parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
+  parent?: CommentParent | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
   pullrequest?: Pullrequest | undefined;
   resolution?: CommentResolution | undefined;
   pending?: boolean | undefined;
@@ -9480,14 +9485,14 @@ export interface UpdatePullRequestCommentResponseContent {
   /** The user's content rendered as HTML. */
   html?: string | undefined;
 }
-export type UpdatePullRequestCommentResponseInline = PullrequestCommentInline;
+export type UpdatePullRequestCommentResponseInline = CreateCommitCommentRequestInline;
 /** A link to a resource related to this object. */
 export type UpdatePullRequestCommentResponseLinksSelf = Link;
 /** A link to a resource related to this object. */
 export type UpdatePullRequestCommentResponseLinksHtml = Link;
 /** A link to a resource related to this object. */
 export type UpdatePullRequestCommentResponseLinksCode = Link;
-export type UpdatePullRequestCommentResponseLinks = PullrequestCommentLinks;
+export type UpdatePullRequestCommentResponseLinks = CreateCommitCommentRequestLinks;
 export interface UpdatePullRequestCommentResponse {
   type: UpdatePullRequestCommentResponseType;
   id?: number | undefined;
@@ -9497,8 +9502,8 @@ export interface UpdatePullRequestCommentResponse {
   user?: Account | undefined;
   deleted?: boolean | undefined;
   parent?: Comment | undefined;
-  inline?: PullrequestCommentInline | undefined;
-  links?: PullrequestCommentLinks | undefined;
+  inline?: CreateCommitCommentRequestInline | undefined;
+  links?: CreateCommitCommentRequestLinks | undefined;
   pullrequest?: Pullrequest | undefined;
   resolution?: CommentResolution | undefined;
   pending?: boolean | undefined;
@@ -10279,8 +10284,8 @@ export const addDefaultReviewer: API.OperationMethod<
   AddDefaultReviewerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2312, __c289, 0) as any as S.Schema<AddDefaultReviewerRequest>,
-  output: __S(2320, __c290, 0) as any as S.Schema<AddDefaultReviewerResponse>,
+  input: __S(2320, __c290, 0) as any as S.Schema<AddDefaultReviewerRequest>,
+  output: __S(2328, __c291, 0) as any as S.Schema<AddDefaultReviewerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10297,8 +10302,8 @@ export const addGpgKey: API.OperationMethod<
   AddGpgKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2408, __c301, 0) as any as S.Schema<AddGpgKeyRequest>,
-  output: __S(2416, __c302, 0) as any as S.Schema<AddGpgKeyResponse>,
+  input: __S(2416, __c302, 0) as any as S.Schema<AddGpgKeyRequest>,
+  output: __S(2424, __c303, 0) as any as S.Schema<AddGpgKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10315,8 +10320,8 @@ export const addProjectDefaultReviewer: API.OperationMethod<
   AddProjectDefaultReviewerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c316, 0) as any as S.Schema<AddProjectDefaultReviewerRequest>,
-  output: __S(2536, __c317, 0) as any as S.Schema<AddProjectDefaultReviewerResponse>,
+  input: __S(2536, __c317, 0) as any as S.Schema<AddProjectDefaultReviewerRequest>,
+  output: __S(2544, __c318, 0) as any as S.Schema<AddProjectDefaultReviewerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10333,8 +10338,8 @@ export const addRepositoryDeployKey: API.OperationMethod<
   AddRepositoryDeployKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2632, __c329, 0) as any as S.Schema<AddRepositoryDeployKeyRequest>,
-  output: __S(2696, __c337, 0) as any as S.Schema<AddRepositoryDeployKeyResponse>,
+  input: __S(2640, __c330, 0) as any as S.Schema<AddRepositoryDeployKeyRequest>,
+  output: __S(2704, __c338, 0) as any as S.Schema<AddRepositoryDeployKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10351,8 +10356,8 @@ export const addSshKey: API.OperationMethod<
   AddSshKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c350, 0) as any as S.Schema<AddSshKeyRequest>,
-  output: __S(2808, __c351, 0) as any as S.Schema<AddSshKeyResponse>,
+  input: __S(2808, __c351, 0) as any as S.Schema<AddSshKeyRequest>,
+  output: __S(2816, __c352, 0) as any as S.Schema<AddSshKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10495,7 +10500,7 @@ export const createCommitFromFiles: API.OperationMethod<
   CreateCommitFromFilesError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c108, 0) as any as S.Schema<CreateCommitFromFilesRequest>,
+  input: __S(872, __c109, 0) as any as S.Schema<CreateCommitFromFilesRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<CreateCommitFromFilesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -10513,8 +10518,8 @@ export const createDeploymentVariable: API.OperationMethod<
   CreateDeploymentVariableError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c119, 0) as any as S.Schema<CreateDeploymentVariableRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<CreateDeploymentVariableResponse>,
+  input: __S(960, __c120, 0) as any as S.Schema<CreateDeploymentVariableRequest>,
+  output: __S(968, __c121, 0) as any as S.Schema<CreateDeploymentVariableResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10531,8 +10536,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1080, __c135, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(1088, __c136, 0) as any as S.Schema<CreateEnvironmentResponse>,
+  input: __S(1088, __c136, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(1096, __c137, 0) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10549,8 +10554,8 @@ export const createOrUpdateAnnotation: API.OperationMethod<
   CreateOrUpdateAnnotationError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c148, 0) as any as S.Schema<CreateOrUpdateAnnotationRequest>,
-  output: __S(1192, __c149, 0) as any as S.Schema<CreateOrUpdateAnnotationResponse>,
+  input: __S(1192, __c149, 0) as any as S.Schema<CreateOrUpdateAnnotationRequest>,
+  output: __S(1200, __c150, 0) as any as S.Schema<CreateOrUpdateAnnotationResponse>,
   errors: [BadRequest],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10567,8 +10572,8 @@ export const createOrUpdateReport: API.OperationMethod<
   CreateOrUpdateReportError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c160, 0) as any as S.Schema<CreateOrUpdateReportRequest>,
-  output: __S(1288, __c161, 0) as any as S.Schema<CreateOrUpdateReportResponse>,
+  input: __S(1288, __c161, 0) as any as S.Schema<CreateOrUpdateReportRequest>,
+  output: __S(1296, __c162, 0) as any as S.Schema<CreateOrUpdateReportResponse>,
   errors: [BadRequest],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10585,8 +10590,8 @@ export const createPipelineForRepository: API.OperationMethod<
   CreatePipelineForRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1400, __c175, 0) as any as S.Schema<CreatePipelineForRepositoryRequest>,
-  output: __S(1416, __c177, 0) as any as S.Schema<CreatePipelineForRepositoryResponse>,
+  input: __S(1408, __c176, 0) as any as S.Schema<CreatePipelineForRepositoryRequest>,
+  output: __S(1424, __c178, 0) as any as S.Schema<CreatePipelineForRepositoryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10603,8 +10608,8 @@ export const createPipelineVariableForWorkspace: API.OperationMethod<
   CreatePipelineVariableForWorkspaceError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c190, 0) as any as S.Schema<CreatePipelineVariableForWorkspaceRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<CreatePipelineVariableForWorkspaceResponse>,
+  input: __S(1528, __c191, 0) as any as S.Schema<CreatePipelineVariableForWorkspaceRequest>,
+  output: __S(968, __c121, 0) as any as S.Schema<CreatePipelineVariableForWorkspaceResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10621,8 +10626,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1608, __c201, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(1616, __c202, 0) as any as S.Schema<CreateProjectResponse>,
+  input: __S(1616, __c202, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(1624, __c203, 0) as any as S.Schema<CreateProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10639,8 +10644,8 @@ export const createProjectDeployKey: API.OperationMethod<
   CreateProjectDeployKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1704, __c213, 0) as any as S.Schema<CreateProjectDeployKeyRequest>,
-  output: __S(1712, __c214, 0) as any as S.Schema<CreateProjectDeployKeyResponse>,
+  input: __S(1712, __c214, 0) as any as S.Schema<CreateProjectDeployKeyRequest>,
+  output: __S(1720, __c215, 0) as any as S.Schema<CreateProjectDeployKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10657,8 +10662,8 @@ export const createPullRequest: API.OperationMethod<
   CreatePullRequestError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1800, __c225, 0) as any as S.Schema<CreatePullRequestRequest>,
-  output: __S(1816, __c227, 0) as any as S.Schema<CreatePullRequestResponse>,
+  input: __S(1808, __c226, 0) as any as S.Schema<CreatePullRequestRequest>,
+  output: __S(1824, __c228, 0) as any as S.Schema<CreatePullRequestResponse>,
   errors: [BadRequest],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10675,8 +10680,8 @@ export const createPullRequestComment: API.OperationMethod<
   CreatePullRequestCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c238, 0) as any as S.Schema<CreatePullRequestCommentRequest>,
-  output: __S(1928, __c241, 0) as any as S.Schema<CreatePullRequestCommentResponse>,
+  input: __S(1912, __c239, 0) as any as S.Schema<CreatePullRequestCommentRequest>,
+  output: __S(1936, __c242, 0) as any as S.Schema<CreatePullRequestCommentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10693,8 +10698,8 @@ export const createPullRequestTask: API.OperationMethod<
   CreatePullRequestTaskError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c252, 0) as any as S.Schema<CreatePullRequestTaskRequest>,
-  output: __S(2024, __c253, 0) as any as S.Schema<CreatePullRequestTaskResponse>,
+  input: __S(2024, __c253, 0) as any as S.Schema<CreatePullRequestTaskRequest>,
+  output: __S(2032, __c254, 0) as any as S.Schema<CreatePullRequestTaskResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10711,8 +10716,8 @@ export const createRepository: API.OperationMethod<
   CreateRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2040, __c255, 0) as any as S.Schema<CreateRepositoryRequest>,
-  output: __S(2048, __c256, 0) as any as S.Schema<CreateRepositoryResponse>,
+  input: __S(2048, __c256, 0) as any as S.Schema<CreateRepositoryRequest>,
+  output: __S(2056, __c257, 0) as any as S.Schema<CreateRepositoryResponse>,
   errors: [BadRequest],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10729,8 +10734,8 @@ export const createRepositoryHook: API.OperationMethod<
   CreateRepositoryHookError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2056, __c257, 0) as any as S.Schema<CreateRepositoryHookRequest>,
-  output: __S(2072, __c259, 0) as any as S.Schema<CreateRepositoryHookResponse>,
+  input: __S(2064, __c258, 0) as any as S.Schema<CreateRepositoryHookRequest>,
+  output: __S(2080, __c260, 0) as any as S.Schema<CreateRepositoryHookResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10747,8 +10752,8 @@ export const createRepositoryPipelineKnownHost: API.OperationMethod<
   CreateRepositoryPipelineKnownHostError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c260, 0) as any as S.Schema<CreateRepositoryPipelineKnownHostRequest>,
-  output: __S(2096, __c262, 0) as any as S.Schema<CreateRepositoryPipelineKnownHostResponse>,
+  input: __S(2088, __c261, 0) as any as S.Schema<CreateRepositoryPipelineKnownHostRequest>,
+  output: __S(2104, __c263, 0) as any as S.Schema<CreateRepositoryPipelineKnownHostResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10765,8 +10770,8 @@ export const createRepositoryPipelineSchedule: API.OperationMethod<
   CreateRepositoryPipelineScheduleError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2105, __c263, 1) as any as S.Schema<CreateRepositoryPipelineScheduleRequest>,
-  output: __S(2120, __c265, 0) as any as S.Schema<CreateRepositoryPipelineScheduleResponse>,
+  input: __S(2113, __c264, 1) as any as S.Schema<CreateRepositoryPipelineScheduleRequest>,
+  output: __S(2128, __c266, 0) as any as S.Schema<CreateRepositoryPipelineScheduleResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10783,8 +10788,8 @@ export const createRepositoryPipelineVariable: API.OperationMethod<
   CreateRepositoryPipelineVariableError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c266, 0) as any as S.Schema<CreateRepositoryPipelineVariableRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<CreateRepositoryPipelineVariableResponse>,
+  input: __S(2136, __c267, 0) as any as S.Schema<CreateRepositoryPipelineVariableRequest>,
+  output: __S(968, __c121, 0) as any as S.Schema<CreateRepositoryPipelineVariableResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10801,8 +10806,8 @@ export const createRepositoryRunner: API.OperationMethod<
   CreateRepositoryRunnerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2136, __c267, 0) as any as S.Schema<CreateRepositoryRunnerRequest>,
-  output: __S(2152, __c269, 0) as any as S.Schema<CreateRepositoryRunnerResponse>,
+  input: __S(2144, __c268, 0) as any as S.Schema<CreateRepositoryRunnerRequest>,
+  output: __S(2160, __c270, 0) as any as S.Schema<CreateRepositoryRunnerResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10819,8 +10824,8 @@ export const createSnippet: API.OperationMethod<
   CreateSnippetError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c270, 0) as any as S.Schema<CreateSnippetRequest>,
-  output: __S(2168, __c271, 0) as any as S.Schema<CreateSnippetResponse>,
+  input: __S(2168, __c271, 0) as any as S.Schema<CreateSnippetRequest>,
+  output: __S(2176, __c272, 0) as any as S.Schema<CreateSnippetResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10837,8 +10842,8 @@ export const createSnippetComment: API.OperationMethod<
   CreateSnippetCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c272, 0) as any as S.Schema<CreateSnippetCommentRequest>,
-  output: __S(2192, __c274, 0) as any as S.Schema<CreateSnippetCommentResponse>,
+  input: __S(2184, __c273, 0) as any as S.Schema<CreateSnippetCommentRequest>,
+  output: __S(2200, __c275, 0) as any as S.Schema<CreateSnippetCommentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10855,8 +10860,8 @@ export const createTag: API.OperationMethod<
   CreateTagError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2200, __c275, 0) as any as S.Schema<CreateTagRequest>,
-  output: __S(2208, __c276, 0) as any as S.Schema<CreateTagResponse>,
+  input: __S(2208, __c276, 0) as any as S.Schema<CreateTagRequest>,
+  output: __S(2216, __c277, 0) as any as S.Schema<CreateTagResponse>,
   errors: [BadRequest],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10873,8 +10878,8 @@ export const createWorkspaceHook: API.OperationMethod<
   CreateWorkspaceHookError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2216, __c277, 0) as any as S.Schema<CreateWorkspaceHookRequest>,
-  output: __S(2072, __c259, 0) as any as S.Schema<CreateWorkspaceHookResponse>,
+  input: __S(2224, __c278, 0) as any as S.Schema<CreateWorkspaceHookRequest>,
+  output: __S(2080, __c260, 0) as any as S.Schema<CreateWorkspaceHookResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10891,8 +10896,8 @@ export const createWorkspaceRunner: API.OperationMethod<
   CreateWorkspaceRunnerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c278, 0) as any as S.Schema<CreateWorkspaceRunnerRequest>,
-  output: __S(2152, __c269, 0) as any as S.Schema<CreateWorkspaceRunnerResponse>,
+  input: __S(2232, __c279, 0) as any as S.Schema<CreateWorkspaceRunnerRequest>,
+  output: __S(2160, __c270, 0) as any as S.Schema<CreateWorkspaceRunnerResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10909,8 +10914,8 @@ export const createWorkspaceSnippet: API.OperationMethod<
   CreateWorkspaceSnippetError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2232, __c279, 0) as any as S.Schema<CreateWorkspaceSnippetRequest>,
-  output: __S(2168, __c271, 0) as any as S.Schema<CreateWorkspaceSnippetResponse>,
+  input: __S(2240, __c280, 0) as any as S.Schema<CreateWorkspaceSnippetRequest>,
+  output: __S(2176, __c272, 0) as any as S.Schema<CreateWorkspaceSnippetResponse>,
   errors: [Forbidden],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10927,8 +10932,8 @@ export const declinePullRequest: API.OperationMethod<
   DeclinePullRequestError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c280, 0) as any as S.Schema<DeclinePullRequestRequest>,
-  output: __S(1816, __c227, 0) as any as S.Schema<DeclinePullRequestResponse>,
+  input: __S(2248, __c281, 0) as any as S.Schema<DeclinePullRequestRequest>,
+  output: __S(1824, __c228, 0) as any as S.Schema<DeclinePullRequestResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -10945,7 +10950,7 @@ export const deleteAnnotation: API.OperationMethod<
   DeleteAnnotationError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2248, __c281, 0) as any as S.Schema<DeleteAnnotationRequest>,
+  input: __S(2256, __c282, 0) as any as S.Schema<DeleteAnnotationRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteAnnotationResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
@@ -10963,7 +10968,7 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c282, 0) as any as S.Schema<DeleteAppRequest>,
+  input: __S(2264, __c283, 0) as any as S.Schema<DeleteAppRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteAppResponse>,
   errors: [Forbidden],
   serviceErrors: BitbucketServiceErrors,
@@ -10981,7 +10986,7 @@ export const deleteBranch: API.OperationMethod<
   DeleteBranchError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2264, __c283, 0) as any as S.Schema<DeleteBranchRequest>,
+  input: __S(2272, __c284, 0) as any as S.Schema<DeleteBranchRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteBranchResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -10999,7 +11004,7 @@ export const deleteBranchRestriction: API.OperationMethod<
   DeleteBranchRestrictionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c284, 0) as any as S.Schema<DeleteBranchRestrictionRequest>,
+  input: __S(2280, __c285, 0) as any as S.Schema<DeleteBranchRestrictionRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteBranchRestrictionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11017,7 +11022,7 @@ export const deleteCommitComment: API.OperationMethod<
   DeleteCommitCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2280, __c285, 0) as any as S.Schema<DeleteCommitCommentRequest>,
+  input: __S(2288, __c286, 0) as any as S.Schema<DeleteCommitCommentRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteCommitCommentResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11035,7 +11040,7 @@ export const deleteDeploymentVariable: API.OperationMethod<
   DeleteDeploymentVariableError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c286, 0) as any as S.Schema<DeleteDeploymentVariableRequest>,
+  input: __S(2296, __c287, 0) as any as S.Schema<DeleteDeploymentVariableRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteDeploymentVariableResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11053,7 +11058,7 @@ export const deleteDownload: API.OperationMethod<
   DeleteDownloadError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2296, __c287, 0) as any as S.Schema<DeleteDownloadRequest>,
+  input: __S(2304, __c288, 0) as any as S.Schema<DeleteDownloadRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteDownloadResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11071,7 +11076,7 @@ export const deleteEnvironmentForRepository: API.OperationMethod<
   DeleteEnvironmentForRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c288, 0) as any as S.Schema<DeleteEnvironmentForRepositoryRequest>,
+  input: __S(2312, __c289, 0) as any as S.Schema<DeleteEnvironmentForRepositoryRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteEnvironmentForRepositoryResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11089,7 +11094,7 @@ export const deleteGpgKey: API.OperationMethod<
   DeleteGpgKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2328, __c291, 0) as any as S.Schema<DeleteGpgKeyRequest>,
+  input: __S(2336, __c292, 0) as any as S.Schema<DeleteGpgKeyRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteGpgKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11107,7 +11112,7 @@ export const deletePipelineVariableForWorkspace: API.OperationMethod<
   DeletePipelineVariableForWorkspaceError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c292, 0) as any as S.Schema<DeletePipelineVariableForWorkspaceRequest>,
+  input: __S(2344, __c293, 0) as any as S.Schema<DeletePipelineVariableForWorkspaceRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeletePipelineVariableForWorkspaceResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11125,7 +11130,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2344, __c293, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(2352, __c294, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11143,7 +11148,7 @@ export const deleteProjectDeployKey: API.OperationMethod<
   DeleteProjectDeployKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c294, 0) as any as S.Schema<DeleteProjectDeployKeyRequest>,
+  input: __S(2360, __c295, 0) as any as S.Schema<DeleteProjectDeployKeyRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteProjectDeployKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11161,7 +11166,7 @@ export const deleteProjectGroupPermission: API.OperationMethod<
   DeleteProjectGroupPermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2360, __c295, 0) as any as S.Schema<DeleteProjectGroupPermissionRequest>,
+  input: __S(2368, __c296, 0) as any as S.Schema<DeleteProjectGroupPermissionRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteProjectGroupPermissionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11179,7 +11184,7 @@ export const deleteProjectUserPermission: API.OperationMethod<
   DeleteProjectUserPermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c296, 0) as any as S.Schema<DeleteProjectUserPermissionRequest>,
+  input: __S(2376, __c297, 0) as any as S.Schema<DeleteProjectUserPermissionRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteProjectUserPermissionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11197,7 +11202,7 @@ export const deletePullRequestComment: API.OperationMethod<
   DeletePullRequestCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2376, __c297, 0) as any as S.Schema<DeletePullRequestCommentRequest>,
+  input: __S(2384, __c298, 0) as any as S.Schema<DeletePullRequestCommentRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeletePullRequestCommentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11215,7 +11220,7 @@ export const deletePullRequestTask: API.OperationMethod<
   DeletePullRequestTaskError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c298, 0) as any as S.Schema<DeletePullRequestTaskRequest>,
+  input: __S(2392, __c299, 0) as any as S.Schema<DeletePullRequestTaskRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeletePullRequestTaskResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11233,7 +11238,7 @@ export const deleteReport: API.OperationMethod<
   DeleteReportError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2392, __c299, 0) as any as S.Schema<DeleteReportRequest>,
+  input: __S(2400, __c300, 0) as any as S.Schema<DeleteReportRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteReportResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
@@ -11251,7 +11256,7 @@ export const deleteRepository: API.OperationMethod<
   DeleteRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c300, 0) as any as S.Schema<DeleteRepositoryRequest>,
+  input: __S(2408, __c301, 0) as any as S.Schema<DeleteRepositoryRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11269,7 +11274,7 @@ export const deleteRepositoryDeployKey: API.OperationMethod<
   DeleteRepositoryDeployKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c306, 0) as any as S.Schema<DeleteRepositoryDeployKeyRequest>,
+  input: __S(2456, __c307, 0) as any as S.Schema<DeleteRepositoryDeployKeyRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryDeployKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11287,7 +11292,7 @@ export const deleteRepositoryGroupPermission: API.OperationMethod<
   DeleteRepositoryGroupPermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2456, __c307, 0) as any as S.Schema<DeleteRepositoryGroupPermissionRequest>,
+  input: __S(2464, __c308, 0) as any as S.Schema<DeleteRepositoryGroupPermissionRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryGroupPermissionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11305,7 +11310,7 @@ export const deleteRepositoryHook: API.OperationMethod<
   DeleteRepositoryHookError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c308, 0) as any as S.Schema<DeleteRepositoryHookRequest>,
+  input: __S(2472, __c309, 0) as any as S.Schema<DeleteRepositoryHookRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryHookResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11323,7 +11328,7 @@ export const deleteRepositoryPipelineCache: API.OperationMethod<
   DeleteRepositoryPipelineCacheError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2472, __c309, 0) as any as S.Schema<DeleteRepositoryPipelineCacheRequest>,
+  input: __S(2480, __c310, 0) as any as S.Schema<DeleteRepositoryPipelineCacheRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryPipelineCacheResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11341,7 +11346,7 @@ export const deleteRepositoryPipelineCaches: API.OperationMethod<
   DeleteRepositoryPipelineCachesError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c310, 0) as any as S.Schema<DeleteRepositoryPipelineCachesRequest>,
+  input: __S(2488, __c311, 0) as any as S.Schema<DeleteRepositoryPipelineCachesRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryPipelineCachesResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11359,7 +11364,7 @@ export const deleteRepositoryPipelineKeyPair: API.OperationMethod<
   DeleteRepositoryPipelineKeyPairError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2488, __c311, 0) as any as S.Schema<DeleteRepositoryPipelineKeyPairRequest>,
+  input: __S(2496, __c312, 0) as any as S.Schema<DeleteRepositoryPipelineKeyPairRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryPipelineKeyPairResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11377,7 +11382,7 @@ export const deleteRepositoryPipelineKnownHost: API.OperationMethod<
   DeleteRepositoryPipelineKnownHostError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c312, 0) as any as S.Schema<DeleteRepositoryPipelineKnownHostRequest>,
+  input: __S(2504, __c313, 0) as any as S.Schema<DeleteRepositoryPipelineKnownHostRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryPipelineKnownHostResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11395,7 +11400,7 @@ export const deleteRepositoryPipelineSchedule: API.OperationMethod<
   DeleteRepositoryPipelineScheduleError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2504, __c313, 0) as any as S.Schema<DeleteRepositoryPipelineScheduleRequest>,
+  input: __S(2512, __c314, 0) as any as S.Schema<DeleteRepositoryPipelineScheduleRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryPipelineScheduleResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11413,7 +11418,7 @@ export const deleteRepositoryPipelineVariable: API.OperationMethod<
   DeleteRepositoryPipelineVariableError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c314, 0) as any as S.Schema<DeleteRepositoryPipelineVariableRequest>,
+  input: __S(2520, __c315, 0) as any as S.Schema<DeleteRepositoryPipelineVariableRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryPipelineVariableResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11431,7 +11436,7 @@ export const deleteRepositoryRunner: API.OperationMethod<
   DeleteRepositoryRunnerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2520, __c315, 0) as any as S.Schema<DeleteRepositoryRunnerRequest>,
+  input: __S(2528, __c316, 0) as any as S.Schema<DeleteRepositoryRunnerRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryRunnerResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11449,7 +11454,7 @@ export const deleteRepositoryUserPermission: API.OperationMethod<
   DeleteRepositoryUserPermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2552, __c319, 0) as any as S.Schema<DeleteRepositoryUserPermissionRequest>,
+  input: __S(2560, __c320, 0) as any as S.Schema<DeleteRepositoryUserPermissionRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteRepositoryUserPermissionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11467,7 +11472,7 @@ export const deleteSnippet: API.OperationMethod<
   DeleteSnippetError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c320, 0) as any as S.Schema<DeleteSnippetRequest>,
+  input: __S(2568, __c321, 0) as any as S.Schema<DeleteSnippetRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteSnippetResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11485,7 +11490,7 @@ export const deleteSnippetComment: API.OperationMethod<
   DeleteSnippetCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2568, __c321, 0) as any as S.Schema<DeleteSnippetCommentRequest>,
+  input: __S(2576, __c322, 0) as any as S.Schema<DeleteSnippetCommentRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteSnippetCommentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11503,7 +11508,7 @@ export const deleteSnippetRevision: API.OperationMethod<
   DeleteSnippetRevisionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c322, 0) as any as S.Schema<DeleteSnippetRevisionRequest>,
+  input: __S(2584, __c323, 0) as any as S.Schema<DeleteSnippetRevisionRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteSnippetRevisionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11521,7 +11526,7 @@ export const deleteSshKey: API.OperationMethod<
   DeleteSshKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2584, __c323, 0) as any as S.Schema<DeleteSshKeyRequest>,
+  input: __S(2592, __c324, 0) as any as S.Schema<DeleteSshKeyRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteSshKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11539,7 +11544,7 @@ export const deleteTag: API.OperationMethod<
   DeleteTagError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c324, 0) as any as S.Schema<DeleteTagRequest>,
+  input: __S(2600, __c325, 0) as any as S.Schema<DeleteTagRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteTagResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11557,7 +11562,7 @@ export const deleteWorkspaceHook: API.OperationMethod<
   DeleteWorkspaceHookError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2600, __c325, 0) as any as S.Schema<DeleteWorkspaceHookRequest>,
+  input: __S(2608, __c326, 0) as any as S.Schema<DeleteWorkspaceHookRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteWorkspaceHookResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11575,7 +11580,7 @@ export const deleteWorkspaceRunner: API.OperationMethod<
   DeleteWorkspaceRunnerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c326, 0) as any as S.Schema<DeleteWorkspaceRunnerRequest>,
+  input: __S(2616, __c327, 0) as any as S.Schema<DeleteWorkspaceRunnerRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<DeleteWorkspaceRunnerResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11593,8 +11598,8 @@ export const forkRepository: API.OperationMethod<
   ForkRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2616, __c327, 0) as any as S.Schema<ForkRepositoryRequest>,
-  output: __S(2048, __c256, 0) as any as S.Schema<ForkRepositoryResponse>,
+  input: __S(2624, __c328, 0) as any as S.Schema<ForkRepositoryRequest>,
+  output: __S(2056, __c257, 0) as any as S.Schema<ForkRepositoryResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11611,7 +11616,7 @@ export const getAddonClientKey: API.OperationMethod<
   GetAddonClientKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c328, 0) as any as S.Schema<GetAddonClientKeyRequest>,
+  input: __S(2632, __c329, 0) as any as S.Schema<GetAddonClientKeyRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<GetAddonClientKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11629,8 +11634,8 @@ export const getAnnotation: API.OperationMethod<
   GetAnnotationError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c338, 0) as any as S.Schema<GetAnnotationRequest>,
-  output: __S(1192, __c149, 0) as any as S.Schema<GetAnnotationResponse>,
+  input: __S(2712, __c339, 0) as any as S.Schema<GetAnnotationRequest>,
+  output: __S(1200, __c150, 0) as any as S.Schema<GetAnnotationResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11649,8 +11654,8 @@ export const getAnnotationsForReport: API.PaginatedOperationMethod<
   ReportAnnotation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2712, __c339, 0) as any as S.Schema<GetAnnotationsForReportRequest>,
-    output: __S(2713, __c339, 1) as any as S.Schema<PaginatedAnnotations>,
+    input: __S(2720, __c340, 0) as any as S.Schema<GetAnnotationsForReportRequest>,
+    output: __S(2721, __c340, 1) as any as S.Schema<PaginatedAnnotations>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -11676,7 +11681,7 @@ export const getBranch: API.OperationMethod<
   GetBranchError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c340, 0) as any as S.Schema<GetBranchRequest>,
+  input: __S(2728, __c341, 0) as any as S.Schema<GetBranchRequest>,
   output: __S(360, __c45, 0) as any as S.Schema<GetBranchResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11694,7 +11699,7 @@ export const getBranchRestriction: API.OperationMethod<
   GetBranchRestrictionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2728, __c341, 0) as any as S.Schema<GetBranchRestrictionRequest>,
+  input: __S(2736, __c342, 0) as any as S.Schema<GetBranchRestrictionRequest>,
   output: __S(504, __c63, 0) as any as S.Schema<GetBranchRestrictionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11712,8 +11717,8 @@ export const getCommit: API.OperationMethod<
   GetCommitError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c342, 0) as any as S.Schema<GetCommitRequest>,
-  output: __S(2744, __c343, 0) as any as S.Schema<GetCommitResponse>,
+  input: __S(2744, __c343, 0) as any as S.Schema<GetCommitRequest>,
+  output: __S(2752, __c344, 0) as any as S.Schema<GetCommitResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11730,7 +11735,7 @@ export const getCommitBuildStatus: API.OperationMethod<
   GetCommitBuildStatusError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c344, 0) as any as S.Schema<GetCommitBuildStatusRequest>,
+  input: __S(2760, __c345, 0) as any as S.Schema<GetCommitBuildStatusRequest>,
   output: __S(640, __c80, 0) as any as S.Schema<GetCommitBuildStatusResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11748,8 +11753,8 @@ export const getCommitComment: API.OperationMethod<
   GetCommitCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2760, __c345, 0) as any as S.Schema<GetCommitCommentRequest>,
-  output: __S(2761, __c345, 1) as any as S.Schema<GetCommitCommentResponse>,
+  input: __S(2768, __c346, 0) as any as S.Schema<GetCommitCommentRequest>,
+  output: __S(2769, __c346, 1) as any as S.Schema<GetCommitCommentResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11766,8 +11771,8 @@ export const getCurrentUser: API.OperationMethod<
   GetCurrentUserError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c346, 0) as any as S.Schema<GetCurrentUserRequest>,
-  output: __S(2320, __c290, 0) as any as S.Schema<GetCurrentUserResponse>,
+  input: __S(2776, __c347, 0) as any as S.Schema<GetCurrentUserRequest>,
+  output: __S(2328, __c291, 0) as any as S.Schema<GetCurrentUserResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11784,7 +11789,7 @@ export const getCurrentUserEmail: API.OperationMethod<
   GetCurrentUserEmailError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2776, __c347, 0) as any as S.Schema<GetCurrentUserEmailRequest>,
+  input: __S(2784, __c348, 0) as any as S.Schema<GetCurrentUserEmailRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<GetCurrentUserEmailResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
@@ -11802,8 +11807,8 @@ export const getCurrentUserWorkspacePermission: API.OperationMethod<
   GetCurrentUserWorkspacePermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c348, 0) as any as S.Schema<GetCurrentUserWorkspacePermissionRequest>,
-  output: __S(2792, __c349, 0) as any as S.Schema<GetCurrentUserWorkspacePermissionResponse>,
+  input: __S(2792, __c349, 0) as any as S.Schema<GetCurrentUserWorkspacePermissionRequest>,
+  output: __S(2800, __c350, 0) as any as S.Schema<GetCurrentUserWorkspacePermissionResponse>,
   errors: [Forbidden],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11820,8 +11825,8 @@ export const getDefaultReviewer: API.OperationMethod<
   GetDefaultReviewerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c352, 0) as any as S.Schema<GetDefaultReviewerRequest>,
-  output: __S(2320, __c290, 0) as any as S.Schema<GetDefaultReviewerResponse>,
+  input: __S(2824, __c353, 0) as any as S.Schema<GetDefaultReviewerRequest>,
+  output: __S(2328, __c291, 0) as any as S.Schema<GetDefaultReviewerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11838,8 +11843,8 @@ export const getDeploymentForRepository: API.OperationMethod<
   GetDeploymentForRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2824, __c353, 0) as any as S.Schema<GetDeploymentForRepositoryRequest>,
-  output: __S(2825, __c353, 1) as any as S.Schema<GetDeploymentForRepositoryResponse>,
+  input: __S(2832, __c354, 0) as any as S.Schema<GetDeploymentForRepositoryRequest>,
+  output: __S(2833, __c354, 1) as any as S.Schema<GetDeploymentForRepositoryResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11858,8 +11863,8 @@ export const getDeploymentsForRepository: API.PaginatedOperationMethod<
   Deployment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2849, __c356, 1) as any as S.Schema<GetDeploymentsForRepositoryRequest>,
-    output: __S(2851, __c356, 3) as any as S.Schema<PaginatedDeployments>,
+    input: __S(2857, __c357, 1) as any as S.Schema<GetDeploymentsForRepositoryRequest>,
+    output: __S(2859, __c357, 3) as any as S.Schema<PaginatedDeployments>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -11887,8 +11892,8 @@ export const getDeploymentVariables: API.PaginatedOperationMethod<
   DeploymentVariable
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2856, __c357, 0) as any as S.Schema<GetDeploymentVariablesRequest>,
-    output: __S(2864, __c358, 0) as any as S.Schema<PaginatedDeploymentVariable>,
+    input: __S(2864, __c358, 0) as any as S.Schema<GetDeploymentVariablesRequest>,
+    output: __S(2872, __c359, 0) as any as S.Schema<PaginatedDeploymentVariable>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -11914,8 +11919,8 @@ export const getDiff: API.OperationMethod<
   GetDiffError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2872, __c359, 0) as any as S.Schema<GetDiffRequest>,
-  output: __S(2880, __c360, 0) as any as S.Schema<GetDiffText>,
+  input: __S(2880, __c360, 0) as any as S.Schema<GetDiffRequest>,
+  output: __S(2888, __c361, 0) as any as S.Schema<GetDiffText>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11934,8 +11939,8 @@ export const getDiffstat: API.PaginatedOperationMethod<
   Diffstat
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2888, __c361, 0) as any as S.Schema<GetDiffstatRequest>,
-    output: __S(2891, __c361, 3) as any as S.Schema<PaginatedDiffstats>,
+    input: __S(2896, __c362, 0) as any as S.Schema<GetDiffstatRequest>,
+    output: __S(2899, __c362, 3) as any as S.Schema<PaginatedDiffstats>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -11961,7 +11966,7 @@ export const getDownload: API.OperationMethod<
   GetDownloadError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2904, __c363, 0) as any as S.Schema<GetDownloadRequest>,
+  input: __S(2912, __c364, 0) as any as S.Schema<GetDownloadRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<GetDownloadResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -11979,8 +11984,8 @@ export const getEffectiveRepositoryBranchingModel: API.OperationMethod<
   GetEffectiveRepositoryBranchingModelError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c364, 0) as any as S.Schema<GetEffectiveRepositoryBranchingModelRequest>,
-  output: __S(2929, __c366, 1) as any as S.Schema<GetEffectiveRepositoryBranchingModelResponse>,
+  input: __S(2920, __c365, 0) as any as S.Schema<GetEffectiveRepositoryBranchingModelRequest>,
+  output: __S(2937, __c367, 1) as any as S.Schema<GetEffectiveRepositoryBranchingModelResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -11997,8 +12002,8 @@ export const getEnvironmentForRepository: API.OperationMethod<
   GetEnvironmentForRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2936, __c367, 0) as any as S.Schema<GetEnvironmentForRepositoryRequest>,
-  output: __S(1088, __c136, 0) as any as S.Schema<GetEnvironmentForRepositoryResponse>,
+  input: __S(2944, __c368, 0) as any as S.Schema<GetEnvironmentForRepositoryRequest>,
+  output: __S(1096, __c137, 0) as any as S.Schema<GetEnvironmentForRepositoryResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12017,8 +12022,8 @@ export const getEnvironmentsForRepository: API.PaginatedOperationMethod<
   DeploymentEnvironment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2944, __c368, 0) as any as S.Schema<GetEnvironmentsForRepositoryRequest>,
-    output: __S(2946, __c368, 2) as any as S.Schema<PaginatedEnvironments>,
+    input: __S(2952, __c369, 0) as any as S.Schema<GetEnvironmentsForRepositoryRequest>,
+    output: __S(2954, __c369, 2) as any as S.Schema<PaginatedEnvironments>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -12103,7 +12108,7 @@ export const getGpgKey: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<GetGpgKeyRequest>,
-  output: __S(2416, __c302, 0) as any as S.Schema<GetGpgKeyResponse>,
+  output: __S(2424, __c303, 0) as any as S.Schema<GetGpgKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12121,7 +12126,7 @@ export const getMergeBase: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<GetMergeBaseRequest>,
-  output: __S(2744, __c343, 0) as any as S.Schema<GetMergeBaseResponse>,
+  output: __S(2752, __c344, 0) as any as S.Schema<GetMergeBaseResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12211,7 +12216,7 @@ export const getPatch: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<GetPatchRequest>,
-  output: __S(2880, __c360, 0) as any as S.Schema<GetPatchText>,
+  output: __S(2888, __c361, 0) as any as S.Schema<GetPatchText>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12229,7 +12234,7 @@ export const getPipelineContainerLog: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<GetPipelineContainerLogRequest>,
-  output: __S(2880, __c360, 0) as any as S.Schema<GetPipelineContainerLogText>,
+  output: __S(2888, __c361, 0) as any as S.Schema<GetPipelineContainerLogText>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12247,7 +12252,7 @@ export const getPipelineForRepository: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<GetPipelineForRepositoryRequest>,
-  output: __S(1416, __c177, 0) as any as S.Schema<GetPipelineForRepositoryResponse>,
+  output: __S(1424, __c178, 0) as any as S.Schema<GetPipelineForRepositoryResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12312,7 +12317,7 @@ export const getPipelineStepLogForRepository: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(168, __c21, 0) as any as S.Schema<GetPipelineStepLogForRepositoryRequest>,
-  output: __S(2880, __c360, 0) as any as S.Schema<GetPipelineStepLogText>,
+  output: __S(2888, __c361, 0) as any as S.Schema<GetPipelineStepLogText>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12413,7 +12418,7 @@ export const getPipelineVariableForWorkspace: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c26, 0) as any as S.Schema<GetPipelineVariableForWorkspaceRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<GetPipelineVariableForWorkspaceResponse>,
+  output: __S(968, __c121, 0) as any as S.Schema<GetPipelineVariableForWorkspaceResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12433,7 +12438,7 @@ export const getPipelineVariablesForWorkspace: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(216, __c27, 0) as any as S.Schema<GetPipelineVariablesForWorkspaceRequest>,
-    output: __S(2864, __c358, 0) as any as S.Schema<PaginatedPipelineVariables>,
+    output: __S(2872, __c359, 0) as any as S.Schema<PaginatedPipelineVariables>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -12460,7 +12465,7 @@ export const getProject: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c30, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(1616, __c202, 0) as any as S.Schema<GetProjectResponse>,
+  output: __S(1624, __c203, 0) as any as S.Schema<GetProjectResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12514,7 +12519,7 @@ export const getProjectDefaultReviewer: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c34, 0) as any as S.Schema<GetProjectDefaultReviewerRequest>,
-  output: __S(2536, __c317, 0) as any as S.Schema<GetProjectDefaultReviewerResponse>,
+  output: __S(2544, __c318, 0) as any as S.Schema<GetProjectDefaultReviewerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12532,7 +12537,7 @@ export const getProjectDeployKey: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(280, __c35, 0) as any as S.Schema<GetProjectDeployKeyRequest>,
-  output: __S(1712, __c214, 0) as any as S.Schema<GetProjectDeployKeyResponse>,
+  output: __S(1720, __c215, 0) as any as S.Schema<GetProjectDeployKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12586,7 +12591,7 @@ export const getPullRequest: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(328, __c41, 0) as any as S.Schema<GetPullRequestRequest>,
-  output: __S(1816, __c227, 0) as any as S.Schema<GetPullRequestResponse>,
+  output: __S(1824, __c228, 0) as any as S.Schema<GetPullRequestResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12604,7 +12609,7 @@ export const getPullRequestComment: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c42, 0) as any as S.Schema<GetPullRequestCommentRequest>,
-  output: __S(1928, __c241, 0) as any as S.Schema<GetPullRequestCommentResponse>,
+  output: __S(1936, __c242, 0) as any as S.Schema<GetPullRequestCommentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12745,7 +12750,7 @@ export const getPullRequestTask: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c52, 0) as any as S.Schema<GetPullRequestTaskRequest>,
-  output: __S(2024, __c253, 0) as any as S.Schema<GetPullRequestTaskResponse>,
+  output: __S(2032, __c254, 0) as any as S.Schema<GetPullRequestTaskResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12763,7 +12768,7 @@ export const getReport: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(424, __c53, 0) as any as S.Schema<GetReportRequest>,
-  output: __S(1288, __c161, 0) as any as S.Schema<GetReportResponse>,
+  output: __S(1296, __c162, 0) as any as S.Schema<GetReportResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12810,7 +12815,7 @@ export const getRepository: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(440, __c55, 0) as any as S.Schema<GetRepositoryRequest>,
-  output: __S(2048, __c256, 0) as any as S.Schema<GetRepositoryResponse>,
+  output: __S(2056, __c257, 0) as any as S.Schema<GetRepositoryResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12828,7 +12833,7 @@ export const getRepositoryBranchingModel: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c56, 0) as any as S.Schema<GetRepositoryBranchingModelRequest>,
-  output: __S(2929, __c366, 1) as any as S.Schema<GetRepositoryBranchingModelResponse>,
+  output: __S(2937, __c367, 1) as any as S.Schema<GetRepositoryBranchingModelResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12864,7 +12869,7 @@ export const getRepositoryDeployKey: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(536, __c67, 0) as any as S.Schema<GetRepositoryDeployKeyRequest>,
-  output: __S(2696, __c337, 0) as any as S.Schema<GetRepositoryDeployKeyResponse>,
+  output: __S(2704, __c338, 0) as any as S.Schema<GetRepositoryDeployKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -12900,7 +12905,7 @@ export const getRepositoryHook: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c70, 0) as any as S.Schema<GetRepositoryHookRequest>,
-  output: __S(2072, __c259, 0) as any as S.Schema<GetRepositoryHookResponse>,
+  output: __S(2080, __c260, 0) as any as S.Schema<GetRepositoryHookResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13001,7 +13006,7 @@ export const getRepositoryPipelineKnownHost: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c76, 0) as any as S.Schema<GetRepositoryPipelineKnownHostRequest>,
-  output: __S(2096, __c262, 0) as any as S.Schema<GetRepositoryPipelineKnownHostResponse>,
+  output: __S(2104, __c263, 0) as any as S.Schema<GetRepositoryPipelineKnownHostResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13048,7 +13053,7 @@ export const getRepositoryPipelineSchedule: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(648, __c81, 0) as any as S.Schema<GetRepositoryPipelineScheduleRequest>,
-  output: __S(2120, __c265, 0) as any as S.Schema<GetRepositoryPipelineScheduleResponse>,
+  output: __S(2128, __c266, 0) as any as S.Schema<GetRepositoryPipelineScheduleResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13142,7 +13147,7 @@ export const getRepositoryPipelineVariable: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(688, __c86, 0) as any as S.Schema<GetRepositoryPipelineVariableRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<GetRepositoryPipelineVariableResponse>,
+  output: __S(968, __c121, 0) as any as S.Schema<GetRepositoryPipelineVariableResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13162,7 +13167,7 @@ export const getRepositoryPipelineVariables: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(696, __c87, 0) as any as S.Schema<GetRepositoryPipelineVariablesRequest>,
-    output: __S(2864, __c358, 0) as any as S.Schema<PaginatedPipelineVariables>,
+    output: __S(2872, __c359, 0) as any as S.Schema<PaginatedPipelineVariables>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13189,7 +13194,7 @@ export const getRepositoryRunner: API.OperationMethod<
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(704, __c88, 0) as any as S.Schema<GetRepositoryRunnerRequest>,
-  output: __S(2152, __c269, 0) as any as S.Schema<GetRepositoryRunnerResponse>,
+  output: __S(2160, __c270, 0) as any as S.Schema<GetRepositoryRunnerResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13282,8 +13287,8 @@ export const getSnippet: API.OperationMethod<
   GetSnippetError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(776, __c97, 0) as any as S.Schema<GetSnippetRequest>,
-  output: __S(2168, __c271, 0) as any as S.Schema<GetSnippetResponse>,
+  input: __S(784, __c98, 0) as any as S.Schema<GetSnippetRequest>,
+  output: __S(2176, __c272, 0) as any as S.Schema<GetSnippetResponse>,
   errors: [Forbidden, NotFound, Gone],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13300,8 +13305,8 @@ export const getSnippetChange: API.OperationMethod<
   GetSnippetChangeError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c98, 0) as any as S.Schema<GetSnippetChangeRequest>,
-  output: __S(785, __c98, 1) as any as S.Schema<GetSnippetChangeResponse>,
+  input: __S(792, __c99, 0) as any as S.Schema<GetSnippetChangeRequest>,
+  output: __S(793, __c99, 1) as any as S.Schema<GetSnippetChangeResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13318,8 +13323,8 @@ export const getSnippetComment: API.OperationMethod<
   GetSnippetCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c100, 0) as any as S.Schema<GetSnippetCommentRequest>,
-  output: __S(2192, __c274, 0) as any as S.Schema<GetSnippetCommentResponse>,
+  input: __S(808, __c101, 0) as any as S.Schema<GetSnippetCommentRequest>,
+  output: __S(2200, __c275, 0) as any as S.Schema<GetSnippetCommentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13336,8 +13341,8 @@ export const getSnippetDiff: API.OperationMethod<
   GetSnippetDiffError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(808, __c101, 0) as any as S.Schema<GetSnippetDiffRequest>,
-  output: __S(2880, __c360, 0) as any as S.Schema<GetSnippetDiffText>,
+  input: __S(816, __c102, 0) as any as S.Schema<GetSnippetDiffRequest>,
+  output: __S(2888, __c361, 0) as any as S.Schema<GetSnippetDiffText>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13354,7 +13359,7 @@ export const getSnippetFile: API.OperationMethod<
   GetSnippetFileError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c102, 0) as any as S.Schema<GetSnippetFileRequest>,
+  input: __S(824, __c103, 0) as any as S.Schema<GetSnippetFileRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<GetSnippetFileResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -13372,8 +13377,8 @@ export const getSnippetPatch: API.OperationMethod<
   GetSnippetPatchError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(824, __c103, 0) as any as S.Schema<GetSnippetPatchRequest>,
-  output: __S(2880, __c360, 0) as any as S.Schema<GetSnippetPatchText>,
+  input: __S(832, __c104, 0) as any as S.Schema<GetSnippetPatchRequest>,
+  output: __S(2888, __c361, 0) as any as S.Schema<GetSnippetPatchText>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13390,8 +13395,8 @@ export const getSnippetRevision: API.OperationMethod<
   GetSnippetRevisionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c104, 0) as any as S.Schema<GetSnippetRevisionRequest>,
-  output: __S(2168, __c271, 0) as any as S.Schema<GetSnippetRevisionResponse>,
+  input: __S(840, __c105, 0) as any as S.Schema<GetSnippetRevisionRequest>,
+  output: __S(2176, __c272, 0) as any as S.Schema<GetSnippetRevisionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13408,7 +13413,7 @@ export const getSnippetRevisionFile: API.OperationMethod<
   GetSnippetRevisionFileError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(840, __c105, 0) as any as S.Schema<GetSnippetRevisionFileRequest>,
+  input: __S(848, __c106, 0) as any as S.Schema<GetSnippetRevisionFileRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<GetSnippetRevisionFileResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -13426,7 +13431,7 @@ export const getSnippetWatch: API.OperationMethod<
   GetSnippetWatchError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c106, 0) as any as S.Schema<GetSnippetWatchRequest>,
+  input: __S(856, __c107, 0) as any as S.Schema<GetSnippetWatchRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<GetSnippetWatchResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -13444,8 +13449,8 @@ export const getSshKey: API.OperationMethod<
   GetSshKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(856, __c107, 0) as any as S.Schema<GetSshKeyRequest>,
-  output: __S(2808, __c351, 0) as any as S.Schema<GetSshKeyResponse>,
+  input: __S(864, __c108, 0) as any as S.Schema<GetSshKeyRequest>,
+  output: __S(2816, __c352, 0) as any as S.Schema<GetSshKeyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13462,8 +13467,8 @@ export const getTag: API.OperationMethod<
   GetTagError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(872, __c109, 0) as any as S.Schema<GetTagRequest>,
-  output: __S(2208, __c276, 0) as any as S.Schema<GetTagResponse>,
+  input: __S(880, __c110, 0) as any as S.Schema<GetTagRequest>,
+  output: __S(2216, __c277, 0) as any as S.Schema<GetTagResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13480,8 +13485,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c110, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(2320, __c290, 0) as any as S.Schema<GetUserResponse>,
+  input: __S(888, __c111, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(2328, __c291, 0) as any as S.Schema<GetUserResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13498,8 +13503,8 @@ export const getWorkspace: API.OperationMethod<
   GetWorkspaceError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(888, __c111, 0) as any as S.Schema<GetWorkspaceRequest>,
-  output: __S(889, __c111, 1) as any as S.Schema<GetWorkspaceResponse>,
+  input: __S(896, __c112, 0) as any as S.Schema<GetWorkspaceRequest>,
+  output: __S(897, __c112, 1) as any as S.Schema<GetWorkspaceResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13516,7 +13521,7 @@ export const getWorkspaceGpgPublicKeys: API.OperationMethod<
   GetWorkspaceGpgPublicKeysError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c112, 0) as any as S.Schema<GetWorkspaceGpgPublicKeysRequest>,
+  input: __S(904, __c113, 0) as any as S.Schema<GetWorkspaceGpgPublicKeysRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<GetWorkspaceGpgPublicKeysResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -13534,8 +13539,8 @@ export const getWorkspaceHook: API.OperationMethod<
   GetWorkspaceHookError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(904, __c113, 0) as any as S.Schema<GetWorkspaceHookRequest>,
-  output: __S(2072, __c259, 0) as any as S.Schema<GetWorkspaceHookResponse>,
+  input: __S(912, __c114, 0) as any as S.Schema<GetWorkspaceHookRequest>,
+  output: __S(2080, __c260, 0) as any as S.Schema<GetWorkspaceHookResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13552,8 +13557,8 @@ export const getWorkspaceMember: API.OperationMethod<
   GetWorkspaceMemberError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c114, 0) as any as S.Schema<GetWorkspaceMemberRequest>,
-  output: __S(2792, __c349, 0) as any as S.Schema<GetWorkspaceMemberResponse>,
+  input: __S(920, __c115, 0) as any as S.Schema<GetWorkspaceMemberRequest>,
+  output: __S(2800, __c350, 0) as any as S.Schema<GetWorkspaceMemberResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13570,8 +13575,8 @@ export const getWorkspaceRunner: API.OperationMethod<
   GetWorkspaceRunnerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(920, __c115, 0) as any as S.Schema<GetWorkspaceRunnerRequest>,
-  output: __S(2152, __c269, 0) as any as S.Schema<GetWorkspaceRunnerResponse>,
+  input: __S(928, __c116, 0) as any as S.Schema<GetWorkspaceRunnerRequest>,
+  output: __S(2160, __c270, 0) as any as S.Schema<GetWorkspaceRunnerResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -13590,7 +13595,7 @@ export const getWorkspaceRunners: API.PaginatedOperationMethod<
   PipelineRunner
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(928, __c116, 0) as any as S.Schema<GetWorkspaceRunnersRequest>,
+    input: __S(936, __c117, 0) as any as S.Schema<GetWorkspaceRunnersRequest>,
     output: __S(722, __c90, 2) as any as S.Schema<PaginatedPipelineRunners>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
@@ -13619,8 +13624,8 @@ export const listBranches: API.PaginatedOperationMethod<
   Branch
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(936, __c117, 0) as any as S.Schema<ListBranchesRequest>,
-    output: __S(938, __c117, 2) as any as S.Schema<PaginatedBranches>,
+    input: __S(944, __c118, 0) as any as S.Schema<ListBranchesRequest>,
+    output: __S(946, __c118, 2) as any as S.Schema<PaginatedBranches>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13648,8 +13653,8 @@ export const listBranchRestrictions: API.PaginatedOperationMethod<
   Branchrestriction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(945, __c118, 1) as any as S.Schema<ListBranchRestrictionsRequest>,
-    output: __S(947, __c118, 3) as any as S.Schema<PaginatedBranchrestrictions>,
+    input: __S(953, __c119, 1) as any as S.Schema<ListBranchRestrictionsRequest>,
+    output: __S(955, __c119, 3) as any as S.Schema<PaginatedBranchrestrictions>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13677,8 +13682,8 @@ export const listCommitComments: API.PaginatedOperationMethod<
   CommitComment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(969, __c121, 1) as any as S.Schema<ListCommitCommentsRequest>,
-    output: __S(971, __c121, 3) as any as S.Schema<PaginatedCommitComments>,
+    input: __S(977, __c122, 1) as any as S.Schema<ListCommitCommentsRequest>,
+    output: __S(979, __c122, 3) as any as S.Schema<PaginatedCommitComments>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13706,8 +13711,8 @@ export const listCommits: API.PaginatedOperationMethod<
   BaseCommit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(976, __c122, 0) as any as S.Schema<ListCommitsRequest>,
-    output: __S(984, __c123, 0) as any as S.Schema<PaginatedChangeset>,
+    input: __S(984, __c123, 0) as any as S.Schema<ListCommitsRequest>,
+    output: __S(992, __c124, 0) as any as S.Schema<PaginatedChangeset>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13735,8 +13740,8 @@ export const listCommitsForRevision: API.PaginatedOperationMethod<
   BaseCommit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(992, __c124, 0) as any as S.Schema<ListCommitsForRevisionRequest>,
-    output: __S(984, __c123, 0) as any as S.Schema<PaginatedChangeset>,
+    input: __S(1000, __c125, 0) as any as S.Schema<ListCommitsForRevisionRequest>,
+    output: __S(992, __c124, 0) as any as S.Schema<PaginatedChangeset>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13764,8 +13769,8 @@ export const listCommitsForRevisionWithIncludeExclude: API.PaginatedOperationMet
   BaseCommit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1000, __c125, 0) as any as S.Schema<ListCommitsForRevisionWithIncludeExcludeRequest>,
-    output: __S(984, __c123, 0) as any as S.Schema<PaginatedChangeset>,
+    input: __S(1008, __c126, 0) as any as S.Schema<ListCommitsForRevisionWithIncludeExcludeRequest>,
+    output: __S(992, __c124, 0) as any as S.Schema<PaginatedChangeset>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13793,8 +13798,8 @@ export const listCommitStatuses: API.PaginatedOperationMethod<
   Commitstatus
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1008, __c126, 0) as any as S.Schema<ListCommitStatusesRequest>,
-    output: __S(1018, __c127, 2) as any as S.Schema<PaginatedCommitstatuses>,
+    input: __S(1016, __c127, 0) as any as S.Schema<ListCommitStatusesRequest>,
+    output: __S(1026, __c128, 2) as any as S.Schema<PaginatedCommitstatuses>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13822,8 +13827,8 @@ export const listCommitsWithIncludeExclude: API.PaginatedOperationMethod<
   BaseCommit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1024, __c128, 0) as any as S.Schema<ListCommitsWithIncludeExcludeRequest>,
-    output: __S(984, __c123, 0) as any as S.Schema<PaginatedChangeset>,
+    input: __S(1032, __c129, 0) as any as S.Schema<ListCommitsWithIncludeExcludeRequest>,
+    output: __S(992, __c124, 0) as any as S.Schema<PaginatedChangeset>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13849,7 +13854,7 @@ export const listCurrentUserEmails: API.OperationMethod<
   ListCurrentUserEmailsError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1032, __c129, 0) as any as S.Schema<ListCurrentUserEmailsRequest>,
+  input: __S(1040, __c130, 0) as any as S.Schema<ListCurrentUserEmailsRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<ListCurrentUserEmailsResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
@@ -13869,8 +13874,8 @@ export const listCurrentUserRepositoryPermissions: API.PaginatedOperationMethod<
   RepositoryPermission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1040, __c130, 0) as any as S.Schema<ListCurrentUserRepositoryPermissionsRequest>,
-    output: __S(1050, __c131, 2) as any as S.Schema<PaginatedRepositoryPermissions>,
+    input: __S(1048, __c131, 0) as any as S.Schema<ListCurrentUserRepositoryPermissionsRequest>,
+    output: __S(1058, __c132, 2) as any as S.Schema<PaginatedRepositoryPermissions>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13898,8 +13903,8 @@ export const listCurrentUserWorkspaces: API.PaginatedOperationMethod<
   WorkspaceAccess
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1059, __c132, 3) as any as S.Schema<ListCurrentUserWorkspacesRequest>,
-    output: __S(1061, __c132, 5) as any as S.Schema<PaginatedWorkspaceAccess>,
+    input: __S(1067, __c133, 3) as any as S.Schema<ListCurrentUserWorkspacesRequest>,
+    output: __S(1069, __c133, 5) as any as S.Schema<PaginatedWorkspaceAccess>,
     errors: [BadRequest],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13927,8 +13932,8 @@ export const listDefaultReviewers: API.PaginatedOperationMethod<
   Account
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1064, __c133, 0) as any as S.Schema<ListDefaultReviewersRequest>,
-    output: __S(1072, __c134, 0) as any as S.Schema<PaginatedAccounts>,
+    input: __S(1072, __c134, 0) as any as S.Schema<ListDefaultReviewersRequest>,
+    output: __S(1080, __c135, 0) as any as S.Schema<PaginatedAccounts>,
     errors: [Forbidden],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -13954,7 +13959,7 @@ export const listDownloads: API.OperationMethod<
   ListDownloadsError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1096, __c137, 0) as any as S.Schema<ListDownloadsRequest>,
+  input: __S(1104, __c138, 0) as any as S.Schema<ListDownloadsRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<ListDownloadsResponse>,
   errors: [Forbidden],
   serviceErrors: BitbucketServiceErrors,
@@ -13974,8 +13979,8 @@ export const listEffectiveDefaultReviewers: API.PaginatedOperationMethod<
   DefaultReviewerAndType
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1104, __c138, 0) as any as S.Schema<ListEffectiveDefaultReviewersRequest>,
-    output: __S(1114, __c139, 2) as any as S.Schema<PaginatedDefaultReviewerAndType>,
+    input: __S(1112, __c139, 0) as any as S.Schema<ListEffectiveDefaultReviewersRequest>,
+    output: __S(1122, __c140, 2) as any as S.Schema<PaginatedDefaultReviewerAndType>,
     errors: [Forbidden],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14003,8 +14008,8 @@ export const listFileHistory: API.PaginatedOperationMethod<
   CommitFile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1120, __c140, 0) as any as S.Schema<ListFileHistoryRequest>,
-    output: __S(1122, __c140, 2) as any as S.Schema<PaginatedFiles>,
+    input: __S(1128, __c141, 0) as any as S.Schema<ListFileHistoryRequest>,
+    output: __S(1130, __c141, 2) as any as S.Schema<PaginatedFiles>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14032,8 +14037,8 @@ export const listGpgKeys: API.PaginatedOperationMethod<
   GPGAccountKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1128, __c141, 0) as any as S.Schema<ListGpgKeysRequest>,
-    output: __S(1129, __c141, 1) as any as S.Schema<PaginatedGpgUserKeys>,
+    input: __S(1136, __c142, 0) as any as S.Schema<ListGpgKeysRequest>,
+    output: __S(1137, __c142, 1) as any as S.Schema<PaginatedGpgUserKeys>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14059,8 +14064,8 @@ export const listHookEvents: API.OperationMethod<
   ListHookEventsError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c142, 0) as any as S.Schema<ListHookEventsRequest>,
-  output: __S(1139, __c142, 3) as any as S.Schema<SubjectTypes>,
+  input: __S(1144, __c143, 0) as any as S.Schema<ListHookEventsRequest>,
+  output: __S(1147, __c143, 3) as any as S.Schema<SubjectTypes>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -14079,8 +14084,8 @@ export const listHookEventsForResource: API.PaginatedOperationMethod<
   HookEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1144, __c143, 0) as any as S.Schema<ListHookEventsForResourceRequest>,
-    output: __S(1147, __c143, 3) as any as S.Schema<PaginatedHookEvents>,
+    input: __S(1152, __c144, 0) as any as S.Schema<ListHookEventsForResourceRequest>,
+    output: __S(1155, __c144, 3) as any as S.Schema<PaginatedHookEvents>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14106,8 +14111,8 @@ export const listMergeQueuePullRequests: API.OperationMethod<
   ListMergeQueuePullRequestsError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c144, 0) as any as S.Schema<ListMergeQueuePullRequestsRequest>,
-  output: __S(1154, __c144, 2) as any as S.Schema<PaginatedMergeQueuePullrequests>,
+  input: __S(1160, __c145, 0) as any as S.Schema<ListMergeQueuePullRequestsRequest>,
+  output: __S(1162, __c145, 2) as any as S.Schema<PaginatedMergeQueuePullrequests>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -14124,8 +14129,8 @@ export const listMergeQueues: API.OperationMethod<
   ListMergeQueuesError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1161, __c145, 1) as any as S.Schema<ListMergeQueuesRequest>,
-  output: __S(1163, __c145, 3) as any as S.Schema<PaginatedMergeQueues>,
+  input: __S(1169, __c146, 1) as any as S.Schema<ListMergeQueuesRequest>,
+  output: __S(1171, __c146, 3) as any as S.Schema<PaginatedMergeQueues>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -14144,8 +14149,8 @@ export const listProjectDefaultReviewers: API.PaginatedOperationMethod<
   DefaultReviewerAndType
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1168, __c146, 0) as any as S.Schema<ListProjectDefaultReviewersRequest>,
-    output: __S(1114, __c139, 2) as any as S.Schema<PaginatedDefaultReviewerAndType>,
+    input: __S(1176, __c147, 0) as any as S.Schema<ListProjectDefaultReviewersRequest>,
+    output: __S(1122, __c140, 2) as any as S.Schema<PaginatedDefaultReviewerAndType>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14173,8 +14178,8 @@ export const listProjectDeployKeys: API.PaginatedOperationMethod<
   ProjectDeployKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1177, __c147, 1) as any as S.Schema<ListProjectDeployKeysRequest>,
-    output: __S(1179, __c147, 3) as any as S.Schema<PaginatedProjectDeployKeys>,
+    input: __S(1185, __c148, 1) as any as S.Schema<ListProjectDeployKeysRequest>,
+    output: __S(1187, __c148, 3) as any as S.Schema<PaginatedProjectDeployKeys>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14202,8 +14207,8 @@ export const listProjectGroupPermissions: API.PaginatedOperationMethod<
   ProjectGroupPermission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1200, __c150, 0) as any as S.Schema<ListProjectGroupPermissionsRequest>,
-    output: __S(1202, __c150, 2) as any as S.Schema<PaginatedProjectGroupPermissions>,
+    input: __S(1208, __c151, 0) as any as S.Schema<ListProjectGroupPermissionsRequest>,
+    output: __S(1210, __c151, 2) as any as S.Schema<PaginatedProjectGroupPermissions>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14231,8 +14236,8 @@ export const listProjects: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1208, __c151, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(1210, __c151, 2) as any as S.Schema<PaginatedProjects>,
+    input: __S(1216, __c152, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(1218, __c152, 2) as any as S.Schema<PaginatedProjects>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14260,8 +14265,8 @@ export const listProjectUserPermissions: API.PaginatedOperationMethod<
   ProjectUserPermission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1216, __c152, 0) as any as S.Schema<ListProjectUserPermissionsRequest>,
-    output: __S(1218, __c152, 2) as any as S.Schema<PaginatedProjectUserPermissions>,
+    input: __S(1224, __c153, 0) as any as S.Schema<ListProjectUserPermissionsRequest>,
+    output: __S(1226, __c153, 2) as any as S.Schema<PaginatedProjectUserPermissions>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14287,7 +14292,7 @@ export const listPullRequestActivity: API.OperationMethod<
   ListPullRequestActivityError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1224, __c153, 0) as any as S.Schema<ListPullRequestActivityRequest>,
+  input: __S(1232, __c154, 0) as any as S.Schema<ListPullRequestActivityRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<ListPullRequestActivityResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -14307,8 +14312,8 @@ export const listPullRequestComments: API.PaginatedOperationMethod<
   PullrequestComment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1233, __c154, 1) as any as S.Schema<ListPullRequestCommentsRequest>,
-    output: __S(1235, __c154, 3) as any as S.Schema<PaginatedPullrequestComments>,
+    input: __S(1241, __c155, 1) as any as S.Schema<ListPullRequestCommentsRequest>,
+    output: __S(1243, __c155, 3) as any as S.Schema<PaginatedPullrequestComments>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14336,8 +14341,8 @@ export const listPullRequestCommits: API.PaginatedOperationMethod<
   BaseCommit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1240, __c155, 0) as any as S.Schema<ListPullRequestCommitsRequest>,
-    output: __S(984, __c123, 0) as any as S.Schema<PaginatedChangeset>,
+    input: __S(1248, __c156, 0) as any as S.Schema<ListPullRequestCommitsRequest>,
+    output: __S(992, __c124, 0) as any as S.Schema<PaginatedChangeset>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14367,8 +14372,8 @@ export const listPullRequestMergeabilityChecks: API.OperationMethod<
   ListPullRequestMergeabilityChecksError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c156, 0) as any as S.Schema<ListPullRequestMergeabilityChecksRequest>,
-  output: __S(1250, __c156, 2) as any as S.Schema<PullrequestMergeabilityChecks>,
+  input: __S(1256, __c157, 0) as any as S.Schema<ListPullRequestMergeabilityChecksRequest>,
+  output: __S(1258, __c157, 2) as any as S.Schema<PullrequestMergeabilityChecks>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -14387,7 +14392,7 @@ export const listPullRequests: API.PaginatedOperationMethod<
   Pullrequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1256, __c157, 0) as any as S.Schema<ListPullRequestsRequest>,
+    input: __S(1264, __c158, 0) as any as S.Schema<ListPullRequestsRequest>,
     output: __S(409, __c51, 1) as any as S.Schema<PaginatedPullrequests>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
@@ -14416,8 +14421,8 @@ export const listPullRequestStatuses: API.PaginatedOperationMethod<
   Commitstatus
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1264, __c158, 0) as any as S.Schema<ListPullRequestStatusesRequest>,
-    output: __S(1018, __c127, 2) as any as S.Schema<PaginatedCommitstatuses>,
+    input: __S(1272, __c159, 0) as any as S.Schema<ListPullRequestStatusesRequest>,
+    output: __S(1026, __c128, 2) as any as S.Schema<PaginatedCommitstatuses>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14445,8 +14450,8 @@ export const listPullRequestTasks: API.PaginatedOperationMethod<
   PullrequestCommentTask
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1272, __c159, 0) as any as S.Schema<ListPullRequestTasksRequest>,
-    output: __S(1274, __c159, 2) as any as S.Schema<PaginatedTasks>,
+    input: __S(1280, __c160, 0) as any as S.Schema<ListPullRequestTasksRequest>,
+    output: __S(1282, __c160, 2) as any as S.Schema<PaginatedTasks>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14474,8 +14479,8 @@ export const listRefs: API.PaginatedOperationMethod<
   Ref
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1304, __c163, 0) as any as S.Schema<ListRefsRequest>,
-    output: __S(1307, __c163, 3) as any as S.Schema<PaginatedRefs>,
+    input: __S(1312, __c164, 0) as any as S.Schema<ListRefsRequest>,
+    output: __S(1315, __c164, 3) as any as S.Schema<PaginatedRefs>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14503,8 +14508,8 @@ export const listRepositories: API.PaginatedOperationMethod<
   Repository
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1312, __c164, 0) as any as S.Schema<ListRepositoriesRequest>,
-    output: __S(1321, __c165, 1) as any as S.Schema<PaginatedRepositories>,
+    input: __S(1320, __c165, 0) as any as S.Schema<ListRepositoriesRequest>,
+    output: __S(1329, __c166, 1) as any as S.Schema<PaginatedRepositories>,
     errors: [NotFound, Gone],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14532,8 +14537,8 @@ export const listRepositoryDeployKeys: API.PaginatedOperationMethod<
   DeployKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1329, __c166, 1) as any as S.Schema<ListRepositoryDeployKeysRequest>,
-    output: __S(1331, __c166, 3) as any as S.Schema<PaginatedDeployKeys>,
+    input: __S(1337, __c167, 1) as any as S.Schema<ListRepositoryDeployKeysRequest>,
+    output: __S(1339, __c167, 3) as any as S.Schema<PaginatedDeployKeys>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14561,8 +14566,8 @@ export const listRepositoryForks: API.PaginatedOperationMethod<
   Repository
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1336, __c167, 0) as any as S.Schema<ListRepositoryForksRequest>,
-    output: __S(1321, __c165, 1) as any as S.Schema<PaginatedRepositories>,
+    input: __S(1344, __c168, 0) as any as S.Schema<ListRepositoryForksRequest>,
+    output: __S(1329, __c166, 1) as any as S.Schema<PaginatedRepositories>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14590,8 +14595,8 @@ export const listRepositoryGroupPermissions: API.PaginatedOperationMethod<
   RepositoryGroupPermission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1344, __c168, 0) as any as S.Schema<ListRepositoryGroupPermissionsRequest>,
-    output: __S(1346, __c168, 2) as any as S.Schema<PaginatedRepositoryGroupPermissions>,
+    input: __S(1352, __c169, 0) as any as S.Schema<ListRepositoryGroupPermissionsRequest>,
+    output: __S(1354, __c169, 2) as any as S.Schema<PaginatedRepositoryGroupPermissions>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14619,8 +14624,8 @@ export const listRepositoryHooks: API.PaginatedOperationMethod<
   WebhookSubscription
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1352, __c169, 0) as any as S.Schema<ListRepositoryHooksRequest>,
-    output: __S(1362, __c170, 2) as any as S.Schema<PaginatedWebhookSubscriptions>,
+    input: __S(1360, __c170, 0) as any as S.Schema<ListRepositoryHooksRequest>,
+    output: __S(1370, __c171, 2) as any as S.Schema<PaginatedWebhookSubscriptions>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14648,8 +14653,8 @@ export const listRepositoryPermissionsForWorkspace: API.PaginatedOperationMethod
   RepositoryPermission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1368, __c171, 0) as any as S.Schema<ListRepositoryPermissionsForWorkspaceRequest>,
-    output: __S(1050, __c131, 2) as any as S.Schema<PaginatedRepositoryPermissions>,
+    input: __S(1376, __c172, 0) as any as S.Schema<ListRepositoryPermissionsForWorkspaceRequest>,
+    output: __S(1058, __c132, 2) as any as S.Schema<PaginatedRepositoryPermissions>,
     errors: [Forbidden],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14675,7 +14680,7 @@ export const listRepositoryPullRequestActivity: API.OperationMethod<
   ListRepositoryPullRequestActivityError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c172, 0) as any as S.Schema<ListRepositoryPullRequestActivityRequest>,
+  input: __S(1384, __c173, 0) as any as S.Schema<ListRepositoryPullRequestActivityRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<ListRepositoryPullRequestActivityResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -14695,8 +14700,8 @@ export const listRepositoryUserPermissions: API.PaginatedOperationMethod<
   RepositoryUserPermission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1384, __c173, 0) as any as S.Schema<ListRepositoryUserPermissionsRequest>,
-    output: __S(1386, __c173, 2) as any as S.Schema<PaginatedRepositoryUserPermissions>,
+    input: __S(1392, __c174, 0) as any as S.Schema<ListRepositoryUserPermissionsRequest>,
+    output: __S(1394, __c174, 2) as any as S.Schema<PaginatedRepositoryUserPermissions>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14724,8 +14729,8 @@ export const listRepositoryWatchers: API.PaginatedOperationMethod<
   Account
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1392, __c174, 0) as any as S.Schema<ListRepositoryWatchersRequest>,
-    output: __S(1072, __c134, 0) as any as S.Schema<PaginatedAccounts>,
+    input: __S(1400, __c175, 0) as any as S.Schema<ListRepositoryWatchersRequest>,
+    output: __S(1080, __c135, 0) as any as S.Schema<PaginatedAccounts>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14753,8 +14758,8 @@ export const listSnippetChanges: API.PaginatedOperationMethod<
   SnippetCommit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1434, __c179, 2) as any as S.Schema<ListSnippetChangesRequest>,
-    output: __S(1436, __c179, 4) as any as S.Schema<PaginatedSnippetCommit>,
+    input: __S(1442, __c180, 2) as any as S.Schema<ListSnippetChangesRequest>,
+    output: __S(1444, __c180, 4) as any as S.Schema<PaginatedSnippetCommit>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14782,8 +14787,8 @@ export const listSnippetComments: API.PaginatedOperationMethod<
   SnippetComment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1441, __c180, 1) as any as S.Schema<ListSnippetCommentsRequest>,
-    output: __S(1443, __c180, 3) as any as S.Schema<PaginatedSnippetComments>,
+    input: __S(1449, __c181, 1) as any as S.Schema<ListSnippetCommentsRequest>,
+    output: __S(1451, __c181, 3) as any as S.Schema<PaginatedSnippetComments>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14811,8 +14816,8 @@ export const listSshKeys: API.PaginatedOperationMethod<
   SshAccountKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1449, __c181, 1) as any as S.Schema<ListSshKeysRequest>,
-    output: __S(1451, __c181, 3) as any as S.Schema<PaginatedSshUserKeys>,
+    input: __S(1457, __c182, 1) as any as S.Schema<ListSshKeysRequest>,
+    output: __S(1459, __c182, 3) as any as S.Schema<PaginatedSshUserKeys>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14840,8 +14845,8 @@ export const listTags: API.PaginatedOperationMethod<
   Tag
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1456, __c182, 0) as any as S.Schema<ListTagsRequest>,
-    output: __S(1459, __c182, 3) as any as S.Schema<PaginatedTags>,
+    input: __S(1464, __c183, 0) as any as S.Schema<ListTagsRequest>,
+    output: __S(1467, __c183, 3) as any as S.Schema<PaginatedTags>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14869,8 +14874,8 @@ export const listWorkspaceHooks: API.PaginatedOperationMethod<
   WebhookSubscription
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1464, __c183, 0) as any as S.Schema<ListWorkspaceHooksRequest>,
-    output: __S(1362, __c170, 2) as any as S.Schema<PaginatedWebhookSubscriptions>,
+    input: __S(1472, __c184, 0) as any as S.Schema<ListWorkspaceHooksRequest>,
+    output: __S(1370, __c171, 2) as any as S.Schema<PaginatedWebhookSubscriptions>,
     errors: [Forbidden, NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14898,8 +14903,8 @@ export const listWorkspaceMembers: API.PaginatedOperationMethod<
   WorkspaceMembership
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1472, __c184, 0) as any as S.Schema<ListWorkspaceMembersRequest>,
-    output: __S(1482, __c185, 2) as any as S.Schema<PaginatedWorkspaceMemberships>,
+    input: __S(1480, __c185, 0) as any as S.Schema<ListWorkspaceMembersRequest>,
+    output: __S(1490, __c186, 2) as any as S.Schema<PaginatedWorkspaceMemberships>,
     errors: [BadRequest],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14927,8 +14932,8 @@ export const listWorkspacePermissions: API.PaginatedOperationMethod<
   WorkspaceMembership
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1488, __c186, 0) as any as S.Schema<ListWorkspacePermissionsRequest>,
-    output: __S(1482, __c185, 2) as any as S.Schema<PaginatedWorkspaceMemberships>,
+    input: __S(1496, __c187, 0) as any as S.Schema<ListWorkspacePermissionsRequest>,
+    output: __S(1490, __c186, 2) as any as S.Schema<PaginatedWorkspaceMemberships>,
     errors: [],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -14956,7 +14961,7 @@ export const listWorkspacePullRequestsForUser: API.PaginatedOperationMethod<
   Pullrequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1496, __c187, 0) as any as S.Schema<ListWorkspacePullRequestsForUserRequest>,
+    input: __S(1504, __c188, 0) as any as S.Schema<ListWorkspacePullRequestsForUserRequest>,
     output: __S(409, __c51, 1) as any as S.Schema<PaginatedPullrequests>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
@@ -14985,8 +14990,8 @@ export const listWorkspaceRepositoryPermissions: API.PaginatedOperationMethod<
   RepositoryPermission
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1504, __c188, 0) as any as S.Schema<ListWorkspaceRepositoryPermissionsRequest>,
-    output: __S(1050, __c131, 2) as any as S.Schema<PaginatedRepositoryPermissions>,
+    input: __S(1512, __c189, 0) as any as S.Schema<ListWorkspaceRepositoryPermissionsRequest>,
+    output: __S(1058, __c132, 2) as any as S.Schema<PaginatedRepositoryPermissions>,
     errors: [Forbidden],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -15014,8 +15019,8 @@ export const listWorkspaceSnippets: API.PaginatedOperationMethod<
   Snippet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1512, __c189, 0) as any as S.Schema<ListWorkspaceSnippetsRequest>,
-    output: __S(1514, __c189, 2) as any as S.Schema<PaginatedSnippets>,
+    input: __S(1520, __c190, 0) as any as S.Schema<ListWorkspaceSnippetsRequest>,
+    output: __S(1522, __c190, 2) as any as S.Schema<PaginatedSnippets>,
     errors: [NotFound],
     serviceErrors: BitbucketServiceErrors,
     protocol: BitbucketProtocol,
@@ -15041,8 +15046,8 @@ export const mergePullRequest: API.OperationMethod<
   MergePullRequestError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1528, __c191, 0) as any as S.Schema<MergePullRequestRequest>,
-  output: __S(1816, __c227, 0) as any as S.Schema<MergePullRequestResponse>,
+  input: __S(1536, __c192, 0) as any as S.Schema<MergePullRequestRequest>,
+  output: __S(1824, __c228, 0) as any as S.Schema<MergePullRequestResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15059,7 +15064,7 @@ export const removeDefaultReviewer: API.OperationMethod<
   RemoveDefaultReviewerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c192, 0) as any as S.Schema<RemoveDefaultReviewerRequest>,
+  input: __S(1544, __c193, 0) as any as S.Schema<RemoveDefaultReviewerRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<RemoveDefaultReviewerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15081,7 +15086,7 @@ export const removeProjectDefaultReviewer: API.OperationMethod<
   RemoveProjectDefaultReviewerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1544, __c193, 0) as any as S.Schema<RemoveProjectDefaultReviewerRequest>,
+  input: __S(1552, __c194, 0) as any as S.Schema<RemoveProjectDefaultReviewerRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<RemoveProjectDefaultReviewerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15099,7 +15104,7 @@ export const removePullRequestChangeRequest: API.OperationMethod<
   RemovePullRequestChangeRequestError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c194, 0) as any as S.Schema<RemovePullRequestChangeRequestRequest>,
+  input: __S(1560, __c195, 0) as any as S.Schema<RemovePullRequestChangeRequestRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<RemovePullRequestChangeRequestResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15121,7 +15126,7 @@ export const removePullRequestFromMergeQueue: API.OperationMethod<
   RemovePullRequestFromMergeQueueError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1560, __c195, 0) as any as S.Schema<RemovePullRequestFromMergeQueueRequest>,
+  input: __S(1568, __c196, 0) as any as S.Schema<RemovePullRequestFromMergeQueueRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<RemovePullRequestFromMergeQueueResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15139,7 +15144,7 @@ export const reopenPullRequestCommentThread: API.OperationMethod<
   ReopenPullRequestCommentThreadError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c196, 0) as any as S.Schema<ReopenPullRequestCommentThreadRequest>,
+  input: __S(1576, __c197, 0) as any as S.Schema<ReopenPullRequestCommentThreadRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<ReopenPullRequestCommentThreadResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15157,7 +15162,7 @@ export const requestPullRequestChanges: API.OperationMethod<
   RequestPullRequestChangesError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1576, __c197, 0) as any as S.Schema<RequestPullRequestChangesRequest>,
+  input: __S(1584, __c198, 0) as any as S.Schema<RequestPullRequestChangesRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<RequestPullRequestChangesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15179,8 +15184,8 @@ export const resolvePullRequestCommentThread: API.OperationMethod<
   ResolvePullRequestCommentThreadError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c198, 0) as any as S.Schema<ResolvePullRequestCommentThreadRequest>,
-  output: __S(1920, __c240, 0) as any as S.Schema<CommentResolution>,
+  input: __S(1592, __c199, 0) as any as S.Schema<ResolvePullRequestCommentThreadRequest>,
+  output: __S(1928, __c241, 0) as any as S.Schema<CommentResolution>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15197,7 +15202,7 @@ export const searchWorkspaceCode: API.OperationMethod<
   SearchWorkspaceCodeError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1592, __c199, 0) as any as S.Schema<SearchWorkspaceCodeRequest>,
+  input: __S(1600, __c200, 0) as any as S.Schema<SearchWorkspaceCodeRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<SearchWorkspaceCodeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15215,7 +15220,7 @@ export const setRepositoryOverrideSettings: API.OperationMethod<
   SetRepositoryOverrideSettingsError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c200, 0) as any as S.Schema<SetRepositoryOverrideSettingsRequest>,
+  input: __S(1608, __c201, 0) as any as S.Schema<SetRepositoryOverrideSettingsRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<SetRepositoryOverrideSettingsResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15237,7 +15242,7 @@ export const startPipelineStepForRepository: API.OperationMethod<
   StartPipelineStepForRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1624, __c203, 0) as any as S.Schema<StartPipelineStepForRepositoryRequest>,
+  input: __S(1632, __c204, 0) as any as S.Schema<StartPipelineStepForRepositoryRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<StartPipelineStepForRepositoryResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: BitbucketServiceErrors,
@@ -15255,7 +15260,7 @@ export const stopPipeline: API.OperationMethod<
   StopPipelineError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c204, 0) as any as S.Schema<StopPipelineRequest>,
+  input: __S(1640, __c205, 0) as any as S.Schema<StopPipelineRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<StopPipelineResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15273,7 +15278,7 @@ export const unapproveCommit: API.OperationMethod<
   UnapproveCommitError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1640, __c205, 0) as any as S.Schema<UnapproveCommitRequest>,
+  input: __S(1648, __c206, 0) as any as S.Schema<UnapproveCommitRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<UnapproveCommitResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15291,7 +15296,7 @@ export const unapprovePullRequest: API.OperationMethod<
   UnapprovePullRequestError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c206, 0) as any as S.Schema<UnapprovePullRequestRequest>,
+  input: __S(1656, __c207, 0) as any as S.Schema<UnapprovePullRequestRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<UnapprovePullRequestResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15309,7 +15314,7 @@ export const unwatchSnippet: API.OperationMethod<
   UnwatchSnippetError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1656, __c207, 0) as any as S.Schema<UnwatchSnippetRequest>,
+  input: __S(1664, __c208, 0) as any as S.Schema<UnwatchSnippetRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<UnwatchSnippetResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15327,7 +15332,7 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c208, 0) as any as S.Schema<UpdateAppRequest>,
+  input: __S(1672, __c209, 0) as any as S.Schema<UpdateAppRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<UpdateAppResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BitbucketServiceErrors,
@@ -15345,7 +15350,7 @@ export const updateBranchRestriction: API.OperationMethod<
   UpdateBranchRestrictionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1672, __c209, 0) as any as S.Schema<UpdateBranchRestrictionRequest>,
+  input: __S(1680, __c210, 0) as any as S.Schema<UpdateBranchRestrictionRequest>,
   output: __S(504, __c63, 0) as any as S.Schema<UpdateBranchRestrictionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15363,7 +15368,7 @@ export const updateCommitBuildStatus: API.OperationMethod<
   UpdateCommitBuildStatusError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c210, 0) as any as S.Schema<UpdateCommitBuildStatusRequest>,
+  input: __S(1688, __c211, 0) as any as S.Schema<UpdateCommitBuildStatusRequest>,
   output: __S(640, __c80, 0) as any as S.Schema<UpdateCommitBuildStatusResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15381,7 +15386,7 @@ export const updateCommitComment: API.OperationMethod<
   UpdateCommitCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1688, __c211, 0) as any as S.Schema<UpdateCommitCommentRequest>,
+  input: __S(1696, __c212, 0) as any as S.Schema<UpdateCommitCommentRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<UpdateCommitCommentResponse>,
   errors: [BadRequest],
   serviceErrors: BitbucketServiceErrors,
@@ -15399,8 +15404,8 @@ export const updateDeploymentVariable: API.OperationMethod<
   UpdateDeploymentVariableError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c212, 0) as any as S.Schema<UpdateDeploymentVariableRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<UpdateDeploymentVariableResponse>,
+  input: __S(1704, __c213, 0) as any as S.Schema<UpdateDeploymentVariableRequest>,
+  output: __S(968, __c121, 0) as any as S.Schema<UpdateDeploymentVariableResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15417,7 +15422,7 @@ export const updateEnvironmentForRepository: API.OperationMethod<
   UpdateEnvironmentForRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1720, __c215, 0) as any as S.Schema<UpdateEnvironmentForRepositoryRequest>,
+  input: __S(1728, __c216, 0) as any as S.Schema<UpdateEnvironmentForRepositoryRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<UpdateEnvironmentForRepositoryResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15435,8 +15440,8 @@ export const updatePipelineVariableForWorkspace: API.OperationMethod<
   UpdatePipelineVariableForWorkspaceError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c216, 0) as any as S.Schema<UpdatePipelineVariableForWorkspaceRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<UpdatePipelineVariableForWorkspaceResponse>,
+  input: __S(1736, __c217, 0) as any as S.Schema<UpdatePipelineVariableForWorkspaceRequest>,
+  output: __S(968, __c121, 0) as any as S.Schema<UpdatePipelineVariableForWorkspaceResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15453,8 +15458,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1736, __c217, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(1616, __c202, 0) as any as S.Schema<UpdateProjectResponse>,
+  input: __S(1744, __c218, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(1624, __c203, 0) as any as S.Schema<UpdateProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15475,7 +15480,7 @@ export const updateProjectBranchingModelSettings: API.OperationMethod<
   UpdateProjectBranchingModelSettingsError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c218, 0) as any as S.Schema<UpdateProjectBranchingModelSettingsRequest>,
+  input: __S(1752, __c219, 0) as any as S.Schema<UpdateProjectBranchingModelSettingsRequest>,
   output: __S(268, __c33, 4) as any as S.Schema<UpdateProjectBranchingModelSettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15497,7 +15502,7 @@ export const updateProjectGroupPermission: API.OperationMethod<
   UpdateProjectGroupPermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1752, __c219, 0) as any as S.Schema<UpdateProjectGroupPermissionRequest>,
+  input: __S(1760, __c220, 0) as any as S.Schema<UpdateProjectGroupPermissionRequest>,
   output: __S(296, __c37, 0) as any as S.Schema<ProjectGroupPermission>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15515,7 +15520,7 @@ export const updateProjectUserPermission: API.OperationMethod<
   UpdateProjectUserPermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c220, 0) as any as S.Schema<UpdateProjectUserPermissionRequest>,
+  input: __S(1768, __c221, 0) as any as S.Schema<UpdateProjectUserPermissionRequest>,
   output: __S(320, __c40, 0) as any as S.Schema<ProjectUserPermission>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15533,8 +15538,8 @@ export const updatePullRequest: API.OperationMethod<
   UpdatePullRequestError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1768, __c221, 0) as any as S.Schema<UpdatePullRequestRequest>,
-  output: __S(1816, __c227, 0) as any as S.Schema<UpdatePullRequestResponse>,
+  input: __S(1776, __c222, 0) as any as S.Schema<UpdatePullRequestRequest>,
+  output: __S(1824, __c228, 0) as any as S.Schema<UpdatePullRequestResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15551,8 +15556,8 @@ export const updatePullRequestComment: API.OperationMethod<
   UpdatePullRequestCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c222, 0) as any as S.Schema<UpdatePullRequestCommentRequest>,
-  output: __S(1928, __c241, 0) as any as S.Schema<UpdatePullRequestCommentResponse>,
+  input: __S(1784, __c223, 0) as any as S.Schema<UpdatePullRequestCommentRequest>,
+  output: __S(1936, __c242, 0) as any as S.Schema<UpdatePullRequestCommentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15569,8 +15574,8 @@ export const updatePullRequestTask: API.OperationMethod<
   UpdatePullRequestTaskError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1784, __c223, 0) as any as S.Schema<UpdatePullRequestTaskRequest>,
-  output: __S(2024, __c253, 0) as any as S.Schema<UpdatePullRequestTaskResponse>,
+  input: __S(1792, __c224, 0) as any as S.Schema<UpdatePullRequestTaskRequest>,
+  output: __S(2032, __c254, 0) as any as S.Schema<UpdatePullRequestTaskResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15587,8 +15592,8 @@ export const updateRepository: API.OperationMethod<
   UpdateRepositoryError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c224, 0) as any as S.Schema<UpdateRepositoryRequest>,
-  output: __S(2048, __c256, 0) as any as S.Schema<UpdateRepositoryResponse>,
+  input: __S(1800, __c225, 0) as any as S.Schema<UpdateRepositoryRequest>,
+  output: __S(2056, __c257, 0) as any as S.Schema<UpdateRepositoryResponse>,
   errors: [BadRequest],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15609,7 +15614,7 @@ export const updateRepositoryBranchingModelSettings: API.OperationMethod<
   UpdateRepositoryBranchingModelSettingsError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c228, 0) as any as S.Schema<UpdateRepositoryBranchingModelSettingsRequest>,
+  input: __S(1832, __c229, 0) as any as S.Schema<UpdateRepositoryBranchingModelSettingsRequest>,
   output: __S(268, __c33, 4) as any as S.Schema<UpdateRepositoryBranchingModelSettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15627,8 +15632,8 @@ export const updateRepositoryBuildNumber: API.OperationMethod<
   UpdateRepositoryBuildNumberError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1832, __c229, 0) as any as S.Schema<UpdateRepositoryBuildNumberRequest>,
-  output: __S(1833, __c229, 1) as any as S.Schema<UpdateRepositoryBuildNumberResponse>,
+  input: __S(1840, __c230, 0) as any as S.Schema<UpdateRepositoryBuildNumberRequest>,
+  output: __S(1841, __c230, 1) as any as S.Schema<UpdateRepositoryBuildNumberResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15645,8 +15650,8 @@ export const updateRepositoryDeployKey: API.OperationMethod<
   UpdateRepositoryDeployKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c230, 0) as any as S.Schema<UpdateRepositoryDeployKeyRequest>,
-  output: __S(2696, __c337, 0) as any as S.Schema<UpdateRepositoryDeployKeyResponse>,
+  input: __S(1848, __c231, 0) as any as S.Schema<UpdateRepositoryDeployKeyRequest>,
+  output: __S(2704, __c338, 0) as any as S.Schema<UpdateRepositoryDeployKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15667,7 +15672,7 @@ export const updateRepositoryGroupPermission: API.OperationMethod<
   UpdateRepositoryGroupPermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1848, __c231, 0) as any as S.Schema<UpdateRepositoryGroupPermissionRequest>,
+  input: __S(1856, __c232, 0) as any as S.Schema<UpdateRepositoryGroupPermissionRequest>,
   output: __S(552, __c69, 0) as any as S.Schema<RepositoryGroupPermission>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15685,8 +15690,8 @@ export const updateRepositoryHook: API.OperationMethod<
   UpdateRepositoryHookError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c232, 0) as any as S.Schema<UpdateRepositoryHookRequest>,
-  output: __S(2072, __c259, 0) as any as S.Schema<UpdateRepositoryHookResponse>,
+  input: __S(1864, __c233, 0) as any as S.Schema<UpdateRepositoryHookRequest>,
+  output: __S(2080, __c260, 0) as any as S.Schema<UpdateRepositoryHookResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15703,7 +15708,7 @@ export const updateRepositoryPipelineConfig: API.OperationMethod<
   UpdateRepositoryPipelineConfigError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1864, __c233, 0) as any as S.Schema<UpdateRepositoryPipelineConfigRequest>,
+  input: __S(1872, __c234, 0) as any as S.Schema<UpdateRepositoryPipelineConfigRequest>,
   output: __S(600, __c75, 0) as any as S.Schema<UpdateRepositoryPipelineConfigResponse>,
   errors: [],
   serviceErrors: BitbucketServiceErrors,
@@ -15721,7 +15726,7 @@ export const updateRepositoryPipelineKeyPair: API.OperationMethod<
   UpdateRepositoryPipelineKeyPairError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c234, 0) as any as S.Schema<UpdateRepositoryPipelineKeyPairRequest>,
+  input: __S(1880, __c235, 0) as any as S.Schema<UpdateRepositoryPipelineKeyPairRequest>,
   output: __S(680, __c85, 0) as any as S.Schema<UpdateRepositoryPipelineKeyPairResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15739,8 +15744,8 @@ export const updateRepositoryPipelineKnownHost: API.OperationMethod<
   UpdateRepositoryPipelineKnownHostError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1880, __c235, 0) as any as S.Schema<UpdateRepositoryPipelineKnownHostRequest>,
-  output: __S(2096, __c262, 0) as any as S.Schema<UpdateRepositoryPipelineKnownHostResponse>,
+  input: __S(1888, __c236, 0) as any as S.Schema<UpdateRepositoryPipelineKnownHostRequest>,
+  output: __S(2104, __c263, 0) as any as S.Schema<UpdateRepositoryPipelineKnownHostResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15757,8 +15762,8 @@ export const updateRepositoryPipelineSchedule: API.OperationMethod<
   UpdateRepositoryPipelineScheduleError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c236, 0) as any as S.Schema<UpdateRepositoryPipelineScheduleRequest>,
-  output: __S(2120, __c265, 0) as any as S.Schema<UpdateRepositoryPipelineScheduleResponse>,
+  input: __S(1896, __c237, 0) as any as S.Schema<UpdateRepositoryPipelineScheduleRequest>,
+  output: __S(2128, __c266, 0) as any as S.Schema<UpdateRepositoryPipelineScheduleResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15775,8 +15780,8 @@ export const updateRepositoryPipelineVariable: API.OperationMethod<
   UpdateRepositoryPipelineVariableError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1896, __c237, 0) as any as S.Schema<UpdateRepositoryPipelineVariableRequest>,
-  output: __S(960, __c120, 0) as any as S.Schema<UpdateRepositoryPipelineVariableResponse>,
+  input: __S(1904, __c238, 0) as any as S.Schema<UpdateRepositoryPipelineVariableRequest>,
+  output: __S(968, __c121, 0) as any as S.Schema<UpdateRepositoryPipelineVariableResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15793,8 +15798,8 @@ export const updateRepositoryRunner: API.OperationMethod<
   UpdateRepositoryRunnerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c242, 0) as any as S.Schema<UpdateRepositoryRunnerRequest>,
-  output: __S(2152, __c269, 0) as any as S.Schema<UpdateRepositoryRunnerResponse>,
+  input: __S(1944, __c243, 0) as any as S.Schema<UpdateRepositoryRunnerRequest>,
+  output: __S(2160, __c270, 0) as any as S.Schema<UpdateRepositoryRunnerResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15815,7 +15820,7 @@ export const updateRepositoryUserPermission: API.OperationMethod<
   UpdateRepositoryUserPermissionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1944, __c243, 0) as any as S.Schema<UpdateRepositoryUserPermissionRequest>,
+  input: __S(1952, __c244, 0) as any as S.Schema<UpdateRepositoryUserPermissionRequest>,
   output: __S(736, __c92, 0) as any as S.Schema<RepositoryUserPermission>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -15833,8 +15838,8 @@ export const updateSnippet: API.OperationMethod<
   UpdateSnippetError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c244, 0) as any as S.Schema<UpdateSnippetRequest>,
-  output: __S(2168, __c271, 0) as any as S.Schema<UpdateSnippetResponse>,
+  input: __S(1960, __c245, 0) as any as S.Schema<UpdateSnippetRequest>,
+  output: __S(2176, __c272, 0) as any as S.Schema<UpdateSnippetResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15851,8 +15856,8 @@ export const updateSnippetComment: API.OperationMethod<
   UpdateSnippetCommentError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1960, __c245, 0) as any as S.Schema<UpdateSnippetCommentRequest>,
-  output: __S(2192, __c274, 0) as any as S.Schema<UpdateSnippetCommentResponse>,
+  input: __S(1968, __c246, 0) as any as S.Schema<UpdateSnippetCommentRequest>,
+  output: __S(2200, __c275, 0) as any as S.Schema<UpdateSnippetCommentResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15869,8 +15874,8 @@ export const updateSnippetRevision: API.OperationMethod<
   UpdateSnippetRevisionError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c246, 0) as any as S.Schema<UpdateSnippetRevisionRequest>,
-  output: __S(2168, __c271, 0) as any as S.Schema<UpdateSnippetRevisionResponse>,
+  input: __S(1976, __c247, 0) as any as S.Schema<UpdateSnippetRevisionRequest>,
+  output: __S(2176, __c272, 0) as any as S.Schema<UpdateSnippetRevisionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15887,8 +15892,8 @@ export const updateSshKey: API.OperationMethod<
   UpdateSshKeyError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1976, __c247, 0) as any as S.Schema<UpdateSshKeyRequest>,
-  output: __S(2808, __c351, 0) as any as S.Schema<UpdateSshKeyResponse>,
+  input: __S(1984, __c248, 0) as any as S.Schema<UpdateSshKeyRequest>,
+  output: __S(2816, __c352, 0) as any as S.Schema<UpdateSshKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15905,8 +15910,8 @@ export const updateWorkspaceHook: API.OperationMethod<
   UpdateWorkspaceHookError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c248, 0) as any as S.Schema<UpdateWorkspaceHookRequest>,
-  output: __S(2072, __c259, 0) as any as S.Schema<UpdateWorkspaceHookResponse>,
+  input: __S(1992, __c249, 0) as any as S.Schema<UpdateWorkspaceHookRequest>,
+  output: __S(2080, __c260, 0) as any as S.Schema<UpdateWorkspaceHookResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15923,8 +15928,8 @@ export const updateWorkspaceRunner: API.OperationMethod<
   UpdateWorkspaceRunnerError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1992, __c249, 0) as any as S.Schema<UpdateWorkspaceRunnerRequest>,
-  output: __S(2152, __c269, 0) as any as S.Schema<UpdateWorkspaceRunnerResponse>,
+  input: __S(2000, __c250, 0) as any as S.Schema<UpdateWorkspaceRunnerRequest>,
+  output: __S(2160, __c270, 0) as any as S.Schema<UpdateWorkspaceRunnerResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
   protocol: BitbucketProtocol,
@@ -15941,7 +15946,7 @@ export const uploadDownload: API.OperationMethod<
   UploadDownloadError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c250, 0) as any as S.Schema<UploadDownloadRequest>,
+  input: __S(2008, __c251, 0) as any as S.Schema<UploadDownloadRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<UploadDownloadResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BitbucketServiceErrors,
@@ -15959,7 +15964,7 @@ export const watchSnippet: API.OperationMethod<
   WatchSnippetError,
   BitbucketOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2008, __c251, 0) as any as S.Schema<WatchSnippetRequest>,
+  input: __S(2016, __c252, 0) as any as S.Schema<WatchSnippetRequest>,
   output: __S(760, __c95, 0) as any as S.Schema<WatchSnippetResponse>,
   errors: [NotFound],
   serviceErrors: BitbucketServiceErrors,
@@ -16105,7 +16110,7 @@ function __c5(j: number): any {
           S.Struct({
             type: S.String,
             path: S.optional(S.String),
-            commit: S.optional(__S(2693, __c336, 5)),
+            commit: S.optional(__S(2701, __c337, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -16216,16 +16221,16 @@ function __c10(j: number): any {
             uuid: S.optional(S.String),
             build_number: S.optional(S.Number),
             creator: S.optional(S.Unknown),
-            repository: S.optional(__S(2695, __c336, 7)),
+            repository: S.optional(__S(2703, __c337, 7)),
             target: S.optional(S.Unknown),
             trigger: S.optional(S.Unknown),
             state: S.optional(S.Unknown),
-            variables: S.optional(__S(1425, __c178, 1)),
+            variables: S.optional(__S(1433, __c179, 1)),
             created_on: S.optional(S.String),
             completed_on: S.optional(S.String),
             build_seconds_used: S.optional(S.Number),
-            configuration_sources: S.optional(__S(1409, __c176, 1)),
-            links: S.optional(__S(1411, __c176, 3)),
+            configuration_sources: S.optional(__S(1417, __c177, 1)),
+            links: S.optional(__S(1419, __c177, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -16251,7 +16256,7 @@ function __c11(j: number): any {
           last_activity_on: S.optional(S.String),
           merge_queue: S.optional(__S(88, __c11, 0)),
           pipeline: S.optional(__S(80, __c10, 0)),
-          pullrequest: S.optional(__S(1912, __c239, 0)),
+          pullrequest: S.optional(__S(1920, __c240, 0)),
         }),
       ).annotate({ identifier: "MergeQueuePullrequest" });
   }
@@ -16714,7 +16719,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          branch_types: S.optional(__S(2921, __c365, 1)),
+          branch_types: S.optional(__S(2929, __c366, 1)),
           development: S.optional(__S(248, __c31, 0)),
           production: S.optional(__S(248, __c31, 0)),
         }),
@@ -16771,7 +16776,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           branch_types: S.optional(__S(265, __c33, 1)),
           development: S.optional(__S(266, __c33, 2)),
           production: S.optional(__S(267, __c33, 3)),
@@ -16840,10 +16845,10 @@ function __c37(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2440, __c305, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
             permission: S.optional(S.String),
             group: S.optional(__S(488, __c61, 0)),
-            project: S.optional(__S(2656, __c332, 0)),
+            project: S.optional(__S(2664, __c333, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -16875,7 +16880,7 @@ function __c39(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2544, __c318, 0)),
+            links: S.optional(__S(2552, __c319, 0)),
             created_on: S.optional(S.String),
             display_name: S.optional(S.String),
             uuid: S.optional(S.String),
@@ -16897,10 +16902,10 @@ function __c40(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2440, __c305, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
             permission: S.optional(S.String),
             user: S.optional(__S(312, __c39, 0)),
-            project: S.optional(__S(2656, __c332, 0)),
+            project: S.optional(__S(2664, __c333, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -16993,10 +16998,10 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(2690, __c336, 2)),
+          links: S.optional(__S(2698, __c337, 2)),
           name: S.optional(S.String),
-          target: S.optional(__S(2693, __c336, 5)),
-          merge_strategies: S.optional(__S(2664, __c333, 0)),
+          target: S.optional(__S(2701, __c337, 5)),
+          merge_strategies: S.optional(__S(2672, __c334, 0)),
           default_merge_strategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateBranchResponse" });
@@ -17098,7 +17103,7 @@ function __c50(j: number): any {
 function __c51(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1912, __c239, 0));
+      return S.Array(__S(1920, __c240, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17167,7 +17172,7 @@ function __c54(j: number): any {
             logo_url: S.optional(S.String),
             report_type: S.optional(S.String),
             result: S.optional(S.String),
-            data: S.optional(__S(1297, __c162, 1)),
+            data: S.optional(__S(1305, __c163, 1)),
             created_on: S.optional(S.String),
             updated_on: S.optional(S.String),
           }),
@@ -17241,7 +17246,7 @@ function __c57(j: number): any {
           workspace: S.String.pipe(T.Label()),
           repo_slug: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           id: S.optional(S.Number),
           kind: S.String,
           branch_match_kind: S.String,
@@ -17272,8 +17277,8 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2432, __c304, 0)),
-          html: S.optional(__S(2432, __c304, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
+          html: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "GroupLinks" });
   }
@@ -17315,7 +17320,7 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           id: S.optional(S.Number),
           kind: S.String,
           branch_match_kind: S.String,
@@ -17334,14 +17339,14 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          avatar: S.optional(__S(2432, __c304, 0)),
-          html: S.optional(__S(2432, __c304, 0)),
-          members: S.optional(__S(2432, __c304, 0)),
-          owners: S.optional(__S(2432, __c304, 0)),
-          projects: S.optional(__S(2432, __c304, 0)),
-          repositories: S.optional(__S(2432, __c304, 0)),
-          snippets: S.optional(__S(2432, __c304, 0)),
-          self: S.optional(__S(2432, __c304, 0)),
+          avatar: S.optional(__S(2440, __c305, 0)),
+          html: S.optional(__S(2440, __c305, 0)),
+          members: S.optional(__S(2440, __c305, 0)),
+          owners: S.optional(__S(2440, __c305, 0)),
+          projects: S.optional(__S(2440, __c305, 0)),
+          repositories: S.optional(__S(2440, __c305, 0)),
+          snippets: S.optional(__S(2440, __c305, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "WorkspaceLinks" });
   }
@@ -17430,10 +17435,10 @@ function __c69(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2440, __c305, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
             permission: S.optional(S.String),
             group: S.optional(__S(488, __c61, 0)),
-            repository: S.optional(__S(2695, __c336, 7)),
+            repository: S.optional(__S(2703, __c337, 7)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -17582,7 +17587,7 @@ function __c75(j: number): any {
         S.Struct({
           type: S.String,
           enabled: S.optional(S.Boolean),
-          repository: S.optional(__S(2695, __c336, 7)),
+          repository: S.optional(__S(2703, __c337, 7)),
         }),
       ).annotate({ identifier: "GetRepositoryPipelineConfigResponse" });
   }
@@ -17614,7 +17619,7 @@ function __c77(j: number): any {
             type: S.String,
             uuid: S.optional(S.String),
             hostname: S.optional(S.String),
-            public_key: S.optional(__S(2088, __c261, 0)),
+            public_key: S.optional(__S(2096, __c262, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -17682,8 +17687,8 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2432, __c304, 0)),
-          commit: S.optional(__S(2432, __c304, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
+          commit: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "CreateCommitBuildStatusRequestLinks" });
   }
@@ -17767,7 +17772,7 @@ function __c83(j: number): any {
             type: S.String,
             uuid: S.optional(S.String),
             enabled: S.optional(S.Boolean),
-            target: S.optional(__S(2113, __c264, 1)),
+            target: S.optional(__S(2121, __c265, 1)),
             cron_pattern: S.optional(S.String),
             created_on: S.optional(S.String),
             updated_on: S.optional(S.String),
@@ -17918,10 +17923,10 @@ function __c90(j: number): any {
             uuid: S.optional(S.String),
             name: S.optional(S.String),
             labels: S.optional(__S(480, __c60, 0)),
-            state: S.optional(__S(2145, __c268, 1)),
+            state: S.optional(__S(2153, __c269, 1)),
             created_on: S.optional(S.String),
             updated_on: S.optional(S.String),
-            oauth_client: S.optional(__S(2146, __c268, 2)),
+            oauth_client: S.optional(__S(2154, __c269, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -17968,8 +17973,8 @@ function __c92(j: number): any {
             type: S.String,
             permission: S.optional(S.String),
             user: S.optional(__S(312, __c39, 0)),
-            repository: S.optional(__S(2695, __c336, 7)),
-            links: S.optional(__S(2440, __c305, 0)),
+            repository: S.optional(__S(2703, __c337, 7)),
+            links: S.optional(__S(2448, __c306, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -18004,12 +18009,12 @@ function __c94(j: number): any {
           id: S.optional(S.Number),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
-          content: S.optional(__S(2640, __c330, 0)),
+          content: S.optional(__S(2648, __c331, 0)),
           user: S.optional(S.Unknown),
           deleted: S.optional(S.Boolean),
-          parent: S.optional(S.Unknown),
-          inline: S.optional(__S(768, __c96, 0)),
-          links: S.optional(__S(769, __c96, 1)),
+          parent: S.optional(__S(768, __c96, 0)),
+          inline: S.optional(__S(776, __c97, 0)),
+          links: S.optional(__S(777, __c97, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18031,24 +18036,34 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.Number,
+        }),
+      ).annotate({ identifier: "CommentParent" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           from: S.optional(S.Number),
           to: S.optional(S.Number),
           start_from: S.optional(S.Number),
           start_to: S.optional(S.Number),
           path: S.String,
         }),
-      ).annotate({ identifier: "PullrequestCommentInline" });
+      ).annotate({ identifier: "CreateCommitCommentRequestInline" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2432, __c304, 0)),
-          html: S.optional(__S(2432, __c304, 0)),
-          code: S.optional(__S(2432, __c304, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
+          html: S.optional(__S(2440, __c305, 0)),
+          code: S.optional(__S(2440, __c305, 0)),
         }),
-      ).annotate({ identifier: "PullrequestCommentLinks" });
+      ).annotate({ identifier: "CreateCommitCommentRequestLinks" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18059,7 +18074,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "GetSnippetRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18081,30 +18096,30 @@ function __c98(j: number): any {
           type: S.String,
           hash: S.optional(S.String),
           date: S.optional(S.String),
-          author: S.optional(__S(2680, __c335, 0)),
-          committer: S.optional(__S(2680, __c335, 0)),
+          author: S.optional(__S(2688, __c336, 0)),
+          committer: S.optional(__S(2688, __c336, 0)),
           message: S.optional(S.String),
-          summary: S.optional(__S(2640, __c330, 0)),
-          parents: S.optional(__S(2672, __c334, 0)),
-          links: S.optional(__S(792, __c99, 0)),
-          snippet: S.optional(__S(2184, __c273, 0)),
+          summary: S.optional(__S(2648, __c331, 0)),
+          parents: S.optional(__S(2680, __c335, 0)),
+          links: S.optional(__S(800, __c100, 0)),
+          snippet: S.optional(__S(2192, __c274, 0)),
         }),
       ).annotate({ identifier: "GetSnippetChangeResponse" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2432, __c304, 0)),
-          html: S.optional(__S(2432, __c304, 0)),
-          diff: S.optional(__S(2432, __c304, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
+          html: S.optional(__S(2440, __c305, 0)),
+          diff: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "SnippetCommitLinks" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18122,7 +18137,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetSnippetCommentRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18141,7 +18156,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "GetSnippetDiffRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18159,7 +18174,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "GetSnippetFileRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18177,7 +18192,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "GetSnippetPatchRequest" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18191,7 +18206,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "GetSnippetRevisionRequest" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18210,7 +18225,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "GetSnippetRevisionFileRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18223,7 +18238,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GetSnippetWatchRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18236,7 +18251,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "GetSshKeyRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18254,7 +18269,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "CreateCommitFromFilesRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18272,7 +18287,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "GetTagRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18282,7 +18297,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18309,7 +18324,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetWorkspaceResponse" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18325,7 +18340,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetWorkspaceGpgPublicKeysRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18336,7 +18351,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetWorkspaceHookRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18349,7 +18364,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "GetWorkspaceMemberRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18366,7 +18381,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetWorkspaceRunnerRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18384,7 +18399,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetWorkspaceRunnersRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18404,7 +18419,7 @@ function __c117(j: number): any {
         ),
       ).annotate({ identifier: "ListBranchesRequest" });
     case 1:
-      return S.Array(__S(2694, __c336, 6));
+      return S.Array(__S(2702, __c337, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18413,19 +18428,19 @@ function __c117(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(937, __c117, 1),
+          values: __S(945, __c118, 1),
         }),
       ).annotate({ identifier: "PaginatedBranches" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2440, __c305, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
             id: S.optional(S.Number),
             kind: S.String,
             branch_match_kind: S.String,
@@ -18457,7 +18472,7 @@ function __c118(j: number): any {
         ),
       ).annotate({ identifier: "ListBranchRestrictionsRequest" });
     case 2:
-      return S.Array(__S(944, __c118, 0));
+      return S.Array(__S(952, __c119, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18466,12 +18481,12 @@ function __c118(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(946, __c118, 2),
+          values: __S(954, __c119, 2),
         }),
       ).annotate({ identifier: "PaginatedBranchrestrictions" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18494,7 +18509,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CreateDeploymentVariableRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18508,7 +18523,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CreateDeploymentVariableResponse" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18518,13 +18533,13 @@ function __c121(j: number): any {
             id: S.optional(S.Number),
             created_on: S.optional(S.String),
             updated_on: S.optional(S.String),
-            content: S.optional(__S(2640, __c330, 0)),
+            content: S.optional(__S(2648, __c331, 0)),
             user: S.optional(S.Unknown),
             deleted: S.optional(S.Boolean),
             parent: S.optional(S.suspend(() => S.Unknown)),
-            inline: S.optional(__S(768, __c96, 0)),
-            links: S.optional(__S(769, __c96, 1)),
-            commit: S.optional(__S(2693, __c336, 5)),
+            inline: S.optional(__S(776, __c97, 0)),
+            links: S.optional(__S(777, __c97, 1)),
+            commit: S.optional(__S(2701, __c337, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -18548,7 +18563,7 @@ function __c121(j: number): any {
         ),
       ).annotate({ identifier: "ListCommitCommentsRequest" });
     case 2:
-      return S.Array(__S(968, __c121, 0));
+      return S.Array(__S(976, __c122, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18557,12 +18572,12 @@ function __c121(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(970, __c121, 2),
+          values: __S(978, __c122, 2),
         }),
       ).annotate({ identifier: "PaginatedCommitComments" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18581,7 +18596,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "ListCommitsRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18591,12 +18606,12 @@ function __c123(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(2672, __c334, 0),
+          values: __S(2680, __c335, 0),
         }),
       ).annotate({ identifier: "PaginatedChangeset" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18616,7 +18631,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "ListCommitsForRevisionRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18636,7 +18651,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "ListCommitsForRevisionWithIncludeExcludeRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18659,7 +18674,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "ListCommitStatusesRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18680,7 +18695,7 @@ function __c127(j: number): any {
         ),
       ).annotate({ identifier: "Commitstatus" });
     case 1:
-      return S.Array(__S(1016, __c127, 0));
+      return S.Array(__S(1024, __c128, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18689,12 +18704,12 @@ function __c127(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1017, __c127, 1),
+          values: __S(1025, __c128, 1),
         }),
       ).annotate({ identifier: "PaginatedCommitstatuses" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18713,7 +18728,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "ListCommitsWithIncludeExcludeRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18721,7 +18736,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "ListCurrentUserEmailsRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18741,7 +18756,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "ListCurrentUserRepositoryPermissionsRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18750,13 +18765,13 @@ function __c131(j: number): any {
             type: S.String,
             permission: S.optional(S.String),
             user: S.optional(__S(312, __c39, 0)),
-            repository: S.optional(__S(2695, __c336, 7)),
+            repository: S.optional(__S(2703, __c337, 7)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "RepositoryPermission" });
     case 1:
-      return S.Array(__S(1048, __c131, 0));
+      return S.Array(__S(1056, __c132, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18765,18 +18780,18 @@ function __c131(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1049, __c131, 1),
+          values: __S(1057, __c132, 1),
         }),
       ).annotate({ identifier: "PaginatedRepositoryPermissions" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          avatar: S.optional(__S(2432, __c304, 0)),
-          self: S.optional(__S(2432, __c304, 0)),
+          avatar: S.optional(__S(2440, __c305, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "WorkspaceBaseLinks" });
     case 1:
@@ -18784,7 +18799,7 @@ function __c132(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(1056, __c132, 0)),
+            links: S.optional(__S(1064, __c133, 0)),
             uuid: S.optional(S.String),
             slug: S.optional(S.String),
           }),
@@ -18797,7 +18812,7 @@ function __c132(j: number): any {
           S.Struct({
             type: S.String,
             administrator: S.optional(S.Boolean),
-            workspace: S.optional(__S(1057, __c132, 1)),
+            workspace: S.optional(__S(1065, __c133, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -18812,7 +18827,7 @@ function __c132(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/user/workspaces", code: 200 })),
       ).annotate({ identifier: "ListCurrentUserWorkspacesRequest" });
     case 4:
-      return S.Array(__S(1058, __c132, 2));
+      return S.Array(__S(1066, __c133, 2));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -18821,12 +18836,12 @@ function __c132(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1060, __c132, 4),
+          values: __S(1068, __c133, 4),
         }),
       ).annotate({ identifier: "PaginatedWorkspaceAccess" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18845,7 +18860,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "ListDefaultReviewersRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18860,7 +18875,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "PaginatedAccounts" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18880,7 +18895,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18892,7 +18907,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentResponse" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18909,7 +18924,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "ListDownloadsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18928,7 +18943,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "ListEffectiveDefaultReviewersRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18942,7 +18957,7 @@ function __c139(j: number): any {
         ),
       ).annotate({ identifier: "DefaultReviewerAndType" });
     case 1:
-      return S.Array(__S(1112, __c139, 0));
+      return S.Array(__S(1120, __c140, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18951,12 +18966,12 @@ function __c139(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1113, __c139, 1),
+          values: __S(1121, __c140, 1),
         }),
       ).annotate({ identifier: "PaginatedDefaultReviewerAndType" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18979,7 +18994,7 @@ function __c140(j: number): any {
         ),
       ).annotate({ identifier: "ListFileHistoryRequest" });
     case 1:
-      return S.Array(__S(2896, __c362, 0));
+      return S.Array(__S(2904, __c363, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18988,12 +19003,12 @@ function __c140(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1121, __c140, 1),
+          values: __S(1129, __c141, 1),
         }),
       ).annotate({ identifier: "PaginatedFiles" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19011,12 +19026,12 @@ function __c141(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(2426, __c303, 2),
+          values: __S(2434, __c304, 2),
         }),
       ).annotate({ identifier: "PaginatedGpgUserKeys" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19025,25 +19040,25 @@ function __c142(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          events: S.optional(__S(2432, __c304, 0)),
+          events: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "SubjectTypesRepositoryLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(1137, __c142, 1)),
+          links: S.optional(__S(1145, __c143, 1)),
         }),
       ).annotate({ identifier: "SubjectTypesRepository" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          repository: S.optional(__S(1138, __c142, 2)),
-          workspace: S.optional(__S(1138, __c142, 2)),
+          repository: S.optional(__S(1146, __c143, 2)),
+          workspace: S.optional(__S(1146, __c143, 2)),
         }),
       ).annotate({ identifier: "SubjectTypes" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19063,7 +19078,7 @@ function __c143(j: number): any {
         }),
       ).annotate({ identifier: "HookEvent" });
     case 2:
-      return S.Array(__S(1145, __c143, 1));
+      return S.Array(__S(1153, __c144, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -19072,12 +19087,12 @@ function __c143(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1146, __c143, 2),
+          values: __S(1154, __c144, 2),
         }),
       ).annotate({ identifier: "PaginatedHookEvents" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19103,12 +19118,12 @@ function __c144(j: number): any {
           page: S.optional(S.Number),
           size: S.optional(S.Number),
           pagelen: S.optional(S.Number),
-          values: S.optional(__S(1153, __c144, 1)),
+          values: S.optional(__S(1161, __c145, 1)),
         }),
       ).annotate({ identifier: "PaginatedMergeQueuePullrequests" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19139,19 +19154,19 @@ function __c145(j: number): any {
         ),
       ).annotate({ identifier: "ListMergeQueuesRequest" });
     case 2:
-      return S.Array(__S(1160, __c145, 0));
+      return S.Array(__S(1168, __c146, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
           size: S.optional(S.Number),
           pagelen: S.optional(S.Number),
-          values: S.optional(__S(1162, __c145, 2)),
+          values: S.optional(__S(1170, __c146, 2)),
         }),
       ).annotate({ identifier: "PaginatedMergeQueues" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19170,7 +19185,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "ListProjectDefaultReviewersRequest" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19178,12 +19193,12 @@ function __c147(j: number): any {
           S.Struct({
             type: S.String,
             key: S.optional(S.String),
-            project: S.optional(__S(2656, __c332, 0)),
+            project: S.optional(__S(2664, __c333, 0)),
             comment: S.optional(S.String),
             label: S.optional(S.String),
             added_on: S.optional(S.String),
             last_used: S.optional(S.String),
-            links: S.optional(__S(2440, __c305, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
             created_by: S.optional(S.Unknown),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -19205,7 +19220,7 @@ function __c147(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectDeployKeysRequest" });
     case 2:
-      return S.Array(__S(1176, __c147, 0));
+      return S.Array(__S(1184, __c148, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -19214,12 +19229,12 @@ function __c147(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1178, __c147, 2),
+          values: __S(1186, __c148, 2),
         }),
       ).annotate({ identifier: "PaginatedProjectDeployKeys" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19252,7 +19267,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateAnnotationRequest" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19274,7 +19289,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateAnnotationResponse" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19301,12 +19316,12 @@ function __c150(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1201, __c150, 1),
+          values: __S(1209, __c151, 1),
         }),
       ).annotate({ identifier: "PaginatedProjectGroupPermissions" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19317,7 +19332,7 @@ function __c151(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/workspaces/{workspace}/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(2656, __c332, 0));
+      return S.Array(__S(2664, __c333, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19326,12 +19341,12 @@ function __c151(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1209, __c151, 1),
+          values: __S(1217, __c152, 1),
         }),
       ).annotate({ identifier: "PaginatedProjects" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19358,12 +19373,12 @@ function __c152(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1217, __c152, 1),
+          values: __S(1225, __c153, 1),
         }),
       ).annotate({ identifier: "PaginatedProjectUserPermissions" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19381,7 +19396,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "ListPullRequestActivityRequest" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19391,14 +19406,14 @@ function __c154(j: number): any {
             id: S.optional(S.Number),
             created_on: S.optional(S.String),
             updated_on: S.optional(S.String),
-            content: S.optional(__S(2640, __c330, 0)),
+            content: S.optional(__S(2648, __c331, 0)),
             user: S.optional(S.Unknown),
             deleted: S.optional(S.Boolean),
             parent: S.optional(S.suspend(() => S.Unknown)),
-            inline: S.optional(__S(768, __c96, 0)),
-            links: S.optional(__S(769, __c96, 1)),
-            pullrequest: S.optional(__S(1912, __c239, 0)),
-            resolution: S.optional(__S(1920, __c240, 0)),
+            inline: S.optional(__S(776, __c97, 0)),
+            links: S.optional(__S(777, __c97, 1)),
+            pullrequest: S.optional(__S(1920, __c240, 0)),
+            resolution: S.optional(__S(1928, __c241, 0)),
             pending: S.optional(S.Boolean),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -19421,7 +19436,7 @@ function __c154(j: number): any {
         ),
       ).annotate({ identifier: "ListPullRequestCommentsRequest" });
     case 2:
-      return S.Array(__S(1232, __c154, 0));
+      return S.Array(__S(1240, __c155, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -19430,12 +19445,12 @@ function __c154(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1234, __c154, 2),
+          values: __S(1242, __c155, 2),
         }),
       ).annotate({ identifier: "PaginatedPullrequestComments" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19455,7 +19470,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ListPullRequestCommitsRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19478,12 +19493,12 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           size: S.optional(S.Number),
-          values: __S(1249, __c156, 1),
+          values: __S(1257, __c157, 1),
         }),
       ).annotate({ identifier: "PullrequestMergeabilityChecks" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19503,7 +19518,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "ListPullRequestsRequest" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19525,7 +19540,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "ListPullRequestStatusesRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19546,7 +19561,7 @@ function __c159(j: number): any {
         ),
       ).annotate({ identifier: "ListPullRequestTasksRequest" });
     case 1:
-      return S.Array(__S(2024, __c253, 0));
+      return S.Array(__S(2032, __c254, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19555,12 +19570,12 @@ function __c159(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1273, __c159, 1),
+          values: __S(1281, __c160, 1),
         }),
       ).annotate({ identifier: "PaginatedTasks" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19580,7 +19595,7 @@ function __c160(j: number): any {
           logo_url: S.optional(S.String),
           report_type: S.optional(S.String),
           result: S.optional(S.String),
-          data: S.optional(__S(1297, __c162, 1)),
+          data: S.optional(__S(1305, __c163, 1)),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
         }).pipe(
@@ -19593,7 +19608,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateReportRequest" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19609,14 +19624,14 @@ function __c161(j: number): any {
           logo_url: S.optional(S.String),
           report_type: S.optional(S.String),
           result: S.optional(S.String),
-          data: S.optional(__S(1297, __c162, 1)),
+          data: S.optional(__S(1305, __c163, 1)),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateOrUpdateReportResponse" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19627,10 +19642,10 @@ function __c162(j: number): any {
         }),
       ).annotate({ identifier: "ReportData" });
     case 1:
-      return S.Array(__S(1296, __c162, 0));
+      return S.Array(__S(1304, __c163, 0));
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19650,15 +19665,15 @@ function __c163(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2690, __c336, 2)),
+            links: S.optional(__S(2698, __c337, 2)),
             name: S.optional(S.String),
-            target: S.optional(__S(2693, __c336, 5)),
+            target: S.optional(__S(2701, __c337, 5)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Ref" });
     case 2:
-      return S.Array(__S(1305, __c163, 1));
+      return S.Array(__S(1313, __c164, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -19667,12 +19682,12 @@ function __c163(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1306, __c163, 2),
+          values: __S(1314, __c164, 2),
         }),
       ).annotate({ identifier: "PaginatedRefs" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19687,10 +19702,10 @@ function __c164(j: number): any {
       ).annotate({ identifier: "ListRepositoriesRequest" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2695, __c336, 7));
+      return S.Array(__S(2703, __c337, 7));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -19699,12 +19714,12 @@ function __c165(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1320, __c165, 0),
+          values: __S(1328, __c166, 0),
         }),
       ).annotate({ identifier: "PaginatedRepositories" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19712,12 +19727,12 @@ function __c166(j: number): any {
           S.Struct({
             type: S.String,
             key: S.optional(S.String),
-            repository: S.optional(__S(2695, __c336, 7)),
+            repository: S.optional(__S(2703, __c337, 7)),
             comment: S.optional(S.String),
             label: S.optional(S.String),
             added_on: S.optional(S.String),
             last_used: S.optional(S.String),
-            links: S.optional(__S(2440, __c305, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
             owner: S.optional(S.Unknown),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -19739,7 +19754,7 @@ function __c166(j: number): any {
         ),
       ).annotate({ identifier: "ListRepositoryDeployKeysRequest" });
     case 2:
-      return S.Array(__S(1328, __c166, 0));
+      return S.Array(__S(1336, __c167, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -19748,12 +19763,12 @@ function __c166(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1330, __c166, 2),
+          values: __S(1338, __c167, 2),
         }),
       ).annotate({ identifier: "PaginatedDeployKeys" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19771,7 +19786,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "ListRepositoryForksRequest" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19798,12 +19813,12 @@ function __c168(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1345, __c168, 1),
+          values: __S(1353, __c169, 1),
         }),
       ).annotate({ identifier: "PaginatedRepositoryGroupPermissions" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19818,7 +19833,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "ListRepositoryHooksRequest" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19832,27 +19847,27 @@ function __c170(j: number): any {
             subject: S.optional(S.suspend(() => S.Unknown)),
             active: S.optional(S.Boolean),
             created_at: S.optional(S.String),
-            events: S.optional(__S(2664, __c333, 0)),
+            events: S.optional(__S(2672, __c334, 0)),
             secret_set: S.optional(S.Boolean),
             secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-            links: S.optional(__S(2065, __c258, 1)),
+            links: S.optional(__S(2073, __c259, 1)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "WebhookSubscription" });
     case 1:
-      return S.Array(__S(1360, __c170, 0));
+      return S.Array(__S(1368, __c171, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          values: __S(1361, __c170, 1),
+          values: __S(1369, __c171, 1),
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "PaginatedWebhookSubscriptions" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19873,7 +19888,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "ListRepositoryPermissionsForWorkspaceRequest" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19890,7 +19905,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "ListRepositoryPullRequestActivityRequest" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19917,12 +19932,12 @@ function __c173(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1385, __c173, 1),
+          values: __S(1393, __c174, 1),
         }),
       ).annotate({ identifier: "PaginatedRepositoryUserPermissions" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19941,7 +19956,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "ListRepositoryWatchersRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19954,16 +19969,16 @@ function __c175(j: number): any {
           uuid: S.optional(S.String),
           build_number: S.optional(S.Number),
           creator: S.optional(S.Unknown),
-          repository: S.optional(__S(2695, __c336, 7)),
+          repository: S.optional(__S(2703, __c337, 7)),
           target: S.optional(S.Unknown),
           trigger: S.optional(S.Unknown),
           state: S.optional(S.Unknown),
-          variables: S.optional(__S(1425, __c178, 1)),
+          variables: S.optional(__S(1433, __c179, 1)),
           created_on: S.optional(S.String),
           completed_on: S.optional(S.String),
           build_seconds_used: S.optional(S.Number),
-          configuration_sources: S.optional(__S(1409, __c176, 1)),
-          links: S.optional(__S(1411, __c176, 3)),
+          configuration_sources: S.optional(__S(1417, __c177, 1)),
+          links: S.optional(__S(1419, __c177, 3)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19974,7 +19989,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "CreatePipelineForRepositoryRequest" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19984,7 +19999,7 @@ function __c176(j: number): any {
         }),
       ).annotate({ identifier: "PipelineConfigurationSource" });
     case 1:
-      return S.Array(__S(1408, __c176, 0));
+      return S.Array(__S(1416, __c177, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -20000,15 +20015,15 @@ function __c176(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            self: S.optional(__S(1410, __c176, 2)),
-            steps: S.optional(__S(1410, __c176, 2)),
+            self: S.optional(__S(1418, __c177, 2)),
+            steps: S.optional(__S(1418, __c177, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PipelinesPipelineLinks" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20017,21 +20032,21 @@ function __c177(j: number): any {
           uuid: S.optional(S.String),
           build_number: S.optional(S.Number),
           creator: S.optional(S.Unknown),
-          repository: S.optional(__S(2695, __c336, 7)),
+          repository: S.optional(__S(2703, __c337, 7)),
           target: S.optional(S.Unknown),
           trigger: S.optional(S.Unknown),
           state: S.optional(S.Unknown),
-          variables: S.optional(__S(1425, __c178, 1)),
+          variables: S.optional(__S(1433, __c179, 1)),
           created_on: S.optional(S.String),
           completed_on: S.optional(S.String),
           build_seconds_used: S.optional(S.Number),
-          configuration_sources: S.optional(__S(1409, __c176, 1)),
-          links: S.optional(__S(1411, __c176, 3)),
+          configuration_sources: S.optional(__S(1417, __c177, 1)),
+          links: S.optional(__S(1419, __c177, 3)),
         }),
       ).annotate({ identifier: "CreatePipelineForRepositoryResponse" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20047,10 +20062,10 @@ function __c178(j: number): any {
         ),
       ).annotate({ identifier: "PipelineVariable" });
     case 1:
-      return S.Array(__S(1424, __c178, 0));
+      return S.Array(__S(1432, __c179, 0));
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.suspend(() => S.Unknown));
@@ -20061,13 +20076,13 @@ function __c179(j: number): any {
             type: S.String,
             hash: S.optional(S.String),
             date: S.optional(S.String),
-            author: S.optional(__S(2680, __c335, 0)),
-            committer: S.optional(__S(2680, __c335, 0)),
+            author: S.optional(__S(2688, __c336, 0)),
+            committer: S.optional(__S(2688, __c336, 0)),
             message: S.optional(S.String),
-            summary: S.optional(__S(2640, __c330, 0)),
-            parents: S.optional(__S(1432, __c179, 0)),
-            links: S.optional(__S(792, __c99, 0)),
-            snippet: S.optional(__S(2184, __c273, 0)),
+            summary: S.optional(__S(2648, __c331, 0)),
+            parents: S.optional(__S(1440, __c180, 0)),
+            links: S.optional(__S(800, __c100, 0)),
+            snippet: S.optional(__S(2192, __c274, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -20084,7 +20099,7 @@ function __c179(j: number): any {
         ),
       ).annotate({ identifier: "ListSnippetChangesRequest" });
     case 3:
-      return S.Array(__S(1433, __c179, 1));
+      return S.Array(__S(1441, __c180, 1));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -20093,12 +20108,12 @@ function __c179(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1435, __c179, 3),
+          values: __S(1443, __c180, 3),
         }),
       ).annotate({ identifier: "PaginatedSnippetCommit" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20106,7 +20121,7 @@ function __c180(j: number): any {
           S.Struct({
             type: S.String,
             links: S.optional(__S(472, __c59, 0)),
-            snippet: S.optional(__S(2184, __c273, 0)),
+            snippet: S.optional(__S(2192, __c274, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -20123,7 +20138,7 @@ function __c180(j: number): any {
         ),
       ).annotate({ identifier: "ListSnippetCommentsRequest" });
     case 2:
-      return S.Array(__S(1440, __c180, 0));
+      return S.Array(__S(1448, __c181, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20132,12 +20147,12 @@ function __c180(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1442, __c180, 2),
+          values: __S(1450, __c181, 2),
         }),
       ).annotate({ identifier: "PaginatedSnippetComments" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20150,7 +20165,7 @@ function __c181(j: number): any {
             label: S.optional(S.String),
             created_on: S.optional(S.String),
             last_used: S.optional(S.String),
-            links: S.optional(__S(2440, __c305, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
             owner: S.optional(S.Unknown),
             expires_on: S.optional(S.String),
             fingerprint: S.optional(S.String),
@@ -20167,7 +20182,7 @@ function __c181(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/users/{selected_user}/ssh-keys", code: 200 })),
       ).annotate({ identifier: "ListSshKeysRequest" });
     case 2:
-      return S.Array(__S(1448, __c181, 0));
+      return S.Array(__S(1456, __c182, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20176,12 +20191,12 @@ function __c181(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1450, __c181, 2),
+          values: __S(1458, __c182, 2),
         }),
       ).annotate({ identifier: "PaginatedSshUserKeys" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20205,18 +20220,18 @@ function __c182(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2690, __c336, 2)),
+            links: S.optional(__S(2698, __c337, 2)),
             name: S.optional(S.String),
-            target: S.optional(__S(2693, __c336, 5)),
+            target: S.optional(__S(2701, __c337, 5)),
             message: S.optional(S.String),
             date: S.optional(S.String),
-            tagger: S.optional(__S(2680, __c335, 0)),
+            tagger: S.optional(__S(2688, __c336, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Tag" });
     case 2:
-      return S.Array(__S(1457, __c182, 1));
+      return S.Array(__S(1465, __c183, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -20225,12 +20240,12 @@ function __c182(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1458, __c182, 2),
+          values: __S(1466, __c183, 2),
         }),
       ).annotate({ identifier: "PaginatedTags" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20242,7 +20257,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "ListWorkspaceHooksRequest" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20254,14 +20269,14 @@ function __c184(j: number): any {
       ).annotate({ identifier: "ListWorkspaceMembersRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2440, __c305, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
             user: S.optional(S.Unknown),
             workspace: S.optional(__S(520, __c65, 0)),
           }),
@@ -20269,7 +20284,7 @@ function __c185(j: number): any {
         ),
       ).annotate({ identifier: "WorkspaceMembership" });
     case 1:
-      return S.Array(__S(1480, __c185, 0));
+      return S.Array(__S(1488, __c186, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20278,12 +20293,12 @@ function __c185(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1481, __c185, 1),
+          values: __S(1489, __c186, 1),
         }),
       ).annotate({ identifier: "PaginatedWorkspaceMemberships" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20296,7 +20311,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "ListWorkspacePermissionsRequest" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20316,7 +20331,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "ListWorkspacePullRequestsForUserRequest" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20336,7 +20351,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "ListWorkspaceRepositoryPermissionsRequest" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20348,7 +20363,7 @@ function __c189(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/snippets/{workspace}", code: 200 })),
       ).annotate({ identifier: "ListWorkspaceSnippetsRequest" });
     case 1:
-      return S.Array(__S(2184, __c273, 0));
+      return S.Array(__S(2192, __c274, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20357,12 +20372,12 @@ function __c189(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(1513, __c189, 1),
+          values: __S(1521, __c190, 1),
         }),
       ).annotate({ identifier: "PaginatedSnippets" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20383,7 +20398,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "CreatePipelineVariableForWorkspaceRequest" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20406,7 +20421,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "MergePullRequestRequest" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20424,7 +20439,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "RemoveDefaultReviewerRequest" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20442,7 +20457,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "RemoveProjectDefaultReviewerRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20460,7 +20475,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "RemovePullRequestChangeRequestRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20479,7 +20494,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "RemovePullRequestFromMergeQueueRequest" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20498,7 +20513,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "ReopenPullRequestCommentThreadRequest" });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20516,7 +20531,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "RequestPullRequestChangesRequest" });
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20535,7 +20550,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "ResolvePullRequestCommentThreadRequest" });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20545,7 +20560,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "SearchWorkspaceCodeRequest" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20562,17 +20577,17 @@ function __c200(j: number): any {
       ).annotate({ identifier: "SetRepositoryOverrideSettingsRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           workspace: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(2650, __c331, 2)),
+          links: S.optional(__S(2658, __c332, 2)),
           uuid: S.optional(S.String),
           key: S.optional(S.String),
-          owner: S.optional(__S(2649, __c331, 1)),
+          owner: S.optional(__S(2657, __c332, 1)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           is_private: S.optional(S.Boolean),
@@ -20584,16 +20599,16 @@ function __c201(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(2650, __c331, 2)),
+          links: S.optional(__S(2658, __c332, 2)),
           uuid: S.optional(S.String),
           key: S.optional(S.String),
-          owner: S.optional(__S(2649, __c331, 1)),
+          owner: S.optional(__S(2657, __c332, 1)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           is_private: S.optional(S.Boolean),
@@ -20605,7 +20620,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20624,7 +20639,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "StartPipelineStepForRepositoryRequest" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20642,7 +20657,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "StopPipelineRequest" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20660,7 +20675,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "UnapproveCommitRequest" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20678,7 +20693,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "UnapprovePullRequestRequest" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20691,7 +20706,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "UnwatchSnippetRequest" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20699,7 +20714,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "UpdateAppRequest" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20708,7 +20723,7 @@ function __c209(j: number): any {
           repo_slug: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           kind: S.String,
           branch_match_kind: S.String,
           branch_type: S.optional(S.String),
@@ -20727,7 +20742,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "UpdateBranchRestrictionRequest" });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20755,7 +20770,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "UpdateCommitBuildStatusRequest" });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20768,12 +20783,12 @@ function __c211(j: number): any {
           id: S.optional(S.Number),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
-          content: S.optional(__S(2640, __c330, 0)),
+          content: S.optional(__S(2648, __c331, 0)),
           user: S.optional(S.Unknown),
           deleted: S.optional(S.Boolean),
-          parent: S.optional(S.Unknown),
-          inline: S.optional(__S(768, __c96, 0)),
-          links: S.optional(__S(769, __c96, 1)),
+          parent: S.optional(__S(768, __c96, 0)),
+          inline: S.optional(__S(776, __c97, 0)),
+          links: S.optional(__S(777, __c97, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -20784,7 +20799,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "UpdateCommitCommentRequest" });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20808,7 +20823,7 @@ function __c212(j: number): any {
       ).annotate({ identifier: "UpdateDeploymentVariableRequest" });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20827,25 +20842,25 @@ function __c213(j: number): any {
       ).annotate({ identifier: "CreateProjectDeployKeyRequest" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           key: S.optional(S.String),
-          project: S.optional(__S(2656, __c332, 0)),
+          project: S.optional(__S(2664, __c333, 0)),
           comment: S.optional(S.String),
           label: S.optional(S.String),
           added_on: S.optional(S.String),
           last_used: S.optional(S.String),
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           created_by: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateProjectDeployKeyResponse" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20863,7 +20878,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentForRepositoryRequest" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20885,7 +20900,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "UpdatePipelineVariableForWorkspaceRequest" });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20893,10 +20908,10 @@ function __c217(j: number): any {
           workspace: S.String.pipe(T.Label()),
           project_key: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(2650, __c331, 2)),
+          links: S.optional(__S(2658, __c332, 2)),
           uuid: S.optional(S.String),
           key: S.optional(S.String),
-          owner: S.optional(__S(2649, __c331, 1)),
+          owner: S.optional(__S(2657, __c332, 1)),
           name: S.optional(S.String),
           description: S.optional(S.String),
           is_private: S.optional(S.Boolean),
@@ -20914,7 +20929,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20931,7 +20946,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "UpdateProjectBranchingModelSettingsRequest" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20950,7 +20965,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "UpdateProjectGroupPermissionRequest" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20969,7 +20984,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "UpdateProjectUserPermissionRequest" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20978,16 +20993,16 @@ function __c221(j: number): any {
           repo_slug: S.String.pipe(T.Label()),
           pull_request_id: S.Number.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(1808, __c226, 0)),
+          links: S.optional(__S(1816, __c227, 0)),
           id: S.optional(S.Number),
           title: S.optional(S.String),
-          rendered: S.optional(__S(1809, __c226, 1)),
-          summary: S.optional(__S(2640, __c330, 0)),
+          rendered: S.optional(__S(1817, __c227, 1)),
+          summary: S.optional(__S(2648, __c331, 0)),
           state: S.optional(S.String),
           author: S.optional(S.Unknown),
-          source: S.optional(__S(1812, __c226, 4)),
-          destination: S.optional(__S(1812, __c226, 4)),
-          merge_commit: S.optional(__S(1811, __c226, 3)),
+          source: S.optional(__S(1820, __c227, 4)),
+          destination: S.optional(__S(1820, __c227, 4)),
+          merge_commit: S.optional(__S(1819, __c227, 3)),
           comment_count: S.optional(S.Number),
           task_count: S.optional(S.Number),
           close_source_branch: S.optional(S.Boolean),
@@ -20997,7 +21012,7 @@ function __c221(j: number): any {
           updated_on: S.optional(S.String),
           closed_on: S.optional(S.String),
           reviewers: S.optional(__S(464, __c58, 0)),
-          participants: S.optional(__S(2692, __c336, 4)),
+          participants: S.optional(__S(2700, __c337, 4)),
           draft: S.optional(S.Boolean),
           queued: S.optional(S.Boolean),
         }).pipe(
@@ -21010,7 +21025,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "UpdatePullRequestRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21023,14 +21038,14 @@ function __c222(j: number): any {
           id: S.optional(S.Number),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
-          content: S.optional(__S(2640, __c330, 0)),
+          content: S.optional(__S(2648, __c331, 0)),
           user: S.optional(S.Unknown),
           deleted: S.optional(S.Boolean),
-          parent: S.optional(S.Unknown),
-          inline: S.optional(__S(768, __c96, 0)),
-          links: S.optional(__S(769, __c96, 1)),
-          pullrequest: S.optional(__S(1912, __c239, 0)),
-          resolution: S.optional(__S(1920, __c240, 0)),
+          parent: S.optional(__S(768, __c96, 0)),
+          inline: S.optional(__S(776, __c97, 0)),
+          links: S.optional(__S(777, __c97, 1)),
+          pullrequest: S.optional(__S(1920, __c240, 0)),
+          resolution: S.optional(__S(1928, __c241, 0)),
           pending: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -21042,7 +21057,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "UpdatePullRequestCommentRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21051,7 +21066,7 @@ function __c223(j: number): any {
           repo_slug: S.String.pipe(T.Label()),
           pull_request_id: S.Number.pipe(T.Label()),
           task_id: S.Number.pipe(T.Label()),
-          content: S.optional(__S(2032, __c254, 0)),
+          content: S.optional(__S(2040, __c255, 0)),
           state: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -21063,7 +21078,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "UpdatePullRequestTaskRequest" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21071,11 +21086,11 @@ function __c224(j: number): any {
           workspace: S.String.pipe(T.Label()),
           repo_slug: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(2689, __c336, 1)),
+          links: S.optional(__S(2697, __c337, 1)),
           uuid: S.optional(S.String),
           full_name: S.optional(S.String),
           is_private: S.optional(S.Boolean),
-          parent: S.optional(__S(2695, __c336, 7)),
+          parent: S.optional(__S(2703, __c337, 7)),
           scm: S.optional(S.String),
           owner: S.optional(S.Unknown),
           name: S.optional(S.String),
@@ -21088,13 +21103,13 @@ function __c224(j: number): any {
           has_wiki: S.optional(S.Boolean),
           fork_policy: S.optional(S.String),
           enforced_signed_commits: S.optional(S.Boolean),
-          project: S.optional(__S(2656, __c332, 0)),
-          mainbranch: S.optional(__S(2694, __c336, 6)),
+          project: S.optional(__S(2664, __c333, 0)),
+          mainbranch: S.optional(__S(2702, __c337, 6)),
         }).pipe(T.Http({ method: "PUT", uri: "/repositories/{workspace}/{repo_slug}", code: 200 })),
       ).annotate({ identifier: "UpdateRepositoryRequest" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21102,16 +21117,16 @@ function __c225(j: number): any {
           workspace: S.String.pipe(T.Label()),
           repo_slug: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(1808, __c226, 0)),
+          links: S.optional(__S(1816, __c227, 0)),
           id: S.optional(S.Number),
           title: S.optional(S.String),
-          rendered: S.optional(__S(1809, __c226, 1)),
-          summary: S.optional(__S(2640, __c330, 0)),
+          rendered: S.optional(__S(1817, __c227, 1)),
+          summary: S.optional(__S(2648, __c331, 0)),
           state: S.optional(S.String),
           author: S.optional(S.Unknown),
-          source: S.optional(__S(1812, __c226, 4)),
-          destination: S.optional(__S(1812, __c226, 4)),
-          merge_commit: S.optional(__S(1811, __c226, 3)),
+          source: S.optional(__S(1820, __c227, 4)),
+          destination: S.optional(__S(1820, __c227, 4)),
+          merge_commit: S.optional(__S(1819, __c227, 3)),
           comment_count: S.optional(S.Number),
           task_count: S.optional(S.Number),
           close_source_branch: S.optional(S.Boolean),
@@ -21121,7 +21136,7 @@ function __c225(j: number): any {
           updated_on: S.optional(S.String),
           closed_on: S.optional(S.String),
           reviewers: S.optional(__S(464, __c58, 0)),
-          participants: S.optional(__S(2692, __c336, 4)),
+          participants: S.optional(__S(2700, __c337, 4)),
           draft: S.optional(S.Boolean),
           queued: S.optional(S.Boolean),
         }).pipe(
@@ -21134,37 +21149,37 @@ function __c225(j: number): any {
       ).annotate({ identifier: "CreatePullRequestRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2432, __c304, 0)),
-          html: S.optional(__S(2432, __c304, 0)),
-          commits: S.optional(__S(2432, __c304, 0)),
-          approve: S.optional(__S(2432, __c304, 0)),
-          diff: S.optional(__S(2432, __c304, 0)),
-          diffstat: S.optional(__S(2432, __c304, 0)),
-          comments: S.optional(__S(2432, __c304, 0)),
-          activity: S.optional(__S(2432, __c304, 0)),
-          merge: S.optional(__S(2432, __c304, 0)),
-          decline: S.optional(__S(2432, __c304, 0)),
-          mergeability_checks: S.optional(__S(2432, __c304, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
+          html: S.optional(__S(2440, __c305, 0)),
+          commits: S.optional(__S(2440, __c305, 0)),
+          approve: S.optional(__S(2440, __c305, 0)),
+          diff: S.optional(__S(2440, __c305, 0)),
+          diffstat: S.optional(__S(2440, __c305, 0)),
+          comments: S.optional(__S(2440, __c305, 0)),
+          activity: S.optional(__S(2440, __c305, 0)),
+          merge: S.optional(__S(2440, __c305, 0)),
+          decline: S.optional(__S(2440, __c305, 0)),
+          mergeability_checks: S.optional(__S(2440, __c305, 0)),
         }),
-      ).annotate({ identifier: "PullrequestLinks" });
+      ).annotate({ identifier: "CreatePullRequestRequestLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(__S(2640, __c330, 0)),
-          description: S.optional(__S(2640, __c330, 0)),
-          reason: S.optional(__S(2640, __c330, 0)),
+          title: S.optional(__S(2648, __c331, 0)),
+          description: S.optional(__S(2648, __c331, 0)),
+          reason: S.optional(__S(2648, __c331, 0)),
         }),
-      ).annotate({ identifier: "PullrequestRendered" });
+      ).annotate({ identifier: "CreatePullRequestRequestRendered" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          merge_strategies: S.optional(__S(2664, __c333, 0)),
+          merge_strategies: S.optional(__S(2672, __c334, 0)),
           default_merge_strategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "PullrequestEndpointBranch" });
@@ -21177,29 +21192,29 @@ function __c226(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          repository: S.optional(__S(2695, __c336, 7)),
-          branch: S.optional(__S(1810, __c226, 2)),
-          commit: S.optional(__S(1811, __c226, 3)),
+          repository: S.optional(__S(2703, __c337, 7)),
+          branch: S.optional(__S(1818, __c227, 2)),
+          commit: S.optional(__S(1819, __c227, 3)),
         }),
       ).annotate({ identifier: "PullrequestEndpoint" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(1808, __c226, 0)),
+          links: S.optional(__S(1816, __c227, 0)),
           id: S.optional(S.Number),
           title: S.optional(S.String),
-          rendered: S.optional(__S(1809, __c226, 1)),
-          summary: S.optional(__S(2640, __c330, 0)),
+          rendered: S.optional(__S(1817, __c227, 1)),
+          summary: S.optional(__S(2648, __c331, 0)),
           state: S.optional(S.String),
           author: S.optional(S.Unknown),
-          source: S.optional(__S(1812, __c226, 4)),
-          destination: S.optional(__S(1812, __c226, 4)),
-          merge_commit: S.optional(__S(1811, __c226, 3)),
+          source: S.optional(__S(1820, __c227, 4)),
+          destination: S.optional(__S(1820, __c227, 4)),
+          merge_commit: S.optional(__S(1819, __c227, 3)),
           comment_count: S.optional(S.Number),
           task_count: S.optional(S.Number),
           close_source_branch: S.optional(S.Boolean),
@@ -21209,14 +21224,14 @@ function __c227(j: number): any {
           updated_on: S.optional(S.String),
           closed_on: S.optional(S.String),
           reviewers: S.optional(__S(464, __c58, 0)),
-          participants: S.optional(__S(2692, __c336, 4)),
+          participants: S.optional(__S(2700, __c337, 4)),
           draft: S.optional(S.Boolean),
           queued: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreatePullRequestResponse" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21233,7 +21248,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryBranchingModelSettingsRequest" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21259,7 +21274,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryBuildNumberResponse" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21279,7 +21294,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryDeployKeyRequest" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21298,7 +21313,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryGroupPermissionRequest" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21310,7 +21325,7 @@ function __c232(j: number): any {
           url: S.optional(S.String),
           active: S.optional(S.Boolean),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          events: S.optional(__S(2664, __c333, 0)),
+          events: S.optional(__S(2672, __c334, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -21321,7 +21336,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryHookRequest" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21330,7 +21345,7 @@ function __c233(j: number): any {
           repo_slug: S.String.pipe(T.Label()),
           type: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          repository: S.optional(__S(2695, __c336, 7)),
+          repository: S.optional(__S(2703, __c337, 7)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -21341,7 +21356,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryPipelineConfigRequest" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21361,7 +21376,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryPipelineKeyPairRequest" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21372,7 +21387,7 @@ function __c235(j: number): any {
           type: S.optional(S.String),
           uuid: S.optional(S.String),
           hostname: S.optional(S.String),
-          public_key: S.optional(__S(2088, __c261, 0)),
+          public_key: S.optional(__S(2096, __c262, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -21383,7 +21398,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryPipelineKnownHostRequest" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21403,7 +21418,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryPipelineScheduleRequest" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21426,7 +21441,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryPipelineVariableRequest" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21438,14 +21453,14 @@ function __c238(j: number): any {
           id: S.optional(S.Number),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
-          content: S.optional(__S(2640, __c330, 0)),
+          content: S.optional(__S(2648, __c331, 0)),
           user: S.optional(S.Unknown),
           deleted: S.optional(S.Boolean),
-          parent: S.optional(S.Unknown),
-          inline: S.optional(__S(768, __c96, 0)),
-          links: S.optional(__S(769, __c96, 1)),
-          pullrequest: S.optional(__S(1912, __c239, 0)),
-          resolution: S.optional(__S(1920, __c240, 0)),
+          parent: S.optional(__S(768, __c96, 0)),
+          inline: S.optional(__S(776, __c97, 0)),
+          links: S.optional(__S(777, __c97, 1)),
+          pullrequest: S.optional(__S(1920, __c240, 0)),
+          resolution: S.optional(__S(1928, __c241, 0)),
           pending: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -21457,23 +21472,23 @@ function __c238(j: number): any {
       ).annotate({ identifier: "CreatePullRequestCommentRequest" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(1808, __c226, 0)),
+            links: S.optional(__S(1816, __c227, 0)),
             id: S.optional(S.Number),
             title: S.optional(S.String),
-            rendered: S.optional(__S(1809, __c226, 1)),
-            summary: S.optional(__S(2640, __c330, 0)),
+            rendered: S.optional(__S(1817, __c227, 1)),
+            summary: S.optional(__S(2648, __c331, 0)),
             state: S.optional(S.String),
             author: S.optional(S.Unknown),
-            source: S.optional(__S(1812, __c226, 4)),
-            destination: S.optional(__S(1812, __c226, 4)),
-            merge_commit: S.optional(__S(1811, __c226, 3)),
+            source: S.optional(__S(1820, __c227, 4)),
+            destination: S.optional(__S(1820, __c227, 4)),
+            merge_commit: S.optional(__S(1819, __c227, 3)),
             comment_count: S.optional(S.Number),
             task_count: S.optional(S.Number),
             close_source_branch: S.optional(S.Boolean),
@@ -21483,7 +21498,7 @@ function __c239(j: number): any {
             updated_on: S.optional(S.String),
             closed_on: S.optional(S.String),
             reviewers: S.optional(__S(464, __c58, 0)),
-            participants: S.optional(__S(2692, __c336, 4)),
+            participants: S.optional(__S(2700, __c337, 4)),
             draft: S.optional(S.Boolean),
             queued: S.optional(S.Boolean),
           }),
@@ -21492,7 +21507,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "Pullrequest" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21507,7 +21522,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "CommentResolution" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21516,20 +21531,20 @@ function __c241(j: number): any {
           id: S.optional(S.Number),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
-          content: S.optional(__S(2640, __c330, 0)),
+          content: S.optional(__S(2648, __c331, 0)),
           user: S.optional(S.Unknown),
           deleted: S.optional(S.Boolean),
           parent: S.optional(S.Unknown),
-          inline: S.optional(__S(768, __c96, 0)),
-          links: S.optional(__S(769, __c96, 1)),
-          pullrequest: S.optional(__S(1912, __c239, 0)),
-          resolution: S.optional(__S(1920, __c240, 0)),
+          inline: S.optional(__S(776, __c97, 0)),
+          links: S.optional(__S(777, __c97, 1)),
+          pullrequest: S.optional(__S(1920, __c240, 0)),
+          resolution: S.optional(__S(1928, __c241, 0)),
           pending: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreatePullRequestCommentResponse" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21547,7 +21562,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryRunnerRequest" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21566,7 +21581,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryUserPermissionRequest" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21577,7 +21592,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "UpdateSnippetRequest" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21587,7 +21602,7 @@ function __c245(j: number): any {
           comment_id: S.Number.pipe(T.Label()),
           type: S.optional(S.String),
           links: S.optional(__S(472, __c59, 0)),
-          snippet: S.optional(__S(2184, __c273, 0)),
+          snippet: S.optional(__S(2192, __c274, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -21598,7 +21613,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "UpdateSnippetCommentRequest" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21612,7 +21627,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "UpdateSnippetRevisionRequest" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21626,7 +21641,7 @@ function __c247(j: number): any {
           label: S.optional(S.String),
           created_on: S.optional(S.String),
           last_used: S.optional(S.String),
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           owner: S.optional(S.Unknown),
           expires_on: S.optional(S.String),
           fingerprint: S.optional(S.String),
@@ -21636,7 +21651,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "UpdateSshKeyRequest" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21647,12 +21662,12 @@ function __c248(j: number): any {
           url: S.optional(S.String),
           active: S.optional(S.Boolean),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          events: S.optional(__S(2664, __c333, 0)),
+          events: S.optional(__S(2672, __c334, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/workspaces/{workspace}/hooks/{uid}", code: 200 })),
       ).annotate({ identifier: "UpdateWorkspaceHookRequest" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21669,7 +21684,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "UpdateWorkspaceRunnerRequest" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21686,7 +21701,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "UploadDownloadRequest" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21699,7 +21714,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "WatchSnippetRequest" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21707,7 +21722,7 @@ function __c252(j: number): any {
           workspace: S.String.pipe(T.Label()),
           repo_slug: S.String.pipe(T.Label()),
           pull_request_id: S.Number.pipe(T.Label()),
-          content: __S(2032, __c254, 0),
+          content: __S(2040, __c255, 0),
           comment: S.optional(S.Unknown),
           pending: S.optional(S.Boolean),
         }).pipe(
@@ -21720,7 +21735,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "CreatePullRequestTaskRequest" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21729,7 +21744,7 @@ function __c253(j: number): any {
           created_on: S.String,
           updated_on: S.String,
           state: S.String,
-          content: __S(2640, __c330, 0),
+          content: __S(2648, __c331, 0),
           creator: S.Unknown,
           pending: S.optional(S.Boolean),
           resolved_on: S.optional(S.String),
@@ -21740,7 +21755,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "CreatePullRequestTaskResponse" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21750,7 +21765,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "CreatePullRequestTaskRequestContent" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21758,11 +21773,11 @@ function __c255(j: number): any {
           workspace: S.String.pipe(T.Label()),
           repo_slug: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(2689, __c336, 1)),
+          links: S.optional(__S(2697, __c337, 1)),
           uuid: S.optional(S.String),
           full_name: S.optional(S.String),
           is_private: S.optional(S.Boolean),
-          parent: S.optional(__S(2695, __c336, 7)),
+          parent: S.optional(__S(2703, __c337, 7)),
           scm: S.optional(S.String),
           owner: S.optional(S.Unknown),
           name: S.optional(S.String),
@@ -21775,25 +21790,25 @@ function __c255(j: number): any {
           has_wiki: S.optional(S.Boolean),
           fork_policy: S.optional(S.String),
           enforced_signed_commits: S.optional(S.Boolean),
-          project: S.optional(__S(2656, __c332, 0)),
-          mainbranch: S.optional(__S(2694, __c336, 6)),
+          project: S.optional(__S(2664, __c333, 0)),
+          mainbranch: S.optional(__S(2702, __c337, 6)),
         }).pipe(
           T.Http({ method: "POST", uri: "/repositories/{workspace}/{repo_slug}", code: 200 }),
         ),
       ).annotate({ identifier: "CreateRepositoryRequest" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(2689, __c336, 1)),
+          links: S.optional(__S(2697, __c337, 1)),
           uuid: S.optional(S.String),
           full_name: S.optional(S.String),
           is_private: S.optional(S.Boolean),
-          parent: S.optional(__S(2695, __c336, 7)),
+          parent: S.optional(__S(2703, __c337, 7)),
           scm: S.optional(S.String),
           owner: S.optional(S.Unknown),
           name: S.optional(S.String),
@@ -21806,13 +21821,13 @@ function __c256(j: number): any {
           has_wiki: S.optional(S.Boolean),
           fork_policy: S.optional(S.String),
           enforced_signed_commits: S.optional(S.Boolean),
-          project: S.optional(__S(2656, __c332, 0)),
-          mainbranch: S.optional(__S(2694, __c336, 6)),
+          project: S.optional(__S(2664, __c333, 0)),
+          mainbranch: S.optional(__S(2702, __c337, 6)),
         }),
       ).annotate({ identifier: "CreateRepositoryResponse" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21823,14 +21838,14 @@ function __c257(j: number): any {
           url: S.String,
           active: S.optional(S.Boolean),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          events: __S(2664, __c333, 0),
+          events: __S(2672, __c334, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/repositories/{workspace}/{repo_slug}/hooks", code: 200 }),
         ),
       ).annotate({ identifier: "CreateRepositoryHookRequest" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21842,14 +21857,14 @@ function __c258(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            self: S.optional(__S(2064, __c258, 0)),
+            self: S.optional(__S(2072, __c259, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "WebhooksSubscriptionLinks" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21862,15 +21877,15 @@ function __c259(j: number): any {
           subject: S.optional(S.Unknown),
           active: S.optional(S.Boolean),
           created_at: S.optional(S.String),
-          events: S.optional(__S(2664, __c333, 0)),
+          events: S.optional(__S(2672, __c334, 0)),
           secret_set: S.optional(S.Boolean),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          links: S.optional(__S(2065, __c258, 1)),
+          links: S.optional(__S(2073, __c259, 1)),
         }),
       ).annotate({ identifier: "CreateRepositoryHookResponse" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21880,7 +21895,7 @@ function __c260(j: number): any {
           type: S.optional(S.String),
           uuid: S.optional(S.String),
           hostname: S.optional(S.String),
-          public_key: S.optional(__S(2088, __c261, 0)),
+          public_key: S.optional(__S(2096, __c262, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -21891,7 +21906,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "CreateRepositoryPipelineKnownHostRequest" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21908,7 +21923,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "PipelineSshPublicKey" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21916,17 +21931,17 @@ function __c262(j: number): any {
           type: S.String,
           uuid: S.optional(S.String),
           hostname: S.optional(S.String),
-          public_key: S.optional(__S(2088, __c261, 0)),
+          public_key: S.optional(__S(2096, __c262, 0)),
         }),
       ).annotate({ identifier: "CreateRepositoryPipelineKnownHostResponse" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          selector: __S(2112, __c264, 0),
+          selector: __S(2120, __c265, 0),
           ref_name: S.String,
           ref_type: S.String,
         }),
@@ -21937,7 +21952,7 @@ function __c263(j: number): any {
           workspace: S.String.pipe(T.Label()),
           repo_slug: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          target: __S(2104, __c263, 0),
+          target: __S(2112, __c264, 0),
           enabled: S.optional(S.Boolean),
           cron_pattern: S.String,
         }).pipe(
@@ -21950,7 +21965,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "CreateRepositoryPipelineScheduleRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21969,15 +21984,15 @@ function __c264(j: number): any {
             type: S.String,
             ref_type: S.optional(S.String),
             ref_name: S.optional(S.String),
-            commit: S.optional(__S(2693, __c336, 5)),
-            selector: S.optional(__S(2112, __c264, 0)),
+            commit: S.optional(__S(2701, __c337, 5)),
+            selector: S.optional(__S(2120, __c265, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PipelineRefTarget" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21985,7 +22000,7 @@ function __c265(j: number): any {
           type: S.String,
           uuid: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          target: S.optional(__S(2113, __c264, 1)),
+          target: S.optional(__S(2121, __c265, 1)),
           cron_pattern: S.optional(S.String),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
@@ -21993,7 +22008,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "CreateRepositoryPipelineScheduleResponse" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22015,7 +22030,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "CreateRepositoryPipelineVariableRequest" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22032,7 +22047,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "CreateRepositoryRunnerRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22051,7 +22066,7 @@ function __c268(j: number): any {
           S.Struct({
             type: S.String,
             status: S.optional(S.String),
-            version: S.optional(__S(2144, __c268, 0)),
+            version: S.optional(__S(2152, __c269, 0)),
             updated_on: S.optional(S.String),
             cordoned: S.optional(S.Boolean),
           }),
@@ -22073,7 +22088,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "PipelineRunnerOauthClient" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22082,15 +22097,15 @@ function __c269(j: number): any {
           uuid: S.optional(S.String),
           name: S.optional(S.String),
           labels: S.optional(__S(480, __c60, 0)),
-          state: S.optional(__S(2145, __c268, 1)),
+          state: S.optional(__S(2153, __c269, 1)),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
-          oauth_client: S.optional(__S(2146, __c268, 2)),
+          oauth_client: S.optional(__S(2154, __c269, 2)),
         }),
       ).annotate({ identifier: "CreateRepositoryRunnerResponse" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22108,7 +22123,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "CreateSnippetRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22126,7 +22141,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "CreateSnippetResponse" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22135,14 +22150,14 @@ function __c272(j: number): any {
           encoded_id: S.String.pipe(T.Label()),
           type: S.optional(S.String),
           links: S.optional(__S(472, __c59, 0)),
-          snippet: S.optional(__S(2184, __c273, 0)),
+          snippet: S.optional(__S(2192, __c274, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/snippets/{workspace}/{encoded_id}/comments", code: 200 }),
         ),
       ).annotate({ identifier: "CreateSnippetCommentRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22163,19 +22178,19 @@ function __c273(j: number): any {
       ).annotate({ identifier: "Snippet" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           links: S.optional(__S(472, __c59, 0)),
-          snippet: S.optional(__S(2184, __c273, 0)),
+          snippet: S.optional(__S(2192, __c274, 0)),
         }),
       ).annotate({ identifier: "CreateSnippetCommentResponse" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22183,12 +22198,12 @@ function __c275(j: number): any {
           workspace: S.String.pipe(T.Label()),
           repo_slug: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(2690, __c336, 2)),
+          links: S.optional(__S(2698, __c337, 2)),
           name: S.optional(S.String),
-          target: S.optional(__S(2693, __c336, 5)),
+          target: S.optional(__S(2701, __c337, 5)),
           message: S.optional(S.String),
           date: S.optional(S.String),
-          tagger: S.optional(__S(2680, __c335, 0)),
+          tagger: S.optional(__S(2688, __c336, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -22199,23 +22214,23 @@ function __c275(j: number): any {
       ).annotate({ identifier: "CreateTagRequest" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(2690, __c336, 2)),
+          links: S.optional(__S(2698, __c337, 2)),
           name: S.optional(S.String),
-          target: S.optional(__S(2693, __c336, 5)),
+          target: S.optional(__S(2701, __c337, 5)),
           message: S.optional(S.String),
           date: S.optional(S.String),
-          tagger: S.optional(__S(2680, __c335, 0)),
+          tagger: S.optional(__S(2688, __c336, 0)),
         }),
       ).annotate({ identifier: "CreateTagResponse" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22225,12 +22240,12 @@ function __c277(j: number): any {
           url: S.String,
           active: S.optional(S.Boolean),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          events: __S(2664, __c333, 0),
+          events: __S(2672, __c334, 0),
         }).pipe(T.Http({ method: "POST", uri: "/workspaces/{workspace}/hooks", code: 200 })),
       ).annotate({ identifier: "CreateWorkspaceHookRequest" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22246,7 +22261,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "CreateWorkspaceRunnerRequest" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22265,7 +22280,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "CreateWorkspaceSnippetRequest" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22283,7 +22298,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "DeclinePullRequestRequest" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22303,7 +22318,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "DeleteAnnotationRequest" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22311,7 +22326,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "DeleteAppRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22329,7 +22344,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "DeleteBranchRequest" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22347,7 +22362,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "DeleteBranchRestrictionRequest" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22366,7 +22381,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "DeleteCommitCommentRequest" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22385,7 +22400,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "DeleteDeploymentVariableRequest" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22403,7 +22418,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "DeleteDownloadRequest" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22421,7 +22436,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentForRepositoryRequest" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22439,7 +22454,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "AddDefaultReviewerRequest" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -22447,7 +22462,7 @@ function __c290(j: number): any {
       });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22464,7 +22479,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "DeleteGpgKeyRequest" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22481,7 +22496,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "DeletePipelineVariableForWorkspaceRequest" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22498,7 +22513,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22516,7 +22531,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "DeleteProjectDeployKeyRequest" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22534,7 +22549,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "DeleteProjectGroupPermissionRequest" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22552,7 +22567,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "DeleteProjectUserPermissionRequest" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22571,7 +22586,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "DeletePullRequestCommentRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22590,7 +22605,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "DeletePullRequestTaskRequest" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22609,7 +22624,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "DeleteReportRequest" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22623,7 +22638,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryRequest" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22640,13 +22655,13 @@ function __c301(j: number): any {
           created_on: S.optional(S.String),
           added_on: S.optional(S.String),
           last_used: S.optional(S.String),
-          subkeys: S.optional(__S(2426, __c303, 2)),
-          links: S.optional(__S(2440, __c305, 0)),
+          subkeys: S.optional(__S(2434, __c304, 2)),
+          links: S.optional(__S(2448, __c306, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/users/{selected_user}/gpg-keys", code: 200 })),
       ).annotate({ identifier: "AddGpgKeyRequest" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22662,16 +22677,16 @@ function __c302(j: number): any {
           created_on: S.optional(S.String),
           added_on: S.optional(S.String),
           last_used: S.optional(S.String),
-          subkeys: S.optional(__S(2426, __c303, 2)),
-          links: S.optional(__S(2440, __c305, 0)),
+          subkeys: S.optional(__S(2434, __c304, 2)),
+          links: S.optional(__S(2448, __c306, 0)),
         }),
       ).annotate({ identifier: "AddGpgKeyResponse" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2425, __c303, 1)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(2433, __c304, 1)));
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
@@ -22687,17 +22702,17 @@ function __c303(j: number): any {
             created_on: S.optional(S.String),
             added_on: S.optional(S.String),
             last_used: S.optional(S.String),
-            subkeys: S.optional(__S(2424, __c303, 0)),
-            links: S.optional(__S(2440, __c305, 0)),
+            subkeys: S.optional(__S(2432, __c304, 0)),
+            links: S.optional(__S(2448, __c306, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "GPGAccountKey" });
     case 2:
-      return S.Array(__S(2425, __c303, 1));
+      return S.Array(__S(2433, __c304, 1));
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22708,17 +22723,17 @@ function __c304(j: number): any {
       ).annotate({ identifier: "Link" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2432, __c304, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "GPGAccountKeyLinks" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22736,7 +22751,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryDeployKeyRequest" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22754,7 +22769,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryGroupPermissionRequest" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22772,7 +22787,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryHookRequest" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22790,7 +22805,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryPipelineCacheRequest" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22808,7 +22823,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryPipelineCachesRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22825,7 +22840,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryPipelineKeyPairRequest" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22843,7 +22858,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryPipelineKnownHostRequest" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22861,7 +22876,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryPipelineScheduleRequest" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22879,7 +22894,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryPipelineVariableRequest" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22897,7 +22912,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryRunnerRequest" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22915,13 +22930,13 @@ function __c316(j: number): any {
       ).annotate({ identifier: "AddProjectDefaultReviewerRequest" });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(2544, __c318, 0)),
+          links: S.optional(__S(2552, __c319, 0)),
           created_on: S.optional(S.String),
           display_name: S.optional(S.String),
           uuid: S.optional(S.String),
@@ -22934,23 +22949,23 @@ function __c317(j: number): any {
       ).annotate({ identifier: "AddProjectDefaultReviewerResponse" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            avatar: S.optional(__S(2432, __c304, 0)),
-            self: S.optional(__S(2432, __c304, 0)),
-            html: S.optional(__S(2432, __c304, 0)),
-            repositories: S.optional(__S(2432, __c304, 0)),
+            avatar: S.optional(__S(2440, __c305, 0)),
+            self: S.optional(__S(2440, __c305, 0)),
+            html: S.optional(__S(2440, __c305, 0)),
+            repositories: S.optional(__S(2440, __c305, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "UserLinks" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22968,7 +22983,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "DeleteRepositoryUserPermissionRequest" });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22979,7 +22994,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "DeleteSnippetRequest" });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22997,7 +23012,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "DeleteSnippetCommentRequest" });
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23015,7 +23030,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "DeleteSnippetRevisionRequest" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23028,7 +23043,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "DeleteSshKeyRequest" });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23046,7 +23061,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "DeleteTagRequest" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23059,7 +23074,7 @@ function __c325(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceHookRequest" });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23076,7 +23091,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "DeleteWorkspaceRunnerRequest" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23084,11 +23099,11 @@ function __c327(j: number): any {
           workspace: S.String.pipe(T.Label()),
           repo_slug: S.String.pipe(T.Label()),
           type: S.optional(S.String),
-          links: S.optional(__S(2689, __c336, 1)),
+          links: S.optional(__S(2697, __c337, 1)),
           uuid: S.optional(S.String),
           full_name: S.optional(S.String),
           is_private: S.optional(S.Boolean),
-          parent: S.optional(__S(2695, __c336, 7)),
+          parent: S.optional(__S(2703, __c337, 7)),
           scm: S.optional(S.String),
           owner: S.optional(S.Unknown),
           name: S.optional(S.String),
@@ -23101,15 +23116,15 @@ function __c327(j: number): any {
           has_wiki: S.optional(S.Boolean),
           fork_policy: S.optional(S.String),
           enforced_signed_commits: S.optional(S.Boolean),
-          project: S.optional(__S(2656, __c332, 0)),
-          mainbranch: S.optional(__S(2694, __c336, 6)),
+          project: S.optional(__S(2664, __c333, 0)),
+          mainbranch: S.optional(__S(2702, __c337, 6)),
         }).pipe(
           T.Http({ method: "POST", uri: "/repositories/{workspace}/{repo_slug}/forks", code: 200 }),
         ),
       ).annotate({ identifier: "ForkRepositoryRequest" });
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23119,7 +23134,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "GetAddonClientKeyRequest" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23138,7 +23153,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "AddRepositoryDeployKeyRequest" });
   }
 }
-function __c330(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23150,18 +23165,18 @@ function __c330(j: number): any {
       ).annotate({ identifier: "CommitSummary" });
   }
 }
-function __c331(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            avatar: S.optional(__S(2432, __c304, 0)),
-            self: S.optional(__S(2432, __c304, 0)),
-            html: S.optional(__S(2432, __c304, 0)),
-            members: S.optional(__S(2432, __c304, 0)),
-            projects: S.optional(__S(2432, __c304, 0)),
-            repositories: S.optional(__S(2432, __c304, 0)),
+            avatar: S.optional(__S(2440, __c305, 0)),
+            self: S.optional(__S(2440, __c305, 0)),
+            html: S.optional(__S(2440, __c305, 0)),
+            members: S.optional(__S(2440, __c305, 0)),
+            projects: S.optional(__S(2440, __c305, 0)),
+            repositories: S.optional(__S(2440, __c305, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -23171,7 +23186,7 @@ function __c331(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2648, __c331, 0)),
+            links: S.optional(__S(2656, __c332, 0)),
             created_on: S.optional(S.String),
             display_name: S.optional(S.String),
             uuid: S.optional(S.String),
@@ -23182,23 +23197,23 @@ function __c331(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          html: S.optional(__S(2432, __c304, 0)),
-          avatar: S.optional(__S(2432, __c304, 0)),
+          html: S.optional(__S(2440, __c305, 0)),
+          avatar: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "ProjectLinks" });
   }
 }
-function __c332(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2650, __c331, 2)),
+            links: S.optional(__S(2658, __c332, 2)),
             uuid: S.optional(S.String),
             key: S.optional(S.String),
-            owner: S.optional(__S(2649, __c331, 1)),
+            owner: S.optional(__S(2657, __c332, 1)),
             name: S.optional(S.String),
             description: S.optional(S.String),
             is_private: S.optional(S.Boolean),
@@ -23212,19 +23227,19 @@ function __c332(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c333(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c334(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c335(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23239,31 +23254,31 @@ function __c335(j: number): any {
       ).annotate({ identifier: "Author" });
   }
 }
-function __c336(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2432, __c304, 0));
+      return S.Array(__S(2440, __c305, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2432, __c304, 0)),
-          html: S.optional(__S(2432, __c304, 0)),
-          avatar: S.optional(__S(2432, __c304, 0)),
-          pullrequests: S.optional(__S(2432, __c304, 0)),
-          commits: S.optional(__S(2432, __c304, 0)),
-          forks: S.optional(__S(2432, __c304, 0)),
-          watchers: S.optional(__S(2432, __c304, 0)),
-          downloads: S.optional(__S(2432, __c304, 0)),
-          clone: S.optional(__S(2688, __c336, 0)),
-          hooks: S.optional(__S(2432, __c304, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
+          html: S.optional(__S(2440, __c305, 0)),
+          avatar: S.optional(__S(2440, __c305, 0)),
+          pullrequests: S.optional(__S(2440, __c305, 0)),
+          commits: S.optional(__S(2440, __c305, 0)),
+          forks: S.optional(__S(2440, __c305, 0)),
+          watchers: S.optional(__S(2440, __c305, 0)),
+          downloads: S.optional(__S(2440, __c305, 0)),
+          clone: S.optional(__S(2696, __c337, 0)),
+          hooks: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "RepositoryLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(__S(2432, __c304, 0)),
-          commits: S.optional(__S(2432, __c304, 0)),
-          html: S.optional(__S(2432, __c304, 0)),
+          self: S.optional(__S(2440, __c305, 0)),
+          commits: S.optional(__S(2440, __c305, 0)),
+          html: S.optional(__S(2440, __c305, 0)),
         }),
       ).annotate({ identifier: "BranchLinks" });
     case 3:
@@ -23281,7 +23296,7 @@ function __c336(j: number): any {
         ),
       ).annotate({ identifier: "Participant" });
     case 4:
-      return S.Array(__S(2691, __c336, 3));
+      return S.Array(__S(2699, __c337, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
@@ -23289,13 +23304,13 @@ function __c336(j: number): any {
             type: S.String,
             hash: S.optional(S.String),
             date: S.optional(S.String),
-            author: S.optional(__S(2680, __c335, 0)),
-            committer: S.optional(__S(2680, __c335, 0)),
+            author: S.optional(__S(2688, __c336, 0)),
+            committer: S.optional(__S(2688, __c336, 0)),
             message: S.optional(S.String),
-            summary: S.optional(__S(2640, __c330, 0)),
-            parents: S.optional(__S(2672, __c334, 0)),
-            repository: S.optional(S.suspend(() => __S(2695, __c336, 7))),
-            participants: S.optional(__S(2692, __c336, 4)),
+            summary: S.optional(__S(2648, __c331, 0)),
+            parents: S.optional(__S(2680, __c335, 0)),
+            repository: S.optional(S.suspend(() => __S(2703, __c337, 7))),
+            participants: S.optional(__S(2700, __c337, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -23305,10 +23320,10 @@ function __c336(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2690, __c336, 2)),
+            links: S.optional(__S(2698, __c337, 2)),
             name: S.optional(S.String),
-            target: S.optional(__S(2693, __c336, 5)),
-            merge_strategies: S.optional(__S(2664, __c333, 0)),
+            target: S.optional(__S(2701, __c337, 5)),
+            merge_strategies: S.optional(__S(2672, __c334, 0)),
             default_merge_strategy: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -23319,11 +23334,11 @@ function __c336(j: number): any {
         S.StructWithRest(
           S.Struct({
             type: S.String,
-            links: S.optional(__S(2689, __c336, 1)),
+            links: S.optional(__S(2697, __c337, 1)),
             uuid: S.optional(S.String),
             full_name: S.optional(S.String),
             is_private: S.optional(S.Boolean),
-            parent: S.optional(__S(2695, __c336, 7)),
+            parent: S.optional(__S(2703, __c337, 7)),
             scm: S.optional(S.String),
             owner: S.optional(S.Unknown),
             name: S.optional(S.String),
@@ -23336,33 +23351,33 @@ function __c336(j: number): any {
             has_wiki: S.optional(S.Boolean),
             fork_policy: S.optional(S.String),
             enforced_signed_commits: S.optional(S.Boolean),
-            project: S.optional(__S(2656, __c332, 0)),
-            mainbranch: S.optional(__S(2694, __c336, 6)),
+            project: S.optional(__S(2664, __c333, 0)),
+            mainbranch: S.optional(__S(2702, __c337, 6)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Repository" });
   }
 }
-function __c337(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           key: S.optional(S.String),
-          repository: S.optional(__S(2695, __c336, 7)),
+          repository: S.optional(__S(2703, __c337, 7)),
           comment: S.optional(S.String),
           label: S.optional(S.String),
           added_on: S.optional(S.String),
           last_used: S.optional(S.String),
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           owner: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "AddRepositoryDeployKeyResponse" });
   }
 }
-function __c338(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23382,7 +23397,7 @@ function __c338(j: number): any {
       ).annotate({ identifier: "GetAnnotationRequest" });
   }
 }
-function __c339(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23414,7 +23429,7 @@ function __c339(j: number): any {
       ).annotate({ identifier: "PaginatedAnnotations" });
   }
 }
-function __c340(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23432,7 +23447,7 @@ function __c340(j: number): any {
       ).annotate({ identifier: "GetBranchRequest" });
   }
 }
-function __c341(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23450,7 +23465,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "GetBranchRestrictionRequest" });
   }
 }
-function __c342(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23468,7 +23483,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "GetCommitRequest" });
   }
 }
-function __c343(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23476,18 +23491,18 @@ function __c343(j: number): any {
           type: S.String,
           hash: S.optional(S.String),
           date: S.optional(S.String),
-          author: S.optional(__S(2680, __c335, 0)),
-          committer: S.optional(__S(2680, __c335, 0)),
+          author: S.optional(__S(2688, __c336, 0)),
+          committer: S.optional(__S(2688, __c336, 0)),
           message: S.optional(S.String),
-          summary: S.optional(__S(2640, __c330, 0)),
-          parents: S.optional(__S(2672, __c334, 0)),
-          repository: S.optional(__S(2695, __c336, 7)),
-          participants: S.optional(__S(2692, __c336, 4)),
+          summary: S.optional(__S(2648, __c331, 0)),
+          parents: S.optional(__S(2680, __c335, 0)),
+          repository: S.optional(__S(2703, __c337, 7)),
+          participants: S.optional(__S(2700, __c337, 4)),
         }),
       ).annotate({ identifier: "GetCommitResponse" });
   }
 }
-function __c344(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23506,7 +23521,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "GetCommitBuildStatusRequest" });
   }
 }
-function __c345(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23530,18 +23545,18 @@ function __c345(j: number): any {
           id: S.optional(S.Number),
           created_on: S.optional(S.String),
           updated_on: S.optional(S.String),
-          content: S.optional(__S(2640, __c330, 0)),
+          content: S.optional(__S(2648, __c331, 0)),
           user: S.optional(S.Unknown),
           deleted: S.optional(S.Boolean),
           parent: S.optional(S.Unknown),
-          inline: S.optional(__S(768, __c96, 0)),
-          links: S.optional(__S(769, __c96, 1)),
-          commit: S.optional(__S(2693, __c336, 5)),
+          inline: S.optional(__S(776, __c97, 0)),
+          links: S.optional(__S(777, __c97, 1)),
+          commit: S.optional(__S(2701, __c337, 5)),
         }),
       ).annotate({ identifier: "GetCommitCommentResponse" });
   }
 }
-function __c346(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23549,7 +23564,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "GetCurrentUserRequest" });
   }
 }
-function __c347(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23559,7 +23574,7 @@ function __c347(j: number): any {
       ).annotate({ identifier: "GetCurrentUserEmailRequest" });
   }
 }
-function __c348(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23571,20 +23586,20 @@ function __c348(j: number): any {
       ).annotate({ identifier: "GetCurrentUserWorkspacePermissionRequest" });
   }
 }
-function __c349(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           user: S.optional(S.Unknown),
           workspace: S.optional(__S(520, __c65, 0)),
         }),
       ).annotate({ identifier: "GetCurrentUserWorkspacePermissionResponse" });
   }
 }
-function __c350(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23598,14 +23613,14 @@ function __c350(j: number): any {
           label: S.optional(S.String),
           created_on: S.optional(S.String),
           last_used: S.optional(S.String),
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           owner: S.optional(S.Unknown),
           fingerprint: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/users/{selected_user}/ssh-keys", code: 200 })),
       ).annotate({ identifier: "AddSshKeyRequest" });
   }
 }
-function __c351(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23617,7 +23632,7 @@ function __c351(j: number): any {
           label: S.optional(S.String),
           created_on: S.optional(S.String),
           last_used: S.optional(S.String),
-          links: S.optional(__S(2440, __c305, 0)),
+          links: S.optional(__S(2448, __c306, 0)),
           owner: S.optional(S.Unknown),
           expires_on: S.optional(S.String),
           fingerprint: S.optional(S.String),
@@ -23625,7 +23640,7 @@ function __c351(j: number): any {
       ).annotate({ identifier: "AddSshKeyResponse" });
   }
 }
-function __c352(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23643,7 +23658,7 @@ function __c352(j: number): any {
       ).annotate({ identifier: "GetDefaultReviewerRequest" });
   }
 }
-function __c353(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23665,13 +23680,13 @@ function __c353(j: number): any {
           type: S.String,
           uuid: S.optional(S.String),
           state: S.optional(S.Unknown),
-          environment: S.optional(__S(2840, __c355, 0)),
-          release: S.optional(__S(2832, __c354, 0)),
+          environment: S.optional(__S(2848, __c356, 0)),
+          release: S.optional(__S(2840, __c355, 0)),
         }),
       ).annotate({ identifier: "GetDeploymentForRepositoryResponse" });
   }
 }
-function __c354(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23681,7 +23696,7 @@ function __c354(j: number): any {
             uuid: S.optional(S.String),
             name: S.optional(S.String),
             url: S.optional(S.String),
-            commit: S.optional(__S(2693, __c336, 5)),
+            commit: S.optional(__S(2701, __c337, 5)),
             created_on: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -23689,7 +23704,7 @@ function __c354(j: number): any {
       ).annotate({ identifier: "DeploymentRelease" });
   }
 }
-function __c355(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23704,7 +23719,7 @@ function __c355(j: number): any {
       ).annotate({ identifier: "DeploymentEnvironment" });
   }
 }
-function __c356(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23713,8 +23728,8 @@ function __c356(j: number): any {
             type: S.String,
             uuid: S.optional(S.String),
             state: S.optional(S.Unknown),
-            environment: S.optional(__S(2840, __c355, 0)),
-            release: S.optional(__S(2832, __c354, 0)),
+            environment: S.optional(__S(2848, __c356, 0)),
+            release: S.optional(__S(2840, __c355, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -23735,12 +23750,12 @@ function __c356(j: number): any {
         ),
       ).annotate({ identifier: "GetDeploymentsForRepositoryRequest" });
     case 2:
-      return S.Array(__S(2848, __c356, 0));
+      return S.Array(__S(2856, __c357, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
-          values: __S(2850, __c356, 2),
+          values: __S(2858, __c357, 2),
           size: S.optional(S.Number),
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
@@ -23749,7 +23764,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "PaginatedDeployments" });
   }
 }
-function __c357(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23769,13 +23784,13 @@ function __c357(j: number): any {
       ).annotate({ identifier: "GetDeploymentVariablesRequest" });
   }
 }
-function __c358(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
-          values: __S(1425, __c178, 1),
+          values: __S(1433, __c179, 1),
           size: S.optional(S.Number),
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
@@ -23784,7 +23799,7 @@ function __c358(j: number): any {
       ).annotate({ identifier: "PaginatedDeploymentVariable" });
   }
 }
-function __c359(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23809,7 +23824,7 @@ function __c359(j: number): any {
       ).annotate({ identifier: "GetDiffRequest" });
   }
 }
-function __c360(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
@@ -23817,7 +23832,7 @@ function __c360(j: number): any {
       });
   }
 }
-function __c361(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23848,14 +23863,14 @@ function __c361(j: number): any {
             status: S.optional(S.String),
             lines_added: S.optional(S.Number),
             lines_removed: S.optional(S.Number),
-            old: S.optional(__S(2896, __c362, 0)),
-            new: S.optional(__S(2896, __c362, 0)),
+            old: S.optional(__S(2904, __c363, 0)),
+            new: S.optional(__S(2904, __c363, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Diffstat" });
     case 2:
-      return S.Array(__S(2889, __c361, 1));
+      return S.Array(__S(2897, __c362, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23864,12 +23879,12 @@ function __c361(j: number): any {
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
           previous: S.optional(S.String),
-          values: __S(2890, __c361, 2),
+          values: __S(2898, __c362, 2),
         }),
       ).annotate({ identifier: "PaginatedDiffstats" });
   }
 }
-function __c362(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23877,7 +23892,7 @@ function __c362(j: number): any {
           S.Struct({
             type: S.String,
             path: S.optional(S.String),
-            commit: S.optional(__S(2693, __c336, 5)),
+            commit: S.optional(__S(2701, __c337, 5)),
             attributes: S.optional(S.String),
             escaped_path: S.optional(S.String),
           }),
@@ -23886,7 +23901,7 @@ function __c362(j: number): any {
       ).annotate({ identifier: "CommitFile" });
   }
 }
-function __c363(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23904,7 +23919,7 @@ function __c363(j: number): any {
       ).annotate({ identifier: "GetDownloadRequest" });
   }
 }
-function __c364(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23921,7 +23936,7 @@ function __c364(j: number): any {
       ).annotate({ identifier: "GetEffectiveRepositoryBranchingModelRequest" });
   }
 }
-function __c365(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23931,15 +23946,15 @@ function __c365(j: number): any {
         }),
       ).annotate({ identifier: "ProjectBranchingModelBranchTypesItem" });
     case 1:
-      return S.Array(__S(2920, __c365, 0));
+      return S.Array(__S(2928, __c366, 0));
   }
 }
-function __c366(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          branch: S.optional(__S(2694, __c336, 6)),
+          branch: S.optional(__S(2702, __c337, 6)),
           name: S.String,
           use_mainbranch: S.Boolean,
         }),
@@ -23948,14 +23963,14 @@ function __c366(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          branch_types: S.optional(__S(2921, __c365, 1)),
-          development: S.optional(__S(2928, __c366, 0)),
-          production: S.optional(__S(2928, __c366, 0)),
+          branch_types: S.optional(__S(2929, __c366, 1)),
+          development: S.optional(__S(2936, __c367, 0)),
+          production: S.optional(__S(2936, __c367, 0)),
         }),
       ).annotate({ identifier: "GetEffectiveRepositoryBranchingModelResponse" });
   }
 }
-function __c367(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23973,7 +23988,7 @@ function __c367(j: number): any {
       ).annotate({ identifier: "GetEnvironmentForRepositoryRequest" });
   }
 }
-function __c368(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23991,12 +24006,12 @@ function __c368(j: number): any {
         ),
       ).annotate({ identifier: "GetEnvironmentsForRepositoryRequest" });
     case 1:
-      return S.Array(__S(2840, __c355, 0));
+      return S.Array(__S(2848, __c356, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           page: S.optional(S.Number),
-          values: __S(2945, __c368, 1),
+          values: __S(2953, __c369, 1),
           size: S.optional(S.Number),
           pagelen: S.optional(S.Number),
           next: S.optional(S.String),
