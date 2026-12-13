@@ -50,6 +50,8 @@ export interface SessionListItem {
   isPublic: boolean;
   kind: string | null;
   lastActivityAt: string;
+  linkClaimedByUsername?: string | undefined;
+  linkUnverified?: boolean | undefined;
   model: string | null;
   outputTokens: number | null;
   prompt: string | null;
@@ -528,7 +530,7 @@ export interface UnshareSessionRequest {
   session_id: string;
 }
 export type GetSessionError = EntireOpError;
-/** A single session **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Separate anonymous exception: with no bearer, X-Anon-Repo can authorize public-repository reads when anonymous signing is configured; a separate checkpoint-storage repository must also be public. This exception is outside the user/plugin credential labels. */
+/** A single session **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Separate anonymous exception: with no bearer, X-Anon-Repo can authorize public-repository reads on the isolated anonymous deployment; a separate checkpoint-storage repository must also be public. This exception is outside the user/plugin credential labels. */
 export const getSession: API.OperationMethod<
   GetSessionRequest,
   SessionListItem,
@@ -582,7 +584,7 @@ export const getSessionSubagentTranscript: API.OperationMethod<
 }));
 
 export type GetSessionTranscriptError = EntireOpError;
-/** A session's full transcript as a message tree **Accepted credentials:** User token, Plugin installation token. A session's full transcript, merged across all of its checkpoints. When the session has been shared, it is served from that public snapshot, so it stays readable after sharing. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Live reads require pull on the repository storing the checkpoint payload (contents:read for plugin installations). Other authorized automation principals are accepted. Separate public/share exceptions: with no bearer, X-Anon-Repo supports public-repository reads when anonymous signing is configured; the storage repository must be readable for live content. A caller without storage-repository access, including a tokenless caller without X-Anon-Repo, may instead read an existing visible share snapshot, even for a private repository. Missing or disabled shares return 404; access-check failures do not fall back to snapshots. These exceptions are outside the user/plugin credential labels. */
+/** A session's full transcript as a message tree **Accepted credentials:** User token, Plugin installation token. A session's full transcript, merged across all of its checkpoints. When the session has been shared, it is served from that public snapshot, so it stays readable after sharing. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Live reads require pull on the repository storing the checkpoint payload (contents:read for plugin installations). Other authorized automation principals are accepted. Separate public/share exceptions: with no bearer, X-Anon-Repo supports public-repository reads on the isolated anonymous deployment; the storage repository must be readable for live content. A caller without storage-repository access, including a tokenless caller without X-Anon-Repo, may instead read an existing visible share snapshot, even for a private repository. Missing or disabled shares return 404; access-check failures do not fall back to snapshots. These exceptions are outside the user/plugin credential labels. */
 export const getSessionTranscript: API.OperationMethod<
   GetSessionTranscriptRequest,
   SessionTranscriptOutputBody,
@@ -672,7 +674,7 @@ export const getSharedSessionTranscript: API.OperationMethod<
 }));
 
 export type ListSessionsError = EntireOpError;
-/** Sessions in a repository **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Separate anonymous exception: with no bearer, X-Anon-Repo can authorize public-repository reads when anonymous signing is configured; a separate checkpoint-storage repository must also be public. This exception is outside the user/plugin credential labels. */
+/** Sessions in a repository **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Separate anonymous exception: with no bearer, X-Anon-Repo can authorize public-repository reads on the isolated anonymous deployment; a separate checkpoint-storage repository must also be public. This exception is outside the user/plugin credential labels. */
 export const listSessions: API.PaginatedOperationMethod<
   ListSessionsRequest,
   RepoSessionsOutputBody,
@@ -887,6 +889,8 @@ function __c1(j: number): any {
           isPublic: S.Boolean,
           kind: S.NullOr(S.String),
           lastActivityAt: S.String,
+          linkClaimedByUsername: S.optional(S.String),
+          linkUnverified: S.optional(S.Boolean),
           model: S.NullOr(S.String),
           outputTokens: S.NullOr(S.Number),
           prompt: S.NullOr(S.String),

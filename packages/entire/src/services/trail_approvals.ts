@@ -215,6 +215,8 @@ export interface SubmitChangeApprovalRequest {
   /** Required and non-blank for request_changes. */
   body?: string | undefined;
   event: SubmitChangeApprovalRequestEvent | (string & {});
+  /** The full SHA of the head commit the caller reviewed. When set, the decision is recorded only if the Trail branch's head is still this commit, and it is recorded on this commit; otherwise the request fails with 409 approval_head_mismatch, 422 head_unresolved when the branch has no head, or 503 service_unavailable when the head cannot be read right now. Omitted records the decision on whatever the head is. */
+  expected_head_sha?: string | undefined;
 }
 export type TrailGatesResponseBlockingFailuresList = Array<GateResult>;
 export type TrailGatesResponseGatesList = Array<GateResult>;
@@ -249,9 +251,11 @@ export interface SubmitTrailApprovalBySlugRequest {
   /** Required and non-blank for request_changes. */
   body?: string | undefined;
   event: SubmitTrailApprovalBySlugRequestEvent | (string & {});
+  /** The full SHA of the head commit the caller reviewed. When set, the decision is recorded only if the Trail branch's head is still this commit, and it is recorded on this commit; otherwise the request fails with 409 approval_head_mismatch, 422 head_unresolved when the branch has no head, or 503 service_unavailable when the head cannot be read right now. Omitted records the decision on whatever the head is. */
+  expected_head_sha?: string | undefined;
 }
 export type GetChangeMergeabilityError = EntireOpError;
-/** Get merge readiness for a change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read when the repository is public and anonymous signing is configured; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
+/** Get merge readiness for a change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read on the isolated anonymous deployment when the repository is public; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
 export const getChangeMergeability: API.OperationMethod<
   GetChangeMergeabilityRequest,
   TrailMergeabilityResponse,
@@ -269,7 +273,7 @@ export const getChangeMergeability: API.OperationMethod<
 }));
 
 export type ListChangeApprovalsError = EntireOpError;
-/** List a change's recorded approval decisions (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read when the repository is public and anonymous signing is configured; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
+/** List a change's recorded approval decisions (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read on the isolated anonymous deployment when the repository is public; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
 export const listChangeApprovals: API.OperationMethod<
   ListChangeApprovalsRequest,
   TrailApprovalsResponse,
@@ -587,6 +591,7 @@ function __c7(j: number): any {
           number: S.String.pipe(T.Label()),
           body: S.optional(S.String),
           event: S.String,
+          expected_head_sha: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -633,6 +638,7 @@ function __c9(j: number): any {
           number: S.String.pipe(T.Label()),
           body: S.optional(S.String),
           event: S.String,
+          expected_head_sha: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",

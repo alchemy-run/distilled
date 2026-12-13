@@ -507,10 +507,14 @@ export interface ListPluginInstallationsRequest {
 }
 /** active, suspended, or deleting */
 export type PluginInstallationSummaryLifecycleState = "active" | "suspended" | "deleting";
+/** Accepted permissions, as a map of resource to access level. */
+export type PluginInstallationSummaryPermissionsMap = { [key: string]: string | undefined };
 export interface PluginInstallationSummary {
   id: string;
   /** active, suspended, or deleting */
   lifecycle_state: PluginInstallationSummaryLifecycleState;
+  /** Accepted permissions, as a map of resource to access level. */
+  permissions: PluginInstallationSummaryPermissionsMap;
   project_id: string;
   [key: string]: unknown;
 }
@@ -867,7 +871,7 @@ export interface ValidatePluginTemplateConnectOutputBody {
   [key: string]: unknown;
 }
 export type ConnectPluginTemplateError = EntireOpError;
-/** Connect a self-hosted server from a template Requires project#manage on project_id. A mirrored project may own an instance. Creates an instance plugin that the project owns, from the template and the connect token, and installs it in the project. The profile output carries the install receipt, and redirect_to when the server registers a post-install URL. Every connect creates a new instance: a key connects once. A key that any plugin holds answers 409 with key_in_use; the server starts again with a new key. A failed install leaves the key free to retry, unless the installation was written: then the answer is 503, and the server starts again with a new key. A core outside the project's jurisdiction answers 421 with the project's home core; retry there. */
+/** Connect a self-hosted server from a template Requires project#manage on project_id. A mirrored project may own an instance. Creates an instance plugin that the project owns, from the template and the connect token, and installs it in the project. The profile output carries the install receipt, and redirect_to when the server registers a post-install URL. The receipt's template claim names the template, and its plugin_id names the instance. Every connect creates a new instance: a key connects once. A key that any plugin holds answers 409 with key_in_use; the server starts again with a new key. A failed install leaves the key free to retry, unless the installation was written: then the answer is 503, and the server starts again with a new key. A core outside the project's jurisdiction answers 421 with the project's home core; retry there. */
 export const connectPluginTemplate: API.OperationMethod<
   ConnectPluginTemplateRequest,
   ConnectPluginTemplateOutputBody,
@@ -911,7 +915,7 @@ export const createPluginInstallationAccessToken: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<CreatePluginInstallationAccessTokenRequest>,
-  output: __S(138, __c17, 2) as any as S.Schema<PluginAccessTokenOutputBody>,
+  output: __S(137, __c17, 1) as any as S.Schema<PluginAccessTokenOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -928,8 +932,8 @@ export const createPluginRegistration: API.OperationMethod<
   CreatePluginRegistrationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreatePluginRegistrationRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<PluginRegistration>,
+  input: __S(200, __c25, 0) as any as S.Schema<CreatePluginRegistrationRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<PluginRegistration>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -946,8 +950,8 @@ export const deletePluginInstallation: API.OperationMethod<
   DeletePluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DeletePluginInstallationRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<DeletePluginInstallationResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeletePluginInstallationRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeletePluginInstallationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -964,8 +968,8 @@ export const deletePluginRegistration: API.OperationMethod<
   DeletePluginRegistrationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DeletePluginRegistrationRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<DeletePluginRegistrationResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<DeletePluginRegistrationRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeletePluginRegistrationResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -982,8 +986,8 @@ export const getPlugin: API.OperationMethod<
   GetPluginError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetPluginRequest>,
-  output: __S(203, __c25, 3) as any as S.Schema<Plugin>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetPluginRequest>,
+  output: __S(211, __c26, 3) as any as S.Schema<Plugin>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1000,8 +1004,8 @@ export const getPluginInstallation: API.OperationMethod<
   GetPluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetPluginInstallationRequest>,
-  output: __S(251, __c31, 3) as any as S.Schema<GetPluginInstallationOutputBody>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetPluginInstallationRequest>,
+  output: __S(259, __c32, 3) as any as S.Schema<GetPluginInstallationOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1018,8 +1022,8 @@ export const getPluginRegistration: API.OperationMethod<
   GetPluginRegistrationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetPluginRegistrationRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<PluginRegistration>,
+  input: __S(264, __c33, 0) as any as S.Schema<GetPluginRegistrationRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<PluginRegistration>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1036,8 +1040,8 @@ export const getProjectPluginInstallation: API.OperationMethod<
   GetProjectPluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetProjectPluginInstallationRequest>,
-  output: __S(265, __c33, 1) as any as S.Schema<GetProjectPluginInstallationOutputBody>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetProjectPluginInstallationRequest>,
+  output: __S(273, __c34, 1) as any as S.Schema<GetProjectPluginInstallationOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1297,7 +1301,7 @@ export const replacePluginRegistration: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<ReplacePluginRegistrationRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<PluginRegistration>,
+  output: __S(216, __c27, 0) as any as S.Schema<PluginRegistration>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1314,8 +1318,8 @@ export const resumePluginInstallation: API.OperationMethod<
   ResumePluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ResumePluginInstallationRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<PluginInstallationView>,
+  input: __S(152, __c19, 0) as any as S.Schema<ResumePluginInstallationRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<PluginInstallationView>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1332,8 +1336,8 @@ export const suspendPluginInstallation: API.OperationMethod<
   SuspendPluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<SuspendPluginInstallationRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<PluginInstallationView>,
+  input: __S(168, __c21, 0) as any as S.Schema<SuspendPluginInstallationRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<PluginInstallationView>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1350,8 +1354,8 @@ export const updatePluginInstallation: API.OperationMethod<
   UpdatePluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<UpdatePluginInstallationRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<UpdatePluginInstallationOutputBody>,
+  input: __S(176, __c22, 0) as any as S.Schema<UpdatePluginInstallationRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<UpdatePluginInstallationOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1368,8 +1372,8 @@ export const validatePluginInstallRedirect: API.OperationMethod<
   ValidatePluginInstallRedirectError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<ValidatePluginInstallRedirectRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<ValidatePluginInstallRedirectOutputBody>,
+  input: __S(184, __c23, 0) as any as S.Schema<ValidatePluginInstallRedirectRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<ValidatePluginInstallRedirectOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1386,8 +1390,8 @@ export const validatePluginTemplateConnect: API.OperationMethod<
   ValidatePluginTemplateConnectError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<ValidatePluginTemplateConnectRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<ValidatePluginTemplateConnectOutputBody>,
+  input: __S(192, __c24, 0) as any as S.Schema<ValidatePluginTemplateConnectRequest>,
+  output: __S(193, __c24, 1) as any as S.Schema<ValidatePluginTemplateConnectOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1528,7 +1532,7 @@ function __c6(j: number): any {
             org_id: S.optional(S.String),
             pending_permissions: S.optional(__S(24, __c3, 0)),
             permissions: S.optional(__S(24, __c3, 0)),
-            plugin: __S(203, __c25, 3),
+            plugin: __S(211, __c26, 3),
             project: S.optional(__S(16, __c2, 0)),
             project_id: S.optional(S.String),
             repository_selection: S.optional(S.String),
@@ -1633,6 +1637,7 @@ function __c8(j: number): any {
           S.Struct({
             id: S.String,
             lifecycle_state: S.String,
+            permissions: __S(144, __c18, 0),
             project_id: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1726,7 +1731,7 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/plugin-registrations", code: 200 })),
       ).annotate({ identifier: "ListPluginRegistrationsRequest" });
     case 1:
-      return S.Array(__S(208, __c26, 0));
+      return S.Array(__S(216, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1753,7 +1758,7 @@ function __c11(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/plugins", code: 200 })),
       ).annotate({ identifier: "ListPluginsRequest" });
     case 1:
-      return S.Array(__S(203, __c25, 3));
+      return S.Array(__S(211, __c26, 3));
     case 2:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1895,14 +1900,12 @@ function __c17(j: number): any {
         ),
       ).annotate({ identifier: "CreatePluginInstallationAccessTokenRequest" });
     case 1:
-      return S.Record(S.String, S.String);
-    case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             expires_at: S.String,
-            permissions: __S(137, __c17, 1),
+            permissions: __S(144, __c18, 0),
             token: S.String.pipe(T.SensitiveValue({})),
             username: S.String,
           }),
@@ -1912,6 +1915,12 @@ function __c17(j: number): any {
   }
 }
 function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1928,7 +1937,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ResumePluginInstallationRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1954,7 +1963,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PluginInstallationView" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1971,7 +1980,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SuspendPluginInstallationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2016,7 +2025,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UpdatePluginInstallationOutputBody" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2040,7 +2049,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ValidatePluginInstallRedirectOutputBody" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2063,8 +2072,8 @@ function __c23(j: number): any {
             base_url: S.String,
             cancel_url: S.optional(S.String),
             name: S.String,
-            permissions: __S(202, __c25, 2),
-            template: __S(203, __c25, 3),
+            permissions: __S(210, __c26, 2),
+            template: __S(211, __c26, 3),
             webhooks: S.Boolean,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -2072,7 +2081,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ValidatePluginTemplateConnectOutputBody" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2098,7 +2107,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreatePluginRegistrationRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -2114,7 +2123,7 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "PluginPermission" });
     case 2:
-      return S.Array(__S(201, __c25, 1));
+      return S.Array(__S(209, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -2122,7 +2131,7 @@ function __c25(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             description: S.optional(S.String),
             id: S.String,
-            install_levels: __S(200, __c25, 0),
+            install_levels: __S(208, __c26, 0),
             install_url: S.optional(S.String),
             installable_project_id: S.optional(S.String),
             listing: S.String,
@@ -2130,17 +2139,17 @@ function __c25(j: number): any {
             logo_url: S.String,
             name: S.String,
             partial: S.optional(S.Boolean),
-            permissions: __S(202, __c25, 2),
+            permissions: __S(210, __c26, 2),
             publisher_project: S.optional(__S(16, __c2, 0)),
             slug: S.String,
-            template: S.optional(__S(203, __c25, 3)),
+            template: S.optional(__S(211, __c26, 3)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "Plugin" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2165,7 +2174,7 @@ function __c26(j: number): any {
           receipt_audience: S.optional(S.String),
           repo_create_daily_limit: S.optional(S.Number),
           slug: S.String,
-          template: S.optional(__S(203, __c25, 3)),
+          template: S.optional(__S(211, __c26, 3)),
           template_id: S.optional(S.String),
           templateable: S.optional(S.Boolean),
           webhook_url: S.optional(S.String),
@@ -2173,7 +2182,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "PluginRegistration" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2190,7 +2199,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeletePluginInstallationRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -2198,7 +2207,7 @@ function __c28(j: number): any {
       });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2210,7 +2219,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeletePluginRegistrationRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2221,7 +2230,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetPluginRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2245,7 +2254,7 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "PluginInstallationRepository" });
     case 2:
-      return S.Array(__S(249, __c31, 1));
+      return S.Array(__S(257, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -2264,7 +2273,7 @@ function __c31(j: number): any {
             plugin_id: S.String,
             project: S.optional(__S(16, __c2, 0)),
             project_id: S.optional(S.String),
-            repositories: __S(250, __c31, 2),
+            repositories: __S(258, __c32, 2),
             repository_selection: S.optional(S.String),
             revision: S.Number,
             suspended_at: S.optional(S.String),
@@ -2275,7 +2284,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetPluginInstallationOutputBody" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2287,7 +2296,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetPluginRegistrationRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

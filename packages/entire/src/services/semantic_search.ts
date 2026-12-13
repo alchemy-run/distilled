@@ -39,9 +39,9 @@ export type SearchSemanticRequestTrailStatusList = Array<
   SearchSemanticRequestTrailStatusItem | (string & {})
 >;
 export interface SearchSemanticRequest {
-  /** Search query (max 500 characters). A commit SHA or checkpoint id in the query is looked up exactly and pinned to the top; with trails requested, so is a Trail or Change ID (a ULID), under the trail filters. A project Trail number such as `#166` is matched as text. */
+  /** Search query (max 500 characters). A commit SHA or checkpoint id in the query is looked up exactly and pinned to the top; with trails requested, so is a Trail or Change ID (a ULID), under the trail filters. A project Trail number such as `#166` is matched as text. `*` alone lists everything passing the filters, newest first, with no relevance ranking and exact counts. */
   q: string;
-  /** Comma-separated entity types to search. Any of: repos, checkpoints, commits, prs, sessions. Defaults to all of those when omitted. Experimental: where trail search is enabled, `trails` is also accepted. It is never part of the default set; naming it is the opt-in. Where it is not enabled, `trails` is ignored like any unknown type. */
+  /** Comma-separated entity types to search. Any of: repos, checkpoints, commits, prs, sessions. Defaults to all of those when omitted. Experimental: `trails` is also accepted when trail search is enabled both in the cell serving the request and for the calling account (a staged rollout keyed on the caller, not on the repos searched). It is never part of the default set; naming it is the opt-in. Otherwise `trails` is ignored like any unknown type: a request naming only `trails` gets the 400 for a list with no known type, a mixed request gets its other types with no `grouping` field, and the trail-only params are ignored. */
   types?: string | undefined;
   /** Restrict results to specific repositories by repo ULID (case-insensitive; normalized to canonical uppercase). Repeatable; duplicate values are ignored. Omitted = all accessible repos. Full names (values containing '/'), blank values, more than 100 values, or values over 250 characters are rejected with 400. An explicit value may name any repo the caller can pull -- including a public repo outside their affiliations (ENT-3635); values naming no such repo are dropped, and a filter matching none overall is rejected with 404. Unfiltered searches never cover unaffiliated public repos. */
   repo?: SearchSemanticRequestRepoList | undefined;
@@ -190,20 +190,22 @@ export type TrailChangeProvider = "github" | "entire";
 export type TrailChangeFilesTouchedList = Array<string>;
 export type TrailChangeCommitShasList = Array<string>;
 export type TrailChangeCheckpointIdsList = Array<string>;
-export type TrailChangeMatchedSectionsItemSection = "body" | "discussion";
+/** title: the Change's title or its parent Trail's title matched. body: the parent Trail's body matched; a Trail with no body never has a body match. discussion: the parent Trail's discussions matched. */
+export type TrailChangeMatchedSectionsItemSection = "title" | "body" | "discussion";
 export interface TrailChangeMatchedSectionsItem {
+  /** title: the Change's title or its parent Trail's title matched. body: the parent Trail's body matched; a Trail with no body never has a body match. discussion: the parent Trail's discussions matched. */
   section: TrailChangeMatchedSectionsItemSection;
-  /** Matched text from the parent Trail, or from the Change's own title when it has no parent. */
+  /** Matched text from the parent Trail, or from the Change's own title when it has no parent title. */
   snippet: string;
   score: number;
 }
 export type TrailChangeMatchedSectionsList = Array<TrailChangeMatchedSectionsItem>;
-/** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA, checkpoint id or Trail ID) and pinned to the top, rather than ranked by relevance. */
-export type SearchMetaMatchType = "keyword" | "semantic" | "both" | "exact";
+/** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA, checkpoint id or Trail ID) and pinned to the top, rather than ranked by relevance. "filter" marks a row of a `*` search: it passed the filters and is listed newest first. */
+export type SearchMetaMatchType = "keyword" | "semantic" | "both" | "exact" | "filter";
 /** Session results only: which evidence matched -- the session's AI/custom title (its session_title doc), its transcript (checkpoint chunks), or both. The server already orders title-matched sessions above transcript-only ones; clients render labels off this field without heuristics. */
 export type SearchMetaMatchedIn = "title" | "transcript" | "both";
 export interface SearchMeta {
-  /** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA, checkpoint id or Trail ID) and pinned to the top, rather than ranked by relevance. */
+  /** How the result was matched. "exact" marks a known-item hit resolved by an exact/prefix identifier lookup (a pasted commit SHA, checkpoint id or Trail ID) and pinned to the top, rather than ranked by relevance. "filter" marks a row of a `*` search: it passed the filters and is listed newest first. */
   matchType: SearchMetaMatchType;
   /** Retrieval score, normalized so higher is always better. NOT the field results are ordered by -- when rerankScore is present the cross-encoder decided the order, and sorting by score undoes it. Results are already returned in rank order. */
   score: number;
