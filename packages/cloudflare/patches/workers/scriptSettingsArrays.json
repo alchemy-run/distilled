@@ -1,0 +1,197 @@
+{
+  "description": "openapi.json types the Worker settings `tags`, `compatibility_flags` and `tail_consumers` as an `allOf` of two array schemas (for example `workers_tags` and `{ type: array, items: string, default: [] }`), which converts to an untyped document; the wire sends arrays (live GET /accounts/{account_id}/workers/scripts/{script_name}/settings and /script-settings on 2026-12-13: all three are JSON arrays). The members are retargeted to the existing `WorkersTags`, `WorkersCompatibilityFlags` and `WorkersTailConsumers` lists. The observability object also loses `agents` (`{ enabled, head_sampling_rate, persist }`), which the frozen docs page (`api/resources/workers/subresources/scripts/subresources/script_and_version_settings/methods/get/index.md`) lists on Worker observability settings. `tags` and `tail_consumers` keep the spec's `nullable: true`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#GetScriptSettingResponse/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#PatchScriptSettingRequest/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#PatchScriptSettingResponse/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#GetScriptScriptAndVersionSettingResponse/members/compatibility_flags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersCompatibilityFlags"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#GetScriptScriptAndVersionSettingResponse/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#GetScriptScriptAndVersionSettingResponse/members/tail_consumers",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTailConsumers",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#WorkersScriptAndVersionSettingsItemInput/members/compatibility_flags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersCompatibilityFlags"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#WorkersScriptAndVersionSettingsItemInput/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#WorkersScriptAndVersionSettingsItemInput/members/tail_consumers",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTailConsumers",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingResponse/members/compatibility_flags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersCompatibilityFlags"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingResponse/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingResponse/members/tail_consumers",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTailConsumers",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#GetServicesEnvironmentsSettingsResponse/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#WorkersScriptSettingsItem/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers#EditServicesEnvironmentsSettingsResponse/members/tags",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersTags",
+        "traits": {
+          "com.cloudflare.protocols#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#WorkersObservabilityAgents",
+      "value": {
+        "type": "structure",
+        "members": {
+          "enabled": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether Agents observability is enabled for the Worker."
+            }
+          },
+          "head_sampling_rate": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate."
+            }
+          },
+          "persist": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "Whether Agents observability data is persisted for the Worker."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Agents observability settings for the Worker."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#WorkersObservability2/members/agents",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersObservabilityAgents"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#WorkersObservability/members/agents",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersObservabilityAgents"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#PatchScriptSettingRequestObservability/members/agents",
+      "value": {
+        "target": "com.cloudflare.workers#WorkersObservabilityAgents"
+      }
+    }
+  ]
+}

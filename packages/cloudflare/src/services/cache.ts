@@ -265,6 +265,8 @@ export interface GetCacheReserveResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsCacheReserveValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface GetOriginCloudRegionRequest {
   /** Identifier. */
@@ -296,6 +298,8 @@ export interface GetRegionalTieredCacheResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsRegionalTieredCacheValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface GetSmartTieredCacheRequest {
   /** Identifier. */
@@ -307,6 +311,8 @@ export interface GetSmartTieredCacheResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsSmartTieredCacheValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface GetVariantRequest {
   /** Identifier. */
@@ -365,6 +371,8 @@ export interface GetVariantResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsVariantsValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
 export type InvalidateRequestTagsList = Array<string>;
@@ -658,6 +666,8 @@ export interface PatchCacheReserveResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsCacheReserveValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface PatchRegionalTieredCacheRequest {
   /** Identifier. */
@@ -670,6 +680,8 @@ export interface PatchRegionalTieredCacheResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsRegionalTieredCacheValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 /** Enable or disable the Smart Tiered Cache. */
 export type PatchSmartTieredCacheRequestValue = "on" | "off";
@@ -685,6 +697,8 @@ export interface PatchSmartTieredCacheResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsSmartTieredCacheValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 export interface PatchVariantRequest {
   /** Identifier. */
@@ -697,6 +711,8 @@ export interface PatchVariantResponse {
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   value: CacheSettingsVariantsValue;
+  /** Whether the setting is editable. */
+  editable: boolean;
 }
 /** Cache tags. Targets all content whose `Cache-Tag` response header contains at least one of these tags. See [Purge cache by cache-tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). */
 export type PurgeCacheRequestTagsList = Array<string>;
@@ -813,8 +829,8 @@ export const bulkDeleteOriginCloudRegions: API.OperationMethod<
   BulkDeleteOriginCloudRegionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<BulkDeleteOriginCloudRegionsRequest>,
-  output: __S(154, __c38, 2) as any as S.Schema<BulkDeleteOriginCloudRegionsResponse>,
+  input: __S(148, __c37, 0) as any as S.Schema<BulkDeleteOriginCloudRegionsRequest>,
+  output: __S(158, __c39, 2) as any as S.Schema<BulkDeleteOriginCloudRegionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -831,8 +847,8 @@ export const bulkPutOriginCloudRegions: API.OperationMethod<
   BulkPutOriginCloudRegionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(158, __c39, 2) as any as S.Schema<BulkPutOriginCloudRegionsRequest>,
-  output: __S(154, __c38, 2) as any as S.Schema<BulkPutOriginCloudRegionsResponse>,
+  input: __S(162, __c40, 2) as any as S.Schema<BulkPutOriginCloudRegionsRequest>,
+  output: __S(158, __c39, 2) as any as S.Schema<BulkPutOriginCloudRegionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -849,8 +865,8 @@ export const clearCacheReserve: API.OperationMethod<
   ClearCacheReserveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c40, 0) as any as S.Schema<ClearCacheReserveRequest>,
-  output: __S(164, __c41, 0) as any as S.Schema<ClearCacheReserveResponse>,
+  input: __S(164, __c41, 0) as any as S.Schema<ClearCacheReserveRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<ClearCacheReserveResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -867,8 +883,8 @@ export const createSmartTieredCache: API.OperationMethod<
   CreateSmartTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<CreateSmartTieredCacheRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<CreateSmartTieredCacheResponse>,
+  input: __S(172, __c43, 0) as any as S.Schema<CreateSmartTieredCacheRequest>,
+  output: __S(173, __c43, 1) as any as S.Schema<CreateSmartTieredCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -943,7 +959,7 @@ export const getCacheReserve: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<GetCacheReserveRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<GetCacheReserveResponse>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetCacheReserveResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -960,8 +976,8 @@ export const getOriginCloudRegion: API.OperationMethod<
   GetOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetOriginCloudRegionRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<GetOriginCloudRegionResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetOriginCloudRegionRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<GetOriginCloudRegionResponse>,
   errors: [OriginCloudRegionNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -982,8 +998,8 @@ export const getRegionalTieredCache: API.OperationMethod<
   GetRegionalTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetRegionalTieredCacheRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<GetRegionalTieredCacheResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetRegionalTieredCacheRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetRegionalTieredCacheResponse>,
   errors: [SettingUnavailableForPlan, Forbidden, Unauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1000,8 +1016,8 @@ export const getSmartTieredCache: API.OperationMethod<
   GetSmartTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetSmartTieredCacheRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<GetSmartTieredCacheResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetSmartTieredCacheRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<GetSmartTieredCacheResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1018,8 +1034,8 @@ export const getVariant: API.OperationMethod<
   GetVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetVariantRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<GetVariantResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetVariantRequest>,
+  output: __S(41, __c10, 1) as any as S.Schema<GetVariantResponse>,
   errors: [VariantsNotConfigured, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1036,8 +1052,8 @@ export const invalidate: API.OperationMethod<
   InvalidateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<InvalidateRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<InvalidateResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<InvalidateRequest>,
+  output: __S(48, __c12, 0) as any as S.Schema<InvalidateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1054,8 +1070,8 @@ export const invalidateEnvironment: API.OperationMethod<
   InvalidateEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<InvalidateEnvironmentRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<InvalidateEnvironmentResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<InvalidateEnvironmentRequest>,
+  output: __S(48, __c12, 0) as any as S.Schema<InvalidateEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1074,8 +1090,8 @@ export const listOriginCloudRegions: API.PaginatedOperationMethod<
   CacheSettingsOriginCloudRegionV2Entry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(52, __c13, 0) as any as S.Schema<ListOriginCloudRegionsRequest>,
-    output: __S(55, __c13, 3) as any as S.Schema<ListOriginCloudRegionsResponse>,
+    input: __S(56, __c14, 0) as any as S.Schema<ListOriginCloudRegionsRequest>,
+    output: __S(59, __c14, 3) as any as S.Schema<ListOriginCloudRegionsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1101,8 +1117,8 @@ export const originCloudRegionsBulkDeleteV1: API.OperationMethod<
   OriginCloudRegionsBulkDeleteV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<OriginCloudRegionsBulkDeleteV1Request>,
-  output: __S(63, __c15, 3) as any as S.Schema<OriginCloudRegionsBulkDeleteV1Response>,
+  input: __S(60, __c15, 0) as any as S.Schema<OriginCloudRegionsBulkDeleteV1Request>,
+  output: __S(67, __c16, 3) as any as S.Schema<OriginCloudRegionsBulkDeleteV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1119,8 +1135,8 @@ export const originCloudRegionsBulkEditV1: API.OperationMethod<
   OriginCloudRegionsBulkEditV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(66, __c16, 2) as any as S.Schema<OriginCloudRegionsBulkEditV1Request>,
-  output: __S(63, __c15, 3) as any as S.Schema<OriginCloudRegionsBulkEditV1Response>,
+  input: __S(70, __c17, 2) as any as S.Schema<OriginCloudRegionsBulkEditV1Request>,
+  output: __S(67, __c16, 3) as any as S.Schema<OriginCloudRegionsBulkEditV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1137,8 +1153,8 @@ export const originCloudRegionsCreateV1: API.OperationMethod<
   OriginCloudRegionsCreateV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<OriginCloudRegionsCreateV1Request>,
-  output: __S(76, __c19, 0) as any as S.Schema<OriginCloudRegionsCreateV1Response>,
+  input: __S(72, __c18, 0) as any as S.Schema<OriginCloudRegionsCreateV1Request>,
+  output: __S(80, __c20, 0) as any as S.Schema<OriginCloudRegionsCreateV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1155,8 +1171,8 @@ export const originCloudRegionsDeleteV1: API.OperationMethod<
   OriginCloudRegionsDeleteV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<OriginCloudRegionsDeleteV1Request>,
-  output: __S(76, __c19, 0) as any as S.Schema<OriginCloudRegionsDeleteV1Response>,
+  input: __S(84, __c21, 0) as any as S.Schema<OriginCloudRegionsDeleteV1Request>,
+  output: __S(80, __c20, 0) as any as S.Schema<OriginCloudRegionsDeleteV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1173,8 +1189,8 @@ export const originCloudRegionsEditV1: API.OperationMethod<
   OriginCloudRegionsEditV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<OriginCloudRegionsEditV1Request>,
-  output: __S(89, __c22, 1) as any as S.Schema<OriginCloudRegionsEditV1Response>,
+  input: __S(88, __c22, 0) as any as S.Schema<OriginCloudRegionsEditV1Request>,
+  output: __S(93, __c23, 1) as any as S.Schema<OriginCloudRegionsEditV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1191,8 +1207,8 @@ export const originCloudRegionsGetV1: API.OperationMethod<
   OriginCloudRegionsGetV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<OriginCloudRegionsGetV1Request>,
-  output: __S(76, __c19, 0) as any as S.Schema<OriginCloudRegionsGetV1Response>,
+  input: __S(96, __c24, 0) as any as S.Schema<OriginCloudRegionsGetV1Request>,
+  output: __S(80, __c20, 0) as any as S.Schema<OriginCloudRegionsGetV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1209,8 +1225,8 @@ export const originCloudRegionsListV1: API.OperationMethod<
   OriginCloudRegionsListV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<OriginCloudRegionsListV1Request>,
-  output: __S(89, __c22, 1) as any as S.Schema<OriginCloudRegionsListV1Response>,
+  input: __S(100, __c25, 0) as any as S.Schema<OriginCloudRegionsListV1Request>,
+  output: __S(93, __c23, 1) as any as S.Schema<OriginCloudRegionsListV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1227,8 +1243,8 @@ export const originCloudRegionsSupportedRegionsV1: API.OperationMethod<
   OriginCloudRegionsSupportedRegionsV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<OriginCloudRegionsSupportedRegionsV1Request>,
-  output: __S(107, __c26, 3) as any as S.Schema<OriginCloudRegionsSupportedRegionsV1Response>,
+  input: __S(104, __c26, 0) as any as S.Schema<OriginCloudRegionsSupportedRegionsV1Request>,
+  output: __S(111, __c27, 3) as any as S.Schema<OriginCloudRegionsSupportedRegionsV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1245,8 +1261,8 @@ export const patchCacheReserve: API.OperationMethod<
   PatchCacheReserveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<PatchCacheReserveRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<PatchCacheReserveResponse>,
+  input: __S(112, __c28, 0) as any as S.Schema<PatchCacheReserveRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<PatchCacheReserveResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1266,8 +1282,8 @@ export const patchRegionalTieredCache: API.OperationMethod<
   PatchRegionalTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<PatchRegionalTieredCacheRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<PatchRegionalTieredCacheResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<PatchRegionalTieredCacheRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<PatchRegionalTieredCacheResponse>,
   errors: [SettingUnavailableForPlan, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1284,8 +1300,8 @@ export const patchSmartTieredCache: API.OperationMethod<
   PatchSmartTieredCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<PatchSmartTieredCacheRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<PatchSmartTieredCacheResponse>,
+  input: __S(120, __c30, 0) as any as S.Schema<PatchSmartTieredCacheRequest>,
+  output: __S(16, __c4, 0) as any as S.Schema<PatchSmartTieredCacheResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1302,8 +1318,8 @@ export const patchVariant: API.OperationMethod<
   PatchVariantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<PatchVariantRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<PatchVariantResponse>,
+  input: __S(124, __c31, 0) as any as S.Schema<PatchVariantRequest>,
+  output: __S(41, __c10, 1) as any as S.Schema<PatchVariantResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1320,8 +1336,8 @@ export const purgeCache: API.OperationMethod<
   PurgeCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<PurgeCacheRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<PurgeCacheResponse>,
+  input: __S(128, __c32, 0) as any as S.Schema<PurgeCacheRequest>,
+  output: __S(48, __c12, 0) as any as S.Schema<PurgeCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1338,8 +1354,8 @@ export const purgeEnvironmentCache: API.OperationMethod<
   PurgeEnvironmentCacheError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<PurgeEnvironmentCacheRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<PurgeEnvironmentCacheResponse>,
+  input: __S(132, __c33, 0) as any as S.Schema<PurgeEnvironmentCacheRequest>,
+  output: __S(48, __c12, 0) as any as S.Schema<PurgeEnvironmentCacheResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1356,8 +1372,8 @@ export const putOriginCloudRegion: API.OperationMethod<
   PutOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c33, 0) as any as S.Schema<PutOriginCloudRegionRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<PutOriginCloudRegionResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<PutOriginCloudRegionRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<PutOriginCloudRegionResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1374,8 +1390,8 @@ export const statusCacheReserve: API.OperationMethod<
   StatusCacheReserveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c34, 0) as any as S.Schema<StatusCacheReserveRequest>,
-  output: __S(164, __c41, 0) as any as S.Schema<StatusCacheReserveResponse>,
+  input: __S(140, __c35, 0) as any as S.Schema<StatusCacheReserveRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<StatusCacheReserveResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1392,8 +1408,8 @@ export const supportedRegionsOriginCloudRegion: API.OperationMethod<
   SupportedRegionsOriginCloudRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<SupportedRegionsOriginCloudRegionRequest>,
-  output: __S(107, __c26, 3) as any as S.Schema<SupportedRegionsOriginCloudRegionResponse>,
+  input: __S(144, __c36, 0) as any as S.Schema<SupportedRegionsOriginCloudRegionRequest>,
+  output: __S(111, __c27, 3) as any as S.Schema<SupportedRegionsOriginCloudRegionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1461,6 +1477,19 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.String,
+          editable: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCacheReserveResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           originIP: S.String.pipe(T.Label()),
         })
@@ -1475,7 +1504,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetOriginCloudRegionRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1488,7 +1517,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetOriginCloudRegionResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1506,7 +1535,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetRegionalTieredCacheRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1524,7 +1553,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetSmartTieredCacheRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1536,22 +1565,22 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetVariantRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          avif: S.optional(S.NullOr(__S(148, __c37, 0))),
-          bmp: S.optional(S.NullOr(__S(148, __c37, 0))),
-          gif: S.optional(S.NullOr(__S(148, __c37, 0))),
-          jp2: S.optional(S.NullOr(__S(148, __c37, 0))),
-          jpeg: S.optional(S.NullOr(__S(148, __c37, 0))),
-          jpg: S.optional(S.NullOr(__S(148, __c37, 0))),
-          jpg2: S.optional(S.NullOr(__S(148, __c37, 0))),
-          png: S.optional(S.NullOr(__S(148, __c37, 0))),
-          tif: S.optional(S.NullOr(__S(148, __c37, 0))),
-          tiff: S.optional(S.NullOr(__S(148, __c37, 0))),
-          webp: S.optional(S.NullOr(__S(148, __c37, 0))),
+          avif: S.optional(S.NullOr(__S(152, __c38, 0))),
+          bmp: S.optional(S.NullOr(__S(152, __c38, 0))),
+          gif: S.optional(S.NullOr(__S(152, __c38, 0))),
+          jp2: S.optional(S.NullOr(__S(152, __c38, 0))),
+          jpeg: S.optional(S.NullOr(__S(152, __c38, 0))),
+          jpg: S.optional(S.NullOr(__S(152, __c38, 0))),
+          jpg2: S.optional(S.NullOr(__S(152, __c38, 0))),
+          png: S.optional(S.NullOr(__S(152, __c38, 0))),
+          tif: S.optional(S.NullOr(__S(152, __c38, 0))),
+          tiff: S.optional(S.NullOr(__S(152, __c38, 0))),
+          webp: S.optional(S.NullOr(__S(152, __c38, 0))),
         }),
       ).annotate({ identifier: "CacheSettingsVariantsValue" });
     case 1:
@@ -1559,29 +1588,30 @@ function __c9(j: number): any {
         S.Struct({
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(36, __c9, 0),
+          value: __S(40, __c10, 0),
+          editable: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetVariantResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          tags: S.optional(__S(148, __c37, 0)),
-          hosts: S.optional(__S(148, __c37, 0)),
-          prefixes: S.optional(__S(148, __c37, 0)),
+          tags: S.optional(__S(152, __c38, 0)),
+          hosts: S.optional(__S(152, __c38, 0)),
+          prefixes: S.optional(__S(152, __c38, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(148, __c37, 0)),
+          files: S.optional(__S(152, __c38, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/invalidate_cache", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "InvalidateRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1591,18 +1621,18 @@ function __c11(j: number): any {
       ).annotate({ identifier: "InvalidateResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           environmentId: S.String.pipe(T.Label("environment_id")),
-          tags: S.optional(__S(148, __c37, 0)),
-          hosts: S.optional(__S(148, __c37, 0)),
-          prefixes: S.optional(__S(148, __c37, 0)),
+          tags: S.optional(__S(152, __c38, 0)),
+          hosts: S.optional(__S(152, __c38, 0)),
+          prefixes: S.optional(__S(152, __c38, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(148, __c37, 0)),
+          files: S.optional(__S(152, __c38, 0)),
         })
           .pipe(
             T.Http({
@@ -1615,7 +1645,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "InvalidateEnvironmentRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1637,23 +1667,23 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CacheSettingsOriginCloudRegionV2Entry" });
     case 2:
-      return S.Array(__S(53, __c13, 1));
+      return S.Array(__S(57, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(54, __c13, 2).pipe(T.EnvelopePayload()),
+          result: __S(58, __c14, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOriginCloudRegionsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(148, __c37, 0).pipe(T.HttpBody()),
+          body: __S(152, __c38, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1666,7 +1696,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "OriginCloudRegionsBulkDeleteV1Request" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1678,12 +1708,12 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "CacheSettingsOriginCloudRegionBatchItemResult" });
     case 1:
-      return S.Array(__S(60, __c15, 0));
+      return S.Array(__S(64, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failed: __S(61, __c15, 1),
-          succeeded: __S(61, __c15, 1),
+          failed: __S(65, __c16, 1),
+          succeeded: __S(65, __c16, 1),
         }),
       ).annotate({ identifier: "OriginCloudRegionsBulkDeleteV1ResponseValue" });
     case 3:
@@ -1692,12 +1722,12 @@ function __c15(j: number): any {
           editable: S.Boolean,
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(62, __c15, 2),
+          value: __S(66, __c16, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginCloudRegionsBulkDeleteV1Response" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1708,12 +1738,12 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "CacheSettingsOriginCloudRegionRequest" });
     case 1:
-      return S.Array(__S(64, __c16, 0));
+      return S.Array(__S(68, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(65, __c16, 1).pipe(T.HttpBody()),
+          body: __S(69, __c17, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1726,7 +1756,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "OriginCloudRegionsBulkEditV1Request" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1747,7 +1777,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "OriginCloudRegionsCreateV1Request" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1760,7 +1790,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CacheSettingsOriginCloudRegionEntry" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1768,12 +1798,12 @@ function __c19(j: number): any {
           editable: S.Boolean,
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(72, __c18, 0),
+          value: __S(76, __c19, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginCloudRegionsCreateV1Response" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1792,7 +1822,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "OriginCloudRegionsDeleteV1Request" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1813,22 +1843,22 @@ function __c21(j: number): any {
       ).annotate({ identifier: "OriginCloudRegionsEditV1Request" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(72, __c18, 0));
+      return S.Array(__S(76, __c19, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           editable: S.Boolean,
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: __S(88, __c22, 0),
+          value: __S(92, __c23, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginCloudRegionsEditV1Response" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1847,7 +1877,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "OriginCloudRegionsGetV1Request" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1865,7 +1895,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "OriginCloudRegionsListV1Request" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1883,29 +1913,29 @@ function __c25(j: number): any {
       ).annotate({ identifier: "OriginCloudRegionsSupportedRegionsV1Request" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          upperTierColos: __S(148, __c37, 0).pipe(T.Body("upper_tier_colos")),
+          upperTierColos: __S(152, __c38, 0).pipe(T.Body("upper_tier_colos")),
         }),
       ).annotate({ identifier: "CacheSettingsSupportedCloudRegion" });
     case 1:
-      return S.Array(__S(104, __c26, 0));
+      return S.Array(__S(108, __c27, 0));
     case 2:
-      return S.Record(S.String, __S(105, __c26, 1));
+      return S.Record(S.String, __S(109, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           obtainedCodes: S.Boolean.pipe(T.Body("obtained_codes")),
-          vendors: __S(106, __c26, 2),
+          vendors: __S(110, __c27, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginCloudRegionsSupportedRegionsV1Response" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1918,7 +1948,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "PatchCacheReserveRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1937,7 +1967,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "PatchRegionalTieredCacheRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1956,34 +1986,17 @@ function __c29(j: number): any {
       ).annotate({ identifier: "PatchSmartTieredCacheRequest" });
   }
 }
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          value: __S(36, __c9, 0),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/cache/variants", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchVariantRequest" });
-  }
-}
 function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          tags: S.optional(__S(148, __c37, 0)),
-          hosts: S.optional(__S(148, __c37, 0)),
-          prefixes: S.optional(__S(148, __c37, 0)),
-          purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(148, __c37, 0)),
+          value: __S(40, __c10, 0),
         })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/purge_cache", code: 200 }))
+          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/cache/variants", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PurgeCacheRequest" });
+      ).annotate({ identifier: "PatchVariantRequest" });
   }
 }
 function __c32(j: number): any {
@@ -1992,12 +2005,29 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          environmentId: S.String.pipe(T.Label("environment_id")),
-          tags: S.optional(__S(148, __c37, 0)),
-          hosts: S.optional(__S(148, __c37, 0)),
-          prefixes: S.optional(__S(148, __c37, 0)),
+          tags: S.optional(__S(152, __c38, 0)),
+          hosts: S.optional(__S(152, __c38, 0)),
+          prefixes: S.optional(__S(152, __c38, 0)),
           purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
-          files: S.optional(__S(148, __c37, 0)),
+          files: S.optional(__S(152, __c38, 0)),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/purge_cache", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PurgeCacheRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          environmentId: S.String.pipe(T.Label("environment_id")),
+          tags: S.optional(__S(152, __c38, 0)),
+          hosts: S.optional(__S(152, __c38, 0)),
+          prefixes: S.optional(__S(152, __c38, 0)),
+          purgeEverything: S.optional(S.Boolean.pipe(T.Body("purge_everything"))),
+          files: S.optional(__S(152, __c38, 0)),
         })
           .pipe(
             T.Http({
@@ -2010,7 +2040,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "PurgeEnvironmentCacheRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2032,7 +2062,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "PutOriginCloudRegionRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2046,7 +2076,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "StatusCacheReserveRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2064,13 +2094,13 @@ function __c35(j: number): any {
       ).annotate({ identifier: "SupportedRegionsOriginCloudRegionRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(148, __c37, 0).pipe(T.HttpBody()),
+          body: __S(152, __c38, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2083,13 +2113,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "BulkDeleteOriginCloudRegionsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2101,17 +2131,17 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "CacheSettingsOriginCloudRegionV2BatchItemResult" });
     case 1:
-      return S.Array(__S(152, __c38, 0));
+      return S.Array(__S(156, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          failed: __S(153, __c38, 1),
-          succeeded: __S(153, __c38, 1),
+          failed: __S(157, __c39, 1),
+          succeeded: __S(157, __c39, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkDeleteOriginCloudRegionsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2122,12 +2152,12 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "CacheSettingsOriginCloudRegionV2Request" });
     case 1:
-      return S.Array(__S(156, __c39, 0));
+      return S.Array(__S(160, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(157, __c39, 1).pipe(T.HttpBody()),
+          body: __S(161, __c40, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2140,7 +2170,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "BulkPutOriginCloudRegionsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2158,7 +2188,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ClearCacheReserveRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2172,7 +2202,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ClearCacheReserveResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2189,11 +2219,7 @@ function __c42(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSmartTieredCacheRequest" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
