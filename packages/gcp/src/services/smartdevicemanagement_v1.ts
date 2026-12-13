@@ -119,10 +119,10 @@ export interface GoogleHomeEnterpriseSdmV1Device {
   type?: string | undefined;
   /** Assignee details of the device. */
   parentRelations?: GoogleHomeEnterpriseSdmV1ParentRelationList | undefined;
-  /** Output only. Device traits. */
-  traits?: DocumentMap | undefined;
   /** Required. The resource name of the device. For example: "enterprises/XYZ/devices/123". */
   name?: string | undefined;
+  /** Output only. Device traits. */
+  traits?: DocumentMap | undefined;
 }
 export interface GetEnterprisesStructuresRequest {
   /** The name of the structure requested. For example: "enterprises/XYZ/structures/ABC". */
@@ -130,10 +130,10 @@ export interface GetEnterprisesStructuresRequest {
 }
 /** Structure resource represents an instance of enterprise managed home or hotel room. */
 export interface GoogleHomeEnterpriseSdmV1Structure {
-  /** Output only. The resource name of the structure. For example: "enterprises/XYZ/structures/ABC". */
-  name?: string | undefined;
   /** Structure traits. */
   traits?: DocumentMap | undefined;
+  /** Output only. The resource name of the structure. For example: "enterprises/XYZ/structures/ABC". */
+  name?: string | undefined;
 }
 export interface GetEnterprisesStructuresRoomsRequest {
   /** The name of the room requested. For example: "enterprises/XYZ/structures/ABC/rooms/123". */
@@ -147,10 +147,10 @@ export interface GoogleHomeEnterpriseSdmV1Room {
   name?: string | undefined;
 }
 export interface ListEnterprisesDevicesRequest {
-  /** The parent enterprise to list devices under. E.g. "enterprises/XYZ". */
-  parent: string;
   /** Optional filter to list devices. Filters can be done on: Device custom name (substring match): 'customName=wing' */
   filter?: string | undefined;
+  /** The parent enterprise to list devices under. E.g. "enterprises/XYZ". */
+  parent: string;
 }
 export type GoogleHomeEnterpriseSdmV1DeviceList = Array<GoogleHomeEnterpriseSdmV1Device>;
 /** Response message for SmartDeviceManagementService.ListDevices */
@@ -249,7 +249,7 @@ export const getEnterprisesStructuresRooms: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<GetEnterprisesStructuresRoomsRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<GoogleHomeEnterpriseSdmV1Room>,
+  output: __S(24, __c6, 0) as any as S.Schema<GoogleHomeEnterpriseSdmV1Room>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -266,8 +266,8 @@ export const listEnterprisesDevices: API.OperationMethod<
   ListEnterprisesDevicesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<ListEnterprisesDevicesRequest>,
-  output: __S(38, __c9, 2) as any as S.Schema<GoogleHomeEnterpriseSdmV1ListDevicesResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<ListEnterprisesDevicesRequest>,
+  output: __S(34, __c8, 2) as any as S.Schema<GoogleHomeEnterpriseSdmV1ListDevicesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -284,8 +284,8 @@ export const listEnterprisesStructures: API.OperationMethod<
   ListEnterprisesStructuresError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListEnterprisesStructuresRequest>,
-  output: __S(42, __c10, 2) as any as S.Schema<GoogleHomeEnterpriseSdmV1ListStructuresResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<ListEnterprisesStructuresRequest>,
+  output: __S(37, __c9, 1) as any as S.Schema<GoogleHomeEnterpriseSdmV1ListStructuresResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -303,7 +303,7 @@ export const listEnterprisesStructuresRooms: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListEnterprisesStructuresRoomsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<GoogleHomeEnterpriseSdmV1ListRoomsResponse>,
+  output: __S(1, __c0, 1) as any as S.Schema<GoogleHomeEnterpriseSdmV1ListRoomsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -328,11 +328,9 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "ListEnterprisesStructuresRoomsRequest" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          rooms: S.optional(__S(1, __c0, 1)),
+          rooms: S.optional(__S(40, __c10, 0)),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1ListRoomsResponse" });
   }
@@ -407,8 +405,8 @@ function __c4(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           parentRelations: S.optional(__S(17, __c4, 1)),
-          traits: S.optional(__S(8, __c2, 0)),
           name: S.optional(S.String),
+          traits: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1Device" });
   }
@@ -434,8 +432,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           traits: S.optional(__S(8, __c2, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1Structure" });
   }
@@ -461,19 +459,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          traits: S.optional(__S(8, __c2, 0)),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1Room" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -487,12 +474,12 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          devices: S.optional(__S(37, __c9, 1)),
+          devices: S.optional(__S(33, __c8, 1)),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1ListDevicesResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -508,13 +495,17 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListEnterprisesStructuresRequest" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          structures: S.optional(__S(41, __c10, 1)),
+          structures: S.optional(__S(40, __c10, 0)),
         }),
       ).annotate({ identifier: "GoogleHomeEnterpriseSdmV1ListStructuresResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(24, __c6, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -98,14 +98,14 @@ export interface Bucket {
 }
 /** Spark tier-eligible Cloud Storage bucket. One per project. This resource exists if the underlying Cloud Storage bucket exists and it is linked to your Firebase project. See https://firebase.google.com/pricing for pricing details. */
 export interface DefaultBucket {
-  /** Identifier. Resource name of the default bucket. */
-  name?: string | undefined;
   /** Required. Immutable. Location of the default bucket. */
   location?: string | undefined;
   /** Output only. Underlying bucket resource. */
   bucket?: Bucket | undefined;
   /** Immutable. Storage class of the default bucket. Supported values are available at https://cloud.google.com/storage/docs/storage-classes#classes. */
   storageClass?: string | undefined;
+  /** Identifier. Resource name of the default bucket. */
+  name?: string | undefined;
 }
 export interface CreateProjectsDefaultBucketRequest extends DefaultBucket {
   /** Required. The parent resource where the default bucket will be created, `projects/{project_id_or_number}`. */
@@ -372,10 +372,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           location: S.optional(S.String),
           bucket: S.optional(__S(8, __c2, 0)),
           storageClass: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DefaultBucket" });
   }
