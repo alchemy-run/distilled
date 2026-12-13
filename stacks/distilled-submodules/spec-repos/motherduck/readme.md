@@ -1,6 +1,9 @@
 # spec-mirror-motherduck
 
-A git mirror of MotherDuck's REST API [OpenAPI spec](https://api.motherduck.com/docs/specs). The spec is fetched and committed as a JSON file so the repo serves as a versioned snapshot.
+A git mirror of MotherDuck's API descriptions, fetched and committed as JSON files so the repo serves as a versioned snapshot:
+
+- `specs/openapi.json`: the REST API's [OpenAPI spec](https://api.motherduck.com/docs/specs).
+- `specs/mcp-tools.json`: the tools of the remote MCP server (`https://api.motherduck.com/mcp`): each tool's name, description and schemas from its `tools/list`. The server answers 401 without a token, so the workflow passes the `MOTHERDUCK_TOKEN` Actions secret, written by `stacks/distilled-monorepo`.
 
 The mirror is updated every 24 hours and is designed to be used as a stable git submodule.
 
@@ -16,8 +19,10 @@ From `.meta/`:
 
 ```sh
 pnpm install
-pnpm run fetch-specs
+MOTHERDUCK_TOKEN=<token> pnpm run fetch-specs
 ```
+
+Without `MOTHERDUCK_TOKEN` the MCP tools are skipped and `specs/mcp-tools.json` is left as it is.
 
 ---
 

@@ -89,7 +89,7 @@ const namespaceOf = (model: { readonly shapes?: Record<string, unknown> }): stri
 
 const mcpSpec: SdkSpec = {
   ...motherDuckSpec,
-  sourceNote: ".generated-specs (manual-specs/mcp.openapi.json)",
+  sourceNote: ".generated-specs (specs/spec-mirror-motherduck/specs/mcp-tools.json)",
   operationDecl: {
     contextType: "McpOpContext",
     commonErrorType: "McpOpError",

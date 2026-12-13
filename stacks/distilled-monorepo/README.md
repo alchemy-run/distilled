@@ -52,12 +52,13 @@ it ever reaching a terminal or a CI log.
 | `DISCORD_WEBHOOK_URL` | secret | `DISCORD_WEBHOOK_URL` | release |
 | `DISTILLED_REPOS_OWNER` | variable | `DISTILLED_REPOS_OWNER`, default `distilled-mirror` | submodules stack |
 
-Two credentials go to the mirrors, not to this repository:
+Three credentials go to the mirrors, not to this repository:
 
 | name | kind | repository | source | read by |
 |---|---|---|---|---|
 | `AWS_ACCESS_KEY_ID` | secret | `distilled-mirror/spec-mirror-aws` | minted here | `update-specs.yml` |
 | `AWS_SECRET_ACCESS_KEY` | secret | `distilled-mirror/spec-mirror-aws` | minted here | `update-specs.yml` |
+| `MOTHERDUCK_TOKEN` | secret | `distilled-mirror/spec-mirror-motherduck` | `MOTHERDUCK_SPEC_MIRROR_TOKEN`, else left as it is | `update-specs.yml` |
 | `SPEC_MIRROR_APP_CLIENT_ID` | secret | every mirror in `SPEC_REPOS` | `SPEC_MIRROR_APP_CLIENT_ID`, else left as it is | `update-specs.yml` |
 | `SPEC_MIRROR_APP_PRIVATE_KEY` | secret | every mirror in `SPEC_REPOS` | `SPEC_MIRROR_APP_PRIVATE_KEY`, else left as it is | `update-specs.yml` |
 

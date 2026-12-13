@@ -151,7 +151,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.motherduck.mcp#CreateDive/errors",
+      "path": "/shapes/com.motherduck.mcp#SaveDive/errors",
       "before": "traits",
       "value": [
         {

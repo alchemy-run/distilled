@@ -1,0 +1,618 @@
+{
+  "description": "Type the results of these tools. The server's `tools/list` declares no `outputSchema`, so each result is otherwise an untyped object. The members are the ones in the \"Output schema\" section of each tool's documentation page, read on 2026-12-13: https://motherduck.com/docs/sql-reference/mcp/guides/get-query-guide, https://motherduck.com/docs/sql-reference/mcp/guides/list-guides, https://motherduck.com/docs/sql-reference/mcp/guides/get-guide, https://motherduck.com/docs/sql-reference/mcp/guides/create-guide, https://motherduck.com/docs/sql-reference/mcp/guides/update-guide, https://motherduck.com/docs/sql-reference/mcp/guides/edit-guide-content, https://motherduck.com/docs/sql-reference/mcp/guides/update-guide-metadata, https://motherduck.com/docs/sql-reference/mcp/guides/set-guide-access, https://motherduck.com/docs/sql-reference/mcp/guides/delete-guide. The pages do not say which members are always present, so every member is optional; a member the page gives as `| null`, or describes as null in some case, is nullable.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#GetQueryGuideResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Navigation instructions plus the topic overview"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#GetQueryGuideResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ListGuidesResponseTopicsItem",
+      "value": {
+        "type": "structure",
+        "members": {
+          "topic": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Nested topic path"
+            }
+          },
+          "guide_count": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "Number of guides in that subtree"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ListGuidesResponseTopicsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.motherduck.mcp#ListGuidesResponseTopicsItem"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ListGuidesResponseGuidesItem",
+      "value": {
+        "type": "structure",
+        "members": {
+          "uuid": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Guide UUID \u2014 use with get_guide"
+            }
+          },
+          "topic": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The guide's topic (\"\" for guides without a topic)"
+            }
+          },
+          "title": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Guide title"
+            }
+          },
+          "access": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "\"user\" or \"organization\""
+            }
+          },
+          "description": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "One-line summary"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#ListGuidesResponseGuidesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.motherduck.mcp#ListGuidesResponseGuidesItem"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#ListGuidesResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "topic": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The level being listed (\"\" for root)"
+            }
+          },
+          "topics": {
+            "target": "com.motherduck.mcp#ListGuidesResponseTopicsList"
+          },
+          "guides": {
+            "target": "com.motherduck.mcp#ListGuidesResponseGuidesList"
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Error message (on failure)"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#ListGuidesResponseBodyMap"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The rendered guide document"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#GetGuideResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateGuideResponseGuideReferencesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateGuideResponseGuide",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Generated UUID of the guide"
+            }
+          },
+          "topic": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Grouping label (null if omitted)",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "title": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Guide title"
+            }
+          },
+          "description": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "One-line summary"
+            }
+          },
+          "access": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "\"user\" or \"organization\""
+            }
+          },
+          "current_version": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "Version number (1 for new guides)"
+            }
+          },
+          "created_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "ISO 8601 creation timestamp"
+            }
+          },
+          "updated_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "ISO 8601 last update timestamp"
+            }
+          },
+          "version_change_comment": {
+            "target": "smithy.api#String"
+          },
+          "version_external_id": {
+            "target": "smithy.api#String"
+          },
+          "version_created_at": {
+            "target": "smithy.api#String"
+          },
+          "references": {
+            "target": "com.motherduck.mcp#CreateGuideResponseGuideReferencesList",
+            "traits": {
+              "smithy.api#documentation": "Resolved references"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#CreateGuideResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "guide": {
+            "target": "com.motherduck.mcp#CreateGuideResponseGuide"
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Error message (on failure)"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#CreateGuideResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuideResponseGuideReferencesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuideResponseGuide",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "topic": {
+            "target": "smithy.api#String"
+          },
+          "title": {
+            "target": "smithy.api#String"
+          },
+          "description": {
+            "target": "smithy.api#String"
+          },
+          "access": {
+            "target": "smithy.api#String"
+          },
+          "current_version": {
+            "target": "smithy.api#Double"
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          },
+          "version_change_comment": {
+            "target": "smithy.api#String"
+          },
+          "version_external_id": {
+            "target": "smithy.api#String"
+          },
+          "version_created_at": {
+            "target": "smithy.api#String"
+          },
+          "references": {
+            "target": "com.motherduck.mcp#UpdateGuideResponseGuideReferencesList"
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuideResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "guide": {
+            "target": "com.motherduck.mcp#UpdateGuideResponseGuide"
+          },
+          "error": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuideResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#EditGuideContentResponseGuideReferencesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#EditGuideContentResponseGuide",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "topic": {
+            "target": "smithy.api#String"
+          },
+          "title": {
+            "target": "smithy.api#String"
+          },
+          "description": {
+            "target": "smithy.api#String"
+          },
+          "access": {
+            "target": "smithy.api#String"
+          },
+          "current_version": {
+            "target": "smithy.api#Double"
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          },
+          "version_change_comment": {
+            "target": "smithy.api#String"
+          },
+          "version_external_id": {
+            "target": "smithy.api#String"
+          },
+          "version_created_at": {
+            "target": "smithy.api#String"
+          },
+          "references": {
+            "target": "com.motherduck.mcp#EditGuideContentResponseGuideReferencesList"
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#EditGuideContentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "guide": {
+            "target": "com.motherduck.mcp#EditGuideContentResponseGuide"
+          },
+          "edits_applied": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "Number of edits applied"
+            }
+          },
+          "total_replacements": {
+            "target": "smithy.api#Double",
+            "traits": {
+              "smithy.api#documentation": "Total string replacements made"
+            }
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Error message (on failure)"
+            }
+          },
+          "hint": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Hint when old_string was not found (on failure)"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#EditGuideContentResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuideMetadataResponseGuide",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "topic": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Updated topic (null when cleared)",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "title": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Updated title"
+            }
+          },
+          "description": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Updated description"
+            }
+          },
+          "access": {
+            "target": "smithy.api#String"
+          },
+          "current_version": {
+            "target": "smithy.api#Double"
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuideMetadataResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "guide": {
+            "target": "com.motherduck.mcp#UpdateGuideMetadataResponseGuide"
+          },
+          "error": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#UpdateGuideMetadataResponseBodyMap"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#SetGuideAccessResponseGuide",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "topic": {
+            "target": "smithy.api#String"
+          },
+          "title": {
+            "target": "smithy.api#String"
+          },
+          "description": {
+            "target": "smithy.api#String"
+          },
+          "access": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "\"organization\" if the whole organization can open it, otherwise \"user\""
+            }
+          },
+          "current_version": {
+            "target": "smithy.api#Double"
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#SetGuideAccessResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "guide": {
+            "target": "com.motherduck.mcp#SetGuideAccessResponseGuide"
+          },
+          "error": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#SetGuideAccessResponseBodyMap"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#DeleteGuideResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean"
+          },
+          "deleted": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "true when the guide was successfully deleted"
+            }
+          },
+          "error": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Error message (on failure)"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.motherduck.mcp#DeleteGuideResponseBodyMap"
+    }
+  ]
+}

@@ -168,7 +168,7 @@ const mcpMethods = {
 
 /**
  * McpProtocol -- MotherDuck's remote MCP server (`<origin>/mcp`), for the
- * generated `mcp` module. The model (`manual-specs/mcp.openapi.json`) gives
+ * generated `mcp` module. The model (the server's `tools/list`, see `scripts/convert.ts`) gives
  * each tool one operation at `POST /tools/<name>`; this protocol sends it as
  * a JSON-RPC `tools/call` and reads the result back, so requests, results
  * and typed errors go through the same REST machinery as the admin API. The

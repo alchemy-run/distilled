@@ -5,10 +5,10 @@
  * that `scripts/convert.ts` converts from MotherDuck's REST API OpenAPI 3.0
  * spec (https://api.motherduck.com/docs/specs), mirrored at
  * `specs/spec-mirror-motherduck/specs/openapi.json`.
- * `./services/mcp.ts` is generated the same way from
- * `manual-specs/mcp.openapi.json`, a model of the remote MCP server's tools
- * (SQL, Dives, Flights, Guides), exported here as `Mcp`. Everything else in
- * this folder is hand-written.
+ * `./services/mcp.ts` is generated from the remote MCP server's `tools/list`
+ * (SQL, Dives, Flights, Guides), mirrored as `mcp-tools.json`; import it from
+ * `@distilled.cloud/motherduck/mcp`. Everything else in this folder is
+ * hand-written.
  *
  * @example
  * ```ts
@@ -43,11 +43,10 @@ export {
 } from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";
-// Single-service package: re-export operations and types on the package root.
+// The main service: re-export its operations and types on the package root.
+// The MCP tools stay behind `@distilled.cloud/motherduck/mcp`.
 export * from "./services/motherduck.ts";
 // The generated per-status classes the operations raise shadow the same-named
 // core classes from ./errors.ts; they share `_tag`s, so `catchTag` works
 // against either.
 export { BadRequest, Forbidden, NotFound } from "./services/motherduck.ts";
-// The remote MCP server's tools (Dives, Flights, Guides, SQL), as their own module.
-export * as Mcp from "./services/mcp.ts";

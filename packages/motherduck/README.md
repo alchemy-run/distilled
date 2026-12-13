@@ -3,7 +3,7 @@
 Effect-native MotherDuck SDK, in two modules:
 
 - the **REST admin API** (service accounts, access tokens, Duckling sizes, Dive embed sessions), generated from [MotherDuck's OpenAPI spec](https://api.motherduck.com/docs/specs) and exported on the package root;
-- the **remote MCP server's tools** (SQL, Dives, Flights, Guides and their grants), exported as `Mcp` and as `@distilled.cloud/motherduck/mcp`. MotherDuck has no REST API for these; the server publishes each tool's input schema, and the result types are written from observed results.
+- the **remote MCP server's tools** (SQL, Dives, Flights, Guides and their grants), exported from `@distilled.cloud/motherduck/mcp`. MotherDuck has no REST API for these. The operations are generated from the server's `tools/list`, which declares each tool's input and no result schema. Results are typed by patches from the output schema on each tool's [documentation page](https://motherduck.com/docs/sql-reference/mcp/), or, for the seven tools the docs leave out, from live responses. Every member is optional.
 
 ## Installation
 
@@ -17,6 +17,7 @@ npm install @distilled.cloud/motherduck effect
 import { Effect, Layer } from "effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as MotherDuck from "@distilled.cloud/motherduck";
+import * as Mcp from "@distilled.cloud/motherduck/mcp";
 
 const program = Effect.gen(function* () {
   // REST: a service account and a token for it.
@@ -28,17 +29,17 @@ const program = Effect.gen(function* () {
   });
 
   // MCP: run SQL, and keep a note about the data for agents.
-  const result = yield* MotherDuck.Mcp.query({
+  const result = yield* Mcp.query({
     database: "my_db",
     sql: "select 42 as answer",
   });
-  const { guide } = yield* MotherDuck.Mcp.createGuide({
+  yield* Mcp.createGuide({
     title: "Revenue",
     content: "# Revenue\n\nNet of refunds, in USD.",
     topic: "finance",
   });
 
-  return { tokenId: token.id, rows: result.rows, guideId: guide.id };
+  return { tokenId: token.id, rows: result.rows };
 });
 
 const Live = Layer.mergeAll(FetchHttpClient.layer, MotherDuck.CredentialsFromEnv);
@@ -63,53 +64,35 @@ const asServiceAccount = Layer.mergeAll(
 
 ## The MCP module
 
-Each tool is one operation, named verbNoun: `save_dive` is `Mcp.createDive`, `read_dive` is `Mcp.readDive`, `query_rw` is `Mcp.queryRw`. `McpProtocol` sends a call as a JSON-RPC `tools/call` to `<origin>/mcp` and reads the tool's structured result back. The server is stateless, so there is no session to open.
+Each tool is one operation, named after the tool in camelCase: `save_dive` is `Mcp.saveDive`, `read_dive` is `Mcp.readDive`, `query_rw` is `Mcp.queryRw`. `McpProtocol` sends a call as a JSON-RPC `tools/call` to `<origin>/mcp` and reads the tool's structured result back. The server is stateless, so there is no session to open.
 
-| Kind    | Operations                                                                                                                                                             |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SQL     | `query`, `queryRw`, `listDatabases`, `listShares`, `getConnectionInfo`                                                                                                 |
-| Dives   | `createDive`, `readDive`, `updateDive`, `editDiveContent`, `listDives`, `deleteDive`, `shareDiveData`                                                                  |
-| Flights | `createFlight`, `getFlight`, `updateFlight`, `listFlights`, `deleteFlight`, `listFlightVersions`, `runFlight`, `listFlightRuns`, `getFlightRun`, `cancelFlightRun`, `getFlightLogs` |
-| Guides  | `createGuide`, `getGuide`, `updateGuide`, `updateGuideMetadata`, `setGuideAccess`, `listGuides`, `deleteGuide`                                                         |
-| Access  | `grantAccess`, `revokeAccess`                                                                                                                                          |
+| Kind | Operations |
+| --- | --- |
+| SQL and catalog | `query`, `queryRw`, `listDatabases`, `listShares`, `listTables`, `listViews`, `listColumns`, `listMacros`, `searchCatalog`, `getConnectionInfo`, `getShortLivedToken`, `getQueryGuide`, `askDocsQuestion` |
+| Dives | `deleteDive`, `diveQuery`, `editDiveContent`, `getDiveGuide`, `listDives`, `logDiveViewerEvent`, `mintDiveStateReference`, `readDive`, `saveDive`, `shareDiveData`, `updateDive`, `viewDive` |
+| Flights | `cancelFlightRun`, `createFlight`, `deleteFlight`, `editFlightSource`, `getFlight`, `getFlightGuide`, `getFlightLogs`, `getFlightRun`, `getFlightVizGuide`, `listFlightRuns`, `listFlightVersions`, `listFlights`, `runFlight`, `updateFlight`, `viewFlightRun` |
+| Guides | `createGuide`, `deleteGuide`, `editGuideContent`, `getGuide`, `listGuides`, `setGuideAccess`, `updateGuide`, `updateGuideMetadata` |
+| Access | `grantAccess`, `revokeAccess` |
 
 ### Typed errors
 
 A failed tool has no status of its own, so each failure is typed by its message (`patches/mcp/`). A missing object, a name that is taken and a SQL failure are separate tags:
 
 ```ts
-const dive = yield* MotherDuck.Mcp.readDive({ id }).pipe(
+const dive = yield* Mcp.readDive({ id }).pipe(
   Effect.catchTag("DiveNotFound", () => Effect.succeed(undefined)),
 );
 
-const rows = yield* MotherDuck.Mcp.queryRw({ database: "my_db", sql }).pipe(
+const rows = yield* Mcp.queryRw({ database: "my_db", sql }).pipe(
   Effect.catchTag("QueryFailed", (e) => Effect.fail(new MigrationFailed({ reason: e.message }))),
 );
 ```
 
 `DiveNotFound`, `FlightNotFound` and `GuideNotFound` also cover an object the caller may not see or change: MotherDuck reports both the same way. An argument the server rejects before running the tool (a malformed UUID, a missing field) is `BadRequest`.
 
-### Reading a whole source
-
-`readDive`, `getFlight` and `getGuide` return at most 100,000 characters of a source. The read window (`dive.content_read`, `flight.version_info.source_read`, `content_read`) says whether there is more:
-
-```ts
-const readAll = (id: string) =>
-  Effect.gen(function* () {
-    let content = "";
-    let offset: number | undefined = 0;
-    while (offset !== undefined) {
-      const { dive } = yield* MotherDuck.Mcp.readDive({ id, content_offset: offset });
-      content += dive.content;
-      offset = dive.content_read?.truncated ? dive.content_read.next_content_offset : undefined;
-    }
-    return content;
-  });
-```
-
 ### SQL limits
 
-`query` and `queryRw` return at most 2,000 rows and 50 KB of rows (`truncated: true` with a `warning` when rows were dropped), and stop a query after 55 seconds (`QueryTimedOut`). `queryRw` runs several `;`-separated statements in order and returns the last one's rows. BIGINT, HUGEINT and DECIMAL values arrive as strings.
+MotherDuck [documents](https://motherduck.com/docs/sql-reference/mcp/core/query) that `query` and `queryRw` return at most 2,048 rows and 50,000 characters, truncating beyond that, and stop a query after 55 seconds (`QueryTimedOut`).
 
 ## Pagination
 
@@ -123,4 +106,4 @@ The MCP list tools take `limit` / `offset` and are not paginated operations.
 
 ## Spec source
 
-The REST module is generated from the spec mirrored at `specs/spec-mirror-motherduck`. The MCP module is generated from `manual-specs/mcp.openapi.json`, a model transcribed from the server's `tools/list`. Corrections to either are RFC 6902 patches in `patches/motherduck/` and `patches/mcp/`. From the repository root, `pnpm generate motherduck` converts, generates and formats both.
+The REST module is generated from the spec mirrored at `specs/spec-mirror-motherduck`. The MCP module is generated from the server's `tools/list`, mirrored beside it as `mcp-tools.json`. Corrections to either are RFC 6902 patches in `patches/motherduck/` and `patches/mcp/`. From the repository root, `pnpm generate motherduck` converts, generates and formats both.
