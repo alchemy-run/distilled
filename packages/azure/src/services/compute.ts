@@ -16213,7 +16213,7 @@ export const VirtualMachinesAssessPatches: API.OperationMethod<
 }));
 
 export type VirtualMachinesAttachDetachDataDisksError = AzureOpError;
-/** Attach and detach data disks to/from the virtual machine. */
+/** [Preview Feature] Attach and detach data disks to/from the virtual machine. */
 export const VirtualMachinesAttachDetachDataDisks: API.OperationMethod<
   VirtualMachinesAttachDetachDataDisksRequest,
   VirtualMachinesAttachDetachDataDisksResponse,
@@ -16484,7 +16484,7 @@ export const VirtualMachineScaleSetVMRunCommandsCreateOrUpdate: API.OperationMet
 }));
 
 export type VirtualMachineScaleSetVMsAttachDetachDataDisksError = AzureOpError;
-/** Attach and detach data disks to/from a virtual machine in a VM scale set. */
+/** [Preview Feature] Attach and detach data disks to/from a virtual machine in a VM scale set. */
 export const VirtualMachineScaleSetVMsAttachDetachDataDisks: API.OperationMethod<
   VirtualMachineScaleSetVMsAttachDetachDataDisksRequest,
   VirtualMachineScaleSetVMsAttachDetachDataDisksResponse,
