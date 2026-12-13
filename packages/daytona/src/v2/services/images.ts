@@ -553,6 +553,8 @@ export type ImageSourceValue =
 export interface Image {
   /** Whether the image has no permanent name. */
   anonymous: boolean;
+  /** The base image reference of the final stage of the Dockerfile, as written in its `FROM`. Null for an image that was not built from a Dockerfile, for a Dockerfile image built before this field existed, and for a base reference that the API does not store. */
+  base_image?: string | null | undefined;
   /** The image size in bytes, or null until the build completes. */
   bytes?: number | null | undefined;
   /** The sandbox class supported by the image. */
@@ -651,6 +653,8 @@ export type ImageListItemRegionIdsList = Array<string>;
 export interface ImageListItem {
   /** Whether the image has no permanent name. */
   anonymous: boolean;
+  /** The base image reference of the final stage of the Dockerfile, as written in its `FROM`. Null for an image that was not built from a Dockerfile, for a Dockerfile image built before this field existed, and for a base reference that the API does not store. */
+  base_image?: string | null | undefined;
   /** The image size in bytes, or null until the build completes. */
   bytes?: number | null | undefined;
   /** The sandbox class supported by the image. */
@@ -811,6 +815,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -1510,6 +1515,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           anonymous: S.Boolean,
+          base_image: S.optional(S.NullOr(S.String)),
           bytes: S.optional(S.NullOr(S.Number)),
           class: S.String,
           created_at: S.String,
@@ -1604,6 +1610,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           anonymous: S.Boolean,
+          base_image: S.optional(S.NullOr(S.String)),
           bytes: S.optional(S.NullOr(S.Number)),
           class: S.String,
           created_at: S.String,

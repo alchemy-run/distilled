@@ -313,6 +313,10 @@ export interface EffectiveLifecyclePolicy {
   /** Whether an incoming request may wake a stopped sandbox. */
   wake_on_request: boolean;
 }
+export interface EffectiveGpuLifecyclePolicies {
+  /** The effective ephemeral policy. */
+  ephemeral: EffectiveLifecyclePolicy;
+}
 export interface EffectiveLinuxLifecyclePolicies {
   /** The effective ephemeral policy. */
   ephemeral: EffectiveLifecyclePolicy;
@@ -321,6 +325,8 @@ export interface EffectiveLinuxLifecyclePolicies {
 }
 export type EffectiveMacosLifecyclePolicies = EffectiveLinuxLifecyclePolicies;
 export interface EffectiveLifecyclePolicies {
+  /** Effective GPU sandbox policies. */
+  gpu: EffectiveGpuLifecyclePolicies;
   /** Effective Linux sandbox policies. */
   linux: EffectiveLinuxLifecyclePolicies;
   /** A macOS create does not take the project's lifecycle defaults, so this block always shows the platform defaults. */
@@ -554,6 +560,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -894,7 +901,7 @@ export const getProjectLifecyclePolicy: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<GetProjectLifecyclePolicyRequest>,
-  output: __S(86, __c10, 6) as any as S.Schema<ProjectLifecyclePolicy>,
+  output: __S(87, __c10, 7) as any as S.Schema<ProjectLifecyclePolicy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1169,7 +1176,7 @@ export const updateProjectLifecyclePolicy: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(170, __c21, 2) as any as S.Schema<UpdateProjectLifecyclePolicyRequest>,
-  output: __S(86, __c10, 6) as any as S.Schema<ProjectLifecyclePolicy>,
+  output: __S(87, __c10, 7) as any as S.Schema<ProjectLifecyclePolicy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1353,24 +1360,31 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ephemeral: __S(80, __c10, 0),
-          persistent: __S(80, __c10, 0),
         }),
-      ).annotate({ identifier: "EffectiveLinuxLifecyclePolicies" });
+      ).annotate({ identifier: "EffectiveGpuLifecyclePolicies" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          linux: __S(81, __c10, 1),
-          macos: __S(81, __c10, 1),
+          ephemeral: __S(80, __c10, 0),
+          persistent: __S(80, __c10, 0),
+        }),
+      ).annotate({ identifier: "EffectiveLinuxLifecyclePolicies" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          gpu: __S(81, __c10, 1),
+          linux: __S(82, __c10, 2),
+          macos: __S(82, __c10, 2),
         }),
       ).annotate({ identifier: "EffectiveLifecyclePolicies" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           idle_timeout_seconds: S.NullOr(S.Number),
           timeout_seconds: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "EphemeralLifecycleDefaults" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           idle_timeout_seconds: S.NullOr(S.Number),
@@ -1380,18 +1394,18 @@ function __c10(j: number): any {
           wake_on_request: S.Boolean,
         }),
       ).annotate({ identifier: "PersistentLifecycleDefaults" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          ephemeral: __S(83, __c10, 3),
-          persistent: __S(84, __c10, 4),
-        }),
-      ).annotate({ identifier: "ProjectLifecycleDefaults" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          effective: __S(82, __c10, 2),
-          policy: __S(85, __c10, 5),
+          ephemeral: __S(84, __c10, 4),
+          persistent: __S(85, __c10, 5),
+        }),
+      ).annotate({ identifier: "ProjectLifecycleDefaults" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          effective: __S(83, __c10, 3),
+          policy: __S(86, __c10, 6),
         }),
       ).annotate({ identifier: "ProjectLifecyclePolicy" });
   }

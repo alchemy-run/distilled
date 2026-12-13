@@ -312,6 +312,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -606,7 +607,7 @@ export type UpdateSecretError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Update a secret Changes any subset of the value, the allowed domains and the description, and keeps the rest. Without `value`, `allowed_domains` can only remove hosts from the scope. Running Linux sandboxes receive a changed value or scope without a restart; other sandboxes may receive it only when they next start. */
+/** Update a secret Update the value, allowed domains, description, or any combination of these; omitted fields are unchanged. If you omit `value`, you can remove hosts from the allowed domains but cannot add hosts. Running Linux, GPU, and macOS sandboxes that support runtime secrets apply changes without a restart; use `GET /sandboxes/{id}/secrets` to check when the revision is applied. */
 export const updateSecret: API.OperationMethod<
   UpdateSecretRequest,
   Secret,
