@@ -699,17 +699,17 @@ export interface MitigationsReviewRequestData {
   company?: string | undefined;
   counterNoticeResponse?: string | undefined;
 }
-export type MitigationsReviewRequestType = "counter_notice" | "content_removed";
+export type MitigationsReviewRequestType = "counter_notice" | "content_removed" | "misclassified";
 export interface ReviewMitigationRequest {
   accountId: string;
   reportId: string;
   /** List of mitigations to appeal. */
   appeals?: MitigationsReviewRequestAppealsList | undefined;
-  /** Counter-notice details supporting an appeal. */
+  /** Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement. */
   data?: MitigationsReviewRequestData | undefined;
-  /** Optional explanation for a "content_removed" appeal, such as how the content was removed. Not accepted for other appeal types. */
+  /** Optional explanation for a "content_removed" appeal, such as how the content was removed, or for a "misclassified" appeal, such as why the report is a mistake. Not accepted for "counter_notice". */
   explanation?: string | undefined;
-  /** The type of appeal being submitted. */
+  /** The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive"). */
   type?: MitigationsReviewRequestType | (string & {}) | undefined;
 }
 export type MitigationsReviewResultItemEntityType =
@@ -870,7 +870,7 @@ export const listSubmittedEmails: API.OperationMethod<
 }));
 
 export type ReviewMitigationError = CloudflareOpError;
-/** Request a review of mitigations applied because of an abuse report, or submit a report-level appeal. - To request a review of specific mitigations, send `appeals` with the mitigation IDs and reasons. Repeating a request for a mitigation with an unresolved appeal is idempotent and returns that mitigation in the in-review state. - To submit a report-level appeal, send `type` and, for a `counter_notice`, the counter-notice details in `data`. Report-level appeals are currently available only for DMCA (copyright) reports. */
+/** Request a review of mitigations applied because of an abuse report, or submit a report-level appeal. - To request a review of specific mitigations, send `appeals` with the mitigation IDs and reasons. Repeating a request for a mitigation with an unresolved appeal is idempotent and returns that mitigation in the in-review state. - To submit a report-level appeal, send `type` and, for a `counter_notice`, the counter-notice details in `data`. Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled. */
 export const reviewMitigation: API.PaginatedOperationMethod<
   ReviewMitigationRequest,
   ReviewMitigationResponse,
