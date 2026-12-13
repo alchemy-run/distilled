@@ -637,7 +637,7 @@ export interface CreateSandboxSnapshotRequest {
   xDaytonaOrganizationID?: string | undefined;
   /** Name for the new snapshot */
   name: string;
-  /** Include the VM's memory in the snapshot. VM sandboxes only. When true the sandbox must be STARTED; when false (default) VM sandboxes must be STOPPED. Container sandboxes do not support memory snapshots. */
+  /** Include the VM's memory in the snapshot. VM sandboxes only. When true the sandbox must be STARTED; when false (default) VM sandboxes must be STOPPED, unless the organization may snapshot a running Windows GPU or Linux VM sandbox's filesystem: its disk is then captured while it keeps running. Container and GPU sandboxes do not support memory snapshots. */
   includeMemory?: boolean | undefined;
 }
 export interface CreateSshAccessRequest {
@@ -1408,6 +1408,8 @@ export interface UpdateNetworkSettingsRequest {
   networkAllowList?: string | undefined;
   /** Comma-separated list of allowed domains for the sandbox */
   domainAllowList?: string | undefined;
+  /** Replaces the outbound proxy URL of a sandbox that was created with one (for example to rotate the proxy credentials), or removes it when an empty string (a blank value is refused): the sandbox then egresses directly; removing again stores nothing and re-sends the removal to a running sandbox. Removing is permanent for the sandbox: a proxy cannot be set on it again, so to switch proxies send the new URL rather than removing first. Cannot add a proxy to a sandbox created without one: its traffic does not go through the proxy chain, which is set up when a sandbox is created with a proxy. When sent with the other fields, the URL is checked first (a refused URL changes nothing), then the policy change is stored and sent to the runner, then the URL is stored and pushed; should storing the URL fail after that, retry with outboundProxyUrl alone (the policy change was already stored and sent). On supported runners a running sandbox switches to the new URL (or drops the proxy) without a restart, once its runner has finished any operation in progress on it (connections open through the previous proxy are closed). Otherwise, and for stopped or archived sandboxes, it is used from the next start. While the runner applies it (usually seconds), other changes to the sandbox (network settings, resize, snapshot) may be refused with 409; retry them. */
+  outboundProxyUrl?: string | undefined;
 }
 export interface UpdatePublicStatusRequest {
   /** ID or name of the sandbox */
@@ -2308,7 +2310,7 @@ export const updateLastActivity: API.OperationMethod<
 }));
 
 export type UpdateNetworkSettingsError = SandboxNotFound | NetworkAccessRestricted | DaytonaOpError;
-/** Update sandbox network settings Changes outbound network policy on the runner for a running sandbox (for example block all traffic, restore access, or set a CIDR allow list). */
+/** Update sandbox network settings Changes outbound network policy on the runner for a running sandbox (for example block all traffic, restore access, or set a CIDR allow list). Can also replace or remove (empty value, permanent for the sandbox) the outbound proxy URL of a sandbox created with one, alone or together with the policy fields; on supported runners a running sandbox switches without a restart, otherwise from the next start. */
 export const updateNetworkSettings: API.OperationMethod<
   UpdateNetworkSettingsRequest,
   Sandbox2,
@@ -2344,7 +2346,7 @@ export const updatePublicStatus: API.OperationMethod<
 }));
 
 export type UpdateSandboxSecretsError = SandboxNotFound | DaytonaOpError;
-/** Update sandbox secrets Replaces the set of vault secrets mounted in the sandbox. Attached, detached and rotated secrets take effect for outbound requests within seconds. New env vars become visible to processes spawned after the update; a sandbox created without any secrets must be restarted for newly attached secrets to work. */
+/** Update sandbox secrets Replaces the set of vault secrets mounted in the sandbox. Attached, detached and rotated secrets take effect for outbound requests within seconds. New env vars become visible to processes spawned after the update; a sandbox created without any secrets must be restarted for newly attached secrets to work. If another change to the sandbox is still being applied on its runner (for example an outbound proxy URL update), the env vars reach new processes only after the next restart. */
 export const updateSandboxSecrets: API.OperationMethod<
   UpdateSandboxSecretsRequest,
   Sandbox2,
@@ -3543,6 +3545,7 @@ function __c53(j: number): any {
           networkBlockAll: S.optional(S.Boolean),
           networkAllowList: S.optional(S.String),
           domainAllowList: S.optional(S.String),
+          outboundProxyUrl: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/sandbox/{sandboxIdOrName}/network-settings", code: 200 }),
         ),

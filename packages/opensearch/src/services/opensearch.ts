@@ -4162,11 +4162,12 @@ export interface BulkRequest {
   /** Actions and documents as newline-delimited JSON (application/x-ndjson): an action line (`{"index":{"_id":"1"}}`), then the document line for actions that take one. End the body with a newline. */
   body: string;
 }
+/** Represents a failure to write to a specific shard. Used in `ShardInfo`. */
 export interface CommonShardFailure {
-  index?: string | undefined;
-  node?: string | undefined;
+  _index?: string | undefined;
+  _node?: string | null | undefined;
   reason: CommonErrorCause;
-  shard: number;
+  _shard: number;
   status?: string | undefined;
   primary: boolean;
 }
@@ -8777,6 +8778,34 @@ export interface CommonMappingAllField {
   store_term_vector_positions: boolean;
   store_term_vectors: boolean;
 }
+export type CommonDerivedFieldType =
+  | "boolean"
+  | "date"
+  | "double"
+  | "float"
+  | "geo_point"
+  | "ip"
+  | "keyword"
+  | "long"
+  | "object"
+  | "text";
+/** Types of the sub-fields of an `object` derived field, keyed by sub-field name. */
+export type CommonDerivedFieldPropertiesMap = {
+  [key: string]: CommonDerivedFieldType | (string & {}) | undefined;
+};
+export interface CommonDerivedField {
+  script: CommonScript;
+  /** The date format used to parse `date` derived field values. */
+  format?: string | undefined;
+  type: CommonDerivedFieldType | (string & {});
+  /** Whether to ignore malformed values produced by the script instead of failing the query. */
+  ignore_malformed?: boolean | undefined;
+  /** An indexed `text` field used to prefilter documents before the script runs. */
+  prefilter_field?: string | undefined;
+  /** Types of the sub-fields of an `object` derived field, keyed by sub-field name. */
+  properties?: CommonDerivedFieldPropertiesMap | undefined;
+}
+export type CommonMappingTypeMappingDerivedMap = { [key: string]: CommonDerivedField | undefined };
 export type CommonMappingDynamicMappingCase0 =
   | "false"
   | "false_allow_templates"
@@ -10135,6 +10164,7 @@ export type CommonMappingDataStreamTimestamp = CommonMappingFieldNamesField;
 export interface CommonMappingTypeMapping {
   all_field?: CommonMappingAllField | undefined;
   date_detection?: boolean | undefined;
+  derived?: CommonMappingTypeMappingDerivedMap | undefined;
   dynamic?: CommonMappingDynamicMapping | undefined;
   dynamic_date_formats?: CommonMappingTypeMappingDynamicDateFormatsList | undefined;
   dynamic_templates?: CommonMappingTypeMappingDynamicTemplatesList | undefined;
@@ -11641,7 +11671,7 @@ export interface CommonWriteResponseBase {
   _primary_term: number;
   result: string;
   _seq_no: number;
-  _shards: CommonShardStatistics;
+  _shards: CommonShardInfo;
   _version: number;
   forced_refresh?: boolean | undefined;
 }
@@ -13829,8 +13859,16 @@ export interface IndicesCloseRequest {
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
 }
+/** Represents a failure to close a specific shard. Used in `CloseShardResult`. */
+export interface CommonCloseShardFailure {
+  shard?: number | undefined;
+  index?: string | undefined;
+  node?: string | undefined;
+  status?: string | undefined;
+  reason: CommonErrorCause;
+}
 /** The list of failures that occurred while closing shards. */
-export type IndicesCloseCloseShardResultFailuresList = Array<CommonShardFailure>;
+export type IndicesCloseCloseShardResultFailuresList = Array<CommonCloseShardFailure>;
 /** The result of closing shards in an index. */
 export interface IndicesCloseCloseShardResult {
   /** The list of failures that occurred while closing shards. */
@@ -15451,6 +15489,7 @@ export interface IndicesPutIndexTemplateRequest {
   version?: number | undefined;
   _meta?: CommonMetadata | undefined;
 }
+export type IndicesPutMappingRequestDerivedMap = { [key: string]: CommonDerivedField | undefined };
 /** If date detection is enabled then new string fields are checked against `dynamic_date_formats` and if the value matches then a new date field is added instead of string. */
 export type IndicesPutMappingRequestDynamicDateFormatsList = Array<string>;
 export type IndicesPutMappingRequestDynamicTemplatesCase0Map = {
@@ -15498,6 +15537,7 @@ export interface IndicesPutMappingRequest {
   filter_path?: CommonStringOrStringArray | undefined;
   /** Controls whether dynamic date detection is enabled. */
   date_detection?: boolean | undefined;
+  derived?: IndicesPutMappingRequestDerivedMap | undefined;
   dynamic?: CommonMappingDynamicMapping | undefined;
   /** If date detection is enabled then new string fields are checked against `dynamic_date_formats` and if the value matches then a new date field is added instead of string. */
   dynamic_date_formats?: IndicesPutMappingRequestDynamicDateFormatsList | undefined;
@@ -16209,9 +16249,9 @@ export interface IndicesSegmentsSegment {
   search: boolean;
   version: string;
   /** Whether the segment is compound. */
-  compound: boolean;
+  compound?: boolean | undefined;
   /** The attributes of the segment. */
-  attributes: IndicesSegmentsSegmentAttributesMap;
+  attributes?: IndicesSegmentsSegmentAttributesMap | undefined;
 }
 /** The detailed information for each segment. */
 export type IndicesSegmentsShardsSegmentSegmentsMap = {
@@ -30422,15 +30462,6 @@ export type SearchRequestRescore = CoreSearchRescore | SearchRequestRescoreCase1
 export type SearchRequestScriptFieldsMap = { [key: string]: CommonScriptField | undefined };
 /** Array of wildcard (`*`) patterns. The request returns values for field names matching these patterns in the `hits.fields` property of the response. */
 export type SearchRequestFieldsList = Array<CommonQueryDslFieldAndFormat>;
-export interface CommonDerivedField {
-  name: string;
-  type: string;
-  script: CommonScript;
-  prefilter_field?: string | undefined;
-  properties?: unknown | undefined;
-  ignore_malformed?: boolean | undefined;
-  format?: string | undefined;
-}
 export type SearchRequestDerivedMap = { [key: string]: CommonDerivedField | undefined };
 export interface SearchRequest {
   /** Indicates which source fields are returned for matching documents. These fields are returned in the `hits._source` property of the search response. Valid values are: `true` to return the entire document source; `false` to not return the document source; `<string>` to return the source fields that are specified as a comma-separated list (supports wildcard (`*`) patterns). */
@@ -32535,19 +32566,20 @@ export interface SecurityCreateActionGroupRequest {
   type?: string | undefined;
   description?: string | undefined;
 }
-export type SecurityCommonCreateActionGroupParamsAllowedActionsList = Array<string>;
-export interface SecurityCommonCreateActionGroupParams {
+export type SecurityCommonActionGroupBaseAllowedActionsList = Array<string>;
+/** The common properties of an action group. */
+export interface SecurityCommonActionGroupBase {
   /** Whether the action group is reserved. Only accepted from a super admin (admin certificate) or a REST API admin; otherwise rejected as an invalid key. */
   reserved?: boolean | undefined;
   /** Whether the action group is hidden. Only accepted from a super admin (admin certificate) or a REST API admin, on version 2.15 and later. */
   hidden?: boolean | undefined;
-  allowed_actions?: SecurityCommonCreateActionGroupParamsAllowedActionsList | undefined;
+  allowed_actions?: SecurityCommonActionGroupBaseAllowedActionsList | undefined;
   type?: string | undefined;
   description?: string | undefined;
 }
 /** A non-empty object mapping action group names to complete action group definitions. */
 export type SecurityCreateActionGroupsRequestBodyMap = {
-  [key: string]: SecurityCommonCreateActionGroupParams | undefined;
+  [key: string]: SecurityCommonActionGroupBase | undefined;
 };
 export interface SecurityCreateActionGroupsRequest {
   /** Whether to pretty-format the returned JSON response. */
@@ -32591,6 +32623,39 @@ export interface SecurityCommonAllowListConfig {
   enabled?: boolean | undefined;
   /** An object with APIs as key and array of HTTP methods as values. */
   requests?: SecurityCommonAllowListConfigRequestsMap | undefined;
+}
+export type SecurityCreateApiKeyRequestClusterPermissionsList = Array<string>;
+export type SecurityCommonApiKeyIndexPermissionIndexPatternList = Array<string>;
+export type SecurityCommonApiKeyIndexPermissionAllowedActionsList = Array<string>;
+export interface SecurityCommonApiKeyIndexPermission {
+  index_pattern: SecurityCommonApiKeyIndexPermissionIndexPatternList;
+  allowed_actions: SecurityCommonApiKeyIndexPermissionAllowedActionsList;
+}
+export type SecurityCreateApiKeyRequestIndexPermissionsList =
+  Array<SecurityCommonApiKeyIndexPermission>;
+export interface SecurityCreateApiKeyRequest {
+  /** Whether to pretty-format the returned JSON response. */
+  pretty?: boolean | undefined;
+  /** Whether to return human-readable values for statistics. */
+  human?: boolean | undefined;
+  /** Whether to include the stack trace of returned errors. */
+  error_trace?: boolean | undefined;
+  /** The URL-encoded request definition. Useful for libraries that do not accept a request body for non-POST requests. */
+  source?: string | undefined;
+  /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
+  filter_path?: CommonStringOrStringArray | undefined;
+  /** A unique name for the API key. */
+  name: string;
+  cluster_permissions?: SecurityCreateApiKeyRequestClusterPermissionsList | undefined;
+  index_permissions?: SecurityCreateApiKeyRequestIndexPermissionsList | undefined;
+  /** Duration in seconds until the key expires. */
+  duration_seconds?: number | undefined;
+}
+export interface SecurityCommonApiKeyCreateResponse {
+  /** The unique identifier for the key (used for revocation). */
+  id?: string | undefined;
+  /** The plaintext API key. Only returned once at creation time. */
+  token?: string | Redacted.Redacted<string> | undefined;
 }
 export type SecurityCreateRoleRequestClusterPermissionsList = Array<string>;
 export type SecurityCommonIndexPermissionIndexPatternsList = Array<string>;
@@ -32809,6 +32874,23 @@ export interface SecurityDeleteActionGroupRequest {
   source?: string | undefined;
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
+}
+export interface SecurityDeleteApiKeyRequest {
+  /** The unique identifier of the API key to revoke. */
+  id: string;
+  /** Whether to pretty-format the returned JSON response. */
+  pretty?: boolean | undefined;
+  /** Whether to return human-readable values for statistics. */
+  human?: boolean | undefined;
+  /** Whether to include the stack trace of returned errors. */
+  error_trace?: boolean | undefined;
+  /** The URL-encoded request definition. Useful for libraries that do not accept a request body for non-POST requests. */
+  source?: string | undefined;
+  /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
+  filter_path?: CommonStringOrStringArray | undefined;
+}
+export interface SecurityCommonApiKeyRevokeResponse {
+  message?: string | undefined;
 }
 export interface SecurityDeleteDistinguishedNameRequest {
   /** The cluster name to delete from list of distinguished names. */
@@ -33105,6 +33187,32 @@ export interface SecurityGetAllowlistRequest {
   /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
   filter_path?: CommonStringOrStringArray | undefined;
 }
+export interface SecurityGetApiKeysRequest {
+  /** Whether to pretty-format the returned JSON response. */
+  pretty?: boolean | undefined;
+  /** Whether to return human-readable values for statistics. */
+  human?: boolean | undefined;
+  /** Whether to include the stack trace of returned errors. */
+  error_trace?: boolean | undefined;
+  /** The URL-encoded request definition. Useful for libraries that do not accept a request body for non-POST requests. */
+  source?: string | undefined;
+  /** A comma-separated list of filters used to filter the response. Use wildcards to match any field or part of a field's name. To exclude fields, use `-`. */
+  filter_path?: CommonStringOrStringArray | undefined;
+}
+export type SecurityCommonApiKeyClusterPermissionsList = Array<string>;
+export type SecurityCommonApiKeyIndexPermissionsList = Array<SecurityCommonApiKeyIndexPermission>;
+export interface SecurityCommonApiKey {
+  id?: string | undefined;
+  name?: string | undefined;
+  iat?: number | undefined;
+  expires_at?: number | undefined;
+  cluster_permissions?: SecurityCommonApiKeyClusterPermissionsList | undefined;
+  index_permissions?: SecurityCommonApiKeyIndexPermissionsList | undefined;
+  revoked_at?: number | undefined;
+  created_by?: string | undefined;
+}
+export type SecurityCommonApiKeyListResponse = Array<SecurityCommonApiKey>;
+export type SecurityGetApiKeysResponse = SecurityCommonApiKeyListResponse;
 export interface SecurityGetAuditConfigurationRequest {
   /** Whether to pretty-format the returned JSON response. */
   pretty?: boolean | undefined;
@@ -35674,7 +35782,7 @@ export interface UpdateResponse {
   _primary_term: number;
   result: string;
   _seq_no: number;
-  _shards: CommonShardStatistics;
+  _shards: CommonShardInfo;
   _version: number;
   forced_refresh?: boolean | undefined;
   get?: CommonInlineGet | undefined;
@@ -36594,8 +36702,8 @@ export const asynchronousSearchGet: API.OperationMethod<
   AsynchronousSearchGetError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18944, __c592, 0) as any as S.Schema<AsynchronousSearchGetRequest>,
-  output: __S(18980, __c593, 4) as any as S.Schema<AsynchronousSearchCommonResponseBody>,
+  input: __S(18912, __c591, 0) as any as S.Schema<AsynchronousSearchGetRequest>,
+  output: __S(18948, __c592, 4) as any as S.Schema<AsynchronousSearchCommonResponseBody>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -36612,8 +36720,8 @@ export const asynchronousSearchSearch: API.OperationMethod<
   AsynchronousSearchSearchError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23648, __c739, 0) as any as S.Schema<AsynchronousSearchSearchRequest>,
-  output: __S(18980, __c593, 4) as any as S.Schema<AsynchronousSearchCommonResponseBody>,
+  input: __S(23744, __c742, 0) as any as S.Schema<AsynchronousSearchSearchRequest>,
+  output: __S(18948, __c592, 4) as any as S.Schema<AsynchronousSearchCommonResponseBody>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -36630,8 +36738,8 @@ export const asynchronousSearchStats: API.OperationMethod<
   AsynchronousSearchStatsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27328, __c854, 0) as any as S.Schema<AsynchronousSearchStatsRequest>,
-  output: __S(27332, __c854, 4) as any as S.Schema<AsynchronousSearchStatsResponse>,
+  input: __S(27520, __c860, 0) as any as S.Schema<AsynchronousSearchStatsRequest>,
+  output: __S(27524, __c860, 4) as any as S.Schema<AsynchronousSearchStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -36648,8 +36756,8 @@ export const blockCachePrune: API.OperationMethod<
   BlockCachePruneError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27936, __c873, 0) as any as S.Schema<BlockCachePruneRequest>,
-  output: __S(27942, __c873, 6) as any as S.Schema<BlockCachePrunePruneBlockCacheResponse>,
+  input: __S(28128, __c879, 0) as any as S.Schema<BlockCachePruneRequest>,
+  output: __S(28134, __c879, 6) as any as S.Schema<BlockCachePrunePruneBlockCacheResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -36666,8 +36774,8 @@ export const bulk: API.OperationMethod<
   BulkError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28448, __c889, 0) as any as S.Schema<BulkRequest>,
-  output: __S(28517, __c891, 5) as any as S.Schema<CoreBulkBulkResponse>,
+  input: __S(28640, __c895, 0) as any as S.Schema<BulkRequest>,
+  output: __S(28676, __c896, 4) as any as S.Schema<CoreBulkBulkResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -36685,7 +36793,7 @@ export const bulkByIndex: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<BulkByIndexRequest>,
-  output: __S(28517, __c891, 5) as any as S.Schema<CoreBulkBulkResponse>,
+  output: __S(28676, __c896, 4) as any as S.Schema<CoreBulkBulkResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -36703,7 +36811,7 @@ export const bulkStream: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<BulkStreamRequest>,
-  output: __S(28517, __c891, 5) as any as S.Schema<CoreBulkBulkResponse>,
+  output: __S(28676, __c896, 4) as any as S.Schema<CoreBulkBulkResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -36721,7 +36829,7 @@ export const bulkStreamByIndex: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<BulkStreamByIndexRequest>,
-  output: __S(28517, __c891, 5) as any as S.Schema<CoreBulkBulkResponse>,
+  output: __S(28676, __c896, 4) as any as S.Schema<CoreBulkBulkResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -36937,7 +37045,7 @@ export const catHelp: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6848, __c214, 0) as any as S.Schema<CatHelpRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<CatHelpResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<CatHelpResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37368,7 +37476,7 @@ export const clearScroll: API.OperationMethod<
   ClearScrollError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18080, __c565, 0) as any as S.Schema<ClearScrollRequest>,
+  input: __S(18048, __c564, 0) as any as S.Schema<ClearScrollRequest>,
   output: __S(9280, __c290, 0) as any as S.Schema<ClearScrollResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
@@ -37386,8 +37494,8 @@ export const clusterAllocationExplain: API.OperationMethod<
   ClusterAllocationExplainError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18496, __c578, 0) as any as S.Schema<ClusterAllocationExplainRequest>,
-  output: __S(18510, __c578, 14) as any as S.Schema<ClusterAllocationExplainResponse>,
+  input: __S(18464, __c577, 0) as any as S.Schema<ClusterAllocationExplainRequest>,
+  output: __S(18478, __c577, 14) as any as S.Schema<ClusterAllocationExplainResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37441,7 +37549,7 @@ export const clusterDeleteVotingConfigExclusions: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19968, __c624, 0) as any as S.Schema<ClusterDeleteVotingConfigExclusionsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<ClusterDeleteVotingConfigExclusionsResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<ClusterDeleteVotingConfigExclusionsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37476,7 +37584,7 @@ export const clusterDeleteWeightedRoutingByAttribute: API.OperationMethod<
   ClusterDeleteWeightedRoutingByAttributeError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20864, __c652, 0) as any as S.Schema<ClusterDeleteWeightedRoutingByAttributeRequest>,
+  input: __S(20896, __c653, 0) as any as S.Schema<ClusterDeleteWeightedRoutingByAttributeRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -37494,8 +37602,8 @@ export const clusterDescribeSettings: API.OperationMethod<
   ClusterDescribeSettingsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21216, __c663, 0) as any as S.Schema<ClusterDescribeSettingsRequest>,
-  output: __S(21220, __c663, 4) as any as S.Schema<ClusterDescribeSettingsResponse>,
+  input: __S(21248, __c664, 0) as any as S.Schema<ClusterDescribeSettingsRequest>,
+  output: __S(21252, __c664, 4) as any as S.Schema<ClusterDescribeSettingsResponse>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37512,8 +37620,8 @@ export const clusterExistsComponentTemplate: API.OperationMethod<
   ClusterExistsComponentTemplateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21728, __c679, 0) as any as S.Schema<ClusterExistsComponentTemplateRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<ClusterExistsComponentTemplateResponse>,
+  input: __S(21696, __c678, 0) as any as S.Schema<ClusterExistsComponentTemplateRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<ClusterExistsComponentTemplateResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37530,8 +37638,8 @@ export const clusterGetComponentTemplate: API.OperationMethod<
   ClusterGetComponentTemplateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22208, __c694, 0) as any as S.Schema<ClusterGetComponentTemplateRequest>,
-  output: __S(22245, __c695, 5) as any as S.Schema<ClusterGetComponentTemplateResponse>,
+  input: __S(22240, __c695, 0) as any as S.Schema<ClusterGetComponentTemplateRequest>,
+  output: __S(22277, __c696, 5) as any as S.Schema<ClusterGetComponentTemplateResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37548,8 +37656,8 @@ export const clusterGetComponentTemplateByName: API.OperationMethod<
   ClusterGetComponentTemplateByNameError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22912, __c716, 0) as any as S.Schema<ClusterGetComponentTemplateByNameRequest>,
-  output: __S(22245, __c695, 5) as any as S.Schema<ClusterGetComponentTemplateByNameResponse>,
+  input: __S(22976, __c718, 0) as any as S.Schema<ClusterGetComponentTemplateByNameRequest>,
+  output: __S(22277, __c696, 5) as any as S.Schema<ClusterGetComponentTemplateByNameResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37566,8 +37674,8 @@ export const clusterGetDecommissionAwareness: API.OperationMethod<
   ClusterGetDecommissionAwarenessError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23264, __c727, 0) as any as S.Schema<ClusterGetDecommissionAwarenessRequest>,
-  output: __S(23296, __c728, 0) as any as S.Schema<ClusterGetDecommissionAwarenessResponse>,
+  input: __S(23360, __c730, 0) as any as S.Schema<ClusterGetDecommissionAwarenessRequest>,
+  output: __S(23392, __c731, 0) as any as S.Schema<ClusterGetDecommissionAwarenessResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37584,8 +37692,8 @@ export const clusterGetSettings: API.OperationMethod<
   ClusterGetSettingsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24064, __c752, 0) as any as S.Schema<ClusterGetSettingsRequest>,
-  output: __S(24065, __c752, 1) as any as S.Schema<ClusterGetSettingsResponse>,
+  input: __S(24160, __c755, 0) as any as S.Schema<ClusterGetSettingsRequest>,
+  output: __S(24161, __c755, 1) as any as S.Schema<ClusterGetSettingsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37602,8 +37710,8 @@ export const clusterGetWeightedRouting: API.OperationMethod<
   ClusterGetWeightedRoutingError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24512, __c766, 0) as any as S.Schema<ClusterGetWeightedRoutingRequest>,
-  output: __S(24513, __c766, 1) as any as S.Schema<ClusterGetWeightedRoutingResponse>,
+  input: __S(24608, __c769, 0) as any as S.Schema<ClusterGetWeightedRoutingRequest>,
+  output: __S(24609, __c769, 1) as any as S.Schema<ClusterGetWeightedRoutingResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37620,8 +37728,8 @@ export const clusterHealth: API.OperationMethod<
   ClusterHealthError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24960, __c780, 0) as any as S.Schema<ClusterHealthRequest>,
-  output: __S(24998, __c781, 6) as any as S.Schema<ClusterHealthHealthResponseBody>,
+  input: __S(25024, __c782, 0) as any as S.Schema<ClusterHealthRequest>,
+  output: __S(25062, __c783, 6) as any as S.Schema<ClusterHealthHealthResponseBody>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37638,8 +37746,8 @@ export const clusterHealthByIndex: API.OperationMethod<
   ClusterHealthByIndexError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25376, __c793, 0) as any as S.Schema<ClusterHealthByIndexRequest>,
-  output: __S(24998, __c781, 6) as any as S.Schema<ClusterHealthHealthResponseBody>,
+  input: __S(25472, __c796, 0) as any as S.Schema<ClusterHealthByIndexRequest>,
+  output: __S(25062, __c783, 6) as any as S.Schema<ClusterHealthHealthResponseBody>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37656,8 +37764,8 @@ export const clusterPendingTasks: API.OperationMethod<
   ClusterPendingTasksError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25760, __c805, 0) as any as S.Schema<ClusterPendingTasksRequest>,
-  output: __S(25763, __c805, 3) as any as S.Schema<ClusterPendingTasksResponse>,
+  input: __S(25824, __c807, 0) as any as S.Schema<ClusterPendingTasksRequest>,
+  output: __S(25827, __c807, 3) as any as S.Schema<ClusterPendingTasksResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37674,8 +37782,8 @@ export const clusterPostVotingConfigExclusions: API.OperationMethod<
   ClusterPostVotingConfigExclusionsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26176, __c818, 0) as any as S.Schema<ClusterPostVotingConfigExclusionsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<ClusterPostVotingConfigExclusionsResponse>,
+  input: __S(26272, __c821, 0) as any as S.Schema<ClusterPostVotingConfigExclusionsRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<ClusterPostVotingConfigExclusionsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37710,7 +37818,7 @@ export const clusterPutDecommissionAwareness: API.OperationMethod<
   ClusterPutDecommissionAwarenessError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27168, __c849, 0) as any as S.Schema<ClusterPutDecommissionAwarenessRequest>,
+  input: __S(27264, __c852, 0) as any as S.Schema<ClusterPutDecommissionAwarenessRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -37728,8 +37836,8 @@ export const clusterPutSettings: API.OperationMethod<
   ClusterPutSettingsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27264, __c852, 0) as any as S.Schema<ClusterPutSettingsRequest>,
-  output: __S(27265, __c852, 1) as any as S.Schema<ClusterPutSettingsResponse>,
+  input: __S(27456, __c858, 0) as any as S.Schema<ClusterPutSettingsRequest>,
+  output: __S(27457, __c858, 1) as any as S.Schema<ClusterPutSettingsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37746,7 +37854,7 @@ export const clusterPutWeightedRouting: API.OperationMethod<
   ClusterPutWeightedRoutingError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27296, __c853, 0) as any as S.Schema<ClusterPutWeightedRoutingRequest>,
+  input: __S(27488, __c859, 0) as any as S.Schema<ClusterPutWeightedRoutingRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -37764,8 +37872,8 @@ export const clusterRemoteInfo: API.OperationMethod<
   ClusterRemoteInfoError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27424, __c857, 0) as any as S.Schema<ClusterRemoteInfoRequest>,
-  output: __S(27426, __c857, 2) as any as S.Schema<ClusterRemoteInfoResponse>,
+  input: __S(27616, __c863, 0) as any as S.Schema<ClusterRemoteInfoRequest>,
+  output: __S(27618, __c863, 2) as any as S.Schema<ClusterRemoteInfoResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37782,8 +37890,8 @@ export const clusterReroute: API.OperationMethod<
   ClusterRerouteError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27462, __c858, 6) as any as S.Schema<ClusterRerouteRequest>,
-  output: __S(27468, __c858, 12) as any as S.Schema<ClusterRerouteResponse>,
+  input: __S(27654, __c864, 6) as any as S.Schema<ClusterRerouteRequest>,
+  output: __S(27660, __c864, 12) as any as S.Schema<ClusterRerouteResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37800,8 +37908,8 @@ export const clusterState: API.OperationMethod<
   ClusterStateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27488, __c859, 0) as any as S.Schema<ClusterStateRequest>,
-  output: __S(27520, __c860, 0) as any as S.Schema<ClusterStateResponse>,
+  input: __S(27680, __c865, 0) as any as S.Schema<ClusterStateRequest>,
+  output: __S(27712, __c866, 0) as any as S.Schema<ClusterStateResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37818,8 +37926,8 @@ export const clusterStateByMetric: API.OperationMethod<
   ClusterStateByMetricError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27552, __c861, 0) as any as S.Schema<ClusterStateByMetricRequest>,
-  output: __S(27520, __c860, 0) as any as S.Schema<ClusterStateByMetricResponse>,
+  input: __S(27744, __c867, 0) as any as S.Schema<ClusterStateByMetricRequest>,
+  output: __S(27712, __c866, 0) as any as S.Schema<ClusterStateByMetricResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37836,8 +37944,8 @@ export const clusterStateByMetricAndIndex: API.OperationMethod<
   ClusterStateByMetricAndIndexError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27584, __c862, 0) as any as S.Schema<ClusterStateByMetricAndIndexRequest>,
-  output: __S(27520, __c860, 0) as any as S.Schema<ClusterStateByMetricAndIndexResponse>,
+  input: __S(27776, __c868, 0) as any as S.Schema<ClusterStateByMetricAndIndexRequest>,
+  output: __S(27712, __c866, 0) as any as S.Schema<ClusterStateByMetricAndIndexResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37854,8 +37962,8 @@ export const clusterStats: API.OperationMethod<
   ClusterStatsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27616, __c863, 0) as any as S.Schema<ClusterStatsRequest>,
-  output: __S(27684, __c865, 4) as any as S.Schema<ClusterStatsResponse>,
+  input: __S(27808, __c869, 0) as any as S.Schema<ClusterStatsRequest>,
+  output: __S(27876, __c871, 4) as any as S.Schema<ClusterStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37873,13 +37981,13 @@ export const clusterStatsByMetricAndIndexMetricAndNodeId: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    27776,
-    __c868,
+    27968,
+    __c874,
     0,
   ) as any as S.Schema<ClusterStatsByMetricAndIndexMetricAndNodeIdRequest>,
   output: __S(
-    27684,
-    __c865,
+    27876,
+    __c871,
     4,
   ) as any as S.Schema<ClusterStatsByMetricAndIndexMetricAndNodeIdResponse>,
   errors: [],
@@ -37898,8 +38006,8 @@ export const clusterStatsByMetricAndNodeId: API.OperationMethod<
   ClusterStatsByMetricAndNodeIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27808, __c869, 0) as any as S.Schema<ClusterStatsByMetricAndNodeIdRequest>,
-  output: __S(27684, __c865, 4) as any as S.Schema<ClusterStatsByMetricAndNodeIdResponse>,
+  input: __S(28000, __c875, 0) as any as S.Schema<ClusterStatsByMetricAndNodeIdRequest>,
+  output: __S(27876, __c871, 4) as any as S.Schema<ClusterStatsByMetricAndNodeIdResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37916,8 +38024,8 @@ export const clusterStatsByNodeId: API.OperationMethod<
   ClusterStatsByNodeIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27840, __c870, 0) as any as S.Schema<ClusterStatsByNodeIdRequest>,
-  output: __S(27684, __c865, 4) as any as S.Schema<ClusterStatsByNodeIdResponse>,
+  input: __S(28032, __c876, 0) as any as S.Schema<ClusterStatsByNodeIdRequest>,
+  output: __S(27876, __c871, 4) as any as S.Schema<ClusterStatsByNodeIdResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37934,8 +38042,8 @@ export const count: API.OperationMethod<
   CountError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27872, __c871, 0) as any as S.Schema<CountRequest>,
-  output: __S(27904, __c872, 0) as any as S.Schema<CountResponse>,
+  input: __S(28064, __c877, 0) as any as S.Schema<CountRequest>,
+  output: __S(28096, __c878, 0) as any as S.Schema<CountResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37952,8 +38060,8 @@ export const countByIndex: API.OperationMethod<
   CountByIndexError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27968, __c874, 0) as any as S.Schema<CountByIndexRequest>,
-  output: __S(27904, __c872, 0) as any as S.Schema<CountByIndexResponse>,
+  input: __S(28160, __c880, 0) as any as S.Schema<CountByIndexRequest>,
+  output: __S(28096, __c878, 0) as any as S.Schema<CountByIndexResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -37970,7 +38078,7 @@ export const create: API.OperationMethod<
   CreateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28000, __c875, 0) as any as S.Schema<CreateRequest>,
+  input: __S(28192, __c881, 0) as any as S.Schema<CreateRequest>,
   output: __S(9248, __c289, 0) as any as S.Schema<CommonWriteResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -37988,8 +38096,8 @@ export const createPit: API.OperationMethod<
   CreatePitError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28032, __c876, 0) as any as S.Schema<CreatePitRequest>,
-  output: __S(28033, __c876, 1) as any as S.Schema<CreatePitResponse>,
+  input: __S(28224, __c882, 0) as any as S.Schema<CreatePitRequest>,
+  output: __S(28225, __c882, 1) as any as S.Schema<CreatePitResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38006,8 +38114,8 @@ export const danglingIndicesDeleteDanglingIndex: API.OperationMethod<
   DanglingIndicesDeleteDanglingIndexError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28064, __c877, 0) as any as S.Schema<DanglingIndicesDeleteDanglingIndexRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<DanglingIndicesDeleteDanglingIndexResponse>,
+  input: __S(28256, __c883, 0) as any as S.Schema<DanglingIndicesDeleteDanglingIndexRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<DanglingIndicesDeleteDanglingIndexResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38024,8 +38132,8 @@ export const danglingIndicesImportDanglingIndex: API.OperationMethod<
   DanglingIndicesImportDanglingIndexError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28096, __c878, 0) as any as S.Schema<DanglingIndicesImportDanglingIndexRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<DanglingIndicesImportDanglingIndexResponse>,
+  input: __S(28288, __c884, 0) as any as S.Schema<DanglingIndicesImportDanglingIndexRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<DanglingIndicesImportDanglingIndexResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38042,8 +38150,8 @@ export const danglingIndicesListDanglingIndices: API.OperationMethod<
   DanglingIndicesListDanglingIndicesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28128, __c879, 0) as any as S.Schema<DanglingIndicesListDanglingIndicesRequest>,
-  output: __S(28131, __c879, 3) as any as S.Schema<DanglingIndicesListDanglingIndicesResponse>,
+  input: __S(28320, __c885, 0) as any as S.Schema<DanglingIndicesListDanglingIndicesRequest>,
+  output: __S(28323, __c885, 3) as any as S.Schema<DanglingIndicesListDanglingIndicesResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38060,7 +38168,7 @@ export const Delete: API.OperationMethod<
   DeleteError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28160, __c880, 0) as any as S.Schema<DeleteRequest>,
+  input: __S(28352, __c886, 0) as any as S.Schema<DeleteRequest>,
   output: __S(9248, __c289, 0) as any as S.Schema<CommonWriteResponseBase>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
@@ -38078,8 +38186,8 @@ export const deleteAllPits: API.OperationMethod<
   DeleteAllPitsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28192, __c881, 0) as any as S.Schema<DeleteAllPitsRequest>,
-  output: __S(28226, __c882, 2) as any as S.Schema<DeleteAllPitsResponse>,
+  input: __S(28384, __c887, 0) as any as S.Schema<DeleteAllPitsRequest>,
+  output: __S(28418, __c888, 2) as any as S.Schema<DeleteAllPitsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38096,8 +38204,8 @@ export const deleteByQuery: API.OperationMethod<
   DeleteByQueryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28256, __c883, 0) as any as S.Schema<DeleteByQueryRequest>,
-  output: __S(28257, __c883, 1) as any as S.Schema<DeleteByQueryResponse>,
+  input: __S(28448, __c889, 0) as any as S.Schema<DeleteByQueryRequest>,
+  output: __S(28449, __c889, 1) as any as S.Schema<DeleteByQueryResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38114,8 +38222,8 @@ export const deleteByQueryRethrottle: API.OperationMethod<
   DeleteByQueryRethrottleError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28288, __c884, 0) as any as S.Schema<DeleteByQueryRethrottleRequest>,
-  output: __S(28386, __c887, 2) as any as S.Schema<TasksCommonTaskListResponseBase>,
+  input: __S(28480, __c890, 0) as any as S.Schema<DeleteByQueryRethrottleRequest>,
+  output: __S(28578, __c893, 2) as any as S.Schema<TasksCommonTaskListResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38132,8 +38240,8 @@ export const deletePit: API.OperationMethod<
   DeletePitError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28544, __c892, 0) as any as S.Schema<DeletePitRequest>,
-  output: __S(28226, __c882, 2) as any as S.Schema<DeletePitResponse>,
+  input: __S(28704, __c897, 0) as any as S.Schema<DeletePitRequest>,
+  output: __S(28418, __c888, 2) as any as S.Schema<DeletePitResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38150,7 +38258,7 @@ export const deleteScript: API.OperationMethod<
   DeleteScriptError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28576, __c893, 0) as any as S.Schema<DeleteScriptRequest>,
+  input: __S(28736, __c898, 0) as any as S.Schema<DeleteScriptRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -38168,8 +38276,8 @@ export const exists: API.OperationMethod<
   ExistsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28608, __c894, 0) as any as S.Schema<ExistsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<ExistsResponse>,
+  input: __S(28768, __c899, 0) as any as S.Schema<ExistsRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<ExistsResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38186,8 +38294,8 @@ export const existsSource: API.OperationMethod<
   ExistsSourceError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28640, __c895, 0) as any as S.Schema<ExistsSourceRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<ExistsSourceResponse>,
+  input: __S(28800, __c900, 0) as any as S.Schema<ExistsSourceRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<ExistsSourceResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38204,8 +38312,8 @@ export const explain: API.OperationMethod<
   ExplainError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28672, __c896, 0) as any as S.Schema<ExplainRequest>,
-  output: __S(28673, __c896, 1) as any as S.Schema<ExplainResponse>,
+  input: __S(28832, __c901, 0) as any as S.Schema<ExplainRequest>,
+  output: __S(28833, __c901, 1) as any as S.Schema<ExplainResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38222,8 +38330,8 @@ export const favicon: API.OperationMethod<
   FaviconError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28736, __c898, 0) as any as S.Schema<FaviconRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<FaviconResponse>,
+  input: __S(28896, __c903, 0) as any as S.Schema<FaviconRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<FaviconResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38240,8 +38348,8 @@ export const fieldCaps: API.OperationMethod<
   FieldCapsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28768, __c899, 0) as any as S.Schema<FieldCapsRequest>,
-  output: __S(28803, __c900, 3) as any as S.Schema<FieldCapsResponse>,
+  input: __S(28928, __c904, 0) as any as S.Schema<FieldCapsRequest>,
+  output: __S(28963, __c905, 3) as any as S.Schema<FieldCapsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38258,8 +38366,8 @@ export const fieldCapsByIndex: API.OperationMethod<
   FieldCapsByIndexError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28832, __c901, 0) as any as S.Schema<FieldCapsByIndexRequest>,
-  output: __S(28803, __c900, 3) as any as S.Schema<FieldCapsByIndexResponse>,
+  input: __S(28992, __c906, 0) as any as S.Schema<FieldCapsByIndexRequest>,
+  output: __S(28963, __c905, 3) as any as S.Schema<FieldCapsByIndexResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38276,8 +38384,8 @@ export const fileCachePrune: API.OperationMethod<
   FileCachePruneError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28864, __c902, 0) as any as S.Schema<FileCachePruneRequest>,
-  output: __S(28870, __c902, 6) as any as S.Schema<FileCachePrunePruneFileCacheResponse>,
+  input: __S(29024, __c907, 0) as any as S.Schema<FileCachePruneRequest>,
+  output: __S(29030, __c907, 6) as any as S.Schema<FileCachePrunePruneFileCacheResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38294,8 +38402,8 @@ export const flowFrameworkCreate: API.OperationMethod<
   FlowFrameworkCreateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28896, __c903, 0) as any as S.Schema<FlowFrameworkCreateRequest>,
-  output: __S(28960, __c905, 0) as any as S.Schema<FlowFrameworkCreateResponse>,
+  input: __S(29056, __c908, 0) as any as S.Schema<FlowFrameworkCreateRequest>,
+  output: __S(29120, __c910, 0) as any as S.Schema<FlowFrameworkCreateResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38457,7 +38565,7 @@ export const flowFrameworkUpdate: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<FlowFrameworkUpdateRequest>,
-  output: __S(28960, __c905, 0) as any as S.Schema<FlowFrameworkUpdateResponse>,
+  output: __S(29120, __c910, 0) as any as S.Schema<FlowFrameworkUpdateResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38705,7 +38813,7 @@ export const getSource: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<GetSourceRequest>,
-  output: __S(27520, __c860, 0) as any as S.Schema<GetSourceResponse>,
+  output: __S(27712, __c866, 0) as any as S.Schema<GetSourceResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38867,7 +38975,7 @@ export const indicesClose: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<IndicesCloseRequest>,
-  output: __S(1636, __c51, 4) as any as S.Schema<IndicesCloseResponse>,
+  output: __S(1638, __c51, 6) as any as S.Schema<IndicesCloseResponse>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -38885,7 +38993,7 @@ export const indicesCloseByIndex: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<IndicesCloseByIndexRequest>,
-  output: __S(1636, __c51, 4) as any as S.Schema<IndicesCloseByIndexResponse>,
+  output: __S(1638, __c51, 6) as any as S.Schema<IndicesCloseByIndexResponse>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -39065,7 +39173,7 @@ export const indicesExists: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<IndicesExistsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<IndicesExistsResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<IndicesExistsResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -39083,7 +39191,7 @@ export const indicesExistsAliasByIndex: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c66, 0) as any as S.Schema<IndicesExistsAliasByIndexRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<IndicesExistsAliasByIndexResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<IndicesExistsAliasByIndexResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -39101,7 +39209,7 @@ export const indicesExistsAliasByIndexAndName: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<IndicesExistsAliasByIndexAndNameRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<IndicesExistsAliasByIndexAndNameResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<IndicesExistsAliasByIndexAndNameResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -39119,7 +39227,7 @@ export const indicesExistsAliasByName: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<IndicesExistsAliasByNameRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<IndicesExistsAliasByNameResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<IndicesExistsAliasByNameResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -39137,7 +39245,7 @@ export const indicesExistsIndexTemplate: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<IndicesExistsIndexTemplateRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<IndicesExistsIndexTemplateResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<IndicesExistsIndexTemplateResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -39155,7 +39263,7 @@ export const indicesExistsTemplate: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<IndicesExistsTemplateRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<IndicesExistsTemplateResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<IndicesExistsTemplateResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -40699,7 +40807,7 @@ export const ismExistsPolicy: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6400, __c200, 0) as any as S.Schema<IsmExistsPolicyRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<IsmExistsPolicyResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<IsmExistsPolicyResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -41095,7 +41203,7 @@ export const listHelp: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7520, __c235, 0) as any as S.Schema<ListHelpRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<ListHelpResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<ListHelpResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -42521,7 +42629,7 @@ export const mlExecuteAgentStream: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(11072, __c346, 0) as any as S.Schema<MlExecuteAgentStreamRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<MlExecuteAgentStreamResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<MlExecuteAgentStreamResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -43073,7 +43181,7 @@ export const mlPredictModelStream: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12480, __c390, 0) as any as S.Schema<MlPredictModelStreamRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<MlPredictModelStreamResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<MlPredictModelStreamResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -43739,7 +43847,7 @@ export const nodesHotThreads: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14016, __c438, 0) as any as S.Schema<NodesHotThreadsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<NodesHotThreadsResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<NodesHotThreadsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -43757,7 +43865,7 @@ export const nodesHotThreadsByNodeId: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14048, __c439, 0) as any as S.Schema<NodesHotThreadsByNodeIdRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<NodesHotThreadsByNodeIdResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<NodesHotThreadsByNodeIdResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -44067,7 +44175,7 @@ export const notificationsDeleteConfig: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15072, __c471, 0) as any as S.Schema<NotificationsDeleteConfigRequest>,
-  output: __S(15105, __c472, 1) as any as S.Schema<NotificationsCommonDeleteConfigsResponse>,
+  output: __S(15104, __c472, 0) as any as S.Schema<NotificationsCommonDeleteConfigsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -44085,7 +44193,7 @@ export const notificationsDeleteConfigs: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15136, __c473, 0) as any as S.Schema<NotificationsDeleteConfigsRequest>,
-  output: __S(15105, __c472, 1) as any as S.Schema<NotificationsCommonDeleteConfigsResponse>,
+  output: __S(15104, __c472, 0) as any as S.Schema<NotificationsCommonDeleteConfigsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -44265,7 +44373,7 @@ export const observabilityGetLocalstats: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15616, __c488, 0) as any as S.Schema<ObservabilityGetLocalstatsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<ObservabilityGetLocalstatsResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<ObservabilityGetLocalstatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -44333,7 +44441,7 @@ export type PingError = OpenSearchOpError;
 export const ping: API.OperationMethod<PingRequest, PingResponse, PingError, OpenSearchOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(15808, __c494, 0) as any as S.Schema<PingRequest>,
-    output: __S(23680, __c740, 0) as any as S.Schema<PingResponse>,
+    output: __S(23776, __c743, 0) as any as S.Schema<PingResponse>,
     errors: [],
     serviceErrors: OpenSearchServiceErrors,
     protocol: OpenSearchProtocol,
@@ -44369,7 +44477,7 @@ export const pplGetStats: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15904, __c497, 0) as any as S.Schema<PplGetStatsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<PplGetStatsResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<PplGetStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -44387,7 +44495,7 @@ export const pplPostStats: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(15936, __c498, 0) as any as S.Schema<PplPostStatsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<PplPostStatsResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<PplPostStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -44459,7 +44567,7 @@ export const queryDatasourceDelete: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16096, __c503, 0) as any as S.Schema<QueryDatasourceDeleteRequest>,
-  output: __S(27520, __c860, 0) as any as S.Schema<QueryDatasourceDeleteResponse>,
+  output: __S(27712, __c866, 0) as any as S.Schema<QueryDatasourceDeleteResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45218,8 +45326,8 @@ export const searchByIndex: API.OperationMethod<
   SearchByIndexError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18112, __c566, 0) as any as S.Schema<SearchByIndexRequest>,
-  output: __S(18116, __c566, 4) as any as S.Schema<SearchByIndexResponse>,
+  input: __S(18080, __c565, 0) as any as S.Schema<SearchByIndexRequest>,
+  output: __S(18084, __c565, 4) as any as S.Schema<SearchByIndexResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45236,7 +45344,7 @@ export const searchPipelineDelete: API.OperationMethod<
   SearchPipelineDeleteError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18144, __c567, 0) as any as S.Schema<SearchPipelineDeleteRequest>,
+  input: __S(18112, __c566, 0) as any as S.Schema<SearchPipelineDeleteRequest>,
   output: __S(14112, __c441, 0) as any as S.Schema<SearchPipelineDeleteResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -45254,8 +45362,8 @@ export const searchPipelineGet: API.OperationMethod<
   SearchPipelineGetError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18176, __c568, 0) as any as S.Schema<SearchPipelineGetRequest>,
-  output: __S(18210, __c569, 2) as any as S.Schema<SearchPipelineGetResponse>,
+  input: __S(18144, __c567, 0) as any as S.Schema<SearchPipelineGetRequest>,
+  output: __S(18178, __c568, 2) as any as S.Schema<SearchPipelineGetResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45272,8 +45380,8 @@ export const searchPipelineGetById: API.OperationMethod<
   SearchPipelineGetByIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18272, __c571, 0) as any as S.Schema<SearchPipelineGetByIdRequest>,
-  output: __S(18210, __c569, 2) as any as S.Schema<SearchPipelineGetByIdResponse>,
+  input: __S(18240, __c570, 0) as any as S.Schema<SearchPipelineGetByIdRequest>,
+  output: __S(18178, __c568, 2) as any as S.Schema<SearchPipelineGetByIdResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45290,7 +45398,7 @@ export const searchPipelinePut: API.OperationMethod<
   SearchPipelinePutError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18304, __c572, 0) as any as S.Schema<SearchPipelinePutRequest>,
+  input: __S(18272, __c571, 0) as any as S.Schema<SearchPipelinePutRequest>,
   output: __S(14112, __c441, 0) as any as S.Schema<SearchPipelinePutResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -45308,7 +45416,7 @@ export const searchRelevanceDeleteExperiments: API.OperationMethod<
   SearchRelevanceDeleteExperimentsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18336, __c573, 0) as any as S.Schema<SearchRelevanceDeleteExperimentsRequest>,
+  input: __S(18304, __c572, 0) as any as S.Schema<SearchRelevanceDeleteExperimentsRequest>,
   output: __S(9248, __c289, 0) as any as S.Schema<CommonWriteResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -45326,7 +45434,7 @@ export const searchRelevanceDeleteJudgments: API.OperationMethod<
   SearchRelevanceDeleteJudgmentsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18368, __c574, 0) as any as S.Schema<SearchRelevanceDeleteJudgmentsRequest>,
+  input: __S(18336, __c573, 0) as any as S.Schema<SearchRelevanceDeleteJudgmentsRequest>,
   output: __S(9248, __c289, 0) as any as S.Schema<CommonWriteResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -45344,7 +45452,7 @@ export const searchRelevanceDeleteQuerySets: API.OperationMethod<
   SearchRelevanceDeleteQuerySetsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18400, __c575, 0) as any as S.Schema<SearchRelevanceDeleteQuerySetsRequest>,
+  input: __S(18368, __c574, 0) as any as S.Schema<SearchRelevanceDeleteQuerySetsRequest>,
   output: __S(9248, __c289, 0) as any as S.Schema<CommonWriteResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -45362,7 +45470,7 @@ export const searchRelevanceDeleteScheduledExperiments: API.OperationMethod<
   SearchRelevanceDeleteScheduledExperimentsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18432, __c576, 0) as any as S.Schema<SearchRelevanceDeleteScheduledExperimentsRequest>,
+  input: __S(18400, __c575, 0) as any as S.Schema<SearchRelevanceDeleteScheduledExperimentsRequest>,
   output: __S(9248, __c289, 0) as any as S.Schema<CommonWriteResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -45380,7 +45488,7 @@ export const searchRelevanceDeleteSearchConfigurations: API.OperationMethod<
   SearchRelevanceDeleteSearchConfigurationsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18464, __c577, 0) as any as S.Schema<SearchRelevanceDeleteSearchConfigurationsRequest>,
+  input: __S(18432, __c576, 0) as any as S.Schema<SearchRelevanceDeleteSearchConfigurationsRequest>,
   output: __S(9248, __c289, 0) as any as S.Schema<CommonWriteResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -45398,8 +45506,8 @@ export const searchRelevanceExperimentsSearch: API.OperationMethod<
   SearchRelevanceExperimentsSearchError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18560, __c580, 0) as any as S.Schema<SearchRelevanceExperimentsSearchRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  input: __S(18528, __c579, 0) as any as S.Schema<SearchRelevanceExperimentsSearchRequest>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45416,8 +45524,8 @@ export const searchRelevanceGetExperiments: API.OperationMethod<
   SearchRelevanceGetExperimentsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18624, __c582, 0) as any as S.Schema<SearchRelevanceGetExperimentsRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  input: __S(18592, __c581, 0) as any as S.Schema<SearchRelevanceGetExperimentsRequest>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45435,11 +45543,11 @@ export const searchRelevanceGetExperimentsByExperimentId: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    18656,
-    __c583,
+    18624,
+    __c582,
     0,
   ) as any as S.Schema<SearchRelevanceGetExperimentsByExperimentIdRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45456,8 +45564,8 @@ export const searchRelevanceGetJudgments: API.OperationMethod<
   SearchRelevanceGetJudgmentsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18688, __c584, 0) as any as S.Schema<SearchRelevanceGetJudgmentsRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  input: __S(18656, __c583, 0) as any as S.Schema<SearchRelevanceGetJudgmentsRequest>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45474,8 +45582,8 @@ export const searchRelevanceGetJudgmentsByJudgmentId: API.OperationMethod<
   SearchRelevanceGetJudgmentsByJudgmentIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18720, __c585, 0) as any as S.Schema<SearchRelevanceGetJudgmentsByJudgmentIdRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  input: __S(18688, __c584, 0) as any as S.Schema<SearchRelevanceGetJudgmentsByJudgmentIdRequest>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45492,8 +45600,8 @@ export const searchRelevanceGetNodeStats: API.OperationMethod<
   SearchRelevanceGetNodeStatsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18752, __c586, 0) as any as S.Schema<SearchRelevanceGetNodeStatsRequest>,
-  output: __S(18784, __c587, 0) as any as S.Schema<SearchRelevanceGetNodeStatsResponse>,
+  input: __S(18720, __c585, 0) as any as S.Schema<SearchRelevanceGetNodeStatsRequest>,
+  output: __S(18752, __c586, 0) as any as S.Schema<SearchRelevanceGetNodeStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45510,8 +45618,8 @@ export const searchRelevanceGetNodeStatsByStat: API.OperationMethod<
   SearchRelevanceGetNodeStatsByStatError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18816, __c588, 0) as any as S.Schema<SearchRelevanceGetNodeStatsByStatRequest>,
-  output: __S(18784, __c587, 0) as any as S.Schema<SearchRelevanceGetNodeStatsByStatResponse>,
+  input: __S(18784, __c587, 0) as any as S.Schema<SearchRelevanceGetNodeStatsByStatRequest>,
+  output: __S(18752, __c586, 0) as any as S.Schema<SearchRelevanceGetNodeStatsByStatResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45528,8 +45636,8 @@ export const searchRelevanceGetQuerySets: API.OperationMethod<
   SearchRelevanceGetQuerySetsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18848, __c589, 0) as any as S.Schema<SearchRelevanceGetQuerySetsRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  input: __S(18816, __c588, 0) as any as S.Schema<SearchRelevanceGetQuerySetsRequest>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45546,8 +45654,8 @@ export const searchRelevanceGetQuerySetsByQuerySetId: API.OperationMethod<
   SearchRelevanceGetQuerySetsByQuerySetIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18880, __c590, 0) as any as S.Schema<SearchRelevanceGetQuerySetsByQuerySetIdRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  input: __S(18848, __c589, 0) as any as S.Schema<SearchRelevanceGetQuerySetsByQuerySetIdRequest>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45564,8 +45672,8 @@ export const searchRelevanceGetScheduledExperiments: API.OperationMethod<
   SearchRelevanceGetScheduledExperimentsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18912, __c591, 0) as any as S.Schema<SearchRelevanceGetScheduledExperimentsRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  input: __S(18880, __c590, 0) as any as S.Schema<SearchRelevanceGetScheduledExperimentsRequest>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45587,7 +45695,7 @@ export const searchRelevanceGetScheduledExperimentsByExperimentId: API.Operation
     __c600,
     0,
   ) as any as S.Schema<SearchRelevanceGetScheduledExperimentsByExperimentIdRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45605,7 +45713,7 @@ export const searchRelevanceGetSearchConfigurations: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19232, __c601, 0) as any as S.Schema<SearchRelevanceGetSearchConfigurationsRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45627,7 +45735,7 @@ export const searchRelevanceGetSearchConfigurationsBySearchConfigurationId: API.
     __c602,
     0,
   ) as any as S.Schema<SearchRelevanceGetSearchConfigurationsBySearchConfigurationIdRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45645,7 +45753,7 @@ export const searchRelevanceGetStats: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19296, __c603, 0) as any as S.Schema<SearchRelevanceGetStatsRequest>,
-  output: __S(18784, __c587, 0) as any as S.Schema<SearchRelevanceGetStatsResponse>,
+  output: __S(18752, __c586, 0) as any as S.Schema<SearchRelevanceGetStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45663,7 +45771,7 @@ export const searchRelevanceGetStatsByStat: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19328, __c604, 0) as any as S.Schema<SearchRelevanceGetStatsByStatRequest>,
-  output: __S(18784, __c587, 0) as any as S.Schema<SearchRelevanceGetStatsByStatResponse>,
+  output: __S(18752, __c586, 0) as any as S.Schema<SearchRelevanceGetStatsByStatResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45681,7 +45789,7 @@ export const searchRelevanceJudgmentsSearch: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19360, __c605, 0) as any as S.Schema<SearchRelevanceJudgmentsSearchRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45833,7 +45941,7 @@ export const searchRelevanceQuerySetsSearch: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19712, __c616, 0) as any as S.Schema<SearchRelevanceQuerySetsSearchRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -45869,7 +45977,7 @@ export const searchRelevanceSearchConfigurationsSearch: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(19776, __c618, 0) as any as S.Schema<SearchRelevanceSearchConfigurationsSearchRequest>,
-  output: __S(18595, __c581, 3) as any as S.Schema<CoreSearchSearchResult>,
+  output: __S(18563, __c580, 3) as any as S.Schema<CoreSearchSearchResult>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46097,7 +46205,7 @@ export const securityCache: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20256, __c633, 0) as any as S.Schema<SecurityCacheRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<SecurityCacheResponse>,
+  output: __S(23776, __c743, 0) as any as S.Schema<SecurityCacheResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46214,6 +46322,24 @@ export const securityCreateAllowlist: API.OperationMethod<
   span: "SecurityCreateAllowlist",
 }));
 
+export type SecurityCreateApiKeyError = OpenSearchOpError;
+/** Creates a new API key with the specified permissions and duration. */
+export const securityCreateApiKey: API.OperationMethod<
+  SecurityCreateApiKeyRequest,
+  SecurityCommonApiKeyCreateResponse,
+  SecurityCreateApiKeyError,
+  OpenSearchOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20576, __c643, 0) as any as S.Schema<SecurityCreateApiKeyRequest>,
+  output: __S(20577, __c643, 1) as any as S.Schema<SecurityCommonApiKeyCreateResponse>,
+  errors: [],
+  serviceErrors: OpenSearchServiceErrors,
+  protocol: OpenSearchProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SecurityCreateApiKey",
+}));
+
 export type SecurityCreateRoleError = OpenSearchOpError;
 /** Creates or replaces the specified role. */
 export const securityCreateRole: API.OperationMethod<
@@ -46222,7 +46348,7 @@ export const securityCreateRole: API.OperationMethod<
   SecurityCreateRoleError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20576, __c643, 0) as any as S.Schema<SecurityCreateRoleRequest>,
+  input: __S(20640, __c645, 0) as any as S.Schema<SecurityCreateRoleRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46240,7 +46366,7 @@ export const securityCreateRoleMapping: API.OperationMethod<
   SecurityCreateRoleMappingError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20640, __c645, 0) as any as S.Schema<SecurityCreateRoleMappingRequest>,
+  input: __S(20704, __c647, 0) as any as S.Schema<SecurityCreateRoleMappingRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46258,8 +46384,8 @@ export const securityCreateRoleMappings: API.OperationMethod<
   SecurityCreateRoleMappingsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20672, __c646, 0) as any as S.Schema<SecurityCreateRoleMappingsRequest>,
-  output: __S(20673, __c646, 1) as any as S.Schema<SecurityCreateRoleMappingsResponse>,
+  input: __S(20736, __c648, 0) as any as S.Schema<SecurityCreateRoleMappingsRequest>,
+  output: __S(20737, __c648, 1) as any as S.Schema<SecurityCreateRoleMappingsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46276,7 +46402,7 @@ export const securityCreateTenant: API.OperationMethod<
   SecurityCreateTenantError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20736, __c648, 0) as any as S.Schema<SecurityCreateTenantRequest>,
+  input: __S(20800, __c650, 0) as any as S.Schema<SecurityCreateTenantRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -46294,8 +46420,8 @@ export const securityCreateUpdateTenancyConfig: API.OperationMethod<
   SecurityCreateUpdateTenancyConfigError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20768, __c649, 0) as any as S.Schema<SecurityCreateUpdateTenancyConfigRequest>,
-  output: __S(20800, __c650, 0) as any as S.Schema<SecurityCommonMultiTenancyConfig>,
+  input: __S(20832, __c651, 0) as any as S.Schema<SecurityCreateUpdateTenancyConfigRequest>,
+  output: __S(20864, __c652, 0) as any as S.Schema<SecurityCommonMultiTenancyConfig>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46312,7 +46438,7 @@ export const securityCreateUser: API.OperationMethod<
   SecurityCreateUserError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20832, __c651, 0) as any as S.Schema<SecurityCreateUserRequest>,
+  input: __S(20928, __c654, 0) as any as S.Schema<SecurityCreateUserRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46330,7 +46456,7 @@ export const securityCreateUserLegacy: API.OperationMethod<
   SecurityCreateUserLegacyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20896, __c653, 0) as any as S.Schema<SecurityCreateUserLegacyRequest>,
+  input: __S(20960, __c655, 0) as any as S.Schema<SecurityCreateUserLegacyRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46348,7 +46474,7 @@ export const securityDeleteActionGroup: API.OperationMethod<
   SecurityDeleteActionGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20928, __c654, 0) as any as S.Schema<SecurityDeleteActionGroupRequest>,
+  input: __S(20992, __c656, 0) as any as S.Schema<SecurityDeleteActionGroupRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46356,6 +46482,24 @@ export const securityDeleteActionGroup: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SecurityDeleteActionGroup",
+}));
+
+export type SecurityDeleteApiKeyError = OpenSearchOpError;
+/** Revokes an API key, making it immediately unusable for authentication. */
+export const securityDeleteApiKey: API.OperationMethod<
+  SecurityDeleteApiKeyRequest,
+  SecurityCommonApiKeyRevokeResponse,
+  SecurityDeleteApiKeyError,
+  OpenSearchOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(21024, __c657, 0) as any as S.Schema<SecurityDeleteApiKeyRequest>,
+  output: __S(21025, __c657, 1) as any as S.Schema<SecurityCommonApiKeyRevokeResponse>,
+  errors: [],
+  serviceErrors: OpenSearchServiceErrors,
+  protocol: OpenSearchProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SecurityDeleteApiKey",
 }));
 
 export type SecurityDeleteDistinguishedNameError = BadRequest | Forbidden | OpenSearchOpError;
@@ -46366,7 +46510,7 @@ export const securityDeleteDistinguishedName: API.OperationMethod<
   SecurityDeleteDistinguishedNameError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20960, __c655, 0) as any as S.Schema<SecurityDeleteDistinguishedNameRequest>,
+  input: __S(21056, __c658, 0) as any as S.Schema<SecurityDeleteDistinguishedNameRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -46384,7 +46528,7 @@ export const securityDeleteRole: API.OperationMethod<
   SecurityDeleteRoleError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20992, __c656, 0) as any as S.Schema<SecurityDeleteRoleRequest>,
+  input: __S(21088, __c659, 0) as any as S.Schema<SecurityDeleteRoleRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46402,7 +46546,7 @@ export const securityDeleteRoleMapping: API.OperationMethod<
   SecurityDeleteRoleMappingError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21024, __c657, 0) as any as S.Schema<SecurityDeleteRoleMappingRequest>,
+  input: __S(21120, __c660, 0) as any as S.Schema<SecurityDeleteRoleMappingRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46420,7 +46564,7 @@ export const securityDeleteTenant: API.OperationMethod<
   SecurityDeleteTenantError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21056, __c658, 0) as any as S.Schema<SecurityDeleteTenantRequest>,
+  input: __S(21152, __c661, 0) as any as S.Schema<SecurityDeleteTenantRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -46438,7 +46582,7 @@ export const securityDeleteUser: API.OperationMethod<
   SecurityDeleteUserError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21088, __c659, 0) as any as S.Schema<SecurityDeleteUserRequest>,
+  input: __S(21184, __c662, 0) as any as S.Schema<SecurityDeleteUserRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46456,7 +46600,7 @@ export const securityDeleteUserLegacy: API.OperationMethod<
   SecurityDeleteUserLegacyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21120, __c660, 0) as any as S.Schema<SecurityDeleteUserLegacyRequest>,
+  input: __S(21216, __c663, 0) as any as S.Schema<SecurityDeleteUserLegacyRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46474,7 +46618,7 @@ export const securityFlushCache: API.OperationMethod<
   SecurityFlushCacheError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21152, __c661, 0) as any as S.Schema<SecurityFlushCacheRequest>,
+  input: __S(21280, __c665, 0) as any as S.Schema<SecurityFlushCacheRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -46492,8 +46636,8 @@ export const securityGenerateOboToken: API.OperationMethod<
   SecurityGenerateOboTokenError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21184, __c662, 0) as any as S.Schema<SecurityGenerateOboTokenRequest>,
-  output: __S(21185, __c662, 1) as any as S.Schema<SecurityCommonGenerateOBOToken>,
+  input: __S(21312, __c666, 0) as any as S.Schema<SecurityGenerateOboTokenRequest>,
+  output: __S(21313, __c666, 1) as any as S.Schema<SecurityCommonGenerateOBOToken>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46510,7 +46654,7 @@ export const securityGenerateUserToken: API.OperationMethod<
   SecurityGenerateUserTokenError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21248, __c664, 0) as any as S.Schema<SecurityGenerateUserTokenRequest>,
+  input: __S(21344, __c667, 0) as any as S.Schema<SecurityGenerateUserTokenRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -46528,8 +46672,8 @@ export const securityGenerateUserTokenLegacy: API.OperationMethod<
   SecurityGenerateUserTokenLegacyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21280, __c665, 0) as any as S.Schema<SecurityGenerateUserTokenLegacyRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<SecurityGenerateUserTokenLegacyResponse>,
+  input: __S(21376, __c668, 0) as any as S.Schema<SecurityGenerateUserTokenLegacyRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<SecurityGenerateUserTokenLegacyResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46546,8 +46690,8 @@ export const securityGetAccountDetails: API.OperationMethod<
   SecurityGetAccountDetailsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21312, __c666, 0) as any as S.Schema<SecurityGetAccountDetailsRequest>,
-  output: __S(21314, __c666, 2) as any as S.Schema<SecurityCommonAccountDetails>,
+  input: __S(21408, __c669, 0) as any as S.Schema<SecurityGetAccountDetailsRequest>,
+  output: __S(21410, __c669, 2) as any as S.Schema<SecurityCommonAccountDetails>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46564,8 +46708,8 @@ export const securityGetActionGroup: API.OperationMethod<
   SecurityGetActionGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21344, __c667, 0) as any as S.Schema<SecurityGetActionGroupRequest>,
-  output: __S(21378, __c668, 2) as any as S.Schema<SecurityGetActionGroupResponse>,
+  input: __S(21440, __c670, 0) as any as S.Schema<SecurityGetActionGroupRequest>,
+  output: __S(21474, __c671, 2) as any as S.Schema<SecurityGetActionGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46582,8 +46726,8 @@ export const securityGetActionGroups: API.OperationMethod<
   SecurityGetActionGroupsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21408, __c669, 0) as any as S.Schema<SecurityGetActionGroupsRequest>,
-  output: __S(21378, __c668, 2) as any as S.Schema<SecurityGetActionGroupsResponse>,
+  input: __S(21504, __c672, 0) as any as S.Schema<SecurityGetActionGroupsRequest>,
+  output: __S(21474, __c671, 2) as any as S.Schema<SecurityGetActionGroupsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46600,8 +46744,8 @@ export const securityGetAllCertificates: API.OperationMethod<
   SecurityGetAllCertificatesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21440, __c670, 0) as any as S.Schema<SecurityGetAllCertificatesRequest>,
-  output: __S(21510, __c672, 6) as any as S.Schema<SecurityGetAllCertificatesResponse>,
+  input: __S(21536, __c673, 0) as any as S.Schema<SecurityGetAllCertificatesRequest>,
+  output: __S(21606, __c675, 6) as any as S.Schema<SecurityGetAllCertificatesResponse>,
   errors: [Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46618,7 +46762,7 @@ export const securityGetAllowlist: API.OperationMethod<
   SecurityGetAllowlistError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21536, __c673, 0) as any as S.Schema<SecurityGetAllowlistRequest>,
+  input: __S(21632, __c676, 0) as any as S.Schema<SecurityGetAllowlistRequest>,
   output: __S(20544, __c642, 0) as any as S.Schema<SecurityCommonAllowListConfig>,
   errors: [Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -46626,6 +46770,24 @@ export const securityGetAllowlist: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SecurityGetAllowlist",
+}));
+
+export type SecurityGetApiKeysError = OpenSearchOpError;
+/** Returns all API keys, including active, expired, and revoked keys. */
+export const securityGetApiKeys: API.OperationMethod<
+  SecurityGetApiKeysRequest,
+  SecurityGetApiKeysResponse,
+  SecurityGetApiKeysError,
+  OpenSearchOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(21664, __c677, 0) as any as S.Schema<SecurityGetApiKeysRequest>,
+  output: __S(21667, __c677, 3) as any as S.Schema<SecurityGetApiKeysResponse>,
+  errors: [],
+  serviceErrors: OpenSearchServiceErrors,
+  protocol: OpenSearchProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SecurityGetApiKeys",
 }));
 
 export type SecurityGetAuditConfigurationError = OpenSearchOpError;
@@ -46636,8 +46798,8 @@ export const securityGetAuditConfiguration: API.OperationMethod<
   SecurityGetAuditConfigurationError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21568, __c674, 0) as any as S.Schema<SecurityGetAuditConfigurationRequest>,
-  output: __S(21570, __c674, 2) as any as S.Schema<SecurityCommonAuditConfigWithReadOnly>,
+  input: __S(21728, __c679, 0) as any as S.Schema<SecurityGetAuditConfigurationRequest>,
+  output: __S(21730, __c679, 2) as any as S.Schema<SecurityCommonAuditConfigWithReadOnly>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46654,8 +46816,8 @@ export const securityGetCertificates: API.OperationMethod<
   SecurityGetCertificatesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21632, __c676, 0) as any as S.Schema<SecurityGetCertificatesRequest>,
-  output: __S(21634, __c676, 2) as any as S.Schema<SecurityCommonGetCertificates>,
+  input: __S(21792, __c681, 0) as any as S.Schema<SecurityGetCertificatesRequest>,
+  output: __S(21794, __c681, 2) as any as S.Schema<SecurityCommonGetCertificates>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46672,8 +46834,8 @@ export const securityGetConfiguration: API.OperationMethod<
   SecurityGetConfigurationError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21664, __c677, 0) as any as S.Schema<SecurityGetConfigurationRequest>,
-  output: __S(21666, __c677, 2) as any as S.Schema<SecurityCommonSecurityConfig>,
+  input: __S(21824, __c682, 0) as any as S.Schema<SecurityGetConfigurationRequest>,
+  output: __S(21826, __c682, 2) as any as S.Schema<SecurityCommonSecurityConfig>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46690,8 +46852,8 @@ export const securityGetDashboardsInfo: API.OperationMethod<
   SecurityGetDashboardsInfoError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21760, __c680, 0) as any as S.Schema<SecurityGetDashboardsInfoRequest>,
-  output: __S(21792, __c681, 0) as any as S.Schema<SecurityCommonDashboardsInfo>,
+  input: __S(21888, __c684, 0) as any as S.Schema<SecurityGetDashboardsInfoRequest>,
+  output: __S(21920, __c685, 0) as any as S.Schema<SecurityCommonDashboardsInfo>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46708,8 +46870,8 @@ export const securityGetDistinguishedName: API.OperationMethod<
   SecurityGetDistinguishedNameError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21824, __c682, 0) as any as S.Schema<SecurityGetDistinguishedNameRequest>,
-  output: __S(21858, __c683, 2) as any as S.Schema<SecurityGetDistinguishedNameResponse>,
+  input: __S(21952, __c686, 0) as any as S.Schema<SecurityGetDistinguishedNameRequest>,
+  output: __S(21986, __c687, 2) as any as S.Schema<SecurityGetDistinguishedNameResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46726,8 +46888,8 @@ export const securityGetDistinguishedNames: API.OperationMethod<
   SecurityGetDistinguishedNamesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21888, __c684, 0) as any as S.Schema<SecurityGetDistinguishedNamesRequest>,
-  output: __S(21858, __c683, 2) as any as S.Schema<SecurityGetDistinguishedNamesResponse>,
+  input: __S(22016, __c688, 0) as any as S.Schema<SecurityGetDistinguishedNamesRequest>,
+  output: __S(21986, __c687, 2) as any as S.Schema<SecurityGetDistinguishedNamesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46744,8 +46906,8 @@ export const securityGetNodeCertificates: API.OperationMethod<
   SecurityGetNodeCertificatesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21920, __c685, 0) as any as S.Schema<SecurityGetNodeCertificatesRequest>,
-  output: __S(21510, __c672, 6) as any as S.Schema<SecurityGetNodeCertificatesResponse>,
+  input: __S(22048, __c689, 0) as any as S.Schema<SecurityGetNodeCertificatesRequest>,
+  output: __S(21606, __c675, 6) as any as S.Schema<SecurityGetNodeCertificatesResponse>,
   errors: [Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46762,8 +46924,8 @@ export const securityGetPermissionsInfo: API.OperationMethod<
   SecurityGetPermissionsInfoError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21952, __c686, 0) as any as S.Schema<SecurityGetPermissionsInfoRequest>,
-  output: __S(21953, __c686, 1) as any as S.Schema<SecurityCommonPermissionsInfo>,
+  input: __S(22080, __c690, 0) as any as S.Schema<SecurityGetPermissionsInfoRequest>,
+  output: __S(22081, __c690, 1) as any as S.Schema<SecurityCommonPermissionsInfo>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46780,8 +46942,8 @@ export const securityGetRole: API.OperationMethod<
   SecurityGetRoleError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21984, __c687, 0) as any as S.Schema<SecurityGetRoleRequest>,
-  output: __S(22018, __c688, 2) as any as S.Schema<SecurityGetRoleResponse>,
+  input: __S(22112, __c691, 0) as any as S.Schema<SecurityGetRoleRequest>,
+  output: __S(22146, __c692, 2) as any as S.Schema<SecurityGetRoleResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46798,8 +46960,8 @@ export const securityGetRoleMapping: API.OperationMethod<
   SecurityGetRoleMappingError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22048, __c689, 0) as any as S.Schema<SecurityGetRoleMappingRequest>,
-  output: __S(22080, __c690, 0) as any as S.Schema<SecurityGetRoleMappingResponse>,
+  input: __S(22176, __c693, 0) as any as S.Schema<SecurityGetRoleMappingRequest>,
+  output: __S(22208, __c694, 0) as any as S.Schema<SecurityGetRoleMappingResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46816,8 +46978,8 @@ export const securityGetRoleMappings: API.OperationMethod<
   SecurityGetRoleMappingsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22112, __c691, 0) as any as S.Schema<SecurityGetRoleMappingsRequest>,
-  output: __S(22080, __c690, 0) as any as S.Schema<SecurityGetRoleMappingsResponse>,
+  input: __S(22592, __c706, 0) as any as S.Schema<SecurityGetRoleMappingsRequest>,
+  output: __S(22208, __c694, 0) as any as S.Schema<SecurityGetRoleMappingsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46834,8 +46996,8 @@ export const securityGetRoles: API.OperationMethod<
   SecurityGetRolesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22144, __c692, 0) as any as S.Schema<SecurityGetRolesRequest>,
-  output: __S(22018, __c688, 2) as any as S.Schema<SecurityGetRolesResponse>,
+  input: __S(22624, __c707, 0) as any as S.Schema<SecurityGetRolesRequest>,
+  output: __S(22146, __c692, 2) as any as S.Schema<SecurityGetRolesResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46852,8 +47014,8 @@ export const securityGetSslinfo: API.OperationMethod<
   SecurityGetSslinfoError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22176, __c693, 0) as any as S.Schema<SecurityGetSslinfoRequest>,
-  output: __S(22177, __c693, 1) as any as S.Schema<SecurityCommonSSLInfo>,
+  input: __S(22656, __c708, 0) as any as S.Schema<SecurityGetSslinfoRequest>,
+  output: __S(22657, __c708, 1) as any as S.Schema<SecurityCommonSSLInfo>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46870,8 +47032,8 @@ export const securityGetTenancyConfig: API.OperationMethod<
   SecurityGetTenancyConfigError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22496, __c703, 0) as any as S.Schema<SecurityGetTenancyConfigRequest>,
-  output: __S(20800, __c650, 0) as any as S.Schema<SecurityCommonMultiTenancyConfig>,
+  input: __S(22688, __c709, 0) as any as S.Schema<SecurityGetTenancyConfigRequest>,
+  output: __S(20864, __c652, 0) as any as S.Schema<SecurityCommonMultiTenancyConfig>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46888,8 +47050,8 @@ export const securityGetTenant: API.OperationMethod<
   SecurityGetTenantError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22528, __c704, 0) as any as S.Schema<SecurityGetTenantRequest>,
-  output: __S(22562, __c705, 2) as any as S.Schema<SecurityGetTenantResponse>,
+  input: __S(22720, __c710, 0) as any as S.Schema<SecurityGetTenantRequest>,
+  output: __S(22754, __c711, 2) as any as S.Schema<SecurityGetTenantResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46906,8 +47068,8 @@ export const securityGetTenants: API.OperationMethod<
   SecurityGetTenantsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22592, __c706, 0) as any as S.Schema<SecurityGetTenantsRequest>,
-  output: __S(22562, __c705, 2) as any as S.Schema<SecurityGetTenantsResponse>,
+  input: __S(22784, __c712, 0) as any as S.Schema<SecurityGetTenantsRequest>,
+  output: __S(22754, __c711, 2) as any as S.Schema<SecurityGetTenantsResponse>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46924,8 +47086,8 @@ export const securityGetUser: API.OperationMethod<
   SecurityGetUserError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22624, __c707, 0) as any as S.Schema<SecurityGetUserRequest>,
-  output: __S(22658, __c708, 2) as any as S.Schema<SecurityGetUserResponse>,
+  input: __S(22816, __c713, 0) as any as S.Schema<SecurityGetUserRequest>,
+  output: __S(22850, __c714, 2) as any as S.Schema<SecurityGetUserResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46942,8 +47104,8 @@ export const securityGetUserLegacy: API.OperationMethod<
   SecurityGetUserLegacyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22688, __c709, 0) as any as S.Schema<SecurityGetUserLegacyRequest>,
-  output: __S(22658, __c708, 2) as any as S.Schema<SecurityGetUserLegacyResponse>,
+  input: __S(22880, __c715, 0) as any as S.Schema<SecurityGetUserLegacyRequest>,
+  output: __S(22850, __c714, 2) as any as S.Schema<SecurityGetUserLegacyResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46960,8 +47122,8 @@ export const securityGetUsers: API.OperationMethod<
   SecurityGetUsersError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22720, __c710, 0) as any as S.Schema<SecurityGetUsersRequest>,
-  output: __S(22658, __c708, 2) as any as S.Schema<SecurityGetUsersResponse>,
+  input: __S(22912, __c716, 0) as any as S.Schema<SecurityGetUsersRequest>,
+  output: __S(22850, __c714, 2) as any as S.Schema<SecurityGetUsersResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46978,8 +47140,8 @@ export const securityGetUsersLegacy: API.OperationMethod<
   SecurityGetUsersLegacyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22752, __c711, 0) as any as S.Schema<SecurityGetUsersLegacyRequest>,
-  output: __S(22658, __c708, 2) as any as S.Schema<SecurityGetUsersLegacyResponse>,
+  input: __S(22944, __c717, 0) as any as S.Schema<SecurityGetUsersLegacyRequest>,
+  output: __S(22850, __c714, 2) as any as S.Schema<SecurityGetUsersLegacyResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -46996,8 +47158,8 @@ export const securityHealth: API.OperationMethod<
   SecurityHealthError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22784, __c712, 0) as any as S.Schema<SecurityHealthRequest>,
-  output: __S(22785, __c712, 1) as any as S.Schema<SecurityCommonHealthInfo>,
+  input: __S(23008, __c719, 0) as any as S.Schema<SecurityHealthRequest>,
+  output: __S(23009, __c719, 1) as any as S.Schema<SecurityCommonHealthInfo>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47014,7 +47176,7 @@ export const securityMigrate: API.OperationMethod<
   SecurityMigrateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22816, __c713, 0) as any as S.Schema<SecurityMigrateRequest>,
+  input: __S(23040, __c720, 0) as any as S.Schema<SecurityMigrateRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -47032,7 +47194,7 @@ export const securityPatchActionGroup: API.OperationMethod<
   SecurityPatchActionGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22848, __c714, 0) as any as S.Schema<SecurityPatchActionGroupRequest>,
+  input: __S(23072, __c721, 0) as any as S.Schema<SecurityPatchActionGroupRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47050,7 +47212,7 @@ export const securityPatchActionGroups: API.OperationMethod<
   SecurityPatchActionGroupsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22944, __c717, 0) as any as S.Schema<SecurityPatchActionGroupsRequest>,
+  input: __S(23136, __c723, 0) as any as S.Schema<SecurityPatchActionGroupsRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47068,7 +47230,7 @@ export const securityPatchAllowlist: API.OperationMethod<
   SecurityPatchAllowlistError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22976, __c718, 0) as any as S.Schema<SecurityPatchAllowlistRequest>,
+  input: __S(23168, __c724, 0) as any as S.Schema<SecurityPatchAllowlistRequest>,
   output: __S(20544, __c642, 0) as any as S.Schema<SecurityCommonAllowListConfig>,
   errors: [Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -47086,7 +47248,7 @@ export const securityPatchAuditConfiguration: API.OperationMethod<
   SecurityPatchAuditConfigurationError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23008, __c719, 0) as any as S.Schema<SecurityPatchAuditConfigurationRequest>,
+  input: __S(23200, __c725, 0) as any as S.Schema<SecurityPatchAuditConfigurationRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47104,7 +47266,7 @@ export const securityPatchConfiguration: API.OperationMethod<
   SecurityPatchConfigurationError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23040, __c720, 0) as any as S.Schema<SecurityPatchConfigurationRequest>,
+  input: __S(23232, __c726, 0) as any as S.Schema<SecurityPatchConfigurationRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -47122,7 +47284,7 @@ export const securityPatchDistinguishedName: API.OperationMethod<
   SecurityPatchDistinguishedNameError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23072, __c721, 0) as any as S.Schema<SecurityPatchDistinguishedNameRequest>,
+  input: __S(23264, __c727, 0) as any as S.Schema<SecurityPatchDistinguishedNameRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -47140,7 +47302,7 @@ export const securityPatchDistinguishedNames: API.OperationMethod<
   SecurityPatchDistinguishedNamesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23104, __c722, 0) as any as S.Schema<SecurityPatchDistinguishedNamesRequest>,
+  input: __S(23296, __c728, 0) as any as S.Schema<SecurityPatchDistinguishedNamesRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -47158,7 +47320,7 @@ export const securityPatchRole: API.OperationMethod<
   SecurityPatchRoleError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23136, __c723, 0) as any as S.Schema<SecurityPatchRoleRequest>,
+  input: __S(23328, __c729, 0) as any as S.Schema<SecurityPatchRoleRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -47176,7 +47338,7 @@ export const securityPatchRoleMapping: API.OperationMethod<
   SecurityPatchRoleMappingError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23168, __c724, 0) as any as S.Schema<SecurityPatchRoleMappingRequest>,
+  input: __S(23424, __c732, 0) as any as S.Schema<SecurityPatchRoleMappingRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -47194,7 +47356,7 @@ export const securityPatchRoleMappings: API.OperationMethod<
   SecurityPatchRoleMappingsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23200, __c725, 0) as any as S.Schema<SecurityPatchRoleMappingsRequest>,
+  input: __S(23456, __c733, 0) as any as S.Schema<SecurityPatchRoleMappingsRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -47212,7 +47374,7 @@ export const securityPatchRoles: API.OperationMethod<
   SecurityPatchRolesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23232, __c726, 0) as any as S.Schema<SecurityPatchRolesRequest>,
+  input: __S(23488, __c734, 0) as any as S.Schema<SecurityPatchRolesRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -47230,7 +47392,7 @@ export const securityPatchTenant: API.OperationMethod<
   SecurityPatchTenantError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23328, __c729, 0) as any as S.Schema<SecurityPatchTenantRequest>,
+  input: __S(23520, __c735, 0) as any as S.Schema<SecurityPatchTenantRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -47248,7 +47410,7 @@ export const securityPatchTenants: API.OperationMethod<
   SecurityPatchTenantsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23360, __c730, 0) as any as S.Schema<SecurityPatchTenantsRequest>,
+  input: __S(23552, __c736, 0) as any as S.Schema<SecurityPatchTenantsRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -47266,7 +47428,7 @@ export const securityPatchUser: API.OperationMethod<
   SecurityPatchUserError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23392, __c731, 0) as any as S.Schema<SecurityPatchUserRequest>,
+  input: __S(23584, __c737, 0) as any as S.Schema<SecurityPatchUserRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47284,7 +47446,7 @@ export const securityPatchUsers: API.OperationMethod<
   SecurityPatchUsersError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23424, __c732, 0) as any as S.Schema<SecurityPatchUsersRequest>,
+  input: __S(23616, __c738, 0) as any as S.Schema<SecurityPatchUsersRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47302,8 +47464,8 @@ export const securityPostDashboardsInfo: API.OperationMethod<
   SecurityPostDashboardsInfoError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23456, __c733, 0) as any as S.Schema<SecurityPostDashboardsInfoRequest>,
-  output: __S(21792, __c681, 0) as any as S.Schema<SecurityCommonDashboardsInfo>,
+  input: __S(23648, __c739, 0) as any as S.Schema<SecurityPostDashboardsInfoRequest>,
+  output: __S(21920, __c685, 0) as any as S.Schema<SecurityCommonDashboardsInfo>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47320,7 +47482,7 @@ export const securityReloadHttpCertificates: API.OperationMethod<
   SecurityReloadHttpCertificatesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23488, __c734, 0) as any as S.Schema<SecurityReloadHttpCertificatesRequest>,
+  input: __S(23680, __c740, 0) as any as S.Schema<SecurityReloadHttpCertificatesRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -47338,7 +47500,7 @@ export const securityReloadTransportCertificates: API.OperationMethod<
   SecurityReloadTransportCertificatesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23520, __c735, 0) as any as S.Schema<SecurityReloadTransportCertificatesRequest>,
+  input: __S(23712, __c741, 0) as any as S.Schema<SecurityReloadTransportCertificatesRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -47356,8 +47518,8 @@ export const securityTenantInfo: API.OperationMethod<
   SecurityTenantInfoError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23552, __c736, 0) as any as S.Schema<SecurityTenantInfoRequest>,
-  output: __S(23296, __c728, 0) as any as S.Schema<SecurityTenantInfoResponse>,
+  input: __S(24192, __c756, 0) as any as S.Schema<SecurityTenantInfoRequest>,
+  output: __S(23392, __c731, 0) as any as S.Schema<SecurityTenantInfoResponse>,
   errors: [Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47374,7 +47536,7 @@ export const securityUpdateAuditConfiguration: API.OperationMethod<
   SecurityUpdateAuditConfigurationError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23584, __c737, 0) as any as S.Schema<SecurityUpdateAuditConfigurationRequest>,
+  input: __S(24224, __c757, 0) as any as S.Schema<SecurityUpdateAuditConfigurationRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47392,7 +47554,7 @@ export const securityUpdateConfiguration: API.OperationMethod<
   SecurityUpdateConfigurationError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23616, __c738, 0) as any as S.Schema<SecurityUpdateConfigurationRequest>,
+  input: __S(24256, __c758, 0) as any as S.Schema<SecurityUpdateConfigurationRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -47410,7 +47572,7 @@ export const securityUpdateDistinguishedName: API.OperationMethod<
   SecurityUpdateDistinguishedNameError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24096, __c753, 0) as any as S.Schema<SecurityUpdateDistinguishedNameRequest>,
+  input: __S(24288, __c759, 0) as any as S.Schema<SecurityUpdateDistinguishedNameRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest, Forbidden],
   serviceErrors: OpenSearchServiceErrors,
@@ -47428,7 +47590,7 @@ export const securityValidate: API.OperationMethod<
   SecurityValidateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24128, __c754, 0) as any as S.Schema<SecurityValidateRequest>,
+  input: __S(24320, __c760, 0) as any as S.Schema<SecurityValidateRequest>,
   output: __S(20224, __c632, 0) as any as S.Schema<SecurityCommonOk>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
@@ -47446,8 +47608,8 @@ export const securityWhoAmI: API.OperationMethod<
   SecurityWhoAmIError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24160, __c755, 0) as any as S.Schema<SecurityWhoAmIRequest>,
-  output: __S(24192, __c756, 0) as any as S.Schema<SecurityCommonWhoAmI>,
+  input: __S(24352, __c761, 0) as any as S.Schema<SecurityWhoAmIRequest>,
+  output: __S(24384, __c762, 0) as any as S.Schema<SecurityCommonWhoAmI>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47464,8 +47626,8 @@ export const securityWhoAmIProtected: API.OperationMethod<
   SecurityWhoAmIProtectedError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24224, __c757, 0) as any as S.Schema<SecurityWhoAmIProtectedRequest>,
-  output: __S(24192, __c756, 0) as any as S.Schema<SecurityCommonWhoAmI>,
+  input: __S(24416, __c763, 0) as any as S.Schema<SecurityWhoAmIProtectedRequest>,
+  output: __S(24384, __c762, 0) as any as S.Schema<SecurityCommonWhoAmI>,
   errors: [Forbidden],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47482,8 +47644,8 @@ export const smCreatePolicy: API.OperationMethod<
   SmCreatePolicyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24256, __c758, 0) as any as S.Schema<SmCreatePolicyRequest>,
-  output: __S(24320, __c760, 0) as any as S.Schema<SmCommonPolicyResponse>,
+  input: __S(24448, __c764, 0) as any as S.Schema<SmCreatePolicyRequest>,
+  output: __S(24512, __c766, 0) as any as S.Schema<SmCommonPolicyResponse>,
   errors: [BadRequest],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47500,7 +47662,7 @@ export const smDeletePolicy: API.OperationMethod<
   SmDeletePolicyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24352, __c761, 0) as any as S.Schema<SmDeletePolicyRequest>,
+  input: __S(24544, __c767, 0) as any as S.Schema<SmDeletePolicyRequest>,
   output: __S(9248, __c289, 0) as any as S.Schema<CommonWriteResponseBase>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
@@ -47518,8 +47680,8 @@ export const smExplainPolicy: API.OperationMethod<
   SmExplainPolicyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24384, __c762, 0) as any as S.Schema<SmExplainPolicyRequest>,
-  output: __S(24392, __c762, 8) as any as S.Schema<SmCommonPolicyExplanation>,
+  input: __S(24576, __c768, 0) as any as S.Schema<SmExplainPolicyRequest>,
+  output: __S(24584, __c768, 8) as any as S.Schema<SmCommonPolicyExplanation>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47536,8 +47698,8 @@ export const smGetPolicies: API.OperationMethod<
   SmGetPoliciesError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24416, __c763, 0) as any as S.Schema<SmGetPoliciesRequest>,
-  output: __S(24419, __c763, 3) as any as S.Schema<SmCommonGetPoliciesResponse>,
+  input: __S(24640, __c770, 0) as any as S.Schema<SmGetPoliciesRequest>,
+  output: __S(24643, __c770, 3) as any as S.Schema<SmCommonGetPoliciesResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47554,8 +47716,8 @@ export const smGetPolicy: API.OperationMethod<
   SmGetPolicyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24448, __c764, 0) as any as S.Schema<SmGetPolicyRequest>,
-  output: __S(24320, __c760, 0) as any as S.Schema<SmCommonPolicyResponse>,
+  input: __S(24672, __c771, 0) as any as S.Schema<SmGetPolicyRequest>,
+  output: __S(24512, __c766, 0) as any as S.Schema<SmCommonPolicyResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47572,7 +47734,7 @@ export const smStartPolicy: API.OperationMethod<
   SmStartPolicyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24480, __c765, 0) as any as S.Schema<SmStartPolicyRequest>,
+  input: __S(24704, __c772, 0) as any as S.Schema<SmStartPolicyRequest>,
   output: __S(14112, __c441, 0) as any as S.Schema<SmStartPolicyResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47590,7 +47752,7 @@ export const smStopPolicy: API.OperationMethod<
   SmStopPolicyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24544, __c767, 0) as any as S.Schema<SmStopPolicyRequest>,
+  input: __S(24736, __c773, 0) as any as S.Schema<SmStopPolicyRequest>,
   output: __S(14112, __c441, 0) as any as S.Schema<SmStopPolicyResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47608,8 +47770,8 @@ export const smUpdatePolicy: API.OperationMethod<
   SmUpdatePolicyError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24576, __c768, 0) as any as S.Schema<SmUpdatePolicyRequest>,
-  output: __S(24320, __c760, 0) as any as S.Schema<SmCommonPolicyResponse>,
+  input: __S(24768, __c774, 0) as any as S.Schema<SmUpdatePolicyRequest>,
+  output: __S(24512, __c766, 0) as any as S.Schema<SmCommonPolicyResponse>,
   errors: [NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47626,8 +47788,8 @@ export const snapshotCleanupRepository: API.OperationMethod<
   SnapshotCleanupRepositoryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24608, __c769, 0) as any as S.Schema<SnapshotCleanupRepositoryRequest>,
-  output: __S(24610, __c769, 2) as any as S.Schema<SnapshotCleanupRepositoryResponse>,
+  input: __S(24800, __c775, 0) as any as S.Schema<SnapshotCleanupRepositoryRequest>,
+  output: __S(24802, __c775, 2) as any as S.Schema<SnapshotCleanupRepositoryResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47644,7 +47806,7 @@ export const snapshotClone: API.OperationMethod<
   SnapshotCloneError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24640, __c770, 0) as any as S.Schema<SnapshotCloneRequest>,
+  input: __S(24832, __c776, 0) as any as S.Schema<SnapshotCloneRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47662,8 +47824,8 @@ export const snapshotCreate: API.OperationMethod<
   SnapshotCreateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24672, __c771, 0) as any as S.Schema<SnapshotCreateRequest>,
-  output: __S(24673, __c771, 1) as any as S.Schema<SnapshotCreateResponse>,
+  input: __S(24864, __c777, 0) as any as S.Schema<SnapshotCreateRequest>,
+  output: __S(24865, __c777, 1) as any as S.Schema<SnapshotCreateResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47680,7 +47842,7 @@ export const snapshotCreateRepository: API.OperationMethod<
   SnapshotCreateRepositoryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24736, __c773, 0) as any as S.Schema<SnapshotCreateRepositoryRequest>,
+  input: __S(24928, __c779, 0) as any as S.Schema<SnapshotCreateRepositoryRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47698,7 +47860,7 @@ export const snapshotDelete: API.OperationMethod<
   SnapshotDeleteError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24800, __c775, 0) as any as S.Schema<SnapshotDeleteRequest>,
+  input: __S(24992, __c781, 0) as any as S.Schema<SnapshotDeleteRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47716,7 +47878,7 @@ export const snapshotDeleteRepository: API.OperationMethod<
   SnapshotDeleteRepositoryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24832, __c776, 0) as any as S.Schema<SnapshotDeleteRepositoryRequest>,
+  input: __S(25088, __c784, 0) as any as S.Schema<SnapshotDeleteRepositoryRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47734,8 +47896,8 @@ export const snapshotGet: API.OperationMethod<
   SnapshotGetError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24864, __c777, 0) as any as S.Schema<SnapshotGetRequest>,
-  output: __S(24866, __c777, 2) as any as S.Schema<SnapshotGetResponse>,
+  input: __S(25120, __c785, 0) as any as S.Schema<SnapshotGetRequest>,
+  output: __S(25122, __c785, 2) as any as S.Schema<SnapshotGetResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47752,8 +47914,8 @@ export const snapshotGetRepository: API.OperationMethod<
   SnapshotGetRepositoryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24896, __c778, 0) as any as S.Schema<SnapshotGetRepositoryRequest>,
-  output: __S(24930, __c779, 2) as any as S.Schema<SnapshotGetRepositoryResponse>,
+  input: __S(25152, __c786, 0) as any as S.Schema<SnapshotGetRepositoryRequest>,
+  output: __S(25186, __c787, 2) as any as S.Schema<SnapshotGetRepositoryResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47770,8 +47932,8 @@ export const snapshotGetRepositoryByRepository: API.OperationMethod<
   SnapshotGetRepositoryByRepositoryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25024, __c782, 0) as any as S.Schema<SnapshotGetRepositoryByRepositoryRequest>,
-  output: __S(24930, __c779, 2) as any as S.Schema<SnapshotGetRepositoryByRepositoryResponse>,
+  input: __S(25216, __c788, 0) as any as S.Schema<SnapshotGetRepositoryByRepositoryRequest>,
+  output: __S(25186, __c787, 2) as any as S.Schema<SnapshotGetRepositoryByRepositoryResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47788,8 +47950,8 @@ export const snapshotRestore: API.OperationMethod<
   SnapshotRestoreError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25056, __c783, 0) as any as S.Schema<SnapshotRestoreRequest>,
-  output: __S(25058, __c783, 2) as any as S.Schema<SnapshotRestoreResponse>,
+  input: __S(25248, __c789, 0) as any as S.Schema<SnapshotRestoreRequest>,
+  output: __S(25250, __c789, 2) as any as S.Schema<SnapshotRestoreResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47806,8 +47968,8 @@ export const snapshotStatus: API.OperationMethod<
   SnapshotStatusError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25088, __c784, 0) as any as S.Schema<SnapshotStatusRequest>,
-  output: __S(25130, __c785, 10) as any as S.Schema<SnapshotStatusResponse>,
+  input: __S(25280, __c790, 0) as any as S.Schema<SnapshotStatusRequest>,
+  output: __S(25322, __c791, 10) as any as S.Schema<SnapshotStatusResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47824,8 +47986,8 @@ export const snapshotStatusByRepository: API.OperationMethod<
   SnapshotStatusByRepositoryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25152, __c786, 0) as any as S.Schema<SnapshotStatusByRepositoryRequest>,
-  output: __S(25130, __c785, 10) as any as S.Schema<SnapshotStatusByRepositoryResponse>,
+  input: __S(25344, __c792, 0) as any as S.Schema<SnapshotStatusByRepositoryRequest>,
+  output: __S(25322, __c791, 10) as any as S.Schema<SnapshotStatusByRepositoryResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47842,8 +48004,8 @@ export const snapshotStatusByRepositoryAndSnapshot: API.OperationMethod<
   SnapshotStatusByRepositoryAndSnapshotError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25184, __c787, 0) as any as S.Schema<SnapshotStatusByRepositoryAndSnapshotRequest>,
-  output: __S(25130, __c785, 10) as any as S.Schema<SnapshotStatusByRepositoryAndSnapshotResponse>,
+  input: __S(25376, __c793, 0) as any as S.Schema<SnapshotStatusByRepositoryAndSnapshotRequest>,
+  output: __S(25322, __c791, 10) as any as S.Schema<SnapshotStatusByRepositoryAndSnapshotResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47861,13 +48023,13 @@ export const snapshotStatusByRepositoryAndSnapshotAndIndex: API.OperationMethod<
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    25216,
-    __c788,
+    25408,
+    __c794,
     0,
   ) as any as S.Schema<SnapshotStatusByRepositoryAndSnapshotAndIndexRequest>,
   output: __S(
-    25130,
-    __c785,
+    25322,
+    __c791,
     10,
   ) as any as S.Schema<SnapshotStatusByRepositoryAndSnapshotAndIndexResponse>,
   errors: [],
@@ -47886,8 +48048,8 @@ export const snapshotVerifyRepository: API.OperationMethod<
   SnapshotVerifyRepositoryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25248, __c789, 0) as any as S.Schema<SnapshotVerifyRepositoryRequest>,
-  output: __S(25250, __c789, 2) as any as S.Schema<SnapshotVerifyRepositoryResponse>,
+  input: __S(25440, __c795, 0) as any as S.Schema<SnapshotVerifyRepositoryRequest>,
+  output: __S(25442, __c795, 2) as any as S.Schema<SnapshotVerifyRepositoryResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47904,8 +48066,8 @@ export const sqlClose: API.OperationMethod<
   SqlCloseError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25280, __c790, 0) as any as S.Schema<SqlCloseRequest>,
-  output: __S(25281, __c790, 1) as any as S.Schema<SqlCommonSqlCloseResponse>,
+  input: __S(25504, __c797, 0) as any as S.Schema<SqlCloseRequest>,
+  output: __S(25505, __c797, 1) as any as S.Schema<SqlCommonSqlCloseResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47922,7 +48084,7 @@ export const sqlExplain: API.OperationMethod<
   SqlExplainError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25312, __c791, 0) as any as S.Schema<SqlExplainRequest>,
+  input: __S(25536, __c798, 0) as any as S.Schema<SqlExplainRequest>,
   output: __S(15875, __c496, 3) as any as S.Schema<SqlCommonExplainResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47940,8 +48102,8 @@ export const sqlGetStats: API.OperationMethod<
   SqlGetStatsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25344, __c792, 0) as any as S.Schema<SqlGetStatsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<SqlGetStatsResponse>,
+  input: __S(25568, __c799, 0) as any as S.Schema<SqlGetStatsRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<SqlGetStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47958,8 +48120,8 @@ export const sqlPostStats: API.OperationMethod<
   SqlPostStatsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25408, __c794, 0) as any as S.Schema<SqlPostStatsRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<SqlPostStatsResponse>,
+  input: __S(25600, __c800, 0) as any as S.Schema<SqlPostStatsRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<SqlPostStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -47976,7 +48138,7 @@ export const sqlQuery: API.OperationMethod<
   SqlQueryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25440, __c795, 0) as any as S.Schema<SqlQueryRequest>,
+  input: __S(25632, __c801, 0) as any as S.Schema<SqlQueryRequest>,
   output: __S(16001, __c500, 1) as any as S.Schema<SqlCommonQueryResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -47994,8 +48156,8 @@ export const sqlSettings: API.OperationMethod<
   SqlSettingsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25478, __c796, 6) as any as S.Schema<SqlSettingsRequest>,
-  output: __S(25479, __c796, 7) as any as S.Schema<SqlCommonSqlSettingsResponse>,
+  input: __S(25670, __c802, 6) as any as S.Schema<SqlSettingsRequest>,
+  output: __S(25671, __c802, 7) as any as S.Schema<SqlCommonSqlSettingsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48012,8 +48174,8 @@ export const tasksCancel: API.OperationMethod<
   TasksCancelError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25504, __c797, 0) as any as S.Schema<TasksCancelRequest>,
-  output: __S(28386, __c887, 2) as any as S.Schema<TasksCommonTaskListResponseBase>,
+  input: __S(25696, __c803, 0) as any as S.Schema<TasksCancelRequest>,
+  output: __S(28578, __c893, 2) as any as S.Schema<TasksCommonTaskListResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48030,8 +48192,8 @@ export const tasksCancelByTaskId: API.OperationMethod<
   TasksCancelByTaskIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25536, __c798, 0) as any as S.Schema<TasksCancelByTaskIdRequest>,
-  output: __S(28386, __c887, 2) as any as S.Schema<TasksCommonTaskListResponseBase>,
+  input: __S(25728, __c804, 0) as any as S.Schema<TasksCancelByTaskIdRequest>,
+  output: __S(28578, __c893, 2) as any as S.Schema<TasksCommonTaskListResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48048,7 +48210,7 @@ export const tasksDelete: API.OperationMethod<
   TasksDeleteError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25568, __c799, 0) as any as S.Schema<TasksDeleteRequest>,
+  input: __S(25760, __c805, 0) as any as S.Schema<TasksDeleteRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -48066,8 +48228,8 @@ export const tasksGet: API.OperationMethod<
   TasksGetError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25602, __c800, 2) as any as S.Schema<TasksGetRequest>,
-  output: __S(25603, __c800, 3) as any as S.Schema<TasksGetResponse>,
+  input: __S(25794, __c806, 2) as any as S.Schema<TasksGetRequest>,
+  output: __S(25795, __c806, 3) as any as S.Schema<TasksGetResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48084,8 +48246,8 @@ export const tasksList: API.OperationMethod<
   TasksListError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25632, __c801, 0) as any as S.Schema<TasksListRequest>,
-  output: __S(28386, __c887, 2) as any as S.Schema<TasksCommonTaskListResponseBase>,
+  input: __S(25856, __c808, 0) as any as S.Schema<TasksListRequest>,
+  output: __S(28578, __c893, 2) as any as S.Schema<TasksCommonTaskListResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48102,8 +48264,8 @@ export const termvectors: API.OperationMethod<
   TermvectorsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25664, __c802, 0) as any as S.Schema<TermvectorsRequest>,
-  output: __S(25696, __c803, 0) as any as S.Schema<TermvectorsResponse>,
+  input: __S(25888, __c809, 0) as any as S.Schema<TermvectorsRequest>,
+  output: __S(25920, __c810, 0) as any as S.Schema<TermvectorsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48120,8 +48282,8 @@ export const termvectorsById: API.OperationMethod<
   TermvectorsByIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25728, __c804, 0) as any as S.Schema<TermvectorsByIdRequest>,
-  output: __S(25696, __c803, 0) as any as S.Schema<TermvectorsByIdResponse>,
+  input: __S(25952, __c811, 0) as any as S.Schema<TermvectorsByIdRequest>,
+  output: __S(25920, __c810, 0) as any as S.Schema<TermvectorsByIdResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48138,8 +48300,8 @@ export const transformsDelete: API.OperationMethod<
   TransformsDeleteError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25792, __c806, 0) as any as S.Schema<TransformsDeleteRequest>,
-  output: __S(28517, __c891, 5) as any as S.Schema<CoreBulkBulkResponse>,
+  input: __S(25984, __c812, 0) as any as S.Schema<TransformsDeleteRequest>,
+  output: __S(28676, __c896, 4) as any as S.Schema<CoreBulkBulkResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48156,8 +48318,8 @@ export const transformsExplain: API.OperationMethod<
   TransformsExplainError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25824, __c807, 0) as any as S.Schema<TransformsExplainRequest>,
-  output: __S(25830, __c807, 6) as any as S.Schema<TransformsExplainResponse>,
+  input: __S(26016, __c813, 0) as any as S.Schema<TransformsExplainRequest>,
+  output: __S(26022, __c813, 6) as any as S.Schema<TransformsExplainResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48174,8 +48336,8 @@ export const transformsGet: API.OperationMethod<
   TransformsGetError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25856, __c808, 0) as any as S.Schema<TransformsGetRequest>,
-  output: __S(25920, __c810, 0) as any as S.Schema<TransformsCommonTransformResponse>,
+  input: __S(26048, __c814, 0) as any as S.Schema<TransformsGetRequest>,
+  output: __S(26112, __c816, 0) as any as S.Schema<TransformsCommonTransformResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48192,8 +48354,8 @@ export const transformsPreview: API.OperationMethod<
   TransformsPreviewError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25952, __c811, 0) as any as S.Schema<TransformsPreviewRequest>,
-  output: __S(25953, __c811, 1) as any as S.Schema<TransformsCommonPreview>,
+  input: __S(26144, __c817, 0) as any as S.Schema<TransformsPreviewRequest>,
+  output: __S(26145, __c817, 1) as any as S.Schema<TransformsCommonPreview>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48210,8 +48372,8 @@ export const transformsPut: API.OperationMethod<
   TransformsPutError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25984, __c812, 0) as any as S.Schema<TransformsPutRequest>,
-  output: __S(25920, __c810, 0) as any as S.Schema<TransformsCommonTransformResponse>,
+  input: __S(26176, __c818, 0) as any as S.Schema<TransformsPutRequest>,
+  output: __S(26112, __c816, 0) as any as S.Schema<TransformsCommonTransformResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48228,8 +48390,8 @@ export const transformsSearch: API.OperationMethod<
   TransformsSearchError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26016, __c813, 0) as any as S.Schema<TransformsSearchRequest>,
-  output: __S(26018, __c813, 2) as any as S.Schema<TransformsCommonTransformsResponse>,
+  input: __S(26208, __c819, 0) as any as S.Schema<TransformsSearchRequest>,
+  output: __S(26210, __c819, 2) as any as S.Schema<TransformsCommonTransformsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48246,7 +48408,7 @@ export const transformsStart: API.OperationMethod<
   TransformsStartError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26048, __c814, 0) as any as S.Schema<TransformsStartRequest>,
+  input: __S(26240, __c820, 0) as any as S.Schema<TransformsStartRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -48264,7 +48426,7 @@ export const transformsStop: API.OperationMethod<
   TransformsStopError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26080, __c815, 0) as any as S.Schema<TransformsStopRequest>,
+  input: __S(26304, __c822, 0) as any as S.Schema<TransformsStopRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -48282,8 +48444,8 @@ export const ubiInitialize: API.OperationMethod<
   UbiInitializeError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26112, __c816, 0) as any as S.Schema<UbiInitializeRequest>,
-  output: __S(23680, __c740, 0) as any as S.Schema<UbiInitializeResponse>,
+  input: __S(26336, __c823, 0) as any as S.Schema<UbiInitializeRequest>,
+  output: __S(23776, __c743, 0) as any as S.Schema<UbiInitializeResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48300,8 +48462,8 @@ export const update: API.OperationMethod<
   UpdateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26144, __c817, 0) as any as S.Schema<UpdateRequest>,
-  output: __S(26145, __c817, 1) as any as S.Schema<UpdateResponse>,
+  input: __S(26368, __c824, 0) as any as S.Schema<UpdateRequest>,
+  output: __S(26369, __c824, 1) as any as S.Schema<UpdateResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48318,8 +48480,8 @@ export const updateByQuery: API.OperationMethod<
   UpdateByQueryError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26208, __c819, 0) as any as S.Schema<UpdateByQueryRequest>,
-  output: __S(26209, __c819, 1) as any as S.Schema<UpdateByQueryResponse>,
+  input: __S(26400, __c825, 0) as any as S.Schema<UpdateByQueryRequest>,
+  output: __S(26401, __c825, 1) as any as S.Schema<UpdateByQueryResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48336,8 +48498,8 @@ export const updateByQueryRethrottle: API.OperationMethod<
   UpdateByQueryRethrottleError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26240, __c820, 0) as any as S.Schema<UpdateByQueryRethrottleRequest>,
-  output: __S(26241, __c820, 1) as any as S.Schema<UpdateByQueryRethrottleResponse>,
+  input: __S(26432, __c826, 0) as any as S.Schema<UpdateByQueryRethrottleRequest>,
+  output: __S(26433, __c826, 1) as any as S.Schema<UpdateByQueryRethrottleResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48354,8 +48516,8 @@ export const viewsCreate: API.OperationMethod<
   ViewsCreateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26272, __c821, 0) as any as S.Schema<ViewsCreateRequest>,
-  output: __S(26307, __c822, 3) as any as S.Schema<ViewsCommonGetViewResponse>,
+  input: __S(26464, __c827, 0) as any as S.Schema<ViewsCreateRequest>,
+  output: __S(26499, __c828, 3) as any as S.Schema<ViewsCommonGetViewResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48372,7 +48534,7 @@ export const viewsDelete: API.OperationMethod<
   ViewsDeleteError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26336, __c823, 0) as any as S.Schema<ViewsDeleteRequest>,
+  input: __S(26528, __c829, 0) as any as S.Schema<ViewsDeleteRequest>,
   output: __S(19168, __c599, 0) as any as S.Schema<CommonAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -48390,8 +48552,8 @@ export const viewsGet: API.OperationMethod<
   ViewsGetError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26368, __c824, 0) as any as S.Schema<ViewsGetRequest>,
-  output: __S(26307, __c822, 3) as any as S.Schema<ViewsCommonGetViewResponse>,
+  input: __S(26560, __c830, 0) as any as S.Schema<ViewsGetRequest>,
+  output: __S(26499, __c828, 3) as any as S.Schema<ViewsCommonGetViewResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48408,8 +48570,8 @@ export const viewsList: API.OperationMethod<
   ViewsListError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26400, __c825, 0) as any as S.Schema<ViewsListRequest>,
-  output: __S(26401, __c825, 1) as any as S.Schema<ViewsCommonListViewsResponse>,
+  input: __S(26592, __c831, 0) as any as S.Schema<ViewsListRequest>,
+  output: __S(26593, __c831, 1) as any as S.Schema<ViewsCommonListViewsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48426,8 +48588,8 @@ export const viewsSearch: API.OperationMethod<
   ViewsSearchError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26432, __c826, 0) as any as S.Schema<ViewsSearchRequest>,
-  output: __S(26436, __c826, 4) as any as S.Schema<ViewsSearchResponse>,
+  input: __S(26624, __c832, 0) as any as S.Schema<ViewsSearchRequest>,
+  output: __S(26628, __c832, 4) as any as S.Schema<ViewsSearchResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48444,8 +48606,8 @@ export const viewsUpdate: API.OperationMethod<
   ViewsUpdateError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26464, __c827, 0) as any as S.Schema<ViewsUpdateRequest>,
-  output: __S(26307, __c822, 3) as any as S.Schema<ViewsCommonGetViewResponse>,
+  input: __S(26752, __c836, 0) as any as S.Schema<ViewsUpdateRequest>,
+  output: __S(26499, __c828, 3) as any as S.Schema<ViewsCommonGetViewResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48462,8 +48624,8 @@ export const wlmCreateQueryGroup: API.OperationMethod<
   WlmCreateQueryGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26496, __c828, 0) as any as S.Schema<WlmCreateQueryGroupRequest>,
-  output: __S(26528, __c829, 0) as any as S.Schema<WlmCommonQueryGroupResponse>,
+  input: __S(26784, __c837, 0) as any as S.Schema<WlmCreateQueryGroupRequest>,
+  output: __S(26816, __c838, 0) as any as S.Schema<WlmCommonQueryGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48480,8 +48642,8 @@ export const wlmCreateWorkloadGroup: API.OperationMethod<
   WlmCreateWorkloadGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26560, __c830, 0) as any as S.Schema<WlmCreateWorkloadGroupRequest>,
-  output: __S(26624, __c832, 0) as any as S.Schema<WlmCommonWorkloadGroupResponse>,
+  input: __S(26848, __c839, 0) as any as S.Schema<WlmCreateWorkloadGroupRequest>,
+  output: __S(26912, __c841, 0) as any as S.Schema<WlmCommonWorkloadGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48498,7 +48660,7 @@ export const wlmDeleteQueryGroup: API.OperationMethod<
   WlmDeleteQueryGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26752, __c836, 0) as any as S.Schema<WlmDeleteQueryGroupRequest>,
+  input: __S(26944, __c842, 0) as any as S.Schema<WlmDeleteQueryGroupRequest>,
   output: __S(14112, __c441, 0) as any as S.Schema<WlmDeleteQueryGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -48516,7 +48678,7 @@ export const wlmDeleteWorkloadGroup: API.OperationMethod<
   WlmDeleteWorkloadGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26784, __c837, 0) as any as S.Schema<WlmDeleteWorkloadGroupRequest>,
+  input: __S(26976, __c843, 0) as any as S.Schema<WlmDeleteWorkloadGroupRequest>,
   output: __S(14112, __c441, 0) as any as S.Schema<WlmDeleteWorkloadGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
@@ -48534,8 +48696,8 @@ export const wlmGetQueryGroup: API.OperationMethod<
   WlmGetQueryGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26816, __c838, 0) as any as S.Schema<WlmGetQueryGroupRequest>,
-  output: __S(26849, __c839, 1) as any as S.Schema<WlmGetQueryGroupResponse>,
+  input: __S(27008, __c844, 0) as any as S.Schema<WlmGetQueryGroupRequest>,
+  output: __S(27041, __c845, 1) as any as S.Schema<WlmGetQueryGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48552,8 +48714,8 @@ export const wlmGetQueryGroupByName: API.OperationMethod<
   WlmGetQueryGroupByNameError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26880, __c840, 0) as any as S.Schema<WlmGetQueryGroupByNameRequest>,
-  output: __S(26849, __c839, 1) as any as S.Schema<WlmGetQueryGroupByNameResponse>,
+  input: __S(27072, __c846, 0) as any as S.Schema<WlmGetQueryGroupByNameRequest>,
+  output: __S(27041, __c845, 1) as any as S.Schema<WlmGetQueryGroupByNameResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48570,8 +48732,8 @@ export const wlmGetWorkloadGroup: API.OperationMethod<
   WlmGetWorkloadGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26912, __c841, 0) as any as S.Schema<WlmGetWorkloadGroupRequest>,
-  output: __S(26945, __c842, 1) as any as S.Schema<WlmGetWorkloadGroupResponse>,
+  input: __S(27104, __c847, 0) as any as S.Schema<WlmGetWorkloadGroupRequest>,
+  output: __S(27137, __c848, 1) as any as S.Schema<WlmGetWorkloadGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48588,8 +48750,8 @@ export const wlmGetWorkloadGroupByName: API.OperationMethod<
   WlmGetWorkloadGroupByNameError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26976, __c843, 0) as any as S.Schema<WlmGetWorkloadGroupByNameRequest>,
-  output: __S(26945, __c842, 1) as any as S.Schema<WlmGetWorkloadGroupByNameResponse>,
+  input: __S(27168, __c849, 0) as any as S.Schema<WlmGetWorkloadGroupByNameRequest>,
+  output: __S(27137, __c848, 1) as any as S.Schema<WlmGetWorkloadGroupByNameResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48606,8 +48768,8 @@ export const wlmStats: API.OperationMethod<
   WlmStatsError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27008, __c844, 0) as any as S.Schema<WlmStatsRequest>,
-  output: __S(27040, __c845, 0) as any as S.Schema<WlmCommonWlmStatsResponse>,
+  input: __S(27200, __c850, 0) as any as S.Schema<WlmStatsRequest>,
+  output: __S(27232, __c851, 0) as any as S.Schema<WlmCommonWlmStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48624,8 +48786,8 @@ export const wlmStatsByNodeId: API.OperationMethod<
   WlmStatsByNodeIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27072, __c846, 0) as any as S.Schema<WlmStatsByNodeIdRequest>,
-  output: __S(27040, __c845, 0) as any as S.Schema<WlmCommonWlmStatsResponse>,
+  input: __S(27296, __c853, 0) as any as S.Schema<WlmStatsByNodeIdRequest>,
+  output: __S(27232, __c851, 0) as any as S.Schema<WlmCommonWlmStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48642,8 +48804,8 @@ export const wlmStatsByNodeIdAndWorkloadGroupId: API.OperationMethod<
   WlmStatsByNodeIdAndWorkloadGroupIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27104, __c847, 0) as any as S.Schema<WlmStatsByNodeIdAndWorkloadGroupIdRequest>,
-  output: __S(27040, __c845, 0) as any as S.Schema<WlmCommonWlmStatsResponse>,
+  input: __S(27328, __c854, 0) as any as S.Schema<WlmStatsByNodeIdAndWorkloadGroupIdRequest>,
+  output: __S(27232, __c851, 0) as any as S.Schema<WlmCommonWlmStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48660,8 +48822,8 @@ export const wlmStatsByWorkloadGroupId: API.OperationMethod<
   WlmStatsByWorkloadGroupIdError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27136, __c848, 0) as any as S.Schema<WlmStatsByWorkloadGroupIdRequest>,
-  output: __S(27040, __c845, 0) as any as S.Schema<WlmCommonWlmStatsResponse>,
+  input: __S(27360, __c855, 0) as any as S.Schema<WlmStatsByWorkloadGroupIdRequest>,
+  output: __S(27232, __c851, 0) as any as S.Schema<WlmCommonWlmStatsResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48678,8 +48840,8 @@ export const wlmUpdateQueryGroup: API.OperationMethod<
   WlmUpdateQueryGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27200, __c850, 0) as any as S.Schema<WlmUpdateQueryGroupRequest>,
-  output: __S(26528, __c829, 0) as any as S.Schema<WlmCommonQueryGroupResponse>,
+  input: __S(27392, __c856, 0) as any as S.Schema<WlmUpdateQueryGroupRequest>,
+  output: __S(26816, __c838, 0) as any as S.Schema<WlmCommonQueryGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48696,8 +48858,8 @@ export const wlmUpdateWorkloadGroup: API.OperationMethod<
   WlmUpdateWorkloadGroupError,
   OpenSearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27232, __c851, 0) as any as S.Schema<WlmUpdateWorkloadGroupRequest>,
-  output: __S(26624, __c832, 0) as any as S.Schema<WlmCommonWorkloadGroupResponse>,
+  input: __S(27424, __c857, 0) as any as S.Schema<WlmUpdateWorkloadGroupRequest>,
+  output: __S(26912, __c841, 0) as any as S.Schema<WlmCommonWorkloadGroupResponse>,
   errors: [],
   serviceErrors: OpenSearchServiceErrors,
   protocol: OpenSearchProtocol,
@@ -48932,7 +49094,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          version: S.optional(__S(28928, __c904, 0)),
+          version: S.optional(__S(29088, __c909, 0)),
           description: S.optional(S.String),
           use_case: S.optional(S.String),
           workflows: S.optional(S.Unknown),
@@ -49016,7 +49178,7 @@ function __c12(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: S.optional(__S(23808, __c744, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(23904, __c747, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -49037,7 +49199,7 @@ function __c13(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }).pipe(
           T.Http({ method: "POST", uri: "/_plugins/_flow_framework/workflow/_search", code: 200 }),
         ),
@@ -49051,11 +49213,11 @@ function __c13(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -49065,7 +49227,7 @@ function __c13(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -49085,7 +49247,7 @@ function __c13(j: number): any {
         S.Struct({
           took: S.optional(S.Number),
           timed_out: S.optional(S.Boolean),
-          _shards: S.optional(__S(9313, __c291, 1)),
+          _shards: S.optional(__S(19041, __c595, 1)),
           hits: S.optional(__S(419, __c13, 3)),
         }),
       ).annotate({ identifier: "FlowFrameworkCommonWorkflowSearchResponse" });
@@ -49112,7 +49274,7 @@ function __c15(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -49130,11 +49292,11 @@ function __c15(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -49144,7 +49306,7 @@ function __c15(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -49164,7 +49326,7 @@ function __c15(j: number): any {
         S.Struct({
           took: S.optional(S.Number),
           timed_out: S.optional(S.Boolean),
-          _shards: S.optional(__S(9313, __c291, 1)),
+          _shards: S.optional(__S(19041, __c595, 1)),
           hits: S.optional(__S(483, __c15, 3)),
         }),
       ).annotate({ identifier: "FlowFrameworkCommonWorkflowSearchStateResponse" });
@@ -49190,7 +49352,7 @@ function __c16(j: number): any {
           description: S.optional(S.String),
           workflows: S.optional(S.Unknown),
           ui_metadata: S.optional(S.Unknown),
-          version: S.optional(__S(28928, __c904, 0)),
+          version: S.optional(__S(29088, __c909, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -49589,7 +49751,7 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           lang: S.Unknown,
-          options: S.optional(__S(23808, __c744, 0)),
+          options: S.optional(__S(23904, __c747, 0)),
           source: S.String,
         }),
       ).annotate({ identifier: "CommonStoredScript" });
@@ -49979,7 +50141,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
         }),
       ).annotate({ identifier: "CommonShardsOperationResponseBase" });
   }
@@ -50069,7 +50231,7 @@ function __c48(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(26689, __c834, 1)),
-          settings: S.optional(__S(9344, __c292, 0)),
+          settings: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_clone/{target}", code: 200 })),
       ).annotate({ identifier: "IndicesCloneRequest" });
   }
@@ -50112,25 +50274,37 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          failures: __S(28481, __c890, 1),
+          shard: S.optional(S.Number),
+          index: S.optional(S.String),
+          node: S.optional(S.String),
+          status: S.optional(S.String),
+          reason: __S(99, __c3, 3),
         }),
-      ).annotate({ identifier: "IndicesCloseCloseShardResult" });
+      ).annotate({ identifier: "CommonCloseShardFailure" });
     case 1:
-      return S.Record(S.String, __S(1632, __c51, 0));
+      return S.Array(__S(1632, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          closed: S.Boolean,
-          shards: S.optional(__S(1633, __c51, 1)),
+          failures: __S(1633, __c51, 1),
         }),
-      ).annotate({ identifier: "IndicesCloseCloseIndexResult" });
+      ).annotate({ identifier: "IndicesCloseCloseShardResult" });
     case 3:
       return S.Record(S.String, __S(1634, __c51, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          closed: S.Boolean,
+          shards: S.optional(__S(1635, __c51, 3)),
+        }),
+      ).annotate({ identifier: "IndicesCloseCloseIndexResult" });
+    case 5:
+      return S.Record(S.String, __S(1636, __c51, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           acknowledged: S.Boolean,
-          indices: __S(1635, __c51, 3),
+          indices: __S(1637, __c51, 5),
           shards_acknowledged: S.Boolean,
         }),
       ).annotate({ identifier: "IndicesCloseResponse" });
@@ -50174,8 +50348,8 @@ function __c53(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(26689, __c834, 1)),
-          mappings: S.optional(__S(22372, __c699, 4)),
-          settings: S.optional(__S(22495, __c702, 31)),
+          mappings: S.optional(__S(22468, __c702, 4)),
+          settings: S.optional(__S(22591, __c705, 31)),
         }).pipe(T.Http({ method: "PUT", uri: "/{index}", code: 200 })),
       ).annotate({ identifier: "IndicesCreateRequest" });
     case 1:
@@ -50234,7 +50408,7 @@ function __c56(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
           backing_indices: S.Number,
           data_stream_count: S.Number,
           data_streams: __S(1793, __c56, 1),
@@ -50286,7 +50460,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acknowledged: S.Boolean,
-          _shards: S.optional(__S(9313, __c291, 1)),
+          _shards: S.optional(__S(19041, __c595, 1)),
         }),
       ).annotate({ identifier: "IndicesDeleteResponse" });
   }
@@ -50616,7 +50790,7 @@ function __c76(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
           task: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesForcemergeResponse" });
@@ -50701,7 +50875,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aliases: __S(22273, __c696, 1),
+          aliases: __S(22305, __c697, 1),
         }),
       ).annotate({ identifier: "IndicesGetAliasIndexAliases" });
     case 1:
@@ -50801,7 +50975,7 @@ function __c86(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
           allow_custom_routing: S.optional(S.Boolean),
           generation: S.Number,
           hidden: S.optional(S.Boolean),
@@ -50878,7 +51052,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           full_name: S.String,
-          mapping: __S(22304, __c697, 0),
+          mapping: __S(22336, __c698, 0),
         }),
       ).annotate({ identifier: "CommonMappingFieldMapping" });
     case 1:
@@ -50971,7 +51145,7 @@ function __c94(j: number): any {
           template: S.optional(__S(3040, __c95, 0)),
           version: S.optional(S.Number),
           priority: S.optional(S.Number),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
           allow_auto_create: S.optional(S.Boolean),
           data_stream: S.optional(__S(3041, __c95, 1)),
         }),
@@ -50999,8 +51173,8 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aliases: S.optional(__S(26689, __c834, 1)),
-          mappings: S.optional(__S(22372, __c699, 4)),
-          settings: S.optional(__S(22495, __c702, 31)),
+          mappings: S.optional(__S(22468, __c702, 4)),
+          settings: S.optional(__S(22591, __c705, 31)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexTemplateSummary" });
     case 1:
@@ -51058,8 +51232,8 @@ function __c98(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          item: S.optional(__S(22372, __c699, 4)),
-          mappings: __S(22372, __c699, 4),
+          item: S.optional(__S(22468, __c702, 4)),
+          mappings: __S(22468, __c702, 4),
         }),
       ).annotate({ identifier: "IndicesGetMappingIndexMappingRecord" });
     case 1:
@@ -51208,9 +51382,9 @@ function __c105(j: number): any {
         S.Struct({
           aliases: __S(26689, __c834, 1),
           index_patterns: __S(32, __c1, 0),
-          mappings: __S(22372, __c699, 4),
+          mappings: __S(22468, __c702, 4),
           order: S.Number,
-          settings: __S(9344, __c292, 0),
+          settings: __S(9312, __c291, 0),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IndicesCommonTemplateMapping" });
@@ -51539,7 +51713,7 @@ function __c117(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           alias: S.optional(S.String),
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
           index: S.optional(S.String),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
@@ -51565,7 +51739,7 @@ function __c118(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           alias: S.optional(S.String),
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
@@ -51629,7 +51803,7 @@ function __c120(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           alias: S.optional(S.String),
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
@@ -51654,7 +51828,7 @@ function __c121(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           alias: S.optional(S.String),
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
           index: S.optional(S.String),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
@@ -51686,7 +51860,7 @@ function __c122(j: number): any {
           data_stream: S.optional(__S(3041, __c95, 1)),
           priority: S.optional(S.Number),
           version: S.optional(S.Number),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_index_template/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesPutIndexTemplateRequest" });
   }
@@ -51710,15 +51884,16 @@ function __c123(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           date_detection: S.optional(S.Boolean),
+          derived: S.optional(__S(22433, __c701, 1)),
           dynamic: S.optional(S.Unknown),
           dynamic_date_formats: S.optional(__S(32, __c1, 0)),
           dynamic_templates: S.optional(S.Unknown),
-          _field_names: S.optional(__S(22336, __c698, 0)),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _field_names: S.optional(__S(22368, __c699, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
           numeric_detection: S.optional(S.Boolean),
-          properties: S.optional(__S(22304, __c697, 0)),
-          _routing: S.optional(__S(22337, __c698, 1)),
-          _source: S.optional(__S(22338, __c698, 2)),
+          properties: S.optional(__S(22336, __c698, 0)),
+          _routing: S.optional(__S(22369, __c699, 1)),
+          _source: S.optional(__S(22370, __c699, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_mapping", code: 200 })),
       ).annotate({ identifier: "IndicesPutMappingRequest" });
   }
@@ -51741,14 +51916,14 @@ function __c124(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          index: S.optional(__S(22495, __c702, 31)),
+          index: S.optional(__S(22591, __c705, 31)),
           mode: S.optional(S.String),
           routing_path: S.optional(S.Unknown),
-          soft_deletes: S.optional(__S(22434, __c701, 2)),
+          soft_deletes: S.optional(__S(22530, __c704, 2)),
           soft_deletes_retention_lease_period: S.optional(
             S.String.pipe(T.Body("soft_deletes.retention_lease.period")),
           ),
-          sort: S.optional(__S(22435, __c701, 3)),
+          sort: S.optional(__S(22531, __c704, 3)),
           number_of_shards: S.optional(S.Unknown),
           number_of_replicas: S.optional(S.Unknown),
           number_of_routing_shards: S.optional(S.Unknown),
@@ -51758,11 +51933,11 @@ function __c124(j: number): any {
           load_fixed_bitset_filters_eagerly: S.optional(S.Unknown),
           hidden: S.optional(S.Unknown),
           auto_expand_replicas: S.optional(S.String),
-          merge: S.optional(__S(22438, __c701, 6)),
+          merge: S.optional(__S(22534, __c704, 6)),
           merge_scheduler_max_thread_count: S.optional(
             S.Unknown.pipe(T.Body("merge.scheduler.max_thread_count")),
           ),
-          search: S.optional(__S(22446, __c701, 14)),
+          search: S.optional(__S(22542, __c704, 14)),
           search_idle_after: S.optional(S.String.pipe(T.Body("search.idle.after"))),
           refresh_interval: S.optional(S.String),
           max_result_window: S.optional(S.Unknown),
@@ -51772,7 +51947,7 @@ function __c124(j: number): any {
           max_script_fields: S.optional(S.Unknown),
           max_ngram_diff: S.optional(S.Unknown),
           max_shingle_diff: S.optional(S.Unknown),
-          blocks: S.optional(__S(22447, __c701, 15)),
+          blocks: S.optional(__S(22543, __c704, 15)),
           blocks_read_only: S.optional(S.Unknown.pipe(T.Body("blocks.read_only"))),
           blocks_read_only_allow_delete: S.optional(
             S.Unknown.pipe(T.Body("blocks.read_only_allow_delete")),
@@ -51781,52 +51956,52 @@ function __c124(j: number): any {
           blocks_write: S.optional(S.Unknown.pipe(T.Body("blocks.write"))),
           blocks_metadata: S.optional(S.Unknown.pipe(T.Body("blocks.metadata"))),
           max_refresh_listeners: S.optional(S.Unknown),
-          analyze: S.optional(__S(22448, __c701, 16)),
+          analyze: S.optional(__S(22544, __c704, 16)),
           analyze_max_token_count: S.optional(S.Unknown.pipe(T.Body("analyze.max_token_count"))),
-          highlight: S.optional(__S(22449, __c701, 17)),
+          highlight: S.optional(__S(22545, __c704, 17)),
           highlight_max_analyzed_offset: S.optional(
             S.Unknown.pipe(T.Body("highlight.max_analyzed_offset")),
           ),
           max_terms_count: S.optional(S.Unknown),
           max_regex_length: S.optional(S.Unknown),
-          routing: S.optional(__S(22451, __c701, 19)),
+          routing: S.optional(__S(22547, __c704, 19)),
           gc_deletes: S.optional(S.String),
           default_pipeline: S.optional(S.String),
           final_pipeline: S.optional(S.String),
-          lifecycle: S.optional(__S(22453, __c701, 21)),
+          lifecycle: S.optional(__S(22549, __c704, 21)),
           lifecycle_name: S.optional(S.String.pipe(T.Body("lifecycle.name"))),
           provided_name: S.optional(S.String),
           creation_date: S.optional(S.Unknown),
           creation_date_string: S.optional(S.Unknown),
           uuid: S.optional(S.String),
-          version: S.optional(__S(22454, __c701, 22)),
+          version: S.optional(__S(22550, __c704, 22)),
           verified_before_close: S.optional(S.Unknown),
           format: S.optional(S.Unknown),
           max_slices_per_scroll: S.optional(S.Unknown),
-          translog: S.optional(__S(22457, __c701, 25)),
+          translog: S.optional(__S(22553, __c704, 25)),
           translog_durability: S.optional(S.String.pipe(T.Body("translog.durability"))),
           translog_flush_threshold_size: S.optional(
             S.String.pipe(T.Body("translog.flush_threshold_size")),
           ),
-          query_string: S.optional(__S(22458, __c701, 26)),
+          query_string: S.optional(__S(22554, __c704, 26)),
           query_string_lenient: S.optional(S.Unknown.pipe(T.Body("query_string.lenient"))),
           priority: S.optional(S.Unknown),
           top_metrics_max_size: S.optional(S.Unknown),
-          analysis: S.optional(__S(22465, __c702, 1)),
-          settings: S.optional(__S(22495, __c702, 31)),
-          queries: S.optional(__S(22466, __c702, 2)),
-          similarity: S.optional(__S(22474, __c702, 10)),
-          mapping: S.optional(__S(22477, __c702, 13)),
-          indexing: S.optional(__S(22480, __c702, 16)),
-          indexing_pressure: S.optional(__S(22482, __c702, 18)),
-          store: S.optional(__S(22485, __c702, 21)),
+          analysis: S.optional(__S(22561, __c705, 1)),
+          settings: S.optional(__S(22591, __c705, 31)),
+          queries: S.optional(__S(22562, __c705, 2)),
+          similarity: S.optional(__S(22570, __c705, 10)),
+          mapping: S.optional(__S(22573, __c705, 13)),
+          indexing: S.optional(__S(22576, __c705, 16)),
+          indexing_pressure: S.optional(__S(22578, __c705, 18)),
+          store: S.optional(__S(22581, __c705, 21)),
           knn: S.optional(S.Unknown),
           knn_algo_param_ef_search: S.optional(S.Unknown.pipe(T.Body("knn.algo_param.ef_search"))),
           composite_index_star_tree: S.optional(
-            __S(22489, __c702, 25).pipe(T.Body("composite_index.star_tree")),
+            __S(22585, __c705, 25).pipe(T.Body("composite_index.star_tree")),
           ),
-          ingestion_source: S.optional(__S(22494, __c702, 30)),
-          replication: S.optional(__S(22459, __c701, 27)),
+          ingestion_source: S.optional(__S(22590, __c705, 30)),
+          replication: S.optional(__S(22555, __c704, 27)),
           replication_type: S.optional(S.String.pipe(T.Body("replication.type"))),
         }).pipe(T.Http({ method: "PUT", uri: "/_settings", code: 200 })),
       ).annotate({ identifier: "IndicesPutSettingsRequest" });
@@ -51853,11 +52028,11 @@ function __c125(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           mode: S.optional(S.String),
           routing_path: S.optional(S.Unknown),
-          soft_deletes: S.optional(__S(22434, __c701, 2)),
+          soft_deletes: S.optional(__S(22530, __c704, 2)),
           soft_deletes_retention_lease_period: S.optional(
             S.String.pipe(T.Body("soft_deletes.retention_lease.period")),
           ),
-          sort: S.optional(__S(22435, __c701, 3)),
+          sort: S.optional(__S(22531, __c704, 3)),
           number_of_shards: S.optional(S.Unknown),
           number_of_replicas: S.optional(S.Unknown),
           number_of_routing_shards: S.optional(S.Unknown),
@@ -51867,11 +52042,11 @@ function __c125(j: number): any {
           load_fixed_bitset_filters_eagerly: S.optional(S.Unknown),
           hidden: S.optional(S.Unknown),
           auto_expand_replicas: S.optional(S.String),
-          merge: S.optional(__S(22438, __c701, 6)),
+          merge: S.optional(__S(22534, __c704, 6)),
           merge_scheduler_max_thread_count: S.optional(
             S.Unknown.pipe(T.Body("merge.scheduler.max_thread_count")),
           ),
-          search: S.optional(__S(22446, __c701, 14)),
+          search: S.optional(__S(22542, __c704, 14)),
           search_idle_after: S.optional(S.String.pipe(T.Body("search.idle.after"))),
           refresh_interval: S.optional(S.String),
           max_result_window: S.optional(S.Unknown),
@@ -51881,7 +52056,7 @@ function __c125(j: number): any {
           max_script_fields: S.optional(S.Unknown),
           max_ngram_diff: S.optional(S.Unknown),
           max_shingle_diff: S.optional(S.Unknown),
-          blocks: S.optional(__S(22447, __c701, 15)),
+          blocks: S.optional(__S(22543, __c704, 15)),
           blocks_read_only: S.optional(S.Unknown.pipe(T.Body("blocks.read_only"))),
           blocks_read_only_allow_delete: S.optional(
             S.Unknown.pipe(T.Body("blocks.read_only_allow_delete")),
@@ -51890,52 +52065,52 @@ function __c125(j: number): any {
           blocks_write: S.optional(S.Unknown.pipe(T.Body("blocks.write"))),
           blocks_metadata: S.optional(S.Unknown.pipe(T.Body("blocks.metadata"))),
           max_refresh_listeners: S.optional(S.Unknown),
-          analyze: S.optional(__S(22448, __c701, 16)),
+          analyze: S.optional(__S(22544, __c704, 16)),
           analyze_max_token_count: S.optional(S.Unknown.pipe(T.Body("analyze.max_token_count"))),
-          highlight: S.optional(__S(22449, __c701, 17)),
+          highlight: S.optional(__S(22545, __c704, 17)),
           highlight_max_analyzed_offset: S.optional(
             S.Unknown.pipe(T.Body("highlight.max_analyzed_offset")),
           ),
           max_terms_count: S.optional(S.Unknown),
           max_regex_length: S.optional(S.Unknown),
-          routing: S.optional(__S(22451, __c701, 19)),
+          routing: S.optional(__S(22547, __c704, 19)),
           gc_deletes: S.optional(S.String),
           default_pipeline: S.optional(S.String),
           final_pipeline: S.optional(S.String),
-          lifecycle: S.optional(__S(22453, __c701, 21)),
+          lifecycle: S.optional(__S(22549, __c704, 21)),
           lifecycle_name: S.optional(S.String.pipe(T.Body("lifecycle.name"))),
           provided_name: S.optional(S.String),
           creation_date: S.optional(S.Unknown),
           creation_date_string: S.optional(S.Unknown),
           uuid: S.optional(S.String),
-          version: S.optional(__S(22454, __c701, 22)),
+          version: S.optional(__S(22550, __c704, 22)),
           verified_before_close: S.optional(S.Unknown),
           format: S.optional(S.Unknown),
           max_slices_per_scroll: S.optional(S.Unknown),
-          translog: S.optional(__S(22457, __c701, 25)),
+          translog: S.optional(__S(22553, __c704, 25)),
           translog_durability: S.optional(S.String.pipe(T.Body("translog.durability"))),
           translog_flush_threshold_size: S.optional(
             S.String.pipe(T.Body("translog.flush_threshold_size")),
           ),
-          query_string: S.optional(__S(22458, __c701, 26)),
+          query_string: S.optional(__S(22554, __c704, 26)),
           query_string_lenient: S.optional(S.Unknown.pipe(T.Body("query_string.lenient"))),
           priority: S.optional(S.Unknown),
           top_metrics_max_size: S.optional(S.Unknown),
-          analysis: S.optional(__S(22465, __c702, 1)),
-          settings: S.optional(__S(22495, __c702, 31)),
-          queries: S.optional(__S(22466, __c702, 2)),
-          similarity: S.optional(__S(22474, __c702, 10)),
-          mapping: S.optional(__S(22477, __c702, 13)),
-          indexing: S.optional(__S(22480, __c702, 16)),
-          indexing_pressure: S.optional(__S(22482, __c702, 18)),
-          store: S.optional(__S(22485, __c702, 21)),
+          analysis: S.optional(__S(22561, __c705, 1)),
+          settings: S.optional(__S(22591, __c705, 31)),
+          queries: S.optional(__S(22562, __c705, 2)),
+          similarity: S.optional(__S(22570, __c705, 10)),
+          mapping: S.optional(__S(22573, __c705, 13)),
+          indexing: S.optional(__S(22576, __c705, 16)),
+          indexing_pressure: S.optional(__S(22578, __c705, 18)),
+          store: S.optional(__S(22581, __c705, 21)),
           knn: S.optional(S.Unknown),
           knn_algo_param_ef_search: S.optional(S.Unknown.pipe(T.Body("knn.algo_param.ef_search"))),
           composite_index_star_tree: S.optional(
-            __S(22489, __c702, 25).pipe(T.Body("composite_index.star_tree")),
+            __S(22585, __c705, 25).pipe(T.Body("composite_index.star_tree")),
           ),
-          ingestion_source: S.optional(__S(22494, __c702, 30)),
-          replication: S.optional(__S(22459, __c701, 27)),
+          ingestion_source: S.optional(__S(22590, __c705, 30)),
+          replication: S.optional(__S(22555, __c704, 27)),
           replication_type: S.optional(S.String.pipe(T.Body("replication.type"))),
         }).pipe(T.Http({ method: "PUT", uri: "/{index}/_settings", code: 200 })),
       ).annotate({ identifier: "IndicesPutSettingsByIndexRequest" });
@@ -51958,8 +52133,8 @@ function __c126(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(26689, __c834, 1)),
           index_patterns: S.optional(S.Unknown),
-          mappings: S.optional(__S(22372, __c699, 4)),
-          settings: S.optional(__S(9344, __c292, 0)),
+          mappings: S.optional(__S(22468, __c702, 4)),
+          settings: S.optional(__S(9312, __c291, 0)),
           version: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/_template/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesPutTemplateRequest" });
@@ -52271,8 +52446,8 @@ function __c135(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(26689, __c834, 1)),
           conditions: S.optional(__S(4352, __c136, 0)),
-          mappings: S.optional(__S(22372, __c699, 4)),
-          settings: S.optional(__S(9344, __c292, 0)),
+          mappings: S.optional(__S(22468, __c702, 4)),
+          settings: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{alias}/_rollover", code: 200 })),
       ).annotate({ identifier: "IndicesRolloverRequest" });
   }
@@ -52338,8 +52513,8 @@ function __c138(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(26689, __c834, 1)),
           conditions: S.optional(__S(4352, __c136, 0)),
-          mappings: S.optional(__S(22372, __c699, 4)),
-          settings: S.optional(__S(9344, __c292, 0)),
+          mappings: S.optional(__S(22468, __c702, 4)),
+          settings: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{alias}/_rollover/{new_index}", code: 200 })),
       ).annotate({ identifier: "IndicesRolloverByNewIndexRequest" });
   }
@@ -52394,7 +52569,7 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           indices: __S(4514, __c141, 2),
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
         }),
       ).annotate({ identifier: "IndicesSegmentsResponse" });
   }
@@ -52514,7 +52689,7 @@ function __c146(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(26689, __c834, 1)),
-          settings: S.optional(__S(9344, __c292, 0)),
+          settings: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_shrink/{target}", code: 200 })),
       ).annotate({ identifier: "IndicesShrinkRequest" });
   }
@@ -52560,7 +52735,7 @@ function __c148(j: number): any {
           data_stream: S.optional(__S(3041, __c95, 1)),
           priority: S.optional(S.Number),
           version: S.optional(S.Number),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/_index_template/_simulate_index/{name}", code: 200 }),
         ),
@@ -52589,8 +52764,8 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aliases: __S(26689, __c834, 1),
-          mappings: S.optional(__S(22372, __c699, 4)),
-          settings: __S(22495, __c702, 31),
+          mappings: S.optional(__S(22468, __c702, 4)),
+          settings: __S(22591, __c705, 31),
         }),
       ).annotate({ identifier: "IndicesSimulateTemplateTemplate" });
   }
@@ -52614,7 +52789,7 @@ function __c150(j: number): any {
           template: S.optional(__S(3040, __c95, 0)),
           version: S.optional(S.Number),
           priority: S.optional(S.Number),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
           allow_auto_create: S.optional(S.Boolean),
           data_stream: S.optional(__S(3041, __c95, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/_index_template/_simulate", code: 200 })),
@@ -52652,7 +52827,7 @@ function __c152(j: number): any {
           template: S.optional(__S(3040, __c95, 0)),
           version: S.optional(S.Number),
           priority: S.optional(S.Number),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
           allow_auto_create: S.optional(S.Boolean),
           data_stream: S.optional(__S(3041, __c95, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/_index_template/_simulate/{name}", code: 200 })),
@@ -52679,7 +52854,7 @@ function __c153(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(26689, __c834, 1)),
-          settings: S.optional(__S(9344, __c292, 0)),
+          settings: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_split/{target}", code: 200 })),
       ).annotate({ identifier: "IndicesSplitRequest" });
   }
@@ -52734,7 +52909,7 @@ function __c155(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
           _all: __S(4960, __c155, 0),
           indices: S.optional(__S(4964, __c155, 4)),
         }),
@@ -52934,7 +53109,7 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total_uploads: __S(5005, __c156, 13),
-          total_upload_size: __S(27724, __c866, 12),
+          total_upload_size: __S(27916, __c872, 12),
         }),
       ).annotate({ identifier: "CommonRemoteStoreTranslogUploadStats" });
     case 15:
@@ -52978,8 +53153,8 @@ function __c156(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          docs: S.optional(__S(27715, __c866, 3)),
-          store: S.optional(__S(27729, __c866, 17)),
+          docs: S.optional(__S(27907, __c872, 3)),
+          store: S.optional(__S(27921, __c872, 17)),
           indexing: S.optional(__S(4994, __c156, 2)),
           get: S.optional(__S(4995, __c156, 3)),
           search: S.optional(__S(4999, __c156, 7)),
@@ -52987,10 +53162,10 @@ function __c156(j: number): any {
           refresh: S.optional(__S(5002, __c156, 10)),
           flush: S.optional(__S(5003, __c156, 11)),
           warmer: S.optional(__S(5004, __c156, 12)),
-          query_cache: S.optional(__S(27719, __c866, 7)),
-          fielddata: S.optional(__S(27718, __c866, 6)),
-          completion: S.optional(__S(27714, __c866, 2)),
-          segments: S.optional(__S(27728, __c866, 16)),
+          query_cache: S.optional(__S(27911, __c872, 7)),
+          fielddata: S.optional(__S(27910, __c872, 6)),
+          completion: S.optional(__S(27906, __c872, 2)),
+          segments: S.optional(__S(27920, __c872, 16)),
           translog: S.optional(__S(5008, __c156, 16)),
           request_cache: S.optional(__S(5009, __c156, 17)),
           recovery: S.optional(__S(5010, __c156, 18)),
@@ -53011,7 +53186,7 @@ function __c156(j: number): any {
           generation: S.Number,
           id: S.String,
           num_docs: S.Number,
-          user_data: __S(23808, __c744, 0),
+          user_data: __S(23904, __c747, 0),
         }),
       ).annotate({ identifier: "IndicesStatsShardCommit" });
     case 22:
@@ -53052,8 +53227,8 @@ function __c156(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          docs: S.optional(__S(27715, __c866, 3)),
-          store: S.optional(__S(27729, __c866, 17)),
+          docs: S.optional(__S(27907, __c872, 3)),
+          store: S.optional(__S(27921, __c872, 17)),
           indexing: S.optional(__S(4994, __c156, 2)),
           get: S.optional(__S(4995, __c156, 3)),
           search: S.optional(__S(4999, __c156, 7)),
@@ -53061,10 +53236,10 @@ function __c156(j: number): any {
           refresh: S.optional(__S(5002, __c156, 10)),
           flush: S.optional(__S(5003, __c156, 11)),
           warmer: S.optional(__S(5004, __c156, 12)),
-          query_cache: S.optional(__S(27719, __c866, 7)),
-          fielddata: S.optional(__S(27718, __c866, 6)),
-          completion: S.optional(__S(27714, __c866, 2)),
-          segments: S.optional(__S(27728, __c866, 16)),
+          query_cache: S.optional(__S(27911, __c872, 7)),
+          fielddata: S.optional(__S(27910, __c872, 6)),
+          completion: S.optional(__S(27906, __c872, 2)),
+          segments: S.optional(__S(27920, __c872, 16)),
           translog: S.optional(__S(5008, __c156, 16)),
           request_cache: S.optional(__S(5009, __c156, 17)),
           recovery: S.optional(__S(5010, __c156, 18)),
@@ -53272,7 +53447,7 @@ function __c165(j: number): any {
         S.Struct({
           alias: S.optional(S.String),
           aliases: S.optional(S.Unknown),
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
           index: S.optional(S.String),
           indices: S.optional(S.Unknown),
           index_routing: S.optional(S.String),
@@ -53360,7 +53535,7 @@ function __c167(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
           upgraded_indices: S.optional(__S(5345, __c167, 1)),
         }),
       ).annotate({ identifier: "IndicesUpgradeResponse" });
@@ -53408,7 +53583,7 @@ function __c169(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }).pipe(T.Http({ method: "POST", uri: "/_validate/query", code: 200 })),
       ).annotate({ identifier: "IndicesValidateQueryRequest" });
   }
@@ -53430,7 +53605,7 @@ function __c170(j: number): any {
       return S.suspend(() =>
         S.Struct({
           explanations: S.optional(__S(5441, __c170, 1)),
-          _shards: S.optional(__S(9313, __c291, 1)),
+          _shards: S.optional(__S(19041, __c595, 1)),
           valid: S.Boolean,
           error: S.optional(S.String),
         }),
@@ -53460,7 +53635,7 @@ function __c171(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_validate/query", code: 200 })),
       ).annotate({ identifier: "IndicesValidateQueryByIndexRequest" });
   }
@@ -53578,7 +53753,7 @@ function __c176(j: number): any {
           on_failure: S.optional(__S(5632, __c176, 0)),
           tag: S.optional(S.String),
           field: S.String,
-          value: __S(23872, __c746, 0),
+          value: __S(23968, __c749, 0),
           allow_duplicates: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IngestCommonAppendProcessor" });
@@ -53758,7 +53933,7 @@ function __c176(j: number): any {
           tag: S.optional(S.String),
           field: S.String,
           ignore_missing: S.optional(S.Boolean),
-          pattern_definitions: S.optional(__S(23808, __c744, 0)),
+          pattern_definitions: S.optional(__S(23904, __c747, 0)),
           patterns: __S(32, __c1, 0),
           trace_match: S.optional(S.Boolean),
         }),
@@ -53945,7 +54120,7 @@ function __c176(j: number): any {
           on_failure: S.optional(__S(5632, __c176, 0)),
           tag: S.optional(S.String),
           model_id: S.String,
-          field_map: __S(23808, __c744, 0),
+          field_map: __S(23904, __c747, 0),
           batch_size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IngestCommonTextEmbeddingProcessor" });
@@ -53958,7 +54133,7 @@ function __c176(j: number): any {
           on_failure: S.optional(__S(5632, __c176, 0)),
           tag: S.optional(S.String),
           model_id: S.String,
-          field_map: __S(23808, __c744, 0),
+          field_map: __S(23904, __c747, 0),
         }),
       ).annotate({ identifier: "IngestCommonTextImageEmbeddingProcessor" });
     case 30:
@@ -53997,7 +54172,7 @@ function __c177(j: number): any {
           on_failure: S.optional(__S(5632, __c176, 0)),
           tag: S.optional(S.String),
           algorithm: __S(5664, __c177, 0),
-          field_map: __S(23808, __c744, 0),
+          field_map: __S(23904, __c747, 0),
           max_chunk_limit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IngestCommonTextChunkingProcessor" });
@@ -54061,7 +54236,7 @@ function __c179(j: number): any {
           on_failure: S.optional(__S(5667, __c177, 3)),
           processors: S.optional(__S(5667, __c177, 3)),
           version: S.optional(S.Number),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "IngestCommonPipeline" });
   }
@@ -54143,7 +54318,7 @@ function __c182(j: number): any {
         S.Struct({
           ingestion_state: S.optional(__S(5827, __c182, 3)),
           next_page_token: S.optional(S.String),
-          _shards: S.optional(__S(9313, __c291, 1)),
+          _shards: S.optional(__S(19041, __c595, 1)),
         }),
       ).annotate({ identifier: "IngestionCommonGetIngestionStateResponse" });
   }
@@ -54233,7 +54408,7 @@ function __c186(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          patterns: __S(23808, __c744, 0),
+          patterns: __S(23904, __c747, 0),
         }),
       ).annotate({ identifier: "IngestProcessorGrokResponse" });
   }
@@ -54252,7 +54427,7 @@ function __c187(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
           description: S.optional(S.String),
           on_failure: S.optional(__S(5667, __c177, 3)),
           processors: S.optional(__S(5667, __c177, 3)),
@@ -54304,7 +54479,7 @@ function __c189(j: number): any {
           _index: S.String,
           _ingest: __S(6050, __c189, 2),
           _routing: S.optional(S.String),
-          _source: __S(9344, __c292, 0),
+          _source: __S(9312, __c291, 0),
           _version: S.optional(S.Unknown),
           _version_type: S.optional(S.String),
         }),
@@ -54411,7 +54586,7 @@ function __c191(j: number): any {
           source: S.optional(S.String),
           node_id: S.optional(S.String),
           indices: S.optional(__S(32, __c1, 0)),
-          phase_latency_map: S.optional(__S(23840, __c745, 0)),
+          phase_latency_map: S.optional(__S(23936, __c748, 0)),
           measurements: S.optional(__S(6117, __c191, 5)),
           description: S.optional(S.String),
           is_cancelled: S.optional(S.Boolean),
@@ -54748,8 +54923,8 @@ function __c206(j: number): any {
           host: S.optional(S.NullOr(S.String)),
           port: S.optional(S.Number),
           path: S.optional(S.NullOr(S.String)),
-          query_params: S.optional(__S(23808, __c744, 0)),
-          header_params: S.optional(__S(23808, __c744, 0)),
+          query_params: S.optional(__S(23904, __c747, 0)),
+          header_params: S.optional(__S(23904, __c747, 0)),
           username: S.optional(S.NullOr(S.String)),
           password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
@@ -54783,7 +54958,7 @@ function __c206(j: number): any {
         S.Struct({
           alias: S.optional(S.String),
           aliases: S.optional(S.Unknown),
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
           index_routing: S.optional(S.String),
           is_hidden: S.optional(S.Boolean),
           is_write_index: S.optional(S.Boolean),
@@ -54852,22 +55027,22 @@ function __c206(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          require: S.optional(__S(9344, __c292, 0)),
-          include: S.optional(__S(9344, __c292, 0)),
-          exclude: S.optional(__S(9344, __c292, 0)),
+          require: S.optional(__S(9312, __c291, 0)),
+          include: S.optional(__S(9312, __c291, 0)),
+          exclude: S.optional(__S(9312, __c291, 0)),
           wait_for: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IsmCommonActionAllocation" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          ism_rollup: __S(9344, __c292, 0),
+          ism_rollup: __S(9312, __c291, 0),
         }),
       ).annotate({ identifier: "IsmCommonActionRollup" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          ism_transform: __S(9344, __c292, 0),
+          ism_transform: __S(9312, __c291, 0),
         }),
       ).annotate({ identifier: "IsmCommonActionTransform" });
     case 17:
@@ -54936,7 +55111,7 @@ function __c206(j: number): any {
           stop_replication: S.optional(S.Unknown),
           search_only: S.optional(S.Unknown),
           publish_field_domains: S.optional(__S(6614, __c206, 22)),
-          custom: S.optional(__S(9344, __c292, 0)),
+          custom: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "IsmCommonAction" });
     case 24:
@@ -55139,7 +55314,7 @@ function __c215(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _shards: S.optional(__S(9313, __c291, 1)),
+          _shards: S.optional(__S(19041, __c595, 1)),
           successful_refresh_details: S.optional(__S(6882, __c215, 2)),
         }),
       ).annotate({ identifier: "IsmCommonRefreshSearchAnalyzersResponse" });
@@ -55263,7 +55438,7 @@ function __c221(j: number): any {
           dimension: S.optional(S.Number),
           engine: S.optional(S.String),
           training_node_assignment: S.optional(S.String),
-          model_definition: S.optional(__S(9344, __c292, 0)),
+          model_definition: S.optional(__S(9312, __c291, 0)),
           data_type: S.optional(S.String),
           mode: S.optional(S.String),
           compression_level: S.optional(S.String),
@@ -55335,11 +55510,11 @@ function __c222(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -55349,7 +55524,7 @@ function __c222(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -55369,17 +55544,17 @@ function __c222(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(7107, __c222, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "KnnSearchModelsResponse" });
@@ -55482,7 +55657,7 @@ function __c224(j: number): any {
           cache_capacity_reached: S.optional(S.Boolean),
           load_success_count: S.optional(S.Number),
           training_memory_usage: S.optional(S.Number),
-          indices_in_cache: S.optional(__S(9344, __c292, 0)),
+          indices_in_cache: S.optional(__S(9312, __c291, 0)),
           script_query_errors: S.optional(S.Number),
           hit_count: S.optional(S.Number),
           knn_query_requests: S.optional(S.Number),
@@ -55516,7 +55691,7 @@ function __c224(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.optional(S.String),
           circuit_breaker_triggered: S.optional(S.Boolean),
           model_index_status: S.optional(S.NullOr(S.Unknown)),
@@ -56027,7 +56202,7 @@ function __c232(j: number): any {
           name: S.String,
           space_type: S.optional(S.String),
           engine: S.optional(S.String),
-          parameters: S.optional(__S(9344, __c292, 0)),
+          parameters: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "CommonMappingKnnVectorMethod" });
   }
@@ -56380,7 +56555,7 @@ function __c248(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "POST", uri: "/_ltr/_featureset/{name}/_addfeatures", code: 200 }),
         ),
@@ -56453,7 +56628,7 @@ function __c251(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -56505,7 +56680,7 @@ function __c252(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.optional(S.String),
           all: S.optional(__S(8066, __c252, 2)),
           stores: S.optional(S.Unknown),
@@ -56623,7 +56798,7 @@ function __c258(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/_ltr/_feature/{id}", code: 200 })),
       ).annotate({ identifier: "LtrCreateFeatureRequest" });
   }
@@ -56641,7 +56816,7 @@ function __c259(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/_ltr/{store}/_feature/{id}", code: 200 })),
       ).annotate({ identifier: "LtrCreateFeatureByStoreRequest" });
   }
@@ -56658,7 +56833,7 @@ function __c260(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/_ltr/_featureset/{id}", code: 200 })),
       ).annotate({ identifier: "LtrCreateFeaturesetRequest" });
   }
@@ -56676,7 +56851,7 @@ function __c261(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/_ltr/{store}/_featureset/{id}", code: 200 })),
       ).annotate({ identifier: "LtrCreateFeaturesetByStoreRequest" });
   }
@@ -56693,7 +56868,7 @@ function __c262(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/_ltr/_model/{id}", code: 200 })),
       ).annotate({ identifier: "LtrCreateModelRequest" });
   }
@@ -56711,7 +56886,7 @@ function __c263(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/_ltr/{store}/_model/{id}", code: 200 })),
       ).annotate({ identifier: "LtrCreateModelByStoreRequest" });
   }
@@ -56728,7 +56903,7 @@ function __c264(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "POST", uri: "/_ltr/_featureset/{name}/_createmodel", code: 200 }),
         ),
@@ -56748,7 +56923,7 @@ function __c265(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -57111,7 +57286,7 @@ function __c276(j: number): any {
 function __c277(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(9344, __c292, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(9312, __c291, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "LtrGetFeatureResponse",
       });
   }
@@ -57303,11 +57478,11 @@ function __c286(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -57317,7 +57492,7 @@ function __c286(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -57337,17 +57512,17 @@ function __c286(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(9155, __c286, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LtrSearchFeaturesResponse" });
@@ -57378,11 +57553,11 @@ function __c287(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -57392,7 +57567,7 @@ function __c287(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -57412,17 +57587,17 @@ function __c287(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(9187, __c287, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LtrSearchFeaturesByStoreResponse" });
@@ -57452,11 +57627,11 @@ function __c288(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -57466,7 +57641,7 @@ function __c288(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -57486,17 +57661,17 @@ function __c288(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(9219, __c288, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LtrSearchFeaturesetsResponse" });
@@ -57513,7 +57688,7 @@ function __c289(j: number): any {
           _primary_term: S.Number,
           result: S.String,
           _seq_no: S.Number,
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(9346, __c292, 2),
           _version: S.Number,
           forced_refresh: S.optional(S.Boolean),
         }),
@@ -57534,7 +57709,7 @@ function __c290(j: number): any {
         S.Struct({
           _type: S.optional(S.String),
           _index: S.String,
-          fields: S.optional(__S(9344, __c292, 0)),
+          fields: S.optional(__S(9312, __c291, 0)),
           found: S.Boolean,
           _id: S.String,
           _primary_term: S.optional(S.Number),
@@ -57563,23 +57738,33 @@ function __c290(j: number): any {
 function __c291(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(100, __c3, 4));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          failed: S.Number,
-          successful: S.Number,
-          total: S.Number,
-          failures: S.optional(__S(9312, __c291, 0)),
-          skipped: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CommonShardStatistics" });
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c292(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          _index: S.optional(S.String),
+          _node: S.optional(S.NullOr(S.String)),
+          reason: __S(99, __c3, 3),
+          _shard: S.Number,
+          status: S.optional(S.String),
+          primary: S.Boolean,
+        }),
+      ).annotate({ identifier: "CommonShardFailure" });
+    case 1:
+      return S.Array(__S(9344, __c292, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          failed: S.Number,
+          successful: S.Number,
+          total: S.Number,
+          failures: S.optional(__S(9345, __c292, 1)),
+        }),
+      ).annotate({ identifier: "CommonShardInfo" });
   }
 }
 function __c293(j: number): any {
@@ -57629,11 +57814,11 @@ function __c294(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -57643,7 +57828,7 @@ function __c294(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -57663,17 +57848,17 @@ function __c294(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(9411, __c294, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LtrSearchFeaturesetsByStoreResponse" });
@@ -57703,11 +57888,11 @@ function __c295(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -57717,7 +57902,7 @@ function __c295(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -57737,17 +57922,17 @@ function __c295(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(9443, __c295, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LtrSearchModelsResponse" });
@@ -57778,11 +57963,11 @@ function __c296(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -57792,7 +57977,7 @@ function __c296(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -57812,17 +57997,17 @@ function __c296(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(9475, __c296, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LtrSearchModelsByStoreResponse" });
@@ -57887,7 +58072,7 @@ function __c298(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.optional(S.String),
           stores: S.optional(__S(9537, __c298, 1)),
           status: S.optional(S.String),
@@ -57957,7 +58142,7 @@ function __c302(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/_ltr/_feature/{id}", code: 200 })),
       ).annotate({ identifier: "LtrUpdateFeatureRequest" });
   }
@@ -57975,7 +58160,7 @@ function __c303(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/_ltr/{store}/_feature/{id}", code: 200 })),
       ).annotate({ identifier: "LtrUpdateFeatureByStoreRequest" });
   }
@@ -57992,7 +58177,7 @@ function __c304(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/_ltr/_featureset/{id}", code: 200 })),
       ).annotate({ identifier: "LtrUpdateFeaturesetRequest" });
   }
@@ -58050,7 +58235,7 @@ function __c306(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(9344, __c292, 0).pipe(T.HttpBody()),
+          body: __S(9312, __c291, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/_ltr/{store}/_featureset/{id}", code: 200 })),
       ).annotate({ identifier: "LtrUpdateFeaturesetByStoreRequest" });
   }
@@ -58142,12 +58327,12 @@ function __c310(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           messages: S.optional(__S(9984, __c312, 0)),
-          structured_data: S.optional(__S(9344, __c292, 0)),
+          structured_data: S.optional(__S(9312, __c291, 0)),
           binary_data: S.optional(S.String),
           payload_type: S.optional(S.String),
-          namespace: S.optional(__S(9344, __c292, 0)),
-          metadata: S.optional(__S(9344, __c292, 0)),
-          tags: S.optional(__S(9344, __c292, 0)),
+          namespace: S.optional(__S(9312, __c291, 0)),
+          metadata: S.optional(__S(9312, __c291, 0)),
+          tags: S.optional(__S(9312, __c291, 0)),
           infer: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -58191,7 +58376,7 @@ function __c311(j: number): any {
           prompt_template: S.optional(S.NullOr(S.String)),
           response: S.optional(S.NullOr(S.String)),
           origin: S.optional(S.NullOr(S.String)),
-          additional_info: S.optional(__S(9344, __c292, 0)),
+          additional_info: S.optional(__S(9312, __c291, 0)),
           parent_message_id: S.optional(S.NullOr(S.String)),
           trace_number: S.optional(S.Number),
           role: S.optional(S.String),
@@ -58483,8 +58668,8 @@ function __c323(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           session_id: S.optional(S.String),
           summary: S.optional(S.String),
-          metadata: S.optional(__S(9344, __c292, 0)),
-          namespace: S.optional(__S(9344, __c292, 0)),
+          metadata: S.optional(__S(9312, __c291, 0)),
+          namespace: S.optional(__S(9312, __c291, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -58517,7 +58702,7 @@ function __c324(j: number): any {
           prompt_template: S.optional(S.String),
           response: S.optional(S.String),
           origin: S.optional(S.String),
-          additional_info: S.optional(__S(9344, __c292, 0)),
+          additional_info: S.optional(__S(9312, __c291, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/_plugins/_ml/memory/{memory_id}/messages", code: 200 }),
         ),
@@ -58646,7 +58831,7 @@ function __c329(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -58906,8 +59091,8 @@ function __c342(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           data_type: S.optional(S.String),
-          shape: S.optional(__S(23904, __c747, 0)),
-          data: S.optional(__S(23904, __c747, 0)),
+          shape: S.optional(__S(24000, __c750, 0)),
+          data: S.optional(__S(24000, __c750, 0)),
           byte_buffer: S.optional(__S(10976, __c343, 0)),
           result: S.optional(S.String),
           dataAsMap: S.optional(__S(10944, __c342, 0)),
@@ -59010,7 +59195,7 @@ function __c346(j: number): any {
 function __c347(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(23904, __c747, 0));
+      return S.Array(__S(24000, __c750, 0));
     case 1:
       return S.suspend(() =>
         S.StructWithRest(
@@ -59034,7 +59219,7 @@ function __c347(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           operation: S.optional(S.String),
-          input_data: S.optional(__S(23904, __c747, 0)),
+          input_data: S.optional(__S(24000, __c750, 0)),
           index_name: S.optional(S.String),
           attribute_field_names: S.optional(__S(32, __c1, 0)),
           aggregations: S.optional(__S(11106, __c347, 2)),
@@ -59165,24 +59350,24 @@ function __c352(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          after: S.optional(__S(9344, __c292, 0)),
-          before: S.optional(__S(9344, __c292, 0)),
+          after: S.optional(__S(9312, __c291, 0)),
+          before: S.optional(__S(9312, __c291, 0)),
           created_time: S.optional(S.Number),
           infer: S.optional(S.Boolean),
           last_updated_time: S.optional(S.Number),
           memory: S.optional(S.String),
-          memory_embedding: S.optional(__S(23904, __c747, 0)),
+          memory_embedding: S.optional(__S(24000, __c750, 0)),
           memory_id: S.optional(S.String),
           memory_container_id: S.optional(S.String),
           messages: S.optional(__S(9984, __c312, 0)),
-          metadata: S.optional(__S(9344, __c292, 0)),
-          namespace: S.optional(__S(9344, __c292, 0)),
+          metadata: S.optional(__S(9312, __c291, 0)),
+          namespace: S.optional(__S(9312, __c291, 0)),
           namespace_size: S.optional(S.Number),
           owner_id: S.optional(S.String),
           payload_type: S.optional(S.String),
           strategy_id: S.optional(S.String),
           strategy_type: S.optional(S.String),
-          tags: S.optional(__S(9344, __c292, 0)),
+          tags: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "MlCommonGetAgenticMemoryResponse" });
   }
@@ -59223,7 +59408,7 @@ function __c354(j: number): any {
           updated_time: S.optional(S.String),
           name: S.optional(S.String),
           user: S.optional(S.String),
-          additional_info: S.optional(__S(9344, __c292, 0)),
+          additional_info: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "MlCommonMemory" });
   }
@@ -59998,7 +60183,7 @@ function __c387(j: number): any {
         S.Struct({
           _source: S.optional(__S(32, __c1, 0)),
           size: S.optional(S.Number),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }),
       ).annotate({ identifier: "MlCommonInputQuery" });
   }
@@ -60046,9 +60231,9 @@ function __c389(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          parameters: S.optional(__S(23808, __c744, 0)),
+          parameters: S.optional(__S(23904, __c747, 0)),
           action_type: S.optional(S.String),
-          dlq: S.optional(__S(23808, __c744, 0)),
+          dlq: S.optional(__S(23904, __c747, 0)),
           text_docs: S.optional(__S(32, __c1, 0)),
           query_text: S.optional(S.String),
           question: S.optional(S.String),
@@ -60062,8 +60247,8 @@ function __c389(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           data_type: S.optional(S.String),
-          shape: S.optional(__S(23904, __c747, 0)),
-          data: __S(23904, __c747, 0),
+          shape: S.optional(__S(24000, __c750, 0)),
+          data: __S(24000, __c750, 0),
           byte_buffer: S.optional(__S(10976, __c343, 0)),
         }),
       ).annotate({ identifier: "MlCommonPredictModelOutput" });
@@ -60096,9 +60281,9 @@ function __c390(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          parameters: S.optional(__S(23808, __c744, 0)),
+          parameters: S.optional(__S(23904, __c747, 0)),
           action_type: S.optional(S.String),
-          dlq: S.optional(__S(23808, __c744, 0)),
+          dlq: S.optional(__S(23904, __c747, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -60247,7 +60432,7 @@ function __c395(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(
@@ -60267,11 +60452,11 @@ function __c395(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60281,7 +60466,7 @@ function __c395(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60301,17 +60486,17 @@ function __c395(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12643, __c395, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchAgenticMemoryResponse" });
@@ -60327,7 +60512,7 @@ function __c396(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/agents/_search", code: 200 })),
@@ -60341,11 +60526,11 @@ function __c396(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60355,7 +60540,7 @@ function __c396(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60375,17 +60560,17 @@ function __c396(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12675, __c396, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchAgentsResponse" });
@@ -60401,7 +60586,7 @@ function __c397(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/connectors/_search", code: 200 })),
@@ -60415,11 +60600,11 @@ function __c397(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60429,7 +60614,7 @@ function __c397(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60449,17 +60634,17 @@ function __c397(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12707, __c397, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchConnectorsResponse" });
@@ -60475,7 +60660,7 @@ function __c398(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/memory/_search", code: 200 })),
@@ -60489,11 +60674,11 @@ function __c398(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60503,7 +60688,7 @@ function __c398(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60523,17 +60708,17 @@ function __c398(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12739, __c398, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchMemoryResponse" });
@@ -60572,7 +60757,7 @@ function __c400(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(
@@ -60588,11 +60773,11 @@ function __c400(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60602,7 +60787,7 @@ function __c400(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60622,17 +60807,17 @@ function __c400(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12803, __c400, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchMemoryContainerResponse" });
@@ -60649,7 +60834,7 @@ function __c401(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(
@@ -60665,11 +60850,11 @@ function __c401(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60679,7 +60864,7 @@ function __c401(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60699,17 +60884,17 @@ function __c401(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12835, __c401, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchMessageResponse" });
@@ -60725,7 +60910,7 @@ function __c402(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/model_groups/_search", code: 200 })),
@@ -60739,11 +60924,11 @@ function __c402(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60753,7 +60938,7 @@ function __c402(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60773,17 +60958,17 @@ function __c402(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12867, __c402, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchModelGroupResponse" });
@@ -60799,7 +60984,7 @@ function __c403(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/models/_search", code: 200 })),
@@ -60813,11 +60998,11 @@ function __c403(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60827,7 +61012,7 @@ function __c403(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60847,17 +61032,17 @@ function __c403(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12899, __c403, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchModelsResponse" });
@@ -60873,7 +61058,7 @@ function __c404(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_ml/tasks/_search", code: 200 })),
@@ -60887,11 +61072,11 @@ function __c404(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -60901,7 +61086,7 @@ function __c404(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -60921,17 +61106,17 @@ function __c404(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(12931, __c404, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MlSearchTasksResponse" });
@@ -61029,7 +61214,7 @@ function __c409(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stats: S.optional(__S(9344, __c292, 0)),
+          stats: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "MlCommonUndeployModelNode" });
     case 1:
@@ -61072,15 +61257,15 @@ function __c411(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          additional_info: S.optional(__S(9344, __c292, 0)),
-          agents: S.optional(__S(9344, __c292, 0)),
-          binary_data: S.optional(__S(9344, __c292, 0)),
+          additional_info: S.optional(__S(9312, __c291, 0)),
+          agents: S.optional(__S(9312, __c291, 0)),
+          binary_data: S.optional(__S(9312, __c291, 0)),
           memory: S.optional(S.String),
           messages: S.optional(__S(9984, __c312, 0)),
-          metadata: S.optional(__S(9344, __c292, 0)),
-          structured_data: S.optional(__S(9344, __c292, 0)),
+          metadata: S.optional(__S(9312, __c291, 0)),
+          structured_data: S.optional(__S(9312, __c291, 0)),
           summary: S.optional(S.String),
-          tags: S.optional(__S(9344, __c292, 0)),
+          tags: S.optional(__S(9312, __c291, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -61215,7 +61400,7 @@ function __c417(j: number): any {
           prompt_template: S.optional(S.String),
           response: S.optional(S.String),
           origin: S.optional(S.String),
-          additional_info: S.optional(__S(9344, __c292, 0)),
+          additional_info: S.optional(__S(9312, __c291, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/_plugins/_ml/memory/message/{message_id}", code: 200 }),
         ),
@@ -62153,9 +62338,9 @@ function __c444(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enable: S.optional(S.String),
-          include: S.optional(__S(22400, __c700, 0)),
-          initial_recovery: S.optional(__S(22401, __c700, 1)),
-          disk: S.optional(__S(22402, __c700, 2)),
+          include: S.optional(__S(22496, __c703, 0)),
+          initial_recovery: S.optional(__S(22497, __c703, 1)),
+          disk: S.optional(__S(22498, __c703, 2)),
           total_shards_per_node: S.optional(S.Unknown),
           total_primary_shards_per_node: S.optional(S.Unknown),
           total_remote_capable_shards_per_node: S.optional(S.Unknown),
@@ -62167,7 +62352,7 @@ function __c444(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allocation: S.optional(__S(14220, __c444, 12)),
-          rebalance: S.optional(__S(22403, __c700, 3)),
+          rebalance: S.optional(__S(22499, __c703, 3)),
         }),
       ).annotate({ identifier: "NodesInfoNodeInfoSettingsClusterRouting" });
     case 14:
@@ -62184,14 +62369,14 @@ function __c444(j: number): any {
           election: S.optional(__S(14222, __c444, 14)),
           initial_cluster_manager_nodes: S.optional(S.Unknown),
           initial_master_nodes: S.optional(S.Unknown),
-          deprecation_indexing: S.optional(__S(22404, __c700, 4)),
+          deprecation_indexing: S.optional(__S(22500, __c703, 4)),
         }),
       ).annotate({ identifier: "NodesInfoNodeInfoSettingsCluster" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          attr: S.optional(__S(9344, __c292, 0)),
+          attr: S.optional(__S(9312, __c291, 0)),
           max_local_storage_nodes: S.optional(S.String),
           roles: S.optional(S.Unknown),
         }),
@@ -62357,7 +62542,7 @@ function __c445(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          mmap: S.optional(__S(22405, __c700, 5)),
+          mmap: S.optional(__S(22501, __c703, 5)),
         }),
       ).annotate({ identifier: "NodesInfoNodeInfoSettingsIndexHybrid" });
     case 2:
@@ -62390,7 +62575,7 @@ function __c445(j: number): any {
           search: S.optional(__S(14237, __c444, 29)),
           ingest: S.optional(__S(14240, __c445, 0)),
           index: S.optional(__S(14243, __c445, 3)),
-          plugins: S.optional(__S(9344, __c292, 0)),
+          plugins: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "NodesInfoNodeInfoSettings" });
     case 5:
@@ -62411,7 +62596,7 @@ function __c445(j: number): any {
         S.Struct({
           bound_address: __S(32, __c1, 0),
           publish_address: S.String,
-          profiles: __S(23808, __c744, 0),
+          profiles: __S(23904, __c747, 0),
         }),
       ).annotate({ identifier: "NodesInfoNodeInfoTransport" });
     case 8:
@@ -62441,7 +62626,7 @@ function __c445(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(23808, __c744, 0)),
+          attributes: S.optional(__S(23904, __c747, 0)),
           build_flavor: S.optional(S.String),
           build_hash: S.String,
           build_type: S.String,
@@ -62452,7 +62637,7 @@ function __c445(j: number): any {
           name: S.String,
           network: S.optional(__S(14212, __c444, 4)),
           os: S.optional(__S(14215, __c444, 7)),
-          plugins: S.optional(__S(27745, __c867, 1)),
+          plugins: S.optional(__S(27937, __c873, 1)),
           process: S.optional(__S(14216, __c444, 8)),
           roles: __S(32, __c1, 0),
           settings: S.optional(__S(14244, __c445, 4)),
@@ -62462,7 +62647,7 @@ function __c445(j: number): any {
           transport: S.optional(__S(14247, __c445, 7)),
           transport_address: S.optional(S.String),
           version: S.String,
-          modules: S.optional(__S(27745, __c867, 1)),
+          modules: S.optional(__S(27937, __c873, 1)),
           ingest: S.optional(__S(14249, __c445, 9)),
           aggregations: S.optional(__S(14251, __c445, 11)),
           search_pipelines: S.optional(__S(14252, __c445, 12)),
@@ -62473,7 +62658,7 @@ function __c445(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.String,
           nodes: __S(14254, __c445, 14),
         }),
@@ -62538,7 +62723,7 @@ function __c449(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.String,
           nodes: __S(14368, __c449, 0),
         }),
@@ -62866,7 +63051,7 @@ function __c453(j: number): any {
       return S.suspend(() =>
         S.Struct({
           percent: S.optional(S.Number),
-          load_average: S.optional(__S(23840, __c745, 0)),
+          load_average: S.optional(__S(23936, __c748, 0)),
         }),
       ).annotate({ identifier: "NodesStatsOperatingSystemCpuStats" });
     case 5:
@@ -63123,8 +63308,8 @@ function __c454(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          docs: S.optional(__S(27715, __c866, 3)),
-          store: S.optional(__S(27729, __c866, 17)),
+          docs: S.optional(__S(27907, __c872, 3)),
+          store: S.optional(__S(27921, __c872, 17)),
           indexing: S.optional(__S(4994, __c156, 2)),
           get: S.optional(__S(4995, __c156, 3)),
           search: S.optional(__S(4999, __c156, 7)),
@@ -63132,10 +63317,10 @@ function __c454(j: number): any {
           refresh: S.optional(__S(5002, __c156, 10)),
           flush: S.optional(__S(5003, __c156, 11)),
           warmer: S.optional(__S(5004, __c156, 12)),
-          query_cache: S.optional(__S(27719, __c866, 7)),
-          fielddata: S.optional(__S(27718, __c866, 6)),
-          completion: S.optional(__S(27714, __c866, 2)),
-          segments: S.optional(__S(27728, __c866, 16)),
+          query_cache: S.optional(__S(27911, __c872, 7)),
+          fielddata: S.optional(__S(27910, __c872, 6)),
+          completion: S.optional(__S(27906, __c872, 2)),
+          segments: S.optional(__S(27920, __c872, 16)),
           translog: S.optional(__S(5008, __c156, 16)),
           request_cache: S.optional(__S(5009, __c156, 17)),
           recovery: S.optional(__S(5010, __c156, 18)),
@@ -63347,7 +63532,7 @@ function __c454(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total_throttled_tasks: S.Number,
-          throttled_tasks_per_task_type: __S(23840, __c745, 0),
+          throttled_tasks_per_task_type: __S(23936, __c748, 0),
         }),
       ).annotate({ identifier: "NodesStatsShardClusterManagerThrottlingStatsDetail" });
     case 29:
@@ -63490,12 +63675,12 @@ function __c455(j: number): any {
         S.Struct({
           repository_name: S.optional(S.String),
           repository_type: S.optional(S.String),
-          repository_location: S.optional(__S(23808, __c744, 0)),
-          request_counts: S.optional(__S(23840, __c745, 0)),
-          request_success_total: S.optional(__S(23840, __c745, 0)),
-          request_failures_total: S.optional(__S(23840, __c745, 0)),
-          request_time_in_millis: S.optional(__S(23840, __c745, 0)),
-          request_retry_count_total: S.optional(__S(23840, __c745, 0)),
+          repository_location: S.optional(__S(23904, __c747, 0)),
+          request_counts: S.optional(__S(23936, __c748, 0)),
+          request_success_total: S.optional(__S(23936, __c748, 0)),
+          request_failures_total: S.optional(__S(23936, __c748, 0)),
+          request_time_in_millis: S.optional(__S(23936, __c748, 0)),
+          request_retry_count_total: S.optional(__S(23936, __c748, 0)),
         }),
       ).annotate({ identifier: "NodesStatsRepositoryStatsSnapshot" });
     case 20:
@@ -63503,7 +63688,7 @@ function __c455(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          rejection_count: S.optional(__S(23840, __c745, 0)),
+          rejection_count: S.optional(__S(23936, __c748, 0)),
         }),
       ).annotate({ identifier: "NodesStatsTransportUsageStats" });
     case 22:
@@ -63571,7 +63756,7 @@ function __c455(j: number): any {
           timestamp: S.optional(S.Number),
           transport: S.optional(__S(14518, __c453, 22)),
           transport_address: S.optional(S.String),
-          attributes: S.optional(__S(23808, __c744, 0)),
+          attributes: S.optional(__S(23904, __c747, 0)),
           discovery: S.optional(__S(14523, __c453, 27)),
           indexing_pressure: S.optional(__S(14526, __c453, 30)),
           indices: S.optional(__S(14533, __c454, 5)),
@@ -63594,7 +63779,7 @@ function __c455(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.optional(S.String),
           nodes: __S(14589, __c455, 29),
         }),
@@ -63799,10 +63984,10 @@ function __c464(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          rest_actions: S.optional(__S(23840, __c745, 0)),
+          rest_actions: S.optional(__S(23936, __c748, 0)),
           since: S.Number,
           timestamp: S.Number,
-          aggregations: S.optional(__S(9344, __c292, 0)),
+          aggregations: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "NodesUsageNodeUsage" });
     case 1:
@@ -63810,7 +63995,7 @@ function __c464(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.String,
           nodes: __S(14849, __c464, 1),
         }),
@@ -63896,7 +64081,7 @@ function __c469(j: number): any {
         S.Struct({
           url: S.String,
           method: S.optional(S.String),
-          header_params: S.optional(__S(23808, __c744, 0)),
+          header_params: S.optional(__S(23904, __c747, 0)),
         }),
       ).annotate({ identifier: "NotificationsCommonWebhook" });
     case 2:
@@ -63992,11 +64177,9 @@ function __c471(j: number): any {
 function __c472(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          delete_response_list: S.optional(__S(15104, __c472, 0)),
+          delete_response_list: S.optional(__S(22400, __c700, 0)),
         }),
       ).annotate({ identifier: "NotificationsCommonDeleteConfigsResponse" });
   }
@@ -64214,7 +64397,7 @@ function __c479(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allowed_config_type_list: S.optional(__S(5696, __c178, 0)),
-          plugin_features: S.optional(__S(23808, __c744, 0)),
+          plugin_features: S.optional(__S(23904, __c747, 0)),
         }),
       ).annotate({ identifier: "NotificationsListFeaturesResponse" });
   }
@@ -64445,7 +64628,7 @@ function __c486(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deleteResponseList: S.optional(__S(23808, __c744, 0)),
+          deleteResponseList: S.optional(__S(23904, __c747, 0)),
         }),
       ).annotate({ identifier: "ObservabilityDeleteObjectResponse" });
   }
@@ -64738,11 +64921,11 @@ function __c499(j: number): any {
 function __c500(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(23872, __c746, 0));
+      return S.Array(__S(23968, __c749, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          schema: S.optional(__S(23872, __c746, 0)),
+          schema: S.optional(__S(23968, __c749, 0)),
           datarows: S.optional(__S(16000, __c500, 0)),
           cursor: S.optional(S.String),
           total: S.optional(S.Number),
@@ -64861,7 +65044,7 @@ function __c506(j: number): any {
           description: S.optional(S.String),
           connector: S.String,
           allowedRoles: S.optional(__S(32, __c1, 0)),
-          properties: __S(9344, __c292, 0),
+          properties: __S(9312, __c291, 0),
           resultIndex: S.String,
           status: S.String,
           configuration: S.optional(__S(16161, __c505, 1)),
@@ -64926,7 +65109,7 @@ function __c509(j: number): any {
           description: S.optional(S.String),
           connector: S.String,
           allowedRoles: S.optional(__S(32, __c1, 0)),
-          properties: __S(9344, __c292, 0),
+          properties: __S(9312, __c291, 0),
           resultIndex: S.String,
           status: S.String,
           configuration: S.optional(__S(16161, __c505, 1)),
@@ -64976,7 +65159,7 @@ function __c512(j: number): any {
           description: S.optional(S.String),
           connector: S.String,
           allowedRoles: S.optional(__S(32, __c1, 0)),
-          properties: __S(9344, __c292, 0),
+          properties: __S(9312, __c291, 0),
           resultIndex: S.String,
           status: S.String,
           configuration: S.optional(__S(16161, __c505, 1)),
@@ -65009,7 +65192,7 @@ function __c514(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: __S(24025, __c750, 25),
+          query: __S(24121, __c753, 25),
           size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CoreRankEvalRankEvalQuery" });
@@ -65030,7 +65213,7 @@ function __c514(j: number): any {
           request: S.optional(__S(16448, __c514, 0)),
           ratings: __S(16450, __c514, 2),
           template_id: S.optional(S.String),
-          params: S.optional(__S(9344, __c292, 0)),
+          params: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "CoreRankEvalRankEvalRequestItem" });
     case 4:
@@ -65117,7 +65300,7 @@ function __c514(j: number): any {
         S.Struct({
           metric_score: S.Number,
           details: __S(16464, __c514, 16),
-          failures: __S(9344, __c292, 0),
+          failures: __S(9312, __c291, 0),
         }),
       ).annotate({ identifier: "RankEvalResponse" });
   }
@@ -65125,7 +65308,7 @@ function __c514(j: number): any {
 function __c515(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(9344, __c292, 0));
+      return S.Record(S.String, __S(9312, __c291, 0));
   }
 }
 function __c516(j: number): any {
@@ -65231,7 +65414,7 @@ function __c518(j: number): any {
           description: S.String,
           id: S.Number,
           node: S.String,
-          resource_stats: S.optional(__S(28322, __c885, 2)),
+          resource_stats: S.optional(__S(28514, __c891, 2)),
           running_time_in_nanos: S.Number,
           start_time_in_millis: S.Number,
           status: __S(16577, __c518, 1),
@@ -65244,7 +65427,7 @@ function __c518(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(23808, __c744, 0)),
+          attributes: S.optional(__S(23904, __c747, 0)),
           host: S.optional(S.String),
           ip: S.optional(S.String),
           name: S.String,
@@ -65306,7 +65489,7 @@ function __c520(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
           indices: __S(16644, __c520, 4),
         }),
       ).annotate({ identifier: "RemoteStoreMetadataResponse" });
@@ -65548,7 +65731,7 @@ function __c525(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
           indices: __S(16817, __c525, 17),
         }),
       ).annotate({ identifier: "RemoteStoreStatsResponse" });
@@ -65584,7 +65767,7 @@ function __c527(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           id: S.optional(S.String),
-          params: S.optional(__S(9344, __c292, 0)),
+          params: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_render/template", code: 200 })),
       ).annotate({ identifier: "RenderSearchTemplateRequest" });
   }
@@ -65594,7 +65777,7 @@ function __c528(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          template_output: __S(9344, __c292, 0),
+          template_output: __S(9312, __c291, 0),
         }),
       ).annotate({ identifier: "RenderSearchTemplateResponse" });
   }
@@ -65610,7 +65793,7 @@ function __c529(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          params: S.optional(__S(9344, __c292, 0)),
+          params: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_render/template/{id}", code: 200 })),
       ).annotate({ identifier: "RenderSearchTemplateByIdRequest" });
   }
@@ -66147,7 +66330,7 @@ function __c547(j: number): any {
           schema_version: S.optional(S.Number),
           source_index: S.optional(S.String),
           target_index: S.optional(S.String),
-          target_index_settings: S.optional(__S(22495, __c702, 31)),
+          target_index_settings: S.optional(__S(22591, __c705, 31)),
           metadata_id: S.optional(S.NullOr(S.String)),
           page_size: S.optional(S.Number),
           delay: S.optional(S.Number),
@@ -66406,7 +66589,7 @@ function __c560(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/_scripts/painless/_context", code: 200 })),
       ).annotate({ identifier: "ScriptsPainlessContextRequest" });
     case 1:
-      return S.Array(__S(9344, __c292, 0));
+      return S.Array(__S(9312, __c291, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -66427,7 +66610,7 @@ function __c561(j: number): any {
         S.Struct({
           document: S.Unknown,
           index: S.String,
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }),
       ).annotate({ identifier: "CoreScriptsPainlessExecutePainlessContextSetup" });
     case 1:
@@ -66475,11 +66658,11 @@ function __c562(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -66489,7 +66672,7 @@ function __c562(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -66509,17 +66692,17 @@ function __c562(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(17987, __c562, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ScrollResponse" });
@@ -66583,24 +66766,24 @@ function __c563(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          aggregations: S.optional(__S(23788, __c743, 12)),
-          aggs: S.optional(__S(23788, __c743, 12)),
-          collapse: S.optional(__S(23957, __c748, 21)),
-          ext: S.optional(__S(9344, __c292, 0)),
-          highlight: S.optional(__S(23959, __c748, 23)),
-          indices_boost: S.optional(__S(23789, __c743, 13)),
+          aggregations: S.optional(__S(23884, __c746, 12)),
+          aggs: S.optional(__S(23884, __c746, 12)),
+          collapse: S.optional(__S(24053, __c751, 21)),
+          ext: S.optional(__S(9312, __c291, 0)),
+          highlight: S.optional(__S(24055, __c751, 23)),
+          indices_boost: S.optional(__S(23885, __c746, 13)),
           min_score: S.optional(S.Number),
-          post_filter: S.optional(__S(24025, __c750, 25)),
+          post_filter: S.optional(__S(24121, __c753, 25)),
           profile: S.optional(S.Boolean),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           rescore: S.optional(S.Unknown),
-          script_fields: S.optional(__S(23961, __c748, 25)),
-          search_after: S.optional(__S(19010, __c594, 2)),
-          slice: S.optional(__S(24032, __c751, 0)),
-          fields: S.optional(__S(23958, __c748, 22)),
-          suggest: S.optional(__S(23790, __c743, 14)),
-          pit: S.optional(__S(23791, __c743, 15)),
-          derived: S.optional(__S(18049, __c564, 1)),
+          script_fields: S.optional(__S(24057, __c751, 25)),
+          search_after: S.optional(__S(18978, __c593, 2)),
+          slice: S.optional(__S(24128, __c754, 0)),
+          fields: S.optional(__S(24054, __c751, 22)),
+          suggest: S.optional(__S(23886, __c746, 14)),
+          pit: S.optional(__S(23887, __c746, 15)),
+          derived: S.optional(__S(22433, __c701, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/_search", code: 200 })),
       ).annotate({ identifier: "SearchRequest" });
     case 1:
@@ -66612,11 +66795,11 @@ function __c563(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -66626,7 +66809,7 @@ function __c563(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -66646,41 +66829,23 @@ function __c563(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(18019, __c563, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SearchResponse" });
   }
 }
 function __c564(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          type: S.String,
-          script: S.Unknown,
-          prefilter_field: S.optional(S.String),
-          properties: S.optional(S.Unknown),
-          ignore_malformed: S.optional(S.Boolean),
-          format: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CommonDerivedField" });
-    case 1:
-      return S.Record(S.String, __S(18048, __c564, 0));
-  }
-}
-function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66695,7 +66860,7 @@ function __c565(j: number): any {
       ).annotate({ identifier: "ClearScrollRequest" });
   }
 }
-function __c566(j: number): any {
+function __c565(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66753,24 +66918,24 @@ function __c566(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          aggregations: S.optional(__S(23788, __c743, 12)),
-          aggs: S.optional(__S(23788, __c743, 12)),
-          collapse: S.optional(__S(23957, __c748, 21)),
-          ext: S.optional(__S(9344, __c292, 0)),
-          highlight: S.optional(__S(23959, __c748, 23)),
-          indices_boost: S.optional(__S(23789, __c743, 13)),
+          aggregations: S.optional(__S(23884, __c746, 12)),
+          aggs: S.optional(__S(23884, __c746, 12)),
+          collapse: S.optional(__S(24053, __c751, 21)),
+          ext: S.optional(__S(9312, __c291, 0)),
+          highlight: S.optional(__S(24055, __c751, 23)),
+          indices_boost: S.optional(__S(23885, __c746, 13)),
           min_score: S.optional(S.Number),
-          post_filter: S.optional(__S(24025, __c750, 25)),
+          post_filter: S.optional(__S(24121, __c753, 25)),
           profile: S.optional(S.Boolean),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           rescore: S.optional(S.Unknown),
-          script_fields: S.optional(__S(23961, __c748, 25)),
-          search_after: S.optional(__S(19010, __c594, 2)),
-          slice: S.optional(__S(24032, __c751, 0)),
-          fields: S.optional(__S(23958, __c748, 22)),
-          suggest: S.optional(__S(23790, __c743, 14)),
-          pit: S.optional(__S(23791, __c743, 15)),
-          derived: S.optional(__S(18049, __c564, 1)),
+          script_fields: S.optional(__S(24057, __c751, 25)),
+          search_after: S.optional(__S(18978, __c593, 2)),
+          slice: S.optional(__S(24128, __c754, 0)),
+          fields: S.optional(__S(24054, __c751, 22)),
+          suggest: S.optional(__S(23886, __c746, 14)),
+          pit: S.optional(__S(23887, __c746, 15)),
+          derived: S.optional(__S(22433, __c701, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_search", code: 200 })),
       ).annotate({ identifier: "SearchByIndexRequest" });
     case 1:
@@ -66782,11 +66947,11 @@ function __c566(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -66796,18 +66961,18 @@ function __c566(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "SearchByIndexResponseHitsHitsItem" });
     case 2:
-      return S.Array(__S(18113, __c566, 1));
+      return S.Array(__S(18081, __c565, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.Unknown),
-          hits: __S(18114, __c566, 2),
+          hits: __S(18082, __c565, 2),
           max_score: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "SearchByIndexResponseHits" });
@@ -66816,23 +66981,23 @@ function __c566(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
-          hits: __S(18115, __c566, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
+          hits: __S(18083, __c565, 3),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SearchByIndexResponse" });
   }
 }
-function __c567(j: number): any {
+function __c566(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66849,7 +67014,7 @@ function __c567(j: number): any {
       ).annotate({ identifier: "SearchPipelineDeleteRequest" });
   }
 }
-function __c568(j: number): any {
+function __c567(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66864,27 +67029,27 @@ function __c568(j: number): any {
       ).annotate({ identifier: "SearchPipelineGetRequest" });
   }
 }
-function __c569(j: number): any {
+function __c568(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           version: S.optional(S.Number),
-          request_processors: S.optional(__S(18240, __c570, 0)),
-          response_processors: S.optional(__S(18241, __c570, 1)),
-          phase_results_processors: S.optional(__S(18242, __c570, 2)),
+          request_processors: S.optional(__S(18208, __c569, 0)),
+          response_processors: S.optional(__S(18209, __c569, 1)),
+          phase_results_processors: S.optional(__S(18210, __c569, 2)),
         }),
       ).annotate({ identifier: "SearchPipelineCommonSearchPipelineStructure" });
     case 1:
-      return S.Record(S.String, __S(18208, __c569, 0));
+      return S.Record(S.String, __S(18176, __c568, 0));
     case 2:
-      return S.suspend(() => __S(18209, __c569, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(18177, __c568, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchPipelineGetResponse",
       });
   }
 }
-function __c570(j: number): any {
+function __c569(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -66894,7 +67059,7 @@ function __c570(j: number): any {
       return S.Array(S.Unknown);
   }
 }
-function __c571(j: number): any {
+function __c570(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66910,7 +67075,7 @@ function __c571(j: number): any {
       ).annotate({ identifier: "SearchPipelineGetByIdRequest" });
   }
 }
-function __c572(j: number): any {
+function __c571(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66925,14 +67090,14 @@ function __c572(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           description: S.optional(S.String),
           version: S.optional(S.Number),
-          request_processors: S.optional(__S(18240, __c570, 0)),
-          response_processors: S.optional(__S(18241, __c570, 1)),
-          phase_results_processors: S.optional(__S(18242, __c570, 2)),
+          request_processors: S.optional(__S(18208, __c569, 0)),
+          response_processors: S.optional(__S(18209, __c569, 1)),
+          phase_results_processors: S.optional(__S(18210, __c569, 2)),
         }).pipe(T.Http({ method: "PUT", uri: "/_search/pipeline/{id}", code: 200 })),
       ).annotate({ identifier: "SearchPipelinePutRequest" });
   }
 }
-function __c573(j: number): any {
+function __c572(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66953,7 +67118,7 @@ function __c573(j: number): any {
       ).annotate({ identifier: "SearchRelevanceDeleteExperimentsRequest" });
   }
 }
-function __c574(j: number): any {
+function __c573(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66974,7 +67139,7 @@ function __c574(j: number): any {
       ).annotate({ identifier: "SearchRelevanceDeleteJudgmentsRequest" });
   }
 }
-function __c575(j: number): any {
+function __c574(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -66995,7 +67160,7 @@ function __c575(j: number): any {
       ).annotate({ identifier: "SearchRelevanceDeleteQuerySetsRequest" });
   }
 }
-function __c576(j: number): any {
+function __c575(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67016,7 +67181,7 @@ function __c576(j: number): any {
       ).annotate({ identifier: "SearchRelevanceDeleteScheduledExperimentsRequest" });
   }
 }
-function __c577(j: number): any {
+function __c576(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67037,7 +67202,7 @@ function __c577(j: number): any {
       ).annotate({ identifier: "SearchRelevanceDeleteSearchConfigurationsRequest" });
   }
 }
-function __c578(j: number): any {
+function __c577(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67064,7 +67229,7 @@ function __c578(j: number): any {
         }),
       ).annotate({ identifier: "ClusterAllocationExplainAllocationDecision" });
     case 2:
-      return S.Array(__S(18497, __c578, 1));
+      return S.Array(__S(18465, __c577, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -67083,13 +67248,13 @@ function __c578(j: number): any {
       return S.suspend(() =>
         S.Struct({
           node_name: S.String,
-          least_available: __S(18499, __c578, 3),
-          most_available: __S(18499, __c578, 3),
-          node_resource_usage_stats: S.optional(__S(9344, __c292, 0)),
+          least_available: __S(18467, __c577, 3),
+          most_available: __S(18467, __c577, 3),
+          node_resource_usage_stats: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "ClusterAllocationExplainNodeDiskUsage" });
     case 5:
-      return S.Record(S.String, __S(18500, __c578, 4));
+      return S.Record(S.String, __S(18468, __c577, 4));
     case 6:
       return S.Record(S.String, S.Unknown);
     case 7:
@@ -67102,15 +67267,15 @@ function __c578(j: number): any {
         }),
       ).annotate({ identifier: "ClusterAllocationExplainReservedSize" });
     case 8:
-      return S.Array(__S(18503, __c578, 7));
+      return S.Array(__S(18471, __c577, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(18501, __c578, 5),
-          shard_sizes: __S(18502, __c578, 6),
-          shard_data_set_sizes: S.optional(__S(23808, __c744, 0)),
-          shard_paths: __S(23808, __c744, 0),
-          reserved_sizes: __S(18504, __c578, 8),
+          nodes: __S(18469, __c577, 5),
+          shard_sizes: __S(18470, __c577, 6),
+          shard_data_set_sizes: S.optional(__S(23904, __c747, 0)),
+          shard_paths: __S(23904, __c747, 0),
+          reserved_sizes: __S(18472, __c577, 8),
         }),
       ).annotate({ identifier: "ClusterAllocationExplainClusterInfo" });
     case 10:
@@ -67118,7 +67283,7 @@ function __c578(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          attributes: __S(23808, __c744, 0),
+          attributes: __S(23904, __c747, 0),
           transport_address: S.String,
           weight_ranking: S.Number,
         }),
@@ -67137,18 +67302,18 @@ function __c578(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          deciders: __S(18498, __c578, 2),
-          node_attributes: __S(23808, __c744, 0),
+          deciders: __S(18466, __c577, 2),
+          node_attributes: __S(23904, __c747, 0),
           node_decision: S.String,
           node_id: S.String,
           node_name: S.String,
-          store: S.optional(__S(18507, __c578, 11)),
+          store: S.optional(__S(18475, __c577, 11)),
           transport_address: S.String,
           weight_ranking: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClusterAllocationExplainNodeAllocationExplanation" });
     case 13:
-      return S.Array(__S(18508, __c578, 12));
+      return S.Array(__S(18476, __c577, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -67158,30 +67323,30 @@ function __c578(j: number): any {
           can_allocate: S.optional(S.String),
           can_move_to_other_node: S.optional(S.String),
           can_rebalance_cluster: S.optional(S.String),
-          can_rebalance_cluster_decisions: S.optional(__S(18498, __c578, 2)),
+          can_rebalance_cluster_decisions: S.optional(__S(18466, __c577, 2)),
           can_rebalance_to_other_node: S.optional(S.String),
-          can_remain_decisions: S.optional(__S(18498, __c578, 2)),
+          can_remain_decisions: S.optional(__S(18466, __c577, 2)),
           can_remain_on_current_node: S.optional(S.String),
-          cluster_info: S.optional(__S(18505, __c578, 9)),
+          cluster_info: S.optional(__S(18473, __c577, 9)),
           configured_delay: S.optional(S.String),
           configured_delay_in_millis: S.optional(S.Number),
-          current_node: S.optional(__S(18506, __c578, 10)),
+          current_node: S.optional(__S(18474, __c577, 10)),
           current_state: S.String,
           index: S.String,
           move_explanation: S.optional(S.String),
-          node_allocation_decisions: S.optional(__S(18509, __c578, 13)),
+          node_allocation_decisions: S.optional(__S(18477, __c577, 13)),
           primary: S.Boolean,
           rebalance_explanation: S.optional(S.String),
           remaining_delay: S.optional(S.String),
           remaining_delay_in_millis: S.optional(S.Number),
           shard: S.Number,
-          unassigned_info: S.optional(__S(18528, __c579, 0)),
+          unassigned_info: S.optional(__S(18496, __c578, 0)),
           note: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterAllocationExplainResponse" });
   }
 }
-function __c579(j: number): any {
+function __c578(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67197,7 +67362,7 @@ function __c579(j: number): any {
       ).annotate({ identifier: "ClusterAllocationExplainUnassignedInformation" });
   }
 }
-function __c580(j: number): any {
+function __c579(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67207,7 +67372,7 @@ function __c580(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
@@ -67221,7 +67386,7 @@ function __c580(j: number): any {
       ).annotate({ identifier: "SearchRelevanceExperimentsSearchRequest" });
   }
 }
-function __c581(j: number): any {
+function __c580(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67232,11 +67397,11 @@ function __c581(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -67246,18 +67411,18 @@ function __c581(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CoreSearchSearchResultHitsHitsItem" });
     case 1:
-      return S.Array(__S(18592, __c581, 0));
+      return S.Array(__S(18560, __c580, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.Unknown),
-          hits: __S(18593, __c581, 1),
+          hits: __S(18561, __c580, 1),
           max_score: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "CoreSearchSearchResultHits" });
@@ -67266,23 +67431,23 @@ function __c581(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
-          hits: __S(18594, __c581, 2),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
+          hits: __S(18562, __c580, 2),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CoreSearchSearchResult" });
   }
 }
-function __c582(j: number): any {
+function __c581(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67299,7 +67464,7 @@ function __c582(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetExperimentsRequest" });
   }
 }
-function __c583(j: number): any {
+function __c582(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67321,7 +67486,7 @@ function __c583(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetExperimentsByExperimentIdRequest" });
   }
 }
-function __c584(j: number): any {
+function __c583(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67335,7 +67500,7 @@ function __c584(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetJudgmentsRequest" });
   }
 }
-function __c585(j: number): any {
+function __c584(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67356,7 +67521,7 @@ function __c585(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetJudgmentsByJudgmentIdRequest" });
   }
 }
-function __c586(j: number): any {
+function __c585(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67379,12 +67544,12 @@ function __c586(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetNodeStatsRequest" });
   }
 }
-function __c587(j: number): any {
+function __c586(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.optional(S.String),
           info: S.optional(S.Unknown),
           all_nodes: S.optional(S.Unknown),
@@ -67393,7 +67558,7 @@ function __c587(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetNodeStatsResponse" });
   }
 }
-function __c588(j: number): any {
+function __c587(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67421,7 +67586,7 @@ function __c588(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetNodeStatsByStatRequest" });
   }
 }
-function __c589(j: number): any {
+function __c588(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67437,7 +67602,7 @@ function __c589(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetQuerySetsRequest" });
   }
 }
-function __c590(j: number): any {
+function __c589(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67458,7 +67623,7 @@ function __c590(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetQuerySetsByQuerySetIdRequest" });
   }
 }
-function __c591(j: number): any {
+function __c590(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67478,7 +67643,7 @@ function __c591(j: number): any {
       ).annotate({ identifier: "SearchRelevanceGetScheduledExperimentsRequest" });
   }
 }
-function __c592(j: number): any {
+function __c591(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67493,7 +67658,7 @@ function __c592(j: number): any {
       ).annotate({ identifier: "AsynchronousSearchGetRequest" });
   }
 }
-function __c593(j: number): any {
+function __c592(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67504,11 +67669,11 @@ function __c593(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -67518,18 +67683,18 @@ function __c593(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CoreSearchSearchResponseHitsHitsItem" });
     case 1:
-      return S.Array(__S(18976, __c593, 0));
+      return S.Array(__S(18944, __c592, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.Unknown),
-          hits: __S(18977, __c593, 1),
+          hits: __S(18945, __c592, 1),
           max_score: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "CoreSearchSearchResponseHits" });
@@ -67538,17 +67703,17 @@ function __c593(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
-          hits: __S(18978, __c593, 2),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
+          hits: __S(18946, __c592, 2),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CoreSearchSearchResponse" });
@@ -67559,25 +67724,25 @@ function __c593(j: number): any {
           state: S.optional(S.String),
           start_time_in_millis: S.optional(S.Number),
           expiration_time_in_millis: S.optional(S.Number),
-          response: S.optional(__S(18979, __c593, 3)),
+          response: S.optional(__S(18947, __c592, 3)),
           error: S.optional(__S(99, __c3, 3)),
         }),
       ).annotate({ identifier: "AsynchronousSearchCommonResponseBody" });
   }
 }
-function __c594(j: number): any {
+function __c593(j: number): any {
   switch (j) {
     case 0:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(19014, __c594, 6)),
+        /*@__PURE__*/ S.suspend(() => __S(18982, __c593, 6)),
       );
     case 1:
       return S.suspend(() =>
         S.Struct({
           field: S.String,
           offset: S.Number,
-          _nested: S.optional(__S(19009, __c594, 1)),
+          _nested: S.optional(__S(18977, __c593, 1)),
         }),
       ).annotate({ identifier: "CoreSearchNestedIdentity" });
     case 2:
@@ -67591,11 +67756,11 @@ function __c594(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19008, __c594, 0)),
+            inner_hits: S.optional(__S(18976, __c593, 0)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -67605,32 +67770,32 @@ function __c594(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CoreSearchHitsMetadataHitsItem" });
     case 4:
-      return S.Array(__S(19011, __c594, 3));
+      return S.Array(__S(18979, __c593, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.Unknown),
-          hits: __S(19012, __c594, 4),
+          hits: __S(18980, __c593, 4),
           max_score: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "CoreSearchHitsMetadata" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          hits: __S(19013, __c594, 5),
+          hits: __S(18981, __c593, 5),
         }),
       ).annotate({ identifier: "CoreSearchInnerHitsResult" });
     case 7:
-      return S.Record(S.String, __S(19014, __c594, 6));
+      return S.Record(S.String, __S(18982, __c593, 6));
   }
 }
-function __c595(j: number): any {
+function __c594(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -67656,7 +67821,7 @@ function __c595(j: number): any {
         }),
       ).annotate({ identifier: "CoreSearchProcessorExecutionDetail" });
     case 2:
-      return S.Array(__S(19041, __c595, 1));
+      return S.Array(__S(19009, __c594, 1));
     case 3:
       return S.Record(S.String, S.Unknown);
     case 4:
@@ -67694,13 +67859,13 @@ function __c595(j: number): any {
         }),
       ).annotate({ identifier: "CoreSearchAggregationProfileDelegateDebugFilter" });
     case 7:
-      return S.Array(__S(19046, __c595, 6));
+      return S.Array(__S(19014, __c594, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           segments_with_doc_count_field: S.optional(S.Number),
           segments_with_deleted_docs: S.optional(S.Number),
-          filters: S.optional(__S(19047, __c595, 7)),
+          filters: S.optional(__S(19015, __c594, 7)),
           segments_counted: S.optional(S.Number),
           segments_collected: S.optional(S.Number),
         }),
@@ -67716,7 +67881,7 @@ function __c595(j: number): any {
           result_strategy: S.optional(S.String),
           has_filter: S.optional(S.Boolean),
           delegate: S.optional(S.String),
-          delegate_debug: S.optional(__S(19048, __c595, 8)),
+          delegate_debug: S.optional(__S(19016, __c594, 8)),
           chars_fetched: S.optional(S.Number),
           extract_count: S.optional(S.Number),
           extract_ns: S.optional(S.Number),
@@ -67734,33 +67899,33 @@ function __c595(j: number): any {
         }),
       ).annotate({ identifier: "CoreSearchAggregationProfileDebug" });
     case 10:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(19051, __c595, 11)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(19019, __c594, 11)));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          breakdown: __S(19045, __c595, 5),
+          breakdown: __S(19013, __c594, 5),
           description: S.String,
           time_in_nanos: S.Number,
           type: S.String,
-          debug: S.optional(__S(19049, __c595, 9)),
-          children: S.optional(__S(19050, __c595, 10)),
+          debug: S.optional(__S(19017, __c594, 9)),
+          children: S.optional(__S(19018, __c594, 10)),
         }),
       ).annotate({ identifier: "CoreSearchAggregationProfile" });
     case 12:
-      return S.Array(__S(19051, __c595, 11));
+      return S.Array(__S(19019, __c594, 11));
     case 13:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(19054, __c595, 14)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(19022, __c594, 14)));
     case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           reason: S.String,
           time_in_nanos: S.Number,
-          children: S.optional(__S(19053, __c595, 13)),
+          children: S.optional(__S(19021, __c594, 13)),
         }),
       ).annotate({ identifier: "CoreSearchCollector" });
     case 15:
-      return S.Array(__S(19054, __c595, 14));
+      return S.Array(__S(19022, __c594, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -67785,29 +67950,29 @@ function __c595(j: number): any {
         }),
       ).annotate({ identifier: "CoreSearchQueryBreakdown" });
     case 17:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(19058, __c595, 18)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(19026, __c594, 18)));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          breakdown: __S(19056, __c595, 16),
+          breakdown: __S(19024, __c594, 16),
           description: S.String,
           time_in_nanos: S.Number,
           type: S.String,
-          children: S.optional(__S(19057, __c595, 17)),
+          children: S.optional(__S(19025, __c594, 17)),
         }),
       ).annotate({ identifier: "CoreSearchQueryProfile" });
     case 19:
-      return S.Array(__S(19058, __c595, 18));
+      return S.Array(__S(19026, __c594, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
-          collector: __S(19055, __c595, 15),
-          query: __S(19059, __c595, 19),
+          collector: __S(19023, __c594, 15),
+          query: __S(19027, __c594, 19),
           rewrite_time: S.Number,
         }),
       ).annotate({ identifier: "CoreSearchSearchProfile" });
     case 21:
-      return S.Array(__S(19060, __c595, 20));
+      return S.Array(__S(19028, __c594, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -67835,43 +68000,59 @@ function __c595(j: number): any {
         }),
       ).annotate({ identifier: "CoreSearchFetchProfileDebug" });
     case 24:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(19065, __c595, 25)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(19033, __c594, 25)));
     case 25:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           description: S.String,
           time_in_nanos: S.Number,
-          breakdown: __S(19062, __c595, 22),
-          debug: S.optional(__S(19063, __c595, 23)),
-          children: S.optional(__S(19064, __c595, 24)),
+          breakdown: __S(19030, __c594, 22),
+          debug: S.optional(__S(19031, __c594, 23)),
+          children: S.optional(__S(19032, __c594, 24)),
         }),
       ).annotate({ identifier: "CoreSearchFetchProfile" });
     case 26:
-      return S.Array(__S(19065, __c595, 25));
+      return S.Array(__S(19033, __c594, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
-          aggregations: __S(19052, __c595, 12),
+          aggregations: __S(19020, __c594, 12),
           id: S.String,
           inbound_network_time_in_millis: S.optional(S.Number),
           outbound_network_time_in_millis: S.optional(S.Number),
-          searches: __S(19061, __c595, 21),
-          fetch: S.optional(__S(19066, __c595, 26)),
+          searches: __S(19029, __c594, 21),
+          fetch: S.optional(__S(19034, __c594, 26)),
         }),
       ).annotate({ identifier: "CoreSearchShardProfile" });
     case 28:
-      return S.Array(__S(19067, __c595, 27));
+      return S.Array(__S(19035, __c594, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          shards: __S(19068, __c595, 28),
+          shards: __S(19036, __c594, 28),
         }),
       ).annotate({ identifier: "CoreSearchProfile" });
     case 30:
       return S.Array(S.Unknown);
     case 31:
-      return S.Record(S.String, __S(19070, __c595, 30));
+      return S.Record(S.String, __S(19038, __c594, 30));
+  }
+}
+function __c595(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(100, __c3, 4));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          failed: S.Number,
+          successful: S.Number,
+          total: S.Number,
+          failures: S.optional(__S(19040, __c595, 0)),
+          skipped: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CommonShardStatistics" });
   }
 }
 function __c596(j: number): any {
@@ -68039,7 +68220,7 @@ function __c605(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
@@ -68213,7 +68394,7 @@ function __c614(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           sampling: S.optional(S.String),
-          querySetQueries: S.optional(__S(23872, __c746, 0)),
+          querySetQueries: S.optional(__S(23968, __c749, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/_plugins/_search_relevance/query_sets", code: 200 }),
         ),
@@ -68262,7 +68443,7 @@ function __c616(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
@@ -68315,7 +68496,7 @@ function __c618(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
@@ -68421,7 +68602,7 @@ function __c621(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          slice: S.optional(__S(24032, __c751, 0)),
+          slice: S.optional(__S(24128, __c754, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_search_shards", code: 200 })),
       ).annotate({ identifier: "SearchShardsRequest" });
   }
@@ -68431,7 +68612,7 @@ function __c622(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(23808, __c744, 0)),
+          attributes: S.optional(__S(23904, __c747, 0)),
           ephemeral_id: S.String,
           id: S.optional(S.String),
           name: S.String,
@@ -68451,9 +68632,9 @@ function __c622(j: number): any {
           shard: S.Number,
           index: S.String,
           searchOnly: S.optional(S.Boolean),
-          allocation_id: S.optional(__S(23808, __c744, 0)),
-          recovery_source: S.optional(__S(23808, __c744, 0)),
-          unassigned_info: S.optional(__S(18528, __c579, 0)),
+          allocation_id: S.optional(__S(23904, __c747, 0)),
+          recovery_source: S.optional(__S(23904, __c747, 0)),
+          unassigned_info: S.optional(__S(18496, __c578, 0)),
           relocating_node: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CommonNodeShard" });
@@ -68465,7 +68646,7 @@ function __c622(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aliases: S.optional(__S(32, __c1, 0)),
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
         }),
       ).annotate({ identifier: "CoreSearchShardsShardStoreIndex" });
     case 6:
@@ -68497,7 +68678,7 @@ function __c623(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          slice: S.optional(__S(24032, __c751, 0)),
+          slice: S.optional(__S(24128, __c754, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_search_shards", code: 200 })),
       ).annotate({ identifier: "SearchShardsByIndexRequest" });
   }
@@ -68543,7 +68724,7 @@ function __c625(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           id: S.optional(S.String),
-          params: S.optional(__S(9344, __c292, 0)),
+          params: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_search/template", code: 200 })),
       ).annotate({ identifier: "SearchTemplateRequest" });
     case 1:
@@ -68555,11 +68736,11 @@ function __c625(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -68569,7 +68750,7 @@ function __c625(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -68589,17 +68770,17 @@ function __c625(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(20003, __c625, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
           status: S.optional(S.Number),
         }),
@@ -68633,7 +68814,7 @@ function __c626(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           id: S.optional(S.String),
-          params: S.optional(__S(9344, __c292, 0)),
+          params: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_search/template", code: 200 })),
       ).annotate({ identifier: "SearchTemplateByIndexRequest" });
     case 1:
@@ -68645,11 +68826,11 @@ function __c626(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -68659,7 +68840,7 @@ function __c626(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -68679,17 +68860,17 @@ function __c626(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
           hits: __S(20035, __c626, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
           status: S.optional(S.Number),
         }),
@@ -69089,7 +69270,7 @@ function __c640(j: number): any {
           type: S.optional(S.String),
           description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SecurityCommonCreateActionGroupParams" });
+      ).annotate({ identifier: "SecurityCommonActionGroupBase" });
     case 1:
       return S.Record(S.String, __S(20480, __c640, 0));
     case 2:
@@ -69137,6 +69318,44 @@ function __c643(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          name: S.String,
+          cluster_permissions: S.optional(__S(32, __c1, 0)),
+          index_permissions: S.optional(__S(20609, __c644, 1)),
+          duration_seconds: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_security/api/apitokens", code: 200 })),
+      ).annotate({ identifier: "SecurityCreateApiKeyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "SecurityCommonApiKeyCreateResponse" });
+  }
+}
+function __c644(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          index_pattern: __S(32, __c1, 0),
+          allowed_actions: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "SecurityCommonApiKeyIndexPermission" });
+    case 1:
+      return S.Array(__S(20608, __c644, 0));
+  }
+}
+function __c645(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           role: S.String.pipe(T.Label()),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),
@@ -69147,13 +69366,13 @@ function __c643(j: number): any {
           hidden: S.optional(S.Boolean),
           description: S.optional(S.String),
           cluster_permissions: S.optional(__S(32, __c1, 0)),
-          index_permissions: S.optional(__S(20609, __c644, 1)),
-          tenant_permissions: S.optional(__S(20611, __c644, 3)),
+          index_permissions: S.optional(__S(20673, __c646, 1)),
+          tenant_permissions: S.optional(__S(20675, __c646, 3)),
         }).pipe(T.Http({ method: "PUT", uri: "/_plugins/_security/api/roles/{role}", code: 200 })),
       ).annotate({ identifier: "SecurityCreateRoleRequest" });
   }
 }
-function __c644(j: number): any {
+function __c646(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69166,7 +69385,7 @@ function __c644(j: number): any {
         }),
       ).annotate({ identifier: "SecurityCommonIndexPermission" });
     case 1:
-      return S.Array(__S(20608, __c644, 0));
+      return S.Array(__S(20672, __c646, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -69175,10 +69394,10 @@ function __c644(j: number): any {
         }),
       ).annotate({ identifier: "SecurityCommonTenantPermission" });
     case 3:
-      return S.Array(__S(20610, __c644, 2));
+      return S.Array(__S(20674, __c646, 2));
   }
 }
-function __c645(j: number): any {
+function __c647(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69202,7 +69421,7 @@ function __c645(j: number): any {
       ).annotate({ identifier: "SecurityCreateRoleMappingRequest" });
   }
 }
-function __c646(j: number): any {
+function __c648(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69213,7 +69432,7 @@ function __c646(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(20705, __c647, 1).pipe(T.HttpBody()),
+          body: __S(20769, __c649, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/_plugins/_security/api/rolesmapping", code: 200 })),
       ).annotate({ identifier: "SecurityCreateRoleMappingsRequest" });
     case 1:
@@ -69222,7 +69441,7 @@ function __c646(j: number): any {
       });
   }
 }
-function __c647(j: number): any {
+function __c649(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69237,10 +69456,10 @@ function __c647(j: number): any {
         }),
       ).annotate({ identifier: "SecurityCommonRoleMapping" });
     case 1:
-      return S.Record(S.String, __S(20704, __c647, 0));
+      return S.Record(S.String, __S(20768, __c649, 0));
   }
 }
-function __c648(j: number): any {
+function __c650(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69258,7 +69477,7 @@ function __c648(j: number): any {
       ).annotate({ identifier: "SecurityCreateTenantRequest" });
   }
 }
-function __c649(j: number): any {
+function __c651(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69279,7 +69498,7 @@ function __c649(j: number): any {
       ).annotate({ identifier: "SecurityCreateUpdateTenancyConfigRequest" });
   }
 }
-function __c650(j: number): any {
+function __c652(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69293,36 +69512,7 @@ function __c650(j: number): any {
       ).annotate({ identifier: "SecurityCommonMultiTenancyConfig" });
   }
 }
-function __c651(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.String.pipe(T.Label()),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          hash: S.optional(S.String),
-          reserved: S.optional(S.Boolean),
-          hidden: S.optional(S.Boolean),
-          backend_roles: S.optional(__S(32, __c1, 0)),
-          attributes: S.optional(__S(23808, __c744, 0)),
-          description: S.optional(S.String),
-          opendistro_security_roles: S.optional(__S(32, __c1, 0)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/_plugins/_security/api/internalusers/{username}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SecurityCreateUserRequest" });
-  }
-}
-function __c652(j: number): any {
+function __c653(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69344,7 +69534,7 @@ function __c652(j: number): any {
       ).annotate({ identifier: "ClusterDeleteWeightedRoutingByAttributeRequest" });
   }
 }
-function __c653(j: number): any {
+function __c654(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69360,7 +69550,36 @@ function __c653(j: number): any {
           reserved: S.optional(S.Boolean),
           hidden: S.optional(S.Boolean),
           backend_roles: S.optional(__S(32, __c1, 0)),
-          attributes: S.optional(__S(23808, __c744, 0)),
+          attributes: S.optional(__S(23904, __c747, 0)),
+          description: S.optional(S.String),
+          opendistro_security_roles: S.optional(__S(32, __c1, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/_plugins/_security/api/internalusers/{username}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SecurityCreateUserRequest" });
+  }
+}
+function __c655(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String.pipe(T.Label()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          hash: S.optional(S.String),
+          reserved: S.optional(S.Boolean),
+          hidden: S.optional(S.Boolean),
+          backend_roles: S.optional(__S(32, __c1, 0)),
+          attributes: S.optional(__S(23904, __c747, 0)),
           description: S.optional(S.String),
           opendistro_security_roles: S.optional(__S(32, __c1, 0)),
         }).pipe(
@@ -69369,7 +69588,7 @@ function __c653(j: number): any {
       ).annotate({ identifier: "SecurityCreateUserLegacyRequest" });
   }
 }
-function __c654(j: number): any {
+function __c656(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69390,7 +69609,30 @@ function __c654(j: number): any {
       ).annotate({ identifier: "SecurityDeleteActionGroupRequest" });
   }
 }
-function __c655(j: number): any {
+function __c657(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/_plugins/_security/api/apitokens/{id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "SecurityDeleteApiKeyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecurityCommonApiKeyRevokeResponse" });
+  }
+}
+function __c658(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69411,7 +69653,7 @@ function __c655(j: number): any {
       ).annotate({ identifier: "SecurityDeleteDistinguishedNameRequest" });
   }
 }
-function __c656(j: number): any {
+function __c659(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69428,7 +69670,7 @@ function __c656(j: number): any {
       ).annotate({ identifier: "SecurityDeleteRoleRequest" });
   }
 }
-function __c657(j: number): any {
+function __c660(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69449,7 +69691,7 @@ function __c657(j: number): any {
       ).annotate({ identifier: "SecurityDeleteRoleMappingRequest" });
   }
 }
-function __c658(j: number): any {
+function __c661(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69466,7 +69708,7 @@ function __c658(j: number): any {
       ).annotate({ identifier: "SecurityDeleteTenantRequest" });
   }
 }
-function __c659(j: number): any {
+function __c662(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69487,7 +69729,7 @@ function __c659(j: number): any {
       ).annotate({ identifier: "SecurityDeleteUserRequest" });
   }
 }
-function __c660(j: number): any {
+function __c663(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69504,7 +69746,47 @@ function __c660(j: number): any {
       ).annotate({ identifier: "SecurityDeleteUserLegacyRequest" });
   }
 }
-function __c661(j: number): any {
+function __c664(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          settings: S.Unknown.pipe(T.Query()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_cluster/settings/_describe", code: 200 })),
+      ).annotate({ identifier: "ClusterDescribeSettingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          min: S.optional(S.String),
+          max: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterCommonSettingValidation" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          dynamic: S.Boolean,
+          default: S.optional(S.String),
+          validation: S.optional(__S(21249, __c664, 1)),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterCommonSettingMetadata" });
+    case 3:
+      return S.Record(S.String, __S(21250, __c664, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          settings: __S(21251, __c664, 3),
+        }),
+      ).annotate({ identifier: "ClusterDescribeSettingsResponse" });
+  }
+}
+function __c665(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69518,7 +69800,7 @@ function __c661(j: number): any {
       ).annotate({ identifier: "SecurityFlushCacheRequest" });
   }
 }
-function __c662(j: number): any {
+function __c666(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69549,47 +69831,7 @@ function __c662(j: number): any {
       ).annotate({ identifier: "SecurityCommonGenerateOBOToken" });
   }
 }
-function __c663(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          settings: S.Unknown.pipe(T.Query()),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_cluster/settings/_describe", code: 200 })),
-      ).annotate({ identifier: "ClusterDescribeSettingsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          min: S.optional(S.String),
-          max: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterCommonSettingValidation" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          dynamic: S.Boolean,
-          default: S.optional(S.String),
-          validation: S.optional(__S(21217, __c663, 1)),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterCommonSettingMetadata" });
-    case 3:
-      return S.Record(S.String, __S(21218, __c663, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          settings: __S(21219, __c663, 3),
-        }),
-      ).annotate({ identifier: "ClusterDescribeSettingsResponse" });
-  }
-}
-function __c664(j: number): any {
+function __c667(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69610,7 +69852,7 @@ function __c664(j: number): any {
       ).annotate({ identifier: "SecurityGenerateUserTokenRequest" });
   }
 }
-function __c665(j: number): any {
+function __c668(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69631,7 +69873,7 @@ function __c665(j: number): any {
       ).annotate({ identifier: "SecurityGenerateUserTokenLegacyRequest" });
   }
 }
-function __c666(j: number): any {
+function __c669(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69661,13 +69903,13 @@ function __c666(j: number): any {
           user_requested_tenant: S.optional(S.NullOr(S.String)),
           backend_roles: S.optional(__S(32, __c1, 0)),
           custom_attribute_names: S.optional(__S(32, __c1, 0)),
-          tenants: S.optional(__S(21313, __c666, 1)),
+          tenants: S.optional(__S(21409, __c669, 1)),
           roles: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "SecurityCommonAccountDetails" });
   }
 }
-function __c667(j: number): any {
+function __c670(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69688,7 +69930,7 @@ function __c667(j: number): any {
       ).annotate({ identifier: "SecurityGetActionGroupRequest" });
   }
 }
-function __c668(j: number): any {
+function __c671(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69702,14 +69944,14 @@ function __c668(j: number): any {
         }),
       ).annotate({ identifier: "SecurityCommonActionGroup" });
     case 1:
-      return S.Record(S.String, __S(21376, __c668, 0));
+      return S.Record(S.String, __S(21472, __c671, 0));
     case 2:
-      return S.suspend(() => __S(21377, __c668, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(21473, __c671, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetActionGroupResponse",
       });
   }
 }
-function __c669(j: number): any {
+function __c672(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69723,7 +69965,7 @@ function __c669(j: number): any {
       ).annotate({ identifier: "SecurityGetActionGroupsRequest" });
   }
 }
-function __c670(j: number): any {
+function __c673(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69739,7 +69981,7 @@ function __c670(j: number): any {
       ).annotate({ identifier: "SecurityGetAllCertificatesRequest" });
   }
 }
-function __c671(j: number): any {
+function __c674(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69757,41 +69999,41 @@ function __c671(j: number): any {
       ).annotate({ identifier: "SecurityCommonCertificatesDetail" });
   }
 }
-function __c672(j: number): any {
+function __c675(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(21472, __c671, 0));
+      return S.Record(S.String, __S(21568, __c674, 0));
     case 1:
-      return S.Array(__S(21504, __c672, 0));
+      return S.Array(__S(21600, __c675, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          http: S.optional(__S(21505, __c672, 1)),
-          transport: S.optional(__S(21505, __c672, 1)),
+          http: S.optional(__S(21601, __c675, 1)),
+          transport: S.optional(__S(21601, __c675, 1)),
         }),
       ).annotate({ identifier: "SecurityCommonCertificateTypes" });
     case 3:
-      return S.Record(S.String, __S(21506, __c672, 2));
+      return S.Record(S.String, __S(21602, __c675, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          certificates: S.optional(__S(21507, __c672, 3)),
+          certificates: S.optional(__S(21603, __c675, 3)),
         }),
       ).annotate({ identifier: "SecurityCommonCertificatesPerNode" });
     case 5:
-      return S.Record(S.String, __S(21508, __c672, 4));
+      return S.Record(S.String, __S(21604, __c675, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.optional(S.String),
-          nodes: S.optional(__S(21509, __c672, 5)),
+          nodes: S.optional(__S(21605, __c675, 5)),
         }),
       ).annotate({ identifier: "SecurityGetAllCertificatesResponse" });
   }
 }
-function __c673(j: number): any {
+function __c676(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69805,7 +70047,58 @@ function __c673(j: number): any {
       ).annotate({ identifier: "SecurityGetAllowlistRequest" });
   }
 }
-function __c674(j: number): any {
+function __c677(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_security/api/apitokens", code: 200 })),
+      ).annotate({ identifier: "SecurityGetApiKeysRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          iat: S.optional(S.Number),
+          expires_at: S.optional(S.Number),
+          cluster_permissions: S.optional(__S(32, __c1, 0)),
+          index_permissions: S.optional(__S(20609, __c644, 1)),
+          revoked_at: S.optional(S.Number),
+          created_by: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecurityCommonApiKey" });
+    case 2:
+      return S.Array(__S(21665, __c677, 1));
+    case 3:
+      return S.suspend(() => __S(21666, __c677, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "SecurityGetApiKeysResponse",
+      });
+  }
+}
+function __c678(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          cluster_manager_timeout: S.optional(S.String.pipe(T.Query())),
+          local: S.optional(S.Boolean.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "HEAD", uri: "/_component_template/{name}", code: 200 })),
+      ).annotate({ identifier: "ClusterExistsComponentTemplateRequest" });
+  }
+}
+function __c679(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69820,21 +70113,21 @@ function __c674(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compliance: S.optional(__S(21600, __c675, 0)),
+          compliance: S.optional(__S(21760, __c680, 0)),
           enabled: S.optional(S.Boolean),
-          audit: S.optional(__S(21601, __c675, 1)),
+          audit: S.optional(__S(21761, __c680, 1)),
         }),
       ).annotate({ identifier: "SecurityCommonAuditConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           _readonly: S.optional(__S(32, __c1, 0)),
-          config: S.optional(__S(21569, __c674, 1)),
+          config: S.optional(__S(21729, __c679, 1)),
         }),
       ).annotate({ identifier: "SecurityCommonAuditConfigWithReadOnly" });
   }
 }
-function __c675(j: number): any {
+function __c680(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69871,7 +70164,7 @@ function __c675(j: number): any {
       ).annotate({ identifier: "SecurityCommonAuditLogsConfig" });
   }
 }
-function __c676(j: number): any {
+function __c681(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69884,17 +70177,17 @@ function __c676(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/_plugins/_security/api/ssl/certs", code: 200 })),
       ).annotate({ identifier: "SecurityGetCertificatesRequest" });
     case 1:
-      return S.Array(__S(21472, __c671, 0));
+      return S.Array(__S(21568, __c674, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          http_certificates_list: S.optional(__S(21633, __c676, 1)),
-          transport_certificates_list: S.optional(__S(21633, __c676, 1)),
+          http_certificates_list: S.optional(__S(21793, __c681, 1)),
+          transport_certificates_list: S.optional(__S(21793, __c681, 1)),
         }),
       ).annotate({ identifier: "SecurityCommonGetCertificates" });
   }
 }
-function __c677(j: number): any {
+function __c682(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69911,18 +70204,18 @@ function __c677(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dynamic: S.optional(__S(21697, __c678, 1)),
+          dynamic: S.optional(__S(21857, __c683, 1)),
         }),
       ).annotate({ identifier: "SecurityCommonDynamicConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(21665, __c677, 1)),
+          config: S.optional(__S(21825, __c682, 1)),
         }),
       ).annotate({ identifier: "SecurityCommonSecurityConfig" });
   }
 }
-function __c678(j: number): any {
+function __c683(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69950,31 +70243,13 @@ function __c678(j: number): any {
           hosts_resolver_mode: S.optional(S.String),
           do_not_fail_on_forbidden_empty: S.optional(S.Boolean),
           privileges_evaluation_ignore_unauthorized_indices: S.optional(S.Boolean),
-          api_tokens: S.optional(__S(21696, __c678, 0)),
+          api_tokens: S.optional(__S(21856, __c683, 0)),
           on_behalf_of: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SecurityCommonDynamicOptions" });
   }
 }
-function __c679(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          cluster_manager_timeout: S.optional(S.String.pipe(T.Query())),
-          local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.String.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "HEAD", uri: "/_component_template/{name}", code: 200 })),
-      ).annotate({ identifier: "ClusterExistsComponentTemplateRequest" });
-  }
-}
-function __c680(j: number): any {
+function __c684(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -69988,7 +70263,7 @@ function __c680(j: number): any {
       ).annotate({ identifier: "SecurityGetDashboardsInfoRequest" });
   }
 }
-function __c681(j: number): any {
+function __c685(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70012,7 +70287,7 @@ function __c681(j: number): any {
       ).annotate({ identifier: "SecurityCommonDashboardsInfo" });
   }
 }
-function __c682(j: number): any {
+function __c686(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70034,7 +70309,7 @@ function __c682(j: number): any {
       ).annotate({ identifier: "SecurityGetDistinguishedNameRequest" });
   }
 }
-function __c683(j: number): any {
+function __c687(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70043,14 +70318,14 @@ function __c683(j: number): any {
         }),
       ).annotate({ identifier: "SecurityCommonDistinguishedNames" });
     case 1:
-      return S.Record(S.String, __S(21856, __c683, 0));
+      return S.Record(S.String, __S(21984, __c687, 0));
     case 2:
-      return S.suspend(() => __S(21857, __c683, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(21985, __c687, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetDistinguishedNameResponse",
       });
   }
 }
-function __c684(j: number): any {
+function __c688(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70065,7 +70340,7 @@ function __c684(j: number): any {
       ).annotate({ identifier: "SecurityGetDistinguishedNamesRequest" });
   }
 }
-function __c685(j: number): any {
+function __c689(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70088,7 +70363,7 @@ function __c685(j: number): any {
       ).annotate({ identifier: "SecurityGetNodeCertificatesRequest" });
   }
 }
-function __c686(j: number): any {
+function __c690(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70113,7 +70388,7 @@ function __c686(j: number): any {
       ).annotate({ identifier: "SecurityCommonPermissionsInfo" });
   }
 }
-function __c687(j: number): any {
+function __c691(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70128,7 +70403,7 @@ function __c687(j: number): any {
       ).annotate({ identifier: "SecurityGetRoleRequest" });
   }
 }
-function __c688(j: number): any {
+function __c692(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70137,20 +70412,20 @@ function __c688(j: number): any {
           hidden: S.optional(S.Boolean),
           description: S.optional(S.String),
           cluster_permissions: S.optional(__S(32, __c1, 0)),
-          index_permissions: S.optional(__S(20609, __c644, 1)),
-          tenant_permissions: S.optional(__S(20611, __c644, 3)),
+          index_permissions: S.optional(__S(20673, __c646, 1)),
+          tenant_permissions: S.optional(__S(20675, __c646, 3)),
           static: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SecurityCommonRole" });
     case 1:
-      return S.Record(S.String, __S(22016, __c688, 0));
+      return S.Record(S.String, __S(22144, __c692, 0));
     case 2:
-      return S.suspend(() => __S(22017, __c688, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(22145, __c692, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetRoleResponse",
       });
   }
 }
-function __c689(j: number): any {
+function __c693(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70167,78 +70442,15 @@ function __c689(j: number): any {
       ).annotate({ identifier: "SecurityGetRoleMappingRequest" });
   }
 }
-function __c690(j: number): any {
+function __c694(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(20705, __c647, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(20769, __c649, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetRoleMappingResponse",
       });
   }
 }
-function __c691(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_security/api/rolesmapping", code: 200 })),
-      ).annotate({ identifier: "SecurityGetRoleMappingsRequest" });
-  }
-}
-function __c692(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_security/api/roles", code: 200 })),
-      ).annotate({ identifier: "SecurityGetRolesRequest" });
-  }
-}
-function __c693(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          show_dn: S.optional(S.Unknown.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_opendistro/_security/sslinfo", code: 200 })),
-      ).annotate({ identifier: "SecurityGetSslinfoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          principal: S.NullOr(S.String),
-          peer_certificates: S.Unknown,
-          peer_certificates_list: S.optional(S.NullOr(__S(32, __c1, 0))),
-          local_certificates_list: S.optional(__S(32, __c1, 0)),
-          ssl_protocol: S.NullOr(S.String),
-          ssl_cipher: S.NullOr(S.String),
-          ssl_openssl_available: S.optional(S.Boolean),
-          ssl_openssl_version: S.optional(S.Unknown),
-          ssl_openssl_version_string: S.optional(S.NullOr(S.String)),
-          ssl_openssl_non_available_cause: S.optional(S.NullOr(S.String)),
-          ssl_openssl_supports_key_manager_factory: S.optional(S.Boolean),
-          ssl_openssl_supports_hostname_validation: S.optional(S.Boolean),
-          ssl_provider_http: S.NullOr(S.String),
-          ssl_provider_transport_server: S.String,
-          ssl_provider_transport_client: S.String,
-        }),
-      ).annotate({ identifier: "SecurityCommonSSLInfo" });
-  }
-}
-function __c694(j: number): any {
+function __c695(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70256,51 +70468,51 @@ function __c694(j: number): any {
       ).annotate({ identifier: "ClusterGetComponentTemplateRequest" });
   }
 }
-function __c695(j: number): any {
+function __c696(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(22495, __c702, 31));
+      return S.Record(S.String, __S(22591, __c705, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
           version: S.optional(S.Number),
-          settings: S.optional(__S(22240, __c695, 0)),
-          mappings: S.optional(__S(22372, __c699, 4)),
-          aliases: S.optional(__S(22273, __c696, 1)),
+          settings: S.optional(__S(22272, __c696, 0)),
+          mappings: S.optional(__S(22468, __c702, 4)),
+          aliases: S.optional(__S(22305, __c697, 1)),
         }),
       ).annotate({ identifier: "ClusterCommonComponentTemplateSummary" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          template: __S(22241, __c695, 1),
+          template: __S(22273, __c696, 1),
           version: S.optional(S.Number),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "ClusterCommonComponentTemplateNode" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          component_template: __S(22242, __c695, 2),
+          component_template: __S(22274, __c696, 2),
         }),
       ).annotate({ identifier: "ClusterCommonComponentTemplate" });
     case 4:
-      return S.Array(__S(22243, __c695, 3));
+      return S.Array(__S(22275, __c696, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          component_templates: __S(22244, __c695, 4),
+          component_templates: __S(22276, __c696, 4),
         }),
       ).annotate({ identifier: "ClusterGetComponentTemplateResponse" });
   }
 }
-function __c696(j: number): any {
+function __c697(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
@@ -70309,16 +70521,16 @@ function __c696(j: number): any {
         }),
       ).annotate({ identifier: "IndicesCommonAliasDefinition" });
     case 1:
-      return S.Record(S.String, __S(22272, __c696, 0));
+      return S.Record(S.String, __S(22304, __c697, 0));
   }
 }
-function __c697(j: number): any {
+function __c698(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c698(j: number): any {
+function __c699(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70344,7 +70556,30 @@ function __c698(j: number): any {
       ).annotate({ identifier: "CommonMappingSourceField" });
   }
 }
-function __c699(j: number): any {
+function __c700(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c701(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          script: S.Unknown,
+          format: S.optional(S.String),
+          type: S.String,
+          ignore_malformed: S.optional(S.Boolean),
+          prefilter_field: S.optional(S.String),
+          properties: S.optional(__S(22400, __c700, 0)),
+        }),
+      ).annotate({ identifier: "CommonDerivedField" });
+    case 1:
+      return S.Record(S.String, __S(22432, __c701, 0));
+  }
+}
+function __c702(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70374,32 +70609,33 @@ function __c699(j: number): any {
         }),
       ).annotate({ identifier: "CommonMappingDynamicTemplate" });
     case 2:
-      return S.Record(S.String, __S(22369, __c699, 1));
+      return S.Record(S.String, __S(22465, __c702, 1));
     case 3:
-      return S.Array(__S(22370, __c699, 2));
+      return S.Array(__S(22466, __c702, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          all_field: S.optional(__S(22368, __c699, 0)),
+          all_field: S.optional(__S(22464, __c702, 0)),
           date_detection: S.optional(S.Boolean),
+          derived: S.optional(__S(22433, __c701, 1)),
           dynamic: S.optional(S.Unknown),
           dynamic_date_formats: S.optional(__S(32, __c1, 0)),
-          dynamic_templates: S.optional(__S(22371, __c699, 3)),
-          _field_names: S.optional(__S(22336, __c698, 0)),
-          index_field: S.optional(__S(22336, __c698, 0)),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          dynamic_templates: S.optional(__S(22467, __c702, 3)),
+          _field_names: S.optional(__S(22368, __c699, 0)),
+          index_field: S.optional(__S(22368, __c699, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
           numeric_detection: S.optional(S.Boolean),
-          properties: S.optional(__S(22304, __c697, 0)),
-          _routing: S.optional(__S(22337, __c698, 1)),
-          _size: S.optional(__S(22336, __c698, 0)),
-          _source: S.optional(__S(22338, __c698, 2)),
+          properties: S.optional(__S(22336, __c698, 0)),
+          _routing: S.optional(__S(22369, __c699, 1)),
+          _size: S.optional(__S(22368, __c699, 0)),
+          _source: S.optional(__S(22370, __c699, 2)),
           enabled: S.optional(S.Boolean),
-          _data_stream_timestamp: S.optional(__S(22336, __c698, 0)),
+          _data_stream_timestamp: S.optional(__S(22368, __c699, 0)),
         }),
       ).annotate({ identifier: "CommonMappingTypeMapping" });
   }
 }
-function __c700(j: number): any {
+function __c703(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70440,7 +70676,7 @@ function __c700(j: number): any {
       ).annotate({ identifier: "IndicesCommonIndexSettingsStoreHybridMmap" });
   }
 }
-function __c701(j: number): any {
+function __c704(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -70458,8 +70694,8 @@ function __c701(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Unknown),
-          retention: S.optional(__S(22432, __c701, 0)),
-          retention_lease: S.optional(__S(22433, __c701, 1)),
+          retention: S.optional(__S(22528, __c704, 0)),
+          retention_lease: S.optional(__S(22529, __c704, 1)),
         }),
       ).annotate({ identifier: "IndicesCommonSoftDeletes" });
     case 3:
@@ -70494,7 +70730,7 @@ function __c701(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          log_byte_size_policy: S.optional(__S(22436, __c701, 4)),
+          log_byte_size_policy: S.optional(__S(22532, __c704, 4)),
           policy: S.optional(S.Unknown),
           policy_deletes_pct_allowed: S.optional(
             S.Unknown.pipe(T.Body("policy.deletes_pct_allowed")),
@@ -70509,7 +70745,7 @@ function __c701(j: number): any {
             S.Unknown.pipe(T.Body("policy.reclaim_deletes_weight")),
           ),
           policy_segments_per_tier: S.optional(S.Unknown.pipe(T.Body("policy.segments_per_tier"))),
-          scheduler: S.optional(__S(22437, __c701, 5)),
+          scheduler: S.optional(__S(22533, __c704, 5)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsMerge" });
     case 7:
@@ -70543,8 +70779,8 @@ function __c701(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(__S(22442, __c701, 10)),
-          fetch: S.optional(__S(22442, __c701, 10)),
+          query: S.optional(__S(22538, __c704, 10)),
+          fetch: S.optional(__S(22538, __c704, 10)),
         }),
       ).annotate({ identifier: "IndicesCommonSearchSlowlogThresholds" });
     case 12:
@@ -70552,7 +70788,7 @@ function __c701(j: number): any {
         S.Struct({
           level: S.optional(S.String),
           reformat: S.optional(S.Boolean),
-          threshold: S.optional(__S(22443, __c701, 11)),
+          threshold: S.optional(__S(22539, __c704, 11)),
         }),
       ).annotate({ identifier: "IndicesCommonSearchSlowlog" });
     case 13:
@@ -70564,13 +70800,13 @@ function __c701(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          concurrent: S.optional(__S(22439, __c701, 7)),
-          concurrent_segment_search: S.optional(__S(22440, __c701, 8)),
+          concurrent: S.optional(__S(22535, __c704, 7)),
+          concurrent_segment_search: S.optional(__S(22536, __c704, 8)),
           default_pipeline: S.optional(S.String),
-          idle: S.optional(__S(22441, __c701, 9)),
-          slowlog: S.optional(__S(22444, __c701, 12)),
+          idle: S.optional(__S(22537, __c704, 9)),
+          slowlog: S.optional(__S(22540, __c704, 12)),
           throttled: S.optional(S.Unknown),
-          star_tree_index: S.optional(__S(22445, __c701, 13)),
+          star_tree_index: S.optional(__S(22541, __c704, 13)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsSearch" });
     case 15:
@@ -70600,9 +70836,9 @@ function __c701(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enable: S.optional(S.String),
-          include: S.optional(__S(22400, __c700, 0)),
-          initial_recovery: S.optional(__S(22401, __c700, 1)),
-          disk: S.optional(__S(22402, __c700, 2)),
+          include: S.optional(__S(22496, __c703, 0)),
+          initial_recovery: S.optional(__S(22497, __c703, 1)),
+          disk: S.optional(__S(22498, __c703, 2)),
           total_shards_per_node: S.optional(S.Unknown),
           total_primary_shards_per_node: S.optional(S.Unknown),
           total_remote_capable_shards_per_node: S.optional(S.Unknown),
@@ -70612,8 +70848,8 @@ function __c701(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          allocation: S.optional(__S(22450, __c701, 18)),
-          rebalance: S.optional(__S(22403, __c700, 3)),
+          allocation: S.optional(__S(22546, __c704, 18)),
+          rebalance: S.optional(__S(22499, __c703, 3)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexRouting" });
     case 20:
@@ -70629,7 +70865,7 @@ function __c701(j: number): any {
           indexing_complete: S.optional(S.Unknown),
           origination_date: S.optional(S.Unknown),
           parse_origination_date: S.optional(S.Boolean),
-          step: S.optional(__S(22452, __c701, 20)),
+          step: S.optional(__S(22548, __c704, 20)),
           rollover_alias: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsLifecycle" });
@@ -70662,9 +70898,9 @@ function __c701(j: number): any {
           durability: S.optional(S.String),
           flush_threshold_size: S.optional(S.String),
           generation_threshold_size: S.optional(S.String),
-          retention: S.optional(__S(22455, __c701, 23)),
+          retention: S.optional(__S(22551, __c704, 23)),
           read_forward: S.optional(S.String),
-          batch_append: S.optional(__S(22456, __c701, 24)),
+          batch_append: S.optional(__S(22552, __c704, 24)),
         }),
       ).annotate({ identifier: "IndicesCommonTranslog" });
     case 26:
@@ -70689,24 +70925,24 @@ function __c701(j: number): any {
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c702(j: number): any {
+function __c705(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          analyzer: S.optional(__S(22460, __c701, 28)),
-          char_filter: S.optional(__S(22461, __c701, 29)),
-          filter: S.optional(__S(22462, __c701, 30)),
-          normalizer: S.optional(__S(22463, __c701, 31)),
-          tokenizer: S.optional(__S(22464, __c702, 0)),
+          analyzer: S.optional(__S(22556, __c704, 28)),
+          char_filter: S.optional(__S(22557, __c704, 29)),
+          filter: S.optional(__S(22558, __c704, 30)),
+          normalizer: S.optional(__S(22559, __c704, 31)),
+          tokenizer: S.optional(__S(22560, __c705, 0)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsAnalysis" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cache: S.optional(__S(22404, __c700, 4)),
+          cache: S.optional(__S(22500, __c703, 4)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsQueries" });
     case 3:
@@ -70767,13 +71003,13 @@ function __c702(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          bm25: S.optional(__S(22467, __c702, 3)),
-          dfi: S.optional(__S(22468, __c702, 4)),
-          dfr: S.optional(__S(22469, __c702, 5)),
-          ib: S.optional(__S(22470, __c702, 6)),
-          lmd: S.optional(__S(22471, __c702, 7)),
-          lmj: S.optional(__S(22472, __c702, 8)),
-          scripted_tfidf: S.optional(__S(22473, __c702, 9)),
+          bm25: S.optional(__S(22563, __c705, 3)),
+          dfi: S.optional(__S(22564, __c705, 4)),
+          dfr: S.optional(__S(22565, __c705, 5)),
+          ib: S.optional(__S(22566, __c705, 6)),
+          lmd: S.optional(__S(22567, __c705, 7)),
+          lmj: S.optional(__S(22568, __c705, 8)),
+          scripted_tfidf: S.optional(__S(22569, __c705, 9)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsSimilarity" });
     case 11:
@@ -70785,27 +71021,27 @@ function __c702(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          lucene_field: S.optional(__S(22475, __c702, 11)),
+          lucene_field: S.optional(__S(22571, __c705, 11)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsMappingDynamicProperties" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           coerce: S.optional(S.Unknown),
-          total_fields: S.optional(__S(22475, __c702, 11)),
-          depth: S.optional(__S(22475, __c702, 11)),
-          nested_fields: S.optional(__S(22475, __c702, 11)),
-          nested_objects: S.optional(__S(22475, __c702, 11)),
-          field_name_length: S.optional(__S(22475, __c702, 11)),
-          dimension_fields: S.optional(__S(22475, __c702, 11)),
+          total_fields: S.optional(__S(22571, __c705, 11)),
+          depth: S.optional(__S(22571, __c705, 11)),
+          nested_fields: S.optional(__S(22571, __c705, 11)),
+          nested_objects: S.optional(__S(22571, __c705, 11)),
+          field_name_length: S.optional(__S(22571, __c705, 11)),
+          dimension_fields: S.optional(__S(22571, __c705, 11)),
           ignore_malformed: S.optional(S.Unknown),
-          dynamic_properties: S.optional(__S(22476, __c702, 12)),
+          dynamic_properties: S.optional(__S(22572, __c705, 12)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsMapping" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          index: S.optional(__S(22442, __c701, 10)),
+          index: S.optional(__S(22538, __c704, 10)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexingSlowlogThresholds" });
     case 15:
@@ -70814,13 +71050,13 @@ function __c702(j: number): any {
           level: S.optional(S.String),
           source: S.optional(S.Unknown),
           reformat: S.optional(S.Unknown),
-          threshold: S.optional(__S(22478, __c702, 14)),
+          threshold: S.optional(__S(22574, __c705, 14)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexingSlowlog" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          slowlog: S.optional(__S(22479, __c702, 15)),
+          slowlog: S.optional(__S(22575, __c705, 15)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsIndexing" });
     case 17:
@@ -70832,7 +71068,7 @@ function __c702(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          memory: __S(22481, __c702, 17),
+          memory: __S(22577, __c705, 17),
         }),
       ).annotate({ identifier: "IndicesCommonIndexingPressure" });
     case 19:
@@ -70844,8 +71080,8 @@ function __c702(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          mmap: S.optional(__S(22405, __c700, 5)),
-          nio: S.optional(__S(22405, __c700, 5)),
+          mmap: S.optional(__S(22501, __c703, 5)),
+          nio: S.optional(__S(22501, __c703, 5)),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsStoreHybrid" });
     case 21:
@@ -70855,8 +71091,8 @@ function __c702(j: number): any {
           factory: S.optional(S.String),
           data_locality: S.optional(S.String),
           allow_mmap: S.optional(S.Unknown),
-          fs: S.optional(__S(22483, __c702, 19)),
-          hybrid: S.optional(__S(22484, __c702, 20)),
+          fs: S.optional(__S(22579, __c705, 19)),
+          hybrid: S.optional(__S(22580, __c705, 20)),
           preload: S.optional(__S(32, __c1, 0)),
           stats_refresh_interval: S.optional(S.String),
         }),
@@ -70877,7 +71113,7 @@ function __c702(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          default: S.optional(__S(22487, __c702, 23)),
+          default: S.optional(__S(22583, __c705, 23)),
           max_base_metrics: S.optional(S.Unknown),
           max_date_intervals: S.optional(S.Unknown),
           max_dimensions: S.optional(S.Unknown),
@@ -70886,8 +71122,8 @@ function __c702(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          default: S.optional(__S(22486, __c702, 22)),
-          field: S.optional(__S(22488, __c702, 24)),
+          default: S.optional(__S(22582, __c705, 22)),
+          field: S.optional(__S(22584, __c705, 24)),
           max_fields: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "IndicesCommonIndexSettingsStarTree" });
@@ -70901,7 +71137,7 @@ function __c702(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          init: S.optional(__S(22490, __c702, 26)),
+          init: S.optional(__S(22586, __c705, 26)),
         }),
       ).annotate({ identifier: "IndicesCommonIngestionSourcePointer" });
     case 28:
@@ -70922,37 +71158,37 @@ function __c702(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          pointer: S.optional(__S(22491, __c702, 27)),
+          pointer: S.optional(__S(22587, __c705, 27)),
           pointer_init_reset: S.optional(S.String.pipe(T.Body("pointer.init.reset"))),
           pointer_init_reset_value: S.optional(S.Unknown.pipe(T.Body("pointer.init.reset.value"))),
           error_strategy: S.optional(S.String),
-          warmup: S.optional(__S(22492, __c702, 28)),
+          warmup: S.optional(__S(22588, __c705, 28)),
           pointer_based_lag_update_interval: S.optional(S.String),
-          poll: S.optional(__S(22493, __c702, 29)),
+          poll: S.optional(__S(22589, __c705, 29)),
           poll_max_batch_size: S.optional(S.Unknown.pipe(T.Body("poll.max_batch_size"))),
           poll_timeout: S.optional(S.Unknown.pipe(T.Body("poll.timeout"))),
           num_processor_threads: S.optional(S.Unknown),
           internal_queue_size: S.optional(S.Unknown),
-          param: S.optional(__S(9344, __c292, 0)),
+          param: S.optional(__S(9312, __c291, 0)),
           all_active: S.optional(S.Unknown),
           mapper_type: S.optional(S.String),
           decoder_type: S.optional(S.String),
-          decoder_settings: S.optional(__S(23808, __c744, 0)),
-          mapper_settings: S.optional(__S(9344, __c292, 0)),
+          decoder_settings: S.optional(__S(23904, __c747, 0)),
+          mapper_settings: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "IndicesCommonIngestionSource" });
     case 31:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            index: S.optional(__S(22495, __c702, 31)),
+            index: S.optional(__S(22591, __c705, 31)),
             mode: S.optional(S.String),
             routing_path: S.optional(S.Unknown),
-            soft_deletes: S.optional(__S(22434, __c701, 2)),
+            soft_deletes: S.optional(__S(22530, __c704, 2)),
             soft_deletes_retention_lease_period: S.optional(
               S.String.pipe(T.Body("soft_deletes.retention_lease.period")),
             ),
-            sort: S.optional(__S(22435, __c701, 3)),
+            sort: S.optional(__S(22531, __c704, 3)),
             number_of_shards: S.optional(S.Unknown),
             number_of_replicas: S.optional(S.Unknown),
             number_of_routing_shards: S.optional(S.Unknown),
@@ -70962,11 +71198,11 @@ function __c702(j: number): any {
             load_fixed_bitset_filters_eagerly: S.optional(S.Unknown),
             hidden: S.optional(S.Unknown),
             auto_expand_replicas: S.optional(S.String),
-            merge: S.optional(__S(22438, __c701, 6)),
+            merge: S.optional(__S(22534, __c704, 6)),
             merge_scheduler_max_thread_count: S.optional(
               S.Unknown.pipe(T.Body("merge.scheduler.max_thread_count")),
             ),
-            search: S.optional(__S(22446, __c701, 14)),
+            search: S.optional(__S(22542, __c704, 14)),
             search_idle_after: S.optional(S.String.pipe(T.Body("search.idle.after"))),
             refresh_interval: S.optional(S.String),
             max_result_window: S.optional(S.Unknown),
@@ -70976,7 +71212,7 @@ function __c702(j: number): any {
             max_script_fields: S.optional(S.Unknown),
             max_ngram_diff: S.optional(S.Unknown),
             max_shingle_diff: S.optional(S.Unknown),
-            blocks: S.optional(__S(22447, __c701, 15)),
+            blocks: S.optional(__S(22543, __c704, 15)),
             blocks_read_only: S.optional(S.Unknown.pipe(T.Body("blocks.read_only"))),
             blocks_read_only_allow_delete: S.optional(
               S.Unknown.pipe(T.Body("blocks.read_only_allow_delete")),
@@ -70985,54 +71221,54 @@ function __c702(j: number): any {
             blocks_write: S.optional(S.Unknown.pipe(T.Body("blocks.write"))),
             blocks_metadata: S.optional(S.Unknown.pipe(T.Body("blocks.metadata"))),
             max_refresh_listeners: S.optional(S.Unknown),
-            analyze: S.optional(__S(22448, __c701, 16)),
+            analyze: S.optional(__S(22544, __c704, 16)),
             analyze_max_token_count: S.optional(S.Unknown.pipe(T.Body("analyze.max_token_count"))),
-            highlight: S.optional(__S(22449, __c701, 17)),
+            highlight: S.optional(__S(22545, __c704, 17)),
             highlight_max_analyzed_offset: S.optional(
               S.Unknown.pipe(T.Body("highlight.max_analyzed_offset")),
             ),
             max_terms_count: S.optional(S.Unknown),
             max_regex_length: S.optional(S.Unknown),
-            routing: S.optional(__S(22451, __c701, 19)),
+            routing: S.optional(__S(22547, __c704, 19)),
             gc_deletes: S.optional(S.String),
             default_pipeline: S.optional(S.String),
             final_pipeline: S.optional(S.String),
-            lifecycle: S.optional(__S(22453, __c701, 21)),
+            lifecycle: S.optional(__S(22549, __c704, 21)),
             lifecycle_name: S.optional(S.String.pipe(T.Body("lifecycle.name"))),
             provided_name: S.optional(S.String),
             creation_date: S.optional(S.Unknown),
             creation_date_string: S.optional(S.Unknown),
             uuid: S.optional(S.String),
-            version: S.optional(__S(22454, __c701, 22)),
+            version: S.optional(__S(22550, __c704, 22)),
             verified_before_close: S.optional(S.Unknown),
             format: S.optional(S.Unknown),
             max_slices_per_scroll: S.optional(S.Unknown),
-            translog: S.optional(__S(22457, __c701, 25)),
+            translog: S.optional(__S(22553, __c704, 25)),
             translog_durability: S.optional(S.String.pipe(T.Body("translog.durability"))),
             translog_flush_threshold_size: S.optional(
               S.String.pipe(T.Body("translog.flush_threshold_size")),
             ),
-            query_string: S.optional(__S(22458, __c701, 26)),
+            query_string: S.optional(__S(22554, __c704, 26)),
             query_string_lenient: S.optional(S.Unknown.pipe(T.Body("query_string.lenient"))),
             priority: S.optional(S.Unknown),
             top_metrics_max_size: S.optional(S.Unknown),
-            analysis: S.optional(__S(22465, __c702, 1)),
-            settings: S.optional(__S(22495, __c702, 31)),
-            queries: S.optional(__S(22466, __c702, 2)),
-            similarity: S.optional(__S(22474, __c702, 10)),
-            mapping: S.optional(__S(22477, __c702, 13)),
-            indexing: S.optional(__S(22480, __c702, 16)),
-            indexing_pressure: S.optional(__S(22482, __c702, 18)),
-            store: S.optional(__S(22485, __c702, 21)),
+            analysis: S.optional(__S(22561, __c705, 1)),
+            settings: S.optional(__S(22591, __c705, 31)),
+            queries: S.optional(__S(22562, __c705, 2)),
+            similarity: S.optional(__S(22570, __c705, 10)),
+            mapping: S.optional(__S(22573, __c705, 13)),
+            indexing: S.optional(__S(22576, __c705, 16)),
+            indexing_pressure: S.optional(__S(22578, __c705, 18)),
+            store: S.optional(__S(22581, __c705, 21)),
             knn: S.optional(S.Unknown),
             knn_algo_param_ef_search: S.optional(
               S.Unknown.pipe(T.Body("knn.algo_param.ef_search")),
             ),
             composite_index_star_tree: S.optional(
-              __S(22489, __c702, 25).pipe(T.Body("composite_index.star_tree")),
+              __S(22585, __c705, 25).pipe(T.Body("composite_index.star_tree")),
             ),
-            ingestion_source: S.optional(__S(22494, __c702, 30)),
-            replication: S.optional(__S(22459, __c701, 27)),
+            ingestion_source: S.optional(__S(22590, __c705, 30)),
+            replication: S.optional(__S(22555, __c704, 27)),
             replication_type: S.optional(S.String.pipe(T.Body("replication.type"))),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -71040,7 +71276,70 @@ function __c702(j: number): any {
       ).annotate({ identifier: "IndicesCommonIndexSettings" });
   }
 }
-function __c703(j: number): any {
+function __c706(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_security/api/rolesmapping", code: 200 })),
+      ).annotate({ identifier: "SecurityGetRoleMappingsRequest" });
+  }
+}
+function __c707(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_security/api/roles", code: 200 })),
+      ).annotate({ identifier: "SecurityGetRolesRequest" });
+  }
+}
+function __c708(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          show_dn: S.optional(S.Unknown.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_opendistro/_security/sslinfo", code: 200 })),
+      ).annotate({ identifier: "SecurityGetSslinfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          principal: S.NullOr(S.String),
+          peer_certificates: S.Unknown,
+          peer_certificates_list: S.optional(S.NullOr(__S(32, __c1, 0))),
+          local_certificates_list: S.optional(__S(32, __c1, 0)),
+          ssl_protocol: S.NullOr(S.String),
+          ssl_cipher: S.NullOr(S.String),
+          ssl_openssl_available: S.optional(S.Boolean),
+          ssl_openssl_version: S.optional(S.Unknown),
+          ssl_openssl_version_string: S.optional(S.NullOr(S.String)),
+          ssl_openssl_non_available_cause: S.optional(S.NullOr(S.String)),
+          ssl_openssl_supports_key_manager_factory: S.optional(S.Boolean),
+          ssl_openssl_supports_hostname_validation: S.optional(S.Boolean),
+          ssl_provider_http: S.NullOr(S.String),
+          ssl_provider_transport_server: S.String,
+          ssl_provider_transport_client: S.String,
+        }),
+      ).annotate({ identifier: "SecurityCommonSSLInfo" });
+  }
+}
+function __c709(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71056,7 +71355,7 @@ function __c703(j: number): any {
       ).annotate({ identifier: "SecurityGetTenancyConfigRequest" });
   }
 }
-function __c704(j: number): any {
+function __c710(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71073,7 +71372,7 @@ function __c704(j: number): any {
       ).annotate({ identifier: "SecurityGetTenantRequest" });
   }
 }
-function __c705(j: number): any {
+function __c711(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71085,14 +71384,14 @@ function __c705(j: number): any {
         }),
       ).annotate({ identifier: "SecurityCommonTenant" });
     case 1:
-      return S.Record(S.String, __S(22560, __c705, 0));
+      return S.Record(S.String, __S(22752, __c711, 0));
     case 2:
-      return S.suspend(() => __S(22561, __c705, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(22753, __c711, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetTenantResponse",
       });
   }
 }
-function __c706(j: number): any {
+function __c712(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71106,7 +71405,7 @@ function __c706(j: number): any {
       ).annotate({ identifier: "SecurityGetTenantsRequest" });
   }
 }
-function __c707(j: number): any {
+function __c713(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71127,7 +71426,7 @@ function __c707(j: number): any {
       ).annotate({ identifier: "SecurityGetUserRequest" });
   }
 }
-function __c708(j: number): any {
+function __c714(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71137,21 +71436,21 @@ function __c708(j: number): any {
           reserved: S.optional(S.Boolean),
           hidden: S.optional(S.Boolean),
           backend_roles: S.optional(__S(32, __c1, 0)),
-          attributes: S.optional(__S(23808, __c744, 0)),
+          attributes: S.optional(__S(23904, __c747, 0)),
           description: S.optional(S.String),
           opendistro_security_roles: S.optional(__S(32, __c1, 0)),
           static: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SecurityCommonUser" });
     case 1:
-      return S.Record(S.String, __S(22656, __c708, 0));
+      return S.Record(S.String, __S(22848, __c714, 0));
     case 2:
-      return S.suspend(() => __S(22657, __c708, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(22849, __c714, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetUserResponse",
       });
   }
 }
-function __c709(j: number): any {
+function __c715(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71168,7 +71467,7 @@ function __c709(j: number): any {
       ).annotate({ identifier: "SecurityGetUserLegacyRequest" });
   }
 }
-function __c710(j: number): any {
+function __c716(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71182,7 +71481,7 @@ function __c710(j: number): any {
       ).annotate({ identifier: "SecurityGetUsersRequest" });
   }
 }
-function __c711(j: number): any {
+function __c717(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71196,81 +71495,7 @@ function __c711(j: number): any {
       ).annotate({ identifier: "SecurityGetUsersLegacyRequest" });
   }
 }
-function __c712(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.String.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_security/health", code: 200 })),
-      ).annotate({ identifier: "SecurityHealthRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.NullOr(S.String)),
-          mode: S.optional(S.String),
-          status: S.optional(S.String),
-          settings: S.optional(__S(9344, __c292, 0)),
-        }),
-      ).annotate({ identifier: "SecurityCommonHealthInfo" });
-  }
-}
-function __c713(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_security/api/migrate", code: 200 })),
-      ).annotate({ identifier: "SecurityMigrateRequest" });
-  }
-}
-function __c714(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action_group: S.String.pipe(T.Label()),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/_plugins/_security/api/actiongroups/{action_group}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SecurityPatchActionGroupRequest" });
-  }
-}
-function __c715(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          op: S.String,
-          path: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "SecurityCommonPatchOperation" });
-    case 1:
-      return S.Array(__S(22880, __c715, 0));
-  }
-}
-function __c716(j: number): any {
+function __c718(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71289,51 +71514,28 @@ function __c716(j: number): any {
       ).annotate({ identifier: "ClusterGetComponentTemplateByNameRequest" });
   }
 }
-function __c717(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/_plugins/_security/api/actiongroups", code: 200 }),
-        ),
-      ).annotate({ identifier: "SecurityPatchActionGroupsRequest" });
-  }
-}
-function __c718(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/allowlist", code: 200 })),
-      ).annotate({ identifier: "SecurityPatchAllowlistRequest" });
-  }
-}
 function __c719(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          mode: S.optional(S.String.pipe(T.Query())),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/audit", code: 200 })),
-      ).annotate({ identifier: "SecurityPatchAuditConfigurationRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_security/health", code: 200 })),
+      ).annotate({ identifier: "SecurityHealthRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.NullOr(S.String)),
+          mode: S.optional(S.String),
+          status: S.optional(S.String),
+          settings: S.optional(__S(9312, __c291, 0)),
+        }),
+      ).annotate({ identifier: "SecurityCommonHealthInfo" });
   }
 }
 function __c720(j: number): any {
@@ -71346,11 +71548,8 @@ function __c720(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/_plugins/_security/api/securityconfig", code: 200 }),
-        ),
-      ).annotate({ identifier: "SecurityPatchConfigurationRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_security/api/migrate", code: 200 })),
+      ).annotate({ identifier: "SecurityMigrateRequest" });
   }
 }
 function __c721(j: number): any {
@@ -71358,21 +71557,21 @@ function __c721(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cluster_name: S.String.pipe(T.Label()),
+          action_group: S.String.pipe(T.Label()),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: S.optional(__S(22881, __c715, 1).pipe(T.HttpBody())),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
-            uri: "/_plugins/_security/api/nodesdn/{cluster_name}",
+            uri: "/_plugins/_security/api/actiongroups/{action_group}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "SecurityPatchDistinguishedNameRequest" });
+      ).annotate({ identifier: "SecurityPatchActionGroupRequest" });
   }
 }
 function __c722(j: number): any {
@@ -71380,14 +71579,13 @@ function __c722(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/nodesdn", code: 200 })),
-      ).annotate({ identifier: "SecurityPatchDistinguishedNamesRequest" });
+          op: S.String,
+          path: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "SecurityCommonPatchOperation" });
+    case 1:
+      return S.Array(__S(23104, __c722, 0));
   }
 }
 function __c723(j: number): any {
@@ -71395,17 +71593,16 @@ function __c723(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          role: S.String.pipe(T.Label()),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
         }).pipe(
-          T.Http({ method: "PATCH", uri: "/_plugins/_security/api/roles/{role}", code: 200 }),
+          T.Http({ method: "PATCH", uri: "/_plugins/_security/api/actiongroups", code: 200 }),
         ),
-      ).annotate({ identifier: "SecurityPatchRoleRequest" });
+      ).annotate({ identifier: "SecurityPatchActionGroupsRequest" });
   }
 }
 function __c724(j: number): any {
@@ -71413,21 +71610,14 @@ function __c724(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          role: S.String.pipe(T.Label()),
           pretty: S.optional(S.Boolean.pipe(T.Query())),
           human: S.optional(S.Boolean.pipe(T.Query())),
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/_plugins/_security/api/rolesmapping/{role}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SecurityPatchRoleMappingRequest" });
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/allowlist", code: 200 })),
+      ).annotate({ identifier: "SecurityPatchAllowlistRequest" });
   }
 }
 function __c725(j: number): any {
@@ -71440,11 +71630,9 @@ function __c725(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/_plugins/_security/api/rolesmapping", code: 200 }),
-        ),
-      ).annotate({ identifier: "SecurityPatchRoleMappingsRequest" });
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/audit", code: 200 })),
+      ).annotate({ identifier: "SecurityPatchAuditConfigurationRequest" });
   }
 }
 function __c726(j: number): any {
@@ -71457,12 +71645,69 @@ function __c726(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/roles", code: 200 })),
-      ).annotate({ identifier: "SecurityPatchRolesRequest" });
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/_plugins/_security/api/securityconfig", code: 200 }),
+        ),
+      ).annotate({ identifier: "SecurityPatchConfigurationRequest" });
   }
 }
 function __c727(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cluster_name: S.String.pipe(T.Label()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          body: S.optional(__S(23105, __c722, 1).pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/_plugins/_security/api/nodesdn/{cluster_name}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SecurityPatchDistinguishedNameRequest" });
+  }
+}
+function __c728(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/nodesdn", code: 200 })),
+      ).annotate({ identifier: "SecurityPatchDistinguishedNamesRequest" });
+  }
+}
+function __c729(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String.pipe(T.Label()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/_plugins/_security/api/roles/{role}", code: 200 }),
+        ),
+      ).annotate({ identifier: "SecurityPatchRoleRequest" });
+  }
+}
+function __c730(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71483,15 +71728,69 @@ function __c727(j: number): any {
       ).annotate({ identifier: "ClusterGetDecommissionAwarenessRequest" });
   }
 }
-function __c728(j: number): any {
+function __c731(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(23808, __c744, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(23904, __c747, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ClusterGetDecommissionAwarenessResponse",
       });
   }
 }
-function __c729(j: number): any {
+function __c732(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String.pipe(T.Label()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/_plugins/_security/api/rolesmapping/{role}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SecurityPatchRoleMappingRequest" });
+  }
+}
+function __c733(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/_plugins/_security/api/rolesmapping", code: 200 }),
+        ),
+      ).annotate({ identifier: "SecurityPatchRoleMappingsRequest" });
+  }
+}
+function __c734(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/roles", code: 200 })),
+      ).annotate({ identifier: "SecurityPatchRolesRequest" });
+  }
+}
+function __c735(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71502,14 +71801,14 @@ function __c729(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/_plugins/_security/api/tenants/{tenant}", code: 200 }),
         ),
       ).annotate({ identifier: "SecurityPatchTenantRequest" });
   }
 }
-function __c730(j: number): any {
+function __c736(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71519,12 +71818,12 @@ function __c730(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/_plugins/_security/api/tenants", code: 200 })),
       ).annotate({ identifier: "SecurityPatchTenantsRequest" });
   }
 }
-function __c731(j: number): any {
+function __c737(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71535,7 +71834,7 @@ function __c731(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -71546,7 +71845,7 @@ function __c731(j: number): any {
       ).annotate({ identifier: "SecurityPatchUserRequest" });
   }
 }
-function __c732(j: number): any {
+function __c738(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71556,14 +71855,14 @@ function __c732(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          body: __S(22881, __c715, 1).pipe(T.HttpBody()),
+          body: __S(23105, __c722, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/_plugins/_security/api/internalusers", code: 200 }),
         ),
       ).annotate({ identifier: "SecurityPatchUsersRequest" });
   }
 }
-function __c733(j: number): any {
+function __c739(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71577,7 +71876,7 @@ function __c733(j: number): any {
       ).annotate({ identifier: "SecurityPostDashboardsInfoRequest" });
   }
 }
-function __c734(j: number): any {
+function __c740(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71593,7 +71892,7 @@ function __c734(j: number): any {
       ).annotate({ identifier: "SecurityReloadHttpCertificatesRequest" });
   }
 }
-function __c735(j: number): any {
+function __c741(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71613,59 +71912,7 @@ function __c735(j: number): any {
       ).annotate({ identifier: "SecurityReloadTransportCertificatesRequest" });
   }
 }
-function __c736(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_security/tenantinfo", code: 200 })),
-      ).annotate({ identifier: "SecurityTenantInfoRequest" });
-  }
-}
-function __c737(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          compliance: S.optional(__S(21600, __c675, 0)),
-          enabled: S.optional(S.Boolean),
-          audit: S.optional(__S(21601, __c675, 1)),
-        }).pipe(T.Http({ method: "PUT", uri: "/_plugins/_security/api/audit/config", code: 200 })),
-      ).annotate({ identifier: "SecurityUpdateAuditConfigurationRequest" });
-  }
-}
-function __c738(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          dynamic: S.optional(__S(21697, __c678, 1)),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/_plugins/_security/api/securityconfig/config",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SecurityUpdateConfigurationRequest" });
-  }
-}
-function __c739(j: number): any {
+function __c742(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -71679,34 +71926,34 @@ function __c739(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          aggregations: S.optional(__S(23788, __c743, 12)),
-          collapse: S.optional(__S(23957, __c748, 21)),
+          aggregations: S.optional(__S(23884, __c746, 12)),
+          collapse: S.optional(__S(24053, __c751, 21)),
           explain: S.optional(S.Boolean),
-          ext: S.optional(__S(9344, __c292, 0)),
+          ext: S.optional(__S(9312, __c291, 0)),
           from: S.optional(S.Number),
-          highlight: S.optional(__S(23959, __c748, 23)),
+          highlight: S.optional(__S(24055, __c751, 23)),
           track_total_hits: S.optional(S.Unknown),
-          indices_boost: S.optional(__S(23789, __c743, 13)),
-          docvalue_fields: S.optional(__S(23958, __c748, 22)),
+          indices_boost: S.optional(__S(23885, __c746, 13)),
+          docvalue_fields: S.optional(__S(24054, __c751, 22)),
           min_score: S.optional(S.Number),
-          post_filter: S.optional(__S(24025, __c750, 25)),
+          post_filter: S.optional(__S(24121, __c753, 25)),
           profile: S.optional(S.Boolean),
-          query: S.optional(__S(24025, __c750, 25)),
-          script_fields: S.optional(__S(23961, __c748, 25)),
-          search_after: S.optional(__S(19010, __c594, 2)),
+          query: S.optional(__S(24121, __c753, 25)),
+          script_fields: S.optional(__S(24057, __c751, 25)),
+          search_after: S.optional(__S(18978, __c593, 2)),
           size: S.optional(S.Number),
-          slice: S.optional(__S(24032, __c751, 0)),
+          slice: S.optional(__S(24128, __c754, 0)),
           sort: S.optional(S.Unknown),
           _source: S.optional(S.Unknown),
-          fields: S.optional(__S(23958, __c748, 22)),
-          suggest: S.optional(__S(23790, __c743, 14)),
+          fields: S.optional(__S(24054, __c751, 22)),
+          suggest: S.optional(__S(23886, __c746, 14)),
           terminate_after: S.optional(S.Number),
           timeout: S.optional(S.String),
           track_scores: S.optional(S.Boolean),
           version: S.optional(S.Boolean),
           seq_no_primary_term: S.optional(S.Boolean),
           stored_fields: S.optional(S.Unknown),
-          pit: S.optional(__S(23791, __c743, 15)),
+          pit: S.optional(__S(23887, __c746, 15)),
           stats: S.optional(__S(32, __c1, 0)),
           search_pipeline: S.optional(S.Unknown),
           verbose_pipeline: S.optional(S.Boolean),
@@ -71714,7 +71961,7 @@ function __c739(j: number): any {
       ).annotate({ identifier: "AsynchronousSearchSearchRequest" });
   }
 }
-function __c740(j: number): any {
+function __c743(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -71722,21 +71969,21 @@ function __c740(j: number): any {
       });
   }
 }
-function __c741(j: number): any {
+function __c744(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
     case 1:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(23787, __c743, 11)),
+        /*@__PURE__*/ S.suspend(() => __S(23883, __c746, 11)),
       );
     case 2:
-      return S.Record(S.String, __S(24025, __c750, 25));
+      return S.Record(S.String, __S(24121, __c753, 25));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(__S(23714, __c741, 2)),
+          filters: S.optional(__S(23810, __c744, 2)),
         }),
       ).annotate({ identifier: "CommonAggregationsAdjacencyMatrixAggregationFields" });
     case 4:
@@ -71748,7 +71995,7 @@ function __c741(j: number): any {
           minimum_interval: S.optional(S.String),
           missing: S.optional(S.Unknown),
           offset: S.optional(S.String),
-          params: S.optional(__S(9344, __c292, 0)),
+          params: S.optional(__S(9312, __c291, 0)),
           script: S.optional(S.Unknown),
           time_zone: S.optional(S.String),
         }),
@@ -71868,22 +72115,22 @@ function __c741(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          terms: S.optional(__S(23724, __c741, 12)),
-          histogram: S.optional(__S(23725, __c741, 13)),
-          date_histogram: S.optional(__S(23726, __c741, 14)),
-          geotile_grid: S.optional(__S(23727, __c741, 15)),
+          terms: S.optional(__S(23820, __c744, 12)),
+          histogram: S.optional(__S(23821, __c744, 13)),
+          date_histogram: S.optional(__S(23822, __c744, 14)),
+          geotile_grid: S.optional(__S(23823, __c744, 15)),
         }),
       ).annotate({ identifier: "CommonAggregationsCompositeAggregationSource" });
     case 17:
-      return S.Record(S.String, __S(23728, __c741, 16));
+      return S.Record(S.String, __S(23824, __c744, 16));
     case 18:
-      return S.Array(__S(23729, __c741, 17));
+      return S.Array(__S(23825, __c744, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          after: S.optional(__S(23712, __c741, 0)),
+          after: S.optional(__S(23808, __c744, 0)),
           size: S.optional(S.Number),
-          sources: S.optional(__S(23730, __c741, 18)),
+          sources: S.optional(__S(23826, __c744, 18)),
         }),
       ).annotate({ identifier: "CommonAggregationsCompositeAggregationFields" });
     case 20:
@@ -71904,8 +72151,8 @@ function __c741(j: number): any {
       return S.suspend(() =>
         S.Struct({
           calendar_interval: S.optional(S.Unknown),
-          extended_bounds: S.optional(__S(23732, __c741, 20)),
-          hard_bounds: S.optional(__S(23732, __c741, 20)),
+          extended_bounds: S.optional(__S(23828, __c744, 20)),
+          hard_bounds: S.optional(__S(23828, __c744, 20)),
           field: S.optional(S.String),
           fixed_interval: S.optional(S.String),
           format: S.optional(S.String),
@@ -71913,8 +72160,8 @@ function __c741(j: number): any {
           min_doc_count: S.optional(S.Number),
           missing: S.optional(S.Unknown),
           offset: S.optional(S.String),
-          order: S.optional(__S(23733, __c741, 21)),
-          params: S.optional(__S(9344, __c292, 0)),
+          order: S.optional(__S(23829, __c744, 21)),
+          params: S.optional(__S(9312, __c291, 0)),
           script: S.optional(S.Unknown),
           time_zone: S.optional(S.String),
           keyed: S.optional(S.Boolean),
@@ -71929,14 +72176,14 @@ function __c741(j: number): any {
         }),
       ).annotate({ identifier: "CommonAggregationsDateRangeExpression" });
     case 24:
-      return S.Array(__S(23735, __c741, 23));
+      return S.Array(__S(23831, __c744, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
           format: S.optional(S.String),
           missing: S.optional(S.NullOr(S.Unknown)),
-          ranges: S.optional(__S(23736, __c741, 24)),
+          ranges: S.optional(__S(23832, __c744, 24)),
           time_zone: S.optional(S.String),
           keyed: S.optional(S.Boolean),
         }),
@@ -71973,7 +72220,7 @@ function __c741(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          filters: S.optional(__S(9344, __c292, 0)),
+          filters: S.optional(__S(9312, __c291, 0)),
           other_bucket: S.optional(S.Boolean),
           other_bucket_key: S.optional(S.String),
           keyed: S.optional(S.Boolean),
@@ -72000,7 +72247,7 @@ function __c741(j: number): any {
       ).annotate({ identifier: "CommonAggregationsGeoCentroidAggregation" });
   }
 }
-function __c742(j: number): any {
+function __c745(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -72011,14 +72258,14 @@ function __c742(j: number): any {
         }),
       ).annotate({ identifier: "CommonAggregationsAggregationRange" });
     case 1:
-      return S.Array(__S(23744, __c742, 0));
+      return S.Array(__S(23840, __c745, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           distance_type: S.optional(S.String),
           field: S.optional(S.String),
           origin: S.optional(S.Unknown),
-          ranges: S.optional(__S(23745, __c742, 1)),
+          ranges: S.optional(__S(23841, __c745, 1)),
           unit: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonAggregationsGeoDistanceAggregationFields" });
@@ -72045,14 +72292,14 @@ function __c742(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          extended_bounds: S.optional(__S(23732, __c741, 20)),
-          hard_bounds: S.optional(__S(23732, __c741, 20)),
+          extended_bounds: S.optional(__S(23828, __c744, 20)),
+          hard_bounds: S.optional(__S(23828, __c744, 20)),
           field: S.optional(S.String),
           interval: S.optional(S.Number),
           min_doc_count: S.optional(S.Number),
           missing: S.optional(S.Number),
           offset: S.optional(S.Number),
-          order: S.optional(__S(23733, __c741, 21)),
+          order: S.optional(__S(23829, __c744, 21)),
           script: S.optional(S.Unknown),
           format: S.optional(S.String),
           keyed: S.optional(S.Boolean),
@@ -72067,19 +72314,19 @@ function __c742(j: number): any {
         }),
       ).annotate({ identifier: "CommonAggregationsIpRangeAggregationRange" });
     case 7:
-      return S.Array(__S(23750, __c742, 6));
+      return S.Array(__S(23846, __c745, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
-          ranges: S.optional(__S(23751, __c742, 7)),
+          ranges: S.optional(__S(23847, __c745, 7)),
         }),
       ).annotate({ identifier: "CommonAggregationsIpRangeAggregationFields" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.Unknown),
-          missing: S.optional(__S(23840, __c745, 0)),
+          missing: S.optional(__S(23936, __c748, 0)),
           mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonAggregationsMatrixStatsAggregation" });
@@ -72140,18 +72387,18 @@ function __c742(j: number): any {
         }),
       ).annotate({ identifier: "CommonAggregationsMultiTermLookup" });
     case 16:
-      return S.Array(__S(23759, __c742, 15));
+      return S.Array(__S(23855, __c745, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           collect_mode: S.optional(S.String),
-          order: S.optional(__S(23733, __c741, 21)),
+          order: S.optional(__S(23829, __c744, 21)),
           min_doc_count: S.optional(S.Number),
           shard_min_doc_count: S.optional(S.Number),
           shard_size: S.optional(S.Number),
           show_term_doc_count_error: S.optional(S.Boolean),
           size: S.optional(S.Number),
-          terms: __S(23760, __c742, 16),
+          terms: __S(23856, __c745, 16),
         }),
       ).annotate({ identifier: "CommonAggregationsMultiTermsAggregationFields" });
     case 18:
@@ -72189,9 +72436,9 @@ function __c742(j: number): any {
           script: S.optional(S.Unknown),
           format: S.optional(S.String),
           keyed: S.optional(S.Boolean),
-          values: S.optional(__S(23904, __c747, 0)),
-          hdr: S.optional(__S(23764, __c742, 20)),
-          tdigest: S.optional(__S(23765, __c742, 21)),
+          values: S.optional(__S(24000, __c750, 0)),
+          hdr: S.optional(__S(23860, __c745, 20)),
+          tdigest: S.optional(__S(23861, __c745, 21)),
         }),
       ).annotate({ identifier: "CommonAggregationsPercentileRanksAggregation" });
     case 23:
@@ -72202,9 +72449,9 @@ function __c742(j: number): any {
           script: S.optional(S.Unknown),
           format: S.optional(S.String),
           keyed: S.optional(S.Boolean),
-          percents: S.optional(__S(23904, __c747, 0)),
-          hdr: S.optional(__S(23764, __c742, 20)),
-          tdigest: S.optional(__S(23765, __c742, 21)),
+          percents: S.optional(__S(24000, __c750, 0)),
+          hdr: S.optional(__S(23860, __c745, 20)),
+          tdigest: S.optional(__S(23861, __c745, 21)),
         }),
       ).annotate({ identifier: "CommonAggregationsPercentilesAggregation" });
     case 24:
@@ -72213,7 +72460,7 @@ function __c742(j: number): any {
           buckets_path: S.optional(S.Unknown),
           format: S.optional(S.String),
           gap_policy: S.optional(S.String),
-          percents: S.optional(__S(23904, __c747, 0)),
+          percents: S.optional(__S(24000, __c750, 0)),
         }),
       ).annotate({ identifier: "CommonAggregationsPercentilesBucketAggregation" });
     case 25:
@@ -72221,7 +72468,7 @@ function __c742(j: number): any {
         S.Struct({
           field: S.optional(S.String),
           missing: S.optional(S.Number),
-          ranges: S.optional(__S(23745, __c742, 1)),
+          ranges: S.optional(__S(23841, __c745, 1)),
           script: S.optional(S.Unknown),
           keyed: S.optional(S.Boolean),
           format: S.optional(S.String),
@@ -72265,7 +72512,7 @@ function __c742(j: number): any {
           combine_script: S.optional(S.Unknown),
           init_script: S.optional(S.Unknown),
           map_script: S.optional(S.Unknown),
-          params: S.optional(__S(9344, __c292, 0)),
+          params: S.optional(__S(9312, __c291, 0)),
           reduce_script: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CommonAggregationsScriptedMetricAggregation" });
@@ -72287,7 +72534,7 @@ function __c742(j: number): any {
       ).annotate({ identifier: "CommonAggregationsChiSquareHeuristic" });
   }
 }
-function __c743(j: number): any {
+function __c746(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -72305,18 +72552,18 @@ function __c743(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          background_filter: S.optional(__S(24025, __c750, 25)),
-          chi_square: S.optional(__S(23775, __c742, 31)),
+          background_filter: S.optional(__S(24121, __c753, 25)),
+          chi_square: S.optional(__S(23871, __c745, 31)),
           exclude: S.optional(S.Unknown),
           execution_hint: S.optional(S.String),
           field: S.optional(S.String),
-          gnd: S.optional(__S(23776, __c743, 0)),
+          gnd: S.optional(__S(23872, __c746, 0)),
           include: S.optional(S.Unknown),
           jlh: S.optional(S.Unknown),
           min_doc_count: S.optional(S.Number),
-          mutual_information: S.optional(__S(23777, __c743, 1)),
+          mutual_information: S.optional(__S(23873, __c746, 1)),
           percentage: S.optional(S.Unknown),
-          script_heuristic: S.optional(__S(23948, __c748, 12)),
+          script_heuristic: S.optional(__S(24044, __c751, 12)),
           shard_min_doc_count: S.optional(S.Number),
           shard_size: S.optional(S.Number),
           size: S.optional(S.Number),
@@ -72325,19 +72572,19 @@ function __c743(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          background_filter: S.optional(__S(24025, __c750, 25)),
-          chi_square: S.optional(__S(23775, __c742, 31)),
+          background_filter: S.optional(__S(24121, __c753, 25)),
+          chi_square: S.optional(__S(23871, __c745, 31)),
           exclude: S.optional(S.Unknown),
           execution_hint: S.optional(S.String),
           field: S.optional(S.String),
           filter_duplicate_text: S.optional(S.Boolean),
-          gnd: S.optional(__S(23776, __c743, 0)),
+          gnd: S.optional(__S(23872, __c746, 0)),
           include: S.optional(S.Unknown),
           jlh: S.optional(S.Unknown),
           min_doc_count: S.optional(S.Number),
-          mutual_information: S.optional(__S(23777, __c743, 1)),
+          mutual_information: S.optional(__S(23873, __c746, 1)),
           percentage: S.optional(S.Unknown),
-          script_heuristic: S.optional(__S(23948, __c748, 12)),
+          script_heuristic: S.optional(__S(24044, __c751, 12)),
           shard_min_doc_count: S.optional(S.Number),
           shard_size: S.optional(S.Number),
           size: S.optional(S.Number),
@@ -72373,8 +72620,8 @@ function __c743(j: number): any {
           docvalue_fields: S.optional(S.Unknown),
           explain: S.optional(S.Boolean),
           from: S.optional(S.Number),
-          highlight: S.optional(__S(23959, __c748, 23)),
-          script_fields: S.optional(__S(23961, __c748, 25)),
+          highlight: S.optional(__S(24055, __c751, 23)),
+          script_fields: S.optional(__S(24057, __c751, 25)),
           size: S.optional(S.Number),
           sort: S.optional(S.Unknown),
           _source: S.optional(S.Unknown),
@@ -72389,14 +72636,14 @@ function __c743(j: number): any {
         S.Struct({
           field: S.String,
           script: S.optional(S.Unknown),
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
         }),
       ).annotate({ identifier: "CommonAggregationsTestPopulation" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          a: S.optional(__S(23782, __c743, 6)),
-          b: S.optional(__S(23782, __c743, 6)),
+          a: S.optional(__S(23878, __c746, 6)),
+          b: S.optional(__S(23878, __c746, 6)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonAggregationsTTestAggregation" });
@@ -72412,9 +72659,9 @@ function __c743(j: number): any {
       return S.suspend(() =>
         S.Struct({
           format: S.optional(S.String),
-          value: S.optional(__S(23784, __c743, 8)),
+          value: S.optional(__S(23880, __c746, 8)),
           value_type: S.optional(S.String),
-          weight: S.optional(__S(23784, __c743, 8)),
+          weight: S.optional(__S(23880, __c746, 8)),
         }),
       ).annotate({ identifier: "CommonAggregationsWeightedAverageAggregation" });
     case 10:
@@ -72429,80 +72676,80 @@ function __c743(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(9344, __c292, 0)),
-          aggregations: S.optional(__S(23713, __c741, 1)),
-          aggs: S.optional(__S(23713, __c741, 1)),
-          adjacency_matrix: S.optional(__S(23715, __c741, 3)),
-          auto_date_histogram: S.optional(__S(23716, __c741, 4)),
-          avg: S.optional(__S(23717, __c741, 5)),
-          avg_bucket: S.optional(__S(23718, __c741, 6)),
-          boxplot: S.optional(__S(23719, __c741, 7)),
-          bucket_script: S.optional(__S(23720, __c741, 8)),
-          bucket_selector: S.optional(__S(23720, __c741, 8)),
-          bucket_sort: S.optional(__S(23721, __c741, 9)),
-          cardinality: S.optional(__S(23722, __c741, 10)),
-          children: S.optional(__S(23723, __c741, 11)),
-          composite: S.optional(__S(23731, __c741, 19)),
-          cumulative_cardinality: S.optional(__S(23718, __c741, 6)),
-          cumulative_sum: S.optional(__S(23718, __c741, 6)),
-          date_histogram: S.optional(__S(23734, __c741, 22)),
-          date_range: S.optional(__S(23737, __c741, 25)),
-          derivative: S.optional(__S(23718, __c741, 6)),
-          diversified_sampler: S.optional(__S(23738, __c741, 26)),
-          extended_stats: S.optional(__S(23739, __c741, 27)),
-          extended_stats_bucket: S.optional(__S(23740, __c741, 28)),
-          filter: S.optional(__S(24025, __c750, 25)),
-          filters: S.optional(__S(23741, __c741, 29)),
-          geo_bounds: S.optional(__S(23742, __c741, 30)),
-          geo_centroid: S.optional(__S(23743, __c741, 31)),
-          geo_distance: S.optional(__S(23746, __c742, 2)),
-          geohash_grid: S.optional(__S(23747, __c742, 3)),
-          geotile_grid: S.optional(__S(23748, __c742, 4)),
+          meta: S.optional(__S(9312, __c291, 0)),
+          aggregations: S.optional(__S(23809, __c744, 1)),
+          aggs: S.optional(__S(23809, __c744, 1)),
+          adjacency_matrix: S.optional(__S(23811, __c744, 3)),
+          auto_date_histogram: S.optional(__S(23812, __c744, 4)),
+          avg: S.optional(__S(23813, __c744, 5)),
+          avg_bucket: S.optional(__S(23814, __c744, 6)),
+          boxplot: S.optional(__S(23815, __c744, 7)),
+          bucket_script: S.optional(__S(23816, __c744, 8)),
+          bucket_selector: S.optional(__S(23816, __c744, 8)),
+          bucket_sort: S.optional(__S(23817, __c744, 9)),
+          cardinality: S.optional(__S(23818, __c744, 10)),
+          children: S.optional(__S(23819, __c744, 11)),
+          composite: S.optional(__S(23827, __c744, 19)),
+          cumulative_cardinality: S.optional(__S(23814, __c744, 6)),
+          cumulative_sum: S.optional(__S(23814, __c744, 6)),
+          date_histogram: S.optional(__S(23830, __c744, 22)),
+          date_range: S.optional(__S(23833, __c744, 25)),
+          derivative: S.optional(__S(23814, __c744, 6)),
+          diversified_sampler: S.optional(__S(23834, __c744, 26)),
+          extended_stats: S.optional(__S(23835, __c744, 27)),
+          extended_stats_bucket: S.optional(__S(23836, __c744, 28)),
+          filter: S.optional(__S(24121, __c753, 25)),
+          filters: S.optional(__S(23837, __c744, 29)),
+          geo_bounds: S.optional(__S(23838, __c744, 30)),
+          geo_centroid: S.optional(__S(23839, __c744, 31)),
+          geo_distance: S.optional(__S(23842, __c745, 2)),
+          geohash_grid: S.optional(__S(23843, __c745, 3)),
+          geotile_grid: S.optional(__S(23844, __c745, 4)),
           global: S.optional(S.Unknown),
-          histogram: S.optional(__S(23749, __c742, 5)),
-          ip_range: S.optional(__S(23752, __c742, 8)),
-          matrix_stats: S.optional(__S(23753, __c742, 9)),
-          max: S.optional(__S(23754, __c742, 10)),
-          max_bucket: S.optional(__S(23718, __c741, 6)),
-          median_absolute_deviation: S.optional(__S(23755, __c742, 11)),
-          min: S.optional(__S(23754, __c742, 10)),
-          min_bucket: S.optional(__S(23718, __c741, 6)),
-          missing: S.optional(__S(23756, __c742, 12)),
+          histogram: S.optional(__S(23845, __c745, 5)),
+          ip_range: S.optional(__S(23848, __c745, 8)),
+          matrix_stats: S.optional(__S(23849, __c745, 9)),
+          max: S.optional(__S(23850, __c745, 10)),
+          max_bucket: S.optional(__S(23814, __c744, 6)),
+          median_absolute_deviation: S.optional(__S(23851, __c745, 11)),
+          min: S.optional(__S(23850, __c745, 10)),
+          min_bucket: S.optional(__S(23814, __c744, 6)),
+          missing: S.optional(__S(23852, __c745, 12)),
           moving_avg: S.optional(S.Unknown),
-          moving_percentiles: S.optional(__S(23757, __c742, 13)),
-          moving_fn: S.optional(__S(23758, __c742, 14)),
-          multi_terms: S.optional(__S(23761, __c742, 17)),
-          nested: S.optional(__S(23762, __c742, 18)),
-          normalize: S.optional(__S(23763, __c742, 19)),
-          parent: S.optional(__S(23723, __c741, 11)),
-          percentile_ranks: S.optional(__S(23766, __c742, 22)),
-          percentiles: S.optional(__S(23767, __c742, 23)),
-          percentiles_bucket: S.optional(__S(23768, __c742, 24)),
-          range: S.optional(__S(23769, __c742, 25)),
-          rare_terms: S.optional(__S(23770, __c742, 26)),
-          rate: S.optional(__S(23771, __c742, 27)),
-          reverse_nested: S.optional(__S(23762, __c742, 18)),
-          sampler: S.optional(__S(23772, __c742, 28)),
-          scripted_metric: S.optional(__S(23773, __c742, 29)),
-          serial_diff: S.optional(__S(23774, __c742, 30)),
-          significant_terms: S.optional(__S(23778, __c743, 2)),
-          significant_text: S.optional(__S(23779, __c743, 3)),
-          stats: S.optional(__S(23717, __c741, 5)),
-          stats_bucket: S.optional(__S(23718, __c741, 6)),
-          sum: S.optional(__S(23717, __c741, 5)),
-          sum_bucket: S.optional(__S(23718, __c741, 6)),
-          terms: S.optional(__S(23780, __c743, 4)),
-          top_hits: S.optional(__S(23781, __c743, 5)),
-          t_test: S.optional(__S(23783, __c743, 7)),
-          value_count: S.optional(__S(23717, __c741, 5)),
-          weighted_avg: S.optional(__S(23785, __c743, 9)),
-          variable_width_histogram: S.optional(__S(23786, __c743, 10)),
+          moving_percentiles: S.optional(__S(23853, __c745, 13)),
+          moving_fn: S.optional(__S(23854, __c745, 14)),
+          multi_terms: S.optional(__S(23857, __c745, 17)),
+          nested: S.optional(__S(23858, __c745, 18)),
+          normalize: S.optional(__S(23859, __c745, 19)),
+          parent: S.optional(__S(23819, __c744, 11)),
+          percentile_ranks: S.optional(__S(23862, __c745, 22)),
+          percentiles: S.optional(__S(23863, __c745, 23)),
+          percentiles_bucket: S.optional(__S(23864, __c745, 24)),
+          range: S.optional(__S(23865, __c745, 25)),
+          rare_terms: S.optional(__S(23866, __c745, 26)),
+          rate: S.optional(__S(23867, __c745, 27)),
+          reverse_nested: S.optional(__S(23858, __c745, 18)),
+          sampler: S.optional(__S(23868, __c745, 28)),
+          scripted_metric: S.optional(__S(23869, __c745, 29)),
+          serial_diff: S.optional(__S(23870, __c745, 30)),
+          significant_terms: S.optional(__S(23874, __c746, 2)),
+          significant_text: S.optional(__S(23875, __c746, 3)),
+          stats: S.optional(__S(23813, __c744, 5)),
+          stats_bucket: S.optional(__S(23814, __c744, 6)),
+          sum: S.optional(__S(23813, __c744, 5)),
+          sum_bucket: S.optional(__S(23814, __c744, 6)),
+          terms: S.optional(__S(23876, __c746, 4)),
+          top_hits: S.optional(__S(23877, __c746, 5)),
+          t_test: S.optional(__S(23879, __c746, 7)),
+          value_count: S.optional(__S(23813, __c744, 5)),
+          weighted_avg: S.optional(__S(23881, __c746, 9)),
+          variable_width_histogram: S.optional(__S(23882, __c746, 10)),
         }),
       ).annotate({ identifier: "CommonAggregationsAggregationContainer" });
     case 12:
-      return S.Record(S.String, __S(23787, __c743, 11));
+      return S.Record(S.String, __S(23883, __c746, 11));
     case 13:
-      return S.Array(__S(23840, __c745, 0));
+      return S.Array(__S(23936, __c748, 0));
     case 14:
       return S.suspend(() =>
         S.StructWithRest(
@@ -72521,31 +72768,31 @@ function __c743(j: number): any {
       ).annotate({ identifier: "CoreSearchPointInTimeReference" });
   }
 }
-function __c744(j: number): any {
+function __c747(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c745(j: number): any {
+function __c748(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c746(j: number): any {
+function __c749(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c747(j: number): any {
+function __c750(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c748(j: number): any {
+function __c751(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -72558,7 +72805,7 @@ function __c748(j: number): any {
         }),
       ).annotate({ identifier: "CommonQueryDslAgenticQuery" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24025, __c750, 25)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24121, __c753, 25)));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -72578,8 +72825,8 @@ function __c748(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           negative_boost: S.Number,
-          negative: S.suspend(() => __S(24025, __c750, 25)),
-          positive: S.suspend(() => __S(24025, __c750, 25)),
+          negative: S.suspend(() => __S(24121, __c753, 25)),
+          positive: S.suspend(() => __S(24121, __c753, 25)),
         }),
       ).annotate({ identifier: "CommonQueryDslBoostingQuery" });
     case 4:
@@ -72602,7 +72849,7 @@ function __c748(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          filter: S.suspend(() => __S(24025, __c750, 25)),
+          filter: S.suspend(() => __S(24121, __c753, 25)),
         }),
       ).annotate({ identifier: "CommonQueryDslConstantScoreQuery" });
     case 7:
@@ -72610,7 +72857,7 @@ function __c748(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          queries: __S(23937, __c748, 1),
+          queries: __S(24033, __c751, 1),
           tie_breaker: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CommonQueryDslDisMaxQuery" });
@@ -72656,28 +72903,28 @@ function __c748(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(S.suspend(() => __S(24025, __c750, 25))),
+          filter: S.optional(S.suspend(() => __S(24121, __c753, 25))),
           weight: S.optional(S.Number),
-          exp: S.optional(__S(23945, __c748, 9)),
-          gauss: S.optional(__S(23945, __c748, 9)),
-          linear: S.optional(__S(23945, __c748, 9)),
-          field_value_factor: S.optional(__S(23946, __c748, 10)),
-          random_score: S.optional(__S(23947, __c748, 11)),
-          script_score: S.optional(__S(23948, __c748, 12)),
+          exp: S.optional(__S(24041, __c751, 9)),
+          gauss: S.optional(__S(24041, __c751, 9)),
+          linear: S.optional(__S(24041, __c751, 9)),
+          field_value_factor: S.optional(__S(24042, __c751, 10)),
+          random_score: S.optional(__S(24043, __c751, 11)),
+          script_score: S.optional(__S(24044, __c751, 12)),
         }),
       ).annotate({ identifier: "CommonQueryDslFunctionScoreContainer" });
     case 14:
-      return S.Array(__S(23949, __c748, 13));
+      return S.Array(__S(24045, __c751, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           boost_mode: S.optional(S.String),
-          functions: S.optional(__S(23950, __c748, 14)),
+          functions: S.optional(__S(24046, __c751, 14)),
           max_boost: S.optional(S.Number),
           min_score: S.optional(S.Number),
-          query: S.optional(S.suspend(() => __S(24025, __c750, 25))),
+          query: S.optional(S.suspend(() => __S(24121, __c753, 25))),
           score_mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslFunctionScoreQuery" });
@@ -72757,12 +73004,12 @@ function __c748(j: number): any {
           fragment_offset: S.optional(S.Number),
           fragment_size: S.optional(S.Number),
           highlight_filter: S.optional(S.Boolean),
-          highlight_query: S.optional(S.suspend(() => __S(24025, __c750, 25))),
+          highlight_query: S.optional(S.suspend(() => __S(24121, __c753, 25))),
           max_fragment_length: S.optional(S.Number),
           max_analyzer_offset: S.optional(S.Number),
           no_match_size: S.optional(S.Number),
           number_of_fragments: S.optional(S.Number),
-          options: S.optional(__S(9344, __c292, 0)),
+          options: S.optional(__S(9312, __c291, 0)),
           order: S.optional(S.String),
           phrase_limit: S.optional(S.Number),
           post_tags: S.optional(__S(32, __c1, 0)),
@@ -72781,21 +73028,21 @@ function __c748(j: number): any {
         }),
       ).annotate({ identifier: "CommonScriptField" });
     case 25:
-      return S.Record(S.String, __S(23960, __c748, 24));
+      return S.Record(S.String, __S(24056, __c751, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           size: S.optional(S.Number),
           from: S.optional(S.Number),
-          collapse: S.optional(__S(23957, __c748, 21)),
-          docvalue_fields: S.optional(__S(23958, __c748, 22)),
+          collapse: S.optional(__S(24053, __c751, 21)),
+          docvalue_fields: S.optional(__S(24054, __c751, 22)),
           explain: S.optional(S.Boolean),
-          highlight: S.optional(__S(23959, __c748, 23)),
+          highlight: S.optional(__S(24055, __c751, 23)),
           ignore_unmapped: S.optional(S.Boolean),
-          script_fields: S.optional(__S(23961, __c748, 25)),
+          script_fields: S.optional(__S(24057, __c751, 25)),
           seq_no_primary_term: S.optional(S.Boolean),
-          fields: S.optional(__S(23958, __c748, 22)),
+          fields: S.optional(__S(24054, __c751, 22)),
           sort: S.optional(S.Unknown),
           _source: S.optional(S.Unknown),
           stored_fields: S.optional(S.Unknown),
@@ -72809,10 +73056,10 @@ function __c748(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           ignore_unmapped: S.optional(S.Boolean),
-          inner_hits: S.optional(__S(23962, __c748, 26)),
+          inner_hits: S.optional(__S(24058, __c751, 26)),
           max_children: S.optional(S.Number),
           min_children: S.optional(S.Number),
-          query: S.suspend(() => __S(24025, __c750, 25)),
+          query: S.suspend(() => __S(24121, __c753, 25)),
           score_mode: S.optional(S.String),
           type: S.String,
         }),
@@ -72823,9 +73070,9 @@ function __c748(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           ignore_unmapped: S.optional(S.Boolean),
-          inner_hits: S.optional(__S(23962, __c748, 26)),
+          inner_hits: S.optional(__S(24058, __c751, 26)),
           parent_type: S.String,
-          query: S.suspend(() => __S(24025, __c750, 25)),
+          query: S.suspend(() => __S(24121, __c753, 25)),
           score: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CommonQueryDslHasParentQuery" });
@@ -72834,9 +73081,9 @@ function __c748(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          queries: S.optional(__S(23937, __c748, 1)),
+          queries: S.optional(__S(24033, __c751, 1)),
           pagination_depth: S.optional(S.Number),
-          filter: S.optional(S.suspend(() => __S(24025, __c750, 25))),
+          filter: S.optional(S.suspend(() => __S(24121, __c753, 25))),
         }),
       ).annotate({ identifier: "CommonQueryDslHybridQuery" });
     case 30:
@@ -72848,30 +73095,30 @@ function __c748(j: number): any {
         }),
       ).annotate({ identifier: "CommonQueryDslIdsQuery" });
     case 31:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(23974, __c749, 6)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24070, __c752, 6)));
   }
 }
-function __c749(j: number): any {
+function __c752(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          after: S.optional(S.suspend(() => __S(23974, __c749, 6))),
-          before: S.optional(S.suspend(() => __S(23974, __c749, 6))),
-          contained_by: S.optional(S.suspend(() => __S(23974, __c749, 6))),
-          containing: S.optional(S.suspend(() => __S(23974, __c749, 6))),
-          not_contained_by: S.optional(S.suspend(() => __S(23974, __c749, 6))),
-          not_containing: S.optional(S.suspend(() => __S(23974, __c749, 6))),
-          not_overlapping: S.optional(S.suspend(() => __S(23974, __c749, 6))),
-          overlapping: S.optional(S.suspend(() => __S(23974, __c749, 6))),
+          after: S.optional(S.suspend(() => __S(24070, __c752, 6))),
+          before: S.optional(S.suspend(() => __S(24070, __c752, 6))),
+          contained_by: S.optional(S.suspend(() => __S(24070, __c752, 6))),
+          containing: S.optional(S.suspend(() => __S(24070, __c752, 6))),
+          not_contained_by: S.optional(S.suspend(() => __S(24070, __c752, 6))),
+          not_containing: S.optional(S.suspend(() => __S(24070, __c752, 6))),
+          not_overlapping: S.optional(S.suspend(() => __S(24070, __c752, 6))),
+          overlapping: S.optional(S.suspend(() => __S(24070, __c752, 6))),
           script: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CommonQueryDslIntervalsFilter" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          intervals: __S(23967, __c748, 31),
-          filter: S.optional(__S(23968, __c749, 0)),
+          intervals: __S(24063, __c751, 31),
+          filter: S.optional(__S(24064, __c752, 0)),
         }),
       ).annotate({ identifier: "CommonQueryDslIntervalsAnyOf" });
     case 2:
@@ -72893,7 +73140,7 @@ function __c749(j: number): any {
           ordered: S.optional(S.Boolean),
           query: S.String,
           use_field: S.optional(S.String),
-          filter: S.optional(__S(23968, __c749, 0)),
+          filter: S.optional(__S(24064, __c752, 0)),
         }),
       ).annotate({ identifier: "CommonQueryDslIntervalsMatch" });
     case 4:
@@ -72915,23 +73162,23 @@ function __c749(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          all_of: S.optional(S.suspend(() => __S(23976, __c749, 8))),
-          any_of: S.optional(__S(23969, __c749, 1)),
-          fuzzy: S.optional(__S(23970, __c749, 2)),
-          match: S.optional(__S(23971, __c749, 3)),
-          prefix: S.optional(__S(23972, __c749, 4)),
-          wildcard: S.optional(__S(23973, __c749, 5)),
+          all_of: S.optional(S.suspend(() => __S(24072, __c752, 8))),
+          any_of: S.optional(__S(24065, __c752, 1)),
+          fuzzy: S.optional(__S(24066, __c752, 2)),
+          match: S.optional(__S(24067, __c752, 3)),
+          prefix: S.optional(__S(24068, __c752, 4)),
+          wildcard: S.optional(__S(24069, __c752, 5)),
         }),
       ).annotate({ identifier: "CommonQueryDslIntervalsContainer" });
     case 7:
-      return S.Array(__S(23974, __c749, 6));
+      return S.Array(__S(24070, __c752, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          intervals: __S(23975, __c749, 7),
+          intervals: __S(24071, __c752, 7),
           max_gaps: S.optional(S.Number),
           ordered: S.optional(S.Boolean),
-          filter: S.optional(__S(23968, __c749, 0)),
+          filter: S.optional(__S(24064, __c752, 0)),
         }),
       ).annotate({ identifier: "CommonQueryDslIntervalsAllOf" });
     case 9:
@@ -72939,33 +73186,33 @@ function __c749(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          all_of: S.optional(__S(23976, __c749, 8)),
-          any_of: S.optional(__S(23969, __c749, 1)),
-          fuzzy: S.optional(__S(23970, __c749, 2)),
-          match: S.optional(__S(23971, __c749, 3)),
-          prefix: S.optional(__S(23972, __c749, 4)),
-          wildcard: S.optional(__S(23973, __c749, 5)),
+          all_of: S.optional(__S(24072, __c752, 8)),
+          any_of: S.optional(__S(24065, __c752, 1)),
+          fuzzy: S.optional(__S(24066, __c752, 2)),
+          match: S.optional(__S(24067, __c752, 3)),
+          prefix: S.optional(__S(24068, __c752, 4)),
+          wildcard: S.optional(__S(24069, __c752, 5)),
         }),
       ).annotate({ identifier: "CommonQueryDslIntervalsQuery" });
     case 10:
-      return S.Record(S.String, __S(23977, __c749, 9));
+      return S.Record(S.String, __S(24073, __c752, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          vector: __S(23904, __c747, 0),
+          vector: __S(24000, __c750, 0),
           k: S.optional(S.Number),
           min_score: S.optional(S.Number),
           max_distance: S.optional(S.Number),
-          filter: S.optional(S.suspend(() => __S(24025, __c750, 25))),
-          method_parameters: S.optional(__S(9344, __c292, 0)),
+          filter: S.optional(S.suspend(() => __S(24121, __c753, 25))),
+          method_parameters: S.optional(__S(9312, __c291, 0)),
           rescore: S.optional(S.Unknown),
           expand_nested_docs: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CommonQueryDslKnnQuery" });
     case 12:
-      return S.Record(S.String, __S(23979, __c749, 11));
+      return S.Record(S.String, __S(24075, __c752, 11));
     case 13:
       return S.Record(S.String, S.Unknown);
     case 14:
@@ -72999,7 +73246,7 @@ function __c749(j: number): any {
           minimum_should_match: S.optional(S.Unknown),
           min_term_freq: S.optional(S.Number),
           min_word_length: S.optional(S.Number),
-          per_field_analyzer: S.optional(__S(23808, __c744, 0)),
+          per_field_analyzer: S.optional(__S(23904, __c747, 0)),
           routing: S.optional(S.String),
           stop_words: S.optional(S.Unknown),
           unlike: S.optional(S.Unknown),
@@ -73037,9 +73284,9 @@ function __c749(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           ignore_unmapped: S.optional(S.Boolean),
-          inner_hits: S.optional(__S(23962, __c748, 26)),
+          inner_hits: S.optional(__S(24058, __c751, 26)),
           path: S.String,
-          query: S.suspend(() => __S(24025, __c750, 25)),
+          query: S.suspend(() => __S(24121, __c753, 25)),
           score_mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslNestedQuery" });
@@ -73053,13 +73300,13 @@ function __c749(j: number): any {
           model_id: S.optional(S.String),
           k: S.optional(S.Number),
           min_score: S.optional(S.Number),
-          method_parameters: S.optional(__S(9344, __c292, 0)),
+          method_parameters: S.optional(__S(9312, __c291, 0)),
           max_distance: S.optional(S.Number),
-          filter: S.optional(S.suspend(() => __S(24025, __c750, 25))),
+          filter: S.optional(S.suspend(() => __S(24121, __c753, 25))),
         }),
       ).annotate({ identifier: "CommonQueryDslNeuralQuery" });
     case 22:
-      return S.Record(S.String, __S(23989, __c749, 21));
+      return S.Record(S.String, __S(24085, __c752, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
@@ -73067,13 +73314,13 @@ function __c749(j: number): any {
           _name: S.optional(S.String),
           query_text: S.optional(S.String),
           model_id: S.optional(S.String),
-          query_tokens: S.optional(__S(23840, __c745, 0)),
+          query_tokens: S.optional(__S(23936, __c748, 0)),
           max_token_score: S.optional(S.Number),
           analyzer: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslNeuralSparseQuery" });
     case 24:
-      return S.Record(S.String, __S(23991, __c749, 23));
+      return S.Record(S.String, __S(24087, __c752, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -73090,7 +73337,7 @@ function __c749(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           document: S.optional(S.Unknown),
-          documents: S.optional(__S(23872, __c746, 0)),
+          documents: S.optional(__S(23968, __c749, 0)),
           field: S.String,
           id: S.optional(S.String),
           index: S.optional(S.String),
@@ -73150,7 +73397,7 @@ function __c749(j: number): any {
       ).annotate({ identifier: "CommonQueryDslRankFeatureFunctionLogarithm" });
   }
 }
-function __c750(j: number): any {
+function __c753(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73165,10 +73412,10 @@ function __c750(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           field: S.String,
-          saturation: S.optional(__S(23998, __c749, 30)),
-          log: S.optional(__S(23999, __c749, 31)),
-          linear: S.optional(__S(23680, __c740, 0)),
-          sigmoid: S.optional(__S(24000, __c750, 0)),
+          saturation: S.optional(__S(24094, __c752, 30)),
+          log: S.optional(__S(24095, __c752, 31)),
+          linear: S.optional(__S(23776, __c743, 0)),
+          sigmoid: S.optional(__S(24096, __c753, 0)),
         }),
       ).annotate({ identifier: "CommonQueryDslRankFeatureQuery" });
     case 2:
@@ -73187,7 +73434,7 @@ function __c750(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           min_score: S.optional(S.Number),
-          query: S.suspend(() => __S(24025, __c750, 25)),
+          query: S.suspend(() => __S(24121, __c753, 25)),
           script: S.Unknown,
         }),
       ).annotate({ identifier: "CommonQueryDslScriptScoreQuery" });
@@ -73220,7 +73467,7 @@ function __c750(j: number): any {
           cache: S.optional(S.Boolean),
           featureset: S.optional(S.String),
           model: S.optional(S.String),
-          params: __S(9344, __c292, 0),
+          params: __S(9312, __c291, 0),
           store: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommonQueryDslStoredLtrQuery" });
@@ -73230,7 +73477,7 @@ function __c750(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           field: S.String,
-          query: S.suspend(() => __S(24017, __c750, 17)),
+          query: S.suspend(() => __S(24113, __c753, 17)),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanFieldMaskingQuery" });
     case 8:
@@ -73239,7 +73486,7 @@ function __c750(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           end: S.Number,
-          match: S.suspend(() => __S(24017, __c750, 17)),
+          match: S.suspend(() => __S(24113, __c753, 17)),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanFirstQuery" });
     case 9:
@@ -73247,17 +73494,17 @@ function __c750(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          match: S.suspend(() => __S(24025, __c750, 25)),
+          match: S.suspend(() => __S(24121, __c753, 25)),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanMultiTermQuery" });
     case 10:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24017, __c750, 17)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(24113, __c753, 17)));
     case 11:
       return S.suspend(() =>
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          clauses: __S(24010, __c750, 10),
+          clauses: __S(24106, __c753, 10),
           in_order: S.optional(S.Boolean),
           slop: S.optional(S.Number),
         }),
@@ -73268,8 +73515,8 @@ function __c750(j: number): any {
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
           dist: S.optional(S.Number),
-          exclude: S.suspend(() => __S(24017, __c750, 17)),
-          include: S.suspend(() => __S(24017, __c750, 17)),
+          exclude: S.suspend(() => __S(24113, __c753, 17)),
+          include: S.suspend(() => __S(24113, __c753, 17)),
           post: S.optional(S.Number),
           pre: S.optional(S.Number),
         }),
@@ -73279,7 +73526,7 @@ function __c750(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          clauses: __S(24010, __c750, 10),
+          clauses: __S(24106, __c753, 10),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanOrQuery" });
     case 14:
@@ -73297,23 +73544,23 @@ function __c750(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          big: S.suspend(() => __S(24017, __c750, 17)),
-          little: S.suspend(() => __S(24017, __c750, 17)),
+          big: S.suspend(() => __S(24113, __c753, 17)),
+          little: S.suspend(() => __S(24113, __c753, 17)),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanWithinQuery" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          span_containing: S.optional(S.suspend(() => __S(24018, __c750, 18))),
-          field_masking_span: S.optional(__S(24007, __c750, 7)),
-          span_first: S.optional(__S(24008, __c750, 8)),
-          span_gap: S.optional(__S(23840, __c745, 0)),
-          span_multi: S.optional(__S(24009, __c750, 9)),
-          span_near: S.optional(__S(24011, __c750, 11)),
-          span_not: S.optional(__S(24012, __c750, 12)),
-          span_or: S.optional(__S(24013, __c750, 13)),
-          span_term: S.optional(__S(24015, __c750, 15)),
-          span_within: S.optional(__S(24016, __c750, 16)),
+          span_containing: S.optional(S.suspend(() => __S(24114, __c753, 18))),
+          field_masking_span: S.optional(__S(24103, __c753, 7)),
+          span_first: S.optional(__S(24104, __c753, 8)),
+          span_gap: S.optional(__S(23936, __c748, 0)),
+          span_multi: S.optional(__S(24105, __c753, 9)),
+          span_near: S.optional(__S(24107, __c753, 11)),
+          span_not: S.optional(__S(24108, __c753, 12)),
+          span_or: S.optional(__S(24109, __c753, 13)),
+          span_term: S.optional(__S(24111, __c753, 15)),
+          span_within: S.optional(__S(24112, __c753, 16)),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanQuery" });
     case 18:
@@ -73321,8 +73568,8 @@ function __c750(j: number): any {
         S.Struct({
           boost: S.optional(S.Number),
           _name: S.optional(S.String),
-          big: __S(24017, __c750, 17),
-          little: __S(24017, __c750, 17),
+          big: __S(24113, __c753, 17),
+          little: __S(24113, __c753, 17),
         }),
       ).annotate({ identifier: "CommonQueryDslSpanContainingQuery" });
     case 19:
@@ -73349,7 +73596,7 @@ function __c750(j: number): any {
         }),
       ).annotate({ identifier: "CommonQueryDslTermsSetQuery" });
     case 22:
-      return S.Record(S.String, __S(24021, __c750, 21));
+      return S.Record(S.String, __S(24117, __c753, 21));
     case 23:
       return S.Record(S.String, S.Unknown);
     case 24:
@@ -73363,71 +73610,71 @@ function __c750(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          agentic: S.optional(__S(23936, __c748, 0)),
-          bool: S.optional(__S(23938, __c748, 2)),
-          boosting: S.optional(__S(23939, __c748, 3)),
-          common: S.optional(__S(23940, __c748, 4)),
-          combined_fields: S.optional(__S(23941, __c748, 5)),
-          constant_score: S.optional(__S(23942, __c748, 6)),
-          dis_max: S.optional(__S(23943, __c748, 7)),
+          agentic: S.optional(__S(24032, __c751, 0)),
+          bool: S.optional(__S(24034, __c751, 2)),
+          boosting: S.optional(__S(24035, __c751, 3)),
+          common: S.optional(__S(24036, __c751, 4)),
+          combined_fields: S.optional(__S(24037, __c751, 5)),
+          constant_score: S.optional(__S(24038, __c751, 6)),
+          dis_max: S.optional(__S(24039, __c751, 7)),
           distance_feature: S.optional(S.Unknown),
-          exists: S.optional(__S(23944, __c748, 8)),
-          function_score: S.optional(__S(23951, __c748, 15)),
-          fuzzy: S.optional(__S(23952, __c748, 16)),
-          geo_bounding_box: S.optional(__S(23953, __c748, 17)),
-          geo_distance: S.optional(__S(23954, __c748, 18)),
-          geo_polygon: S.optional(__S(23955, __c748, 19)),
-          geo_shape: S.optional(__S(23956, __c748, 20)),
-          has_child: S.optional(__S(23963, __c748, 27)),
-          has_parent: S.optional(__S(23964, __c748, 28)),
-          hybrid: S.optional(__S(23965, __c748, 29)),
-          ids: S.optional(__S(23966, __c748, 30)),
-          intervals: S.optional(__S(23978, __c749, 10)),
-          knn: S.optional(__S(23980, __c749, 12)),
-          match: S.optional(__S(23981, __c749, 13)),
-          match_all: S.optional(__S(23982, __c749, 14)),
-          match_bool_prefix: S.optional(__S(23983, __c749, 15)),
-          match_none: S.optional(__S(23982, __c749, 14)),
-          match_phrase: S.optional(__S(23984, __c749, 16)),
-          match_phrase_prefix: S.optional(__S(23985, __c749, 17)),
-          more_like_this: S.optional(__S(23986, __c749, 18)),
-          multi_match: S.optional(__S(23987, __c749, 19)),
-          nested: S.optional(__S(23988, __c749, 20)),
-          neural: S.optional(__S(23990, __c749, 22)),
-          neural_sparse: S.optional(__S(23992, __c749, 24)),
-          parent_id: S.optional(__S(23993, __c749, 25)),
-          percolate: S.optional(__S(23994, __c749, 26)),
-          prefix: S.optional(__S(23995, __c749, 27)),
-          query_string: S.optional(__S(23996, __c749, 28)),
-          range: S.optional(__S(23997, __c749, 29)),
-          rank_feature: S.optional(__S(24001, __c750, 1)),
-          regexp: S.optional(__S(24002, __c750, 2)),
-          script: S.optional(__S(24003, __c750, 3)),
-          script_score: S.optional(__S(24004, __c750, 4)),
-          simple_query_string: S.optional(__S(24005, __c750, 5)),
-          sltr: S.optional(__S(24006, __c750, 6)),
-          span_containing: S.optional(__S(24018, __c750, 18)),
-          field_masking_span: S.optional(__S(24007, __c750, 7)),
-          span_first: S.optional(__S(24008, __c750, 8)),
-          span_multi: S.optional(__S(24009, __c750, 9)),
-          span_near: S.optional(__S(24011, __c750, 11)),
-          span_not: S.optional(__S(24012, __c750, 12)),
-          span_or: S.optional(__S(24013, __c750, 13)),
-          span_term: S.optional(__S(24015, __c750, 15)),
-          span_within: S.optional(__S(24016, __c750, 16)),
-          template: S.optional(__S(9344, __c292, 0)),
-          term: S.optional(__S(24019, __c750, 19)),
-          terms: S.optional(__S(24020, __c750, 20)),
-          terms_set: S.optional(__S(24022, __c750, 22)),
-          type: S.optional(__S(24014, __c750, 14)),
-          wildcard: S.optional(__S(24023, __c750, 23)),
-          wrapper: S.optional(__S(24024, __c750, 24)),
-          xy_shape: S.optional(__S(23956, __c748, 20)),
+          exists: S.optional(__S(24040, __c751, 8)),
+          function_score: S.optional(__S(24047, __c751, 15)),
+          fuzzy: S.optional(__S(24048, __c751, 16)),
+          geo_bounding_box: S.optional(__S(24049, __c751, 17)),
+          geo_distance: S.optional(__S(24050, __c751, 18)),
+          geo_polygon: S.optional(__S(24051, __c751, 19)),
+          geo_shape: S.optional(__S(24052, __c751, 20)),
+          has_child: S.optional(__S(24059, __c751, 27)),
+          has_parent: S.optional(__S(24060, __c751, 28)),
+          hybrid: S.optional(__S(24061, __c751, 29)),
+          ids: S.optional(__S(24062, __c751, 30)),
+          intervals: S.optional(__S(24074, __c752, 10)),
+          knn: S.optional(__S(24076, __c752, 12)),
+          match: S.optional(__S(24077, __c752, 13)),
+          match_all: S.optional(__S(24078, __c752, 14)),
+          match_bool_prefix: S.optional(__S(24079, __c752, 15)),
+          match_none: S.optional(__S(24078, __c752, 14)),
+          match_phrase: S.optional(__S(24080, __c752, 16)),
+          match_phrase_prefix: S.optional(__S(24081, __c752, 17)),
+          more_like_this: S.optional(__S(24082, __c752, 18)),
+          multi_match: S.optional(__S(24083, __c752, 19)),
+          nested: S.optional(__S(24084, __c752, 20)),
+          neural: S.optional(__S(24086, __c752, 22)),
+          neural_sparse: S.optional(__S(24088, __c752, 24)),
+          parent_id: S.optional(__S(24089, __c752, 25)),
+          percolate: S.optional(__S(24090, __c752, 26)),
+          prefix: S.optional(__S(24091, __c752, 27)),
+          query_string: S.optional(__S(24092, __c752, 28)),
+          range: S.optional(__S(24093, __c752, 29)),
+          rank_feature: S.optional(__S(24097, __c753, 1)),
+          regexp: S.optional(__S(24098, __c753, 2)),
+          script: S.optional(__S(24099, __c753, 3)),
+          script_score: S.optional(__S(24100, __c753, 4)),
+          simple_query_string: S.optional(__S(24101, __c753, 5)),
+          sltr: S.optional(__S(24102, __c753, 6)),
+          span_containing: S.optional(__S(24114, __c753, 18)),
+          field_masking_span: S.optional(__S(24103, __c753, 7)),
+          span_first: S.optional(__S(24104, __c753, 8)),
+          span_multi: S.optional(__S(24105, __c753, 9)),
+          span_near: S.optional(__S(24107, __c753, 11)),
+          span_not: S.optional(__S(24108, __c753, 12)),
+          span_or: S.optional(__S(24109, __c753, 13)),
+          span_term: S.optional(__S(24111, __c753, 15)),
+          span_within: S.optional(__S(24112, __c753, 16)),
+          template: S.optional(__S(9312, __c291, 0)),
+          term: S.optional(__S(24115, __c753, 19)),
+          terms: S.optional(__S(24116, __c753, 20)),
+          terms_set: S.optional(__S(24118, __c753, 22)),
+          type: S.optional(__S(24110, __c753, 14)),
+          wildcard: S.optional(__S(24119, __c753, 23)),
+          wrapper: S.optional(__S(24120, __c753, 24)),
+          xy_shape: S.optional(__S(24052, __c751, 20)),
         }),
       ).annotate({ identifier: "CommonQueryDslQueryContainer" });
   }
 }
-function __c751(j: number): any {
+function __c754(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73439,7 +73686,7 @@ function __c751(j: number): any {
       ).annotate({ identifier: "CommonSlicedScroll" });
   }
 }
-function __c752(j: number): any {
+function __c755(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73459,14 +73706,66 @@ function __c752(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          persistent: __S(9344, __c292, 0),
-          transient: __S(9344, __c292, 0),
-          defaults: S.optional(__S(9344, __c292, 0)),
+          persistent: __S(9312, __c291, 0),
+          transient: __S(9312, __c291, 0),
+          defaults: S.optional(__S(9312, __c291, 0)),
         }),
       ).annotate({ identifier: "ClusterGetSettingsResponse" });
   }
 }
-function __c753(j: number): any {
+function __c756(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_security/tenantinfo", code: 200 })),
+      ).annotate({ identifier: "SecurityTenantInfoRequest" });
+  }
+}
+function __c757(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          compliance: S.optional(__S(21760, __c680, 0)),
+          enabled: S.optional(S.Boolean),
+          audit: S.optional(__S(21761, __c680, 1)),
+        }).pipe(T.Http({ method: "PUT", uri: "/_plugins/_security/api/audit/config", code: 200 })),
+      ).annotate({ identifier: "SecurityUpdateAuditConfigurationRequest" });
+  }
+}
+function __c758(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          dynamic: S.optional(__S(21857, __c683, 1)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/_plugins/_security/api/securityconfig/config",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SecurityUpdateConfigurationRequest" });
+  }
+}
+function __c759(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73488,7 +73787,7 @@ function __c753(j: number): any {
       ).annotate({ identifier: "SecurityUpdateDistinguishedNameRequest" });
   }
 }
-function __c754(j: number): any {
+function __c760(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73503,7 +73802,7 @@ function __c754(j: number): any {
       ).annotate({ identifier: "SecurityValidateRequest" });
   }
 }
-function __c755(j: number): any {
+function __c761(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73517,7 +73816,7 @@ function __c755(j: number): any {
       ).annotate({ identifier: "SecurityWhoAmIRequest" });
   }
 }
-function __c756(j: number): any {
+function __c762(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73530,7 +73829,7 @@ function __c756(j: number): any {
       ).annotate({ identifier: "SecurityCommonWhoAmI" });
   }
 }
-function __c757(j: number): any {
+function __c763(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73544,7 +73843,7 @@ function __c757(j: number): any {
       ).annotate({ identifier: "SecurityWhoAmIProtectedRequest" });
   }
 }
-function __c758(j: number): any {
+function __c764(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73556,16 +73855,16 @@ function __c758(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           description: S.optional(S.String),
-          creation: __S(24290, __c759, 2),
-          deletion: S.optional(__S(24292, __c759, 4)),
-          snapshot_config: __S(24293, __c759, 5),
-          notification: S.optional(__S(24295, __c759, 7)),
+          creation: __S(24482, __c765, 2),
+          deletion: S.optional(__S(24484, __c765, 4)),
+          snapshot_config: __S(24485, __c765, 5),
+          notification: S.optional(__S(24487, __c765, 7)),
           enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_sm/policies/{policy_name}", code: 200 })),
       ).annotate({ identifier: "SmCreatePolicyRequest" });
   }
 }
-function __c759(j: number): any {
+function __c765(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73577,13 +73876,13 @@ function __c759(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cron: S.optional(__S(24288, __c759, 0)),
+          cron: S.optional(__S(24480, __c765, 0)),
         }),
       ).annotate({ identifier: "SmCommonCronSchedule" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          schedule: __S(24289, __c759, 1),
+          schedule: __S(24481, __c765, 1),
           time_limit: S.optional(S.String),
         }),
       ).annotate({ identifier: "SmCommonCreationConfig" });
@@ -73598,8 +73897,8 @@ function __c759(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          schedule: S.optional(__S(24289, __c759, 1)),
-          condition: S.optional(__S(24291, __c759, 3)),
+          schedule: S.optional(__S(24481, __c765, 1)),
+          condition: S.optional(__S(24483, __c765, 3)),
           time_limit: S.optional(S.String),
         }),
       ).annotate({ identifier: "SmCommonDeletionConfig" });
@@ -73613,7 +73912,7 @@ function __c759(j: number): any {
           ignore_unavailable: S.optional(S.Boolean),
           include_global_state: S.optional(S.Boolean),
           partial: S.optional(S.Boolean),
-          metadata: S.optional(__S(23808, __c744, 0)),
+          metadata: S.optional(__S(23904, __c747, 0)),
         }),
       ).annotate({ identifier: "SmCommonSnapshotConfig" });
     case 6:
@@ -73629,7 +73928,7 @@ function __c759(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channel: S.optional(__S(6688, __c209, 0)),
-          conditions: S.optional(__S(24294, __c759, 6)),
+          conditions: S.optional(__S(24486, __c765, 6)),
         }),
       ).annotate({ identifier: "SmCommonNotificationConfig" });
     case 8:
@@ -73643,7 +73942,7 @@ function __c759(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          interval: S.optional(__S(24296, __c759, 8)),
+          interval: S.optional(__S(24488, __c765, 8)),
         }),
       ).annotate({ identifier: "SmCommonIntervalSchedule" });
     case 10:
@@ -73652,11 +73951,11 @@ function __c759(j: number): any {
           name: S.String,
           description: S.String,
           schema_version: S.optional(S.Number),
-          creation: __S(24290, __c759, 2),
-          deletion: S.optional(__S(24292, __c759, 4)),
-          snapshot_config: __S(24293, __c759, 5),
-          notification: S.optional(__S(24295, __c759, 7)),
-          schedule: S.optional(__S(24297, __c759, 9)),
+          creation: __S(24482, __c765, 2),
+          deletion: S.optional(__S(24484, __c765, 4)),
+          snapshot_config: __S(24485, __c765, 5),
+          notification: S.optional(__S(24487, __c765, 7)),
+          schedule: S.optional(__S(24489, __c765, 9)),
           enabled: S.optional(S.Boolean),
           last_updated_time: S.optional(S.Number),
           enabled_time: S.optional(S.Number),
@@ -73664,7 +73963,7 @@ function __c759(j: number): any {
       ).annotate({ identifier: "SmCommonSMPolicy" });
   }
 }
-function __c760(j: number): any {
+function __c766(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73673,12 +73972,12 @@ function __c760(j: number): any {
           _version: S.Number,
           _seq_no: S.Number,
           _primary_term: S.Number,
-          sm_policy: __S(24298, __c759, 10),
+          sm_policy: __S(24490, __c765, 10),
         }),
       ).annotate({ identifier: "SmCommonPolicyResponse" });
   }
 }
-function __c761(j: number): any {
+function __c767(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73695,7 +73994,7 @@ function __c761(j: number): any {
       ).annotate({ identifier: "SmDeletePolicyRequest" });
   }
 }
-function __c762(j: number): any {
+function __c768(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73730,7 +74029,7 @@ function __c762(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          info: S.optional(__S(24386, __c762, 2)),
+          info: S.optional(__S(24578, __c768, 2)),
         }),
       ).annotate({ identifier: "SmCommonExecutionMetadata" });
     case 4:
@@ -73743,102 +74042,33 @@ function __c762(j: number): any {
       return S.suspend(() =>
         S.Struct({
           current_state: S.optional(S.String),
-          trigger: S.optional(__S(24385, __c762, 1)),
-          latest_execution: S.optional(__S(24387, __c762, 3)),
-          retry: S.optional(__S(24388, __c762, 4)),
+          trigger: S.optional(__S(24577, __c768, 1)),
+          latest_execution: S.optional(__S(24579, __c768, 3)),
+          retry: S.optional(__S(24580, __c768, 4)),
         }),
       ).annotate({ identifier: "SmCommonStateMetadata" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          creation: S.optional(__S(24389, __c762, 5)),
-          deletion: S.optional(__S(24389, __c762, 5)),
+          creation: S.optional(__S(24581, __c768, 5)),
+          deletion: S.optional(__S(24581, __c768, 5)),
           policy_seq_no: S.optional(S.Number),
           policy_primary_term: S.optional(S.Number),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SmCommonExplainedPolicy" });
     case 7:
-      return S.Array(__S(24390, __c762, 6));
+      return S.Array(__S(24582, __c768, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          policies: S.optional(__S(24391, __c762, 7)),
+          policies: S.optional(__S(24583, __c768, 7)),
         }),
       ).annotate({ identifier: "SmCommonPolicyExplanation" });
   }
 }
-function __c763(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.Number.pipe(T.Query())),
-          queryString: S.optional(S.String.pipe(T.Query())),
-          size: S.optional(S.Number.pipe(T.Query())),
-          sortField: S.optional(S.String.pipe(T.Query())),
-          sortOrder: S.optional(S.String.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_sm/policies", code: 200 })),
-      ).annotate({ identifier: "SmGetPoliciesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          _id: S.String,
-          _seq_no: S.optional(S.Number),
-          _primary_term: S.optional(S.Number),
-          sm_policy: __S(24298, __c759, 10),
-        }),
-      ).annotate({ identifier: "SmCommonListedPolicy" });
-    case 2:
-      return S.Array(__S(24417, __c763, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          total_policies: S.Number,
-          policies: __S(24418, __c763, 2),
-        }),
-      ).annotate({ identifier: "SmCommonGetPoliciesResponse" });
-  }
-}
-function __c764(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policy_name: S.String.pipe(T.Label()),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_sm/policies/{policy_name}", code: 200 })),
-      ).annotate({ identifier: "SmGetPolicyRequest" });
-  }
-}
-function __c765(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policy_name: S.String.pipe(T.Label()),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/_plugins/_sm/policies/{policy_name}/_start", code: 200 }),
-        ),
-      ).annotate({ identifier: "SmStartPolicyRequest" });
-  }
-}
-function __c766(j: number): any {
+function __c769(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73861,13 +74091,82 @@ function __c766(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _version: S.optional(S.Number),
-          weights: S.optional(__S(23808, __c744, 0)),
+          weights: S.optional(__S(23904, __c747, 0)),
           discovered_cluster_manager: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClusterGetWeightedRoutingResponse" });
   }
 }
-function __c767(j: number): any {
+function __c770(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.Number.pipe(T.Query())),
+          queryString: S.optional(S.String.pipe(T.Query())),
+          size: S.optional(S.Number.pipe(T.Query())),
+          sortField: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_sm/policies", code: 200 })),
+      ).annotate({ identifier: "SmGetPoliciesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          _id: S.String,
+          _seq_no: S.optional(S.Number),
+          _primary_term: S.optional(S.Number),
+          sm_policy: __S(24490, __c765, 10),
+        }),
+      ).annotate({ identifier: "SmCommonListedPolicy" });
+    case 2:
+      return S.Array(__S(24641, __c770, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          total_policies: S.Number,
+          policies: __S(24642, __c770, 2),
+        }),
+      ).annotate({ identifier: "SmCommonGetPoliciesResponse" });
+  }
+}
+function __c771(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policy_name: S.String.pipe(T.Label()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_sm/policies/{policy_name}", code: 200 })),
+      ).annotate({ identifier: "SmGetPolicyRequest" });
+  }
+}
+function __c772(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policy_name: S.String.pipe(T.Label()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/_plugins/_sm/policies/{policy_name}/_start", code: 200 }),
+        ),
+      ).annotate({ identifier: "SmStartPolicyRequest" });
+  }
+}
+function __c773(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73884,7 +74183,7 @@ function __c767(j: number): any {
       ).annotate({ identifier: "SmStopPolicyRequest" });
   }
 }
-function __c768(j: number): any {
+function __c774(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73898,16 +74197,16 @@ function __c768(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           description: S.optional(S.String),
-          creation: __S(24290, __c759, 2),
-          deletion: S.optional(__S(24292, __c759, 4)),
-          snapshot_config: __S(24293, __c759, 5),
-          notification: S.optional(__S(24295, __c759, 7)),
+          creation: __S(24482, __c765, 2),
+          deletion: S.optional(__S(24484, __c765, 4)),
+          snapshot_config: __S(24485, __c765, 5),
+          notification: S.optional(__S(24487, __c765, 7)),
           enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PUT", uri: "/_plugins/_sm/policies/{policy_name}", code: 200 })),
       ).annotate({ identifier: "SmUpdatePolicyRequest" });
   }
 }
-function __c769(j: number): any {
+function __c775(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73933,12 +74232,12 @@ function __c769(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(24609, __c769, 1),
+          results: __S(24801, __c775, 1),
         }),
       ).annotate({ identifier: "SnapshotCleanupRepositoryResponse" });
   }
 }
-function __c770(j: number): any {
+function __c776(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73964,7 +74263,7 @@ function __c770(j: number): any {
       ).annotate({ identifier: "SnapshotCloneRequest" });
   }
 }
-function __c771(j: number): any {
+function __c777(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -73983,7 +74282,7 @@ function __c771(j: number): any {
           include_global_state: S.optional(S.Boolean),
           indices: S.optional(S.Unknown),
           feature_states: S.optional(__S(32, __c1, 0)),
-          metadata: S.optional(__S(9344, __c292, 0)),
+          metadata: S.optional(__S(9312, __c291, 0)),
           partial: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/_snapshot/{repository}/{snapshot}", code: 200 })),
       ).annotate({ identifier: "SnapshotCreateRequest" });
@@ -73991,12 +74290,12 @@ function __c771(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accepted: S.optional(S.Boolean),
-          snapshot: S.optional(__S(24706, __c772, 2)),
+          snapshot: S.optional(__S(24898, __c778, 2)),
         }),
       ).annotate({ identifier: "SnapshotCreateResponse" });
   }
 }
-function __c772(j: number): any {
+function __c778(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74010,7 +74309,7 @@ function __c772(j: number): any {
         }),
       ).annotate({ identifier: "SnapshotCommonSnapshotShardFailure" });
     case 1:
-      return S.Array(__S(24704, __c772, 0));
+      return S.Array(__S(24896, __c778, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -74019,15 +74318,15 @@ function __c772(j: number): any {
           duration_in_millis: S.optional(S.Number),
           end_time: S.optional(S.Unknown),
           end_time_in_millis: S.optional(S.Number),
-          failures: S.optional(__S(24705, __c772, 1)),
+          failures: S.optional(__S(24897, __c778, 1)),
           include_global_state: S.optional(S.Boolean),
           indices: S.optional(__S(32, __c1, 0)),
-          metadata: S.optional(__S(9344, __c292, 0)),
+          metadata: S.optional(__S(9312, __c291, 0)),
           pinned_timestamp: S.optional(S.Number),
           reason: S.optional(S.String),
           remote_store_index_shallow_copy: S.optional(S.Boolean),
           snapshot: S.optional(S.String),
-          shards: S.optional(__S(9313, __c291, 1)),
+          shards: S.optional(__S(19041, __c595, 1)),
           start_time: S.optional(S.Unknown),
           start_time_in_millis: S.optional(S.Number),
           state: S.optional(S.String),
@@ -74038,7 +74337,7 @@ function __c772(j: number): any {
       ).annotate({ identifier: "SnapshotCommonSnapshotInfo" });
   }
 }
-function __c773(j: number): any {
+function __c779(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74054,12 +74353,12 @@ function __c773(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           type: S.String,
-          settings: __S(24768, __c774, 0),
+          settings: __S(24960, __c780, 0),
         }).pipe(T.Http({ method: "POST", uri: "/_snapshot/{repository}", code: 200 })),
       ).annotate({ identifier: "SnapshotCreateRepositoryRequest" });
   }
 }
-function __c774(j: number): any {
+function __c780(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74073,7 +74372,7 @@ function __c774(j: number): any {
       ).annotate({ identifier: "SnapshotCommonRepositorySettings" });
   }
 }
-function __c775(j: number): any {
+function __c781(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74091,88 +74390,7 @@ function __c775(j: number): any {
       ).annotate({ identifier: "SnapshotDeleteRequest" });
   }
 }
-function __c776(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          repository: S.String.pipe(T.Label()),
-          cluster_manager_timeout: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.String.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "DELETE", uri: "/_snapshot/{repository}", code: 200 })),
-      ).annotate({ identifier: "SnapshotDeleteRepositoryRequest" });
-  }
-}
-function __c777(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          repository: S.String.pipe(T.Label()),
-          snapshot: S.String.pipe(T.Label()),
-          cluster_manager_timeout: S.optional(S.String.pipe(T.Query())),
-          ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.String.pipe(T.Query())),
-          verbose: S.optional(S.Boolean.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_snapshot/{repository}/{snapshot}", code: 200 })),
-      ).annotate({ identifier: "SnapshotGetRequest" });
-    case 1:
-      return S.Array(__S(24706, __c772, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          snapshots: __S(24865, __c777, 1),
-        }),
-      ).annotate({ identifier: "SnapshotGetResponse" });
-  }
-}
-function __c778(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cluster_manager_timeout: S.optional(S.String.pipe(T.Query())),
-          local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.String.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_snapshot", code: 200 })),
-      ).annotate({ identifier: "SnapshotGetRepositoryRequest" });
-  }
-}
-function __c779(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          uuid: S.optional(S.String),
-          settings: S.optional(__S(24768, __c774, 0)),
-        }),
-      ).annotate({ identifier: "SnapshotCommonRepository" });
-    case 1:
-      return S.Record(S.String, __S(24928, __c779, 0));
-    case 2:
-      return S.suspend(() => __S(24929, __c779, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "SnapshotGetRepositoryResponse",
-      });
-  }
-}
-function __c780(j: number): any {
+function __c782(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74199,7 +74417,7 @@ function __c780(j: number): any {
       ).annotate({ identifier: "ClusterHealthRequest" });
   }
 }
-function __c781(j: number): any {
+function __c783(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74213,7 +74431,7 @@ function __c781(j: number): any {
         }),
       ).annotate({ identifier: "ClusterHealthAwarenessAttributeStats" });
     case 1:
-      return S.Record(S.String, __S(24992, __c781, 0));
+      return S.Record(S.String, __S(25056, __c783, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -74226,7 +74444,7 @@ function __c781(j: number): any {
         }),
       ).annotate({ identifier: "ClusterHealthShardHealthStats" });
     case 3:
-      return S.Record(S.String, __S(24994, __c781, 2));
+      return S.Record(S.String, __S(25058, __c783, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -74236,13 +74454,13 @@ function __c781(j: number): any {
           number_of_replicas: S.Number,
           number_of_shards: S.Number,
           relocating_shards: S.Number,
-          shards: S.optional(__S(24995, __c781, 3)),
+          shards: S.optional(__S(25059, __c783, 3)),
           status: S.Unknown,
           unassigned_shards: S.Number,
         }),
       ).annotate({ identifier: "ClusterHealthIndexHealthStats" });
     case 5:
-      return S.Record(S.String, __S(24996, __c781, 4));
+      return S.Record(S.String, __S(25060, __c783, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -74250,12 +74468,12 @@ function __c781(j: number): any {
           active_shards: S.Number,
           active_shards_percent: S.optional(S.String),
           active_shards_percent_as_number: S.Number,
-          awareness_attributes: S.optional(__S(24993, __c781, 1)),
+          awareness_attributes: S.optional(__S(25057, __c783, 1)),
           cluster_name: S.String,
           delayed_unassigned_shards: S.Number,
           discovered_master: S.optional(S.Boolean),
           discovered_cluster_manager: S.optional(S.Boolean),
-          indices: S.optional(__S(24997, __c781, 5)),
+          indices: S.optional(__S(25061, __c783, 5)),
           initializing_shards: S.Number,
           number_of_data_nodes: S.Number,
           number_of_in_flight_fetch: S.Number,
@@ -74271,7 +74489,88 @@ function __c781(j: number): any {
       ).annotate({ identifier: "ClusterHealthHealthResponseBody" });
   }
 }
-function __c782(j: number): any {
+function __c784(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.String.pipe(T.Label()),
+          cluster_manager_timeout: S.optional(S.String.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/_snapshot/{repository}", code: 200 })),
+      ).annotate({ identifier: "SnapshotDeleteRepositoryRequest" });
+  }
+}
+function __c785(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.String.pipe(T.Label()),
+          snapshot: S.String.pipe(T.Label()),
+          cluster_manager_timeout: S.optional(S.String.pipe(T.Query())),
+          ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          verbose: S.optional(S.Boolean.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_snapshot/{repository}/{snapshot}", code: 200 })),
+      ).annotate({ identifier: "SnapshotGetRequest" });
+    case 1:
+      return S.Array(__S(24898, __c778, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          snapshots: __S(25121, __c785, 1),
+        }),
+      ).annotate({ identifier: "SnapshotGetResponse" });
+  }
+}
+function __c786(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cluster_manager_timeout: S.optional(S.String.pipe(T.Query())),
+          local: S.optional(S.Boolean.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_snapshot", code: 200 })),
+      ).annotate({ identifier: "SnapshotGetRepositoryRequest" });
+  }
+}
+function __c787(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          uuid: S.optional(S.String),
+          settings: S.optional(__S(24960, __c780, 0)),
+        }),
+      ).annotate({ identifier: "SnapshotCommonRepository" });
+    case 1:
+      return S.Record(S.String, __S(25184, __c787, 0));
+    case 2:
+      return S.suspend(() => __S(25185, __c787, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "SnapshotGetRepositoryResponse",
+      });
+  }
+}
+function __c788(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74289,7 +74588,7 @@ function __c782(j: number): any {
       ).annotate({ identifier: "SnapshotGetRepositoryByRepositoryRequest" });
   }
 }
-function __c783(j: number): any {
+function __c789(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74309,7 +74608,7 @@ function __c783(j: number): any {
           ignore_unavailable: S.optional(S.Boolean),
           include_aliases: S.optional(S.Boolean),
           include_global_state: S.optional(S.Boolean),
-          index_settings: S.optional(__S(22495, __c702, 31)),
+          index_settings: S.optional(__S(22591, __c705, 31)),
           indices: S.optional(S.Unknown),
           partial: S.optional(S.Boolean),
           rename_pattern: S.optional(S.String),
@@ -74327,19 +74626,19 @@ function __c783(j: number): any {
         S.Struct({
           indices: __S(32, __c1, 0),
           snapshot: S.String,
-          shards: __S(9313, __c291, 1),
+          shards: __S(19041, __c595, 1),
         }),
       ).annotate({ identifier: "SnapshotRestoreSnapshotRestore" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           accepted: S.optional(S.Boolean),
-          snapshot: S.optional(__S(25057, __c783, 1)),
+          snapshot: S.optional(__S(25249, __c789, 1)),
         }),
       ).annotate({ identifier: "SnapshotRestoreResponse" });
   }
 }
-function __c784(j: number): any {
+function __c790(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74356,7 +74655,7 @@ function __c784(j: number): any {
       ).annotate({ identifier: "SnapshotStatusRequest" });
   }
 }
-function __c785(j: number): any {
+function __c791(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74368,9 +74667,9 @@ function __c785(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          incremental: S.optional(__S(25120, __c785, 0)),
-          processed: S.optional(__S(25120, __c785, 0)),
-          total: S.optional(__S(25120, __c785, 0)),
+          incremental: S.optional(__S(25312, __c791, 0)),
+          processed: S.optional(__S(25312, __c791, 0)),
+          total: S.optional(__S(25312, __c791, 0)),
           start_time_in_millis: S.optional(S.Number),
           time: S.optional(S.String),
           time_in_millis: S.optional(S.Number),
@@ -74382,11 +74681,11 @@ function __c785(j: number): any {
           node: S.optional(S.String),
           reason: S.optional(S.String),
           stage: S.String,
-          stats: __S(25121, __c785, 1),
+          stats: __S(25313, __c791, 1),
         }),
       ).annotate({ identifier: "SnapshotCommonSnapshotShardsStatus" });
     case 3:
-      return S.Record(S.String, __S(25122, __c785, 2));
+      return S.Record(S.String, __S(25314, __c791, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -74401,48 +74700,48 @@ function __c785(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          incremental: S.optional(__S(25120, __c785, 0)),
-          processed: S.optional(__S(25120, __c785, 0)),
+          incremental: S.optional(__S(25312, __c791, 0)),
+          processed: S.optional(__S(25312, __c791, 0)),
           start_time_in_millis: S.optional(S.Number),
           time: S.optional(S.String),
           time_in_millis: S.optional(S.Number),
-          total: S.optional(__S(25120, __c785, 0)),
+          total: S.optional(__S(25312, __c791, 0)),
         }),
       ).annotate({ identifier: "SnapshotCommonSnapshotStats" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          shards: S.optional(__S(25123, __c785, 3)),
-          shards_stats: S.optional(__S(25124, __c785, 4)),
-          stats: S.optional(__S(25125, __c785, 5)),
+          shards: S.optional(__S(25315, __c791, 3)),
+          shards_stats: S.optional(__S(25316, __c791, 4)),
+          stats: S.optional(__S(25317, __c791, 5)),
         }),
       ).annotate({ identifier: "SnapshotCommonSnapshotIndexStats" });
     case 7:
-      return S.Record(S.String, __S(25126, __c785, 6));
+      return S.Record(S.String, __S(25318, __c791, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           include_global_state: S.optional(S.Boolean),
-          indices: S.optional(__S(25127, __c785, 7)),
+          indices: S.optional(__S(25319, __c791, 7)),
           repository: S.optional(S.String),
-          shards_stats: S.optional(__S(25124, __c785, 4)),
+          shards_stats: S.optional(__S(25316, __c791, 4)),
           snapshot: S.optional(S.String),
           state: S.optional(S.String),
-          stats: S.optional(__S(25125, __c785, 5)),
+          stats: S.optional(__S(25317, __c791, 5)),
           uuid: S.optional(S.String),
         }),
       ).annotate({ identifier: "SnapshotCommonSnapshotStatus" });
     case 9:
-      return S.Array(__S(25128, __c785, 8));
+      return S.Array(__S(25320, __c791, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(25129, __c785, 9),
+          snapshots: __S(25321, __c791, 9),
         }),
       ).annotate({ identifier: "SnapshotStatusResponse" });
   }
 }
-function __c786(j: number): any {
+function __c792(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74460,7 +74759,7 @@ function __c786(j: number): any {
       ).annotate({ identifier: "SnapshotStatusByRepositoryRequest" });
   }
 }
-function __c787(j: number): any {
+function __c793(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74481,7 +74780,7 @@ function __c787(j: number): any {
       ).annotate({ identifier: "SnapshotStatusByRepositoryAndSnapshotRequest" });
   }
 }
-function __c788(j: number): any {
+function __c794(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74507,7 +74806,7 @@ function __c788(j: number): any {
       ).annotate({ identifier: "SnapshotStatusByRepositoryAndSnapshotAndIndexRequest" });
   }
 }
-function __c789(j: number): any {
+function __c795(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74528,70 +74827,12 @@ function __c789(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(25249, __c789, 1),
+          nodes: __S(25441, __c795, 1),
         }),
       ).annotate({ identifier: "SnapshotVerifyRepositoryResponse" });
   }
 }
-function __c790(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.optional(S.String.pipe(T.Query())),
-          sanitize: S.optional(S.Boolean.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          cursor: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_sql/close", code: 200 })),
-      ).annotate({ identifier: "SqlCloseRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          succeeded: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SqlCommonSqlCloseResponse" });
-  }
-}
-function __c791(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.optional(S.String.pipe(T.Query())),
-          sanitize: S.optional(S.Boolean.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(S.String),
-          filter: S.optional(S.Unknown),
-          fetch_size: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_sql/_explain", code: 200 })),
-      ).annotate({ identifier: "SqlExplainRequest" });
-  }
-}
-function __c792(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.optional(S.String.pipe(T.Query())),
-          sanitize: S.optional(S.Boolean.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_sql/stats", code: 200 })),
-      ).annotate({ identifier: "SqlGetStatsRequest" });
-  }
-}
-function __c793(j: number): any {
+function __c796(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74619,7 +74860,65 @@ function __c793(j: number): any {
       ).annotate({ identifier: "ClusterHealthByIndexRequest" });
   }
 }
-function __c794(j: number): any {
+function __c797(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.optional(S.String.pipe(T.Query())),
+          sanitize: S.optional(S.Boolean.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          cursor: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_sql/close", code: 200 })),
+      ).annotate({ identifier: "SqlCloseRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          succeeded: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SqlCommonSqlCloseResponse" });
+  }
+}
+function __c798(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.optional(S.String.pipe(T.Query())),
+          sanitize: S.optional(S.Boolean.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          query: S.optional(S.String),
+          filter: S.optional(S.Unknown),
+          fetch_size: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/_plugins/_sql/_explain", code: 200 })),
+      ).annotate({ identifier: "SqlExplainRequest" });
+  }
+}
+function __c799(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          format: S.optional(S.String.pipe(T.Query())),
+          sanitize: S.optional(S.Boolean.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_plugins/_sql/stats", code: 200 })),
+      ).annotate({ identifier: "SqlGetStatsRequest" });
+  }
+}
+function __c800(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74642,7 +74941,7 @@ function __c794(j: number): any {
       ).annotate({ identifier: "SqlPostStatsRequest" });
   }
 }
-function __c795(j: number): any {
+function __c801(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74661,7 +74960,7 @@ function __c795(j: number): any {
       ).annotate({ identifier: "SqlQueryRequest" });
   }
 }
-function __c796(j: number): any {
+function __c802(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74687,21 +74986,21 @@ function __c796(j: number): any {
         S.Struct({
           enabled: S.optional(S.Unknown),
           slowlog: S.optional(S.Unknown),
-          cursor: S.optional(__S(25474, __c796, 2)),
+          cursor: S.optional(__S(25666, __c802, 2)),
         }),
       ).annotate({ identifier: "SqlCommonSql" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ppl: S.optional(__S(25472, __c796, 0)),
-          query: S.optional(__S(25473, __c796, 1)),
-          sql: S.optional(__S(25475, __c796, 3)),
+          ppl: S.optional(__S(25664, __c802, 0)),
+          query: S.optional(__S(25665, __c802, 1)),
+          sql: S.optional(__S(25667, __c802, 3)),
         }),
       ).annotate({ identifier: "SqlCommonPlugins" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          plugins: S.optional(__S(25476, __c796, 4)),
+          plugins: S.optional(__S(25668, __c802, 4)),
         }),
       ).annotate({ identifier: "SqlCommonTransient" });
     case 6:
@@ -74721,12 +75020,12 @@ function __c796(j: number): any {
         S.Struct({
           acknowledged: S.optional(S.Boolean),
           persistent: S.optional(S.Unknown),
-          transient: S.optional(__S(25477, __c796, 5)),
+          transient: S.optional(__S(25669, __c802, 5)),
         }),
       ).annotate({ identifier: "SqlCommonSqlSettingsResponse" });
   }
 }
-function __c797(j: number): any {
+function __c803(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74744,7 +75043,7 @@ function __c797(j: number): any {
       ).annotate({ identifier: "TasksCancelRequest" });
   }
 }
-function __c798(j: number): any {
+function __c804(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74763,7 +75062,7 @@ function __c798(j: number): any {
       ).annotate({ identifier: "TasksCancelByTaskIdRequest" });
   }
 }
-function __c799(j: number): any {
+function __c805(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74778,7 +75077,7 @@ function __c799(j: number): any {
       ).annotate({ identifier: "TasksDeleteRequest" });
   }
 }
-function __c800(j: number): any {
+function __c806(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -74800,7 +75099,7 @@ function __c800(j: number): any {
           canceled: S.optional(S.String),
           throttled_until_millis: S.Number,
           throttled_until: S.optional(S.String),
-          slices: S.optional(__S(25600, __c800, 0)),
+          slices: S.optional(__S(25792, __c806, 0)),
           took: S.Number,
           timed_out: S.Boolean,
           failures: __S(10592, __c331, 0),
@@ -74823,110 +75122,14 @@ function __c800(j: number): any {
       return S.suspend(() =>
         S.Struct({
           completed: S.Boolean,
-          task: __S(28352, __c886, 0),
-          response: S.optional(__S(25601, __c800, 1)),
+          task: __S(28544, __c892, 0),
+          response: S.optional(__S(25793, __c806, 1)),
           error: S.optional(__S(99, __c3, 3)),
         }),
       ).annotate({ identifier: "TasksGetResponse" });
   }
 }
-function __c801(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(S.Unknown.pipe(T.Query())),
-          detailed: S.optional(S.Boolean.pipe(T.Query())),
-          group_by: S.optional(S.String.pipe(T.Query())),
-          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          parent_task_id: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.String.pipe(T.Query())),
-          wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_tasks", code: 200 })),
-      ).annotate({ identifier: "TasksListRequest" });
-  }
-}
-function __c802(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.String.pipe(T.Label()),
-          field_statistics: S.optional(S.Boolean.pipe(T.Query())),
-          fields: S.optional(S.Unknown.pipe(T.Query())),
-          offsets: S.optional(S.Boolean.pipe(T.Query())),
-          payloads: S.optional(S.Boolean.pipe(T.Query())),
-          positions: S.optional(S.Boolean.pipe(T.Query())),
-          preference: S.optional(S.String.pipe(T.Query())),
-          realtime: S.optional(S.Boolean.pipe(T.Query())),
-          routing: S.optional(S.Unknown.pipe(T.Query())),
-          term_statistics: S.optional(S.Boolean.pipe(T.Query())),
-          version: S.optional(S.Number.pipe(T.Query())),
-          version_type: S.optional(S.String.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          doc: S.optional(S.Unknown),
-          filter: S.optional(__S(13792, __c431, 0)),
-          per_field_analyzer: S.optional(__S(23808, __c744, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/{index}/_termvectors", code: 200 })),
-      ).annotate({ identifier: "TermvectorsRequest" });
-  }
-}
-function __c803(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          found: S.Boolean,
-          _id: S.optional(S.String),
-          _index: S.String,
-          term_vectors: S.optional(__S(13799, __c431, 7)),
-          took: S.Number,
-          _version: S.Number,
-          _type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TermvectorsResponse" });
-  }
-}
-function __c804(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          field_statistics: S.optional(S.Boolean.pipe(T.Query())),
-          fields: S.optional(S.Unknown.pipe(T.Query())),
-          offsets: S.optional(S.Boolean.pipe(T.Query())),
-          payloads: S.optional(S.Boolean.pipe(T.Query())),
-          positions: S.optional(S.Boolean.pipe(T.Query())),
-          preference: S.optional(S.String.pipe(T.Query())),
-          realtime: S.optional(S.Boolean.pipe(T.Query())),
-          routing: S.optional(S.Unknown.pipe(T.Query())),
-          term_statistics: S.optional(S.Boolean.pipe(T.Query())),
-          version: S.optional(S.Number.pipe(T.Query())),
-          version_type: S.optional(S.String.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          doc: S.optional(S.Unknown),
-          filter: S.optional(__S(13792, __c431, 0)),
-          per_field_analyzer: S.optional(__S(23808, __c744, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/{index}/_termvectors/{id}", code: 200 })),
-      ).annotate({ identifier: "TermvectorsByIdRequest" });
-  }
-}
-function __c805(j: number): any {
+function __c807(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74955,16 +75158,112 @@ function __c805(j: number): any {
         }),
       ).annotate({ identifier: "ClusterPendingTasksPendingTask" });
     case 2:
-      return S.Array(__S(25761, __c805, 1));
+      return S.Array(__S(25825, __c807, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tasks: __S(25762, __c805, 2),
+          tasks: __S(25826, __c807, 2),
         }),
       ).annotate({ identifier: "ClusterPendingTasksResponse" });
   }
 }
-function __c806(j: number): any {
+function __c808(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(S.Unknown.pipe(T.Query())),
+          detailed: S.optional(S.Boolean.pipe(T.Query())),
+          group_by: S.optional(S.String.pipe(T.Query())),
+          nodes: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          parent_task_id: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_tasks", code: 200 })),
+      ).annotate({ identifier: "TasksListRequest" });
+  }
+}
+function __c809(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.String.pipe(T.Label()),
+          field_statistics: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.Unknown.pipe(T.Query())),
+          offsets: S.optional(S.Boolean.pipe(T.Query())),
+          payloads: S.optional(S.Boolean.pipe(T.Query())),
+          positions: S.optional(S.Boolean.pipe(T.Query())),
+          preference: S.optional(S.String.pipe(T.Query())),
+          realtime: S.optional(S.Boolean.pipe(T.Query())),
+          routing: S.optional(S.Unknown.pipe(T.Query())),
+          term_statistics: S.optional(S.Boolean.pipe(T.Query())),
+          version: S.optional(S.Number.pipe(T.Query())),
+          version_type: S.optional(S.String.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          doc: S.optional(S.Unknown),
+          filter: S.optional(__S(13792, __c431, 0)),
+          per_field_analyzer: S.optional(__S(23904, __c747, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/{index}/_termvectors", code: 200 })),
+      ).annotate({ identifier: "TermvectorsRequest" });
+  }
+}
+function __c810(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          found: S.Boolean,
+          _id: S.optional(S.String),
+          _index: S.String,
+          term_vectors: S.optional(__S(13799, __c431, 7)),
+          took: S.Number,
+          _version: S.Number,
+          _type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TermvectorsResponse" });
+  }
+}
+function __c811(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          field_statistics: S.optional(S.Boolean.pipe(T.Query())),
+          fields: S.optional(S.Unknown.pipe(T.Query())),
+          offsets: S.optional(S.Boolean.pipe(T.Query())),
+          payloads: S.optional(S.Boolean.pipe(T.Query())),
+          positions: S.optional(S.Boolean.pipe(T.Query())),
+          preference: S.optional(S.String.pipe(T.Query())),
+          realtime: S.optional(S.Boolean.pipe(T.Query())),
+          routing: S.optional(S.Unknown.pipe(T.Query())),
+          term_statistics: S.optional(S.Boolean.pipe(T.Query())),
+          version: S.optional(S.Number.pipe(T.Query())),
+          version_type: S.optional(S.String.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          doc: S.optional(S.Unknown),
+          filter: S.optional(__S(13792, __c431, 0)),
+          per_field_analyzer: S.optional(__S(23904, __c747, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/{index}/_termvectors/{id}", code: 200 })),
+      ).annotate({ identifier: "TermvectorsByIdRequest" });
+  }
+}
+function __c812(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74979,7 +75278,7 @@ function __c806(j: number): any {
       ).annotate({ identifier: "TransformsDeleteRequest" });
   }
 }
-function __c807(j: number): any {
+function __c813(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -74996,7 +75295,7 @@ function __c807(j: number): any {
       return S.suspend(() =>
         S.Struct({
           last_timestamp: S.optional(S.Number),
-          documents_behind: S.optional(__S(23840, __c745, 0)),
+          documents_behind: S.optional(__S(23936, __c748, 0)),
         }),
       ).annotate({ identifier: "TransformsCommonContinuousStats" });
     case 2:
@@ -75012,30 +75311,30 @@ function __c807(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          continuous_stats: S.optional(__S(25825, __c807, 1)),
+          continuous_stats: S.optional(__S(26017, __c813, 1)),
           transform_id: S.optional(S.String),
           last_updated_at: S.optional(S.Number),
           status: S.optional(S.String),
           failure_reason: S.optional(S.String),
-          stats: S.optional(__S(25826, __c807, 2)),
+          stats: S.optional(__S(26018, __c813, 2)),
         }),
       ).annotate({ identifier: "TransformsCommonTransformMetadata" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           metadata_id: S.optional(S.NullOr(S.String)),
-          transform_metadata: S.optional(S.NullOr(__S(25827, __c807, 3))),
+          transform_metadata: S.optional(S.NullOr(__S(26019, __c813, 3))),
         }),
       ).annotate({ identifier: "TransformsCommonExplain" });
     case 5:
-      return S.Record(S.String, __S(25828, __c807, 4));
+      return S.Record(S.String, __S(26020, __c813, 4));
     case 6:
-      return S.suspend(() => __S(25829, __c807, 5).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(26021, __c813, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "TransformsExplainResponse",
       });
   }
 }
-function __c808(j: number): any {
+function __c814(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75050,7 +75349,7 @@ function __c808(j: number): any {
       ).annotate({ identifier: "TransformsGetRequest" });
   }
 }
-function __c809(j: number): any {
+function __c815(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75063,7 +75362,7 @@ function __c809(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          interval: __S(25888, __c809, 0),
+          interval: __S(26080, __c815, 0),
         }),
       ).annotate({ identifier: "TransformsCommonSchedule" });
     case 2:
@@ -75080,38 +75379,38 @@ function __c809(j: number): any {
       return S.suspend(() =>
         S.Struct({
           histogram: S.optional(__S(17536, __c548, 0)),
-          date_histogram: S.optional(__S(25890, __c809, 2)),
+          date_histogram: S.optional(__S(26082, __c815, 2)),
           terms: S.optional(__S(17537, __c548, 1)),
         }),
       ).annotate({ identifier: "TransformsCommonGroupsConfigItem" });
     case 4:
-      return S.Array(__S(25891, __c809, 3));
+      return S.Array(__S(26083, __c815, 3));
     case 5:
-      return S.Record(S.String, __S(25891, __c809, 3));
+      return S.Record(S.String, __S(26083, __c815, 3));
     case 6:
       return S.suspend(() =>
         S.Struct({
           transform_id: S.optional(S.String),
           schema_version: S.optional(S.Number),
           continuous: S.optional(S.Boolean),
-          schedule: S.optional(__S(25889, __c809, 1)),
+          schedule: S.optional(__S(26081, __c815, 1)),
           metadata_id: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.Number),
           enabled: S.optional(S.Boolean),
           enabled_at: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.String),
           source_index: S.optional(S.String),
-          data_selection_query: S.optional(__S(24025, __c750, 25)),
+          data_selection_query: S.optional(__S(24121, __c753, 25)),
           target_index: S.optional(S.String),
           roles: S.optional(__S(32, __c1, 0)),
           page_size: S.optional(S.Number),
-          groups: S.optional(__S(25892, __c809, 4)),
-          aggregations: S.optional(__S(25893, __c809, 5)),
+          groups: S.optional(__S(26084, __c815, 4)),
+          aggregations: S.optional(__S(26085, __c815, 5)),
         }),
       ).annotate({ identifier: "TransformsCommonTransform" });
   }
 }
-function __c810(j: number): any {
+function __c816(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75120,12 +75419,12 @@ function __c810(j: number): any {
           _primary_term: S.optional(S.Number),
           _seq_no: S.optional(S.Number),
           _version: S.optional(S.Number),
-          transform: S.optional(__S(25894, __c809, 6)),
+          transform: S.optional(__S(26086, __c815, 6)),
         }),
       ).annotate({ identifier: "TransformsCommonTransformResponse" });
   }
 }
-function __c811(j: number): any {
+function __c817(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75135,18 +75434,18 @@ function __c811(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          transform: __S(25894, __c809, 6),
+          transform: __S(26086, __c815, 6),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_transform/_preview", code: 200 })),
       ).annotate({ identifier: "TransformsPreviewRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          documents: S.optional(__S(23872, __c746, 0)),
+          documents: S.optional(__S(23968, __c749, 0)),
         }),
       ).annotate({ identifier: "TransformsCommonPreview" });
   }
 }
-function __c812(j: number): any {
+function __c818(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75159,12 +75458,12 @@ function __c812(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          transform: __S(25894, __c809, 6),
+          transform: __S(26086, __c815, 6),
         }).pipe(T.Http({ method: "PUT", uri: "/_plugins/_transform/{id}", code: 200 })),
       ).annotate({ identifier: "TransformsPutRequest" });
   }
 }
-function __c813(j: number): any {
+function __c819(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75182,17 +75481,17 @@ function __c813(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/_plugins/_transform", code: 200 })),
       ).annotate({ identifier: "TransformsSearchRequest" });
     case 1:
-      return S.Array(__S(25920, __c810, 0));
+      return S.Array(__S(26112, __c816, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total_transforms: S.optional(S.Number),
-          transforms: S.optional(__S(26017, __c813, 1)),
+          transforms: S.optional(__S(26209, __c819, 1)),
         }),
       ).annotate({ identifier: "TransformsCommonTransformsResponse" });
   }
 }
-function __c814(j: number): any {
+function __c820(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75207,7 +75506,24 @@ function __c814(j: number): any {
       ).annotate({ identifier: "TransformsStartRequest" });
   }
 }
-function __c815(j: number): any {
+function __c821(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          node_ids: S.optional(S.Unknown.pipe(T.Query())),
+          node_names: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_cluster/voting_config_exclusions", code: 200 })),
+      ).annotate({ identifier: "ClusterPostVotingConfigExclusionsRequest" });
+  }
+}
+function __c822(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75222,7 +75538,7 @@ function __c815(j: number): any {
       ).annotate({ identifier: "TransformsStopRequest" });
   }
 }
-function __c816(j: number): any {
+function __c823(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75236,7 +75552,7 @@ function __c816(j: number): any {
       ).annotate({ identifier: "UbiInitializeRequest" });
   }
 }
-function __c817(j: number): any {
+function __c824(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75277,32 +75593,15 @@ function __c817(j: number): any {
           _primary_term: S.Number,
           result: S.String,
           _seq_no: S.Number,
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(9346, __c292, 2),
           _version: S.Number,
           forced_refresh: S.optional(S.Boolean),
-          get: S.optional(__S(28704, __c897, 0)),
+          get: S.optional(__S(28864, __c902, 0)),
         }),
       ).annotate({ identifier: "UpdateResponse" });
   }
 }
-function __c818(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          node_ids: S.optional(S.Unknown.pipe(T.Query())),
-          node_names: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.String.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_cluster/voting_config_exclusions", code: 200 })),
-      ).annotate({ identifier: "ClusterPostVotingConfigExclusionsRequest" });
-  }
-}
-function __c819(j: number): any {
+function __c825(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75347,9 +75646,9 @@ function __c819(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           script: S.optional(S.Unknown),
-          slice: S.optional(__S(24032, __c751, 0)),
+          slice: S.optional(__S(24128, __c754, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_update_by_query", code: 200 })),
       ).annotate({ identifier: "UpdateByQueryRequest" });
     case 1:
@@ -75358,7 +75657,7 @@ function __c819(j: number): any {
       });
   }
 }
-function __c820(j: number): any {
+function __c826(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75377,13 +75676,13 @@ function __c820(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(28418, __c888, 2),
-          node_failures: S.optional(__S(27392, __c856, 0)),
+          nodes: __S(28610, __c894, 2),
+          node_failures: S.optional(__S(27584, __c862, 0)),
         }),
       ).annotate({ identifier: "UpdateByQueryRethrottleResponse" });
   }
 }
-function __c821(j: number): any {
+function __c827(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75395,12 +75694,12 @@ function __c821(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           name: S.String,
           description: S.optional(S.String),
-          targets: __S(26305, __c822, 1),
+          targets: __S(26497, __c828, 1),
         }).pipe(T.Http({ method: "POST", uri: "/views", code: 200 })),
       ).annotate({ identifier: "ViewsCreateRequest" });
   }
 }
-function __c822(j: number): any {
+function __c828(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75409,7 +75708,7 @@ function __c822(j: number): any {
         }),
       ).annotate({ identifier: "ViewsCommonViewTarget" });
     case 1:
-      return S.Array(__S(26304, __c822, 0));
+      return S.Array(__S(26496, __c828, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -75417,18 +75716,18 @@ function __c822(j: number): any {
           description: S.String,
           createdAt: S.Number,
           modifiedAt: S.Number,
-          targets: __S(26305, __c822, 1),
+          targets: __S(26497, __c828, 1),
         }),
       ).annotate({ identifier: "ViewsCommonView" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          view: __S(26306, __c822, 2),
+          view: __S(26498, __c828, 2),
         }),
       ).annotate({ identifier: "ViewsCommonGetViewResponse" });
   }
 }
-function __c823(j: number): any {
+function __c829(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75443,7 +75742,7 @@ function __c823(j: number): any {
       ).annotate({ identifier: "ViewsDeleteRequest" });
   }
 }
-function __c824(j: number): any {
+function __c830(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75458,7 +75757,7 @@ function __c824(j: number): any {
       ).annotate({ identifier: "ViewsGetRequest" });
   }
 }
-function __c825(j: number): any {
+function __c831(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75478,7 +75777,7 @@ function __c825(j: number): any {
       ).annotate({ identifier: "ViewsCommonListViewsResponse" });
   }
 }
-function __c826(j: number): any {
+function __c832(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75537,24 +75836,24 @@ function __c826(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          aggregations: S.optional(__S(23788, __c743, 12)),
-          aggs: S.optional(__S(23788, __c743, 12)),
-          collapse: S.optional(__S(23957, __c748, 21)),
-          ext: S.optional(__S(9344, __c292, 0)),
-          highlight: S.optional(__S(23959, __c748, 23)),
-          indices_boost: S.optional(__S(23789, __c743, 13)),
+          aggregations: S.optional(__S(23884, __c746, 12)),
+          aggs: S.optional(__S(23884, __c746, 12)),
+          collapse: S.optional(__S(24053, __c751, 21)),
+          ext: S.optional(__S(9312, __c291, 0)),
+          highlight: S.optional(__S(24055, __c751, 23)),
+          indices_boost: S.optional(__S(23885, __c746, 13)),
           min_score: S.optional(S.Number),
-          post_filter: S.optional(__S(24025, __c750, 25)),
+          post_filter: S.optional(__S(24121, __c753, 25)),
           profile: S.optional(S.Boolean),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
           rescore: S.optional(S.Unknown),
-          script_fields: S.optional(__S(23961, __c748, 25)),
-          search_after: S.optional(__S(19010, __c594, 2)),
-          slice: S.optional(__S(24032, __c751, 0)),
-          fields: S.optional(__S(23958, __c748, 22)),
-          suggest: S.optional(__S(23790, __c743, 14)),
-          pit: S.optional(__S(23791, __c743, 15)),
-          derived: S.optional(__S(18049, __c564, 1)),
+          script_fields: S.optional(__S(24057, __c751, 25)),
+          search_after: S.optional(__S(18978, __c593, 2)),
+          slice: S.optional(__S(24128, __c754, 0)),
+          fields: S.optional(__S(24054, __c751, 22)),
+          suggest: S.optional(__S(23886, __c746, 14)),
+          pit: S.optional(__S(23887, __c746, 15)),
+          derived: S.optional(__S(22433, __c701, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/views/{view_name}/_search", code: 200 })),
       ).annotate({ identifier: "ViewsSearchRequest" });
     case 1:
@@ -75566,11 +75865,11 @@ function __c826(j: number): any {
             _id: S.optional(S.String),
             _score: S.optional(S.NullOr(S.Number)),
             _explanation: S.optional(__S(19073, __c596, 1)),
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             highlight: S.optional(__S(19104, __c597, 0)),
-            inner_hits: S.optional(__S(19015, __c594, 7)),
+            inner_hits: S.optional(__S(18983, __c593, 7)),
             matched_queries: S.optional(S.Unknown),
-            _nested: S.optional(__S(19009, __c594, 1)),
+            _nested: S.optional(__S(18977, __c593, 1)),
             _ignored: S.optional(__S(32, __c1, 0)),
             ignored_field_values: S.optional(__S(19104, __c597, 0)),
             _shard: S.optional(S.String),
@@ -75580,18 +75879,18 @@ function __c826(j: number): any {
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _version: S.optional(S.Number),
-            sort: S.optional(__S(19010, __c594, 2)),
+            sort: S.optional(__S(18978, __c593, 2)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ViewsSearchResponseHitsHitsItem" });
     case 2:
-      return S.Array(__S(26433, __c826, 1));
+      return S.Array(__S(26625, __c832, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.Unknown),
-          hits: __S(26434, __c826, 2),
+          hits: __S(26626, __c832, 2),
           max_score: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "ViewsSearchResponseHits" });
@@ -75600,112 +75899,20 @@ function __c826(j: number): any {
         S.Struct({
           took: S.Number,
           timed_out: S.Boolean,
-          _shards: __S(9313, __c291, 1),
-          phase_took: S.optional(__S(19040, __c595, 0)),
-          hits: __S(26435, __c826, 3),
-          processor_results: S.optional(__S(19042, __c595, 2)),
-          aggregations: S.optional(__S(19043, __c595, 3)),
-          _clusters: S.optional(__S(19044, __c595, 4)),
+          _shards: __S(19041, __c595, 1),
+          phase_took: S.optional(__S(19008, __c594, 0)),
+          hits: __S(26627, __c832, 3),
+          processor_results: S.optional(__S(19010, __c594, 2)),
+          aggregations: S.optional(__S(19011, __c594, 3)),
+          _clusters: S.optional(__S(19012, __c594, 4)),
           num_reduce_phases: S.optional(S.Number),
-          profile: S.optional(__S(19069, __c595, 29)),
+          profile: S.optional(__S(19037, __c594, 29)),
           pit_id: S.optional(S.String),
           _scroll_id: S.optional(S.String),
-          suggest: S.optional(__S(19071, __c595, 31)),
+          suggest: S.optional(__S(19039, __c594, 31)),
           terminated_early: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ViewsSearchResponse" });
-  }
-}
-function __c827(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          view_name: S.String.pipe(T.Label()),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          description: S.optional(S.String),
-          targets: __S(26305, __c822, 1),
-        }).pipe(T.Http({ method: "PUT", uri: "/views/{view_name}", code: 200 })),
-      ).annotate({ identifier: "ViewsUpdateRequest" });
-  }
-}
-function __c828(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          name: S.String,
-          resiliency_mode: S.String,
-          resource_limits: S.Unknown,
-        }).pipe(T.Http({ method: "PUT", uri: "/_wlm/query_group", code: 200 })),
-      ).annotate({ identifier: "WlmCreateQueryGroupRequest" });
-  }
-}
-function __c829(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _id: S.String,
-          name: S.String,
-          resiliency_mode: S.String,
-          updated_at: S.Number,
-          resource_limits: S.Unknown,
-        }),
-      ).annotate({ identifier: "WlmCommonQueryGroupResponse" });
-  }
-}
-function __c830(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          name: S.String,
-          resiliency_mode: S.String,
-          resource_limits: __S(26592, __c831, 0),
-          settings: S.optional(__S(23808, __c744, 0)),
-        }).pipe(T.Http({ method: "PUT", uri: "/_wlm/workload_group", code: 200 })),
-      ).annotate({ identifier: "WlmCreateWorkloadGroupRequest" });
-  }
-}
-function __c831(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          memory: S.optional(S.Number),
-          cpu: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "WlmCommonWorkloadGroupResourceLimits" });
-  }
-}
-function __c832(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _id: S.String,
-          name: S.String,
-          resiliency_mode: S.String,
-          updated_at: S.Number,
-          resource_limits: __S(26592, __c831, 0),
-          settings: S.optional(__S(23808, __c744, 0)),
-        }),
-      ).annotate({ identifier: "WlmCommonWorkloadGroupResponse" });
   }
 }
 function __c833(j: number): any {
@@ -75726,7 +75933,7 @@ function __c833(j: number): any {
           allow_auto_create: S.optional(S.Boolean),
           template: __S(26720, __c835, 0),
           version: S.optional(S.Number),
-          _meta: S.optional(__S(9344, __c292, 0)),
+          _meta: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_component_template/{name}", code: 200 })),
       ).annotate({ identifier: "ClusterPutComponentTemplateRequest" });
   }
@@ -75736,7 +75943,7 @@ function __c834(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(__S(24025, __c750, 25)),
+          filter: S.optional(__S(24121, __c753, 25)),
           index_routing: S.optional(S.String),
           is_hidden: S.optional(S.Boolean),
           is_write_index: S.optional(S.Boolean),
@@ -75754,15 +75961,107 @@ function __c835(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aliases: S.optional(__S(26689, __c834, 1)),
-          mappings: S.optional(__S(22372, __c699, 4)),
-          settings: S.optional(__S(22495, __c702, 31)),
-          defaults: S.optional(__S(22495, __c702, 31)),
+          mappings: S.optional(__S(22468, __c702, 4)),
+          settings: S.optional(__S(22591, __c705, 31)),
+          defaults: S.optional(__S(22591, __c705, 31)),
           data_stream: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesCommonIndexState" });
   }
 }
 function __c836(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          view_name: S.String.pipe(T.Label()),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          description: S.optional(S.String),
+          targets: __S(26497, __c828, 1),
+        }).pipe(T.Http({ method: "PUT", uri: "/views/{view_name}", code: 200 })),
+      ).annotate({ identifier: "ViewsUpdateRequest" });
+  }
+}
+function __c837(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          name: S.String,
+          resiliency_mode: S.String,
+          resource_limits: S.Unknown,
+        }).pipe(T.Http({ method: "PUT", uri: "/_wlm/query_group", code: 200 })),
+      ).annotate({ identifier: "WlmCreateQueryGroupRequest" });
+  }
+}
+function __c838(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _id: S.String,
+          name: S.String,
+          resiliency_mode: S.String,
+          updated_at: S.Number,
+          resource_limits: S.Unknown,
+        }),
+      ).annotate({ identifier: "WlmCommonQueryGroupResponse" });
+  }
+}
+function __c839(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+          name: S.String,
+          resiliency_mode: S.String,
+          resource_limits: __S(26880, __c840, 0),
+          settings: S.optional(__S(23904, __c747, 0)),
+        }).pipe(T.Http({ method: "PUT", uri: "/_wlm/workload_group", code: 200 })),
+      ).annotate({ identifier: "WlmCreateWorkloadGroupRequest" });
+  }
+}
+function __c840(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          memory: S.optional(S.Number),
+          cpu: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WlmCommonWorkloadGroupResourceLimits" });
+  }
+}
+function __c841(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _id: S.String,
+          name: S.String,
+          resiliency_mode: S.String,
+          updated_at: S.Number,
+          resource_limits: __S(26880, __c840, 0),
+          settings: S.optional(__S(23904, __c747, 0)),
+        }),
+      ).annotate({ identifier: "WlmCommonWorkloadGroupResponse" });
+  }
+}
+function __c842(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75777,7 +76076,7 @@ function __c836(j: number): any {
       ).annotate({ identifier: "WlmDeleteQueryGroupRequest" });
   }
 }
-function __c837(j: number): any {
+function __c843(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75792,7 +76091,7 @@ function __c837(j: number): any {
       ).annotate({ identifier: "WlmDeleteWorkloadGroupRequest" });
   }
 }
-function __c838(j: number): any {
+function __c844(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75806,19 +76105,19 @@ function __c838(j: number): any {
       ).annotate({ identifier: "WlmGetQueryGroupRequest" });
   }
 }
-function __c839(j: number): any {
+function __c845(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(26528, __c829, 0));
+      return S.Array(__S(26816, __c838, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          query_groups: S.optional(__S(26848, __c839, 0)),
+          query_groups: S.optional(__S(27040, __c845, 0)),
         }),
       ).annotate({ identifier: "WlmGetQueryGroupResponse" });
   }
 }
-function __c840(j: number): any {
+function __c846(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75833,7 +76132,7 @@ function __c840(j: number): any {
       ).annotate({ identifier: "WlmGetQueryGroupByNameRequest" });
   }
 }
-function __c841(j: number): any {
+function __c847(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75847,19 +76146,19 @@ function __c841(j: number): any {
       ).annotate({ identifier: "WlmGetWorkloadGroupRequest" });
   }
 }
-function __c842(j: number): any {
+function __c848(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(26624, __c832, 0));
+      return S.Array(__S(26912, __c841, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workload_groups: S.optional(__S(26944, __c842, 0)),
+          workload_groups: S.optional(__S(27136, __c848, 0)),
         }),
       ).annotate({ identifier: "WlmGetWorkloadGroupResponse" });
   }
 }
-function __c843(j: number): any {
+function __c849(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75874,7 +76173,7 @@ function __c843(j: number): any {
       ).annotate({ identifier: "WlmGetWorkloadGroupByNameRequest" });
   }
 }
-function __c844(j: number): any {
+function __c850(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75889,13 +76188,13 @@ function __c844(j: number): any {
       ).annotate({ identifier: "WlmStatsRequest" });
   }
 }
-function __c845(j: number): any {
+function __c851(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            _nodes: S.optional(__S(27360, __c855, 0)),
+            _nodes: S.optional(__S(27552, __c861, 0)),
             cluster_name: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -75903,58 +76202,7 @@ function __c845(j: number): any {
       ).annotate({ identifier: "WlmCommonWlmStatsResponse" });
   }
 }
-function __c846(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          node_id: S.String.pipe(T.Label()),
-          breach: S.optional(S.Boolean.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_wlm/{node_id}/stats", code: 200 })),
-      ).annotate({ identifier: "WlmStatsByNodeIdRequest" });
-  }
-}
-function __c847(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          node_id: S.String.pipe(T.Label()),
-          workload_group_id: S.String.pipe(T.Label()),
-          breach: S.optional(S.Boolean.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/_wlm/{node_id}/stats/{workload_group_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "WlmStatsByNodeIdAndWorkloadGroupIdRequest" });
-  }
-}
-function __c848(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workload_group_id: S.String.pipe(T.Label()),
-          breach: S.optional(S.Boolean.pipe(T.Query())),
-          pretty: S.optional(S.Boolean.pipe(T.Query())),
-          human: S.optional(S.Boolean.pipe(T.Query())),
-          error_trace: S.optional(S.Boolean.pipe(T.Query())),
-          source: S.optional(S.String.pipe(T.Query())),
-          filter_path: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_wlm/stats/{workload_group_id}", code: 200 })),
-      ).annotate({ identifier: "WlmStatsByWorkloadGroupIdRequest" });
-  }
-}
-function __c849(j: number): any {
+function __c852(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75976,7 +76224,58 @@ function __c849(j: number): any {
       ).annotate({ identifier: "ClusterPutDecommissionAwarenessRequest" });
   }
 }
-function __c850(j: number): any {
+function __c853(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          node_id: S.String.pipe(T.Label()),
+          breach: S.optional(S.Boolean.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_wlm/{node_id}/stats", code: 200 })),
+      ).annotate({ identifier: "WlmStatsByNodeIdRequest" });
+  }
+}
+function __c854(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          node_id: S.String.pipe(T.Label()),
+          workload_group_id: S.String.pipe(T.Label()),
+          breach: S.optional(S.Boolean.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/_wlm/{node_id}/stats/{workload_group_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "WlmStatsByNodeIdAndWorkloadGroupIdRequest" });
+  }
+}
+function __c855(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workload_group_id: S.String.pipe(T.Label()),
+          breach: S.optional(S.Boolean.pipe(T.Query())),
+          pretty: S.optional(S.Boolean.pipe(T.Query())),
+          human: S.optional(S.Boolean.pipe(T.Query())),
+          error_trace: S.optional(S.Boolean.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
+          filter_path: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_wlm/stats/{workload_group_id}", code: 200 })),
+      ).annotate({ identifier: "WlmStatsByWorkloadGroupIdRequest" });
+  }
+}
+function __c856(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -75988,12 +76287,12 @@ function __c850(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           resiliency_mode: S.optional(S.String),
-          resource_limits: S.optional(__S(26592, __c831, 0)),
+          resource_limits: S.optional(__S(26880, __c840, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/_wlm/query_group/{name}", code: 200 })),
       ).annotate({ identifier: "WlmUpdateQueryGroupRequest" });
   }
 }
-function __c851(j: number): any {
+function __c857(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76005,13 +76304,13 @@ function __c851(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           resiliency_mode: S.optional(S.String),
-          resource_limits: S.optional(__S(26592, __c831, 0)),
-          settings: S.optional(__S(23808, __c744, 0)),
+          resource_limits: S.optional(__S(26880, __c840, 0)),
+          settings: S.optional(__S(23904, __c747, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/_wlm/workload_group/{name}", code: 200 })),
       ).annotate({ identifier: "WlmUpdateWorkloadGroupRequest" });
   }
 }
-function __c852(j: number): any {
+function __c858(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76025,21 +76324,21 @@ function __c852(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          persistent: S.optional(__S(9344, __c292, 0)),
-          transient: S.optional(__S(9344, __c292, 0)),
+          persistent: S.optional(__S(9312, __c291, 0)),
+          transient: S.optional(__S(9312, __c291, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/_cluster/settings", code: 200 })),
       ).annotate({ identifier: "ClusterPutSettingsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           acknowledged: S.Boolean,
-          persistent: __S(9344, __c292, 0),
-          transient: __S(9344, __c292, 0),
+          persistent: __S(9312, __c291, 0),
+          transient: __S(9312, __c291, 0),
         }),
       ).annotate({ identifier: "ClusterPutSettingsResponse" });
   }
 }
-function __c853(j: number): any {
+function __c859(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76051,7 +76350,7 @@ function __c853(j: number): any {
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           _version: S.optional(S.Number),
-          weights: S.optional(__S(23808, __c744, 0)),
+          weights: S.optional(__S(23904, __c747, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -76062,7 +76361,7 @@ function __c853(j: number): any {
       ).annotate({ identifier: "ClusterPutWeightedRoutingRequest" });
   }
 }
-function __c854(j: number): any {
+function __c860(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76091,27 +76390,27 @@ function __c854(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          asynchronous_search_stats: S.optional(__S(27329, __c854, 1)),
+          asynchronous_search_stats: S.optional(__S(27521, __c860, 1)),
         }),
       ).annotate({ identifier: "AsynchronousSearchCommonNodesStats" });
     case 3:
-      return S.Record(S.String, __S(27330, __c854, 2));
+      return S.Record(S.String, __S(27522, __c860, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.optional(S.String),
-          nodes: S.optional(__S(27331, __c854, 3)),
+          nodes: S.optional(__S(27523, __c860, 3)),
         }),
       ).annotate({ identifier: "AsynchronousSearchStatsResponse" });
   }
 }
-function __c855(j: number): any {
+function __c861(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          failures: S.optional(__S(27392, __c856, 0)),
+          failures: S.optional(__S(27584, __c862, 0)),
           total: S.Number,
           successful: S.Number,
           failed: S.Number,
@@ -76119,13 +76418,13 @@ function __c855(j: number): any {
       ).annotate({ identifier: "CommonNodeStatistics" });
   }
 }
-function __c856(j: number): any {
+function __c862(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(99, __c3, 3));
   }
 }
-function __c857(j: number): any {
+function __c863(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76140,12 +76439,12 @@ function __c857(j: number): any {
     case 1:
       return S.Record(S.String, S.Unknown);
     case 2:
-      return S.suspend(() => __S(27425, __c857, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(27617, __c863, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ClusterRemoteInfoResponse",
       });
   }
 }
-function __c858(j: number): any {
+function __c864(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76185,15 +76484,15 @@ function __c858(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cancel: S.optional(__S(27456, __c858, 0)),
-          move: S.optional(__S(27457, __c858, 1)),
-          allocate_replica: S.optional(__S(27458, __c858, 2)),
-          allocate_stale_primary: S.optional(__S(27459, __c858, 3)),
-          allocate_empty_primary: S.optional(__S(27459, __c858, 3)),
+          cancel: S.optional(__S(27648, __c864, 0)),
+          move: S.optional(__S(27649, __c864, 1)),
+          allocate_replica: S.optional(__S(27650, __c864, 2)),
+          allocate_stale_primary: S.optional(__S(27651, __c864, 3)),
+          allocate_empty_primary: S.optional(__S(27651, __c864, 3)),
         }),
       ).annotate({ identifier: "ClusterRerouteCommand" });
     case 5:
-      return S.Array(__S(27460, __c858, 4));
+      return S.Array(__S(27652, __c864, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -76209,7 +76508,7 @@ function __c858(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          commands: S.optional(__S(27461, __c858, 5)),
+          commands: S.optional(__S(27653, __c864, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/_cluster/reroute", code: 200 })),
       ).annotate({ identifier: "ClusterRerouteRequest" });
     case 7:
@@ -76221,7 +76520,7 @@ function __c858(j: number): any {
         }),
       ).annotate({ identifier: "ClusterRerouteRerouteDecision" });
     case 8:
-      return S.Array(__S(27463, __c858, 7));
+      return S.Array(__S(27655, __c864, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -76237,23 +76536,23 @@ function __c858(j: number): any {
       return S.suspend(() =>
         S.Struct({
           command: S.String,
-          decisions: __S(27464, __c858, 8),
-          parameters: __S(27465, __c858, 9),
+          decisions: __S(27656, __c864, 8),
+          parameters: __S(27657, __c864, 9),
         }),
       ).annotate({ identifier: "ClusterRerouteRerouteExplanation" });
     case 11:
-      return S.Array(__S(27466, __c858, 10));
+      return S.Array(__S(27658, __c864, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           acknowledged: S.Boolean,
-          explanations: S.optional(__S(27467, __c858, 11)),
+          explanations: S.optional(__S(27659, __c864, 11)),
           state: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ClusterRerouteResponse" });
   }
 }
-function __c859(j: number): any {
+function __c865(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76276,7 +76575,7 @@ function __c859(j: number): any {
       ).annotate({ identifier: "ClusterStateRequest" });
   }
 }
-function __c860(j: number): any {
+function __c866(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -76284,7 +76583,7 @@ function __c860(j: number): any {
       });
   }
 }
-function __c861(j: number): any {
+function __c867(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76308,7 +76607,7 @@ function __c861(j: number): any {
       ).annotate({ identifier: "ClusterStateByMetricRequest" });
   }
 }
-function __c862(j: number): any {
+function __c868(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76333,7 +76632,7 @@ function __c862(j: number): any {
       ).annotate({ identifier: "ClusterStateByMetricAndIndexRequest" });
   }
 }
-function __c863(j: number): any {
+function __c869(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76349,7 +76648,7 @@ function __c863(j: number): any {
       ).annotate({ identifier: "ClusterStatsRequest" });
   }
 }
-function __c864(j: number): any {
+function __c870(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76360,18 +76659,18 @@ function __c864(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatsFieldTypes" });
     case 1:
-      return S.Array(__S(27648, __c864, 0));
+      return S.Array(__S(27840, __c870, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          analyzer_types: __S(27649, __c864, 1),
-          built_in_analyzers: __S(27649, __c864, 1),
-          built_in_char_filters: __S(27649, __c864, 1),
-          built_in_filters: __S(27649, __c864, 1),
-          built_in_tokenizers: __S(27649, __c864, 1),
-          char_filter_types: __S(27649, __c864, 1),
-          filter_types: __S(27649, __c864, 1),
-          tokenizer_types: __S(27649, __c864, 1),
+          analyzer_types: __S(27841, __c870, 1),
+          built_in_analyzers: __S(27841, __c870, 1),
+          built_in_char_filters: __S(27841, __c870, 1),
+          built_in_filters: __S(27841, __c870, 1),
+          built_in_tokenizers: __S(27841, __c870, 1),
+          char_filter_types: __S(27841, __c870, 1),
+          filter_types: __S(27841, __c870, 1),
+          tokenizer_types: __S(27841, __c870, 1),
         }),
       ).annotate({ identifier: "ClusterStatsCharFilterTypes" });
     case 3:
@@ -76385,15 +76684,15 @@ function __c864(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          primaries: __S(27651, __c864, 3),
-          replication: __S(27651, __c864, 3),
-          shards: __S(27651, __c864, 3),
+          primaries: __S(27843, __c870, 3),
+          replication: __S(27843, __c870, 3),
+          shards: __S(27843, __c870, 3),
         }),
       ).annotate({ identifier: "ClusterStatsClusterIndicesShardsIndex" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          index: S.optional(__S(27652, __c864, 4)),
+          index: S.optional(__S(27844, __c870, 4)),
           primaries: S.optional(S.Number),
           replication: S.optional(S.Number),
           total: S.optional(S.Number),
@@ -76402,7 +76701,7 @@ function __c864(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          field_types: __S(27649, __c864, 1),
+          field_types: __S(27841, __c870, 1),
         }),
       ).annotate({ identifier: "ClusterStatsFieldTypesMappings" });
     case 7:
@@ -76415,21 +76714,21 @@ function __c864(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatsIndicesVersions" });
     case 8:
-      return S.Array(__S(27655, __c864, 7));
+      return S.Array(__S(27847, __c870, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          analysis: S.optional(__S(27650, __c864, 2)),
-          completion: S.optional(__S(27714, __c866, 2)),
+          analysis: S.optional(__S(27842, __c870, 2)),
+          completion: S.optional(__S(27906, __c872, 2)),
           count: S.optional(S.Number),
-          docs: S.optional(__S(27715, __c866, 3)),
-          fielddata: S.optional(__S(27718, __c866, 6)),
-          query_cache: S.optional(__S(27719, __c866, 7)),
-          segments: S.optional(__S(27728, __c866, 16)),
-          shards: S.optional(__S(27653, __c864, 5)),
-          store: S.optional(__S(27729, __c866, 17)),
-          mappings: S.optional(__S(27654, __c864, 6)),
-          versions: S.optional(__S(27656, __c864, 8)),
+          docs: S.optional(__S(27907, __c872, 3)),
+          fielddata: S.optional(__S(27910, __c872, 6)),
+          query_cache: S.optional(__S(27911, __c872, 7)),
+          segments: S.optional(__S(27920, __c872, 16)),
+          shards: S.optional(__S(27845, __c870, 5)),
+          store: S.optional(__S(27921, __c872, 17)),
+          mappings: S.optional(__S(27846, __c870, 6)),
+          versions: S.optional(__S(27848, __c870, 8)),
         }),
       ).annotate({ identifier: "ClusterStatsClusterIndices" });
     case 10:
@@ -76483,15 +76782,15 @@ function __c864(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          current: __S(27660, __c864, 12),
+          current: __S(27852, __c870, 12),
           limit_in_bytes: S.Number,
-          total: __S(27660, __c864, 12),
+          total: __S(27852, __c870, 12),
         }),
       ).annotate({ identifier: "ClusterStatsIndexingPressureMemory" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          memory: __S(27661, __c864, 13),
+          memory: __S(27853, __c870, 13),
         }),
       ).annotate({ identifier: "ClusterStatsIndexingPressure" });
     case 15:
@@ -76505,12 +76804,12 @@ function __c864(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatsClusterProcessor" });
     case 16:
-      return S.Record(S.String, __S(27663, __c864, 15));
+      return S.Record(S.String, __S(27855, __c870, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           number_of_pipelines: S.Number,
-          processor_stats: __S(27664, __c864, 16),
+          processor_stats: __S(27856, __c870, 16),
         }),
       ).annotate({ identifier: "ClusterStatsClusterIngest" });
     case 18:
@@ -76535,22 +76834,22 @@ function __c864(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatsClusterJvmVersion" });
     case 20:
-      return S.Array(__S(27667, __c864, 19));
+      return S.Array(__S(27859, __c870, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           max_uptime: S.optional(S.String),
           max_uptime_in_millis: S.Number,
-          mem: __S(27666, __c864, 18),
+          mem: __S(27858, __c870, 18),
           threads: S.Number,
-          versions: S.optional(__S(27668, __c864, 20)),
+          versions: S.optional(__S(27860, __c870, 20)),
         }),
       ).annotate({ identifier: "ClusterStatsClusterJvm" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          http_types: __S(23840, __c745, 0),
-          transport_types: __S(23840, __c745, 0),
+          http_types: __S(23936, __c748, 0),
+          transport_types: __S(23936, __c748, 0),
         }),
       ).annotate({ identifier: "ClusterStatsClusterNetworkTypes" });
     case 23:
@@ -76561,7 +76860,7 @@ function __c864(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatsClusterOperatingSystemArchitecture" });
     case 24:
-      return S.Array(__S(27671, __c864, 23));
+      return S.Array(__S(27863, __c870, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -76584,7 +76883,7 @@ function __c864(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatsClusterOperatingSystemName" });
     case 27:
-      return S.Array(__S(27674, __c864, 26));
+      return S.Array(__S(27866, __c870, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
@@ -76593,16 +76892,16 @@ function __c864(j: number): any {
         }),
       ).annotate({ identifier: "ClusterStatsClusterOperatingSystemPrettyName" });
     case 29:
-      return S.Array(__S(27676, __c864, 28));
+      return S.Array(__S(27868, __c870, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
           allocated_processors: S.Number,
-          architectures: S.optional(__S(27672, __c864, 24)),
+          architectures: S.optional(__S(27864, __c870, 24)),
           available_processors: S.Number,
-          mem: __S(27673, __c864, 25),
-          names: __S(27675, __c864, 27),
-          pretty_names: __S(27677, __c864, 29),
+          mem: __S(27865, __c870, 25),
+          names: __S(27867, __c870, 27),
+          pretty_names: __S(27869, __c870, 29),
         }),
       ).annotate({ identifier: "ClusterStatsClusterOperatingSystem" });
     case 31:
@@ -76615,10 +76914,10 @@ function __c864(j: number): any {
       ).annotate({ identifier: "ClusterStatsNodePackagingType" });
   }
 }
-function __c865(j: number): any {
+function __c871(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(27679, __c864, 31));
+      return S.Array(__S(27871, __c870, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -76628,42 +76927,42 @@ function __c865(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cpu: __S(27681, __c865, 1),
-          open_file_descriptors: __S(27651, __c864, 3),
+          cpu: __S(27873, __c871, 1),
+          open_file_descriptors: __S(27843, __c870, 3),
         }),
       ).annotate({ identifier: "ClusterStatsClusterProcess" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(__S(27658, __c864, 10)),
-          discovery_types: S.optional(__S(23840, __c745, 0)),
-          fs: S.optional(__S(27659, __c864, 11)),
-          indexing_pressure: S.optional(__S(27662, __c864, 14)),
-          ingest: S.optional(__S(27665, __c864, 17)),
-          jvm: S.optional(__S(27669, __c864, 21)),
-          network_types: S.optional(__S(27670, __c864, 22)),
-          os: S.optional(__S(27678, __c864, 30)),
-          packaging_types: S.optional(__S(27680, __c865, 0)),
-          plugins: S.optional(__S(27745, __c867, 1)),
-          process: S.optional(__S(27682, __c865, 2)),
+          count: S.optional(__S(27850, __c870, 10)),
+          discovery_types: S.optional(__S(23936, __c748, 0)),
+          fs: S.optional(__S(27851, __c870, 11)),
+          indexing_pressure: S.optional(__S(27854, __c870, 14)),
+          ingest: S.optional(__S(27857, __c870, 17)),
+          jvm: S.optional(__S(27861, __c870, 21)),
+          network_types: S.optional(__S(27862, __c870, 22)),
+          os: S.optional(__S(27870, __c870, 30)),
+          packaging_types: S.optional(__S(27872, __c871, 0)),
+          plugins: S.optional(__S(27937, __c873, 1)),
+          process: S.optional(__S(27874, __c871, 2)),
           versions: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "ClusterStatsClusterNodes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.String,
           cluster_uuid: S.String,
-          indices: S.optional(__S(27657, __c864, 9)),
-          nodes: S.optional(__S(27683, __c865, 3)),
+          indices: S.optional(__S(27849, __c870, 9)),
+          nodes: S.optional(__S(27875, __c871, 3)),
           status: S.Unknown,
           timestamp: S.Number,
         }),
       ).annotate({ identifier: "ClusterStatsResponse" });
   }
 }
-function __c866(j: number): any {
+function __c872(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76673,13 +76972,13 @@ function __c866(j: number): any {
         }),
       ).annotate({ identifier: "CommonFieldSizeUsage" });
     case 1:
-      return S.Record(S.String, __S(27712, __c866, 0));
+      return S.Record(S.String, __S(27904, __c872, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           size_in_bytes: S.Number,
           size: S.optional(S.String),
-          fields: S.optional(__S(27713, __c866, 1)),
+          fields: S.optional(__S(27905, __c872, 1)),
         }),
       ).annotate({ identifier: "CommonCompletionStats" });
     case 3:
@@ -76697,14 +76996,14 @@ function __c866(j: number): any {
         }),
       ).annotate({ identifier: "CommonFieldMemoryUsage" });
     case 5:
-      return S.Record(S.String, __S(27716, __c866, 4));
+      return S.Record(S.String, __S(27908, __c872, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           evictions: S.optional(S.Number),
           memory_size: S.optional(S.String),
           memory_size_in_bytes: S.Number,
-          fields: S.optional(__S(27717, __c866, 5)),
+          fields: S.optional(__S(27909, __c872, 5)),
         }),
       ).annotate({ identifier: "CommonFielddataStats" });
     case 7:
@@ -76733,7 +77032,7 @@ function __c866(j: number): any {
         }),
       ).annotate({ identifier: "IndicesStatsShardFileSizeInfo" });
     case 9:
-      return S.Record(S.String, __S(27720, __c866, 8));
+      return S.Record(S.String, __S(27912, __c872, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -76765,17 +77064,17 @@ function __c866(j: number): any {
         S.Struct({
           max_refresh_time_lag: S.optional(S.String),
           max_refresh_time_lag_in_millis: S.Number,
-          pressure: S.optional(__S(27722, __c866, 10)),
-          refresh_size_lag: __S(27723, __c866, 11),
+          pressure: S.optional(__S(27914, __c872, 10)),
+          refresh_size_lag: __S(27915, __c872, 11),
           total_time_spent: S.optional(S.String),
           total_time_spent_in_millis: S.Number,
-          total_upload_size: __S(27724, __c866, 12),
+          total_upload_size: __S(27916, __c872, 12),
         }),
       ).annotate({ identifier: "CommonRemoteStoreUploadStats" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          total_download_size: __S(27724, __c866, 12),
+          total_download_size: __S(27916, __c872, 12),
           total_time_spent: S.optional(S.String),
           total_time_spent_in_millis: S.Number,
         }),
@@ -76783,8 +77082,8 @@ function __c866(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          upload: __S(27725, __c866, 13),
-          download: __S(27726, __c866, 14),
+          upload: __S(27917, __c872, 13),
+          download: __S(27918, __c872, 14),
         }),
       ).annotate({ identifier: "CommonRemoteStoreStats" });
     case 16:
@@ -76793,7 +77092,7 @@ function __c866(j: number): any {
           count: S.Number,
           doc_values_memory: S.optional(S.String),
           doc_values_memory_in_bytes: S.Number,
-          file_sizes: __S(27721, __c866, 9),
+          file_sizes: __S(27913, __c872, 9),
           fixed_bit_set: S.optional(S.String),
           fixed_bit_set_memory_in_bytes: S.Number,
           index_writer_memory: S.optional(S.String),
@@ -76814,7 +77113,7 @@ function __c866(j: number): any {
           term_vectors_memory_in_bytes: S.Number,
           version_map_memory: S.optional(S.String),
           version_map_memory_in_bytes: S.Number,
-          remote_store: S.optional(__S(27727, __c866, 15)),
+          remote_store: S.optional(__S(27919, __c872, 15)),
           segment_replication: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CommonSegmentsStats" });
@@ -76829,7 +77128,7 @@ function __c866(j: number): any {
       ).annotate({ identifier: "CommonStoreStats" });
   }
 }
-function __c867(j: number): any {
+function __c873(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76848,10 +77147,10 @@ function __c867(j: number): any {
         }),
       ).annotate({ identifier: "CommonPluginStats" });
     case 1:
-      return S.Array(__S(27744, __c867, 0));
+      return S.Array(__S(27936, __c873, 0));
   }
 }
-function __c868(j: number): any {
+function __c874(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76876,7 +77175,7 @@ function __c868(j: number): any {
       ).annotate({ identifier: "ClusterStatsByMetricAndIndexMetricAndNodeIdRequest" });
   }
 }
-function __c869(j: number): any {
+function __c875(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76896,7 +77195,7 @@ function __c869(j: number): any {
       ).annotate({ identifier: "ClusterStatsByMetricAndNodeIdRequest" });
   }
 }
-function __c870(j: number): any {
+function __c876(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76913,7 +77212,7 @@ function __c870(j: number): any {
       ).annotate({ identifier: "ClusterStatsByNodeIdRequest" });
   }
 }
-function __c871(j: number): any {
+function __c877(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76937,24 +77236,24 @@ function __c871(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }).pipe(T.Http({ method: "POST", uri: "/_count", code: 200 })),
       ).annotate({ identifier: "CountRequest" });
   }
 }
-function __c872(j: number): any {
+function __c878(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           terminated_early: S.optional(S.Boolean),
           count: S.Number,
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
         }),
       ).annotate({ identifier: "CountResponse" });
   }
 }
-function __c873(j: number): any {
+function __c879(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -76987,7 +77286,7 @@ function __c873(j: number): any {
         }),
       ).annotate({ identifier: "BlockCachePrunePruneBlockCacheNode" });
     case 3:
-      return S.Record(S.String, __S(27938, __c873, 2));
+      return S.Record(S.String, __S(28130, __c879, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -76996,19 +77295,19 @@ function __c873(j: number): any {
         }),
       ).annotate({ identifier: "BlockCachePrunePruneBlockCacheFailure" });
     case 5:
-      return S.Array(__S(27940, __c873, 4));
+      return S.Array(__S(28132, __c879, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           acknowledged: S.Boolean,
-          summary: __S(27937, __c873, 1),
-          nodes: __S(27939, __c873, 3),
-          failures: S.optional(__S(27941, __c873, 5)),
+          summary: __S(28129, __c879, 1),
+          nodes: __S(28131, __c879, 3),
+          failures: S.optional(__S(28133, __c879, 5)),
         }),
       ).annotate({ identifier: "BlockCachePrunePruneBlockCacheResponse" });
   }
 }
-function __c874(j: number): any {
+function __c880(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77033,12 +77332,12 @@ function __c874(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_count", code: 200 })),
       ).annotate({ identifier: "CountByIndexRequest" });
   }
 }
-function __c875(j: number): any {
+function __c881(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77062,7 +77361,7 @@ function __c875(j: number): any {
       ).annotate({ identifier: "CreateRequest" });
   }
 }
-function __c876(j: number): any {
+function __c882(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77087,13 +77386,13 @@ function __c876(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pit_id: S.String,
-          _shards: __S(9313, __c291, 1),
+          _shards: __S(19041, __c595, 1),
           creation_time: S.Number,
         }),
       ).annotate({ identifier: "CreatePitResponse" });
   }
 }
-function __c877(j: number): any {
+function __c883(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77112,7 +77411,7 @@ function __c877(j: number): any {
       ).annotate({ identifier: "DanglingIndicesDeleteDanglingIndexRequest" });
   }
 }
-function __c878(j: number): any {
+function __c884(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77131,7 +77430,7 @@ function __c878(j: number): any {
       ).annotate({ identifier: "DanglingIndicesImportDanglingIndexRequest" });
   }
 }
-function __c879(j: number): any {
+function __c885(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77154,18 +77453,18 @@ function __c879(j: number): any {
         }),
       ).annotate({ identifier: "DanglingIndicesListDanglingIndicesDanglingIndex" });
     case 2:
-      return S.Array(__S(28129, __c879, 1));
+      return S.Array(__S(28321, __c885, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _nodes: S.optional(__S(27360, __c855, 0)),
+          _nodes: S.optional(__S(27552, __c861, 0)),
           cluster_name: S.optional(S.String),
-          dangling_indices: __S(28130, __c879, 2),
+          dangling_indices: __S(28322, __c885, 2),
         }),
       ).annotate({ identifier: "DanglingIndicesListDanglingIndicesResponse" });
   }
 }
-function __c880(j: number): any {
+function __c886(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77189,7 +77488,7 @@ function __c880(j: number): any {
       ).annotate({ identifier: "DeleteRequest" });
   }
 }
-function __c881(j: number): any {
+function __c887(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77203,7 +77502,7 @@ function __c881(j: number): any {
       ).annotate({ identifier: "DeleteAllPitsRequest" });
   }
 }
-function __c882(j: number): any {
+function __c888(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77213,16 +77512,16 @@ function __c882(j: number): any {
         }),
       ).annotate({ identifier: "CorePitDeletedPit" });
     case 1:
-      return S.Array(__S(28224, __c882, 0));
+      return S.Array(__S(28416, __c888, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pits: S.optional(__S(28225, __c882, 1)),
+          pits: S.optional(__S(28417, __c888, 1)),
         }),
       ).annotate({ identifier: "DeleteAllPitsResponse" });
   }
 }
-function __c883(j: number): any {
+function __c889(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77266,8 +77565,8 @@ function __c883(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
-          slice: S.optional(__S(24032, __c751, 0)),
+          query: S.optional(__S(24121, __c753, 25)),
+          slice: S.optional(__S(24128, __c754, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_delete_by_query", code: 200 })),
       ).annotate({ identifier: "DeleteByQueryRequest" });
     case 1:
@@ -77276,7 +77575,7 @@ function __c883(j: number): any {
       });
   }
 }
-function __c884(j: number): any {
+function __c890(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77294,7 +77593,7 @@ function __c884(j: number): any {
       ).annotate({ identifier: "DeleteByQueryRethrottleRequest" });
   }
 }
-function __c885(j: number): any {
+function __c891(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77313,16 +77612,16 @@ function __c885(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          average: __S(28320, __c885, 0),
-          total: __S(28320, __c885, 0),
-          min: __S(28320, __c885, 0),
-          max: __S(28320, __c885, 0),
-          thread_info: __S(28321, __c885, 1),
+          average: __S(28512, __c891, 0),
+          total: __S(28512, __c891, 0),
+          min: __S(28512, __c891, 0),
+          max: __S(28512, __c891, 0),
+          thread_info: __S(28513, __c891, 1),
         }),
       ).annotate({ identifier: "CommonResourceStats" });
   }
 }
-function __c886(j: number): any {
+function __c892(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77332,7 +77631,7 @@ function __c886(j: number): any {
           cancellable: S.Boolean,
           cancellation_time_millis: S.optional(S.Number),
           description: S.optional(S.String),
-          headers: __S(23808, __c744, 0),
+          headers: __S(23904, __c747, 0),
           id: S.Number,
           node: S.String,
           running_time: S.optional(S.String),
@@ -77341,12 +77640,12 @@ function __c886(j: number): any {
           status: S.optional(S.Unknown),
           type: S.String,
           parent_task_id: S.optional(S.String),
-          resource_stats: S.optional(__S(28322, __c885, 2)),
+          resource_stats: S.optional(__S(28514, __c891, 2)),
         }),
       ).annotate({ identifier: "TasksCommonTaskInfo" });
   }
 }
-function __c887(j: number): any {
+function __c893(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77358,39 +77657,39 @@ function __c887(j: number): any {
         }),
       ).annotate({ identifier: "CommonTaskFailure" });
     case 1:
-      return S.Array(__S(28384, __c887, 0));
+      return S.Array(__S(28576, __c893, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          node_failures: S.optional(__S(27392, __c856, 0)),
-          task_failures: S.optional(__S(28385, __c887, 1)),
-          nodes: S.optional(__S(28418, __c888, 2)),
+          node_failures: S.optional(__S(27584, __c862, 0)),
+          task_failures: S.optional(__S(28577, __c893, 1)),
+          nodes: S.optional(__S(28610, __c894, 2)),
           tasks: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "TasksCommonTaskListResponseBase" });
   }
 }
-function __c888(j: number): any {
+function __c894(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(28352, __c886, 0));
+      return S.Record(S.String, __S(28544, __c892, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(23808, __c744, 0)),
+          attributes: S.optional(__S(23904, __c747, 0)),
           host: S.optional(S.String),
           ip: S.optional(S.String),
           name: S.String,
           roles: S.optional(__S(32, __c1, 0)),
           transport_address: S.optional(S.String),
-          tasks: __S(28416, __c888, 0),
+          tasks: __S(28608, __c894, 0),
         }),
       ).annotate({ identifier: "TasksCommonTaskExecutingNode" });
     case 2:
-      return S.Record(S.String, __S(28417, __c888, 1));
+      return S.Record(S.String, __S(28609, __c894, 1));
   }
 }
-function __c889(j: number): any {
+function __c895(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77423,49 +77722,23 @@ function __c889(j: number): any {
       ).annotate({ identifier: "BulkRequest" });
   }
 }
-function __c890(j: number): any {
+function __c896(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.optional(S.String),
-          node: S.optional(S.String),
-          reason: __S(99, __c3, 3),
-          shard: S.Number,
-          status: S.optional(S.String),
-          primary: S.Boolean,
-        }),
-      ).annotate({ identifier: "CommonShardFailure" });
-    case 1:
-      return S.Array(__S(28480, __c890, 0));
-  }
-}
-function __c891(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          failed: S.Number,
-          successful: S.Number,
-          total: S.Number,
-          failures: S.optional(__S(28481, __c890, 1)),
-        }),
-      ).annotate({ identifier: "CommonShardInfo" });
-    case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             found: S.Boolean,
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
             _routing: S.optional(S.String),
-            _source: S.optional(__S(9344, __c292, 0)),
+            _source: S.optional(__S(9312, __c291, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CommonInlineGetDictUserDefined" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           _type: S.optional(S.String),
@@ -77476,35 +77749,35 @@ function __c891(j: number): any {
           _primary_term: S.optional(S.Number),
           result: S.optional(S.String),
           _seq_no: S.optional(S.Number),
-          _shards: S.optional(__S(28512, __c891, 0)),
+          _shards: S.optional(__S(9346, __c292, 2)),
           _version: S.optional(S.Number),
           forced_refresh: S.optional(S.Boolean),
-          get: S.optional(__S(28513, __c891, 1)),
+          get: S.optional(__S(28672, __c896, 0)),
         }),
       ).annotate({ identifier: "CoreBulkResponseItem" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          index: S.optional(__S(28514, __c891, 2)),
-          create: S.optional(__S(28514, __c891, 2)),
-          update: S.optional(__S(28514, __c891, 2)),
-          delete: S.optional(__S(28514, __c891, 2)),
+          index: S.optional(__S(28673, __c896, 1)),
+          create: S.optional(__S(28673, __c896, 1)),
+          update: S.optional(__S(28673, __c896, 1)),
+          delete: S.optional(__S(28673, __c896, 1)),
         }),
       ).annotate({ identifier: "CoreBulkItem" });
+    case 3:
+      return S.Array(__S(28674, __c896, 2));
     case 4:
-      return S.Array(__S(28515, __c891, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           errors: S.Boolean,
-          items: __S(28516, __c891, 4),
+          items: __S(28675, __c896, 3),
           took: S.Number,
           ingest_took: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CoreBulkBulkResponse" });
   }
 }
-function __c892(j: number): any {
+function __c897(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77519,7 +77792,7 @@ function __c892(j: number): any {
       ).annotate({ identifier: "DeletePitRequest" });
   }
 }
-function __c893(j: number): any {
+function __c898(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77537,7 +77810,7 @@ function __c893(j: number): any {
       ).annotate({ identifier: "DeleteScriptRequest" });
   }
 }
-function __c894(j: number): any {
+function __c899(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77563,7 +77836,7 @@ function __c894(j: number): any {
       ).annotate({ identifier: "ExistsRequest" });
   }
 }
-function __c895(j: number): any {
+function __c900(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77588,7 +77861,7 @@ function __c895(j: number): any {
       ).annotate({ identifier: "ExistsSourceRequest" });
   }
 }
-function __c896(j: number): any {
+function __c901(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77612,7 +77885,7 @@ function __c896(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          query: S.optional(__S(24025, __c750, 25)),
+          query: S.optional(__S(24121, __c753, 25)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_explain/{id}", code: 200 })),
       ).annotate({ identifier: "ExplainRequest" });
     case 1:
@@ -77623,18 +77896,18 @@ function __c896(j: number): any {
           _id: S.String,
           matched: S.Boolean,
           explanation: S.optional(__S(19073, __c596, 1)),
-          get: S.optional(__S(28704, __c897, 0)),
+          get: S.optional(__S(28864, __c902, 0)),
         }),
       ).annotate({ identifier: "ExplainResponse" });
   }
 }
-function __c897(j: number): any {
+function __c902(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            fields: S.optional(__S(9344, __c292, 0)),
+            fields: S.optional(__S(9312, __c291, 0)),
             found: S.Boolean,
             _seq_no: S.optional(S.Number),
             _primary_term: S.optional(S.Number),
@@ -77646,7 +77919,7 @@ function __c897(j: number): any {
       ).annotate({ identifier: "ExplainResponseGet" });
   }
 }
-function __c898(j: number): any {
+function __c903(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77660,7 +77933,7 @@ function __c898(j: number): any {
       ).annotate({ identifier: "FaviconRequest" });
   }
 }
-function __c899(j: number): any {
+function __c904(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77675,12 +77948,12 @@ function __c899(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          index_filter: S.optional(__S(24025, __c750, 25)),
+          index_filter: S.optional(__S(24121, __c753, 25)),
         }).pipe(T.Http({ method: "POST", uri: "/_field_caps", code: 200 })),
       ).annotate({ identifier: "FieldCapsRequest" });
   }
 }
-function __c900(j: number): any {
+function __c905(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77696,19 +77969,19 @@ function __c900(j: number): any {
         }),
       ).annotate({ identifier: "CoreFieldCapsFieldCapability" });
     case 1:
-      return S.Record(S.String, __S(28800, __c900, 0));
+      return S.Record(S.String, __S(28960, __c905, 0));
     case 2:
-      return S.Record(S.String, __S(28801, __c900, 1));
+      return S.Record(S.String, __S(28961, __c905, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           indices: S.Unknown,
-          fields: __S(28802, __c900, 2),
+          fields: __S(28962, __c905, 2),
         }),
       ).annotate({ identifier: "FieldCapsResponse" });
   }
 }
-function __c901(j: number): any {
+function __c906(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77724,12 +77997,12 @@ function __c901(j: number): any {
           error_trace: S.optional(S.Boolean.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
-          index_filter: S.optional(__S(24025, __c750, 25)),
+          index_filter: S.optional(__S(24121, __c753, 25)),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_field_caps", code: 200 })),
       ).annotate({ identifier: "FieldCapsByIndexRequest" });
   }
 }
-function __c902(j: number): any {
+function __c907(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77765,7 +78038,7 @@ function __c902(j: number): any {
         }),
       ).annotate({ identifier: "FileCachePrunePruneFileCacheNode" });
     case 3:
-      return S.Record(S.String, __S(28866, __c902, 2));
+      return S.Record(S.String, __S(29026, __c907, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -77775,20 +78048,20 @@ function __c902(j: number): any {
         }),
       ).annotate({ identifier: "FileCachePrunePruneFileCacheFailure" });
     case 5:
-      return S.Array(__S(28868, __c902, 4));
+      return S.Array(__S(29028, __c907, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           acknowledged: S.Boolean,
           total_pruned_bytes: S.Number,
-          summary: __S(28865, __c902, 1),
-          nodes: __S(28867, __c902, 3),
-          failures: S.optional(__S(28869, __c902, 5)),
+          summary: __S(29025, __c907, 1),
+          nodes: __S(29027, __c907, 3),
+          failures: S.optional(__S(29029, __c907, 5)),
         }),
       ).annotate({ identifier: "FileCachePrunePruneFileCacheResponse" });
   }
 }
-function __c903(j: number): any {
+function __c908(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77805,14 +78078,14 @@ function __c903(j: number): any {
           filter_path: S.optional(S.Unknown.pipe(T.Query())),
           name: S.String,
           description: S.optional(S.String),
-          version: S.optional(__S(28928, __c904, 0)),
+          version: S.optional(__S(29088, __c909, 0)),
           workflows: S.optional(S.Unknown),
           ui_metadata: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/_plugins/_flow_framework/workflow", code: 200 })),
       ).annotate({ identifier: "FlowFrameworkCreateRequest" });
   }
 }
-function __c904(j: number): any {
+function __c909(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -77823,7 +78096,7 @@ function __c904(j: number): any {
       ).annotate({ identifier: "FlowFrameworkCommonVersion" });
   }
 }
-function __c905(j: number): any {
+function __c910(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

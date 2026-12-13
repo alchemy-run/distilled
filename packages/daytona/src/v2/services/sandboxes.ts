@@ -190,6 +190,24 @@ export class FeatureNotEnabled
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Daytona error `GPU_ACCESS_UNDER_REVIEW` (HTTP 403, source `DAYTONA_API`). */
+export class GpuAccessUnderReview
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<GpuAccessUnderReview>()("GpuAccessUnderReview", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "GPU_ACCESS_UNDER_REVIEW" } }],
+  )
+{
+  declare readonly body?: ErrorBody | string;
+}
+
 /** Daytona error `IDEMPOTENCY_KEY_REUSED` (HTTP 409, source `DAYTONA_API`). */
 export class IdempotencyKeyReused
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -306,6 +324,27 @@ export class MacDiskFull
   declare readonly trace_id?: string | null;
   declare readonly body?: ErrorBody | string;
   declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Daytona error `MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP` (HTTP 409, source `DAYTONA_API`). */
+export class MacosOutboundProxyRemovalRequiresStop
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<MacosOutboundProxyRemovalRequiresStop>()(
+      "MacosOutboundProxyRemovalRequiresStop",
+      {
+        message: S.String,
+        source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+        trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+        body: /*@__PURE__*/ S.optional(
+          /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        ),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP" } }],
+  )
+{
+  declare readonly body?: ErrorBody | string;
 }
 
 /** Daytona error `NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL` (HTTP 400, source `DAYTONA_API`). */
@@ -726,10 +765,14 @@ export class StaleSecretsRevision
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Sandbox-specific environment variables. Names must be valid environment variable names. */
-export type CreateMacosSandboxRequestEnvMap = { [key: string]: string | undefined };
-/** User-defined labels. Not visible inside the sandbox. */
-export type CreateMacosSandboxRequestLabelsMap = { [key: string]: string | undefined };
+/** Environment variables defined when the sandbox is created. */
+export type CreateGpuSandboxRequestEnvMap = { [key: string]: string | undefined };
+/** GPU type slugs in order of preference. */
+export type GpuTypeSelectorCase1List = Array<string>;
+/** A GPU type slug, or several slugs in order of preference. */
+export type GpuTypeSelector = string | GpuTypeSelectorCase1List;
+/** User-defined labels. */
+export type CreateGpuSandboxRequestLabelsMap = { [key: string]: string | undefined };
 /** The action a lifecycle trigger fires: `stop`, `pause`, or `delete`. */
 export type LifecycleAction = "stop" | "pause" | "delete";
 /** Sandbox lifecycle settings accepted during creation and lifecycle updates. Unknown fields return 400 instead of being ignored. */
@@ -774,7 +817,7 @@ export interface PortMapping {
   proto?: string | undefined;
 }
 /** Ports exposed when the sandbox starts. */
-export type CreateMacosSandboxRequestPortsList = Array<PortMapping>;
+export type CreateGpuSandboxRequestPortsList = Array<PortMapping>;
 /** A secret and the environment variable it is injected under. */
 export interface SandboxSecretAttachmentBinding {
   /** The environment variable the secret is injected under. Defaults to the secret name. */
@@ -784,8 +827,8 @@ export interface SandboxSecretAttachmentBinding {
 }
 /** One secret to attach: a secret name, injected under that name, or an object that names the variable separately. */
 export type SandboxSecretAttachment = string | SandboxSecretAttachmentBinding;
-/** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. Secret values are used only for requests to their allowed hosts. */
-export type CreateMacosSandboxRequestSecretsList = Array<SandboxSecretAttachment>;
+/** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. */
+export type CreateGpuSandboxRequestSecretsList = Array<SandboxSecretAttachment>;
 /** A volume attachment as requested on `POST /sandboxes`. */
 export interface VolumeMount {
   /** The absolute path inside the sandbox, with no `..`. It is normalized (repeated slashes, `.` components and a trailing slash removed) and may not be `/` or be on or beneath a system directory: `/bin`, `/boot`, `/dev`, `/etc`, `/lib`, `/lib32`, `/lib64`, `/mnt/scratch`, `/overlay`, `/proc`, `/sbin`, `/sys` or `/usr`. It may not be equal to or beneath another mount's `mount_path`. */
@@ -797,49 +840,53 @@ export interface VolumeMount {
   /** The volume name or a `vol_` id. A sandbox can mount a volume once. */
   volume: string;
 }
-/** Disk volumes to attach, as on Linux: at most 8, each read-write. Each volume uses its `size_gib` (100 GiB when omitted) of disk space on the sandbox's Mac, beside the sandbox's disk. A sandbox with volumes cannot be persistent. A bucket volume returns 400. */
-export type CreateMacosSandboxRequestVolumesList = Array<VolumeMount>;
-export interface CreateMacosSandboxRequest {
-  /** With `reservation: "new"` only: whether the bought reservation renews itself while a sandbox is active on it. Defaults to the organization's auto-reserve setting. */
-  auto_renew?: boolean | null | undefined;
-  /** CPU cores for this sandbox, at least 4. A Mac core is one CPU of the Mac (Apple Silicon has no SMT). Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). */
-  cores?: number | null | undefined;
-  /** Seconds the sandbox can take to reach `running`: 3600 by default, or 86400 for an image captured on an earlier version of macOS sandboxes. `-1` uses the maximum, 86400. After this time, the platform deletes the sandbox. The time includes the wait for a Mac. A reservation that this create bought stays bought and charged after that delete. */
+/** Bucket volumes to mount before the sandbox's entrypoint starts. A disk volume is a 400. */
+export type CreateGpuSandboxRequestVolumesList = Array<VolumeMount>;
+export interface CreateGpuSandboxRequest {
+  /** Maximum CPU, in cores (1 core = 2 vCPUs): the size the sandbox boots at. A positive multiple of 0.5, at most the per-card bound (8 cores by default) times `gpu`; absent => that maximum. With `gpu_type` `gb10`, the CPU sandbox cap instead. Set equal to `cpu` for a fixed shape. */
+  cores_max?: number | null | undefined;
+  /** Reserved CPU, in cores (1 core = 2 vCPUs). Absent => 8 (16 vCPUs); with `gpu_type` `gb10`, the CPU sandbox default. */
+  cpu?: number | null | undefined;
+  /** Seconds allowed for the sandbox to reach `running`. Defaults to 3600; `-1` uses the maximum. */
   create_timeout_seconds?: number | null | undefined;
-  /** Disk for this sandbox in MiB, macOS included, at least 81920. Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). For a create from a captured image, omitted or null uses the image's `disk_mib`, and a smaller value returns 400. The disk and the disk volumes must fit the disk space of the sandbox's Mac (`sandbox_disk_mib` in `GET /mac-models`). */
+  /** Disk limit in MiB: the writable layer's size, at most the per-card bound (1048576, 1 TiB, by default) times `gpu`; absent => that maximum. With `gpu_type` `gb10`, the CPU sandbox cap instead. When the image is a disk capture, it must equal the captured disk size or be absent. */
+  disk_max_mib?: number | null | undefined;
+  /** Reserved disk in MiB. Absent => 524288 (512 GiB); with `gpu_type` `gb10`, the CPU sandbox default. */
   disk_mib?: number | null | undefined;
-  /** Sandbox-specific environment variables. Names must be valid environment variable names. */
-  env?: CreateMacosSandboxRequestEnvMap | undefined;
-  /** Key that makes a retried create return the first create's sandbox (`Idempotency-Key`). Generated once per call when unset. */
-  idempotency_key?: string | undefined;
-  /** The macOS image, by name or `img_...` id: a platform macOS image, typically `base-macos`, or a macOS image of this project in the request's region, such as an image captured from a macOS sandbox. */
+  /** Environment variables defined when the sandbox is created. */
+  env?: CreateGpuSandboxRequestEnvMap | undefined;
+  /** Number of GPUs passed through to the sandbox's virtual machine. Each one is a whole card that no other sandbox uses. Must be 1 with `gpu_type` `gb10`, which takes a whole DGX Spark. */
+  gpu: number;
+  /** The GPU type to run on, or several in order of preference. Absent means any type the platform offers by default. An unknown type is a 400 that lists the valid ones. `gb10` takes a whole DGX Spark (one container with its one GPU) and cannot be listed with other types. */
+  gpu_type?: GpuTypeSelector | null | undefined;
+  /** Key used to replay the same create operation safely. */
+  idempotency_key?: string | null | undefined;
+  /** Image ID or name. */
   image: string;
-  /** User-defined labels. Not visible inside the sandbox. */
-  labels?: CreateMacosSandboxRequestLabelsMap | undefined;
-  /** Sandbox lifecycle policy: idle stop and delete timeouts and a wall-clock deadline. Use `POST /sandboxes/{id}/pause` to pause a macOS sandbox. Project lifecycle defaults do not apply to macOS: omitted fields use platform defaults. */
+  /** User-defined labels. */
+  labels?: CreateGpuSandboxRequestLabelsMap | undefined;
+  /** Automatic timeout and idle-expiry behavior. */
   lifecycle_policy?: UpdateSandboxLifecyclePolicyRequest | null | undefined;
-  /** Memory for this sandbox in MiB, at least 4096. Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). */
+  /** Memory limit in MiB. The guest holds all of its memory from boot, so its limit is `memory_mib`: when given, it must equal an explicit `memory_mib`. */
+  memory_max_mib?: number | null | undefined;
+  /** Reserved memory in MiB: the guest's size, at least 2048 per GPU card by default. Absent => 196608 (192 GiB); with `gpu_type` `gb10`, the CPU sandbox default and no per-card minimum. */
   memory_mib?: number | null | undefined;
-  /** Optional sandbox name (defaults to `sandbox-<short-id>`). */
+  /** Sandbox name. A name is generated when omitted. */
   name?: string | null | undefined;
-  /** Egress policy, as on the Linux create: enforced from the sandbox's first boot. Change it later with `PUT /sandboxes/{id}/network-policy`. */
+  /** Outbound network rules applied to the sandbox. */
   network_policy?: SetSandboxNetworkPolicyRequest | null | undefined;
-  /** Keep the sandbox's disk and machine across stop and start, and its memory across pause and resume. A start can run on any Mac of the organization. After a start on a different Mac, iCloud asks the user to sign in again. A reservation end or a Mac failure stops a sandbox that has started and never deletes it. */
-  persistent?: boolean | undefined;
   /** Ports exposed when the sandbox starts. */
-  ports?: CreateMacosSandboxRequestPortsList | undefined;
-  /** The region to create the sandbox in. When omitted: the named reservation's region. Otherwise, when Macs are offered in exactly one region, that region; when they are offered in several, the project's or organization's default region if it is one of them, else `region_id` is required (`400 BAD_REQUEST`). With no Mac region offered, the project's default region, then the organization's, then `earth`. */
+  ports?: CreateGpuSandboxRequestPortsList | undefined;
+  /** The region to create the sandbox in. Any listed region, including `earth` (anywhere). When omitted: the project's default region, then the organization's, then `earth`. */
   region_id?: string | null | undefined;
-  /** Omitted uses any Mac reservation of the organization in the region that fits this size. "new" buys a reservation of the cheapest available Mac model that fits this size. A reservation ID uses only that reservation. An accepted create can wait for space on a Mac until `create_timeout_seconds`. */
-  reservation?: string | null | undefined;
-  /** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. Secret values are used only for requests to their allowed hosts. */
-  secrets?: CreateMacosSandboxRequestSecretsList | undefined;
-  /** Disk volumes to attach, as on Linux: at most 8, each read-write. Each volume uses its `size_gib` (100 GiB when omitted) of disk space on the sandbox's Mac, beside the sandbox's disk. A sandbox with volumes cannot be persistent. A bucket volume returns 400. */
-  volumes?: CreateMacosSandboxRequestVolumesList | undefined;
-  /** Seconds to hold the response until the sandbox is `running`, capped at 3 by default. Omitted uses the cap, `0` returns immediately, and a negative value returns 400. The response carries the status reached when the wait ends. */
+  /** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. */
+  secrets?: CreateGpuSandboxRequestSecretsList | undefined;
+  /** Default operating-system user. */
+  user?: string | null | undefined;
+  /** Bucket volumes to mount before the sandbox's entrypoint starts. A disk volume is a 400. */
+  volumes?: CreateGpuSandboxRequestVolumesList | undefined;
+  /** Seconds to wait before returning. Defaults to 3; `0` returns immediately. */
   wait_seconds?: number | null | undefined;
-  /** The region the router sends the request to (`x-daytona-region`). Defaults to the credentials' `region`. */
-  region?: string | undefined;
 }
 /** Image used to create a sandbox. */
 export interface ImageReference {
@@ -894,6 +941,58 @@ export interface SandboxCreateOperation {
   /** Maximum server-side create wait in seconds. `0` when the server skipped the hold because the organization already has its limit of held creates; wait for the rest of `wait_seconds` client-side. */
   wait_cap_seconds: number;
 }
+/** Sandbox-specific environment variables. Names must be valid environment variable names. */
+export type CreateMacosSandboxRequestEnvMap = { [key: string]: string | undefined };
+/** User-defined labels. Not visible inside the sandbox. */
+export type CreateMacosSandboxRequestLabelsMap = { [key: string]: string | undefined };
+/** Ports exposed when the sandbox starts. */
+export type CreateMacosSandboxRequestPortsList = Array<PortMapping>;
+/** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. Secret values are used only for requests to their allowed hosts. */
+export type CreateMacosSandboxRequestSecretsList = Array<SandboxSecretAttachment>;
+/** Disk volumes to attach, as on Linux: at most 8, each read-write. Each volume uses its `size_gib` (100 GiB when omitted) of disk space on the sandbox's Mac, beside the sandbox's disk. A sandbox with volumes cannot be persistent. A bucket volume returns 400. */
+export type CreateMacosSandboxRequestVolumesList = Array<VolumeMount>;
+export interface CreateMacosSandboxRequest {
+  /** With `reservation: "new"` only: whether the bought reservation renews itself while a sandbox is active on it. Defaults to the organization's auto-reserve setting. */
+  auto_renew?: boolean | null | undefined;
+  /** CPU cores for this sandbox, at least 4. A Mac core is one CPU of the Mac (Apple Silicon has no SMT). Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). */
+  cores?: number | null | undefined;
+  /** Seconds the sandbox can take to reach `running`: 3600 by default, or 86400 for an image captured on an earlier version of macOS sandboxes. `-1` uses the maximum, 86400. After this time, the platform deletes the sandbox. The time includes the wait for a Mac. A reservation that this create bought stays bought and charged after that delete. */
+  create_timeout_seconds?: number | null | undefined;
+  /** Disk for this sandbox in MiB, macOS included, at least 81920. Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). For a create from a captured image, omitted or null uses the image's `disk_mib`, and a smaller value returns 400. The disk and the disk volumes must fit the disk space of the sandbox's Mac (`sandbox_disk_mib` in `GET /mac-models`). */
+  disk_mib?: number | null | undefined;
+  /** Sandbox-specific environment variables. Names must be valid environment variable names. */
+  env?: CreateMacosSandboxRequestEnvMap | undefined;
+  /** Key that makes a retried create return the first create's sandbox (`Idempotency-Key`). Generated once per call when unset. */
+  idempotency_key?: string | undefined;
+  /** The macOS image, by name or `img_...` id: a platform macOS image, typically `base-macos`, or a macOS image of this project in the request's region, such as an image captured from a macOS sandbox. */
+  image: string;
+  /** User-defined labels. Not visible inside the sandbox. */
+  labels?: CreateMacosSandboxRequestLabelsMap | undefined;
+  /** Sandbox lifecycle policy: idle stop and delete timeouts and a wall-clock deadline. Use `POST /sandboxes/{id}/pause` to pause a macOS sandbox. Project lifecycle defaults do not apply to macOS: omitted fields use platform defaults. */
+  lifecycle_policy?: UpdateSandboxLifecyclePolicyRequest | null | undefined;
+  /** Memory for this sandbox in MiB, at least 4096. Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). */
+  memory_mib?: number | null | undefined;
+  /** Optional sandbox name (defaults to `sandbox-<short-id>`). */
+  name?: string | null | undefined;
+  /** Egress policy, as on the Linux create: enforced from the sandbox's first boot. Change it later with `PUT /sandboxes/{id}/network-policy`. */
+  network_policy?: SetSandboxNetworkPolicyRequest | null | undefined;
+  /** Keep the sandbox's disk and machine across stop and start, and its memory across pause and resume. A start can run on any Mac of the organization. After a start on a different Mac, iCloud asks the user to sign in again. A reservation end or a Mac failure stops a sandbox that has started and never deletes it. */
+  persistent?: boolean | undefined;
+  /** Ports exposed when the sandbox starts. */
+  ports?: CreateMacosSandboxRequestPortsList | undefined;
+  /** The region to create the sandbox in. When omitted: the named reservation's region. Otherwise, when Macs are offered in exactly one region, that region; when they are offered in several, the project's or organization's default region if it is one of them, else `region_id` is required (`400 BAD_REQUEST`). With no Mac region offered, the project's default region, then the organization's, then `earth`. */
+  region_id?: string | null | undefined;
+  /** Omitted uses any Mac reservation of the organization in the region that fits this size. "new" buys a reservation of the cheapest available Mac model that fits this size. A reservation ID uses only that reservation. An accepted create can wait for space on a Mac until `create_timeout_seconds`. */
+  reservation?: string | null | undefined;
+  /** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. Secret values are used only for requests to their allowed hosts. */
+  secrets?: CreateMacosSandboxRequestSecretsList | undefined;
+  /** Disk volumes to attach, as on Linux: at most 8, each read-write. Each volume uses its `size_gib` (100 GiB when omitted) of disk space on the sandbox's Mac, beside the sandbox's disk. A sandbox with volumes cannot be persistent. A bucket volume returns 400. */
+  volumes?: CreateMacosSandboxRequestVolumesList | undefined;
+  /** Seconds to hold the response until the sandbox is `running`, capped at 3 by default. Omitted uses the cap, `0` returns immediately, and a negative value returns 400. The response carries the status reached when the wait ends. */
+  wait_seconds?: number | null | undefined;
+  /** The region the router sends the request to (`x-daytona-region`). Defaults to the credentials' `region`. */
+  region?: string | undefined;
+}
 /** Linux desktop session selected at create time. */
 export type DesktopEnvironment = "xfce" | "gnome";
 /** Supported display geometry: 1024×768, 1280×720, or 1920×1080. */
@@ -943,6 +1042,8 @@ export interface CreateSandboxRequest {
   idempotency_key?: string | undefined;
   /** Image name or `img_...` id. Omit to boot the platform default image. */
   image?: string | null | undefined;
+  /** Whether the sandbox gets nested virtualization: it boots with `/dev/kvm`, so it can run virtual machines of its own. Requires kvm sandboxes to be enabled for the organization. A kvm sandbox cannot be persistent and cannot have volumes, project secrets, a desktop or a network policy. Defaults to `false`. */
+  kvm?: boolean | undefined;
   /** User-defined labels. */
   labels?: CreateSandboxRequestLabelsMap | undefined;
   /** Automatic timeout and idle-expiry behavior. */
@@ -1012,6 +1113,8 @@ export interface AsyncOperation {
   status: string;
 }
 export interface ForkSandboxRequest {
+  /** Key used to replay the same fork safely. Must agree with `Idempotency-Key` if both are set. */
+  idempotency_key?: string | null | undefined;
   /** Whether to copy memory so the child can continue the source's running processes. On Linux, the default is `true`; `false` copies only the disk, and a stopped source is always copied disk-only. On Windows, omit this field or pass `true` for a live memory fork; `false` is unsupported. On macOS, omit this field or pass `false` for a disk-only fork; `true` is unsupported. */
   memory?: boolean | null | undefined;
   /** Name for the new sandbox. Defaults to `<source>-fork` if that is a valid name, otherwise a generated name. */
@@ -1020,6 +1123,8 @@ export interface ForkSandboxRequest {
 export interface ForkSandboxRequest2 {
   /** The sandbox ID */
   sandbox_id: string;
+  /** Fork keys are scoped to the project on the regional API that owns the source; the same key on another regional API is a separate operation. Use 1 to 256 printable ASCII characters after trimming. Retry the same source and options with the same key to get the original fork ID and its current status. Omitting an option and sending its default are equivalent. Use a new key for a new fork. A delete request for the fork releases its key. */
+  idempotencyKey?: string | undefined;
   body?: ForkSandboxRequest | null | undefined;
 }
 /** The result of forking a sandbox. A Windows child counts toward the organization's Windows sandbox limit. */
@@ -1028,7 +1133,7 @@ export interface ForkSandboxOperation {
   forked_from: string;
   /** The ID of the new fork. */
   id: string;
-  /** Always `pending` at acceptance. A successful Windows fork goes directly to `running` with its own identity; a Windows child left `stopped` does not start automatically. On Linux and macOS, a child of a running source starts or resumes automatically; a child of a paused or stopped source stays `paused` if memory was copied, otherwise `stopped`. */
+  /** On the first acceptance, `pending`. On an idempotent replay, the fork's current status. A successful Windows fork goes directly to `running` with its own identity; a Windows child left `stopped` does not start automatically. On Linux and macOS, a child of a running source starts or resumes automatically; a child of a paused or stopped source stays `paused` if memory was copied, otherwise `stopped`. */
   status: string;
   /** The fork's toolbox base URL in its source region, also returned by `GET /sandboxes/{id}`. */
   toolbox_proxy_url: string;
@@ -1043,7 +1148,7 @@ export interface GetSandboxRequest {
   /** Maximum time to block, in milliseconds. Default 30000, maximum 60000. */
   timeout_ms?: number | undefined;
 }
-export type SandboxClass = "linux" | "macos";
+export type SandboxClass = "linux" | "gpu" | "macos";
 /** The data policy of an organization, project or sandbox. `standard`: the default. `zdr`: zero data retention, which is not available yet: no sandbox can be created under it. */
 export type DataPolicy = "standard" | "zdr";
 /** Concrete create-time desktop settings. This records the request, not the live guest state; GET /computeruse/display/info reports the live display size. */
@@ -1107,6 +1212,8 @@ export interface Sandbox {
   error?: string | null | undefined;
   /** Source sandbox ID when this sandbox is a fork. */
   forked_from?: string | null | undefined;
+  /** Number of attached GPUs. */
+  gpu_count?: number | null | undefined;
   /** The sandbox ID. */
   id: string;
   /** The image the sandbox was created from; absent when it was created from a snapshot. */
@@ -1117,6 +1224,8 @@ export interface Sandbox {
   image_ref?: string | null | undefined;
   /** The platform and sandbox ID this sandbox was imported from; absent for a sandbox created here. */
   imported_from?: ImportedFrom | undefined;
+  /** Whether the sandbox was created with nested virtualization (`kvm`), so it has `/dev/kvm`. */
+  kvm?: boolean | null | undefined;
   /** User-defined sandbox labels. */
   labels?: SandboxLabelsMap | null | undefined;
   /** When activity was last observed. */
@@ -1298,6 +1407,8 @@ export interface SandboxListItem {
   error?: string | null | undefined;
   /** Source sandbox ID when this sandbox is a fork. */
   forked_from?: string | null | undefined;
+  /** Number of attached GPUs. */
+  gpu_count?: number | null | undefined;
   /** The sandbox ID. */
   id: string;
   /** The image the sandbox was created from; absent when it was created from a snapshot. */
@@ -1308,6 +1419,8 @@ export interface SandboxListItem {
   image_ref?: string | null | undefined;
   /** The platform and sandbox ID this sandbox was imported from; absent for a sandbox created here. */
   imported_from?: ImportedFrom | undefined;
+  /** Whether the sandbox was created with nested virtualization (`kvm`), so it has `/dev/kvm`. */
+  kvm?: boolean | null | undefined;
   /** User-defined sandbox labels. */
   labels?: SandboxListItemLabelsMap | null | undefined;
   /** When activity was last observed. */
@@ -1660,6 +1773,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -1801,6 +1915,48 @@ export interface ErrorBody {
   /** Trace ID to quote when contacting support. */
   trace_id?: string | null | undefined;
 }
+export type CreateGpuSandboxError =
+  | CreateTtlOutOfRange
+  | NetworkPolicyDomainsRequireBlockAll
+  | OrgSuspended
+  | ProjectBudgetExceeded
+  | InsufficientBalance
+  | FeatureNotEnabled
+  | GpuAccessUnderReview
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | DaytonaOpError;
+/** Create a GPU sandbox Creates a GPU sandbox when GPU sandboxes are available to the organization. */
+export const createGpuSandbox: API.OperationMethod<
+  CreateGpuSandboxRequest,
+  SandboxCreateOperation,
+  CreateGpuSandboxError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4, __c1, 0) as any as S.Schema<CreateGpuSandboxRequest>,
+  output: __S(15, __c3, 3) as any as S.Schema<SandboxCreateOperation>,
+  errors: [
+    CreateTtlOutOfRange,
+    NetworkPolicyDomainsRequireBlockAll,
+    OrgSuspended,
+    ProjectBudgetExceeded,
+    InsufficientBalance,
+    FeatureNotEnabled,
+    GpuAccessUnderReview,
+    RateLimited,
+    Overloaded,
+    LimitExceeded,
+    DeleteLockTimeout,
+  ],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateGpuSandbox",
+}));
+
 export type CreateMacosSandboxError =
   | OrgSuspended
   | ProjectBudgetExceeded
@@ -1825,7 +1981,7 @@ export const createMacosSandbox: API.OperationMethod<
   CreateMacosSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<CreateMacosSandboxRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<CreateMacosSandboxRequest>,
   output: __S(15, __c3, 3) as any as S.Schema<SandboxCreateOperation>,
   errors: [
     OrgSuspended,
@@ -1869,7 +2025,7 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c10, 1) as any as S.Schema<CreateSandboxRequest>,
+  input: __S(45, __c11, 1) as any as S.Schema<CreateSandboxRequest>,
   output: __S(15, __c3, 3) as any as S.Schema<SandboxCreateOperation>,
   errors: [
     CreateTtlOutOfRange,
@@ -1907,7 +2063,7 @@ export const createSandboxFromSnapshot: API.OperationMethod<
   CreateSandboxFromSnapshotError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<CreateSandboxFromSnapshotRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<CreateSandboxFromSnapshotRequest>,
   output: __S(15, __c3, 3) as any as S.Schema<SandboxCreateOperation>,
   errors: [
     CreateTtlOutOfRange,
@@ -1940,8 +2096,8 @@ export const deleteSandbox: API.OperationMethod<
   DeleteSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<DeleteSandboxRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(56, __c14, 0) as any as S.Schema<DeleteSandboxRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<AsyncOperation>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1971,8 +2127,8 @@ export const forkSandbox: API.OperationMethod<
   ForkSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(61, __c15, 1) as any as S.Schema<ForkSandboxRequest2>,
-  output: __S(62, __c15, 2) as any as S.Schema<ForkSandboxOperation>,
+  input: __S(65, __c16, 1) as any as S.Schema<ForkSandboxRequest2>,
+  output: __S(66, __c16, 2) as any as S.Schema<ForkSandboxOperation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -2007,8 +2163,8 @@ export const getSandbox: API.OperationMethod<
   GetSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetSandboxRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<Sandbox>,
+  input: __S(68, __c17, 0) as any as S.Schema<GetSandboxRequest>,
+  output: __S(76, __c19, 0) as any as S.Schema<Sandbox>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2030,8 +2186,8 @@ export const getSandboxBuildLogsUrl: API.OperationMethod<
   GetSandboxBuildLogsUrlError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetSandboxBuildLogsUrlRequest>,
-  output: __S(77, __c19, 1) as any as S.Schema<BuildLogsUrl>,
+  input: __S(80, __c20, 0) as any as S.Schema<GetSandboxBuildLogsUrlRequest>,
+  output: __S(81, __c20, 1) as any as S.Schema<BuildLogsUrl>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2053,8 +2209,8 @@ export const getSandboxConsoleLogs: API.OperationMethod<
   GetSandboxConsoleLogsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetSandboxConsoleLogsRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<GetSandboxConsoleLogsResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<GetSandboxConsoleLogsRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<GetSandboxConsoleLogsResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2076,8 +2232,8 @@ export const getSandboxLogs: API.OperationMethod<
   GetSandboxLogsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<GetSandboxLogsRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<GetSandboxLogsResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<GetSandboxLogsRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<GetSandboxLogsResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2099,8 +2255,8 @@ export const getSandboxNetworkPolicy: API.OperationMethod<
   GetSandboxNetworkPolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<GetSandboxNetworkPolicyRequest>,
-  output: __S(98, __c24, 2) as any as S.Schema<NetworkPolicy>,
+  input: __S(96, __c24, 0) as any as S.Schema<GetSandboxNetworkPolicyRequest>,
+  output: __S(102, __c25, 2) as any as S.Schema<NetworkPolicy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2122,8 +2278,8 @@ export const getSandboxSecrets: API.OperationMethod<
   GetSandboxSecretsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<GetSandboxSecretsRequest>,
-  output: __S(106, __c26, 2) as any as S.Schema<SandboxSecrets>,
+  input: __S(104, __c26, 0) as any as S.Schema<GetSandboxSecretsRequest>,
+  output: __S(110, __c27, 2) as any as S.Schema<SandboxSecrets>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2147,8 +2303,8 @@ export const listSandboxes: API.PaginatedOperationMethod<
   SandboxListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(108, __c27, 0) as any as S.Schema<ListSandboxesRequest>,
-    output: __S(109, __c27, 1) as any as S.Schema<SandboxPage>,
+    input: __S(112, __c28, 0) as any as S.Schema<ListSandboxesRequest>,
+    output: __S(113, __c28, 1) as any as S.Schema<SandboxPage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -2179,8 +2335,8 @@ export const mintSandboxAccessToken: API.OperationMethod<
   MintSandboxAccessTokenError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(118, __c29, 2) as any as S.Schema<MintSandboxAccessTokenRequest2>,
-  output: __S(119, __c29, 3) as any as S.Schema<SandboxAccessToken>,
+  input: __S(122, __c30, 2) as any as S.Schema<MintSandboxAccessTokenRequest2>,
+  output: __S(123, __c30, 3) as any as S.Schema<SandboxAccessToken>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2202,8 +2358,8 @@ export const mintSandboxEventTicket: API.OperationMethod<
   MintSandboxEventTicketError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<MintSandboxEventTicketRequest>,
-  output: __S(121, __c30, 1) as any as S.Schema<SandboxEventTicket>,
+  input: __S(124, __c31, 0) as any as S.Schema<MintSandboxEventTicketRequest>,
+  output: __S(125, __c31, 1) as any as S.Schema<SandboxEventTicket>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2226,8 +2382,8 @@ export const pauseSandbox: API.OperationMethod<
   PauseSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<PauseSandboxRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(128, __c32, 0) as any as S.Schema<PauseSandboxRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<AsyncOperation>,
   errors: [NotSupportedForClass, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2249,8 +2405,8 @@ export const resetSandboxIdleTimer: API.OperationMethod<
   ResetSandboxIdleTimerError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<ResetSandboxIdleTimerRequest>,
-  output: __S(132, __c33, 0) as any as S.Schema<SandboxLifecyclePolicy>,
+  input: __S(132, __c33, 0) as any as S.Schema<ResetSandboxIdleTimerRequest>,
+  output: __S(136, __c34, 0) as any as S.Schema<SandboxLifecyclePolicy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2275,8 +2431,8 @@ export const restartSandbox: API.OperationMethod<
   RestartSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c34, 0) as any as S.Schema<RestartSandboxRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(140, __c35, 0) as any as S.Schema<RestartSandboxRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -2309,8 +2465,8 @@ export const resumeSandbox: API.OperationMethod<
   ResumeSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<ResumeSandboxRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(144, __c36, 0) as any as S.Schema<ResumeSandboxRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -2340,8 +2496,8 @@ export const rotateSandboxSigningKey: API.OperationMethod<
   RotateSandboxSigningKeyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<RotateSandboxSigningKeyRequest>,
-  output: __S(145, __c36, 1) as any as S.Schema<RotateSandboxSigningKeyResponse>,
+  input: __S(148, __c37, 0) as any as S.Schema<RotateSandboxSigningKeyRequest>,
+  output: __S(149, __c37, 1) as any as S.Schema<RotateSandboxSigningKeyResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2367,8 +2523,8 @@ export const searchSandboxes: API.PaginatedOperationMethod<
   SandboxListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(149, __c37, 1) as any as S.Schema<SearchSandboxesRequest>,
-    output: __S(150, __c37, 2) as any as S.Schema<SandboxSearchPage>,
+    input: __S(153, __c38, 1) as any as S.Schema<SearchSandboxesRequest>,
+    output: __S(154, __c38, 2) as any as S.Schema<SandboxSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -2406,8 +2562,8 @@ export const setSandboxLabels: API.OperationMethod<
   SetSandboxLabelsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c38, 0) as any as S.Schema<SetSandboxLabelsRequest>,
-  output: __S(153, __c38, 1) as any as S.Schema<SandboxLabels>,
+  input: __S(156, __c39, 0) as any as S.Schema<SetSandboxLabelsRequest>,
+  output: __S(157, __c39, 1) as any as S.Schema<SandboxLabels>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2419,6 +2575,7 @@ export const setSandboxLabels: API.OperationMethod<
 export type SetSandboxNetworkPolicyError =
   | NetworkPolicyDomainsRequireBlockAll
   | NetworkPolicyTransitionInProgress
+  | MacosOutboundProxyRemovalRequiresStop
   | StaleNetworkPolicyRevision
   | IfMatchRequired
   | RateLimited
@@ -2433,11 +2590,12 @@ export const setSandboxNetworkPolicy: API.OperationMethod<
   SetSandboxNetworkPolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(156, __c39, 0) as any as S.Schema<SetSandboxNetworkPolicyRequest2>,
-  output: __S(98, __c24, 2) as any as S.Schema<NetworkPolicy>,
+  input: __S(160, __c40, 0) as any as S.Schema<SetSandboxNetworkPolicyRequest2>,
+  output: __S(102, __c25, 2) as any as S.Schema<NetworkPolicy>,
   errors: [
     NetworkPolicyDomainsRequireBlockAll,
     NetworkPolicyTransitionInProgress,
+    MacosOutboundProxyRemovalRequiresStop,
     StaleNetworkPolicyRevision,
     IfMatchRequired,
     RateLimited,
@@ -2462,15 +2620,15 @@ export type SetSandboxSecretsError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Set the sandbox secrets */
+/** Set the sandbox secrets On a running macOS sandbox, new processes inherit newly attached placeholders, but existing processes keep their original environment. After the sandbox applies the revision, it stops substituting the detached secret's value even if its placeholder remains in the environment. */
 export const setSandboxSecrets: API.OperationMethod<
   SetSandboxSecretsRequest,
   SandboxSecrets,
   SetSandboxSecretsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c40, 0) as any as S.Schema<SetSandboxSecretsRequest>,
-  output: __S(106, __c26, 2) as any as S.Schema<SandboxSecrets>,
+  input: __S(164, __c41, 0) as any as S.Schema<SetSandboxSecretsRequest>,
+  output: __S(110, __c27, 2) as any as S.Schema<SandboxSecrets>,
   errors: [
     SecretsTransitionInProgress,
     NotSupportedForClass,
@@ -2501,8 +2659,8 @@ export const signSandboxFileUrl: API.OperationMethod<
   SignSandboxFileUrlError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(164, __c41, 0) as any as S.Schema<SignSandboxFileUrlRequest>,
-  output: __S(165, __c41, 1) as any as S.Schema<SignedFileUrl>,
+  input: __S(168, __c42, 0) as any as S.Schema<SignSandboxFileUrlRequest>,
+  output: __S(169, __c42, 1) as any as S.Schema<SignedFileUrl>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2535,8 +2693,8 @@ export const startSandbox: API.OperationMethod<
   StartSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<StartSandboxRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(172, __c43, 0) as any as S.Schema<StartSandboxRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<AsyncOperation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -2574,8 +2732,8 @@ export const stopSandbox: API.OperationMethod<
   StopSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<StopSandboxRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(176, __c44, 0) as any as S.Schema<StopSandboxRequest>,
+  output: __S(60, __c15, 0) as any as S.Schema<AsyncOperation>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2597,8 +2755,8 @@ export const updateSandboxLifecyclePolicy: API.OperationMethod<
   UpdateSandboxLifecyclePolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<UpdateSandboxLifecyclePolicyRequest2>,
-  output: __S(132, __c33, 0) as any as S.Schema<SandboxLifecyclePolicy>,
+  input: __S(180, __c45, 0) as any as S.Schema<UpdateSandboxLifecyclePolicyRequest2>,
+  output: __S(136, __c34, 0) as any as S.Schema<SandboxLifecyclePolicy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2620,8 +2778,8 @@ export const waitSandboxes: API.OperationMethod<
   WaitSandboxesError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(180, __c45, 0) as any as S.Schema<WaitSandboxesRequest>,
-  output: __S(182, __c45, 2) as any as S.Schema<SandboxList>,
+  input: __S(184, __c46, 0) as any as S.Schema<WaitSandboxesRequest>,
+  output: __S(186, __c46, 2) as any as S.Schema<SandboxList>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2658,30 +2816,30 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          auto_renew: S.optional(S.NullOr(S.Boolean)),
-          cores: S.optional(S.NullOr(S.Number)),
+          cores_max: S.optional(S.NullOr(S.Number)),
+          cpu: S.optional(S.NullOr(S.Number)),
           create_timeout_seconds: S.optional(S.NullOr(S.Number)),
+          disk_max_mib: S.optional(S.NullOr(S.Number)),
           disk_mib: S.optional(S.NullOr(S.Number)),
           env: S.optional(__S(20, __c5, 0)),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
+          gpu: S.Number,
+          gpu_type: S.optional(S.NullOr(S.Unknown)),
+          idempotency_key: S.optional(S.NullOr(S.String)),
           image: S.String,
           labels: S.optional(__S(20, __c5, 0)),
           lifecycle_policy: S.optional(S.NullOr(__S(12, __c3, 0))),
+          memory_max_mib: S.optional(S.NullOr(S.Number)),
           memory_mib: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
           network_policy: S.optional(S.NullOr(__S(33, __c8, 1))),
-          persistent: S.optional(S.Boolean),
           ports: S.optional(__S(14, __c3, 2)),
           region_id: S.optional(S.NullOr(S.String)),
-          reservation: S.optional(S.NullOr(S.String)),
           secrets: S.optional(__S(36, __c9, 0)),
+          user: S.optional(S.NullOr(S.String)),
           volumes: S.optional(__S(9, __c2, 1)),
           wait_seconds: S.optional(S.NullOr(S.Number)),
-          region: S.optional(S.String.pipe(T.Header("x-daytona-region"))),
-        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/macos", code: 200 })),
-      ).annotate({ identifier: "CreateMacosSandboxRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/gpu", code: 200 })),
+      ).annotate({ identifier: "CreateGpuSandboxRequest" });
   }
 }
 function __c2(j: number): any {
@@ -2810,8 +2968,39 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          auto_renew: S.optional(S.NullOr(S.Boolean)),
+          cores: S.optional(S.NullOr(S.Number)),
+          create_timeout_seconds: S.optional(S.NullOr(S.Number)),
+          disk_mib: S.optional(S.NullOr(S.Number)),
+          env: S.optional(__S(20, __c5, 0)),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          image: S.String,
+          labels: S.optional(__S(20, __c5, 0)),
+          lifecycle_policy: S.optional(S.NullOr(__S(12, __c3, 0))),
+          memory_mib: S.optional(S.NullOr(S.Number)),
+          name: S.optional(S.NullOr(S.String)),
+          network_policy: S.optional(S.NullOr(__S(33, __c8, 1))),
+          persistent: S.optional(S.Boolean),
+          ports: S.optional(__S(14, __c3, 2)),
+          region_id: S.optional(S.NullOr(S.String)),
+          reservation: S.optional(S.NullOr(S.String)),
+          secrets: S.optional(__S(36, __c9, 0)),
+          volumes: S.optional(__S(9, __c2, 1)),
+          wait_seconds: S.optional(S.NullOr(S.Number)),
+          region: S.optional(S.String.pipe(T.Header("x-daytona-region"))),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/macos", code: 200 })),
+      ).annotate({ identifier: "CreateMacosSandboxRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           environment: S.optional(S.String),
-          resolution: S.optional(__S(44, __c11, 0)),
+          resolution: S.optional(__S(48, __c12, 0)),
         }),
       ).annotate({ identifier: "DesktopConfig" });
     case 1:
@@ -2822,7 +3011,7 @@ function __c10(j: number): any {
           cpu_arch: S.optional(S.NullOr(S.String)),
           cpu_type: S.optional(S.NullOr(S.String)),
           create_timeout_seconds: S.optional(S.NullOr(S.Number)),
-          desktop: S.optional(__S(40, __c10, 0)),
+          desktop: S.optional(__S(44, __c11, 0)),
           disk_max_mib: S.optional(S.NullOr(S.Number)),
           disk_mib: S.optional(S.NullOr(S.Number)),
           env: S.optional(__S(20, __c5, 0)),
@@ -2830,6 +3019,7 @@ function __c10(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           image: S.optional(S.NullOr(S.String)),
+          kvm: S.optional(S.Boolean),
           labels: S.optional(__S(20, __c5, 0)),
           lifecycle_policy: S.optional(S.NullOr(__S(12, __c3, 0))),
           memory_max_mib: S.optional(S.NullOr(S.Number)),
@@ -2849,7 +3039,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateSandboxRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2860,7 +3050,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DesktopResolution" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2881,7 +3071,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateSandboxFromSnapshotRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2891,7 +3081,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteSandboxRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2902,11 +3092,12 @@ function __c14(j: number): any {
       ).annotate({ identifier: "AsyncOperation" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idempotency_key: S.optional(S.NullOr(S.String)),
           memory: S.optional(S.NullOr(S.Boolean)),
           name: S.optional(S.NullOr(S.String)),
         }),
@@ -2915,7 +3106,10 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
-          body: S.optional(S.NullOr(__S(60, __c15, 0)).pipe(T.HttpBody())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          body: S.optional(S.NullOr(__S(64, __c16, 0)).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/fork", code: 200 })),
       ).annotate({ identifier: "ForkSandboxRequest2" });
     case 2:
@@ -2929,7 +3123,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ForkSandboxOperation" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2942,13 +3136,13 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetSandboxRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           environment: S.String,
-          resolution: __S(44, __c11, 0),
+          resolution: __S(48, __c12, 0),
         }),
       ).annotate({ identifier: "DesktopSettings" });
     case 1:
@@ -2967,10 +3161,10 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "PortAssignment" });
     case 3:
-      return S.Array(__S(70, __c17, 2));
+      return S.Array(__S(74, __c18, 2));
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2982,16 +3176,18 @@ function __c18(j: number): any {
           created_at: S.optional(S.NullOr(S.String)),
           data_policy: S.optional(S.String),
           deleted_at: S.optional(S.String),
-          desktop: S.optional(__S(68, __c17, 0)),
+          desktop: S.optional(__S(72, __c18, 0)),
           disk_max_mib: S.optional(S.NullOr(S.Number)),
           disk_mib: S.Number,
           error: S.optional(S.NullOr(S.String)),
           forked_from: S.optional(S.NullOr(S.String)),
+          gpu_count: S.optional(S.NullOr(S.Number)),
           id: S.String,
           image: S.optional(S.NullOr(__S(24, __c6, 0))),
           image_build_id: S.optional(S.NullOr(S.String)),
           image_ref: S.optional(S.NullOr(S.String)),
-          imported_from: S.optional(__S(69, __c17, 1)),
+          imported_from: S.optional(__S(73, __c18, 1)),
+          kvm: S.optional(S.NullOr(S.Boolean)),
           labels: S.optional(S.NullOr(__S(20, __c5, 0))),
           last_activity_at: S.optional(S.NullOr(S.String)),
           lifecycle_policy: S.optional(S.NullOr(__S(16, __c4, 0))),
@@ -3000,7 +3196,7 @@ function __c18(j: number): any {
           memory_mib: S.Number,
           name: S.String,
           persistent: S.optional(S.NullOr(S.Boolean)),
-          port_map: __S(71, __c17, 3),
+          port_map: __S(75, __c18, 3),
           region_id: S.String,
           reservation_id: S.optional(S.NullOr(S.String)),
           snapshot: S.optional(S.NullOr(__S(24, __c6, 0))),
@@ -3018,7 +3214,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "Sandbox" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3036,7 +3232,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "BuildLogsUrl" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3046,7 +3242,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetSandboxConsoleLogsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
@@ -3054,7 +3250,7 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3064,7 +3260,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetSandboxLogsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3076,7 +3272,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetSandboxNetworkPolicyRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3091,17 +3287,17 @@ function __c24(j: number): any {
           allow_cidrs: __S(28, __c7, 0),
           allow_domains: S.optional(S.NullOr(__S(28, __c7, 0))),
           block_all: S.Boolean,
-          outbound_proxy: S.optional(__S(96, __c24, 0)),
+          outbound_proxy: S.optional(__S(100, __c25, 0)),
           version: S.Number,
         }),
       ).annotate({ identifier: "NetworkPolicyRules" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          applied: S.optional(S.NullOr(__S(97, __c24, 1))),
+          applied: S.optional(S.NullOr(__S(101, __c25, 1))),
           applied_revision: S.optional(S.NullOr(S.Number)),
           applied_start_id: S.optional(S.NullOr(S.String)),
-          desired: S.optional(S.NullOr(__S(97, __c24, 1))),
+          desired: S.optional(S.NullOr(__S(101, __c25, 1))),
           desired_revision: S.Number,
           error: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
@@ -3110,7 +3306,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "NetworkPolicy" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3120,7 +3316,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetSandboxSecretsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3130,12 +3326,12 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "SandboxSecretBinding" });
     case 1:
-      return S.Array(__S(104, __c26, 0));
+      return S.Array(__S(108, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           applied_revision: S.optional(S.NullOr(S.Number)),
-          bindings: S.optional(__S(105, __c26, 1)),
+          bindings: S.optional(__S(109, __c27, 1)),
           capture_status: S.optional(S.NullOr(S.String)),
           capture_unresolved_count: S.optional(S.NullOr(S.Number)),
           desired_revision: S.Number,
@@ -3147,7 +3343,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "SandboxSecrets" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3160,12 +3356,12 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
-          sandboxes: __S(113, __c28, 1),
+          sandboxes: __S(117, __c29, 1),
         }),
       ).annotate({ identifier: "SandboxPage" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3177,16 +3373,18 @@ function __c28(j: number): any {
           created_at: S.optional(S.NullOr(S.String)),
           data_policy: S.optional(S.String),
           deleted_at: S.optional(S.String),
-          desktop: S.optional(__S(68, __c17, 0)),
+          desktop: S.optional(__S(72, __c18, 0)),
           disk_max_mib: S.optional(S.NullOr(S.Number)),
           disk_mib: S.Number,
           error: S.optional(S.NullOr(S.String)),
           forked_from: S.optional(S.NullOr(S.String)),
+          gpu_count: S.optional(S.NullOr(S.Number)),
           id: S.String,
           image: S.optional(S.NullOr(__S(24, __c6, 0))),
           image_build_id: S.optional(S.NullOr(S.String)),
           image_ref: S.optional(S.NullOr(S.String)),
-          imported_from: S.optional(__S(69, __c17, 1)),
+          imported_from: S.optional(__S(73, __c18, 1)),
+          kvm: S.optional(S.NullOr(S.Boolean)),
           labels: S.optional(S.NullOr(__S(20, __c5, 0))),
           last_activity_at: S.optional(S.NullOr(S.String)),
           lifecycle_policy: S.optional(S.NullOr(__S(16, __c4, 0))),
@@ -3195,7 +3393,7 @@ function __c28(j: number): any {
           memory_mib: S.Number,
           name: S.String,
           persistent: S.optional(S.NullOr(S.Boolean)),
-          port_map: __S(71, __c17, 3),
+          port_map: __S(75, __c18, 3),
           region_id: S.String,
           reservation_id: S.optional(S.NullOr(S.String)),
           snapshot: S.optional(S.NullOr(__S(24, __c6, 0))),
@@ -3213,10 +3411,10 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "SandboxListItem" });
     case 1:
-      return S.Array(__S(112, __c28, 0));
+      return S.Array(__S(116, __c29, 0));
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -3224,7 +3422,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operations: S.optional(S.NullOr(__S(28, __c7, 0))),
-          ports: S.optional(S.NullOr(__S(116, __c29, 0))),
+          ports: S.optional(S.NullOr(__S(120, __c30, 0))),
           ttl_seconds: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "MintSandboxAccessTokenRequest" });
@@ -3232,7 +3430,7 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
-          body: S.optional(S.NullOr(__S(117, __c29, 1)).pipe(T.HttpBody())),
+          body: S.optional(S.NullOr(__S(121, __c30, 1)).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/access-token", code: 200 })),
       ).annotate({ identifier: "MintSandboxAccessTokenRequest2" });
     case 3:
@@ -3241,13 +3439,13 @@ function __c29(j: number): any {
           access_token: S.String.pipe(T.SensitiveValue({})),
           expires_at: S.String,
           operations: __S(28, __c7, 0),
-          ports: S.optional(S.NullOr(__S(116, __c29, 0))),
+          ports: S.optional(S.NullOr(__S(120, __c30, 0))),
           token_type: S.String,
         }),
       ).annotate({ identifier: "SandboxAccessToken" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3265,7 +3463,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "SandboxEventTicket" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3275,7 +3473,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "PauseSandboxRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3287,7 +3485,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ResetSandboxIdleTimerRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3298,7 +3496,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "SandboxLifecyclePolicy" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3308,7 +3506,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "RestartSandboxRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3318,7 +3516,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ResumeSandboxRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3334,7 +3532,7 @@ function __c36(j: number): any {
       });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -3344,8 +3542,8 @@ function __c37(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
           id_prefix: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(148, __c37, 0).pipe(T.Query())),
-          class: S.optional(__S(148, __c37, 0).pipe(T.Query())),
+          status: S.optional(__S(152, __c38, 0).pipe(T.Query())),
+          class: S.optional(__S(152, __c38, 0).pipe(T.Query())),
           region_ids: S.optional(S.String.pipe(T.Query())),
           image_ref: S.optional(S.String.pipe(T.Query())),
           image_ref_prefix: S.optional(S.String.pipe(T.Query())),
@@ -3377,14 +3575,14 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
-          sandboxes: __S(113, __c28, 1),
+          sandboxes: __S(117, __c29, 1),
           total: S.Number,
           total_relation: S.String,
         }),
       ).annotate({ identifier: "SandboxSearchPage" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3402,7 +3600,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "SandboxLabels" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3416,7 +3614,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "SetSandboxNetworkPolicyRequest2" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3428,7 +3626,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "SetSandboxSecretsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3451,7 +3649,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "SignedFileUrl" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3461,7 +3659,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "StartSandboxRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3471,7 +3669,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "StopSandboxRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3488,7 +3686,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UpdateSandboxLifecyclePolicyRequest2" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3500,11 +3698,11 @@ function __c45(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes/batch-wait", code: 200 })),
       ).annotate({ identifier: "WaitSandboxesRequest" });
     case 1:
-      return S.Array(__S(72, __c18, 0));
+      return S.Array(__S(76, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sandboxes: __S(181, __c45, 1),
+          sandboxes: __S(185, __c46, 1),
         }),
       ).annotate({ identifier: "SandboxList" });
   }

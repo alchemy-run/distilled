@@ -138,23 +138,23 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
 }
@@ -163,26 +163,26 @@ export type StringList = Array<string>;
 export interface AccessPolicy {
   /** Required. The parent of this `AccessPolicy` in the Cloud Resource Hierarchy. Currently immutable once created. Format: `organizations/{organization_id}` */
   parent?: string | undefined;
-  /** Required. Human-readable title. Does not affect behavior. */
-  title?: string | undefined;
   /** Output only. Identifier. Resource name of the `AccessPolicy`. Format: `accessPolicies/{access_policy}` */
   name?: string | undefined;
   /** Output only. An opaque identifier for the current version of the `AccessPolicy`. This will always be a strongly validated etag, meaning that two access policies will be identical if and only if their etags are identical. Clients should not expect this to be in any specific format. */
   etag?: string | undefined;
+  /** Required. Human-readable title. Does not affect behavior. */
+  title?: string | undefined;
   /** The scopes of the AccessPolicy. Scopes define which resources a policy can restrict and where its resources can be referenced. For example, policy A with `scopes=["folders/123"]` has the following behavior: - ServicePerimeter can only restrict projects within `folders/123`. - ServicePerimeter within policy A can only reference access levels defined within policy A. - Only one policy can include a given scope; thus, attempting to create a second policy that includes `folders/123` will result in an error. If no scopes are provided, then any resource within the organization can be restricted. Scopes cannot be modified after a policy is created. Policies can only have a single scope. Format: list of `folders/{folder_number}` or `projects/{project_number}` */
   scopes?: StringList | undefined;
 }
 export interface CreateAccessPoliciesRequest extends AccessPolicy {}
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
 }
 /** `CustomLevel` is an `AccessLevel` using the Cloud Common Expression Language to represent the necessary conditions for the level to apply to a request. See CEL spec at: https://github.com/google/cel-spec */
 export interface CustomLevel {
@@ -192,10 +192,10 @@ export interface CustomLevel {
 export type BasicLevelCombiningFunctionEnum = "AND" | "OR";
 /** Sub-segment ranges inside of a VPC network. */
 export interface VpcSubNetwork {
-  /** CIDR block IP subnetwork specification. The IP address must be an IPv4 address and can be a public or private IP address. Note that for a CIDR IP address block, the specified IP address portion must be properly truncated (that is, all the host bits must be zero) or the input is considered malformed. For example, `"192.0.2.0/24"` is accepted, but `"192.0.2.1/24"` is not. If empty, all IP addresses are allowed. */
-  vpcIpSubnetworks?: StringList | undefined;
   /** Required. Network name. If the network is not part of the organization, the `compute.network.get` permission must be granted to the caller. Format: `//compute.googleapis.com/projects/{PROJECT_ID}/global/networks/{NETWORK_NAME}` Example: `//compute.googleapis.com/projects/my-project/global/networks/network-1` */
   network?: string | undefined;
+  /** CIDR block IP subnetwork specification. The IP address must be an IPv4 address and can be a public or private IP address. Note that for a CIDR IP address block, the specified IP address portion must be properly truncated (that is, all the host bits must be zero) or the input is considered malformed. For example, `"192.0.2.0/24"` is accepted, but `"192.0.2.1/24"` is not. If empty, all IP addresses are allowed. */
+  vpcIpSubnetworks?: StringList | undefined;
 }
 /** The originating network source in Google Cloud. */
 export interface VpcNetworkSource {
@@ -214,22 +214,14 @@ export type OsConstraintOsTypeEnum =
   | "IOS";
 /** A restriction on the OS type and version of devices making requests. */
 export interface OsConstraint {
-  /** Required. The allowed OS type. */
-  osType?: OsConstraintOsTypeEnum | (string & {}) | undefined;
-  /** The minimum allowed OS version. If not set, any version of this OS satisfies the constraint. Format: `"major.minor.patch"`. Examples: `"10.5.301"`, `"9.2.1"`. */
-  minimumVersion?: string | undefined;
   /** Only allows requests from devices with a verified Chrome OS. Verification includes requirements that the device is enterprise-managed, conforms to domain policies, and the caller has permission to call the API targeted by the request. */
   requireVerifiedChromeOs?: boolean | undefined;
+  /** The minimum allowed OS version. If not set, any version of this OS satisfies the constraint. Format: `"major.minor.patch"`. Examples: `"10.5.301"`, `"9.2.1"`. */
+  minimumVersion?: string | undefined;
+  /** Required. The allowed OS type. */
+  osType?: OsConstraintOsTypeEnum | (string & {}) | undefined;
 }
 export type OsConstraintList = Array<OsConstraint>;
-export type DevicePolicyAllowedDeviceManagementLevelsItemEnum =
-  | "MANAGEMENT_UNSPECIFIED"
-  | "NONE"
-  | "BASIC"
-  | "COMPLETE";
-export type DevicePolicyAllowedDeviceManagementLevelsItemEnumList = Array<
-  DevicePolicyAllowedDeviceManagementLevelsItemEnum | (string & {})
->;
 export type DevicePolicyAllowedEncryptionStatusesItemEnum =
   | "ENCRYPTION_UNSPECIFIED"
   | "ENCRYPTION_UNSUPPORTED"
@@ -238,37 +230,45 @@ export type DevicePolicyAllowedEncryptionStatusesItemEnum =
 export type DevicePolicyAllowedEncryptionStatusesItemEnumList = Array<
   DevicePolicyAllowedEncryptionStatusesItemEnum | (string & {})
 >;
+export type DevicePolicyAllowedDeviceManagementLevelsItemEnum =
+  | "MANAGEMENT_UNSPECIFIED"
+  | "NONE"
+  | "BASIC"
+  | "COMPLETE";
+export type DevicePolicyAllowedDeviceManagementLevelsItemEnumList = Array<
+  DevicePolicyAllowedDeviceManagementLevelsItemEnum | (string & {})
+>;
 /** `DevicePolicy` specifies device-specific restrictions necessary to acquire a given access level. A `DevicePolicy` specifies requirements for requests from devices to be granted access levels; it does not do any enforcement on the device. `DevicePolicy` acts as an AND over all specified fields, and each repeated field is an OR over its elements. Any unset fields are ignored. For example, if the proto is `{ os_type : DESKTOP_WINDOWS, os_type : DESKTOP_LINUX, encryption_status: ENCRYPTED}`, then the `DevicePolicy` will be true for requests originating from encrypted Linux desktops and encrypted Windows desktops. */
 export interface DevicePolicy {
   /** Allowed OS versions. An empty list allows all types and all versions. */
   osConstraints?: OsConstraintList | undefined;
+  /** Allowed encryption statuses. An empty list allows all statuses. */
+  allowedEncryptionStatuses?: DevicePolicyAllowedEncryptionStatusesItemEnumList | undefined;
+  /** Allowed device management levels. An empty list allows all management levels. */
+  allowedDeviceManagementLevels?: DevicePolicyAllowedDeviceManagementLevelsItemEnumList | undefined;
   /** Whether or not screenlock is required for the `DevicePolicy` to be true. Defaults to `false`. */
   requireScreenlock?: boolean | undefined;
   /** Whether the device needs to be corp-owned. */
   requireCorpOwned?: boolean | undefined;
-  /** Allowed device management levels. An empty list allows all management levels. */
-  allowedDeviceManagementLevels?: DevicePolicyAllowedDeviceManagementLevelsItemEnumList | undefined;
-  /** Allowed encryption statuses. An empty list allows all statuses. */
-  allowedEncryptionStatuses?: DevicePolicyAllowedEncryptionStatusesItemEnumList | undefined;
   /** Whether the device needs to be approved by the customer admin. */
   requireAdminApproval?: boolean | undefined;
 }
 /** A condition necessary for an `AccessLevel` to be granted. The `Condition` is an AND over its fields. A `Condition` is true if: 1) the request IP is from one of the listed subnetworks, AND 2) the originating device complies with the listed device policy, AND 3) all listed access levels are granted, AND 4) the request was sent at a time allowed by the `DateTimeRestriction`. */
 export interface Condition {
-  /** Whether to negate the `Condition`. If `true`, the `Condition` becomes a NAND over its non-empty fields. Any non-empty field criteria evaluating to `false` will result in the `Condition` being satisfied. Defaults to `false`. */
-  negate?: boolean | undefined;
-  /** A list of other access levels defined in the same `Policy`, referenced by resource name. Referencing an `AccessLevel` that does not exist is an error. All access levels listed must be granted for the `Condition` to be true. Example: `"accessPolicies/MY_POLICY/accessLevels/LEVEL_NAME"` */
-  requiredAccessLevels?: StringList | undefined;
   /** The request must originate from one of the provided countries/regions. Must be valid ISO 3166-1 alpha-2 codes. */
   regions?: StringList | undefined;
-  /** The request must originate from one of the provided VPC networks in Google Cloud. Cannot specify this field together with `ip_subnetworks`. */
-  vpcNetworkSources?: VpcNetworkSourceList | undefined;
   /** CIDR block IP subnetwork specification. May be IPv4 or IPv6. Note that for a CIDR IP address block, the specified IP address portion must be properly truncated (that is, all the host bits must be zero) or the input is considered malformed. For example, `"192.0.2.0/24"` is accepted, but `"192.0.2.1/24"` is not. Similarly, for IPv6, `"2001:db8::/32"` is accepted, whereas `"2001:db8::1/32"` is not. The originating IP of a request must be in one of the listed subnets in order for this `Condition` to be true. If empty, all IP addresses are allowed. */
   ipSubnetworks?: StringList | undefined;
-  /** Device-specific restrictions. All restrictions must hold for the `Condition` to be true. If not specified, all devices are allowed. */
-  devicePolicy?: DevicePolicy | undefined;
+  /** Whether to negate the `Condition`. If `true`, the `Condition` becomes a NAND over its non-empty fields. Any non-empty field criteria evaluating to `false` will result in the `Condition` being satisfied. Defaults to `false`. */
+  negate?: boolean | undefined;
+  /** The request must originate from one of the provided VPC networks in Google Cloud. Cannot specify this field together with `ip_subnetworks`. */
+  vpcNetworkSources?: VpcNetworkSourceList | undefined;
   /** The request must be made by one of the provided user or service accounts. Groups are not supported. Syntax: `user:{emailid}` `serviceAccount:{emailid}` If not specified, a request may come from any user. */
   members?: StringList | undefined;
+  /** Device-specific restrictions. All restrictions must hold for the `Condition` to be true. If not specified, all devices are allowed. */
+  devicePolicy?: DevicePolicy | undefined;
+  /** A list of other access levels defined in the same `Policy`, referenced by resource name. Referencing an `AccessLevel` that does not exist is an error. All access levels listed must be granted for the `Condition` to be true. Example: `"accessPolicies/MY_POLICY/accessLevels/LEVEL_NAME"` */
+  requiredAccessLevels?: StringList | undefined;
 }
 export type ConditionList = Array<Condition>;
 /** `BasicLevel` is an `AccessLevel` using a set of recommended features. */
@@ -282,162 +282,47 @@ export interface BasicLevel {
 export interface AccessLevel {
   /** A `CustomLevel` written in the Common Expression Language. */
   custom?: CustomLevel | undefined;
-  /** Identifier. Resource name for the `AccessLevel`. Format: `accessPolicies/{access_policy}/accessLevels/{access_level}`. The `access_level` component must begin with a letter, followed by alphanumeric characters or `_`. Its maximum length is 50 characters. After you create an `AccessLevel`, you cannot change its `name`. */
-  name?: string | undefined;
-  /** Human-readable title. Must be unique within the policy. */
-  title?: string | undefined;
   /** Description of the `AccessLevel` and its use. Does not affect behavior. */
   description?: string | undefined;
+  /** Human-readable title. Must be unique within the policy. */
+  title?: string | undefined;
   /** A `BasicLevel` composed of `Conditions`. */
   basic?: BasicLevel | undefined;
+  /** Identifier. Resource name for the `AccessLevel`. Format: `accessPolicies/{access_policy}/accessLevels/{access_level}`. The `access_level` component must begin with a letter, followed by alphanumeric characters or `_`. Its maximum length is 50 characters. After you create an `AccessLevel`, you cannot change its `name`. */
+  name?: string | undefined;
 }
 export interface CreateAccessPoliciesAccessLevelsRequest extends AccessLevel {
   /** Required. Resource name for the access policy which owns this Access Level. Format: `accessPolicies/{policy_id}` */
   parent: string;
 }
-export type AuthorizedOrgsDescAuthorizationTypeEnum =
-  | "AUTHORIZATION_TYPE_UNSPECIFIED"
-  | "AUTHORIZATION_TYPE_TRUST";
-export type AuthorizedOrgsDescAssetTypeEnum =
-  | "ASSET_TYPE_UNSPECIFIED"
-  | "ASSET_TYPE_DEVICE"
-  | "ASSET_TYPE_CREDENTIAL_STRENGTH";
 export type AuthorizedOrgsDescAuthorizationDirectionEnum =
   | "AUTHORIZATION_DIRECTION_UNSPECIFIED"
   | "AUTHORIZATION_DIRECTION_TO"
   | "AUTHORIZATION_DIRECTION_FROM";
+export type AuthorizedOrgsDescAssetTypeEnum =
+  | "ASSET_TYPE_UNSPECIFIED"
+  | "ASSET_TYPE_DEVICE"
+  | "ASSET_TYPE_CREDENTIAL_STRENGTH";
+export type AuthorizedOrgsDescAuthorizationTypeEnum =
+  | "AUTHORIZATION_TYPE_UNSPECIFIED"
+  | "AUTHORIZATION_TYPE_TRUST";
 /** `AuthorizedOrgsDesc` contains data for an organization's authorization policy. */
 export interface AuthorizedOrgsDesc {
+  /** The list of organization IDs in this `AuthorizedOrgsDesc`. Format: `organizations/{org_number}` Example: `organizations/123456` */
+  orgs?: StringList | undefined;
+  /** The direction of the authorization relationship between this organization and the organizations listed in the `orgs` field. The valid values for this field include the following: `AUTHORIZATION_DIRECTION_FROM`: Allows this organization to evaluate traffic in the organizations listed in the `orgs` field. `AUTHORIZATION_DIRECTION_TO`: Allows the organizations listed in the `orgs` field to evaluate the traffic in this organization. For the authorization relationship to take effect, all of the organizations must authorize and specify the appropriate relationship direction. For example, if organization A authorizes organizations B and C to evaluate its traffic by specifying `AUTHORIZATION_DIRECTION_TO` as the authorization direction, organizations B and C must specify `AUTHORIZATION_DIRECTION_FROM` as the authorization direction in their `AuthorizedOrgsDesc` resource. */
+  authorizationDirection?: AuthorizedOrgsDescAuthorizationDirectionEnum | (string & {}) | undefined;
+  /** The asset type of this authorized orgs desc. Valid values are `ASSET_TYPE_DEVICE` and `ASSET_TYPE_CREDENTIAL_STRENGTH`. */
+  assetType?: AuthorizedOrgsDescAssetTypeEnum | (string & {}) | undefined;
   /** A granular control type for authorization levels. Valid value is `AUTHORIZATION_TYPE_TRUST`. */
   authorizationType?: AuthorizedOrgsDescAuthorizationTypeEnum | (string & {}) | undefined;
   /** Identifier. Resource name for the `AuthorizedOrgsDesc`. Format: `accessPolicies/{access_policy}/authorizedOrgsDescs/{authorized_orgs_desc}`. The `authorized_orgs_desc` component must begin with a letter, followed by alphanumeric characters or `_`. After you create an `AuthorizedOrgsDesc`, you cannot change its `name`. */
   name?: string | undefined;
-  /** The list of organization IDs in this `AuthorizedOrgsDesc`. Format: `organizations/{org_number}` Example: `organizations/123456` */
-  orgs?: StringList | undefined;
-  /** The asset type of this authorized orgs desc. Valid values are `ASSET_TYPE_DEVICE` and `ASSET_TYPE_CREDENTIAL_STRENGTH`. */
-  assetType?: AuthorizedOrgsDescAssetTypeEnum | (string & {}) | undefined;
-  /** The direction of the authorization relationship between this organization and the organizations listed in the `orgs` field. The valid values for this field include the following: `AUTHORIZATION_DIRECTION_FROM`: Allows this organization to evaluate traffic in the organizations listed in the `orgs` field. `AUTHORIZATION_DIRECTION_TO`: Allows the organizations listed in the `orgs` field to evaluate the traffic in this organization. For the authorization relationship to take effect, all of the organizations must authorize and specify the appropriate relationship direction. For example, if organization A authorizes organizations B and C to evaluate its traffic by specifying `AUTHORIZATION_DIRECTION_TO` as the authorization direction, organizations B and C must specify `AUTHORIZATION_DIRECTION_FROM` as the authorization direction in their `AuthorizedOrgsDesc` resource. */
-  authorizationDirection?: AuthorizedOrgsDescAuthorizationDirectionEnum | (string & {}) | undefined;
 }
 export interface CreateAccessPoliciesAuthorizedOrgsDescsRequest extends AuthorizedOrgsDesc {
   /** Required. Resource name for the access policy which owns this Authorized Orgs Desc. Format: `accessPolicies/{policy_id}` */
   parent: string;
 }
-/** An allowed method or permission of a service specified in ApiOperation. */
-export interface MethodSelector {
-  /** A valid method name for the corresponding `service_name` in ApiOperation. If `*` is used as the value for the `method`, then ALL methods and permissions are allowed. */
-  method?: string | undefined;
-  /** A valid Cloud IAM permission for the corresponding `service_name` in ApiOperation. */
-  permission?: string | undefined;
-}
-export type MethodSelectorList = Array<MethodSelector>;
-/** Identification for an API Operation. */
-export interface ApiOperation {
-  /** The name of the API whose methods or permissions the IngressPolicy or EgressPolicy want to allow. A single ApiOperation with `service_name` field set to `*` will allow all methods AND permissions for all services. */
-  serviceName?: string | undefined;
-  /** API methods or permissions to allow. Method or permission must belong to the service specified by `service_name` field. A single MethodSelector entry with `*` specified for the `method` field will allow all methods AND permissions for the service specified in `service_name`. */
-  methodSelectors?: MethodSelectorList | undefined;
-}
-export type ApiOperationList = Array<ApiOperation>;
-/** Defines the conditions under which an EgressPolicy matches a request. Conditions are based on information about the ApiOperation intended to be performed on the `resources` specified. Note that if the destination of the request is also protected by a ServicePerimeter, then that ServicePerimeter must have an IngressPolicy which allows access in order for this request to succeed. The request must match `operations` AND `resources` fields in order to be allowed egress out of the perimeter. */
-export interface EgressTo {
-  /** A list of ApiOperations allowed to be performed by the sources specified in the corresponding EgressFrom. A request matches if it uses an operation/service in this list. */
-  operations?: ApiOperationList | undefined;
-  /** IAM roles that represent the set of operations that the sources specified in the corresponding EgressFrom are allowed to perform in this ServicePerimeter. */
-  roles?: StringList | undefined;
-  /** A list of resources, currently projects, folders, and organizations in the form `projects/{project_number}`, `folders/{folder_id}`, and `organizations/{organization_id}`, that are allowed to be accessed by sources defined in the corresponding EgressFrom. A request matches if it contains a resource in this list. If `*` is specified for `resources`, then this EgressTo rule will authorize access to all resources outside the perimeter. */
-  resources?: StringList | undefined;
-  /** A list of external resources that are allowed to be accessed. Only AWS and Azure resources are supported. For Amazon S3, the supported formats are `s3://BUCKET_NAME`, `s3a://BUCKET_NAME`, and `s3n://BUCKET_NAME`. For Azure Storage, the supported format is `azure://myaccount.blob.core.windows.net/CONTAINER_NAME`. A request matches if it contains an external resource in this list (Example: `s3://bucket/path`). Currently `'*'` is not allowed. */
-  externalResources?: StringList | undefined;
-}
-/** Specifies the Private Service Connect endpoint that an API call refers to. */
-export interface PrivateServiceConnectEndpoint {
-  /** The full resource name of the global forwarding rule that identifies a Private Service Connect endpoint. Forwarding rule format: `//compute.googleapis.com/projects/{PROJECT_ID}/global/forwardingRules/{FORWARDING_RULE_ID}`. */
-  forwardingRule?: string | undefined;
-}
-/** The source that EgressPolicy authorizes access from inside the ServicePerimeter to somewhere outside the ServicePerimeter boundaries. */
-export interface EgressSource {
-  /** A PrivateServiceConnectEndpoint that is allowed to access data outside the perimeter. The Private Service Connect endpoint may be in any organization, not just the organization that the perimeter is defined in. */
-  pscEndpoint?: PrivateServiceConnectEndpoint | undefined;
-  /** An AccessLevel resource name that allows protected resources inside the ServicePerimeters to access outside the ServicePerimeter boundaries. AccessLevels listed must be in the same policy as this ServicePerimeter. Referencing a nonexistent AccessLevel will cause an error. If an AccessLevel name is not specified, only resources within the perimeter can be accessed through Google Cloud calls with request origins within the perimeter. Example: `accessPolicies/MY_POLICY/accessLevels/MY_LEVEL`. If a single `*` is specified for `access_level`, then all EgressSources will be allowed. */
-  accessLevel?: string | undefined;
-  /** A Google Cloud resource from the service perimeter that you want to allow to access data outside the perimeter. This field supports projects, folders, and organizations in the form `projects/{project_number}`, `folders/{folder_id}`, and `organizations/{organization_id}`. You can't use `*` in this field to allow all Google Cloud resources. */
-  resource?: string | undefined;
-}
-export type EgressSourceList = Array<EgressSource>;
-export type EgressFromIdentityTypeEnum =
-  | "IDENTITY_TYPE_UNSPECIFIED"
-  | "ANY_IDENTITY"
-  | "ANY_USER_ACCOUNT"
-  | "ANY_SERVICE_ACCOUNT";
-export type EgressFromSourceRestrictionEnum =
-  | "SOURCE_RESTRICTION_UNSPECIFIED"
-  | "SOURCE_RESTRICTION_ENABLED"
-  | "SOURCE_RESTRICTION_DISABLED";
-/** Defines the conditions under which an EgressPolicy matches a request. Conditions are based on information about the source of the request. Note that if the destination of the request is also protected by a ServicePerimeter, then that ServicePerimeter must have an IngressPolicy which allows access in order for this request to succeed. */
-export interface EgressFrom {
-  /** Sources that this EgressPolicy authorizes access from. If this field is not empty, then `source_restriction` must be set to `SOURCE_RESTRICTION_ENABLED`. */
-  sources?: EgressSourceList | undefined;
-  /** Specifies the type of identities that are allowed access to outside the perimeter. If left unspecified, then members of `identities` field will be allowed access. */
-  identityType?: EgressFromIdentityTypeEnum | (string & {}) | undefined;
-  /** Whether to enforce traffic restrictions based on `sources` field. If the `sources` field is not empty, then this field must be set to `SOURCE_RESTRICTION_ENABLED`. */
-  sourceRestriction?: EgressFromSourceRestrictionEnum | (string & {}) | undefined;
-  /** A list of identities that are allowed access through [EgressPolicy]. Identities can be an individual user, service account, Google group, third-party identity, or agent identity. For the list of supported identity types, see https://docs.cloud.google.com/vpc-service-controls/docs/supported-identities. */
-  identities?: StringList | undefined;
-}
-/** Policy for egress from perimeter. EgressPolicies match requests based on `egress_from` and `egress_to` stanzas. For an EgressPolicy to match, both `egress_from` and `egress_to` stanzas must be matched. If an EgressPolicy matches a request, the request is allowed to span the ServicePerimeter boundary. For example, an EgressPolicy can be used to allow VMs on networks within the ServicePerimeter to access a defined set of projects outside the perimeter in certain contexts (e.g. to read data from a Cloud Storage bucket or query against a BigQuery dataset). EgressPolicies are concerned with the *resources* that a request relates to, as well as the API services and API actions being used. They do not relate to the direction of data movement. More detailed documentation for this concept can be found in the descriptions of EgressFrom and EgressTo. */
-export interface EgressPolicy {
-  /** Defines the conditions on the ApiOperation and destination resources that cause this EgressPolicy to apply. */
-  egressTo?: EgressTo | undefined;
-  /** Optional. Human-readable title for the egress rule. The title must be unique within the perimeter and cannot exceed 100 characters. Within the access policy, the combined length of all rule titles must not exceed 240,000 characters. */
-  title?: string | undefined;
-  /** Defines conditions on the source of a request causing this EgressPolicy to apply. */
-  egressFrom?: EgressFrom | undefined;
-}
-export type EgressPolicyList = Array<EgressPolicy>;
-/** The source that IngressPolicy authorizes access from. */
-export interface IngressSource {
-  /** An AccessLevel resource name that allows resources within the ServicePerimeters to be accessed from the internet. AccessLevels listed must be in the same policy as this ServicePerimeter. Referencing a nonexistent AccessLevel will cause an error. If no AccessLevel names are listed, resources within the perimeter can only be accessed via Google Cloud calls with request origins within the perimeter. Example: `accessPolicies/MY_POLICY/accessLevels/MY_LEVEL`. If a single `*` is specified for `access_level`, then all IngressSources will be allowed. */
-  accessLevel?: string | undefined;
-  /** A PrivateServiceConnectEndpoint that is allowed to access the perimeter. The Private Service Connect endpoint may be in any organization, not just the organization that the perimeter is defined in. */
-  pscEndpoint?: PrivateServiceConnectEndpoint | undefined;
-  /** A Google Cloud resource that is allowed to ingress the perimeter. Requests from these resources will be allowed to access perimeter data. Currently projects, folders, organizations, and VPCs are allowed. Project format: `projects/{project_number}` Folder format: `folders/{folder_id}` Organization format: `organizations/{organization_id}` VPC network format: `//compute.googleapis.com/projects/{PROJECT_ID}/global/networks/{NAME}`. The project may be in any Google Cloud organization, not just the organization that the perimeter is defined in. `*` is not allowed, the case of allowing all Google Cloud resources only is not supported. */
-  resource?: string | undefined;
-}
-export type IngressSourceList = Array<IngressSource>;
-export type IngressFromIdentityTypeEnum =
-  | "IDENTITY_TYPE_UNSPECIFIED"
-  | "ANY_IDENTITY"
-  | "ANY_USER_ACCOUNT"
-  | "ANY_SERVICE_ACCOUNT";
-/** Defines the conditions under which an IngressPolicy matches a request. Conditions are based on information about the source of the request. The request must satisfy what is defined in `sources` AND identity related fields in order to match. */
-export interface IngressFrom {
-  /** Sources that this IngressPolicy authorizes access from. */
-  sources?: IngressSourceList | undefined;
-  /** A list of identities that are allowed access through [IngressPolicy]. Identities can be an individual user, service account, Google group, third-party identity, or agent identity. For the list of supported identity types, see https://docs.cloud.google.com/vpc-service-controls/docs/supported-identities. */
-  identities?: StringList | undefined;
-  /** Specifies the type of identities that are allowed access from outside the perimeter. If left unspecified, then members of `identities` field will be allowed access. */
-  identityType?: IngressFromIdentityTypeEnum | (string & {}) | undefined;
-}
-/** Defines the conditions under which an IngressPolicy matches a request. Conditions are based on information about the ApiOperation intended to be performed on the target resource of the request. The request must satisfy what is defined in `operations` AND `resources` in order to match. */
-export interface IngressTo {
-  /** A list of ApiOperations allowed to be performed by the sources specified in corresponding IngressFrom in this ServicePerimeter. */
-  operations?: ApiOperationList | undefined;
-  /** A list of resources, currently projects, folders, and organizations in the form `projects/{project_number}`, `folders/{folder_id}`, and `organizations/{organization_id}`, protected by this ServicePerimeter that are allowed to be accessed by sources defined in the corresponding IngressFrom. If a single `*` is specified, then access to all resources inside the perimeter is allowed. */
-  resources?: StringList | undefined;
-  /** IAM roles that represent the set of operations that the sources specified in the corresponding IngressFrom are allowed to perform in this ServicePerimeter. */
-  roles?: StringList | undefined;
-}
-/** Policy for ingress into ServicePerimeter. IngressPolicies match requests based on `ingress_from` and `ingress_to` stanzas. For an ingress policy to match, both the `ingress_from` and `ingress_to` stanzas must be matched. If an IngressPolicy matches a request, the request is allowed through the perimeter boundary from outside the perimeter. For example, access from the internet can be allowed either based on an AccessLevel or, for traffic hosted on Google Cloud, the project of the source network. For access from private networks, using the project of the hosting network is required. Individual ingress policies can be limited by restricting which services and/or actions they match using the `ingress_to` field. */
-export interface IngressPolicy {
-  /** Optional. Human-readable title for the ingress rule. The title must be unique within the perimeter and cannot exceed 100 characters. Within the access policy, the combined length of all rule titles must not exceed 240,000 characters. */
-  title?: string | undefined;
-  /** Defines the conditions on the source of a request causing this IngressPolicy to apply. */
-  ingressFrom?: IngressFrom | undefined;
-  /** Defines the conditions on the ApiOperation and request destination that cause this IngressPolicy to apply. */
-  ingressTo?: IngressTo | undefined;
-}
-export type IngressPolicyList = Array<IngressPolicy>;
 export type VpcAccessibleServicesServicePatternsEnforcementScopesItemEnum =
   | "SERVICE_PATTERNS_ENFORCEMENT_SCOPE_UNSPECIFIED"
   | "GOOGLE_APIS_VIA_PRIVATE_PATH";
@@ -446,10 +331,10 @@ export type VpcAccessibleServicesServicePatternsEnforcementScopesItemEnumList = 
 >;
 /** Adds a request header to the API. */
 export interface AddRequestHeader {
-  /** HTTP header value. */
-  value?: string | undefined;
   /** HTTP header key. */
   key?: string | undefined;
+  /** HTTP header value. */
+  value?: string | undefined;
 }
 /** Modifier to apply to the API requests. */
 export interface Modifier {
@@ -480,40 +365,155 @@ export interface VpcAccessibleServices {
   /** Specifies which Google services are allowed to be accessed from VPC networks in the service perimeter. */
   allowedServicePatterns?: ServicePatternList | undefined;
 }
+/** An allowed method or permission of a service specified in ApiOperation. */
+export interface MethodSelector {
+  /** A valid Cloud IAM permission for the corresponding `service_name` in ApiOperation. */
+  permission?: string | undefined;
+  /** A valid method name for the corresponding `service_name` in ApiOperation. If `*` is used as the value for the `method`, then ALL methods and permissions are allowed. */
+  method?: string | undefined;
+}
+export type MethodSelectorList = Array<MethodSelector>;
+/** Identification for an API Operation. */
+export interface ApiOperation {
+  /** API methods or permissions to allow. Method or permission must belong to the service specified by `service_name` field. A single MethodSelector entry with `*` specified for the `method` field will allow all methods AND permissions for the service specified in `service_name`. */
+  methodSelectors?: MethodSelectorList | undefined;
+  /** The name of the API whose methods or permissions the IngressPolicy or EgressPolicy want to allow. A single ApiOperation with `service_name` field set to `*` will allow all methods AND permissions for all services. */
+  serviceName?: string | undefined;
+}
+export type ApiOperationList = Array<ApiOperation>;
+/** Defines the conditions under which an EgressPolicy matches a request. Conditions are based on information about the ApiOperation intended to be performed on the `resources` specified. Note that if the destination of the request is also protected by a ServicePerimeter, then that ServicePerimeter must have an IngressPolicy which allows access in order for this request to succeed. The request must match `operations` AND `resources` fields in order to be allowed egress out of the perimeter. */
+export interface EgressTo {
+  /** A list of resources, currently projects, folders, and organizations in the form `projects/{project_number}`, `folders/{folder_id}`, and `organizations/{organization_id}`, that are allowed to be accessed by sources defined in the corresponding EgressFrom. A request matches if it contains a resource in this list. If `*` is specified for `resources`, then this EgressTo rule will authorize access to all resources outside the perimeter. */
+  resources?: StringList | undefined;
+  /** IAM roles that represent the set of operations that the sources specified in the corresponding EgressFrom are allowed to perform in this ServicePerimeter. */
+  roles?: StringList | undefined;
+  /** A list of external resources that are allowed to be accessed. Only AWS and Azure resources are supported. For Amazon S3, the supported formats are `s3://BUCKET_NAME`, `s3a://BUCKET_NAME`, and `s3n://BUCKET_NAME`. For Azure Storage, the supported format is `azure://myaccount.blob.core.windows.net/CONTAINER_NAME`. A request matches if it contains an external resource in this list (Example: `s3://bucket/path`). Currently `'*'` is not allowed. */
+  externalResources?: StringList | undefined;
+  /** A list of ApiOperations allowed to be performed by the sources specified in the corresponding EgressFrom. A request matches if it uses an operation/service in this list. */
+  operations?: ApiOperationList | undefined;
+}
+export type EgressFromSourceRestrictionEnum =
+  | "SOURCE_RESTRICTION_UNSPECIFIED"
+  | "SOURCE_RESTRICTION_ENABLED"
+  | "SOURCE_RESTRICTION_DISABLED";
+/** Specifies the Private Service Connect endpoint that an API call refers to. */
+export interface PrivateServiceConnectEndpoint {
+  /** The full resource name of the global forwarding rule that identifies a Private Service Connect endpoint. Forwarding rule format: `//compute.googleapis.com/projects/{PROJECT_ID}/global/forwardingRules/{FORWARDING_RULE_ID}`. */
+  forwardingRule?: string | undefined;
+}
+/** The source that EgressPolicy authorizes access from inside the ServicePerimeter to somewhere outside the ServicePerimeter boundaries. */
+export interface EgressSource {
+  /** An AccessLevel resource name that allows protected resources inside the ServicePerimeters to access outside the ServicePerimeter boundaries. AccessLevels listed must be in the same policy as this ServicePerimeter. Referencing a nonexistent AccessLevel will cause an error. If an AccessLevel name is not specified, only resources within the perimeter can be accessed through Google Cloud calls with request origins within the perimeter. Example: `accessPolicies/MY_POLICY/accessLevels/MY_LEVEL`. If a single `*` is specified for `access_level`, then all EgressSources will be allowed. */
+  accessLevel?: string | undefined;
+  /** A PrivateServiceConnectEndpoint that is allowed to access data outside the perimeter. The Private Service Connect endpoint may be in any organization, not just the organization that the perimeter is defined in. */
+  pscEndpoint?: PrivateServiceConnectEndpoint | undefined;
+  /** A Google Cloud resource from the service perimeter that you want to allow to access data outside the perimeter. This field supports projects, folders, and organizations in the form `projects/{project_number}`, `folders/{folder_id}`, and `organizations/{organization_id}`. You can't use `*` in this field to allow all Google Cloud resources. */
+  resource?: string | undefined;
+}
+export type EgressSourceList = Array<EgressSource>;
+export type EgressFromIdentityTypeEnum =
+  | "IDENTITY_TYPE_UNSPECIFIED"
+  | "ANY_IDENTITY"
+  | "ANY_USER_ACCOUNT"
+  | "ANY_SERVICE_ACCOUNT";
+/** Defines the conditions under which an EgressPolicy matches a request. Conditions are based on information about the source of the request. Note that if the destination of the request is also protected by a ServicePerimeter, then that ServicePerimeter must have an IngressPolicy which allows access in order for this request to succeed. */
+export interface EgressFrom {
+  /** Whether to enforce traffic restrictions based on `sources` field. If the `sources` field is not empty, then this field must be set to `SOURCE_RESTRICTION_ENABLED`. */
+  sourceRestriction?: EgressFromSourceRestrictionEnum | (string & {}) | undefined;
+  /** Sources that this EgressPolicy authorizes access from. If this field is not empty, then `source_restriction` must be set to `SOURCE_RESTRICTION_ENABLED`. */
+  sources?: EgressSourceList | undefined;
+  /** Specifies the type of identities that are allowed access to outside the perimeter. If left unspecified, then members of `identities` field will be allowed access. */
+  identityType?: EgressFromIdentityTypeEnum | (string & {}) | undefined;
+  /** A list of identities that are allowed access through [EgressPolicy]. Identities can be an individual user, service account, Google group, third-party identity, or agent identity. For the list of supported identity types, see https://docs.cloud.google.com/vpc-service-controls/docs/supported-identities. */
+  identities?: StringList | undefined;
+}
+/** Policy for egress from perimeter. EgressPolicies match requests based on `egress_from` and `egress_to` stanzas. For an EgressPolicy to match, both `egress_from` and `egress_to` stanzas must be matched. If an EgressPolicy matches a request, the request is allowed to span the ServicePerimeter boundary. For example, an EgressPolicy can be used to allow VMs on networks within the ServicePerimeter to access a defined set of projects outside the perimeter in certain contexts (e.g. to read data from a Cloud Storage bucket or query against a BigQuery dataset). EgressPolicies are concerned with the *resources* that a request relates to, as well as the API services and API actions being used. They do not relate to the direction of data movement. More detailed documentation for this concept can be found in the descriptions of EgressFrom and EgressTo. */
+export interface EgressPolicy {
+  /** Defines the conditions on the ApiOperation and destination resources that cause this EgressPolicy to apply. */
+  egressTo?: EgressTo | undefined;
+  /** Optional. Human-readable title for the egress rule. The title must be unique within the perimeter and cannot exceed 100 characters. Within the access policy, the combined length of all rule titles must not exceed 240,000 characters. */
+  title?: string | undefined;
+  /** Defines conditions on the source of a request causing this EgressPolicy to apply. */
+  egressFrom?: EgressFrom | undefined;
+}
+export type EgressPolicyList = Array<EgressPolicy>;
+/** Defines the conditions under which an IngressPolicy matches a request. Conditions are based on information about the ApiOperation intended to be performed on the target resource of the request. The request must satisfy what is defined in `operations` AND `resources` in order to match. */
+export interface IngressTo {
+  /** A list of ApiOperations allowed to be performed by the sources specified in corresponding IngressFrom in this ServicePerimeter. */
+  operations?: ApiOperationList | undefined;
+  /** A list of resources, currently projects, folders, and organizations in the form `projects/{project_number}`, `folders/{folder_id}`, and `organizations/{organization_id}`, protected by this ServicePerimeter that are allowed to be accessed by sources defined in the corresponding IngressFrom. If a single `*` is specified, then access to all resources inside the perimeter is allowed. */
+  resources?: StringList | undefined;
+  /** IAM roles that represent the set of operations that the sources specified in the corresponding IngressFrom are allowed to perform in this ServicePerimeter. */
+  roles?: StringList | undefined;
+}
+export type IngressFromIdentityTypeEnum =
+  | "IDENTITY_TYPE_UNSPECIFIED"
+  | "ANY_IDENTITY"
+  | "ANY_USER_ACCOUNT"
+  | "ANY_SERVICE_ACCOUNT";
+/** The source that IngressPolicy authorizes access from. */
+export interface IngressSource {
+  /** An AccessLevel resource name that allows resources within the ServicePerimeters to be accessed from the internet. AccessLevels listed must be in the same policy as this ServicePerimeter. Referencing a nonexistent AccessLevel will cause an error. If no AccessLevel names are listed, resources within the perimeter can only be accessed via Google Cloud calls with request origins within the perimeter. Example: `accessPolicies/MY_POLICY/accessLevels/MY_LEVEL`. If a single `*` is specified for `access_level`, then all IngressSources will be allowed. */
+  accessLevel?: string | undefined;
+  /** A PrivateServiceConnectEndpoint that is allowed to access the perimeter. The Private Service Connect endpoint may be in any organization, not just the organization that the perimeter is defined in. */
+  pscEndpoint?: PrivateServiceConnectEndpoint | undefined;
+  /** A Google Cloud resource that is allowed to ingress the perimeter. Requests from these resources will be allowed to access perimeter data. Currently projects, folders, organizations, and VPCs are allowed. Project format: `projects/{project_number}` Folder format: `folders/{folder_id}` Organization format: `organizations/{organization_id}` VPC network format: `//compute.googleapis.com/projects/{PROJECT_ID}/global/networks/{NAME}`. The project may be in any Google Cloud organization, not just the organization that the perimeter is defined in. `*` is not allowed, the case of allowing all Google Cloud resources only is not supported. */
+  resource?: string | undefined;
+}
+export type IngressSourceList = Array<IngressSource>;
+/** Defines the conditions under which an IngressPolicy matches a request. Conditions are based on information about the source of the request. The request must satisfy what is defined in `sources` AND identity related fields in order to match. */
+export interface IngressFrom {
+  /** Specifies the type of identities that are allowed access from outside the perimeter. If left unspecified, then members of `identities` field will be allowed access. */
+  identityType?: IngressFromIdentityTypeEnum | (string & {}) | undefined;
+  /** A list of identities that are allowed access through [IngressPolicy]. Identities can be an individual user, service account, Google group, third-party identity, or agent identity. For the list of supported identity types, see https://docs.cloud.google.com/vpc-service-controls/docs/supported-identities. */
+  identities?: StringList | undefined;
+  /** Sources that this IngressPolicy authorizes access from. */
+  sources?: IngressSourceList | undefined;
+}
+/** Policy for ingress into ServicePerimeter. IngressPolicies match requests based on `ingress_from` and `ingress_to` stanzas. For an ingress policy to match, both the `ingress_from` and `ingress_to` stanzas must be matched. If an IngressPolicy matches a request, the request is allowed through the perimeter boundary from outside the perimeter. For example, access from the internet can be allowed either based on an AccessLevel or, for traffic hosted on Google Cloud, the project of the source network. For access from private networks, using the project of the hosting network is required. Individual ingress policies can be limited by restricting which services and/or actions they match using the `ingress_to` field. */
+export interface IngressPolicy {
+  /** Optional. Human-readable title for the ingress rule. The title must be unique within the perimeter and cannot exceed 100 characters. Within the access policy, the combined length of all rule titles must not exceed 240,000 characters. */
+  title?: string | undefined;
+  /** Defines the conditions on the ApiOperation and request destination that cause this IngressPolicy to apply. */
+  ingressTo?: IngressTo | undefined;
+  /** Defines the conditions on the source of a request causing this IngressPolicy to apply. */
+  ingressFrom?: IngressFrom | undefined;
+}
+export type IngressPolicyList = Array<IngressPolicy>;
 /** `ServicePerimeterConfig` specifies a set of Google Cloud resources that describe specific Service Perimeter configuration. */
 export interface ServicePerimeterConfig {
-  /** Google Cloud services that are subject to the Service Perimeter restrictions. For example, if `storage.googleapis.com` is specified, access to the storage buckets inside the perimeter must meet the perimeter's access restrictions. */
-  restrictedServices?: StringList | undefined;
-  /** List of EgressPolicies to apply to the perimeter. A perimeter may have multiple EgressPolicies, each of which is evaluated separately. Access is granted if any EgressPolicy grants it. Must be empty for a perimeter bridge. */
-  egressPolicies?: EgressPolicyList | undefined;
-  /** A list of Google Cloud resources that are inside of the service perimeter. Currently projects, folders, and VPCs are allowed. Project format: `projects/{project_number}` Folder format: `folders/{folder_id}` VPC network format: `//compute.googleapis.com/projects/{PROJECT_ID}/global/networks/{NAME}`. */
-  resources?: StringList | undefined;
-  /** List of IngressPolicies to apply to the perimeter. A perimeter may have multiple IngressPolicies, each of which is evaluated separately. Access is granted if any Ingress Policy grants it. Must be empty for a perimeter bridge. */
-  ingressPolicies?: IngressPolicyList | undefined;
   /** Configuration for APIs allowed within Perimeter. */
   vpcAccessibleServices?: VpcAccessibleServices | undefined;
+  /** A list of Google Cloud resources that are inside of the service perimeter. Currently projects, folders, and VPCs are allowed. Project format: `projects/{project_number}` Folder format: `folders/{folder_id}` VPC network format: `//compute.googleapis.com/projects/{PROJECT_ID}/global/networks/{NAME}`. */
+  resources?: StringList | undefined;
+  /** List of EgressPolicies to apply to the perimeter. A perimeter may have multiple EgressPolicies, each of which is evaluated separately. Access is granted if any EgressPolicy grants it. Must be empty for a perimeter bridge. */
+  egressPolicies?: EgressPolicyList | undefined;
+  /** Google Cloud services that are subject to the Service Perimeter restrictions. For example, if `storage.googleapis.com` is specified, access to the storage buckets inside the perimeter must meet the perimeter's access restrictions. */
+  restrictedServices?: StringList | undefined;
   /** A list of `AccessLevel` resource names that allow resources within the `ServicePerimeter` to be accessed from the internet. `AccessLevels` listed must be in the same policy as this `ServicePerimeter`. Referencing a nonexistent `AccessLevel` is a syntax error. If no `AccessLevel` names are listed, resources within the perimeter can only be accessed via Google Cloud calls with request origins within the perimeter. Example: `"accessPolicies/MY_POLICY/accessLevels/MY_LEVEL"`. For Service Perimeter Bridge, must be empty. */
   accessLevels?: StringList | undefined;
+  /** List of IngressPolicies to apply to the perimeter. A perimeter may have multiple IngressPolicies, each of which is evaluated separately. Access is granted if any Ingress Policy grants it. Must be empty for a perimeter bridge. */
+  ingressPolicies?: IngressPolicyList | undefined;
 }
 export type ServicePerimeterPerimeterTypeEnum = "PERIMETER_TYPE_REGULAR" | "PERIMETER_TYPE_BRIDGE";
 /** `ServicePerimeter` describes a set of Google Cloud resources which can freely import and export data amongst themselves, but not export outside of the `ServicePerimeter`. If a request with a source within this `ServicePerimeter` has a target outside of the `ServicePerimeter`, the request will be blocked. Otherwise the request is allowed. There are two types of Service Perimeter - Regular and Bridge. Regular Service Perimeters cannot overlap, a single Google Cloud project or VPC network can only belong to a single regular Service Perimeter. Service Perimeter Bridges can contain only Google Cloud projects as members, a single Google Cloud project may belong to multiple Service Perimeter Bridges. */
 export interface ServicePerimeter {
-  /** Use explicit dry run spec flag. Ordinarily, a dry-run spec implicitly exists for all Service Perimeters, and that spec is identical to the status for those Service Perimeters. When this flag is set, it inhibits the generation of the implicit spec, thereby allowing the user to explicitly provide a configuration ("spec") to use in a dry-run version of the Service Perimeter. This allows the user to test changes to the enforced config ("status") without actually enforcing them. This testing is done through analyzing the differences between currently enforced and suggested restrictions. `use_explicit_dry_run_spec` must be set to `true` if any of the fields in the spec are set to non-default values. */
-  useExplicitDryRunSpec?: boolean | undefined;
-  /** Current ServicePerimeter configuration. Specifies sets of resources, restricted services, and access levels that determine perimeter content and boundaries. */
-  status?: ServicePerimeterConfig | undefined;
-  /** Human readable title. Must be unique within the Policy. */
-  title?: string | undefined;
   /** Identifier. Resource name for the `ServicePerimeter`. Format: `accessPolicies/{access_policy}/servicePerimeters/{service_perimeter}`. The `service_perimeter` component must begin with a letter, followed by alphanumeric characters or `_`. After you create a `ServicePerimeter`, you cannot change its `name`. */
   name?: string | undefined;
   /** Optional. An opaque identifier for the current version of the `ServicePerimeter`. This identifier does not follow any specific format. If an etag is not provided, the operation will be performed as if a valid etag is provided. */
   etag?: string | undefined;
-  /** Perimeter type indicator. A single project or VPC network is allowed to be a member of a single regular perimeter, but multiple service perimeter bridges. A project cannot be included in a perimeter bridge without being included in a regular perimeter. For perimeter bridges, the restricted service list as well as access level lists must be empty. */
-  perimeterType?: ServicePerimeterPerimeterTypeEnum | (string & {}) | undefined;
-  /** Proposed (or dry run) ServicePerimeter configuration. This configuration allows you to specify and test ServicePerimeter configuration without enforcing actual access restrictions. Only allowed to be set when the `use_explicit_dry_run_spec` flag is set. */
-  spec?: ServicePerimeterConfig | undefined;
+  /** Human readable title. Must be unique within the Policy. */
+  title?: string | undefined;
+  /** Use explicit dry run spec flag. Ordinarily, a dry-run spec implicitly exists for all Service Perimeters, and that spec is identical to the status for those Service Perimeters. When this flag is set, it inhibits the generation of the implicit spec, thereby allowing the user to explicitly provide a configuration ("spec") to use in a dry-run version of the Service Perimeter. This allows the user to test changes to the enforced config ("status") without actually enforcing them. This testing is done through analyzing the differences between currently enforced and suggested restrictions. `use_explicit_dry_run_spec` must be set to `true` if any of the fields in the spec are set to non-default values. */
+  useExplicitDryRunSpec?: boolean | undefined;
+  /** Current ServicePerimeter configuration. Specifies sets of resources, restricted services, and access levels that determine perimeter content and boundaries. */
+  status?: ServicePerimeterConfig | undefined;
   /** Description of the `ServicePerimeter` and its use. Does not affect behavior. */
   description?: string | undefined;
+  /** Proposed (or dry run) ServicePerimeter configuration. This configuration allows you to specify and test ServicePerimeter configuration without enforcing actual access restrictions. Only allowed to be set when the `use_explicit_dry_run_spec` flag is set. */
+  spec?: ServicePerimeterConfig | undefined;
+  /** Perimeter type indicator. A single project or VPC network is allowed to be a member of a single regular perimeter, but multiple service perimeter bridges. A project cannot be included in a perimeter bridge without being included in a regular perimeter. For perimeter bridges, the restricted service list as well as access level lists must be empty. */
+  perimeterType?: ServicePerimeterPerimeterTypeEnum | (string & {}) | undefined;
 }
 export interface CreateAccessPoliciesServicePerimetersRequest extends ServicePerimeter {
   /** Required. Resource name for the access policy which owns this Service Perimeter. Format: `accessPolicies/{policy_id}` */
@@ -526,30 +526,30 @@ export type SessionSettingsSessionReauthMethodEnum =
   | "PASSWORD";
 /** Stores settings related to Google Cloud Session Length, including session duration, the type of challenge (that is, method) a user faces when their session expires, and other related settings. */
 export interface SessionSettings {
-  /** Optional. Only useful for OIDC apps. When `false`, the OIDC `max_age` parameter, if passed in the authentication request, is ignored. When `true`, the re-authentication period is the minimum of the `session_length` field and the `max_age` OIDC parameter. */
-  useOidcMaxAge?: boolean | undefined;
   /** Optional. The session length. Setting this field to zero allows for sessions that are active indefinitely. Also, setting `session_length_enabled` to `false` disregards session limits, which means that sessions never expire. If `use_oidc_max_age` is `true`, for OIDC apps, the session length will be the minimum of this field and the OIDC `max_age` parameter. If this field is set to zero, `session_length_enabled` must be set to `false` or left unset. */
   sessionLength?: string | undefined;
-  /** Optional. How long a user is allowed to take between actions before a new access token must be issued. Only set for Google Cloud apps. */
-  maxInactivity?: string | undefined;
-  /** Optional. Session challenge method when a user's Google Cloud session expires. */
-  sessionReauthMethod?: SessionSettingsSessionReauthMethodEnum | (string & {}) | undefined;
   /** Optional. This field enables or disables Google Cloud session length. When `false`, all fields set above are disregarded and the session length is effectively infinite. If `session_length` is set to zero, this field must be set to `false`. */
   sessionLengthEnabled?: boolean | undefined;
+  /** Optional. Session challenge method when a user's Google Cloud session expires. */
+  sessionReauthMethod?: SessionSettingsSessionReauthMethodEnum | (string & {}) | undefined;
+  /** Optional. How long a user is allowed to take between actions before a new access token must be issued. Only set for Google Cloud apps. */
+  maxInactivity?: string | undefined;
+  /** Optional. Only useful for OIDC apps. When `false`, the OIDC `max_age` parameter, if passed in the authentication request, is ignored. When `true`, the re-authentication period is the minimum of the `session_length` field and the `max_age` OIDC parameter. */
+  useOidcMaxAge?: boolean | undefined;
 }
 /** Access settings represent the set of conditions that must be met for access to be granted. At least one of the fields must be set. */
 export interface AccessSettings {
-  /** Optional. Session settings applied to user access on a given `AccessScope`. */
-  sessionSettings?: SessionSettings | undefined;
   /** Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: `"accessPolicies/9522/accessLevels/device_trusted"` */
   accessLevels?: StringList | undefined;
+  /** Optional. Session settings applied to user access on a given `AccessScope`. */
+  sessionSettings?: SessionSettings | undefined;
 }
 /** An application that accesses Google Cloud APIs. */
 export interface Application {
-  /** The OAuth client ID of the application. */
-  clientId?: string | undefined;
   /** The name of the application. Example: "Cloud Console" */
   name?: string | undefined;
+  /** The OAuth client ID of the application. */
+  clientId?: string | undefined;
 }
 /** A Google Cloud project that contains applications and resources that users can access. */
 export interface Project {
@@ -582,28 +582,28 @@ export type ScopedAccessSettingsList = Array<ScopedAccessSettings>;
 export interface Principal {
   /** Immutable. Service account email used to assign policies to a specific service account. If a service account is subject to multiple policies (for example, if there is a policy for all service accounts in a project and a policy for the service account), the closest (that is, the most specific) dry-run policy is used for the dry-run functionality and the closest enforcement policy is used for enforcement. */
   serviceAccount?: string | undefined;
-  /** Immutable. Cloud project number used to assign policies to all service accounts owned by the project. */
-  serviceAccountProjectNumber?: string | undefined;
   /** Immutable. The IAM principal identifier of the federated workforce or workload to assign the policy to. Examples include the following: * Single principal: `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}` * All workloads in a workload identity pool: `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*` * All Workforce Pools in a Google Cloud organization: `principalSet://cloudresourcemanager.googleapis.com/organizations/{organization_id}/type/WorkforcePool` Bindings created for all Workforce Pools in a Google Cloud organization support only `scoped_access_settings` with the `restricted_project` or `restricted_client_application` client scope and active `session_settings`. A `restricted_project` scope applies to all OAuth apps owned by the specified project. For `restricted_client_application`, only supported Google Cloud applications are allowed, and each application must be identified by `name` (for example, `Gemini Enterprise Desktop`); `client_id` isn't supported. No other configurations are allowed. */
   federatedPrincipal?: string | undefined;
+  /** Immutable. Cloud project number used to assign policies to all service accounts owned by the project. */
+  serviceAccountProjectNumber?: string | undefined;
 }
 export type ApplicationList = Array<Application>;
 /** Restricts access to Cloud Console and Google Cloud APIs for a set of users using Context-Aware Access. */
 export interface GcpUserAccessBinding {
-  /** Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications. This field cannot be set if restricted_client_applications is set. */
-  scopedAccessSettings?: ScopedAccessSettingsList | undefined;
   /** Optional. Dry-run access level that is evaluated, but not enforced. Any access denial based on the dry-run policy is logged. Only one access level is supported, not multiple. This list must have exactly one element. Example: `"accessPolicies/9522/accessLevels/device_trusted"` */
   dryRunAccessLevels?: StringList | undefined;
-  /** Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: `"accessPolicies/9522/accessLevels/device_trusted"` */
-  accessLevels?: StringList | undefined;
-  /** Optional. The Google Cloud session length (GCSL) policy for the group key. */
-  sessionSettings?: SessionSettings | undefined;
+  /** Optional. A list of scoped access settings that set this binding's restrictions on a subset of applications. This field cannot be set if restricted_client_applications is set. */
+  scopedAccessSettings?: ScopedAccessSettingsList | undefined;
   /** Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by [RFC 3986 Section 2.3](https://tools.ietf.org/html/rfc3986#section-2.3)). Should not be specified by the client during creation. Example: `"organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"` */
   name?: string | undefined;
-  /** Optional. Immutable. The principal that is subject to the access policies in this policy binding. */
-  principal?: Principal | undefined;
   /** Optional. Immutable. Google Group ID whose users are subject to this binding's restrictions. See "id" in the [Google Workspace Directory API's Group Resource] (https://developers.google.com/admin-sdk/directory/v1/reference/groups#resource). If a group's email address or alias is changed, this resource will continue to point at the changed group. This field does not accept group email addresses or aliases. Example: `"01d520gv4vjcrht"` */
   groupKey?: string | undefined;
+  /** Optional. Immutable. The principal that is subject to the access policies in this policy binding. */
+  principal?: Principal | undefined;
+  /** Optional. The Google Cloud session length (GCSL) policy for the group key. */
+  sessionSettings?: SessionSettings | undefined;
+  /** Optional. Access level that a user must have to be granted access. Only one access level is supported, not multiple. This repeated field must have exactly one element. Example: `"accessPolicies/9522/accessLevels/device_trusted"` */
+  accessLevels?: StringList | undefined;
   /** Optional. Deprecated: Use `scoped_access_settings` instead. A list of applications that are subject to this binding's restrictions. If the list is empty, the binding restrictions will universally apply to all applications. */
   restrictedClientApplications?: ApplicationList | undefined;
 }
@@ -644,13 +644,13 @@ export type GetAccessPoliciesAccessLevelsAccessLevelFormatEnum =
   | "AS_DEFINED"
   | "CEL";
 export interface GetAccessPoliciesAccessLevelsRequest {
-  /** Required. Resource name for the Access Level. Format: `accessPolicies/{policy_id}/accessLevels/{access_level_id}` */
-  name: string;
   /** Whether to return `BasicLevels` in the Cloud Common Expression Language rather than as `BasicLevels`. Defaults to `AS_DEFINED`, where Access Levels are returned as `BasicLevels` or `CustomLevels` based on how they were created. If set to `CEL`, all Access Levels are returned as `CustomLevels`. In the `CEL` case, `BasicLevels` are translated to equivalent `CustomLevels`. */
   accessLevelFormat?:
     | GetAccessPoliciesAccessLevelsAccessLevelFormatEnum
     | (string & {})
     | undefined;
+  /** Required. Resource name for the Access Level. Format: `accessPolicies/{policy_id}/accessLevels/{access_level_id}` */
+  name: string;
 }
 export interface GetAccessPoliciesAuthorizedOrgsDescsRequest {
   /** Required. Resource name for the Authorized Orgs Desc. Format: `accessPolicies/{policy_id}/authorizedOrgsDescs/{authorized_orgs_desc_id}` */
@@ -687,10 +687,10 @@ export interface GetIamPolicyAccessPoliciesRequest extends GetIamPolicyRequest {
 export interface Binding {
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
 }
 export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
@@ -718,12 +718,12 @@ export type AuditConfigList = Array<AuditConfig>;
 export interface Policy {
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
 }
 export interface GetOperationsRequest {
   /** The name of the operation resource. */
@@ -737,6 +737,11 @@ export interface GetServicesRequest {
   /** The name of the service to get information about. The names must be in the same format as used in defining a service perimeter, for example, `storage.googleapis.com`. */
   name: string;
 }
+export type SupportedServiceServiceSupportStageEnum =
+  | "SERVICE_SUPPORT_STAGE_UNSPECIFIED"
+  | "GA"
+  | "PREVIEW"
+  | "DEPRECATED";
 export type SupportedServiceSupportStageEnum =
   | "LAUNCH_STAGE_UNSPECIFIED"
   | "UNIMPLEMENTED"
@@ -746,33 +751,28 @@ export type SupportedServiceSupportStageEnum =
   | "BETA"
   | "GA"
   | "DEPRECATED";
-export type SupportedServiceServiceSupportStageEnum =
-  | "SERVICE_SUPPORT_STAGE_UNSPECIFIED"
-  | "GA"
-  | "PREVIEW"
-  | "DEPRECATED";
 /** `SupportedService` specifies a service supported by VPC Service Controls and its properties. */
 export interface SupportedService {
-  /** The support stage of the service. */
-  supportStage?: SupportedServiceSupportStageEnum | undefined;
-  /** The list of supported methods. This field exists only in response to GetSupportedService. */
-  supportedMethods?: MethodSelectorList | undefined;
   /** True if the service is supported with some limitations. Check [documentation](https://cloud.google.com/vpc-service-controls/docs/supported-products) for details. */
   knownLimitations?: boolean | undefined;
-  /** The name of the supported product, such as `'Cloud Product API'`. */
-  title?: string | undefined;
   /** The service name or address of the supported service, such as `service.googleapis.com`. */
   name?: string | undefined;
+  /** The support stage of the service. */
+  serviceSupportStage?: SupportedServiceServiceSupportStageEnum | undefined;
+  /** The name of the supported product, such as `'Cloud Product API'`. */
+  title?: string | undefined;
+  /** The list of supported methods. This field exists only in response to GetSupportedService. */
+  supportedMethods?: MethodSelectorList | undefined;
   /** True if the service is available on the restricted VIP. Services on the restricted VIP typically either support VPC Service Controls or are core infrastructure services required for the functioning of Google Cloud. */
   availableOnRestrictedVip?: boolean | undefined;
   /** The support stage of the service. */
-  serviceSupportStage?: SupportedServiceServiceSupportStageEnum | undefined;
+  supportStage?: SupportedServiceSupportStageEnum | undefined;
 }
 export interface ListAccessPoliciesRequest {
-  /** Next page token for the next batch of AccessPolicy instances. Defaults to the first page of results. */
-  pageToken?: string | undefined;
   /** Required. Resource name for the container to list AccessPolicy instances from. Format: `organizations/{org_id}` */
   parent?: string | undefined;
+  /** Next page token for the next batch of AccessPolicy instances. Defaults to the first page of results. */
+  pageToken?: string | undefined;
   /** Number of AccessPolicy instances to include in the list. Default 100. */
   pageSize?: number | undefined;
 }
@@ -789,6 +789,10 @@ export type ListAccessPoliciesAccessLevelsAccessLevelFormatEnum =
   | "AS_DEFINED"
   | "CEL";
 export interface ListAccessPoliciesAccessLevelsRequest {
+  /** Number of Access Levels to include in the list. Default 100. */
+  pageSize?: number | undefined;
+  /** Required. Resource name for the access policy to list Access Levels from. Format: `accessPolicies/{policy_id}` */
+  parent: string;
   /** Whether to return `BasicLevels` in the Cloud Common Expression Language, as `CustomLevels`, rather than as `BasicLevels`. Defaults to returning `AccessLevels` in the format they were defined. */
   accessLevelFormat?:
     | ListAccessPoliciesAccessLevelsAccessLevelFormatEnum
@@ -796,112 +800,108 @@ export interface ListAccessPoliciesAccessLevelsRequest {
     | undefined;
   /** Next page token for the next batch of Access Level instances. Defaults to the first page of results. */
   pageToken?: string | undefined;
-  /** Required. Resource name for the access policy to list Access Levels from. Format: `accessPolicies/{policy_id}` */
-  parent: string;
-  /** Number of Access Levels to include in the list. Default 100. */
-  pageSize?: number | undefined;
 }
 export type AccessLevelList = Array<AccessLevel>;
 /** A response to `ListAccessLevelsRequest`. */
 export interface ListAccessLevelsResponse {
-  /** The pagination token to retrieve the next page of results. If the value is empty, no further results remain. */
-  nextPageToken?: string | undefined;
   /** List of the Access Level instances. */
   accessLevels?: AccessLevelList | undefined;
+  /** The pagination token to retrieve the next page of results. If the value is empty, no further results remain. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccessPoliciesAuthorizedOrgsDescsRequest {
-  /** Next page token for the next batch of Authorized Orgs Desc instances. Defaults to the first page of results. */
-  pageToken?: string | undefined;
-  /** Number of Authorized Orgs Descs to include in the list. Default 100. */
-  pageSize?: number | undefined;
   /** Required. Resource name for the access policy to list Authorized Orgs Desc from. Format: `accessPolicies/{policy_id}` */
   parent: string;
+  /** Number of Authorized Orgs Descs to include in the list. Default 100. */
+  pageSize?: number | undefined;
+  /** Next page token for the next batch of Authorized Orgs Desc instances. Defaults to the first page of results. */
+  pageToken?: string | undefined;
 }
 export type AuthorizedOrgsDescList = Array<AuthorizedOrgsDesc>;
 /** A response to `ListAuthorizedOrgsDescsRequest`. */
 export interface ListAuthorizedOrgsDescsResponse {
-  /** The pagination token to retrieve the next page of results. If the value is empty, no further results remain. */
-  nextPageToken?: string | undefined;
   /** List of all the Authorized Orgs Desc instances. */
   authorizedOrgsDescs?: AuthorizedOrgsDescList | undefined;
+  /** The pagination token to retrieve the next page of results. If the value is empty, no further results remain. */
+  nextPageToken?: string | undefined;
 }
 export type ListAccessPoliciesServicePerimetersDeletedPrincipalSyntaxEnum =
   | "DELETED_PRINCIPAL_SYNTAX_SUPPORT_UNSPECIFIED"
   | "DELETED_PRINCIPAL_SYNTAX_SUPPORT_DISABLED"
   | "DELETED_PRINCIPAL_SYNTAX_SUPPORT_ENABLED";
 export interface ListAccessPoliciesServicePerimetersRequest {
+  /** Required. Resource name for the access policy to list Service Perimeters from. Format: `accessPolicies/{policy_id}` */
+  parent: string;
+  /** Number of Service Perimeters to include in the list. Default 100. */
+  pageSize?: number | undefined;
+  /** Next page token for the next batch of Service Perimeter instances. Defaults to the first page of results. */
+  pageToken?: string | undefined;
   /** Optional. If true, the response will contain the deleted principal syntax for identities that support it. */
   deletedPrincipalSyntax?:
     | ListAccessPoliciesServicePerimetersDeletedPrincipalSyntaxEnum
     | (string & {})
     | undefined;
-  /** Required. Resource name for the access policy to list Service Perimeters from. Format: `accessPolicies/{policy_id}` */
-  parent: string;
-  /** Next page token for the next batch of Service Perimeter instances. Defaults to the first page of results. */
-  pageToken?: string | undefined;
-  /** Number of Service Perimeters to include in the list. Default 100. */
-  pageSize?: number | undefined;
 }
 export type ServicePerimeterList = Array<ServicePerimeter>;
 /** A response to `ListServicePerimetersRequest`. */
 export interface ListServicePerimetersResponse {
-  /** The pagination token to retrieve the next page of results. If the value is empty, no further results remain. */
-  nextPageToken?: string | undefined;
   /** List of the Service Perimeter instances. */
   servicePerimeters?: ServicePerimeterList | undefined;
+  /** The pagination token to retrieve the next page of results. If the value is empty, no further results remain. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOperationsRequest {
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsGcpUserAccessBindingsRequest {
-  /** Required. Example: "organizations/256" */
-  parent: string;
   /** Optional. If left blank, returns the first page. To enumerate all items, use the next_page_token from your previous list operation. */
   pageToken?: string | undefined;
-  /** Optional. Filters the results by principal type. Uses the [AIP-160](https://google.aip.dev/160) filter syntax. Only the following filters are supported: * `principal:group_key`: bindings for groups. This is the default when the filter is empty. * `principal:service_account OR principal:service_account_project_number`: bindings for service accounts. * `principal:federated_principal`: bindings for federated principals. Values can be in snake_case or camelCase. Whitespace and the order of `OR` terms don't matter. Any other filter returns an `INVALID_ARGUMENT` error. */
-  filter?: string | undefined;
+  /** Required. Example: "organizations/256" */
+  parent: string;
   /** Optional. Maximum number of items to return. The server may return fewer items. If left blank, the server may return any number of items. */
   pageSize?: number | undefined;
+  /** Optional. Filters the results by principal type. Uses the [AIP-160](https://google.aip.dev/160) filter syntax. Only the following filters are supported: * `principal:group_key`: bindings for groups. This is the default when the filter is empty. * `principal:service_account OR principal:service_account_project_number`: bindings for service accounts. * `principal:federated_principal`: bindings for federated principals. Values can be in snake_case or camelCase. Whitespace and the order of `OR` terms don't matter. Any other filter returns an `INVALID_ARGUMENT` error. */
+  filter?: string | undefined;
 }
 export type GcpUserAccessBindingList = Array<GcpUserAccessBinding>;
 /** Response of ListGcpUserAccessBindings. */
 export interface ListGcpUserAccessBindingsResponse {
-  /** Token to get the next page of items. If blank, there are no more items. */
-  nextPageToken?: string | undefined;
   /** GcpUserAccessBinding */
   gcpUserAccessBindings?: GcpUserAccessBindingList | undefined;
+  /** Token to get the next page of items. If blank, there are no more items. */
+  nextPageToken?: string | undefined;
 }
 export interface ListPermissionsRequest {
-  /** Optional. This flag specifies the maximum number of permissions to return per page. Default value is 100. */
-  pageSize?: number | undefined;
   /** Optional. Use this token to retrieve a specific page of results. Default is the first page. */
   pageToken?: string | undefined;
+  /** Optional. This flag specifies the maximum number of permissions to return per page. Default value is 100. */
+  pageSize?: number | undefined;
 }
 /** A response to `ListSupportedPermissionsRequest`. */
 export interface ListSupportedPermissionsResponse {
-  /** List of VPC Service Controls supported permissions. */
-  supportedPermissions?: StringList | undefined;
   /** Use this pagination token to retrieve the next page of results. An empty value indicates that no further results are available. */
   nextPageToken?: string | undefined;
+  /** List of VPC Service Controls supported permissions. */
+  supportedPermissions?: StringList | undefined;
 }
 export interface ListServicesRequest {
   /** Use this token to retrieve a specific page of results. Default is the first page. */
@@ -923,14 +923,14 @@ export interface LookupConfiguredServicePerimeterFoldersRequest {
 }
 /** A configured ServicePerimeter returned by Access Context Manager. */
 export interface LookupConfiguredServicePerimeterResponse {
-  /** The resource (for example, `projects/123` or `folders/456`) that directly owns or is restricted by the dry-run perimeter. */
-  restrictedResourceDryRun?: string | undefined;
   /** Fully qualified name of the configured enforced perimeter. This field is empty if no enforced perimeter applies. Format: `accessPolicies/{policy_id}/servicePerimeters/{perimeter_name}` */
   servicePerimeter?: string | undefined;
-  /** The resource (for example, `projects/123` or `folders/456`) that directly owns or is restricted by the enforced perimeter. */
-  restrictedResource?: string | undefined;
   /** Fully qualified name of the configured dry-run perimeter. This field is empty if no dry-run perimeter configuration applies. Format: `accessPolicies/{policy_id}/servicePerimeters/{perimeter_name}` */
   servicePerimeterDryRun?: string | undefined;
+  /** The resource (for example, `projects/123` or `folders/456`) that directly owns or is restricted by the enforced perimeter. */
+  restrictedResource?: string | undefined;
+  /** The resource (for example, `projects/123` or `folders/456`) that directly owns or is restricted by the dry-run perimeter. */
+  restrictedResourceDryRun?: string | undefined;
 }
 export interface LookupConfiguredServicePerimeterProjectsRequest {
   /** Required. The resource name. Format: `projects/{project_number}` or `folders/{folder_number}` (for example, `projects/123` or `folders/456`) */
@@ -943,19 +943,19 @@ export interface PatchAccessPoliciesRequest extends Omit<AccessPolicy, "name"> {
   updateMask?: string | undefined;
 }
 export interface PatchAccessPoliciesAccessLevelsRequest extends Omit<AccessLevel, "name"> {
-  /** Required. Mask to control which fields get updated. Must be non-empty. */
-  updateMask?: string | undefined;
   /** Identifier. Resource name for the `AccessLevel`. Format: `accessPolicies/{access_policy}/accessLevels/{access_level}`. The `access_level` component must begin with a letter, followed by alphanumeric characters or `_`. Its maximum length is 50 characters. After you create an `AccessLevel`, you cannot change its `name`. */
   name: string;
+  /** Required. Mask to control which fields get updated. Must be non-empty. */
+  updateMask?: string | undefined;
 }
 export interface PatchAccessPoliciesAuthorizedOrgsDescsRequest extends Omit<
   AuthorizedOrgsDesc,
   "name"
 > {
-  /** Identifier. Resource name for the `AuthorizedOrgsDesc`. Format: `accessPolicies/{access_policy}/authorizedOrgsDescs/{authorized_orgs_desc}`. The `authorized_orgs_desc` component must begin with a letter, followed by alphanumeric characters or `_`. After you create an `AuthorizedOrgsDesc`, you cannot change its `name`. */
-  name: string;
   /** Required. Mask to control which fields get updated. Must be non-empty. */
   updateMask?: string | undefined;
+  /** Identifier. Resource name for the `AuthorizedOrgsDesc`. Format: `accessPolicies/{access_policy}/authorizedOrgsDescs/{authorized_orgs_desc}`. The `authorized_orgs_desc` component must begin with a letter, followed by alphanumeric characters or `_`. After you create an `AuthorizedOrgsDesc`, you cannot change its `name`. */
+  name: string;
 }
 export type PatchAccessPoliciesServicePerimetersDeletedPrincipalSyntaxEnum =
   | "DELETED_PRINCIPAL_SYNTAX_SUPPORT_UNSPECIFIED"
@@ -965,8 +965,6 @@ export interface PatchAccessPoliciesServicePerimetersRequest extends Omit<
   ServicePerimeter,
   "name"
 > {
-  /** Required. Mask to control which fields get updated. Must be non-empty. */
-  updateMask?: string | undefined;
   /** Identifier. Resource name for the `ServicePerimeter`. Format: `accessPolicies/{access_policy}/servicePerimeters/{service_perimeter}`. The `service_perimeter` component must begin with a letter, followed by alphanumeric characters or `_`. After you create a `ServicePerimeter`, you cannot change its `name`. */
   name: string;
   /** Optional. If true, the response will contain the deleted principal syntax for identities that support it and the request can contain identities with deleted principal syntax. */
@@ -974,15 +972,17 @@ export interface PatchAccessPoliciesServicePerimetersRequest extends Omit<
     | PatchAccessPoliciesServicePerimetersDeletedPrincipalSyntaxEnum
     | (string & {})
     | undefined;
+  /** Required. Mask to control which fields get updated. Must be non-empty. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsGcpUserAccessBindingsRequest extends Omit<
   GcpUserAccessBinding,
   "name"
 > {
-  /** Optional. This field controls whether or not certain repeated settings in the update request overwrite or append to existing settings on the binding. If true, then append. Otherwise overwrite. So far, only `scoped_access_settings` with `session_settings` supports appending. Global `access_levels`, `access_levels` in `scoped_access_settings`, `dry_run_access_levels`, and `session_settings` are not compatible with append functionality, and the request will return an error if `append=true` when these settings are in the `update_mask`. The request will also return an error if `append=true` when `"scoped_access_settings"` is not set in the `update_mask`. */
-  append?: boolean | undefined;
   /** Immutable. Assigned by the server during creation. The last segment has an arbitrary length and has only URI unreserved characters (as defined by [RFC 3986 Section 2.3](https://tools.ietf.org/html/rfc3986#section-2.3)). Should not be specified by the client during creation. Example: `"organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"` */
   name: string;
+  /** Optional. This field controls whether or not certain repeated settings in the update request overwrite or append to existing settings on the binding. If true, then append. Otherwise overwrite. So far, only `scoped_access_settings` with `session_settings` supports appending. Global `access_levels`, `access_levels` in `scoped_access_settings`, `dry_run_access_levels`, and `session_settings` are not compatible with append functionality, and the request will return an error if `append=true` when these settings are in the `update_mask`. The request will also return an error if `append=true` when `"scoped_access_settings"` is not set in the `update_mask`. */
+  append?: boolean | undefined;
   /** Required. Only the fields specified in this mask are updated. Because `name` and `group_key` cannot be changed, `update_mask` is required and may only contain the following fields: `access_levels`, `dry_run_access_levels`, `session_settings`, `scoped_access_settings`. update_mask { paths: "access_levels" } */
   updateMask?: string | undefined;
 }
@@ -1383,7 +1383,7 @@ export const getAccessPoliciesServicePerimeters: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetAccessPoliciesServicePerimetersRequest>,
-  output: __S(1878, __c58, 22) as any as S.Schema<ServicePerimeter>,
+  output: __S(1876, __c58, 20) as any as S.Schema<ServicePerimeter>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1946,25 +1946,25 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          useOidcMaxAge: S.optional(S.Boolean),
           sessionLength: S.optional(S.String),
-          maxInactivity: S.optional(S.String),
-          sessionReauthMethod: S.optional(S.String),
           sessionLengthEnabled: S.optional(S.Boolean),
+          sessionReauthMethod: S.optional(S.String),
+          maxInactivity: S.optional(S.String),
+          useOidcMaxAge: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SessionSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sessionSettings: S.optional(__S(32, __c1, 0)),
           accessLevels: S.optional(__S(1568, __c49, 0)),
+          sessionSettings: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "AccessSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clientId: S.optional(S.String),
           name: S.optional(S.String),
+          clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Application" });
     case 3:
@@ -2000,8 +2000,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceAccount: S.optional(S.String),
-          serviceAccountProjectNumber: S.optional(S.String),
           federatedPrincipal: S.optional(S.String),
+          serviceAccountProjectNumber: S.optional(S.String),
         }),
       ).annotate({ identifier: "Principal" });
     case 9:
@@ -2009,13 +2009,13 @@ function __c1(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          scopedAccessSettings: S.optional(__S(39, __c1, 7)),
           dryRunAccessLevels: S.optional(__S(1568, __c49, 0)),
-          accessLevels: S.optional(__S(1568, __c49, 0)),
-          sessionSettings: S.optional(__S(32, __c1, 0)),
+          scopedAccessSettings: S.optional(__S(39, __c1, 7)),
           name: S.optional(S.String),
-          principal: S.optional(__S(40, __c1, 8)),
           groupKey: S.optional(S.String),
+          principal: S.optional(__S(40, __c1, 8)),
+          sessionSettings: S.optional(__S(32, __c1, 0)),
+          accessLevels: S.optional(__S(1568, __c49, 0)),
           restrictedClientApplications: S.optional(__S(41, __c1, 9)),
         }),
       ).annotate({ identifier: "GcpUserAccessBinding" });
@@ -2138,8 +2138,8 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           accessLevelFormat: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2220,8 +2220,8 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           condition: S.optional(__S(1632, __c51, 0)),
-          role: S.optional(S.String),
           members: S.optional(__S(1568, __c49, 0)),
+          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "Binding" });
     case 1:
@@ -2248,9 +2248,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.Number),
+          etag: S.optional(S.String),
           bindings: S.optional(__S(417, __c13, 1)),
           auditConfigs: S.optional(__S(421, __c13, 5)),
-          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -2308,13 +2308,13 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          supportStage: S.optional(S.String),
-          supportedMethods: S.optional(__S(1825, __c57, 1)),
           knownLimitations: S.optional(S.Boolean),
-          title: S.optional(S.String),
           name: S.optional(S.String),
-          availableOnRestrictedVip: S.optional(S.Boolean),
           serviceSupportStage: S.optional(S.String),
+          title: S.optional(S.String),
+          supportedMethods: S.optional(__S(1825, __c57, 1)),
+          availableOnRestrictedVip: S.optional(S.Boolean),
+          supportStage: S.optional(S.String),
         }),
       ).annotate({ identifier: "SupportedService" });
   }
@@ -2324,8 +2324,8 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2351,10 +2351,10 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           accessLevelFormat: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2366,8 +2366,8 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           accessLevels: S.optional(__S(640, __c20, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAccessLevelsResponse" });
   }
@@ -2383,9 +2383,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2399,8 +2399,8 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           authorizedOrgsDescs: S.optional(__S(673, __c21, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListAuthorizedOrgsDescsResponse" });
   }
@@ -2410,10 +2410,10 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deletedPrincipalSyntax: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          deletedPrincipalSyntax: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2425,8 +2425,8 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           servicePerimeters: S.optional(__S(736, __c23, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListServicePerimetersResponse" });
   }
@@ -2434,7 +2434,7 @@ function __c22(j: number): any {
 function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1878, __c58, 22));
+      return S.Array(__S(1876, __c58, 20));
   }
 }
 function __c24(j: number): any {
@@ -2443,10 +2443,10 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2461,8 +2461,8 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operations: S.optional(__S(769, __c24, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(1568, __c49, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2472,10 +2472,10 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2489,8 +2489,8 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           gcpUserAccessBindings: S.optional(__S(801, __c25, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListGcpUserAccessBindingsResponse" });
   }
@@ -2500,8 +2500,8 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2513,8 +2513,8 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          supportedPermissions: S.optional(__S(1568, __c49, 0)),
           nextPageToken: S.optional(S.String),
+          supportedPermissions: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "ListSupportedPermissionsResponse" });
   }
@@ -2566,10 +2566,10 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          restrictedResourceDryRun: S.optional(S.String),
           servicePerimeter: S.optional(S.String),
-          restrictedResource: S.optional(S.String),
           servicePerimeterDryRun: S.optional(S.String),
+          restrictedResource: S.optional(S.String),
+          restrictedResourceDryRun: S.optional(S.String),
         }),
       ).annotate({ identifier: "LookupConfiguredServicePerimeterResponse" });
   }
@@ -2617,8 +2617,8 @@ function __c32(j: number): any {
         S.Extend(
           __S(1674, __c52, 10),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2637,8 +2637,8 @@ function __c33(j: number): any {
         S.Extend(
           __S(1760, __c55, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -2655,11 +2655,11 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1878, __c58, 22),
+          __S(1876, __c58, 20),
           S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             deletedPrincipalSyntax: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2678,8 +2678,8 @@ function __c35(j: number): any {
         S.Extend(
           __S(42, __c1, 10),
           S.Struct({
-            append: S.optional(S.Boolean.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            append: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -2894,18 +2894,18 @@ function __c46(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          message: S.optional(S.String),
           details: S.optional(__S(1473, __c46, 1)),
           code: S.optional(S.Number),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(1472, __c46, 0)),
           name: S.optional(S.String),
           done: S.optional(S.Boolean),
           error: S.optional(__S(1474, __c46, 2)),
+          metadata: S.optional(__S(1472, __c46, 0)),
           response: S.optional(__S(1472, __c46, 0)),
         }),
       ).annotate({ identifier: "Operation" });
@@ -2931,9 +2931,9 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.optional(S.String),
-          title: S.optional(S.String),
           name: S.optional(S.String),
           etag: S.optional(S.String),
+          title: S.optional(S.String),
           scopes: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "AccessPolicy" });
@@ -2969,10 +2969,10 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          expression: S.optional(S.String),
-          title: S.optional(S.String),
           location: S.optional(S.String),
+          title: S.optional(S.String),
+          expression: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
   }
@@ -2988,8 +2988,8 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          vpcIpSubnetworks: S.optional(__S(1568, __c49, 0)),
           network: S.optional(S.String),
+          vpcIpSubnetworks: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "VpcSubNetwork" });
     case 2:
@@ -3003,9 +3003,9 @@ function __c52(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          osType: S.optional(S.String),
-          minimumVersion: S.optional(S.String),
           requireVerifiedChromeOs: S.optional(S.Boolean),
+          minimumVersion: S.optional(S.String),
+          osType: S.optional(S.String),
         }),
       ).annotate({ identifier: "OsConstraint" });
     case 5:
@@ -3014,23 +3014,23 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           osConstraints: S.optional(__S(1669, __c52, 5)),
+          allowedEncryptionStatuses: S.optional(__S(1696, __c53, 0)),
+          allowedDeviceManagementLevels: S.optional(__S(1696, __c53, 0)),
           requireScreenlock: S.optional(S.Boolean),
           requireCorpOwned: S.optional(S.Boolean),
-          allowedDeviceManagementLevels: S.optional(__S(1696, __c53, 0)),
-          allowedEncryptionStatuses: S.optional(__S(1696, __c53, 0)),
           requireAdminApproval: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DevicePolicy" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          negate: S.optional(S.Boolean),
-          requiredAccessLevels: S.optional(__S(1568, __c49, 0)),
           regions: S.optional(__S(1568, __c49, 0)),
-          vpcNetworkSources: S.optional(__S(1667, __c52, 3)),
           ipSubnetworks: S.optional(__S(1568, __c49, 0)),
-          devicePolicy: S.optional(__S(1670, __c52, 6)),
+          negate: S.optional(S.Boolean),
+          vpcNetworkSources: S.optional(__S(1667, __c52, 3)),
           members: S.optional(__S(1568, __c49, 0)),
+          devicePolicy: S.optional(__S(1670, __c52, 6)),
+          requiredAccessLevels: S.optional(__S(1568, __c49, 0)),
         }),
       ).annotate({ identifier: "Condition" });
     case 8:
@@ -3046,10 +3046,10 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           custom: S.optional(__S(1664, __c52, 0)),
-          name: S.optional(S.String),
-          title: S.optional(S.String),
           description: S.optional(S.String),
+          title: S.optional(S.String),
           basic: S.optional(__S(1673, __c52, 9)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessLevel" });
   }
@@ -3084,11 +3084,11 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          orgs: S.optional(__S(1568, __c49, 0)),
+          authorizationDirection: S.optional(S.String),
+          assetType: S.optional(S.String),
           authorizationType: S.optional(S.String),
           name: S.optional(S.String),
-          orgs: S.optional(__S(1568, __c49, 0)),
-          assetType: S.optional(S.String),
-          authorizationDirection: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthorizedOrgsDesc" });
   }
@@ -3098,7 +3098,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1878, __c58, 22),
+          __S(1876, __c58, 20),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -3117,8 +3117,8 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
           permission: S.optional(S.String),
+          method: S.optional(S.String),
         }),
       ).annotate({ identifier: "MethodSelector" });
     case 1:
@@ -3130,148 +3130,138 @@ function __c58(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceName: S.optional(S.String),
-          methodSelectors: S.optional(__S(1825, __c57, 1)),
-        }),
-      ).annotate({ identifier: "ApiOperation" });
-    case 1:
-      return S.Array(__S(1856, __c58, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          operations: S.optional(__S(1857, __c58, 1)),
-          roles: S.optional(__S(1568, __c49, 0)),
-          resources: S.optional(__S(1568, __c49, 0)),
-          externalResources: S.optional(__S(1568, __c49, 0)),
-        }),
-      ).annotate({ identifier: "EgressTo" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          forwardingRule: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PrivateServiceConnectEndpoint" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          pscEndpoint: S.optional(__S(1859, __c58, 3)),
-          accessLevel: S.optional(S.String),
-          resource: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EgressSource" });
-    case 5:
-      return S.Array(__S(1860, __c58, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          sources: S.optional(__S(1861, __c58, 5)),
-          identityType: S.optional(S.String),
-          sourceRestriction: S.optional(S.String),
-          identities: S.optional(__S(1568, __c49, 0)),
-        }),
-      ).annotate({ identifier: "EgressFrom" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          egressTo: S.optional(__S(1858, __c58, 2)),
-          title: S.optional(S.String),
-          egressFrom: S.optional(__S(1862, __c58, 6)),
-        }),
-      ).annotate({ identifier: "EgressPolicy" });
-    case 8:
-      return S.Array(__S(1863, __c58, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          accessLevel: S.optional(S.String),
-          pscEndpoint: S.optional(__S(1859, __c58, 3)),
-          resource: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IngressSource" });
-    case 10:
-      return S.Array(__S(1865, __c58, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          sources: S.optional(__S(1866, __c58, 10)),
-          identities: S.optional(__S(1568, __c49, 0)),
-          identityType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IngressFrom" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          operations: S.optional(__S(1857, __c58, 1)),
-          resources: S.optional(__S(1568, __c49, 0)),
-          roles: S.optional(__S(1568, __c49, 0)),
-        }),
-      ).annotate({ identifier: "IngressTo" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.optional(S.String),
-          ingressFrom: S.optional(__S(1867, __c58, 11)),
-          ingressTo: S.optional(__S(1868, __c58, 12)),
-        }),
-      ).annotate({ identifier: "IngressPolicy" });
-    case 14:
-      return S.Array(__S(1869, __c58, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
           key: S.optional(S.String),
+          value: S.optional(S.String),
         }),
       ).annotate({ identifier: "AddRequestHeader" });
-    case 16:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          addRequestHeader: S.optional(__S(1871, __c58, 15)),
+          addRequestHeader: S.optional(__S(1856, __c58, 0)),
         }),
       ).annotate({ identifier: "Modifier" });
-    case 17:
-      return S.Array(__S(1872, __c58, 16));
-    case 18:
+    case 2:
+      return S.Array(__S(1857, __c58, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           service: S.optional(S.String),
           pattern: S.optional(S.String),
-          modifiers: S.optional(__S(1873, __c58, 17)),
+          modifiers: S.optional(__S(1858, __c58, 2)),
         }),
       ).annotate({ identifier: "ServicePattern" });
-    case 19:
-      return S.Array(__S(1874, __c58, 18));
-    case 20:
+    case 4:
+      return S.Array(__S(1859, __c58, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           servicePatternsEnforcementScopes: S.optional(__S(1696, __c53, 0)),
           allowedServices: S.optional(__S(1568, __c49, 0)),
           enableRestriction: S.optional(S.Boolean),
-          allowedServicePatterns: S.optional(__S(1875, __c58, 19)),
+          allowedServicePatterns: S.optional(__S(1860, __c58, 4)),
         }),
       ).annotate({ identifier: "VpcAccessibleServices" });
-    case 21:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          restrictedServices: S.optional(__S(1568, __c49, 0)),
-          egressPolicies: S.optional(__S(1864, __c58, 8)),
+          methodSelectors: S.optional(__S(1825, __c57, 1)),
+          serviceName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApiOperation" });
+    case 7:
+      return S.Array(__S(1862, __c58, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           resources: S.optional(__S(1568, __c49, 0)),
-          ingressPolicies: S.optional(__S(1870, __c58, 14)),
-          vpcAccessibleServices: S.optional(__S(1876, __c58, 20)),
+          roles: S.optional(__S(1568, __c49, 0)),
+          externalResources: S.optional(__S(1568, __c49, 0)),
+          operations: S.optional(__S(1863, __c58, 7)),
+        }),
+      ).annotate({ identifier: "EgressTo" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          forwardingRule: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PrivateServiceConnectEndpoint" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          accessLevel: S.optional(S.String),
+          pscEndpoint: S.optional(__S(1865, __c58, 9)),
+          resource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EgressSource" });
+    case 11:
+      return S.Array(__S(1866, __c58, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          sourceRestriction: S.optional(S.String),
+          sources: S.optional(__S(1867, __c58, 11)),
+          identityType: S.optional(S.String),
+          identities: S.optional(__S(1568, __c49, 0)),
+        }),
+      ).annotate({ identifier: "EgressFrom" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          egressTo: S.optional(__S(1864, __c58, 8)),
+          title: S.optional(S.String),
+          egressFrom: S.optional(__S(1868, __c58, 12)),
+        }),
+      ).annotate({ identifier: "EgressPolicy" });
+    case 14:
+      return S.Array(__S(1869, __c58, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          operations: S.optional(__S(1863, __c58, 7)),
+          resources: S.optional(__S(1568, __c49, 0)),
+          roles: S.optional(__S(1568, __c49, 0)),
+        }),
+      ).annotate({ identifier: "IngressTo" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          identityType: S.optional(S.String),
+          identities: S.optional(__S(1568, __c49, 0)),
+          sources: S.optional(__S(1867, __c58, 11)),
+        }),
+      ).annotate({ identifier: "IngressFrom" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          ingressTo: S.optional(__S(1871, __c58, 15)),
+          ingressFrom: S.optional(__S(1872, __c58, 16)),
+        }),
+      ).annotate({ identifier: "IngressPolicy" });
+    case 18:
+      return S.Array(__S(1873, __c58, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          vpcAccessibleServices: S.optional(__S(1861, __c58, 5)),
+          resources: S.optional(__S(1568, __c49, 0)),
+          egressPolicies: S.optional(__S(1870, __c58, 14)),
+          restrictedServices: S.optional(__S(1568, __c49, 0)),
           accessLevels: S.optional(__S(1568, __c49, 0)),
+          ingressPolicies: S.optional(__S(1874, __c58, 18)),
         }),
       ).annotate({ identifier: "ServicePerimeterConfig" });
-    case 22:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          useExplicitDryRunSpec: S.optional(S.Boolean),
-          status: S.optional(__S(1877, __c58, 21)),
-          title: S.optional(S.String),
           name: S.optional(S.String),
           etag: S.optional(S.String),
-          perimeterType: S.optional(S.String),
-          spec: S.optional(__S(1877, __c58, 21)),
+          title: S.optional(S.String),
+          useExplicitDryRunSpec: S.optional(S.Boolean),
+          status: S.optional(__S(1875, __c58, 19)),
           description: S.optional(S.String),
+          spec: S.optional(__S(1875, __c58, 19)),
+          perimeterType: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServicePerimeter" });
   }

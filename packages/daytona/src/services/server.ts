@@ -25,6 +25,13 @@ const TELEMETRY = {
 } as const;
 
 export interface InitializeRequest {
+  extraLabels?: string | undefined;
+  organizationId?: string | undefined;
+  otelEndpoint?: string | undefined;
+  regionId?: string | undefined;
+  sandboxId?: string | undefined;
+  serviceName?: string | undefined;
+  snapshot?: string | undefined;
   token?: string | Redacted.Redacted<string> | undefined;
 }
 export type InitializeResponseBodyMap = { [key: string]: string | undefined };
@@ -85,6 +92,13 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          extraLabels: S.optional(S.String),
+          organizationId: S.optional(S.String),
+          otelEndpoint: S.optional(S.String),
+          regionId: S.optional(S.String),
+          sandboxId: S.optional(S.String),
+          serviceName: S.optional(S.String),
+          snapshot: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/init", code: 200 })),
       ).annotate({ identifier: "InitializeRequest" });

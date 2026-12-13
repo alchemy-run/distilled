@@ -446,13 +446,16 @@ export interface GetFindingMetricsResponse {
   findingsIngestedGuardDuty: number;
   findingsTriaged: number;
   findingsTriagedFalsePositive: number;
+  totalFindingsInvestigated?: number | undefined;
   findingsInvestigated: number;
   findingsInvestigatedFalsePositive: number;
   findingsEscalated: number;
   findingsEscalatedFalsePositive: number;
   findingsTruePositive: number;
+  findingsTriagedInProgress?: number | undefined;
   findingsInvestigatedInProgress: number;
   findingsEscalatedInProgress: number;
+  postureFindings?: number | undefined;
 }
 export interface GetMembershipRequest {
   membershipId: string;
@@ -753,6 +756,8 @@ export type CancelMembershipError =
   | CommonErrors;
 /**
  * Cancels an existing membership.
+ *
+ * When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.
  */
 export const cancelMembership: API.OperationMethod<
   CancelMembershipRequest & RegionInput,
@@ -1080,7 +1085,7 @@ export type GetFindingMetricsError =
   | ValidationException
   | CommonErrors;
 /**
- * Returns finding-lifecycle metrics for a membership over a date range.
+ * Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.
  */
 export const getFindingMetrics: API.OperationMethod<
   GetFindingMetricsRequest & RegionInput,
@@ -1306,7 +1311,7 @@ export type ListInvestigationsError =
   | ValidationException
   | CommonErrors;
 /**
- * Investigation performed by an agent for a security incident...
+ * Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.
  */
 export const listInvestigations: API.PaginatedOperationMethod<
   ListInvestigationsRequest & RegionInput,
@@ -1443,7 +1448,7 @@ export type SendFeedbackError =
   | ValidationException
   | CommonErrors;
 /**
- * Send feedback based on response investigation action
+ * Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.
  */
 export const sendFeedback: API.OperationMethod<
   SendFeedbackRequest & RegionInput,
@@ -1654,6 +1659,10 @@ export type UpdateCaseStatusError =
  *
  * - Submitted -> Detection and Analysis
  *
+ * - Submitted -> Post-incident Activities
+ *
+ * - Submitted -> Containment, Eradication, and Recovery
+ *
  * - Detection and Analysis -> Containment, Eradication, and Recovery
  *
  * - Detection and Analysis -> Post-incident Activities
@@ -1752,7 +1761,7 @@ export type UpdateResolverTypeError =
 /**
  * Updates the resolver type for a case.
  *
- * This is a one-way action and cannot be reversed.
+ * This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.
  */
 export const updateResolverType: API.OperationMethod<
   UpdateResolverTypeRequest & RegionInput,
@@ -2099,13 +2108,16 @@ function __c14(j: number): any {
           findingsIngestedGuardDuty: S.Number,
           findingsTriaged: S.Number,
           findingsTriagedFalsePositive: S.Number,
+          totalFindingsInvestigated: S.optional(S.Number),
           findingsInvestigated: S.Number,
           findingsInvestigatedFalsePositive: S.Number,
           findingsEscalated: S.Number,
           findingsEscalatedFalsePositive: S.Number,
           findingsTruePositive: S.Number,
+          findingsTriagedInProgress: S.optional(S.Number),
           findingsInvestigatedInProgress: S.Number,
           findingsEscalatedInProgress: S.Number,
+          postureFindings: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetFindingMetricsResponse" });
   }

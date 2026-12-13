@@ -1175,6 +1175,7 @@ export interface Matcher {
 export type TargetTypeEnum = "instance" | "ip" | "lambda" | "alb" | (string & {});
 export type TargetGroupIpAddressTypeEnum = "ipv4" | "ipv6" | (string & {});
 export type TargetControlPort = number;
+export type QuicCidEncryptionEnabled = boolean;
 export interface CreateTargetGroupInput {
   Name?: string | undefined;
   Protocol?: ProtocolEnum | undefined;
@@ -1194,8 +1195,20 @@ export interface CreateTargetGroupInput {
   Tags?: Tag[] | undefined;
   IpAddressType?: TargetGroupIpAddressTypeEnum | undefined;
   TargetControlPort?: number | undefined;
+  QuicCidEncryptionEnabled?: boolean | undefined;
 }
 export type LoadBalancerArns = string[];
+export type QuicCidEncryptionSecretArn = string;
+export type QuicCidEncryptionSecretStatusEnum = "active" | "impaired" | (string & {});
+export type QuicCidEncryptionSecretReasonEnum =
+  | "Secret.AccessDenied"
+  | "Secret.Deleted"
+  | (string & {});
+export interface QuicCidEncryption {
+  SecretArn?: string | undefined;
+  SecretStatus?: QuicCidEncryptionSecretStatusEnum | undefined;
+  Reason?: QuicCidEncryptionSecretReasonEnum | undefined;
+}
 export interface TargetGroup {
   TargetGroupArn?: string | undefined;
   TargetGroupName?: string | undefined;
@@ -1216,6 +1229,7 @@ export interface TargetGroup {
   ProtocolVersion?: string | undefined;
   IpAddressType?: TargetGroupIpAddressTypeEnum | undefined;
   TargetControlPort?: number | undefined;
+  QuicCidEncryption?: QuicCidEncryption | undefined;
 }
 export type TargetGroups = TargetGroup[];
 export interface CreateTargetGroupOutput {
@@ -4304,11 +4318,12 @@ function __c25(j: number): any {
           Tags: S.optional(__S(321, __c10, 1)),
           IpAddressType: S.optional(S.String),
           TargetControlPort: S.optional(S.Number),
+          QuicCidEncryptionEnabled: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateTargetGroupInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ TargetGroups: S.optional(__S(866, __c27, 2)) }).pipe(ns),
+        S.Struct({ TargetGroups: S.optional(__S(867, __c27, 3)) }).pipe(ns),
       ).annotate({ identifier: "CreateTargetGroupOutput" });
   }
 }
@@ -4325,6 +4340,14 @@ function __c27(j: number): any {
         S.Struct({ HttpCode: S.optional(S.String), GrpcCode: S.optional(S.String) }),
       ).annotate({ identifier: "Matcher" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SecretArn: S.optional(S.String),
+          SecretStatus: S.optional(S.String),
+          Reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QuicCidEncryption" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           TargetGroupArn: S.optional(S.String),
@@ -4346,10 +4369,11 @@ function __c27(j: number): any {
           ProtocolVersion: S.optional(S.String),
           IpAddressType: S.optional(S.String),
           TargetControlPort: S.optional(S.Number),
+          QuicCidEncryption: S.optional(__S(865, __c27, 1)),
         }),
       ).annotate({ identifier: "TargetGroup" });
-    case 2:
-      return S.Array(__S(865, __c27, 1));
+    case 3:
+      return S.Array(__S(866, __c27, 2));
   }
 }
 function __c28(j: number): any {
@@ -4798,7 +4822,7 @@ function __c53(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TargetGroups: S.optional(__S(866, __c27, 2)),
+          TargetGroups: S.optional(__S(867, __c27, 3)),
           NextMarker: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "DescribeTargetGroupsOutput" });
@@ -5109,7 +5133,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ModifyTargetGroupInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ TargetGroups: S.optional(__S(866, __c27, 2)) }).pipe(ns),
+        S.Struct({ TargetGroups: S.optional(__S(867, __c27, 3)) }).pipe(ns),
       ).annotate({ identifier: "ModifyTargetGroupOutput" });
   }
 }

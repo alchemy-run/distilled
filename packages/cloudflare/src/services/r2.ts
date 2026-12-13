@@ -786,6 +786,12 @@ export interface CreateSuperSlurperJobRequest {
 export interface CreateSuperSlurperJobResponse {
   id?: string | null | undefined;
 }
+export type TemporaryCredentialsCreateRequestCfR2Jurisdiction =
+  | "default"
+  | "eu"
+  | "us"
+  | "fedramp"
+  | "fedramp-high";
 export type TemporaryCredentialsCreateRequestActionsItem =
   | "HeadBucket"
   | "HeadObject"
@@ -818,6 +824,7 @@ export type TemporaryCredentialsCreateRequestPrefixesList = Array<string>;
 export interface CreateTemporaryCredentialRequest {
   /** Cloudflare account ID that owns the R2 resource. */
   accountId: string;
+  cfR2Jurisdiction?: TemporaryCredentialsCreateRequestCfR2Jurisdiction | (string & {}) | undefined;
   /** Name of the R2 bucket. */
   bucket: string;
   /** Access key ID of the parent R2 API token. The temporary credentials cannot exceed this token's permissions. */
@@ -2631,7 +2638,7 @@ export const abortSuperSlurperJob: API.OperationMethod<
 }));
 
 export type BucketsDomainsCustomCreateLegacyError = CloudflareOpError;
-/** Registers a new custom domain for an existing R2 bucket. This endpoint does not change whether the domain is enabled; enable it with [Configure Custom Domain Settings](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/). A domain that was enabled on this bucket and then removed with the deprecated remove endpoint is enabled again as soon as it is attached. Deprecated: use [Attach Custom Domain To Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/create/) (`POST /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed. */
+/** Registers a new custom domain for an existing R2 bucket. This endpoint does not enable the domain; enable it with [Configure Custom Domain Settings](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/). Deprecated: use [Attach Custom Domain To Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/create/) (`POST /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`) instead. This endpoint will be removed. */
 export const bucketsDomainsCustomCreateLegacy: API.OperationMethod<
   BucketsDomainsCustomCreateLegacyRequest,
   BucketsDomainsCustomCreateLegacyResponse,
@@ -2652,7 +2659,7 @@ export const bucketsDomainsCustomCreateLegacy: API.OperationMethod<
 }));
 
 export type BucketsDomainsCustomDeleteLegacyError = CloudflareOpError;
-/** Disconnects a custom domain from an R2 bucket and removes its configuration. Unlike the replacement endpoint, it does not reset whether the domain is enabled, so attaching the same domain to this bucket again restores its previous state: a domain that was enabled before removal is enabled again immediately. It succeeds when the account has no such domain, and fails with 409 when the domain is attached to a different bucket. Deprecated: use [Remove Custom Domain From Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/delete/) (`DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`) instead. This endpoint will be removed. */
+/** Disconnects a custom domain from an R2 bucket, removes its configuration and disables it. It succeeds when the account has no such domain, fails with 404 when the bucket does not exist, and fails with 409 when the domain is attached to a different bucket. Deprecated: use [Remove Custom Domain From Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/delete/) (`DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`) instead. This endpoint will be removed. */
 export const bucketsDomainsCustomDeleteLegacy: API.OperationMethod<
   BucketsDomainsCustomDeleteLegacyRequest,
   BucketsDomainsCustomDeleteLegacyResponse,
@@ -2781,7 +2788,7 @@ export const createSuperSlurperJob: API.OperationMethod<
 }));
 
 export type CreateTemporaryCredentialError = CloudflareOpError;
-/** Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. */
+/** Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. Set `cf-r2-jurisdiction` to the bucket's jurisdiction; without the header the default jurisdiction is used. Credentials created for a non-default jurisdiction only work on that jurisdiction's S3 endpoint. */
 export const createTemporaryCredential: API.OperationMethod<
   CreateTemporaryCredentialRequest,
   CreateTemporaryCredentialResponse,
@@ -4171,6 +4178,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          cfR2Jurisdiction: S.optional(S.String.pipe(T.Header("cf-r2-jurisdiction"))),
           bucket: S.String,
           parentAccessKeyId: S.String,
           ttlSeconds: S.Number,
@@ -4186,6 +4194,7 @@ function __c18(j: number): any {
               code: 200,
             }),
           )
+          .pipe(T.Jurisdiction())
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateTemporaryCredentialRequest" });
     case 1:

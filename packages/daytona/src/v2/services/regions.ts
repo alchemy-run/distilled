@@ -682,6 +682,8 @@ export type RegionListRegionsList = Array<Region>;
 export interface RegionList {
   /** ID of the caller's default region: the project's default region, else the organization's, else the platform's. A client sends a create that names no region to this region's `api_base_url`. `null` when that region is not listed. */
   default_region_id: string | null;
+  /** Whether a create that names no region is placed in the default region. `true` when the project or organization sets one. `false`: the create is placed in a region that accepts automatic placement. */
+  default_region_pinned: boolean;
   /** Every listed region in tree order: Earth first, then each region followed by the regions inside it. */
   regions: RegionListRegionsList;
 }
@@ -765,6 +767,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -1911,6 +1914,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           default_region_id: S.NullOr(S.String),
+          default_region_pinned: S.Boolean,
           regions: __S(171, __c21, 3),
         }),
       ).annotate({ identifier: "RegionList" });

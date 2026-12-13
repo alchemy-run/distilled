@@ -128,6 +128,7 @@ export interface CreateVulnerabilityDiscoveryScanRequest {
   /** Telemetry interval to analyze. Defaults to the 24 hours before the request is accepted, fixed at acceptance. */
   telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | undefined;
 }
+export type CreateVulnerabilityDiscoveryScanResponseInitiatedBy = "customer" | "operator";
 export type CreateVulnerabilityDiscoveryScanResponsePhase =
   | "provisioning"
   | "indexing"
@@ -176,12 +177,16 @@ export type CreateVulnerabilityDiscoveryScanResponseTelemetryWindow =
 export interface CreateVulnerabilityDiscoveryScanResponse {
   id: string;
   completedAt: string;
+  /** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
+  initiatedBy: CreateVulnerabilityDiscoveryScanResponseInitiatedBy;
   message: string;
   phase: CreateVulnerabilityDiscoveryScanResponsePhase;
   repositories: CreateVulnerabilityDiscoveryScanResponseRepositoriesList;
   startedAt: string;
   status: CreateVulnerabilityDiscoveryScanResponseStatus;
   submittedAt: string;
+  /** ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement. */
+  supersededBy: string;
   /** Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted. */
   telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
 }
@@ -524,6 +529,9 @@ export interface GetVulnerabilityDiscoveryRepositoryResponseRepository {
   source: GetVulnerabilityDiscoveryRepositoryResponseRepositorySource;
   importError?: GetVulnerabilityDiscoveryRepositoryResponseRepositoryImportError | null | undefined;
 }
+export type GetVulnerabilityDiscoveryRepositoryResponseScansItemInitiatedBy =
+  | "customer"
+  | "operator";
 export type GetVulnerabilityDiscoveryRepositoryResponseScansItemPhase =
   | "provisioning"
   | "indexing"
@@ -571,12 +579,16 @@ export type GetVulnerabilityDiscoveryRepositoryResponseScansItemTelemetryWindow 
 export interface GetVulnerabilityDiscoveryRepositoryResponseScansItem {
   id: string;
   completedAt: string;
+  /** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
+  initiatedBy: GetVulnerabilityDiscoveryRepositoryResponseScansItemInitiatedBy;
   message: string;
   phase: GetVulnerabilityDiscoveryRepositoryResponseScansItemPhase;
   repositories: GetVulnerabilityDiscoveryRepositoryResponseScansItemRepositoriesList;
   startedAt: string;
   status: GetVulnerabilityDiscoveryRepositoryResponseScansItemStatus;
   submittedAt: string;
+  /** ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement. */
+  supersededBy: string;
   /** Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted. */
   telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
 }
@@ -591,6 +603,7 @@ export interface GetVulnerabilityDiscoveryScanRequest {
   accountId: string;
   scanId: string;
 }
+export type GetVulnerabilityDiscoveryScanResponseInitiatedBy = "customer" | "operator";
 export type GetVulnerabilityDiscoveryScanResponsePhase =
   | "provisioning"
   | "indexing"
@@ -639,12 +652,16 @@ export type GetVulnerabilityDiscoveryScanResponseTelemetryWindow =
 export interface GetVulnerabilityDiscoveryScanResponse {
   id: string;
   completedAt: string;
+  /** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
+  initiatedBy: GetVulnerabilityDiscoveryScanResponseInitiatedBy;
   message: string;
   phase: GetVulnerabilityDiscoveryScanResponsePhase;
   repositories: GetVulnerabilityDiscoveryScanResponseRepositoriesList;
   startedAt: string;
   status: GetVulnerabilityDiscoveryScanResponseStatus;
   submittedAt: string;
+  /** ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement. */
+  supersededBy: string;
   /** Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted. */
   telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
 }
@@ -711,6 +728,7 @@ export interface ListVulnerabilityDiscoveryScansRequest {
   /** Repeat parameter or provide comma-separated values. */
   status?: ListVulnerabilityDiscoveryScansRequestStatus | undefined;
 }
+export type ListVulnerabilityDiscoveryScansResultItemInitiatedBy = "customer" | "operator";
 export type ListVulnerabilityDiscoveryScansResultItemPhase =
   | "provisioning"
   | "indexing"
@@ -758,12 +776,16 @@ export type ListVulnerabilityDiscoveryScansResultItemTelemetryWindow =
 export interface ListVulnerabilityDiscoveryScansResultItem {
   id: string;
   completedAt: string;
+  /** Who started the scan. `operator` marks a scan Cloudflare ran on the account's repositories and shared with the account; it was not created through this API. */
+  initiatedBy: ListVulnerabilityDiscoveryScansResultItemInitiatedBy;
   message: string;
   phase: ListVulnerabilityDiscoveryScansResultItemPhase;
   repositories: ListVulnerabilityDiscoveryScansResultItemRepositoriesList;
   startedAt: string;
   status: ListVulnerabilityDiscoveryScansResultItemStatus;
   submittedAt: string;
+  /** ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 `report_superseded` naming the replacement. */
+  supersededBy: string;
   /** Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted. */
   telemetryWindow?: CreateVulnerabilityDiscoveryScanRequestTelemetryWindow | null | undefined;
 }
@@ -1362,12 +1384,14 @@ function __c5(j: number): any {
         S.Struct({
           id: S.String,
           completedAt: S.String.pipe(T.Body("completed_at")),
+          initiatedBy: S.String.pipe(T.Body("initiated_by")),
           message: S.String,
           phase: S.String,
           repositories: __S(161, __c5, 1),
           startedAt: S.String.pipe(T.Body("started_at")),
           status: S.String,
           submittedAt: S.String.pipe(T.Body("submitted_at")),
+          supersededBy: S.String.pipe(T.Body("superseded_by")),
           telemetryWindow: S.optional(S.NullOr(__S(96, __c3, 0)).pipe(T.Body("telemetry_window"))),
         }),
       ).annotate({ identifier: "CreateVulnerabilityDiscoveryScanResponse" });

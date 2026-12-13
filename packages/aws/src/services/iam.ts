@@ -1763,6 +1763,7 @@ export interface GetMFADeviceResponse {
 export interface GetOpenIDConnectProviderRequest {
   OpenIDConnectProviderArn: string;
 }
+export type IdentityStoreArnType = string;
 export interface GetOpenIDConnectProviderResponse {
   Url?: string | undefined;
   ClientIDList?: string[] | undefined;

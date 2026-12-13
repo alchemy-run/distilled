@@ -52,6 +52,24 @@ export class DeleteLockTimeout
   declare readonly retryAfter?: Duration.Duration;
 }
 
+/** Daytona error `EMAIL_ACCESS_DENIED` (HTTP 403, source `DAYTONA_API`). */
+export class EmailAccessDenied
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<EmailAccessDenied>()("EmailAccessDenied", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "EMAIL_ACCESS_DENIED" } }],
+  )
+{
+  declare readonly body?: ErrorBody | string;
+}
+
 /** Daytona error `LIMIT_EXCEEDED` (HTTP 429, source `DAYTONA_API`). */
 export class LimitExceeded
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -134,6 +152,42 @@ export class RateLimited
   declare readonly retryAfter?: Duration.Duration;
 }
 
+/** Daytona error `SIGNUP_NOT_INVITED` (HTTP 403, source `DAYTONA_API`). */
+export class SignupNotInvited
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<SignupNotInvited>()("SignupNotInvited", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "SIGNUP_NOT_INVITED" } }],
+  )
+{
+  declare readonly body?: ErrorBody | string;
+}
+
+/** Daytona error `USER_SUSPENDED` (HTTP 403, source `DAYTONA_API`). */
+export class UserSuspended
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UserSuspended>()("UserSuspended", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, body: { "/code": "USER_SUSPENDED" } }],
+  )
+{
+  declare readonly body?: ErrorBody | string;
+}
+
 export interface ExchangeTokenRequest {
   /** Target audience. Omit it, or send `daytona:api`, for a project-scoped token; send `daytona:analytics` for an organization-scoped analytics token, or `daytona:analytics:project` for a project-scoped analytics token. Any other value is refused; the parameter may not be repeated. */
   audience?: string | null | undefined;
@@ -141,7 +195,7 @@ export interface ExchangeTokenRequest {
   grant_type: string;
   /** The organization for the analytics token. Required when `audience` is `daytona:analytics`; omitted (or `null`) otherwise. */
   org_id?: string | null | undefined;
-  /** The project for the token. Required when `audience` is absent, `daytona:api`, or `daytona:analytics:project`; omitted (or `null`) when `audience` is `daytona:analytics`. */
+  /** The project for the token. Required when `audience` is absent, `daytona:api`, or `daytona:analytics:project`, except that a Connect token may omit it for `daytona:api` to select the consented organization's default project. Omitted (or `null`) when `audience` is `daytona:analytics`. */
   project_id?: string | null | undefined;
   /** RFC 8693 target resource. Explicit down-scoping is not supported; omit this parameter. */
   resource?: string | null | undefined;
@@ -187,6 +241,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -329,12 +384,15 @@ export interface ErrorBody {
   trace_id?: string | null | undefined;
 }
 export type ExchangeTokenError =
+  | UserSuspended
+  | EmailAccessDenied
+  | SignupNotInvited
   | RateLimited
   | Overloaded
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Exchange a sign-in token Returns a project-scoped token for `daytona:api`, an organization-scoped token for `daytona:analytics`, or a project-scoped analytics token for `daytona:analytics:project`. */
+/** Exchange a sign-in token Returns a project-scoped token for `daytona:api`, an organization-scoped token for `daytona:analytics`, or a project-scoped analytics token for `daytona:analytics:project`. An AuthKit Connect token addressed to this API and exchanged by an allowed actor may request only `daytona:api`; it may omit `project_id` to use the consented organization's default project. */
 export const exchangeToken: API.OperationMethod<
   ExchangeTokenRequest,
   TokenExchange,
@@ -343,7 +401,15 @@ export const exchangeToken: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2, __c1, 0) as any as S.Schema<ExchangeTokenRequest>,
   output: __S(3, __c1, 1) as any as S.Schema<TokenExchange>,
-  errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
+  errors: [
+    UserSuspended,
+    EmailAccessDenied,
+    SignupNotInvited,
+    RateLimited,
+    Overloaded,
+    LimitExceeded,
+    DeleteLockTimeout,
+  ],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,

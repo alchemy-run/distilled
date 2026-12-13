@@ -871,6 +871,8 @@ export interface BillingPeriod {
 /** The entitlement keys included in the plan. */
 export type BillingPlanEntitlementsList = Array<string>;
 export interface PlanLimits {
+  /** The concurrent GPU limit in GPU cards, or `null` when unlimited. */
+  max_concurrent_gpus?: number | null | undefined;
   /** The concurrent sandbox limit, or `null` when unlimited. */
   max_concurrent_sandboxes?: number | null | undefined;
   /** The most Mac reservations the organization can hold at once. */
@@ -1287,6 +1289,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -2834,6 +2837,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          max_concurrent_gpus: S.optional(S.NullOr(S.Number)),
           max_concurrent_sandboxes: S.optional(S.NullOr(S.Number)),
           max_mac_reservations: S.optional(S.Number),
           max_members: S.optional(S.NullOr(S.Number)),

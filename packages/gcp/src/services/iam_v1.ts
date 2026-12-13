@@ -159,25 +159,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export interface AddAttestationRuleProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest extends AddAttestationRuleRequest {
   /** Required. The resource name of the managed identity or namespace resource to add an attestation rule to. */
@@ -199,43 +199,113 @@ export interface AccessRestrictions {
 export type WorkforcePoolStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Represents a collection of external workforces. Provides namespaces for federated users that can be referenced in IAM policies. */
 export interface WorkforcePool {
-  /** Optional. Configure access restrictions on the workforce pool users. This is an optional field. If specified web sign-in can be restricted to given set of services or programmatic sign-in can be disabled for pool users. */
-  accessRestrictions?: AccessRestrictions | undefined;
-  /** Output only. Time after which the workforce pool will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
-  /** Optional. A description of the pool. Cannot exceed 256 characters. */
-  description?: string | undefined;
   /** Immutable. The resource name of the parent. Format: `organizations/{org-id}`. */
   parent?: string | undefined;
-  /** Optional. A display name for the pool. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
+  /** Output only. Time after which the workforce pool will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
   /** Optional. Disables the workforce pool. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. */
   disabled?: boolean | undefined;
   /** Optional. Duration that the Google Cloud access tokens, console sign-in sessions, and `gcloud` sign-in sessions from this pool are valid. Must be greater than 15 minutes (900s) and less than 12 hours (43200s). If `session_duration` is not configured, minted credentials have a default duration of one hour (3600s). For SAML providers, the lifetime of the token is the minimum of the `session_duration` and the `SessionNotOnOrAfter` claim in the SAML assertion. */
   sessionDuration?: string | undefined;
+  /** Optional. Configure access restrictions on the workforce pool users. This is an optional field. If specified web sign-in can be restricted to given set of services or programmatic sign-in can be disabled for pool users. */
+  accessRestrictions?: AccessRestrictions | undefined;
   /** Identifier. The resource name of the pool. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
   name?: string | undefined;
   /** Output only. The state of the pool. */
   state?: WorkforcePoolStateEnum | (string & {}) | undefined;
+  /** Optional. A display name for the pool. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
+  /** Optional. A description of the pool. Cannot exceed 256 characters. */
+  description?: string | undefined;
 }
 export interface CreateLocationsWorkforcePoolsRequest extends WorkforcePool {
-  /** Optional. The ID to use for the pool, which becomes the final component of the resource name. The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
-  workforcePoolId?: string | undefined;
   /** Optional. The location of the pool to create. Format: `locations/{location}`. */
   location: string;
+  /** Optional. The ID to use for the pool, which becomes the final component of the resource name. The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
+  workforcePoolId?: string | undefined;
+}
+/** Represents the metadata for an installed app. */
+export interface AppMetadata {
+  /** Required. Immutable. The OAuth client ID of the app to be installed. */
+  clientId?: string | undefined;
+}
+export type WorkforcePoolInstalledAppStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
+/** Represents a workforce pool installed app. Used to indicate that a workforce pool administrator has completed the installation process, thereby giving consent for the installed app, that is, OAuth Client, to access workforce pool users' information and resources. */
+export interface WorkforcePoolInstalledApp {
+  /** Optional. A display name of the workforce pool installed app Cannot exceed 32 characters. */
+  displayName?: string | undefined;
+  /** Immutable. Metadata for the app. */
+  appMetadata?: AppMetadata | undefined;
+  /** Output only. Time after which the workforce pool installed app will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
+  /** Identifier. The resource name of the workforce pool installed app. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}` */
+  name?: string | undefined;
+  /** Output only. The state of the workforce pool installed app. */
+  state?: WorkforcePoolInstalledAppStateEnum | (string & {}) | undefined;
+  /** All scopes supported by Workforce Identity Federation are granted for the installed application. */
+  allScopesGranted?: boolean | undefined;
+  /** Optional. A description of the workforce pool installed app. Cannot exceed 256 characters. */
+  description?: string | undefined;
+}
+export interface CreateLocationsWorkforcePoolsInstalledAppsRequest extends WorkforcePoolInstalledApp {
+  /** Required. The ID to use for the workforce pool installed app, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
+  workforcePoolInstalledAppId?: string | undefined;
+  /** Required. The pool to create this workforce pool installed app in. Format: `locations/{location}/workforcePools/{workforce_pool}` */
+  parent: string;
+}
+export type StringList = Array<string>;
+export type GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigAssertionClaimsBehaviorEnum =
+  | "ASSERTION_CLAIMS_BEHAVIOR_UNSPECIFIED"
+  | "MERGE_USER_INFO_OVER_ID_TOKEN_CLAIMS"
+  | "ONLY_ID_TOKEN_CLAIMS";
+export type GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigResponseTypeEnum =
+  | "RESPONSE_TYPE_UNSPECIFIED"
+  | "CODE"
+  | "ID_TOKEN";
+/** Configuration for web single sign-on for the OIDC provider. */
+export interface GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig {
+  /** Optional. Additional scopes to request for in the OIDC authentication request on top of scopes requested by default. By default, the `openid`, `profile` and `email` scopes that are supported by the identity provider are requested. Each additional scope may be at most 256 characters. A maximum of 10 additional scopes may be configured. */
+  additionalScopes?: StringList | undefined;
+  /** Required. The behavior for how OIDC Claims are included in the `assertion` object used for attribute mapping and attribute condition. */
+  assertionClaimsBehavior?:
+    | GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigAssertionClaimsBehaviorEnum
+    | (string & {})
+    | undefined;
+  /** Required. The Response Type to request for in the OIDC Authorization Request for web sign-in. The `CODE` Response Type is recommended to avoid the Implicit Flow, for security reasons. */
+  responseType?:
+    | GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigResponseTypeEnum
+    | (string & {})
+    | undefined;
 }
 /** Representation of the value of the client secret. */
 export interface GoogleIamAdminV1WorkforcePoolProviderOidcClientSecretValue {
-  /** Optional. Input only. The plain text of the client secret value. For security reasons, this field is only used for input and will never be populated in any response. */
-  plainText?: string | Redacted.Redacted<string> | undefined;
   /** Output only. A thumbprint to represent the current client secret value. */
   thumbprint?: string | undefined;
+  /** Optional. Input only. The plain text of the client secret value. For security reasons, this field is only used for input and will never be populated in any response. */
+  plainText?: string | Redacted.Redacted<string> | undefined;
 }
 /** Representation of a client secret configured for the OIDC provider. */
 export interface GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret {
   /** The value of the client secret. */
   value?: GoogleIamAdminV1WorkforcePoolProviderOidcClientSecretValue | undefined;
 }
+/** Represents an OpenID Connect 1.0 identity provider. */
+export interface GoogleIamAdminV1WorkforcePoolProviderOidc {
+  /** Required. The client ID. Must match the audience claim of the JWT issued by the identity provider. */
+  clientId?: string | undefined;
+  /** Optional. OIDC JWKs in JSON String format. For details on the definition of a JWK, see https://tools.ietf.org/html/rfc7517. If not set, the `jwks_uri` from the discovery document that is fetched from the well-known path of the `issuer_uri`, will be used. RSA and EC asymmetric keys are supported. The JWK must use the following format and include only the following fields: { "keys": [ { "kty": "RSA/EC", "alg": "", "use": "sig", "kid": "", "n": "", "e": "", "x": "", "y": "", "crv": "" } ] } */
+  jwksJson?: string | undefined;
+  /** Required. Configuration for web single sign-on for the OIDC provider. Here, web sign-in refers to console sign-in and gcloud sign-in through the browser. */
+  webSsoConfig?: GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig | undefined;
+  /** Optional. The optional client secret. Required to enable Authorization Code flow for web sign-in. */
+  clientSecret?: GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret | undefined;
+  /** Required. The OIDC issuer URI. Must be a valid URI using the `https` scheme. */
+  issuerUri?: string | undefined;
+}
+export type WorkforcePoolProviderScimUsageEnum =
+  | "SCIM_USAGE_UNSPECIFIED"
+  | "ENABLED_FOR_GROUPS"
+  | "ENABLED_FOR_USERS_GROUPS";
 /** Represents the parameters to control which claims are fetched from an IdP. */
 export interface GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientQueryParameters {
   /** Optional. The filter used to request specific records from the IdP. By default, all of the groups that are associated with a user are fetched. For Microsoft Entra ID, you can add `$search` query parameters using [Keyword Query Language] (https://learn.microsoft.com/en-us/sharepoint/dev/general-development/keyword-query-language-kql-syntax-reference). To learn more about `$search` querying in Microsoft Entra ID, see [Use the `$search` query parameter] (https://learn.microsoft.com/en-us/graph/search-query-parameter). Additionally, Workforce Identity Federation automatically adds the following [`$filter` query parameters] (https://learn.microsoft.com/en-us/graph/filter-query-parameter), based on the value of `attributes_type`. Values passed to `filter` are converted to `$search` query parameters. Additional `$filter` query parameters cannot be added using this field. * `AZURE_AD_GROUPS_MAIL`: `mailEnabled` and `securityEnabled` filters are applied. * `AZURE_AD_GROUPS_ID`: `securityEnabled` filter is applied. */
@@ -248,68 +318,28 @@ export type GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientAttr
   | "AZURE_AD_GROUPS_DISPLAY_NAME";
 /** Represents the OAuth 2.0 client credential configuration for retrieving additional user attributes that are not present in the initial authentication credentials from the identity provider, for example, groups. See https://datatracker.ietf.org/doc/html/rfc6749#section-4.4 for more details on client credentials grant flow. */
 export interface GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client {
-  /** Required. The OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document. */
-  issuerUri?: string | undefined;
-  /** Required. The OAuth 2.0 client ID for retrieving extra attributes from the identity provider. Required to get the Access Token using client credentials grant flow. */
-  clientId?: string | undefined;
-  /** Required. The OAuth 2.0 client secret for retrieving extra attributes from the identity provider. Required to get the Access Token using client credentials grant flow. */
-  clientSecret?: GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret | undefined;
   /** Optional. Represents the parameters to control which claims are fetched from an IdP. */
   queryParameters?:
     | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientQueryParameters
     | undefined;
+  /** Required. The OAuth 2.0 client ID for retrieving extra attributes from the identity provider. Required to get the Access Token using client credentials grant flow. */
+  clientId?: string | undefined;
+  /** Required. The OIDC identity provider's issuer URI. Must be a valid URI using the `https` scheme. Required to get the OIDC discovery document. */
+  issuerUri?: string | undefined;
+  /** Required. The OAuth 2.0 client secret for retrieving extra attributes from the identity provider. Required to get the Access Token using client credentials grant flow. */
+  clientSecret?: GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret | undefined;
   /** Required. Represents the IdP and type of claims that should be fetched. */
   attributesType?:
     | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientAttributesTypeEnum
     | (string & {})
     | undefined;
 }
-export type GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigAssertionClaimsBehaviorEnum =
-  | "ASSERTION_CLAIMS_BEHAVIOR_UNSPECIFIED"
-  | "MERGE_USER_INFO_OVER_ID_TOKEN_CLAIMS"
-  | "ONLY_ID_TOKEN_CLAIMS";
-export type StringList = Array<string>;
-export type GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigResponseTypeEnum =
-  | "RESPONSE_TYPE_UNSPECIFIED"
-  | "CODE"
-  | "ID_TOKEN";
-/** Configuration for web single sign-on for the OIDC provider. */
-export interface GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig {
-  /** Required. The behavior for how OIDC Claims are included in the `assertion` object used for attribute mapping and attribute condition. */
-  assertionClaimsBehavior?:
-    | GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigAssertionClaimsBehaviorEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Additional scopes to request for in the OIDC authentication request on top of scopes requested by default. By default, the `openid`, `profile` and `email` scopes that are supported by the identity provider are requested. Each additional scope may be at most 256 characters. A maximum of 10 additional scopes may be configured. */
-  additionalScopes?: StringList | undefined;
-  /** Required. The Response Type to request for in the OIDC Authorization Request for web sign-in. The `CODE` Response Type is recommended to avoid the Implicit Flow, for security reasons. */
-  responseType?:
-    | GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfigResponseTypeEnum
-    | (string & {})
-    | undefined;
-}
-/** Represents an OpenID Connect 1.0 identity provider. */
-export interface GoogleIamAdminV1WorkforcePoolProviderOidc {
-  /** Optional. The optional client secret. Required to enable Authorization Code flow for web sign-in. */
-  clientSecret?: GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret | undefined;
-  /** Required. Configuration for web single sign-on for the OIDC provider. Here, web sign-in refers to console sign-in and gcloud sign-in through the browser. */
-  webSsoConfig?: GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig | undefined;
-  /** Required. The client ID. Must match the audience claim of the JWT issued by the identity provider. */
-  clientId?: string | undefined;
-  /** Optional. OIDC JWKs in JSON String format. For details on the definition of a JWK, see https://tools.ietf.org/html/rfc7517. If not set, the `jwks_uri` from the discovery document that is fetched from the well-known path of the `issuer_uri`, will be used. RSA and EC asymmetric keys are supported. The JWK must use the following format and include only the following fields: { "keys": [ { "kty": "RSA/EC", "alg": "", "use": "sig", "kid": "", "n": "", "e": "", "x": "", "y": "", "crv": "" } ] } */
-  jwksJson?: string | undefined;
-  /** Required. The OIDC issuer URI. Must be a valid URI using the `https` scheme. */
-  issuerUri?: string | undefined;
-}
-export type WorkforcePoolProviderScimUsageEnum =
-  | "SCIM_USAGE_UNSPECIFIED"
-  | "ENABLED_FOR_GROUPS"
-  | "ENABLED_FOR_USERS_GROUPS";
 /** Represents a SAML identity provider. */
 export interface GoogleIamAdminV1WorkforcePoolProviderSaml {
   /** Required. SAML Identity provider configuration metadata xml doc. The xml document should comply with [SAML 2.0 specification](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf). The max size of the acceptable xml document will be bounded to 128k characters. The metadata xml document should satisfy the following constraints: 1) Must contain an Identity Provider Entity ID. 2) Must contain at least one non-expired signing key certificate. 3) For each signing key: a) Valid from should be no more than 7 days from now. b) Valid to should be no more than 25 years in the future. 4) Up to 3 IdP signing keys are allowed in the metadata xml. When updating the provider's metadata xml, at least one non-expired signing key must overlap with the existing metadata. This requirement is skipped if there are no non-expired signing keys present in the existing metadata. */
   idpMetadataXml?: string | undefined;
 }
+export type WorkforcePoolProviderStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 export type WorkforcePoolProviderVendorTypeEnum =
   | "VENDOR_TYPE_UNSPECIFIED"
   | "ENTRA_ID"
@@ -322,45 +352,44 @@ export type WorkforcePoolProviderVendorTypeEnum =
   | "ONE_LOGIN"
   | "GENERIC";
 export type StringMap = { [key: string]: string | undefined };
-export type WorkforcePoolProviderStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** A configuration for an external identity provider. */
 export interface WorkforcePoolProvider {
-  /** Optional. A [Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. `google.profile_photo`, `google.display_name` and `google.posix_username` are not supported. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the attribute condition expression is 4096 characters. If unspecified, all valid authentication credentials will be accepted. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ``` */
-  attributeCondition?: string | undefined;
-  /** Optional. The configuration for OAuth 2.0 client used to get the extended group memberships for user identities. Only the `AZURE_AD_GROUPS_ID` attribute type is supported. Extended groups supports a subset of Google Cloud services. When the user accesses these services, extended group memberships override the mapped `google.groups` attribute. Extended group memberships cannot be used in attribute mapping or attribute condition expressions. To keep extended group memberships up to date, extended groups are retrieved when the user signs in and at regular intervals during the user's active session. Each user identity in the workforce identity pool must map to a unique Microsoft Entra ID user. */
-  extendedAttributesOauth2Client?:
-    | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client
-    | undefined;
   /** An OpenID Connect 1.0 identity provider configuration. */
   oidc?: GoogleIamAdminV1WorkforcePoolProviderOidc | undefined;
   /** Optional. Gemini Enterprise and Looker only. Specifies whether the workforce identity pool provider uses SCIM-managed groups, or users and groups. The `scim_usage` and `extended_attributes_oauth2_client` fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error. */
   scimUsage?: WorkforcePoolProviderScimUsageEnum | (string & {}) | undefined;
-  /** Output only. Time after which the workforce identity pool provider will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
-  /** A SAML identity provider configuration. */
-  saml?: GoogleIamAdminV1WorkforcePoolProviderSaml | undefined;
+  /** Optional. A [Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. `google.profile_photo`, `google.display_name` and `google.posix_username` are not supported. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the attribute condition expression is 4096 characters. If unspecified, all valid authentication credentials will be accepted. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ``` */
+  attributeCondition?: string | undefined;
+  /** Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s). */
+  attributeSyncInterval?: string | undefined;
+  /** Optional. If true, populates additional debug information in Cloud Audit Logs for this provider. Logged attribute mappings and values can be found in `sts.googleapis.com` data access logs. Default value is false. */
+  detailedAuditLogging?: boolean | undefined;
+  /** Optional. A description of the provider. Cannot exceed 256 characters. */
+  description?: string | undefined;
   /** Optional. Disables the workforce pool provider. You cannot use a disabled provider to exchange tokens. However, existing tokens still grant access. */
   disabled?: boolean | undefined;
-  /** Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
-  name?: string | undefined;
-  /** Optional. The vendor type of the third-party identity provider. */
-  vendorType?: WorkforcePoolProviderVendorTypeEnum | (string & {}) | undefined;
-  /** Required. Maps attributes from the authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.groups`: Groups the authenticating user belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. * `google.display_name`: The name of the authenticated user. This is an optional field and the mapped display name cannot exceed 100 bytes. If not set, `google.subject` will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.profile_photo`: The URL that specifies the authenticated user's thumbnail photo. This is an optional field. When set, the image will be visible as the user's profile picture. If not set, a generic user icon will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.posix_username`: The Linux username used by OS Login. This is an optional field and the mapped POSIX username cannot exceed 32 characters. The key must match the regex `^a-zA-Z0-9._{0,31}$`. This attribute cannot be referenced in IAM bindings. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where {custom_attribute} is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters `[a-z0-9_]`. You can reference these attributes in IAM policies to define fine-grained access for a workforce pool to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/locations/global/workforcePools/{pool}/subject/{value}` * `google.groups`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/group/{value}` * `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 16 KB. For OIDC providers, you must supply a custom mapping that includes the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` {"google.subject": "assertion.sub"} ``` */
-  attributeMapping?: StringMap | undefined;
+  /** Output only. Time after which the workforce identity pool provider will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
+  /** Optional. A display name for the provider. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
   /** Optional. Defines the configuration for the OAuth 2.0 client that is used to get the additional user attributes in a separate backchannel call to the identity provider. This should be used when users can't get the required claims in authentication credentials. Currently, the OAuth 2.0 protocol is the only supported authorization method for this backchannel call. */
   extraAttributesOauth2Client?:
     | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client
     | undefined;
-  /** Optional. If true, populates additional debug information in Cloud Audit Logs for this provider. Logged attribute mappings and values can be found in `sts.googleapis.com` data access logs. Default value is false. */
-  detailedAuditLogging?: boolean | undefined;
-  /** Optional. A display name for the provider. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
+  /** Optional. The configuration for OAuth 2.0 client used to get the extended group memberships for user identities. Only the `AZURE_AD_GROUPS_ID` attribute type is supported. Extended groups supports a subset of Google Cloud services. When the user accesses these services, extended group memberships override the mapped `google.groups` attribute. Extended group memberships cannot be used in attribute mapping or attribute condition expressions. To keep extended group memberships up to date, extended groups are retrieved when the user signs in and at regular intervals during the user's active session. Each user identity in the workforce identity pool must map to a unique Microsoft Entra ID user. */
+  extendedAttributesOauth2Client?:
+    | GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client
+    | undefined;
+  /** Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
+  name?: string | undefined;
+  /** A SAML identity provider configuration. */
+  saml?: GoogleIamAdminV1WorkforcePoolProviderSaml | undefined;
   /** Output only. The state of the provider. */
   state?: WorkforcePoolProviderStateEnum | (string & {}) | undefined;
-  /** Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and `attribute_sync_interval` is not configured, attributes are synced after a default interval of 30 minutes (1800s). */
-  attributeSyncInterval?: string | undefined;
-  /** Optional. A description of the provider. Cannot exceed 256 characters. */
-  description?: string | undefined;
+  /** Optional. The vendor type of the third-party identity provider. */
+  vendorType?: WorkforcePoolProviderVendorTypeEnum | (string & {}) | undefined;
+  /** Required. Maps attributes from the authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.groups`: Groups the authenticating user belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. * `google.display_name`: The name of the authenticated user. This is an optional field and the mapped display name cannot exceed 100 bytes. If not set, `google.subject` will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.profile_photo`: The URL that specifies the authenticated user's thumbnail photo. This is an optional field. When set, the image will be visible as the user's profile picture. If not set, a generic user icon will be displayed instead. This attribute cannot be referenced in IAM bindings. * `google.posix_username`: The Linux username used by OS Login. This is an optional field and the mapped POSIX username cannot exceed 32 characters. The key must match the regex `^a-zA-Z0-9._{0,31}$`. This attribute cannot be referenced in IAM bindings. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where {custom_attribute} is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters `[a-z0-9_]`. You can reference these attributes in IAM policies to define fine-grained access for a workforce pool to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/locations/global/workforcePools/{pool}/subject/{value}` * `google.groups`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/group/{value}` * `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 16 KB. For OIDC providers, you must supply a custom mapping that includes the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` {"google.subject": "assertion.sub"} ``` */
+  attributeMapping?: StringMap | undefined;
 }
 export interface CreateLocationsWorkforcePoolsProvidersRequest extends WorkforcePoolProvider {
   /** Required. The pool to create this provider in. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
@@ -368,15 +397,14 @@ export interface CreateLocationsWorkforcePoolsProvidersRequest extends Workforce
   /** Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
   workforcePoolProviderId?: string | undefined;
 }
-export type WorkforcePoolProviderKeyUseEnum = "KEY_USE_UNSPECIFIED" | "ENCRYPTION";
 export type KeyDataFormatEnum = "KEY_FORMAT_UNSPECIFIED" | "RSA_X509_PEM";
 export type KeyDataKeySpecEnum = "KEY_SPEC_UNSPECIFIED" | "RSA_2048" | "RSA_3072" | "RSA_4096";
 /** Represents a public key data along with its format. */
 export interface KeyData {
-  /** Output only. Earliest timestamp when this key is valid. Attempts to use this key before this time will fail. Only present if the key data represents a X.509 certificate. */
-  notBeforeTime?: string | undefined;
   /** Output only. The key data. The format of the key is represented by the format field. */
   key?: string | undefined;
+  /** Output only. Earliest timestamp when this key is valid. Attempts to use this key before this time will fail. Only present if the key data represents a X.509 certificate. */
+  notBeforeTime?: string | undefined;
   /** Output only. The format of the key. */
   format?: KeyDataFormatEnum | (string & {}) | undefined;
   /** Output only. Latest timestamp when this key is valid. Attempts to use this key after this time will fail. Only present if the key data represents a X.509 certificate. */
@@ -385,16 +413,17 @@ export interface KeyData {
   keySpec?: KeyDataKeySpecEnum | (string & {}) | undefined;
 }
 export type WorkforcePoolProviderKeyStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
+export type WorkforcePoolProviderKeyUseEnum = "KEY_USE_UNSPECIFIED" | "ENCRYPTION";
 /** Represents a public key configuration for a Workforce Pool Provider. The key can be configured in your identity provider to encrypt SAML assertions. Google holds the corresponding private key, which it uses to decrypt encrypted tokens. */
 export interface WorkforcePoolProviderKey {
-  /** Required. The purpose of the key. */
-  use?: WorkforcePoolProviderKeyUseEnum | (string & {}) | undefined;
+  /** Output only. The time after which the key will be permanently deleted and cannot be recovered. Note that the key may get purged before this time if the total limit of keys per provider is exceeded. */
+  expireTime?: string | undefined;
   /** Immutable. Public half of the asymmetric key. */
   keyData?: KeyData | undefined;
   /** Output only. The state of the key. */
   state?: WorkforcePoolProviderKeyStateEnum | (string & {}) | undefined;
-  /** Output only. The time after which the key will be permanently deleted and cannot be recovered. Note that the key may get purged before this time if the total limit of keys per provider is exceeded. */
-  expireTime?: string | undefined;
+  /** Required. The purpose of the key. */
+  use?: WorkforcePoolProviderKeyUseEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the key. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}/keys/{key_id}` */
   name?: string | undefined;
 }
@@ -407,40 +436,40 @@ export interface CreateLocationsWorkforcePoolsProvidersKeysRequest extends Workf
 export type WorkforcePoolProviderScimTenantStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Gemini Enterprise and Looker only. Represents a SCIM tenant. Used for provisioning and managing identity data (such as Users and Groups) in cross-domain environments. */
 export interface WorkforcePoolProviderScimTenant {
-  /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` */
-  name?: string | undefined;
-  /** Optional. Gemini Enterprise and Looker only. The display name of the SCIM tenant. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
   /** Output only. Service Agent created by SCIM Tenant API. SCIM tokens created under this tenant will be attached to this service agent. */
   serviceAgent?: string | undefined;
-  /** Output only. Gemini Enterprise and Looker only. The state of the tenant. */
-  state?: WorkforcePoolProviderScimTenantStateEnum | (string & {}) | undefined;
-  /** Output only. Gemini Enterprise and Looker only. Represents the base URI as defined in [RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/{version}/{tenant_id}/ */
-  baseUri?: string | undefined;
-  /** Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: ``` { "google.subject": "user.externalId", "google.group": "group.externalId" } ``` */
-  claimMapping?: StringMap | undefined;
-  /** Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters. */
-  description?: string | undefined;
+  /** Optional. Gemini Enterprise and Looker only. The display name of the SCIM tenant. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
   /** Output only. Gemini Enterprise and Looker only. The timestamp that represents the time when the SCIM tenant is purged. */
   purgeTime?: string | undefined;
+  /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` */
+  name?: string | undefined;
+  /** Optional. Gemini Enterprise and Looker only. The description of the SCIM tenant. Cannot exceed 256 characters. */
+  description?: string | undefined;
+  /** Output only. Gemini Enterprise and Looker only. Represents the base URI as defined in [RFC 7644, Section 1.3](https://datatracker.ietf.org/doc/html/rfc7644#section-1.3). Clients must use this as the root address for managing resources under the tenant. Format: https://iamscim.googleapis.com/{version}/{tenant_id}/ */
+  baseUri?: string | undefined;
+  /** Output only. Gemini Enterprise and Looker only. The state of the tenant. */
+  state?: WorkforcePoolProviderScimTenantStateEnum | (string & {}) | undefined;
+  /** Required. Immutable. Gemini Enterprise and Looker only. Maps SCIM attributes to Google attributes. This mapping is used to associate the attributes synced via SCIM with the Google Cloud attributes used in IAM policies for Workforce Identity Federation. SCIM-managed user and group attributes are mapped to `google.subject` and `google.group` respectively. Each key must be a string specifying the Google Cloud IAM attribute to map to. The supported keys are as follows: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. This is a required field and the mapped subject cannot exceed 127 bytes. * `google.group`: Group the authenticating user belongs to. You can grant group access to resources using an IAM `principalSet` binding; access applies to all members of the group. Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) expression that maps SCIM user or group attribute to the normalized attribute specified by the corresponding map key. Example: To map the SCIM user's `externalId` to `google.subject` and the SCIM group's `externalId` to `google.group`: ``` { "google.subject": "user.externalId", "google.group": "group.externalId" } ``` */
+  claimMapping?: StringMap | undefined;
 }
 export interface CreateLocationsWorkforcePoolsProvidersScimTenantsRequest extends WorkforcePoolProviderScimTenant {
-  /** Required. Gemini Enterprise and Looker only. The parent to create SCIM tenant. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' */
-  parent: string;
   /** Required. Gemini Enterprise and Looker only. The ID to use for the SCIM tenant, which becomes the final component of the resource name. This value should be 4-32 characters, containing the characters `[a-z0-9-]`. */
   workforcePoolProviderScimTenantId?: string | undefined;
+  /** Required. Gemini Enterprise and Looker only. The parent to create SCIM tenant. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' */
+  parent: string;
 }
 export type WorkforcePoolProviderScimTokenStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Gemini Enterprise and Looker only. Represents a token for the WorkforcePoolProviderScimTenant. Used for authenticating SCIM provisioning requests. */
 export interface WorkforcePoolProviderScimToken {
+  /** Optional. Gemini Enterprise and Looker only. The display name of the SCIM token. Cannot exceed 32 characters. */
+  displayName?: string | undefined;
   /** Output only. Gemini Enterprise and Looker only. The state of the token. */
   state?: WorkforcePoolProviderScimTokenStateEnum | (string & {}) | undefined;
   /** Output only. Gemini Enterprise and Looker only. The token string. Provide this to the IdP for authentication. Will be set only during creation. */
   securityToken?: string | Redacted.Redacted<string> | undefined;
   /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` */
   name?: string | undefined;
-  /** Optional. Gemini Enterprise and Looker only. The display name of the SCIM token. Cannot exceed 32 characters. */
-  displayName?: string | undefined;
 }
 export interface CreateLocationsWorkforcePoolsProvidersScimTenantsTokensRequest extends WorkforcePoolProviderScimToken {
   /** Required. Gemini Enterprise and Looker only. The ID to use for the SCIM token, which becomes the final component of the resource name. This value should be 4-32 characters and follow the pattern: `([a-z]([a-z0-9\\-]{2,30}[a-z0-9]))` */
@@ -453,25 +482,25 @@ export type RoleStageEnum = "ALPHA" | "BETA" | "GA" | "DEPRECATED" | "DISABLED" 
 export interface Role {
   /** The current deleted state of the role. This field is read only. It will be ignored in calls to CreateRole and UpdateRole. */
   deleted?: boolean | undefined;
-  /** Optional. A human-readable title for the role. Typically this is limited to 100 UTF-8 bytes. */
-  title?: string | undefined;
-  /** The name of the role. When `Role` is used in `CreateRole`, the role name must not be set. When `Role` is used in output and other input such as `UpdateRole`, the role name is the complete path. For example, `roles/logging.viewer` for predefined roles, `organizations/{ORGANIZATION_ID}/roles/myRole` for organization-level custom roles, and `projects/{PROJECT_ID}/roles/myRole` for project-level custom roles. */
-  name?: string | undefined;
   /** Used to perform a consistent read-modify-write. */
   etag?: string | undefined;
-  /** The names of the permissions this role grants when bound in an IAM policy. */
-  includedPermissions?: StringList | undefined;
-  /** The current launch stage of the role. If the `ALPHA` launch stage has been selected for a role, the `stage` field will not be included in the returned definition for the role. */
-  stage?: RoleStageEnum | (string & {}) | undefined;
   /** Optional. A human-readable description for the role. */
   description?: string | undefined;
+  /** The names of the permissions this role grants when bound in an IAM policy. */
+  includedPermissions?: StringList | undefined;
+  /** The name of the role. When `Role` is used in `CreateRole`, the role name must not be set. When `Role` is used in output and other input such as `UpdateRole`, the role name is the complete path. For example, `roles/logging.viewer` for predefined roles, `organizations/{ORGANIZATION_ID}/roles/myRole` for organization-level custom roles, and `projects/{PROJECT_ID}/roles/myRole` for project-level custom roles. */
+  name?: string | undefined;
+  /** Optional. A human-readable title for the role. Typically this is limited to 100 UTF-8 bytes. */
+  title?: string | undefined;
+  /** The current launch stage of the role. If the `ALPHA` launch stage has been selected for a role, the `stage` field will not be included in the returned definition for the role. */
+  stage?: RoleStageEnum | (string & {}) | undefined;
 }
 /** The request to create a new role. */
 export interface CreateRoleRequest {
-  /** The Role resource to create. */
-  role?: Role | undefined;
   /** The role ID to use for this role. A role ID may contain alphanumeric characters, underscores (`_`), and periods (`.`). It must contain a minimum of 3 characters and a maximum of 64 characters. */
   roleId?: string | undefined;
+  /** The Role resource to create. */
+  role?: Role | undefined;
 }
 export interface CreateOrganizationsRolesRequest extends CreateRoleRequest {
   /** The `parent` parameter's value depends on the target resource for the request, namely [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [projects.roles.create](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/create): `projects/{PROJECT_ID}`. This method creates project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.create](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/create): `organizations/{ORGANIZATION_ID}`. This method creates organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
@@ -481,6 +510,7 @@ export type OauthClientClientTypeEnum =
   | "CLIENT_TYPE_UNSPECIFIED"
   | "PUBLIC_CLIENT"
   | "CONFIDENTIAL_CLIENT";
+export type OauthClientStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 export type OauthClientAllowedGrantTypesItemEnum =
   | "GRANT_TYPE_UNSPECIFIED"
   | "AUTHORIZATION_CODE_GRANT"
@@ -488,86 +518,53 @@ export type OauthClientAllowedGrantTypesItemEnum =
 export type OauthClientAllowedGrantTypesItemEnumList = Array<
   OauthClientAllowedGrantTypesItemEnum | (string & {})
 >;
-export type OauthClientStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** Represents an OauthClient. Used to access Google Cloud resources on behalf of a Workforce Identity Federation user by using OAuth 2.0 Protocol to obtain an access token from Google Cloud. */
 export interface OauthClient {
-  /** Required. The list of redirect uris that is allowed to redirect back when authorization process is completed. */
-  allowedRedirectUris?: StringList | undefined;
-  /** Optional. Whether the OauthClient is disabled. You cannot use a disabled OAuth client. */
-  disabled?: boolean | undefined;
-  /** Immutable. Identifier. The resource name of the OauthClient. Format:`projects/{project}/locations/{location}/oauthClients/{oauth_client}`. */
-  name?: string | undefined;
-  /** Optional. A user-specified description of the OauthClient. Cannot exceed 256 characters. */
-  description?: string | undefined;
-  /** Output only. The system-generated OauthClient id. */
-  clientId?: string | undefined;
-  /** Required. The list of scopes that the OauthClient is allowed to request during OAuth flows. The following scopes are supported: * `https://www.googleapis.com/auth/cloud-platform`: See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account. */
-  allowedScopes?: StringList | undefined;
   /** Optional. A user-specified display name of the OauthClient. Cannot exceed 32 characters. */
   displayName?: string | undefined;
-  /** Output only. Time after which the OauthClient will be permanently purged and cannot be recovered. */
-  expireTime?: string | undefined;
+  /** Required. The list of scopes that the OauthClient is allowed to request during OAuth flows. The following scopes are supported: * `https://www.googleapis.com/auth/cloud-platform`: See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account. */
+  allowedScopes?: StringList | undefined;
+  /** Optional. A user-specified description of the OauthClient. Cannot exceed 256 characters. */
+  description?: string | undefined;
+  /** Required. The list of redirect uris that is allowed to redirect back when authorization process is completed. */
+  allowedRedirectUris?: StringList | undefined;
   /** Immutable. The type of OauthClient. Either public or private. For private clients, the client secret can be managed using the dedicated OauthClientCredential resource. */
   clientType?: OauthClientClientTypeEnum | (string & {}) | undefined;
-  /** Optional. The list of OAuth grant types is allowed for the OauthClient. */
-  allowedGrantTypes?: OauthClientAllowedGrantTypesItemEnumList | undefined;
   /** Output only. The state of the OauthClient. */
   state?: OauthClientStateEnum | (string & {}) | undefined;
+  /** Optional. The list of OAuth grant types is allowed for the OauthClient. */
+  allowedGrantTypes?: OauthClientAllowedGrantTypesItemEnumList | undefined;
+  /** Optional. Whether the OauthClient is disabled. You cannot use a disabled OAuth client. */
+  disabled?: boolean | undefined;
+  /** Output only. The system-generated OauthClient id. */
+  clientId?: string | undefined;
+  /** Output only. Time after which the OauthClient will be permanently purged and cannot be recovered. */
+  expireTime?: string | undefined;
+  /** Immutable. Identifier. The resource name of the OauthClient. Format:`projects/{project}/locations/{location}/oauthClients/{oauth_client}`. */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsOauthClientsRequest extends OauthClient {
-  /** Required. The parent resource to create the OauthClient in. The only supported location is `global`. */
-  parent: string;
   /** Required. The ID to use for the OauthClient, which becomes the final component of the resource name. This value should be a string of 6 to 63 lowercase letters, digits, or hyphens. It must start with a letter, and cannot have a trailing hyphen. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
   oauthClientId?: string | undefined;
+  /** Required. The parent resource to create the OauthClient in. The only supported location is `global`. */
+  parent: string;
 }
 /** Represents an OauthClientCredential. Used to authenticate an OauthClient while accessing Google Cloud resources on behalf of a user by using OAuth 2.0 Protocol. */
 export interface OauthClientCredential {
+  /** Output only. The system-generated OAuth client secret. The client secret must be stored securely. If the client secret is leaked, you must delete and re-create the client credential. To learn more, see [OAuth client and credential security risks and mitigations](https://cloud.google.com/iam/docs/workforce-oauth-app#security) */
+  clientSecret?: string | Redacted.Redacted<string> | undefined;
   /** Optional. Whether the OauthClientCredential is disabled. You cannot use a disabled OauthClientCredential. */
   disabled?: boolean | undefined;
   /** Optional. A user-specified display name of the OauthClientCredential. Cannot exceed 32 characters. */
   displayName?: string | undefined;
   /** Immutable. Identifier. The resource name of the OauthClientCredential. Format: `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}` */
   name?: string | undefined;
-  /** Output only. The system-generated OAuth client secret. The client secret must be stored securely. If the client secret is leaked, you must delete and re-create the client credential. To learn more, see [OAuth client and credential security risks and mitigations](https://cloud.google.com/iam/docs/workforce-oauth-app#security) */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
 }
 export interface CreateProjectsLocationsOauthClientsCredentialsRequest extends OauthClientCredential {
   /** Required. The parent resource to create the OauthClientCredential in. */
   parent: string;
   /** Required. The ID to use for the OauthClientCredential, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
   oauthClientCredentialId?: string | undefined;
-}
-export type WorkloadIdentityPoolModeEnum =
-  | "MODE_UNSPECIFIED"
-  | "FEDERATION_ONLY"
-  | "TRUST_DOMAIN"
-  | "SYSTEM_TRUST_DOMAIN";
-/** Represents a root of trust. */
-export interface TrustAnchor {
-  /** PEM certificate of the PKI used for validation. Must only contain one ca certificate (either root or intermediate cert). */
-  pemCertificate?: string | undefined;
-}
-export type TrustAnchorList = Array<TrustAnchor>;
-/** Intermediate CA certificates used for building the trust chain to trust anchor */
-export interface IntermediateCA {
-  /** PEM certificate of the PKI used for validation. Must only contain one ca certificate. */
-  pemCertificate?: string | undefined;
-}
-export type IntermediateCAList = Array<IntermediateCA>;
-/** Trust store that contains trust anchors and optional intermediate CAs used in PKI to build a trust chain(trust hierarchy) and verify a client's identity. */
-export interface TrustStore {
-  /** Required. List of trust anchors to be used while performing validation against a given TrustStore. The incoming end entity's certificate must be in the trust chain of one of the trust anchors here. */
-  trustAnchors?: TrustAnchorList | undefined;
-  /** Optional. Set of intermediate CA certificates used for building the trust chain to the trust anchor. Important: Intermediate CAs are only supported for X.509 federation. */
-  intermediateCas?: IntermediateCAList | undefined;
-  /** Optional. Determines whether the trust bundle includes the private CA managed identity regional root public certificates. Important: `trust_default_shared_ca` is only supported for managed identity trust domain resource. */
-  trustDefaultSharedCa?: boolean | undefined;
-}
-export type TrustStoreMap = { [key: string]: TrustStore | undefined };
-/** Defines configuration for extending trust to additional trust domains. By establishing trust with another domain, the current domain will recognize and accept certificates issued by entities within the trusted domains. Note that a trust domain automatically trusts itself, eliminating the need for explicit configuration. */
-export interface InlineTrustConfig {
-  /** Optional. Maps specific trust domains (e.g., "example.com") to their corresponding TrustStore, which contain the trusted root certificates for that domain. There can be a maximum of 10 trust domain entries in this map. Note that a trust domain automatically trusts itself and don't need to be specified here. If however, this WorkloadIdentityPool's trust domain contains any trust anchors in the additional_trust_bundles map, those trust anchors will be *appended to* the trust bundle automatically derived from your InlineCertificateIssuanceConfig's ca_pools. */
-  additionalTrustBundles?: TrustStoreMap | undefined;
 }
 export type WorkloadIdentityPoolStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 export type InlineCertificateIssuanceConfigKeyAlgorithmEnum =
@@ -581,41 +578,73 @@ export type InlineCertificateIssuanceConfigKeyAlgorithmEnum =
 export interface InlineCertificateIssuanceConfig {
   /** Optional. Lifetime of the workload certificates issued by the CA pool. Must be between 24 hours and 30 days. If not specified, this will be defaulted to 24 hours. */
   lifetime?: string | undefined;
-  /** Optional. Determines whether the trust domain utilizes the Google Cloud-provisioned default CA. A default CA in the same region as the workload will be selected to issue the certificate. Enabling this will clear any existing `ca_pools` configuration to provision the certificates. NOTE: This field is mutually exclusive with `ca_pools`. If this flag is enabled, certificates will be automatically provisioned from the default shared CAs. This flag should not be set if you want to use your own CA pools to provision the certificates. */
-  useDefaultSharedCa?: boolean | undefined;
-  /** Optional. Rotation window percentage, the percentage of remaining lifetime after which certificate rotation is initiated. Must be between 50 and 80. If no value is specified, rotation window percentage is defaulted to 50. */
-  rotationWindowPercentage?: number | undefined;
-  /** Optional. Key algorithm to use when generating the key pair. This key pair will be used to create the certificate. If not specified, this will default to ECDSA_P256. */
-  keyAlgorithm?: InlineCertificateIssuanceConfigKeyAlgorithmEnum | (string & {}) | undefined;
   /** Optional. A required mapping of a Google Cloud region to the CA pool resource located in that region. The CA pool is used for certificate issuance, adhering to the following constraints: * Key format: A supported cloud region name equivalent to the location identifier in the corresponding map entry's value. * Value format: A valid CA pool resource path format like: "projects/{project}/locations/{location}/caPools/{ca_pool}" * Region Matching: Workloads are ONLY issued certificates from CA pools within the same region. Also the CA pool region (in value) must match the workload's region (key). */
   caPools?: StringMap | undefined;
+  /** Optional. Key algorithm to use when generating the key pair. This key pair will be used to create the certificate. If not specified, this will default to ECDSA_P256. */
+  keyAlgorithm?: InlineCertificateIssuanceConfigKeyAlgorithmEnum | (string & {}) | undefined;
+  /** Optional. Rotation window percentage, the percentage of remaining lifetime after which certificate rotation is initiated. Must be between 50 and 80. If no value is specified, rotation window percentage is defaulted to 50. */
+  rotationWindowPercentage?: number | undefined;
+  /** Optional. Determines whether the trust domain utilizes the Google Cloud-provisioned default CA. A default CA in the same region as the workload will be selected to issue the certificate. Enabling this will clear any existing `ca_pools` configuration to provision the certificates. NOTE: This field is mutually exclusive with `ca_pools`. If this flag is enabled, certificates will be automatically provisioned from the default shared CAs. This flag should not be set if you want to use your own CA pools to provision the certificates. */
+  useDefaultSharedCa?: boolean | undefined;
 }
+/** Intermediate CA certificates used for building the trust chain to trust anchor */
+export interface IntermediateCA {
+  /** PEM certificate of the PKI used for validation. Must only contain one ca certificate. */
+  pemCertificate?: string | undefined;
+}
+export type IntermediateCAList = Array<IntermediateCA>;
+/** Represents a root of trust. */
+export interface TrustAnchor {
+  /** PEM certificate of the PKI used for validation. Must only contain one ca certificate (either root or intermediate cert). */
+  pemCertificate?: string | undefined;
+}
+export type TrustAnchorList = Array<TrustAnchor>;
+/** Trust store that contains trust anchors and optional intermediate CAs used in PKI to build a trust chain(trust hierarchy) and verify a client's identity. */
+export interface TrustStore {
+  /** Optional. Determines whether the trust bundle includes the private CA managed identity regional root public certificates. Important: `trust_default_shared_ca` is only supported for managed identity trust domain resource. */
+  trustDefaultSharedCa?: boolean | undefined;
+  /** Optional. Set of intermediate CA certificates used for building the trust chain to the trust anchor. Important: Intermediate CAs are only supported for X.509 federation. */
+  intermediateCas?: IntermediateCAList | undefined;
+  /** Required. List of trust anchors to be used while performing validation against a given TrustStore. The incoming end entity's certificate must be in the trust chain of one of the trust anchors here. */
+  trustAnchors?: TrustAnchorList | undefined;
+}
+export type TrustStoreMap = { [key: string]: TrustStore | undefined };
+/** Defines configuration for extending trust to additional trust domains. By establishing trust with another domain, the current domain will recognize and accept certificates issued by entities within the trusted domains. Note that a trust domain automatically trusts itself, eliminating the need for explicit configuration. */
+export interface InlineTrustConfig {
+  /** Optional. Maps specific trust domains (e.g., "example.com") to their corresponding TrustStore, which contain the trusted root certificates for that domain. There can be a maximum of 10 trust domain entries in this map. Note that a trust domain automatically trusts itself and don't need to be specified here. If however, this WorkloadIdentityPool's trust domain contains any trust anchors in the additional_trust_bundles map, those trust anchors will be *appended to* the trust bundle automatically derived from your InlineCertificateIssuanceConfig's ca_pools. */
+  additionalTrustBundles?: TrustStoreMap | undefined;
+}
+export type WorkloadIdentityPoolModeEnum =
+  | "MODE_UNSPECIFIED"
+  | "FEDERATION_ONLY"
+  | "TRUST_DOMAIN"
+  | "SYSTEM_TRUST_DOMAIN";
 /** Represents a collection of workload identities. You can define IAM policies to grant these identities access to Google Cloud resources. */
 export interface WorkloadIdentityPool {
-  /** Optional. A description of the pool. Cannot exceed 256 characters. */
-  description?: string | undefined;
-  /** Immutable. The mode the pool is operating in. */
-  mode?: WorkloadIdentityPoolModeEnum | (string & {}) | undefined;
-  /** Optional. Represents config to add additional trusted trust domains. */
-  inlineTrustConfig?: InlineTrustConfig | undefined;
-  /** Output only. The state of the pool. */
-  state?: WorkloadIdentityPoolStateEnum | (string & {}) | undefined;
   /** Optional. A display name for the pool. Cannot exceed 32 characters. */
   displayName?: string | undefined;
   /** Identifier. The resource name of the pool. */
   name?: string | undefined;
-  /** Optional. Defines the Certificate Authority (CA) pool resources and configurations required for issuance and rotation of mTLS workload certificates. */
-  inlineCertificateIssuanceConfig?: InlineCertificateIssuanceConfig | undefined;
-  /** Optional. Whether the pool is disabled. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. */
-  disabled?: boolean | undefined;
+  /** Output only. The state of the pool. */
+  state?: WorkloadIdentityPoolStateEnum | (string & {}) | undefined;
+  /** Optional. A description of the pool. Cannot exceed 256 characters. */
+  description?: string | undefined;
   /** Output only. Time after which the workload identity pool will be permanently purged and cannot be recovered. */
   expireTime?: string | undefined;
+  /** Optional. Whether the pool is disabled. You cannot use a disabled pool to exchange tokens, or use existing tokens to access resources. If the pool is re-enabled, existing tokens grant access again. */
+  disabled?: boolean | undefined;
+  /** Optional. Defines the Certificate Authority (CA) pool resources and configurations required for issuance and rotation of mTLS workload certificates. */
+  inlineCertificateIssuanceConfig?: InlineCertificateIssuanceConfig | undefined;
+  /** Optional. Represents config to add additional trusted trust domains. */
+  inlineTrustConfig?: InlineTrustConfig | undefined;
+  /** Immutable. The mode the pool is operating in. */
+  mode?: WorkloadIdentityPoolModeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsRequest extends WorkloadIdentityPool {
-  /** Required. The parent resource to create the pool in. The only supported location is `global`. */
-  parent: string;
   /** Required. The ID to use for the pool, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
   workloadIdentityPoolId?: string | undefined;
+  /** Required. The parent resource to create the pool in. The only supported location is `global`. */
+  parent: string;
 }
 export type WorkloadIdentityPoolNamespaceStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 /** The Google Cloud service that owns this namespace. */
@@ -629,20 +658,20 @@ export interface WorkloadIdentityPoolNamespace {
   state?: WorkloadIdentityPoolNamespaceStateEnum | (string & {}) | undefined;
   /** Optional. Whether the namespace is disabled. If disabled, credentials may no longer be issued for identities within this namespace, however existing credentials will still be accepted until they expire. */
   disabled?: boolean | undefined;
-  /** Output only. The Google Cloud service that owns this namespace. */
-  ownerService?: OwnerService | undefined;
-  /** Optional. A description of the namespace. Cannot exceed 256 characters. */
-  description?: string | undefined;
   /** Identifier. The resource name of the namespace. */
   name?: string | undefined;
   /** Output only. Time after which the namespace will be permanently purged and cannot be recovered. */
   expireTime?: string | undefined;
+  /** Output only. The Google Cloud service that owns this namespace. */
+  ownerService?: OwnerService | undefined;
+  /** Optional. A description of the namespace. Cannot exceed 256 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsNamespacesRequest extends WorkloadIdentityPoolNamespace {
-  /** Required. The ID to use for the namespace. This value must: * contain at most 63 characters * contain only lowercase alphanumeric characters or `-` * start with an alphanumeric character * end with an alphanumeric character The prefix "gcp-" will be reserved for future uses. */
-  workloadIdentityPoolNamespaceId?: string | undefined;
   /** Required. The parent resource to create the namespace in. The only supported location is `global`. */
   parent: string;
+  /** Required. The ID to use for the namespace. This value must: * contain at most 63 characters * contain only lowercase alphanumeric characters or `-` * start with an alphanumeric character * end with an alphanumeric character The prefix "gcp-" will be reserved for future uses. */
+  workloadIdentityPoolNamespaceId?: string | undefined;
 }
 export type WorkloadIdentityPoolManagedIdentityStateEnum =
   | "STATE_UNSPECIFIED"
@@ -652,14 +681,14 @@ export type WorkloadIdentityPoolManagedIdentityStateEnum =
 export interface WorkloadIdentityPoolManagedIdentity {
   /** Optional. A description of the managed identity. Cannot exceed 256 characters. */
   description?: string | undefined;
+  /** Optional. Whether the managed identity is disabled. If disabled, credentials may no longer be issued for the identity, however existing credentials will still be accepted until they expire. */
+  disabled?: boolean | undefined;
+  /** Identifier. The resource name of the managed identity. */
+  name?: string | undefined;
   /** Output only. Time after which the managed identity will be permanently purged and cannot be recovered. */
   expireTime?: string | undefined;
   /** Output only. The state of the managed identity. */
   state?: WorkloadIdentityPoolManagedIdentityStateEnum | (string & {}) | undefined;
-  /** Identifier. The resource name of the managed identity. */
-  name?: string | undefined;
-  /** Optional. Whether the managed identity is disabled. If disabled, credentials may no longer be issued for the identity, however existing credentials will still be accepted until they expire. */
-  disabled?: boolean | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest extends WorkloadIdentityPoolManagedIdentity {
   /** Required. The parent resource to create the manage identity in. The only supported location is `global`. */
@@ -667,82 +696,82 @@ export interface CreateProjectsLocationsWorkloadIdentityPoolsNamespacesManagedId
   /** Required. The ID to use for the managed identity. This value must: * contain at most 63 characters * contain only lowercase alphanumeric characters or `-` * start with an alphanumeric character * end with an alphanumeric character The prefix "gcp-" will be reserved for future uses. */
   workloadIdentityPoolManagedIdentityId?: string | undefined;
 }
-export type WorkloadIdentityPoolProviderStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
-/** Represents an Amazon Web Services identity provider. */
-export interface Aws {
-  /** Required. The AWS account ID. */
-  accountId?: string | undefined;
-}
-/** Represents an SAML 2.0 identity provider. */
-export interface Saml {
-  /** Required. SAML identity provider (IdP) configuration metadata XML doc. The XML document must comply with the [SAML 2.0 specification](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf). The maximum size of an acceptable XML document is 128K characters. The SAML metadata XML document must satisfy the following constraints: * Must contain an IdP Entity ID. * Must contain at least one non-expired signing certificate. * For each signing certificate, the expiration must be: * From no more than 7 days in the future. * To no more than 25 years in the future. * Up to three IdP signing keys are allowed. When updating the provider's metadata XML, at least one non-expired signing key must overlap with the existing metadata. This requirement is skipped if there are no non-expired signing keys present in the existing metadata. */
-  idpMetadataXml?: string | undefined;
-}
 /** Represents an OpenId Connect 1.0 identity provider. */
 export interface Oidc {
-  /** Optional. OIDC JWKs in JSON String format. For details on the definition of a JWK, see https://tools.ietf.org/html/rfc7517. If not set, the `jwks_uri` from the discovery document(fetched from the .well-known path of the `issuer_uri`) will be used. Currently, RSA and EC asymmetric keys are supported. The JWK must use following format and include only the following fields: { "keys": [ { "kty": "RSA/EC", "alg": "", "use": "sig", "kid": "", "n": "", "e": "", "x": "", "y": "", "crv": "" } ] } */
-  jwksJson?: string | undefined;
   /** Optional. Acceptable values for the `aud` field (audience) in the OIDC token. Token exchange requests are rejected if the token audience does not match one of the configured values. Each audience may be at most 256 characters. A maximum of 10 audiences may be configured. If this list is empty, the OIDC token audience must be equal to the full canonical resource name of the WorkloadIdentityPoolProvider, with or without the HTTPS prefix. For example: ``` //iam.googleapis.com/projects//locations//workloadIdentityPools//providers/ https://iam.googleapis.com/projects//locations//workloadIdentityPools//providers/ ``` */
   allowedAudiences?: StringList | undefined;
+  /** Optional. OIDC JWKs in JSON String format. For details on the definition of a JWK, see https://tools.ietf.org/html/rfc7517. If not set, the `jwks_uri` from the discovery document(fetched from the .well-known path of the `issuer_uri`) will be used. Currently, RSA and EC asymmetric keys are supported. The JWK must use following format and include only the following fields: { "keys": [ { "kty": "RSA/EC", "alg": "", "use": "sig", "kid": "", "n": "", "e": "", "x": "", "y": "", "crv": "" } ] } */
+  jwksJson?: string | undefined;
   /** Optional. The URL to fetch the OIDC discovery document from, overriding the default URL derived from `issuer_uri`. If not set, `discovery_uri` defaults to `issuer_uri` with `/.well-known/openid-configuration` appended, as per the OpenID Connect Discovery 1.0 specification. If set, `discovery_uri` must meet the following requirements: - Must start with `https://`. - Must not exceed 2000 characters. - The scheme, host, and port must match `issuer_uri`. - The path must contain `/.well-known/` (where `` is not empty, such as `openid-configuration`) and conform to the `issuer_uri` topology: - The well-known path segment is inserted before the issuer path (for example, `https://example.com/.well-known/openid-configuration/tenant1` for issuer `https://example.com/tenant1`), or - The well-known path segment is appended under the issuer path (for example, `https://example.com/tenant1/.well-known/openid-configuration` for issuer `https://example.com/tenant1`). */
   discoveryUri?: string | undefined;
   /** Required. The OIDC `issuer_uri`. Must be an HTTPS endpoint. Per OpenID Connect Discovery 1.0 spec, the OIDC issuer URL is used to locate the provider's public keys (via `jwks_uri`) for verifying tokens like the OIDC ID token. These public key types must be 'EC' or 'RSA'. */
   issuerUri?: string | undefined;
+}
+export type WorkloadIdentityPoolProviderStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
+/** Represents an SAML 2.0 identity provider. */
+export interface Saml {
+  /** Required. SAML identity provider (IdP) configuration metadata XML doc. The XML document must comply with the [SAML 2.0 specification](https://docs.oasis-open.org/security/saml/v2.0/saml-metadata-2.0-os.pdf). The maximum size of an acceptable XML document is 128K characters. The SAML metadata XML document must satisfy the following constraints: * Must contain an IdP Entity ID. * Must contain at least one non-expired signing certificate. * For each signing certificate, the expiration must be: * From no more than 7 days in the future. * To no more than 25 years in the future. * Up to three IdP signing keys are allowed. When updating the provider's metadata XML, at least one non-expired signing key must overlap with the existing metadata. This requirement is skipped if there are no non-expired signing keys present in the existing metadata. */
+  idpMetadataXml?: string | undefined;
 }
 /** An X.509-type identity provider represents a CA. It is trusted to assert a client identity if the client has a certificate that chains up to this CA. */
 export interface X509 {
   /** Required. A TrustStore. Use this trust store as a wrapper to config the trust anchor and optional intermediate cas to help build the trust chain for the incoming end entity certificate. Follow the X.509 guidelines to define those PEM encoded certs. Only one trust store is currently supported. */
   trustStore?: TrustStore | undefined;
 }
+/** Represents an Amazon Web Services identity provider. */
+export interface Aws {
+  /** Required. The AWS account ID. */
+  accountId?: string | undefined;
+}
 /** A configuration for an external identity provider. */
 export interface WorkloadIdentityPoolProvider {
   /** Output only. Time after which the workload identity pool provider will be permanently purged and cannot be recovered. */
   expireTime?: string | undefined;
-  /** Optional. A list of the resource names of WorkloadIdentityPoolProviders in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most 3 actor providers can be specified. */
-  actorProviders?: StringList | undefined;
   /** Optional. A display name for the provider. Cannot exceed 32 characters. */
   displayName?: string | undefined;
-  /** Optional. Maps attributes from authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. Cannot exceed 127 bytes. * `google.groups`: Groups the external identity belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where `{custom_attribute}` is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters [a-z0-9_]. You can reference these attributes in IAM policies to define fine-grained access for a workload to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/subject/{value}` * `google.groups`: `principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/group/{value}` * `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 8KB. For AWS providers, if no attribute mapping is defined, the following default mapping applies: ``` { "google.subject":"assertion.arn", "attribute.aws_role": "assertion.arn.contains('assumed-role')" " ? assertion.arn.extract('{account_arn}assumed-role/')" " + 'assumed-role/'" " + assertion.arn.extract('assumed-role/{role_name}/')" " : assertion.arn", } ``` If any custom attribute mappings are defined, they must include a mapping to the `google.subject` attribute. For OIDC providers, you must supply a custom mapping, which must include the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` {"google.subject": "assertion.sub"} ``` */
-  attributeMapping?: StringMap | undefined;
-  /** Identifier. The resource name of the provider. */
-  name?: string | undefined;
-  /** Output only. The state of the provider. */
-  state?: WorkloadIdentityPoolProviderStateEnum | (string & {}) | undefined;
-  /** Optional. A description for the provider. Cannot exceed 256 characters. */
-  description?: string | undefined;
-  /** An Amazon Web Services identity provider. */
-  aws?: Aws | undefined;
-  /** An SAML 2.0 identity provider. */
-  saml?: Saml | undefined;
   /** An OpenId Connect 1.0 identity provider. */
   oidc?: Oidc | undefined;
   /** Optional. Whether the provider is disabled. You cannot use a disabled provider to exchange tokens. However, existing tokens still grant access. */
   disabled?: boolean | undefined;
+  /** Optional. A description for the provider. Cannot exceed 256 characters. */
+  description?: string | undefined;
+  /** Optional. A list of the resource names of WorkloadIdentityPoolProviders in the same pool that are authorized to issue actor tokens for this provider. An actor token represents the identity of the acting party to whom authority is delegated. At most 3 actor providers can be specified. */
+  actorProviders?: StringList | undefined;
+  /** Output only. The state of the provider. */
+  state?: WorkloadIdentityPoolProviderStateEnum | (string & {}) | undefined;
+  /** Identifier. The resource name of the provider. */
+  name?: string | undefined;
+  /** An SAML 2.0 identity provider. */
+  saml?: Saml | undefined;
+  /** Optional. Maps attributes from authentication credentials issued by an external identity provider to Google Cloud attributes, such as `subject` and `segment`. Each key must be a string specifying the Google Cloud IAM attribute to map to. The following keys are supported: * `google.subject`: The principal IAM is authenticating. You can reference this value in IAM bindings. This is also the subject that appears in Cloud Logging logs. Cannot exceed 127 bytes. * `google.groups`: Groups the external identity belongs to. You can grant groups access to resources using an IAM `principalSet` binding; access applies to all members of the group. You can also provide custom attributes by specifying `attribute.{custom_attribute}`, where `{custom_attribute}` is the name of the custom attribute to be mapped. You can define a maximum of 50 custom attributes. The maximum length of a mapped attribute key is 100 characters, and the key may only contain the characters [a-z0-9_]. You can reference these attributes in IAM policies to define fine-grained access for a workload to Google Cloud resources. For example: * `google.subject`: `principal://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/subject/{value}` * `google.groups`: `principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/group/{value}` * `attribute.{custom_attribute}`: `principalSet://iam.googleapis.com/projects/{project}/locations/{location}/workloadIdentityPools/{pool}/attribute.{custom_attribute}/{value}` Each value must be a [Common Expression Language] (https://opensource.google/projects/cel) function that maps an identity provider credential to the normalized attribute specified by the corresponding map key. You can use the `assertion` keyword in the expression to access a JSON representation of the authentication credential issued by the provider. The maximum length of an attribute mapping expression is 2048 characters. When evaluated, the total size of all mapped attributes must not exceed 8KB. For AWS providers, if no attribute mapping is defined, the following default mapping applies: ``` { "google.subject":"assertion.arn", "attribute.aws_role": "assertion.arn.contains('assumed-role')" " ? assertion.arn.extract('{account_arn}assumed-role/')" " + 'assumed-role/'" " + assertion.arn.extract('assumed-role/{role_name}/')" " : assertion.arn", } ``` If any custom attribute mappings are defined, they must include a mapping to the `google.subject` attribute. For OIDC providers, you must supply a custom mapping, which must include the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token: ``` {"google.subject": "assertion.sub"} ``` */
+  attributeMapping?: StringMap | undefined;
   /** Optional. [A Common Expression Language](https://opensource.google/projects/cel) expression, in plain text, to restrict what otherwise valid authentication credentials issued by the provider should not be accepted. The expression must output a boolean representing whether to allow the federation. The following keywords may be referenced in the expressions: * `assertion`: JSON representing the authentication credential issued by the provider. * `google`: The Google attributes mapped from the assertion in the `attribute_mappings`. * `attribute`: The custom attributes mapped from the assertion in the `attribute_mappings`. The maximum length of the `attribute_condition` expression is 4,096 characters. Providing a condition longer than this will result in an error. If unspecified, all valid authentication credentials are accepted. However, multi-tenant identity providers (such as GitHub or Terraform Cloud) require an `attribute_condition` to prevent token spoofing. The following example shows how to only allow credentials with a mapped `google.groups` value of `admins`: ``` "'admins' in google.groups" ``` */
   attributeCondition?: string | undefined;
   /** An X.509-type identity provider. */
   x509?: X509 | undefined;
+  /** An Amazon Web Services identity provider. */
+  aws?: Aws | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsProvidersRequest extends WorkloadIdentityPoolProvider {
-  /** Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
-  workloadIdentityPoolProviderId?: string | undefined;
   /** Required. The pool to create this provider in. */
   parent: string;
+  /** Required. The ID for the provider, which becomes the final component of the resource name. This value must be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix `gcp-` is reserved for use by Google, and may not be specified. */
+  workloadIdentityPoolProviderId?: string | undefined;
 }
 export type WorkloadIdentityPoolProviderKeyStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "DELETED";
 export type WorkloadIdentityPoolProviderKeyUseEnum = "KEY_USE_UNSPECIFIED" | "ENCRYPTION";
 /** Represents a public key configuration for your workload identity pool provider. The key can be configured in your identity provider to encrypt the SAML assertions. Google holds the corresponding private key which it uses to decrypt encrypted tokens. */
 export interface WorkloadIdentityPoolProviderKey {
-  /** Immutable. Public half of the asymmetric key. */
-  keyData?: KeyData | undefined;
-  /** Output only. The state of the key. */
-  state?: WorkloadIdentityPoolProviderKeyStateEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the key. */
   name?: string | undefined;
+  /** Output only. The state of the key. */
+  state?: WorkloadIdentityPoolProviderKeyStateEnum | (string & {}) | undefined;
   /** Required. The purpose of the key. */
   use?: WorkloadIdentityPoolProviderKeyUseEnum | (string & {}) | undefined;
   /** Output only. Time after which the key will be permanently purged and cannot be recovered. Note that the key may get purged before this timestamp if the total limit of keys per provider is crossed. */
   expireTime?: string | undefined;
+  /** Immutable. Public half of the asymmetric key. */
+  keyData?: KeyData | undefined;
 }
 export interface CreateProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest extends WorkloadIdentityPoolProviderKey {
   /** Required. The parent provider resource to create the key in. */
@@ -756,24 +785,24 @@ export interface CreateProjectsRolesRequest extends CreateRoleRequest {
 }
 /** An IAM service account. A service account is an account for an application or a virtual machine (VM) instance, not a person. You can use a service account to call Google APIs. To learn more, read the [overview of service accounts](https://cloud.google.com/iam/help/service-accounts/overview). When you create a service account, you specify the project ID that owns the service account, as well as a name that must be unique within the project. IAM uses these values to create an email address that identifies the service account. // */
 export interface ServiceAccount {
-  /** Output only. The unique, stable numeric ID for the service account. Each service account retains its unique ID even if you delete the service account. For example, if you delete a service account, then create a new service account with the same name, the new service account has a different unique ID than the deleted service account. */
-  uniqueId?: string | undefined;
-  /** Output only. The ID of the project that owns the service account. */
-  projectId?: string | undefined;
-  /** Output only. The OAuth 2.0 client ID for the service account. */
-  oauth2ClientId?: string | undefined;
-  /** The resource name of the service account. Use one of the following formats: * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` * `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: * `projects/-/serviceAccounts/{EMAIL_ADDRESS}` * `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. */
-  name?: string | undefined;
   /** Deprecated. Do not use. */
   etag?: string | undefined;
-  /** Output only. The email address of the service account. */
-  email?: string | undefined;
+  /** Output only. The unique, stable numeric ID for the service account. Each service account retains its unique ID even if you delete the service account. For example, if you delete a service account, then create a new service account with the same name, the new service account has a different unique ID than the deleted service account. */
+  uniqueId?: string | undefined;
+  /** Optional. A user-specified, human-readable name for the service account. The maximum length is 100 UTF-8 bytes. */
+  displayName?: string | undefined;
+  /** The resource name of the service account. Use one of the following formats: * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` * `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: * `projects/-/serviceAccounts/{EMAIL_ADDRESS}` * `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. */
+  name?: string | undefined;
+  /** Output only. The OAuth 2.0 client ID for the service account. */
+  oauth2ClientId?: string | undefined;
   /** Optional. A user-specified, human-readable description of the service account. The maximum length is 256 UTF-8 bytes. */
   description?: string | undefined;
   /** Output only. Whether the service account is disabled. */
   disabled?: boolean | undefined;
-  /** Optional. A user-specified, human-readable name for the service account. The maximum length is 100 UTF-8 bytes. */
-  displayName?: string | undefined;
+  /** Output only. The email address of the service account. */
+  email?: string | undefined;
+  /** Output only. The ID of the project that owns the service account. */
+  projectId?: string | undefined;
 }
 /** The service account create request. */
 export interface CreateServiceAccountRequest {
@@ -805,31 +834,10 @@ export interface CreateProjectsServiceAccountsKeysRequest extends CreateServiceA
   /** Required. The resource name of the service account. Use one of the following formats: * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` * `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: * `projects/-/serviceAccounts/{EMAIL_ADDRESS}` * `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. */
   name: string;
 }
-export type ExtendedStatusKeyEnum =
-  | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_UNSPECIFIED"
-  | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_EXPOSED"
-  | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_COMPROMISE_DETECTED";
-/** Extended status can store additional metadata. For example, for keys disabled due to their private key data being expoesed we may include a message with more information about the exposure. */
-export interface ExtendedStatus {
-  /** The key for this extended status. */
-  key?: ExtendedStatusKeyEnum | undefined;
-  /** The value for the extended status. */
-  value?: string | undefined;
-}
-export type ExtendedStatusList = Array<ExtendedStatus>;
 export type ServiceAccountKeyKeyOriginEnum =
   | "ORIGIN_UNSPECIFIED"
   | "USER_PROVIDED"
   | "GOOGLE_PROVIDED";
-export type ServiceAccountKeyKeyTypeEnum =
-  | "KEY_TYPE_UNSPECIFIED"
-  | "USER_MANAGED"
-  | "SYSTEM_MANAGED";
-export type ServiceAccountKeyDisableReasonEnum =
-  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_UNSPECIFIED"
-  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_USER_INITIATED"
-  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_EXPOSED"
-  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_COMPROMISE_DETECTED";
 export type ServiceAccountKeyPrivateKeyTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "TYPE_PKCS12_FILE"
@@ -838,35 +846,60 @@ export type ServiceAccountKeyKeyAlgorithmEnum =
   | "KEY_ALG_UNSPECIFIED"
   | "KEY_ALG_RSA_1024"
   | "KEY_ALG_RSA_2048";
+export type ServiceAccountKeyKeyTypeEnum =
+  | "KEY_TYPE_UNSPECIFIED"
+  | "USER_MANAGED"
+  | "SYSTEM_MANAGED";
+export type ExtendedStatusKeyEnum =
+  | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_UNSPECIFIED"
+  | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_EXPOSED"
+  | "SERVICE_ACCOUNT_KEY_EXTENDED_STATUS_KEY_COMPROMISE_DETECTED";
+/** Extended status can store additional metadata. For example, for keys disabled due to their private key data being expoesed we may include a message with more information about the exposure. */
+export interface ExtendedStatus {
+  /** The value for the extended status. */
+  value?: string | undefined;
+  /** The key for this extended status. */
+  key?: ExtendedStatusKeyEnum | undefined;
+}
+export type ExtendedStatusList = Array<ExtendedStatus>;
+export type ServiceAccountKeyDisableReasonEnum =
+  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_UNSPECIFIED"
+  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_USER_INITIATED"
+  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_EXPOSED"
+  | "SERVICE_ACCOUNT_KEY_DISABLE_REASON_COMPROMISE_DETECTED";
 /** Represents a service account key. A service account has two sets of key-pairs: user-managed and system-managed. System-managed keys are also called _Google-owned and managed keys_. User-managed key-pairs can be created and deleted by users. Users are responsible for rotating these keys periodically to ensure security of their service accounts. Users retain the private key of these key-pairs, and Google retains ONLY the public key. System-managed keys that are actively used for signing are rotated regularly according to [security best practices](https://docs.cloud.google.com/iam/docs/key-rotation#timing). The rotation process is probabilistic, and usage of the new key will gradually ramp up and down over the key's lifetime. If you cache the public key set for a service account, we recommend that you update the cache every 15 minutes. User-managed keys can be added and removed at any time, so it is important to update the cache frequently. For Google-managed keys, Google will publish a key at least 6 hours before it is first used for signing and will keep publishing it for at least 6 hours after it was last used for signing. Public keys for all service accounts are also published at the OAuth2 Service Account API. */
 export interface ServiceAccountKey {
-  /** The resource name of the service account key in the following format `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}/keys/{key}`. */
-  name?: string | undefined;
-  /** The key status. */
-  disabled?: boolean | undefined;
-  /** The key can be used before this timestamp. For system-managed key pairs, this timestamp is the end time for the private key signing operation. The public key could still be used for verification for a few hours after this time. */
-  validBeforeTime?: string | undefined;
-  /** The private key data. Only provided in `CreateServiceAccountKey` responses. Make sure to keep the private key data secure because it allows for the assertion of the service account identity. When base64 decoded, the private key data can be used to authenticate with Google API client libraries and with gcloud auth activate-service-account. */
-  privateKeyData?: string | Redacted.Redacted<string> | undefined;
-  /** Output only. Extended Status provides permanent information about a service account key. For example, if this key was detected as exposed or compromised, that information will remain for the lifetime of the key in the extended_status. */
-  extendedStatus?: ExtendedStatusList | undefined;
-  /** The key origin. */
-  keyOrigin?: ServiceAccountKeyKeyOriginEnum | undefined;
-  /** The key type. */
-  keyType?: ServiceAccountKeyKeyTypeEnum | undefined;
-  /** Output only. optional. If the key is disabled, it may have a DisableReason describing why it was disabled. */
-  disableReason?: ServiceAccountKeyDisableReasonEnum | undefined;
-  /** The output format for the private key. Only provided in `CreateServiceAccountKey` responses, not in `GetServiceAccountKey` or `ListServiceAccountKey` responses. Google never exposes system-managed private keys, and never retains user-managed private keys. */
-  privateKeyType?: ServiceAccountKeyPrivateKeyTypeEnum | undefined;
-  /** Specifies the algorithm (and possibly key size) for the key. */
-  keyAlgorithm?: ServiceAccountKeyKeyAlgorithmEnum | undefined;
-  /** The key can be used after this timestamp. */
-  validAfterTime?: string | undefined;
   /** The public key data. Only provided in `GetServiceAccountKey` responses. */
   publicKeyData?: string | undefined;
+  /** The private key data. Only provided in `CreateServiceAccountKey` responses. Make sure to keep the private key data secure because it allows for the assertion of the service account identity. When base64 decoded, the private key data can be used to authenticate with Google API client libraries and with gcloud auth activate-service-account. */
+  privateKeyData?: string | Redacted.Redacted<string> | undefined;
+  /** The key can be used after this timestamp. */
+  validAfterTime?: string | undefined;
+  /** The key origin. */
+  keyOrigin?: ServiceAccountKeyKeyOriginEnum | undefined;
+  /** The resource name of the service account key in the following format `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT}/keys/{key}`. */
+  name?: string | undefined;
+  /** The output format for the private key. Only provided in `CreateServiceAccountKey` responses, not in `GetServiceAccountKey` or `ListServiceAccountKey` responses. Google never exposes system-managed private keys, and never retains user-managed private keys. */
+  privateKeyType?: ServiceAccountKeyPrivateKeyTypeEnum | undefined;
+  /** The key can be used before this timestamp. For system-managed key pairs, this timestamp is the end time for the private key signing operation. The public key could still be used for verification for a few hours after this time. */
+  validBeforeTime?: string | undefined;
+  /** The key status. */
+  disabled?: boolean | undefined;
+  /** Specifies the algorithm (and possibly key size) for the key. */
+  keyAlgorithm?: ServiceAccountKeyKeyAlgorithmEnum | undefined;
+  /** The key type. */
+  keyType?: ServiceAccountKeyKeyTypeEnum | undefined;
+  /** Output only. Extended Status provides permanent information about a service account key. For example, if this key was detected as exposed or compromised, that information will remain for the lifetime of the key in the extended_status. */
+  extendedStatus?: ExtendedStatusList | undefined;
+  /** Output only. optional. If the key is disabled, it may have a DisableReason describing why it was disabled. */
+  disableReason?: ServiceAccountKeyDisableReasonEnum | undefined;
 }
 export interface DeleteLocationsWorkforcePoolsRequest {
   /** Required. The name of the pool to delete. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
+  name: string;
+}
+export interface DeleteLocationsWorkforcePoolsInstalledAppsRequest {
+  /** Required. The name of the workforce pool installed app to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}` */
   name: string;
 }
 export interface DeleteLocationsWorkforcePoolsProvidersRequest {
@@ -928,10 +961,10 @@ export interface DeleteProjectsLocationsWorkloadIdentityPoolsProvidersKeysReques
   name: string;
 }
 export interface DeleteProjectsRolesRequest {
-  /** The `name` parameter's value depends on the target resource for the request, namely [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: * [projects.roles.delete](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/delete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` * [organizations.roles.delete](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/delete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
-  name: string;
   /** Used to perform a consistent read-modify-write. */
   etag?: string | undefined;
+  /** The `name` parameter's value depends on the target resource for the request, namely [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: * [projects.roles.delete](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/delete): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` * [organizations.roles.delete](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/delete): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method deletes only [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
+  name: string;
 }
 export interface DeleteProjectsServiceAccountsRequest {
   /** Required. The resource name of the service account. Use one of the following formats: * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` * `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: * `projects/-/serviceAccounts/{EMAIL_ADDRESS}` * `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. */
@@ -987,27 +1020,6 @@ export interface GetIamPolicyLocationsWorkforcePoolsRequest extends GetIamPolicy
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
   resource: string;
 }
-/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
-export interface Expr {
-  /** Textual representation of an expression in Common Expression Language syntax. */
-  expression?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-}
-/** Associates `members`, or principals, with a `role`. */
-export interface Binding {
-  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  condition?: Expr | undefined;
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
-}
-export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
   | "LOG_TYPE_UNSPECIFIED"
   | "ADMIN_READ"
@@ -1015,30 +1027,51 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** The log type that this config enables. */
-  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
   /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
   exemptedMembers?: StringList | undefined;
+  /** The log type that this config enables. */
+  logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
 export interface AuditConfig {
-  /** The configuration for logging of each type of permission. */
-  auditLogConfigs?: AuditLogConfigList | undefined;
   /** Specifies a service that will be enabled for audit logging. For example, `storage.googleapis.com`, `cloudsql.googleapis.com`. `allServices` is a special value that covers all services. */
   service?: string | undefined;
+  /** The configuration for logging of each type of permission. */
+  auditLogConfigs?: AuditLogConfigList | undefined;
 }
 export type AuditConfigList = Array<AuditConfig>;
+/** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
+export interface Expr {
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Textual representation of an expression in Common Expression Language syntax. */
+  expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+}
+/** Associates `members`, or principals, with a `role`. */
+export interface Binding {
+  /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  condition?: Expr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
+}
+export type BindingList = Array<Binding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: BindingList | undefined;
-  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
-  etag?: string | undefined;
   /** Specifies cloud audit logging configuration for this policy. */
   auditConfigs?: AuditConfigList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
+  /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
+  etag?: string | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: BindingList | undefined;
 }
 export interface GetIamPolicyLocationsWorkforcePoolsProvidersScimTenantsRequest extends GetIamPolicyRequest {
   /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
@@ -1056,6 +1089,10 @@ export interface GetIamPolicyProjectsServiceAccountsRequest {
 }
 export interface GetLocationsWorkforcePoolsRequest {
   /** Required. The name of the pool to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
+  name: string;
+}
+export interface GetLocationsWorkforcePoolsInstalledAppsRequest {
+  /** Required. The name of the workforce pool installed app to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}` */
   name: string;
 }
 export interface GetLocationsWorkforcePoolsOperationsRequest {
@@ -1088,6 +1125,10 @@ export interface GetLocationsWorkforcePoolsProvidersScimTenantsTokensRequest {
 }
 export interface GetLocationsWorkforcePoolsSubjectsOperationsRequest {
   /** The name of the operation resource. */
+  name: string;
+}
+export interface GetOrganizationsLocationsWorkloadIdentityPoolsRequest {
+  /** Required. The name of the pool to retrieve. */
   name: string;
 }
 export interface GetOrganizationsRolesRequest {
@@ -1186,18 +1227,18 @@ export type LintResultSeverityEnum =
   | "DEPRECATED";
 /** Structured response of a single validation unit. */
 export interface LintResult {
+  /** The validation unit name, for instance "lintValidationUnits/ConditionComplexityCheck". */
+  validationUnitName?: string | undefined;
   /** 0-based character position of problematic construct within the object identified by `field_name`. Currently, this is populated only for condition expression. */
   locationOffset?: number | undefined;
   /** The validation unit level. */
   level?: LintResultLevelEnum | undefined;
-  /** The validation unit severity. */
-  severity?: LintResultSeverityEnum | undefined;
-  /** The name of the field for which this lint result is about. For nested messages `field_name` consists of names of the embedded fields separated by period character. The top-level qualifier is the input object to lint in the request. For example, the `field_name` value `condition.expression` identifies a lint result for the `expression` field of the provided condition. */
-  fieldName?: string | undefined;
-  /** The validation unit name, for instance "lintValidationUnits/ConditionComplexityCheck". */
-  validationUnitName?: string | undefined;
   /** Human readable debug message associated with the issue. */
   debugMessage?: string | undefined;
+  /** The name of the field for which this lint result is about. For nested messages `field_name` consists of names of the embedded fields separated by period character. The top-level qualifier is the input object to lint in the request. For example, the `field_name` value `condition.expression` identifies a lint result for the `expression` field of the provided condition. */
+  fieldName?: string | undefined;
+  /** The validation unit severity. */
+  severity?: LintResultSeverityEnum | undefined;
 }
 export type LintResultList = Array<LintResult>;
 /** The response of a lint operation. An empty response indicates the operation was able to fully execute and no lint issue was found. */
@@ -1206,62 +1247,80 @@ export interface LintPolicyResponse {
   lintResults?: LintResultList | undefined;
 }
 export interface ListAttestationRulesProjectsLocationsWorkloadIdentityPoolsRequest {
-  /** Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. */
-  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. A query filter. Supports the following function: * `container_ids()`: Returns only the AttestationRules under the specific container ids. The function expects a comma-delimited list with only project numbers and must use the format `projects/`. For example: `container_ids(projects/, projects/,...)`. */
   filter?: string | undefined;
   /** Required. The resource name of the managed identity or namespace resource to list attestation rules of. */
   resource: string;
-  /** Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
+  /** Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. */
+  pageSize?: number | undefined;
 }
 export type AttestationRuleList = Array<AttestationRule>;
 /** Response message for ListAttestationRules. */
 export interface ListAttestationRulesResponse {
-  /** A list of AttestationRules. */
-  attestationRules?: AttestationRuleList | undefined;
   /** Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of AttestationRules. */
+  attestationRules?: AttestationRuleList | undefined;
 }
 export interface ListAttestationRulesProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest {
   /** Optional. A query filter. Supports the following function: * `container_ids()`: Returns only the AttestationRules under the specific container ids. The function expects a comma-delimited list with only project numbers and must use the format `projects/`. For example: `container_ids(projects/, projects/,...)`. */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Required. The resource name of the managed identity or namespace resource to list attestation rules of. */
   resource: string;
   /** Optional. The maximum number of AttestationRules to return. If unspecified, at most 50 AttestationRules are returned. The maximum value is 100; values above 100 are truncated to 100. */
   pageSize?: number | undefined;
-  /** Optional. A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
 }
 export interface ListLocationsWorkforcePoolsRequest {
-  /** A page token, received from a previous `ListWorkforcePools` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** The location of the pool. Format: `locations/{location}`. */
-  location: string;
-  /** The maximum number of pools to return. The default value is 50. The maximum value is 100. */
-  pageSize?: number | undefined;
   /** Required. The parent resource to list pools for. Format: `organizations/{org-id}`. */
   parent?: string | undefined;
+  /** The location of the pool. Format: `locations/{location}`. */
+  location: string;
   /** Whether to return soft-deleted pools. */
   showDeleted?: boolean | undefined;
+  /** The maximum number of pools to return. The default value is 50. The maximum value is 100. */
+  pageSize?: number | undefined;
+  /** A page token, received from a previous `ListWorkforcePools` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type WorkforcePoolList = Array<WorkforcePool>;
 /** Response message for ListWorkforcePools. */
 export interface ListWorkforcePoolsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** A list of pools. */
   workforcePools?: WorkforcePoolList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+}
+export interface ListLocationsWorkforcePoolsInstalledAppsRequest {
+  /** Optional. The maximum number of workforce pool installed apps to return. If unspecified, at most 50 workforce pool installed apps will be returned. The maximum value is 100; values above 100 are truncated to 100. */
+  pageSize?: number | undefined;
+  /** Optional. Whether to return soft-deleted workforce pool installed apps. */
+  showDeleted?: boolean | undefined;
+  /** Optional. A page token, received from a previous `ListWorkforcePoolInstalledApps` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. The parent to list installed apps, format: 'locations/{location}/workforcePools/{workforce_pool}' */
+  parent: string;
+}
+export type WorkforcePoolInstalledAppList = Array<WorkforcePoolInstalledApp>;
+/** Response message for ListWorkforcePoolInstalledApps. */
+export interface ListWorkforcePoolInstalledAppsResponse {
+  /** Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** Output only. A list of workforce pool installed apps. */
+  workforcePoolInstalledApps?: WorkforcePoolInstalledAppList | undefined;
 }
 export interface ListLocationsWorkforcePoolsProvidersRequest {
-  /** Whether to return soft-deleted providers. */
-  showDeleted?: boolean | undefined;
-  /** The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. */
-  pageSize?: number | undefined;
   /** Required. The pool to list providers for. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
   parent: string;
+  /** The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. */
+  pageSize?: number | undefined;
   /** A page token, received from a previous `ListWorkforcePoolProviders` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Whether to return soft-deleted providers. */
+  showDeleted?: boolean | undefined;
 }
 export type WorkforcePoolProviderList = Array<WorkforcePoolProvider>;
 /** Response message for ListWorkforcePoolProviders. */
@@ -1274,30 +1333,30 @@ export interface ListWorkforcePoolProvidersResponse {
 export interface ListLocationsWorkforcePoolsProvidersKeysRequest {
   /** The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. */
   pageSize?: number | undefined;
-  /** Whether to return soft-deleted keys. */
-  showDeleted?: boolean | undefined;
   /** A page token, received from a previous `ListWorkforcePoolProviderKeys` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Whether to return soft-deleted keys. */
+  showDeleted?: boolean | undefined;
   /** Required. The provider resource to list encryption keys for. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
   parent: string;
 }
 export type WorkforcePoolProviderKeyList = Array<WorkforcePoolProviderKey>;
 /** Response message for ListWorkforcePoolProviderKeys. */
 export interface ListWorkforcePoolProviderKeysResponse {
-  /** A list of WorkforcePoolProviderKeys. */
-  workforcePoolProviderKeys?: WorkforcePoolProviderKeyList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of WorkforcePoolProviderKeys. */
+  workforcePoolProviderKeys?: WorkforcePoolProviderKeyList | undefined;
 }
 export interface ListLocationsWorkforcePoolsProvidersScimTenantsRequest {
-  /** Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tenants to return. If unspecified, at most 50 SCIM tenants will be returned. The maximum value is 100; values above 100 are truncated to 100. */
-  pageSize?: number | undefined;
-  /** Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tenants. */
-  showDeleted?: boolean | undefined;
-  /** Optional. Gemini Enterprise and Looker only. A page token, received from a previous `ListScimTenants` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Required. Gemini Enterprise and Looker only. The parent to list SCIM tenants. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' */
   parent: string;
+  /** Optional. Gemini Enterprise and Looker only. A page token, received from a previous `ListScimTenants` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tenants. */
+  showDeleted?: boolean | undefined;
+  /** Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tenants to return. If unspecified, at most 50 SCIM tenants will be returned. The maximum value is 100; values above 100 are truncated to 100. */
+  pageSize?: number | undefined;
 }
 export type WorkforcePoolProviderScimTenantList = Array<WorkforcePoolProviderScimTenant>;
 /** Gemini Enterprise and Looker only. Response message for ListWorkforcePoolProviderScimTenants. */
@@ -1308,14 +1367,14 @@ export interface ListWorkforcePoolProviderScimTenantsResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListLocationsWorkforcePoolsProvidersScimTenantsTokensRequest {
-  /** Optional. Gemini Enterprise and Looker only. A page token, received from a previous `ListWorkforcePoolProviderScimTokens` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tokens. */
-  showDeleted?: boolean | undefined;
-  /** Required. Gemini Enterprise and Looker only. The parent to list SCIM tokens. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' */
-  parent: string;
   /** Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tokens to return. If unspecified, at most 2 SCIM tokens will be returned. */
   pageSize?: number | undefined;
+  /** Optional. Gemini Enterprise and Looker only. A page token, received from a previous `ListWorkforcePoolProviderScimTokens` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Required. Gemini Enterprise and Looker only. The parent to list SCIM tokens. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' */
+  parent: string;
+  /** Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tokens. */
+  showDeleted?: boolean | undefined;
 }
 export type WorkforcePoolProviderScimTokenList = Array<WorkforcePoolProviderScimToken>;
 /** Gemini Enterprise and Looker only. Response message for ListWorkforcePoolProviderScimTokens. */
@@ -1325,18 +1384,36 @@ export interface ListWorkforcePoolProviderScimTokensResponse {
   /** Optional. Gemini Enterprise and Looker only. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
 }
+export interface ListOrganizationsLocationsWorkloadIdentityPoolsRequest {
+  /** Required. The parent resource to list pools for. */
+  parent: string;
+  /** A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
+  pageSize?: number | undefined;
+  /** Whether to return soft-deleted pools. */
+  showDeleted?: boolean | undefined;
+}
+export type WorkloadIdentityPoolList = Array<WorkloadIdentityPool>;
+/** Response message for ListWorkloadIdentityPools. */
+export interface ListWorkloadIdentityPoolsResponse {
+  /** A list of pools. */
+  workloadIdentityPools?: WorkloadIdentityPoolList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+}
 export type ListOrganizationsRolesViewEnum = "BASIC" | "FULL";
 export interface ListOrganizationsRolesRequest {
-  /** Optional pagination token returned in an earlier ListRolesResponse. */
-  pageToken?: string | undefined;
+  /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
+  parent: string;
+  /** Include Roles that have been deleted. */
+  showDeleted?: boolean | undefined;
   /** Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. */
   view?: ListOrganizationsRolesViewEnum | (string & {}) | undefined;
   /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
   pageSize?: number | undefined;
-  /** Include Roles that have been deleted. */
-  showDeleted?: boolean | undefined;
-  /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
-  parent: string;
+  /** Optional pagination token returned in an earlier ListRolesResponse. */
+  pageToken?: string | undefined;
 }
 export type RoleList = Array<Role>;
 /** The response containing the roles defined under a resource. */
@@ -1347,14 +1424,14 @@ export interface ListRolesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOauthClientsRequest {
-  /** Optional. The maximum number of OauthClients to return. If unspecified, at most 50 OauthClients will be returned. The maximum value is 100; values above 100 are truncated to 100. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListOauthClients` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** Required. The parent to list OauthClients for. */
-  parent: string;
+  /** Optional. The maximum number of OauthClients to return. If unspecified, at most 50 OauthClients will be returned. The maximum value is 100; values above 100 are truncated to 100. */
+  pageSize?: number | undefined;
   /** Optional. Whether to return soft-deleted OauthClients. */
   showDeleted?: boolean | undefined;
+  /** Required. The parent to list OauthClients for. */
+  parent: string;
 }
 export type OauthClientList = Array<OauthClient>;
 /** Response message for ListOauthClients. */
@@ -1375,50 +1452,42 @@ export interface ListOauthClientCredentialsResponse {
   oauthClientCredentials?: OauthClientCredentialList | undefined;
 }
 export interface ListProjectsLocationsWorkloadIdentityPoolsRequest {
-  /** A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
-  pageSize?: number | undefined;
-  /** Whether to return soft-deleted pools. */
-  showDeleted?: boolean | undefined;
   /** Required. The parent resource to list pools for. */
   parent: string;
-}
-export type WorkloadIdentityPoolList = Array<WorkloadIdentityPool>;
-/** Response message for ListWorkloadIdentityPools. */
-export interface ListWorkloadIdentityPoolsResponse {
-  /** A list of pools. */
-  workloadIdentityPools?: WorkloadIdentityPoolList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
+  /** The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
+  pageSize?: number | undefined;
+  /** A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** Whether to return soft-deleted pools. */
+  showDeleted?: boolean | undefined;
 }
 export interface ListProjectsLocationsWorkloadIdentityPoolsNamespacesRequest {
-  /** The maximum number of namespaces to return. If unspecified, at most 50 namespaces are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous `ListWorkloadIdentityPoolNamespaces` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Whether to return soft-deleted namespaces. */
   showDeleted?: boolean | undefined;
   /** Required. The parent resource to list namespaces for. */
   parent: string;
+  /** The maximum number of namespaces to return. If unspecified, at most 50 namespaces are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
+  pageSize?: number | undefined;
+  /** A page token, received from a previous `ListWorkloadIdentityPoolNamespaces` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type WorkloadIdentityPoolNamespaceList = Array<WorkloadIdentityPoolNamespace>;
 /** Response message for ListWorkloadIdentityPoolNamespaces. */
 export interface ListWorkloadIdentityPoolNamespacesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** A list of namespaces. */
   workloadIdentityPoolNamespaces?: WorkloadIdentityPoolNamespaceList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest {
-  /** Whether to return soft-deleted managed identities. */
-  showDeleted?: boolean | undefined;
-  /** The maximum number of managed identities to return. If unspecified, at most 50 managed identities are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListWorkloadIdentityPoolManagedIdentities` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. The parent resource to list managed identities for. */
   parent: string;
+  /** The maximum number of managed identities to return. If unspecified, at most 50 managed identities are returned. The maximum value is 1000; values above are 1000 truncated to 1000. */
+  pageSize?: number | undefined;
+  /** Whether to return soft-deleted managed identities. */
+  showDeleted?: boolean | undefined;
 }
 export type WorkloadIdentityPoolManagedIdentityList = Array<WorkloadIdentityPoolManagedIdentity>;
 /** Response message for ListWorkloadIdentityPoolManagedIdentities. */
@@ -1429,49 +1498,49 @@ export interface ListWorkloadIdentityPoolManagedIdentitiesResponse {
   nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsWorkloadIdentityPoolsProvidersRequest {
-  /** A page token, received from a previous `ListWorkloadIdentityPoolProviders` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Whether to return soft-deleted providers. */
   showDeleted?: boolean | undefined;
   /** Required. The pool to list providers for. */
   parent: string;
   /** The maximum number of providers to return. If unspecified, at most 50 providers are returned. The maximum value is 100; values above 100 are truncated to 100. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListWorkloadIdentityPoolProviders` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
 }
 export type WorkloadIdentityPoolProviderList = Array<WorkloadIdentityPoolProvider>;
 /** Response message for ListWorkloadIdentityPoolProviders. */
 export interface ListWorkloadIdentityPoolProvidersResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** A list of providers. */
   workloadIdentityPoolProviders?: WorkloadIdentityPoolProviderList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest {
-  /** A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. */
-  pageSize?: number | undefined;
   /** Whether to return soft deleted resources as well. */
   showDeleted?: boolean | undefined;
   /** Required. The parent provider resource to list encryption keys for. */
   parent: string;
+  /** A page token, received from a previous `ListWorkloadIdentityPoolProviderKeys` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** The maximum number of keys to return. If unspecified, all keys are returned. The maximum value is 10; values above 10 are truncated to 10. */
+  pageSize?: number | undefined;
 }
 export type WorkloadIdentityPoolProviderKeyList = Array<WorkloadIdentityPoolProviderKey>;
 /** Response message for ListWorkloadIdentityPoolProviderKeys. */
 export interface ListWorkloadIdentityPoolProviderKeysResponse {
-  /** A list of WorkloadIdentityPoolProviderKey */
-  workloadIdentityPoolProviderKeys?: WorkloadIdentityPoolProviderKeyList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of WorkloadIdentityPoolProviderKey */
+  workloadIdentityPoolProviderKeys?: WorkloadIdentityPoolProviderKeyList | undefined;
 }
 export type ListProjectsRolesViewEnum = "BASIC" | "FULL";
 export interface ListProjectsRolesRequest {
-  /** Optional pagination token returned in an earlier ListRolesResponse. */
-  pageToken?: string | undefined;
-  /** Include Roles that have been deleted. */
-  showDeleted?: boolean | undefined;
   /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
   parent: string;
+  /** Include Roles that have been deleted. */
+  showDeleted?: boolean | undefined;
+  /** Optional pagination token returned in an earlier ListRolesResponse. */
+  pageToken?: string | undefined;
   /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
   pageSize?: number | undefined;
   /** Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. */
@@ -1488,10 +1557,10 @@ export interface ListProjectsServiceAccountsRequest {
 export type ServiceAccountList = Array<ServiceAccount>;
 /** The service account list response. */
 export interface ListServiceAccountsResponse {
-  /** The list of matching service accounts. */
-  accounts?: ServiceAccountList | undefined;
   /** To retrieve the next page of results, set ListServiceAccountsRequest.page_token to this value. */
   nextPageToken?: string | undefined;
+  /** The list of matching service accounts. */
+  accounts?: ServiceAccountList | undefined;
 }
 export type ListProjectsServiceAccountsKeysKeyTypesEnum =
   | "KEY_TYPE_UNSPECIFIED"
@@ -1514,49 +1583,67 @@ export interface ListServiceAccountKeysResponse {
 }
 export type ListRolesViewEnum = "BASIC" | "FULL";
 export interface ListRolesRequest {
-  /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
-  pageSize?: number | undefined;
   /** Include Roles that have been deleted. */
   showDeleted?: boolean | undefined;
-  /** Optional pagination token returned in an earlier ListRolesResponse. */
-  pageToken?: string | undefined;
-  /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
-  parent?: string | undefined;
   /** Optional view for the returned Role objects. When `FULL` is specified, the `includedPermissions` field is returned, which includes a list of all permissions in the role. The default value is `BASIC`, which does not return the `includedPermissions` field. */
   view?: ListRolesViewEnum | (string & {}) | undefined;
+  /** The `parent` parameter's value depends on the target resource for the request, namely [roles](https://cloud.google.com/iam/docs/reference/rest/v1/roles), [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles), or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `parent` value format is described below: * [roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/roles/list): An empty string. This method doesn't require a resource; it simply returns all [predefined roles](https://cloud.google.com/iam/docs/understanding-roles#predefined_roles) in IAM. Example request URL: `https://iam.googleapis.com/v1/roles` * [projects.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/list): `projects/{PROJECT_ID}`. This method lists all project-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles` * [organizations.roles.list](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/list): `organizations/{ORGANIZATION_ID}`. This method lists all organization-level [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles). Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
+  parent?: string | undefined;
+  /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 1,000. */
+  pageSize?: number | undefined;
+  /** Optional pagination token returned in an earlier ListRolesResponse. */
+  pageToken?: string | undefined;
 }
 export interface PatchLocationsWorkforcePoolsRequest extends Omit<WorkforcePool, "name"> {
-  /** Identifier. The resource name of the pool. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
-  name: string;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of the pool. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
+  name: string;
+}
+export interface PatchLocationsWorkforcePoolsInstalledAppsRequest extends Omit<
+  WorkforcePoolInstalledApp,
+  "name"
+> {
+  /** Required. The list of fields to update. */
+  updateMask?: string | undefined;
+  /** Identifier. The resource name of the workforce pool installed app. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}` */
+  name: string;
 }
 export interface PatchLocationsWorkforcePoolsProvidersRequest extends Omit<
   WorkforcePoolProvider,
   "name"
 > {
-  /** Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
-  name: string;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of the provider. Format: `locations/{location}/workforcePools/{workforce_pool_id}/providers/{provider_id}` */
+  name: string;
 }
 export interface PatchLocationsWorkforcePoolsProvidersScimTenantsRequest extends Omit<
   WorkforcePoolProviderScimTenant,
   "name"
 > {
-  /** Optional. Gemini Enterprise and Looker only. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}` */
   name: string;
+  /** Optional. Gemini Enterprise and Looker only. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchLocationsWorkforcePoolsProvidersScimTenantsTokensRequest extends Omit<
   WorkforcePoolProviderScimToken,
   "name"
 > {
-  /** Optional. Gemini Enterprise and Looker only. The list of fields to update. */
-  updateMask?: string | undefined;
   /** Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}` */
   name: string;
+  /** Optional. Gemini Enterprise and Looker only. The list of fields to update. */
+  updateMask?: string | undefined;
+}
+export interface PatchOrganizationsLocationsWorkloadIdentityPoolsRequest extends Omit<
+  WorkloadIdentityPool,
+  "name"
+> {
+  /** Identifier. The resource name of the pool. */
+  name: string;
+  /** Required. The list of fields to update. */
+  updateMask?: string | undefined;
 }
 export interface PatchOrganizationsRolesRequest extends Omit<Role, "name"> {
   /** A mask describing which fields in the Role have changed. */
@@ -1583,10 +1670,10 @@ export interface PatchProjectsLocationsWorkloadIdentityPoolsRequest extends Omit
   WorkloadIdentityPool,
   "name"
 > {
-  /** Identifier. The resource name of the pool. */
-  name: string;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of the pool. */
+  name: string;
 }
 export interface PatchProjectsLocationsWorkloadIdentityPoolsNamespacesRequest extends Omit<
   WorkloadIdentityPoolNamespace,
@@ -1610,21 +1697,21 @@ export interface PatchProjectsLocationsWorkloadIdentityPoolsProvidersRequest ext
   WorkloadIdentityPoolProvider,
   "name"
 > {
-  /** Identifier. The resource name of the provider. */
-  name: string;
   /** Required. The list of fields to update. */
   updateMask?: string | undefined;
+  /** Identifier. The resource name of the provider. */
+  name: string;
 }
 export interface PatchProjectsRolesRequest extends Omit<Role, "name"> {
-  /** The `name` parameter's value depends on the target resource for the request, namely [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: * [projects.roles.patch](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/patch): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` * [organizations.roles.patch](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/patch): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
-  name: string;
   /** A mask describing which fields in the Role have changed. */
   updateMask?: string | undefined;
+  /** The `name` parameter's value depends on the target resource for the request, namely [projects](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles) or [organizations](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles). Each resource type's `name` value format is described below: * [projects.roles.patch](https://cloud.google.com/iam/docs/reference/rest/v1/projects.roles/patch): `projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the project level. Example request URL: `https://iam.googleapis.com/v1/projects/{PROJECT_ID}/roles/{CUSTOM_ROLE_ID}` * [organizations.roles.patch](https://cloud.google.com/iam/docs/reference/rest/v1/organizations.roles/patch): `organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}`. This method updates only [custom roles](https://cloud.google.com/iam/docs/understanding-custom-roles) that have been created at the organization level. Example request URL: `https://iam.googleapis.com/v1/organizations/{ORGANIZATION_ID}/roles/{CUSTOM_ROLE_ID}` Note: Wildcard (*) values are invalid; you must specify a complete project ID or organization ID. */
+  name: string;
 }
 /** The service account patch request. You can patch only the `display_name` and `description` fields. You must use the `update_mask` field to specify which of these fields you want to patch. Only the fields specified in the request are guaranteed to be returned in the response. Other fields may be empty in the response. */
 export interface PatchServiceAccountRequest {
-  updateMask?: string | undefined;
   serviceAccount?: ServiceAccount | undefined;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsServiceAccountsRequest extends PatchServiceAccountRequest {
   /** The resource name of the service account. Use one of the following formats: * `projects/{PROJECT_ID}/serviceAccounts/{EMAIL_ADDRESS}` * `projects/{PROJECT_ID}/serviceAccounts/{UNIQUE_ID}` As an alternative, you can use the `-` wildcard character instead of the project ID: * `projects/-/serviceAccounts/{EMAIL_ADDRESS}` * `projects/-/serviceAccounts/{UNIQUE_ID}` When possible, avoid using the `-` wildcard character, because it can cause response messages to contain misleading error codes. For example, if you try to access the service account `projects/-/serviceAccounts/fake@example.com`, which does not exist, the response contains an HTTP `403 Forbidden` error instead of a `404 Not Found` error. */
@@ -1652,57 +1739,57 @@ export type QueryGrantableRolesRequestViewEnum = "BASIC" | "FULL";
 export interface QueryGrantableRolesRequest {
   /** Required. Required. The full resource name to query from the list of grantable roles. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id `my-project` will be named `//cloudresourcemanager.googleapis.com/projects/my-project`. */
   fullResourceName?: string | undefined;
-  view?: QueryGrantableRolesRequestViewEnum | (string & {}) | undefined;
   /** Optional limit on the number of roles to include in the response. The default is 300, and the maximum is 3,000. */
   pageSize?: number | undefined;
+  view?: QueryGrantableRolesRequestViewEnum | (string & {}) | undefined;
   /** Optional pagination token returned in an earlier QueryGrantableRolesResponse. */
   pageToken?: string | undefined;
 }
 export interface QueryGrantableRolesRolesRequest extends QueryGrantableRolesRequest {}
 /** The grantable role query response. */
 export interface QueryGrantableRolesResponse {
-  /** The list of matching roles. */
-  roles?: RoleList | undefined;
   /** To retrieve the next page of results, set `QueryGrantableRolesRequest.page_token` to this value. */
   nextPageToken?: string | undefined;
+  /** The list of matching roles. */
+  roles?: RoleList | undefined;
 }
 /** A request to get permissions which can be tested on a resource. */
 export interface QueryTestablePermissionsRequest {
   /** Optional pagination token returned in an earlier QueryTestablePermissionsRequest. */
   pageToken?: string | undefined;
-  /** Optional limit on the number of permissions to include in the response. The default is 100, and the maximum is 1,000. */
-  pageSize?: number | undefined;
   /** Required. The full resource name to query from the list of testable permissions. The name follows the Google Cloud Platform resource format. For example, a Cloud Platform project with id `my-project` will be named `//cloudresourcemanager.googleapis.com/projects/my-project`. */
   fullResourceName?: string | undefined;
+  /** Optional limit on the number of permissions to include in the response. The default is 100, and the maximum is 1,000. */
+  pageSize?: number | undefined;
 }
 export interface QueryTestablePermissionsPermissionsRequest extends QueryTestablePermissionsRequest {}
-export type PermissionStageEnum = "ALPHA" | "BETA" | "GA" | "DEPRECATED";
 export type PermissionCustomRolesSupportLevelEnum = "SUPPORTED" | "TESTING" | "NOT_SUPPORTED";
+export type PermissionStageEnum = "ALPHA" | "BETA" | "GA" | "DEPRECATED";
 /** A permission which can be included by a role. */
 export interface Permission {
-  /** The name of this Permission. */
-  name?: string | undefined;
-  /** The current launch stage of the permission. */
-  stage?: PermissionStageEnum | undefined;
-  onlyInPredefinedRoles?: boolean | undefined;
-  /** The preferred name for this permission. If present, then this permission is an alias of, and equivalent to, the listed primary_permission. */
-  primaryPermission?: string | undefined;
   /** The current custom role support level. */
   customRolesSupportLevel?: PermissionCustomRolesSupportLevelEnum | undefined;
-  /** The service API associated with the permission is not enabled. */
-  apiDisabled?: boolean | undefined;
-  /** The title of this Permission. */
-  title?: string | undefined;
   /** A brief description of what this Permission is used for. */
   description?: string | undefined;
+  /** The current launch stage of the permission. */
+  stage?: PermissionStageEnum | undefined;
+  /** The name of this Permission. */
+  name?: string | undefined;
+  /** The title of this Permission. */
+  title?: string | undefined;
+  /** The preferred name for this permission. If present, then this permission is an alias of, and equivalent to, the listed primary_permission. */
+  primaryPermission?: string | undefined;
+  /** The service API associated with the permission is not enabled. */
+  apiDisabled?: boolean | undefined;
+  onlyInPredefinedRoles?: boolean | undefined;
 }
 export type PermissionList = Array<Permission>;
 /** The response containing permissions which can be tested on a resource. */
 export interface QueryTestablePermissionsResponse {
-  /** The Permissions testable on the requested resource. */
-  permissions?: PermissionList | undefined;
   /** To retrieve the next page of results, set `QueryTestableRolesRequest.page_token` to this value. */
   nextPageToken?: string | undefined;
+  /** The Permissions testable on the requested resource. */
+  permissions?: PermissionList | undefined;
 }
 /** Request message for RemoveAttestationRule. */
 export interface RemoveAttestationRuleRequest {
@@ -1772,10 +1859,10 @@ export interface SignBlobProjectsServiceAccountsRequest extends SignBlobRequest 
 }
 /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The service account sign blob response. */
 export interface SignBlobResponse {
-  /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The id of the key used to sign the blob. */
-  keyId?: string | undefined;
   /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The signed blob. */
   signature?: string | undefined;
+  /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The id of the key used to sign the blob. */
+  keyId?: string | undefined;
 }
 /** Deprecated. [Migrate to Service Account Credentials API](https://cloud.google.com/iam/help/credentials/migrate-api). The service account sign JWT request. */
 export interface SignJwtRequest {
@@ -1823,6 +1910,14 @@ export interface TestIamPermissionsProjectsServiceAccountsRequest extends TestIa
 export type UndeleteWorkforcePoolRequest = DisableServiceAccountRequest;
 export interface UndeleteLocationsWorkforcePoolsRequest {
   /** Required. The name of the pool to undelete. Format: `locations/{location}/workforcePools/{workforce_pool_id}` */
+  name: string;
+  /** Request body */
+  body?: DisableServiceAccountRequest | undefined;
+}
+/** Request message for UndeleteWorkforcePoolInstalledApp. */
+export type UndeleteWorkforcePoolInstalledAppRequest = DisableServiceAccountRequest;
+export interface UndeleteLocationsWorkforcePoolsInstalledAppsRequest {
+  /** Required. The name of the workforce pool installed app to undelete. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}` */
   name: string;
   /** Request body */
   body?: DisableServiceAccountRequest | undefined;
@@ -1959,11 +2054,11 @@ export const addAttestationRuleProjectsLocationsWorkloadIdentityPools: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    840,
-    __c105,
+    928,
+    __c116,
     0,
   ) as any as S.Schema<AddAttestationRuleProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1986,11 +2081,11 @@ export const addAttestationRuleProjectsLocationsWorkloadIdentityPoolsNamespacesM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    952,
-    __c119,
+    1040,
+    __c130,
     0,
   ) as any as S.Schema<AddAttestationRuleProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2012,14 +2107,37 @@ export const createLocationsWorkforcePools: API.OperationMethod<
   CreateLocationsWorkforcePoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c130, 0) as any as S.Schema<CreateLocationsWorkforcePoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(1128, __c141, 0) as any as S.Schema<CreateLocationsWorkforcePoolsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateLocationsWorkforcePools",
+}));
+
+export type CreateLocationsWorkforcePoolsInstalledAppsError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Creates a new WorkforcePoolInstalledApp in a WorkforcePool. You cannot reuse the name of a deleted workforce pool installed app until 30 days after deletion. */
+export const createLocationsWorkforcePoolsInstalledApps: API.OperationMethod<
+  CreateLocationsWorkforcePoolsInstalledAppsRequest,
+  WorkforcePoolInstalledApp,
+  CreateLocationsWorkforcePoolsInstalledAppsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1224, __c153, 0) as any as S.Schema<CreateLocationsWorkforcePoolsInstalledAppsRequest>,
+  output: __S(1233, __c154, 1) as any as S.Schema<WorkforcePoolInstalledApp>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLocationsWorkforcePoolsInstalledApps",
 }));
 
 export type CreateLocationsWorkforcePoolsProvidersError =
@@ -2035,8 +2153,8 @@ export const createLocationsWorkforcePoolsProviders: API.OperationMethod<
   CreateLocationsWorkforcePoolsProvidersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c144, 0) as any as S.Schema<CreateLocationsWorkforcePoolsProvidersRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(1360, __c170, 0) as any as S.Schema<CreateLocationsWorkforcePoolsProvidersRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2058,8 +2176,8 @@ export const createLocationsWorkforcePoolsProvidersKeys: API.OperationMethod<
   CreateLocationsWorkforcePoolsProvidersKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c160, 0) as any as S.Schema<CreateLocationsWorkforcePoolsProvidersKeysRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateLocationsWorkforcePoolsProvidersKeysRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2082,11 +2200,11 @@ export const createLocationsWorkforcePoolsProvidersScimTenants: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    0,
-    __c0,
+    104,
+    __c13,
     0,
   ) as any as S.Schema<CreateLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
+  output: __S(112, __c14, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2109,11 +2227,11 @@ export const createLocationsWorkforcePoolsProvidersScimTenantsTokens: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    96,
-    __c12,
+    200,
+    __c25,
     0,
   ) as any as S.Schema<CreateLocationsWorkforcePoolsProvidersScimTenantsTokensRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<WorkforcePoolProviderScimToken>,
+  output: __S(208, __c26, 0) as any as S.Schema<WorkforcePoolProviderScimToken>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2135,8 +2253,8 @@ export const createOrganizationsRoles: API.OperationMethod<
   CreateOrganizationsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<CreateOrganizationsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(312, __c39, 0) as any as S.Schema<CreateOrganizationsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2158,8 +2276,8 @@ export const createProjectsLocationsOauthClients: API.OperationMethod<
   CreateProjectsLocationsOauthClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<CreateProjectsLocationsOauthClientsRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<OauthClient>,
+  input: __S(424, __c53, 0) as any as S.Schema<CreateProjectsLocationsOauthClientsRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<OauthClient>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2182,11 +2300,11 @@ export const createProjectsLocationsOauthClientsCredentials: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    432,
-    __c54,
+    536,
+    __c67,
     0,
   ) as any as S.Schema<CreateProjectsLocationsOauthClientsCredentialsRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<OauthClientCredential>,
+  output: __S(544, __c68, 0) as any as S.Schema<OauthClientCredential>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2208,8 +2326,8 @@ export const createProjectsLocationsWorkloadIdentityPools: API.OperationMethod<
   CreateProjectsLocationsWorkloadIdentityPoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<CreateProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(560, __c70, 0) as any as S.Schema<CreateProjectsLocationsWorkloadIdentityPoolsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2232,11 +2350,11 @@ export const createProjectsLocationsWorkloadIdentityPoolsNamespaces: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    488,
-    __c61,
+    584,
+    __c73,
     0,
   ) as any as S.Schema<CreateProjectsLocationsWorkloadIdentityPoolsNamespacesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2259,11 +2377,11 @@ export const createProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdenti
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    504,
-    __c63,
+    600,
+    __c75,
     0,
   ) as any as S.Schema<CreateProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2286,11 +2404,11 @@ export const createProjectsLocationsWorkloadIdentityPoolsProviders: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    520,
-    __c65,
+    616,
+    __c77,
     0,
   ) as any as S.Schema<CreateProjectsLocationsWorkloadIdentityPoolsProvidersRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2313,11 +2431,11 @@ export const createProjectsLocationsWorkloadIdentityPoolsProvidersKeys: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    536,
-    __c67,
+    632,
+    __c79,
     0,
   ) as any as S.Schema<CreateProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2334,8 +2452,8 @@ export const createProjectsRoles: API.OperationMethod<
   CreateProjectsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<CreateProjectsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(648, __c81, 0) as any as S.Schema<CreateProjectsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2358,8 +2476,8 @@ export const createProjectsServiceAccounts: API.OperationMethod<
   CreateProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(561, __c70, 1) as any as S.Schema<CreateProjectsServiceAccountsRequest>,
-  output: __S(568, __c71, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(657, __c82, 1) as any as S.Schema<CreateProjectsServiceAccountsRequest>,
+  output: __S(664, __c83, 0) as any as S.Schema<ServiceAccount>,
   errors: [ServiceAccountQuotaExceeded, NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2382,8 +2500,8 @@ export const createProjectsServiceAccountsKeys: API.OperationMethod<
   CreateProjectsServiceAccountsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(577, __c72, 1) as any as S.Schema<CreateProjectsServiceAccountsKeysRequest>,
-  output: __S(586, __c73, 2) as any as S.Schema<ServiceAccountKey>,
+  input: __S(673, __c84, 1) as any as S.Schema<CreateProjectsServiceAccountsKeysRequest>,
+  output: __S(682, __c85, 2) as any as S.Schema<ServiceAccountKey>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2406,14 +2524,37 @@ export const deleteLocationsWorkforcePools: API.OperationMethod<
   DeleteLocationsWorkforcePoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(688, __c86, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteLocationsWorkforcePools",
+}));
+
+export type DeleteLocationsWorkforcePoolsInstalledAppsError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Deletes a WorkforcePoolInstalledApp. You can undelete a workforce pool installed app for 30 days. After 30 days, deletion is permanent. You cannot update deleted workforce pool installed apps. However, you can view and list them. */
+export const deleteLocationsWorkforcePoolsInstalledApps: API.OperationMethod<
+  DeleteLocationsWorkforcePoolsInstalledAppsRequest,
+  WorkforcePoolInstalledApp,
+  DeleteLocationsWorkforcePoolsInstalledAppsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(696, __c87, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsInstalledAppsRequest>,
+  output: __S(1233, __c154, 1) as any as S.Schema<WorkforcePoolInstalledApp>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteLocationsWorkforcePoolsInstalledApps",
 }));
 
 export type DeleteLocationsWorkforcePoolsProvidersError =
@@ -2429,8 +2570,8 @@ export const deleteLocationsWorkforcePoolsProviders: API.OperationMethod<
   DeleteLocationsWorkforcePoolsProvidersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsProvidersRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(704, __c88, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsProvidersRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2452,8 +2593,8 @@ export const deleteLocationsWorkforcePoolsProvidersKeys: API.OperationMethod<
   DeleteLocationsWorkforcePoolsProvidersKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsProvidersKeysRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(712, __c89, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsProvidersKeysRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2476,11 +2617,11 @@ export const deleteLocationsWorkforcePoolsProvidersScimTenants: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    616,
-    __c77,
+    720,
+    __c90,
     0,
   ) as any as S.Schema<DeleteLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
+  output: __S(112, __c14, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2503,11 +2644,11 @@ export const deleteLocationsWorkforcePoolsProvidersScimTenantsTokens: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    624,
-    __c78,
+    728,
+    __c91,
     0,
   ) as any as S.Schema<DeleteLocationsWorkforcePoolsProvidersScimTenantsTokensRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<WorkforcePoolProviderScimToken>,
+  output: __S(208, __c26, 0) as any as S.Schema<WorkforcePoolProviderScimToken>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2529,8 +2670,8 @@ export const deleteLocationsWorkforcePoolsSubjects: API.OperationMethod<
   DeleteLocationsWorkforcePoolsSubjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsSubjectsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(736, __c92, 0) as any as S.Schema<DeleteLocationsWorkforcePoolsSubjectsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2552,8 +2693,8 @@ export const deleteOrganizationsRoles: API.OperationMethod<
   DeleteOrganizationsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<DeleteOrganizationsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(744, __c93, 0) as any as S.Schema<DeleteOrganizationsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2575,8 +2716,8 @@ export const deleteProjectsLocationsOauthClients: API.OperationMethod<
   DeleteProjectsLocationsOauthClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<DeleteProjectsLocationsOauthClientsRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<OauthClient>,
+  input: __S(752, __c94, 0) as any as S.Schema<DeleteProjectsLocationsOauthClientsRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<OauthClient>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2599,11 +2740,11 @@ export const deleteProjectsLocationsOauthClientsCredentials: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    656,
-    __c82,
+    760,
+    __c95,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsOauthClientsCredentialsRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<Empty>,
+  output: __S(768, __c96, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2625,8 +2766,8 @@ export const deleteProjectsLocationsWorkloadIdentityPools: API.OperationMethod<
   DeleteProjectsLocationsWorkloadIdentityPoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<DeleteProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(776, __c97, 0) as any as S.Schema<DeleteProjectsLocationsWorkloadIdentityPoolsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2649,11 +2790,11 @@ export const deleteProjectsLocationsWorkloadIdentityPoolsNamespaces: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    680,
-    __c85,
+    784,
+    __c98,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsWorkloadIdentityPoolsNamespacesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2676,11 +2817,11 @@ export const deleteProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdenti
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    688,
-    __c86,
+    792,
+    __c99,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2703,11 +2844,11 @@ export const deleteProjectsLocationsWorkloadIdentityPoolsProviders: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    696,
-    __c87,
+    800,
+    __c100,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsWorkloadIdentityPoolsProvidersRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2730,11 +2871,11 @@ export const deleteProjectsLocationsWorkloadIdentityPoolsProvidersKeys: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    704,
-    __c88,
+    808,
+    __c101,
     0,
   ) as any as S.Schema<DeleteProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2751,8 +2892,8 @@ export const deleteProjectsRoles: API.OperationMethod<
   DeleteProjectsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<DeleteProjectsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(816, __c102, 0) as any as S.Schema<DeleteProjectsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2774,8 +2915,8 @@ export const deleteProjectsServiceAccounts: API.OperationMethod<
   DeleteProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<DeleteProjectsServiceAccountsRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(824, __c103, 0) as any as S.Schema<DeleteProjectsServiceAccountsRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2797,8 +2938,8 @@ export const deleteProjectsServiceAccountsKeys: API.OperationMethod<
   DeleteProjectsServiceAccountsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<DeleteProjectsServiceAccountsKeysRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(832, __c104, 0) as any as S.Schema<DeleteProjectsServiceAccountsKeysRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2820,8 +2961,8 @@ export const disableProjectsServiceAccounts: API.OperationMethod<
   DisableProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<DisableProjectsServiceAccountsRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(840, __c105, 0) as any as S.Schema<DisableProjectsServiceAccountsRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2843,8 +2984,8 @@ export const disableProjectsServiceAccountsKeys: API.OperationMethod<
   DisableProjectsServiceAccountsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<DisableProjectsServiceAccountsKeysRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(848, __c106, 0) as any as S.Schema<DisableProjectsServiceAccountsKeysRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2866,8 +3007,8 @@ export const enableProjectsServiceAccounts: API.OperationMethod<
   EnableProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<EnableProjectsServiceAccountsRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(856, __c107, 0) as any as S.Schema<EnableProjectsServiceAccountsRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2889,8 +3030,8 @@ export const enableProjectsServiceAccountsKeys: API.OperationMethod<
   EnableProjectsServiceAccountsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(760, __c95, 0) as any as S.Schema<EnableProjectsServiceAccountsKeysRequest>,
-  output: __S(664, __c83, 0) as any as S.Schema<Empty>,
+  input: __S(864, __c108, 0) as any as S.Schema<EnableProjectsServiceAccountsKeysRequest>,
+  output: __S(768, __c96, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2912,8 +3053,8 @@ export const getIamPolicyLocationsWorkforcePools: API.OperationMethod<
   GetIamPolicyLocationsWorkforcePoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<GetIamPolicyLocationsWorkforcePoolsRequest>,
-  output: __S(790, __c98, 6) as any as S.Schema<Policy>,
+  input: __S(872, __c109, 0) as any as S.Schema<GetIamPolicyLocationsWorkforcePoolsRequest>,
+  output: __S(894, __c111, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2936,11 +3077,11 @@ export const getIamPolicyLocationsWorkforcePoolsProvidersScimTenants: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    800,
-    __c100,
+    904,
+    __c113,
     0,
   ) as any as S.Schema<GetIamPolicyLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(790, __c98, 6) as any as S.Schema<Policy>,
+  output: __S(894, __c111, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2963,11 +3104,11 @@ export const getIamPolicyProjectsLocationsWorkloadIdentityPools: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    808,
-    __c101,
+    912,
+    __c114,
     0,
   ) as any as S.Schema<GetIamPolicyProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(790, __c98, 6) as any as S.Schema<Policy>,
+  output: __S(894, __c111, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2989,8 +3130,8 @@ export const getIamPolicyProjectsServiceAccounts: API.OperationMethod<
   GetIamPolicyProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c102, 0) as any as S.Schema<GetIamPolicyProjectsServiceAccountsRequest>,
-  output: __S(790, __c98, 6) as any as S.Schema<Policy>,
+  input: __S(920, __c115, 0) as any as S.Schema<GetIamPolicyProjectsServiceAccountsRequest>,
+  output: __S(894, __c111, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3008,14 +3149,32 @@ export const getLocationsWorkforcePools: API.OperationMethod<
   GetLocationsWorkforcePoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(824, __c103, 0) as any as S.Schema<GetLocationsWorkforcePoolsRequest>,
-  output: __S(1051, __c131, 3) as any as S.Schema<WorkforcePool>,
+  input: __S(960, __c120, 0) as any as S.Schema<GetLocationsWorkforcePoolsRequest>,
+  output: __S(1139, __c142, 3) as any as S.Schema<WorkforcePool>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLocationsWorkforcePools",
+}));
+
+export type GetLocationsWorkforcePoolsInstalledAppsError = NotFound | Forbidden | GcpOpError;
+/** Gets an individual WorkforcePoolInstalledApp. */
+export const getLocationsWorkforcePoolsInstalledApps: API.OperationMethod<
+  GetLocationsWorkforcePoolsInstalledAppsRequest,
+  WorkforcePoolInstalledApp,
+  GetLocationsWorkforcePoolsInstalledAppsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(968, __c121, 0) as any as S.Schema<GetLocationsWorkforcePoolsInstalledAppsRequest>,
+  output: __S(1233, __c154, 1) as any as S.Schema<WorkforcePoolInstalledApp>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetLocationsWorkforcePoolsInstalledApps",
 }));
 
 export type GetLocationsWorkforcePoolsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -3026,8 +3185,8 @@ export const getLocationsWorkforcePoolsOperations: API.OperationMethod<
   GetLocationsWorkforcePoolsOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c104, 0) as any as S.Schema<GetLocationsWorkforcePoolsOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(976, __c122, 0) as any as S.Schema<GetLocationsWorkforcePoolsOperationsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3044,8 +3203,8 @@ export const getLocationsWorkforcePoolsProviders: API.OperationMethod<
   GetLocationsWorkforcePoolsProvidersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(872, __c109, 0) as any as S.Schema<GetLocationsWorkforcePoolsProvidersRequest>,
-  output: __S(1190, __c148, 6) as any as S.Schema<WorkforcePoolProvider>,
+  input: __S(984, __c123, 0) as any as S.Schema<GetLocationsWorkforcePoolsProvidersRequest>,
+  output: __S(1398, __c174, 6) as any as S.Schema<WorkforcePoolProvider>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3062,8 +3221,8 @@ export const getLocationsWorkforcePoolsProvidersKeys: API.OperationMethod<
   GetLocationsWorkforcePoolsProvidersKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c110, 0) as any as S.Schema<GetLocationsWorkforcePoolsProvidersKeysRequest>,
-  output: __S(1296, __c162, 0) as any as S.Schema<WorkforcePoolProviderKey>,
+  input: __S(992, __c124, 0) as any as S.Schema<GetLocationsWorkforcePoolsProvidersKeysRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<WorkforcePoolProviderKey>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3084,11 +3243,11 @@ export const getLocationsWorkforcePoolsProvidersKeysOperations: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    888,
-    __c111,
+    1000,
+    __c125,
     0,
   ) as any as S.Schema<GetLocationsWorkforcePoolsProvidersKeysOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3106,11 +3265,11 @@ export const getLocationsWorkforcePoolsProvidersOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    896,
-    __c112,
+    1008,
+    __c126,
     0,
   ) as any as S.Schema<GetLocationsWorkforcePoolsProvidersOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3128,11 +3287,11 @@ export const getLocationsWorkforcePoolsProvidersScimTenants: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    904,
-    __c113,
+    1016,
+    __c127,
     0,
   ) as any as S.Schema<GetLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
+  output: __S(112, __c14, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3153,11 +3312,11 @@ export const getLocationsWorkforcePoolsProvidersScimTenantsTokens: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    912,
-    __c114,
+    1024,
+    __c128,
     0,
   ) as any as S.Schema<GetLocationsWorkforcePoolsProvidersScimTenantsTokensRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<WorkforcePoolProviderScimToken>,
+  output: __S(208, __c26, 0) as any as S.Schema<WorkforcePoolProviderScimToken>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3175,17 +3334,39 @@ export const getLocationsWorkforcePoolsSubjectsOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    920,
-    __c115,
+    1032,
+    __c129,
     0,
   ) as any as S.Schema<GetLocationsWorkforcePoolsSubjectsOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLocationsWorkforcePoolsSubjectsOperations",
+}));
+
+export type GetOrganizationsLocationsWorkloadIdentityPoolsError = NotFound | Forbidden | GcpOpError;
+/** Gets an individual WorkloadIdentityPool. */
+export const getOrganizationsLocationsWorkloadIdentityPools: API.OperationMethod<
+  GetOrganizationsLocationsWorkloadIdentityPoolsRequest,
+  WorkloadIdentityPool,
+  GetOrganizationsLocationsWorkloadIdentityPoolsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1048,
+    __c131,
+    0,
+  ) as any as S.Schema<GetOrganizationsLocationsWorkloadIdentityPoolsRequest>,
+  output: __S(579, __c72, 3) as any as S.Schema<WorkloadIdentityPool>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOrganizationsLocationsWorkloadIdentityPools",
 }));
 
 export type GetOrganizationsRolesError = NotFound | Forbidden | GcpOpError;
@@ -3196,8 +3377,8 @@ export const getOrganizationsRoles: API.OperationMethod<
   GetOrganizationsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c116, 0) as any as S.Schema<GetOrganizationsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(1056, __c132, 0) as any as S.Schema<GetOrganizationsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3214,8 +3395,8 @@ export const getProjectsLocationsOauthClients: API.OperationMethod<
   GetProjectsLocationsOauthClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(936, __c117, 0) as any as S.Schema<GetProjectsLocationsOauthClientsRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<OauthClient>,
+  input: __S(1064, __c133, 0) as any as S.Schema<GetProjectsLocationsOauthClientsRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<OauthClient>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3232,8 +3413,12 @@ export const getProjectsLocationsOauthClientsCredentials: API.OperationMethod<
   GetProjectsLocationsOauthClientsCredentialsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c118, 0) as any as S.Schema<GetProjectsLocationsOauthClientsCredentialsRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<OauthClientCredential>,
+  input: __S(
+    1072,
+    __c134,
+    0,
+  ) as any as S.Schema<GetProjectsLocationsOauthClientsCredentialsRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<OauthClientCredential>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3250,8 +3435,8 @@ export const getProjectsLocationsWorkloadIdentityPools: API.OperationMethod<
   GetProjectsLocationsWorkloadIdentityPoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c120, 0) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(483, __c60, 3) as any as S.Schema<WorkloadIdentityPool>,
+  input: __S(1080, __c135, 0) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsRequest>,
+  output: __S(579, __c72, 3) as any as S.Schema<WorkloadIdentityPool>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3272,11 +3457,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsNamespaces: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    968,
-    __c121,
+    1088,
+    __c136,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsNamespacesRequest>,
-  output: __S(497, __c62, 1) as any as S.Schema<WorkloadIdentityPoolNamespace>,
+  output: __S(593, __c74, 1) as any as S.Schema<WorkloadIdentityPoolNamespace>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3297,11 +3482,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitie
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    976,
-    __c122,
+    1096,
+    __c137,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(512, __c64, 0) as any as S.Schema<WorkloadIdentityPoolManagedIdentity>,
+  output: __S(608, __c76, 0) as any as S.Schema<WorkloadIdentityPoolManagedIdentity>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3322,11 +3507,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitie
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    984,
-    __c123,
+    1104,
+    __c138,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3347,11 +3532,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitie
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    992,
-    __c124,
+    1112,
+    __c139,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesWorkloadSourcesOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3372,11 +3557,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsNamespacesOperations: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1000,
-    __c125,
+    1120,
+    __c140,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsNamespacesOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3397,11 +3582,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsOperations: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1008,
-    __c126,
+    1144,
+    __c143,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3422,11 +3607,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsProviders: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1016,
-    __c127,
+    1152,
+    __c144,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsProvidersRequest>,
-  output: __S(531, __c66, 3) as any as S.Schema<WorkloadIdentityPoolProvider>,
+  output: __S(627, __c78, 3) as any as S.Schema<WorkloadIdentityPoolProvider>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3447,11 +3632,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsProvidersKeys: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1024,
-    __c128,
+    1160,
+    __c145,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest>,
-  output: __S(544, __c68, 0) as any as S.Schema<WorkloadIdentityPoolProviderKey>,
+  output: __S(640, __c80, 0) as any as S.Schema<WorkloadIdentityPoolProviderKey>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3472,11 +3657,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsProvidersKeysOperations: A
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1032,
-    __c129,
+    1168,
+    __c146,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsProvidersKeysOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3497,11 +3682,11 @@ export const getProjectsLocationsWorkloadIdentityPoolsProvidersOperations: API.O
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1056,
-    __c132,
+    1176,
+    __c147,
     0,
   ) as any as S.Schema<GetProjectsLocationsWorkloadIdentityPoolsProvidersOperationsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3518,8 +3703,8 @@ export const getProjectsRoles: API.OperationMethod<
   GetProjectsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1064, __c133, 0) as any as S.Schema<GetProjectsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(1184, __c148, 0) as any as S.Schema<GetProjectsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3536,8 +3721,8 @@ export const getProjectsServiceAccounts: API.OperationMethod<
   GetProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c134, 0) as any as S.Schema<GetProjectsServiceAccountsRequest>,
-  output: __S(568, __c71, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(1192, __c149, 0) as any as S.Schema<GetProjectsServiceAccountsRequest>,
+  output: __S(664, __c83, 0) as any as S.Schema<ServiceAccount>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3554,8 +3739,8 @@ export const getProjectsServiceAccountsKeys: API.OperationMethod<
   GetProjectsServiceAccountsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1080, __c135, 0) as any as S.Schema<GetProjectsServiceAccountsKeysRequest>,
-  output: __S(586, __c73, 2) as any as S.Schema<ServiceAccountKey>,
+  input: __S(1200, __c150, 0) as any as S.Schema<GetProjectsServiceAccountsKeysRequest>,
+  output: __S(682, __c85, 2) as any as S.Schema<ServiceAccountKey>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3568,8 +3753,8 @@ export type GetRolesError = NotFound | Forbidden | GcpOpError;
 /** Gets the definition of a Role. */
 export const getRoles: API.OperationMethod<GetRolesRequest, Role, GetRolesError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(1088, __c136, 0) as any as S.Schema<GetRolesRequest>,
-    output: __S(224, __c28, 0) as any as S.Schema<Role>,
+    input: __S(1208, __c151, 0) as any as S.Schema<GetRolesRequest>,
+    output: __S(328, __c41, 0) as any as S.Schema<Role>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -3586,8 +3771,8 @@ export const lintPolicyIamPolicies: API.OperationMethod<
   LintPolicyIamPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1097, __c137, 1) as any as S.Schema<LintPolicyIamPoliciesRequest>,
-  output: __S(1100, __c137, 4) as any as S.Schema<LintPolicyResponse>,
+  input: __S(1217, __c152, 1) as any as S.Schema<LintPolicyIamPoliciesRequest>,
+  output: __S(1220, __c152, 4) as any as S.Schema<LintPolicyResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3609,11 +3794,11 @@ export const listAttestationRulesProjectsLocationsWorkloadIdentityPools: API.Pag
   ListAttestationRulesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1104,
-    __c138,
+    1240,
+    __c155,
     0,
   ) as any as S.Schema<ListAttestationRulesProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(1112, __c139, 0) as any as S.Schema<ListAttestationRulesResponse>,
+  output: __S(1248, __c156, 0) as any as S.Schema<ListAttestationRulesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3636,11 +3821,11 @@ export const listAttestationRulesProjectsLocationsWorkloadIdentityPoolsNamespace
   ListAttestationRulesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1128,
-    __c141,
+    1264,
+    __c158,
     0,
   ) as any as S.Schema<ListAttestationRulesProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(1112, __c139, 0) as any as S.Schema<ListAttestationRulesResponse>,
+  output: __S(1248, __c156, 0) as any as S.Schema<ListAttestationRulesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3659,14 +3844,34 @@ export const listLocationsWorkforcePools: API.PaginatedOperationMethod<
   GcpOpContext,
   ListWorkforcePoolsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1136, __c142, 0) as any as S.Schema<ListLocationsWorkforcePoolsRequest>,
-  output: __S(1138, __c142, 2) as any as S.Schema<ListWorkforcePoolsResponse>,
+  input: __S(1272, __c159, 0) as any as S.Schema<ListLocationsWorkforcePoolsRequest>,
+  output: __S(1274, __c159, 2) as any as S.Schema<ListWorkforcePoolsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLocationsWorkforcePools",
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
+
+export type ListLocationsWorkforcePoolsInstalledAppsError = NotFound | Forbidden | GcpOpError;
+/** Lists all non-deleted WorkforcePoolInstalledApps in a WorkforcePool. If `show_deleted` is set to `true`, then deleted installed apps are also listed. */
+export const listLocationsWorkforcePoolsInstalledApps: API.PaginatedOperationMethod<
+  ListLocationsWorkforcePoolsInstalledAppsRequest,
+  ListWorkforcePoolInstalledAppsResponse,
+  ListLocationsWorkforcePoolsInstalledAppsError,
+  GcpOpContext,
+  ListWorkforcePoolInstalledAppsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(1280, __c160, 0) as any as S.Schema<ListLocationsWorkforcePoolsInstalledAppsRequest>,
+  output: __S(1282, __c160, 2) as any as S.Schema<ListWorkforcePoolInstalledAppsResponse>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLocationsWorkforcePoolsInstalledApps",
   pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
 })) as any;
 
@@ -3679,8 +3884,8 @@ export const listLocationsWorkforcePoolsProviders: API.PaginatedOperationMethod<
   GcpOpContext,
   ListWorkforcePoolProvidersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1144, __c143, 0) as any as S.Schema<ListLocationsWorkforcePoolsProvidersRequest>,
-  output: __S(1146, __c143, 2) as any as S.Schema<ListWorkforcePoolProvidersResponse>,
+  input: __S(1288, __c161, 0) as any as S.Schema<ListLocationsWorkforcePoolsProvidersRequest>,
+  output: __S(1290, __c161, 2) as any as S.Schema<ListWorkforcePoolProvidersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3699,8 +3904,8 @@ export const listLocationsWorkforcePoolsProvidersKeys: API.PaginatedOperationMet
   GcpOpContext,
   ListWorkforcePoolProviderKeysResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1192, __c149, 0) as any as S.Schema<ListLocationsWorkforcePoolsProvidersKeysRequest>,
-  output: __S(1194, __c149, 2) as any as S.Schema<ListWorkforcePoolProviderKeysResponse>,
+  input: __S(1296, __c162, 0) as any as S.Schema<ListLocationsWorkforcePoolsProvidersKeysRequest>,
+  output: __S(1298, __c162, 2) as any as S.Schema<ListWorkforcePoolProviderKeysResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3723,11 +3928,11 @@ export const listLocationsWorkforcePoolsProvidersScimTenants: API.PaginatedOpera
   ListWorkforcePoolProviderScimTenantsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1200,
-    __c150,
+    1304,
+    __c163,
     0,
   ) as any as S.Schema<ListLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(1202, __c150, 2) as any as S.Schema<ListWorkforcePoolProviderScimTenantsResponse>,
+  output: __S(1306, __c163, 2) as any as S.Schema<ListWorkforcePoolProviderScimTenantsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3750,17 +3955,44 @@ export const listLocationsWorkforcePoolsProvidersScimTenantsTokens: API.Paginate
   ListWorkforcePoolProviderScimTokensResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1208,
-    __c151,
+    1312,
+    __c164,
     0,
   ) as any as S.Schema<ListLocationsWorkforcePoolsProvidersScimTenantsTokensRequest>,
-  output: __S(1210, __c151, 2) as any as S.Schema<ListWorkforcePoolProviderScimTokensResponse>,
+  output: __S(1314, __c164, 2) as any as S.Schema<ListWorkforcePoolProviderScimTokensResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLocationsWorkforcePoolsProvidersScimTenantsTokens",
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
+
+export type ListOrganizationsLocationsWorkloadIdentityPoolsError =
+  | NotFound
+  | Forbidden
+  | GcpOpError;
+/** Lists all non-deleted WorkloadIdentityPools in a project. If `show_deleted` is set to `true`, then deleted pools are also listed. */
+export const listOrganizationsLocationsWorkloadIdentityPools: API.PaginatedOperationMethod<
+  ListOrganizationsLocationsWorkloadIdentityPoolsRequest,
+  ListWorkloadIdentityPoolsResponse,
+  ListOrganizationsLocationsWorkloadIdentityPoolsError,
+  GcpOpContext,
+  ListWorkloadIdentityPoolsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
+  input: __S(
+    1320,
+    __c165,
+    0,
+  ) as any as S.Schema<ListOrganizationsLocationsWorkloadIdentityPoolsRequest>,
+  output: __S(1329, __c166, 1) as any as S.Schema<ListWorkloadIdentityPoolsResponse>,
+  errors: [NotFound, Forbidden],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListOrganizationsLocationsWorkloadIdentityPools",
   pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
 })) as any;
 
@@ -3773,8 +4005,8 @@ export const listOrganizationsRoles: API.PaginatedOperationMethod<
   GcpOpContext,
   ListRolesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1216, __c152, 0) as any as S.Schema<ListOrganizationsRolesRequest>,
-  output: __S(1225, __c153, 1) as any as S.Schema<ListRolesResponse>,
+  input: __S(1336, __c167, 0) as any as S.Schema<ListOrganizationsRolesRequest>,
+  output: __S(1344, __c168, 0) as any as S.Schema<ListRolesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3793,8 +4025,8 @@ export const listProjectsLocationsOauthClients: API.PaginatedOperationMethod<
   GcpOpContext,
   ListOauthClientsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1232, __c154, 0) as any as S.Schema<ListProjectsLocationsOauthClientsRequest>,
-  output: __S(1234, __c154, 2) as any as S.Schema<ListOauthClientsResponse>,
+  input: __S(1400, __c175, 0) as any as S.Schema<ListProjectsLocationsOauthClientsRequest>,
+  output: __S(1402, __c175, 2) as any as S.Schema<ListOauthClientsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3813,11 +4045,11 @@ export const listProjectsLocationsOauthClientsCredentials: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1240,
-    __c155,
+    1408,
+    __c176,
     0,
   ) as any as S.Schema<ListProjectsLocationsOauthClientsCredentialsRequest>,
-  output: __S(1242, __c155, 2) as any as S.Schema<ListOauthClientCredentialsResponse>,
+  output: __S(1410, __c176, 2) as any as S.Schema<ListOauthClientCredentialsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3835,8 +4067,8 @@ export const listProjectsLocationsWorkloadIdentityPools: API.PaginatedOperationM
   GcpOpContext,
   ListWorkloadIdentityPoolsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1248, __c156, 0) as any as S.Schema<ListProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(1250, __c156, 2) as any as S.Schema<ListWorkloadIdentityPoolsResponse>,
+  input: __S(1416, __c177, 0) as any as S.Schema<ListProjectsLocationsWorkloadIdentityPoolsRequest>,
+  output: __S(1329, __c166, 1) as any as S.Schema<ListWorkloadIdentityPoolsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3859,11 +4091,11 @@ export const listProjectsLocationsWorkloadIdentityPoolsNamespaces: API.Paginated
   ListWorkloadIdentityPoolNamespacesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1256,
-    __c157,
+    1424,
+    __c178,
     0,
   ) as any as S.Schema<ListProjectsLocationsWorkloadIdentityPoolsNamespacesRequest>,
-  output: __S(1258, __c157, 2) as any as S.Schema<ListWorkloadIdentityPoolNamespacesResponse>,
+  output: __S(1426, __c178, 2) as any as S.Schema<ListWorkloadIdentityPoolNamespacesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3886,13 +4118,13 @@ export const listProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentiti
   ListWorkloadIdentityPoolManagedIdentitiesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1264,
-    __c158,
+    1432,
+    __c179,
     0,
   ) as any as S.Schema<ListProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
   output: __S(
-    1266,
-    __c158,
+    1434,
+    __c179,
     2,
   ) as any as S.Schema<ListWorkloadIdentityPoolManagedIdentitiesResponse>,
   errors: [NotFound, Forbidden],
@@ -3917,11 +4149,11 @@ export const listProjectsLocationsWorkloadIdentityPoolsProviders: API.PaginatedO
   ListWorkloadIdentityPoolProvidersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1272,
-    __c159,
+    1440,
+    __c180,
     0,
   ) as any as S.Schema<ListProjectsLocationsWorkloadIdentityPoolsProvidersRequest>,
-  output: __S(1274, __c159, 2) as any as S.Schema<ListWorkloadIdentityPoolProvidersResponse>,
+  output: __S(1442, __c180, 2) as any as S.Schema<ListWorkloadIdentityPoolProvidersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3944,11 +4176,11 @@ export const listProjectsLocationsWorkloadIdentityPoolsProvidersKeys: API.Pagina
   ListWorkloadIdentityPoolProviderKeysResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    1304,
-    __c163,
+    1448,
+    __c181,
     0,
   ) as any as S.Schema<ListProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest>,
-  output: __S(1306, __c163, 2) as any as S.Schema<ListWorkloadIdentityPoolProviderKeysResponse>,
+  output: __S(1450, __c181, 2) as any as S.Schema<ListWorkloadIdentityPoolProviderKeysResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3967,8 +4199,8 @@ export const listProjectsRoles: API.PaginatedOperationMethod<
   GcpOpContext,
   ListRolesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1312, __c164, 0) as any as S.Schema<ListProjectsRolesRequest>,
-  output: __S(1225, __c153, 1) as any as S.Schema<ListRolesResponse>,
+  input: __S(1456, __c182, 0) as any as S.Schema<ListProjectsRolesRequest>,
+  output: __S(1344, __c168, 0) as any as S.Schema<ListRolesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3987,8 +4219,8 @@ export const listProjectsServiceAccounts: API.PaginatedOperationMethod<
   GcpOpContext,
   ListServiceAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1320, __c165, 0) as any as S.Schema<ListProjectsServiceAccountsRequest>,
-  output: __S(1322, __c165, 2) as any as S.Schema<ListServiceAccountsResponse>,
+  input: __S(1464, __c183, 0) as any as S.Schema<ListProjectsServiceAccountsRequest>,
+  output: __S(1466, __c183, 2) as any as S.Schema<ListServiceAccountsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4006,8 +4238,8 @@ export const listProjectsServiceAccountsKeys: API.OperationMethod<
   ListProjectsServiceAccountsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c166, 0) as any as S.Schema<ListProjectsServiceAccountsKeysRequest>,
-  output: __S(1330, __c166, 2) as any as S.Schema<ListServiceAccountKeysResponse>,
+  input: __S(1472, __c184, 0) as any as S.Schema<ListProjectsServiceAccountsKeysRequest>,
+  output: __S(1474, __c184, 2) as any as S.Schema<ListServiceAccountKeysResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4025,8 +4257,8 @@ export const listRoles: API.PaginatedOperationMethod<
   GcpOpContext,
   ListRolesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1336, __c167, 0) as any as S.Schema<ListRolesRequest>,
-  output: __S(1225, __c153, 1) as any as S.Schema<ListRolesResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<ListRolesRequest>,
+  output: __S(1344, __c168, 0) as any as S.Schema<ListRolesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4049,14 +4281,37 @@ export const patchLocationsWorkforcePools: API.OperationMethod<
   PatchLocationsWorkforcePoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c168, 0) as any as S.Schema<PatchLocationsWorkforcePoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(32, __c4, 0) as any as S.Schema<PatchLocationsWorkforcePoolsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchLocationsWorkforcePools",
+}));
+
+export type PatchLocationsWorkforcePoolsInstalledAppsError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Updates an existing WorkforcePoolInstalledApp. */
+export const patchLocationsWorkforcePoolsInstalledApps: API.OperationMethod<
+  PatchLocationsWorkforcePoolsInstalledAppsRequest,
+  WorkforcePoolInstalledApp,
+  PatchLocationsWorkforcePoolsInstalledAppsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<PatchLocationsWorkforcePoolsInstalledAppsRequest>,
+  output: __S(1233, __c154, 1) as any as S.Schema<WorkforcePoolInstalledApp>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchLocationsWorkforcePoolsInstalledApps",
 }));
 
 export type PatchLocationsWorkforcePoolsProvidersError =
@@ -4072,8 +4327,8 @@ export const patchLocationsWorkforcePoolsProviders: API.OperationMethod<
   PatchLocationsWorkforcePoolsProvidersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1352, __c169, 0) as any as S.Schema<PatchLocationsWorkforcePoolsProvidersRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(48, __c6, 0) as any as S.Schema<PatchLocationsWorkforcePoolsProvidersRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4096,11 +4351,11 @@ export const patchLocationsWorkforcePoolsProvidersScimTenants: API.OperationMeth
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1360,
-    __c170,
+    56,
+    __c7,
     0,
   ) as any as S.Schema<PatchLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
+  output: __S(112, __c14, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4123,17 +4378,44 @@ export const patchLocationsWorkforcePoolsProvidersScimTenantsTokens: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1368,
-    __c171,
+    64,
+    __c8,
     0,
   ) as any as S.Schema<PatchLocationsWorkforcePoolsProvidersScimTenantsTokensRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<WorkforcePoolProviderScimToken>,
+  output: __S(208, __c26, 0) as any as S.Schema<WorkforcePoolProviderScimToken>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchLocationsWorkforcePoolsProvidersScimTenantsTokens",
+}));
+
+export type PatchOrganizationsLocationsWorkloadIdentityPoolsError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Updates an existing WorkloadIdentityPool. */
+export const patchOrganizationsLocationsWorkloadIdentityPools: API.OperationMethod<
+  PatchOrganizationsLocationsWorkloadIdentityPoolsRequest,
+  Operation,
+  PatchOrganizationsLocationsWorkloadIdentityPoolsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    72,
+    __c9,
+    0,
+  ) as any as S.Schema<PatchOrganizationsLocationsWorkloadIdentityPoolsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchOrganizationsLocationsWorkloadIdentityPools",
 }));
 
 export type PatchOrganizationsRolesError =
@@ -4149,8 +4431,8 @@ export const patchOrganizationsRoles: API.OperationMethod<
   PatchOrganizationsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c172, 0) as any as S.Schema<PatchOrganizationsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(80, __c10, 0) as any as S.Schema<PatchOrganizationsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4172,8 +4454,8 @@ export const patchProjectsLocationsOauthClients: API.OperationMethod<
   PatchProjectsLocationsOauthClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<PatchProjectsLocationsOauthClientsRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<OauthClient>,
+  input: __S(88, __c11, 0) as any as S.Schema<PatchProjectsLocationsOauthClientsRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<OauthClient>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4195,8 +4477,8 @@ export const patchProjectsLocationsOauthClientsCredentials: API.OperationMethod<
   PatchProjectsLocationsOauthClientsCredentialsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<PatchProjectsLocationsOauthClientsCredentialsRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<OauthClientCredential>,
+  input: __S(96, __c12, 0) as any as S.Schema<PatchProjectsLocationsOauthClientsCredentialsRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<OauthClientCredential>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4218,8 +4500,8 @@ export const patchProjectsLocationsWorkloadIdentityPools: API.OperationMethod<
   PatchProjectsLocationsWorkloadIdentityPoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<PatchProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(120, __c15, 0) as any as S.Schema<PatchProjectsLocationsWorkloadIdentityPoolsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4242,11 +4524,11 @@ export const patchProjectsLocationsWorkloadIdentityPoolsNamespaces: API.Operatio
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    40,
-    __c5,
+    128,
+    __c16,
     0,
   ) as any as S.Schema<PatchProjectsLocationsWorkloadIdentityPoolsNamespacesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4269,11 +4551,11 @@ export const patchProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentit
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    48,
-    __c6,
+    136,
+    __c17,
     0,
   ) as any as S.Schema<PatchProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4296,11 +4578,11 @@ export const patchProjectsLocationsWorkloadIdentityPoolsProviders: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    56,
-    __c7,
+    144,
+    __c18,
     0,
   ) as any as S.Schema<PatchProjectsLocationsWorkloadIdentityPoolsProvidersRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4317,8 +4599,8 @@ export const patchProjectsRoles: API.OperationMethod<
   PatchProjectsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<PatchProjectsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(152, __c19, 0) as any as S.Schema<PatchProjectsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4340,8 +4622,8 @@ export const patchProjectsServiceAccounts: API.OperationMethod<
   PatchProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(73, __c9, 1) as any as S.Schema<PatchProjectsServiceAccountsRequest>,
-  output: __S(568, __c71, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(161, __c20, 1) as any as S.Schema<PatchProjectsServiceAccountsRequest>,
+  output: __S(664, __c83, 0) as any as S.Schema<ServiceAccount>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4363,8 +4645,8 @@ export const queryAuditableServicesIamPolicies: API.OperationMethod<
   QueryAuditableServicesIamPoliciesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c10, 1) as any as S.Schema<QueryAuditableServicesIamPoliciesRequest>,
-  output: __S(84, __c10, 4) as any as S.Schema<QueryAuditableServicesResponse>,
+  input: __S(169, __c21, 1) as any as S.Schema<QueryAuditableServicesIamPoliciesRequest>,
+  output: __S(172, __c21, 4) as any as S.Schema<QueryAuditableServicesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4386,8 +4668,8 @@ export const queryGrantableRolesRoles: API.OperationMethod<
   QueryGrantableRolesRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(89, __c11, 1) as any as S.Schema<QueryGrantableRolesRolesRequest>,
-  output: __S(1225, __c153, 1) as any as S.Schema<QueryGrantableRolesResponse>,
+  input: __S(177, __c22, 1) as any as S.Schema<QueryGrantableRolesRolesRequest>,
+  output: __S(178, __c22, 2) as any as S.Schema<QueryGrantableRolesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4410,8 +4692,8 @@ export const queryTestablePermissionsPermissions: API.OperationMethod<
   QueryTestablePermissionsPermissionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(113, __c14, 1) as any as S.Schema<QueryTestablePermissionsPermissionsRequest>,
-  output: __S(116, __c14, 4) as any as S.Schema<QueryTestablePermissionsResponse>,
+  input: __S(185, __c23, 1) as any as S.Schema<QueryTestablePermissionsPermissionsRequest>,
+  output: __S(188, __c23, 4) as any as S.Schema<QueryTestablePermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4434,11 +4716,11 @@ export const removeAttestationRuleProjectsLocationsWorkloadIdentityPools: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    120,
-    __c15,
+    192,
+    __c24,
     0,
   ) as any as S.Schema<RemoveAttestationRuleProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4461,11 +4743,11 @@ export const removeAttestationRuleProjectsLocationsWorkloadIdentityPoolsNamespac
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    128,
-    __c16,
+    216,
+    __c27,
     0,
   ) as any as S.Schema<RemoveAttestationRuleProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4488,11 +4770,11 @@ export const revokeSessionsLocationsWorkforcePoolsSubjects: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    136,
-    __c17,
+    224,
+    __c28,
     0,
   ) as any as S.Schema<RevokeSessionsLocationsWorkforcePoolsSubjectsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4515,11 +4797,11 @@ export const setAttestationRulesProjectsLocationsWorkloadIdentityPools: API.Oper
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    144,
-    __c18,
+    232,
+    __c29,
     0,
   ) as any as S.Schema<SetAttestationRulesProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4542,11 +4824,11 @@ export const setAttestationRulesProjectsLocationsWorkloadIdentityPoolsNamespaces
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    160,
-    __c20,
+    248,
+    __c31,
     0,
   ) as any as S.Schema<SetAttestationRulesProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4568,8 +4850,8 @@ export const setIamPolicyLocationsWorkforcePools: API.OperationMethod<
   SetIamPolicyLocationsWorkforcePoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<SetIamPolicyLocationsWorkforcePoolsRequest>,
-  output: __S(790, __c98, 6) as any as S.Schema<Policy>,
+  input: __S(256, __c32, 0) as any as S.Schema<SetIamPolicyLocationsWorkforcePoolsRequest>,
+  output: __S(894, __c111, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4592,11 +4874,11 @@ export const setIamPolicyLocationsWorkforcePoolsProvidersScimTenants: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    184,
-    __c23,
+    272,
+    __c34,
     0,
   ) as any as S.Schema<SetIamPolicyLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(790, __c98, 6) as any as S.Schema<Policy>,
+  output: __S(894, __c111, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4619,11 +4901,11 @@ export const setIamPolicyProjectsLocationsWorkloadIdentityPools: API.OperationMe
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    192,
-    __c24,
+    280,
+    __c35,
     0,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(790, __c98, 6) as any as S.Schema<Policy>,
+  output: __S(894, __c111, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4645,8 +4927,8 @@ export const setIamPolicyProjectsServiceAccounts: API.OperationMethod<
   SetIamPolicyProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<SetIamPolicyProjectsServiceAccountsRequest>,
-  output: __S(790, __c98, 6) as any as S.Schema<Policy>,
+  input: __S(288, __c36, 0) as any as S.Schema<SetIamPolicyProjectsServiceAccountsRequest>,
+  output: __S(894, __c111, 6) as any as S.Schema<Policy>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4669,8 +4951,8 @@ export const signBlobProjectsServiceAccounts: API.OperationMethod<
   SignBlobProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(233, __c29, 1) as any as S.Schema<SignBlobProjectsServiceAccountsRequest>,
-  output: __S(234, __c29, 2) as any as S.Schema<SignBlobResponse>,
+  input: __S(297, __c37, 1) as any as S.Schema<SignBlobProjectsServiceAccountsRequest>,
+  output: __S(298, __c37, 2) as any as S.Schema<SignBlobResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4693,8 +4975,8 @@ export const signJwtProjectsServiceAccounts: API.OperationMethod<
   SignJwtProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(241, __c30, 1) as any as S.Schema<SignJwtProjectsServiceAccountsRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<SignJwtResponse>,
+  input: __S(305, __c38, 1) as any as S.Schema<SignJwtProjectsServiceAccountsRequest>,
+  output: __S(306, __c38, 2) as any as S.Schema<SignJwtResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4717,8 +4999,8 @@ export const testIamPermissionsLocationsWorkforcePools: API.OperationMethod<
   TestIamPermissionsLocationsWorkforcePoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<TestIamPermissionsLocationsWorkforcePoolsRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<TestIamPermissionsLocationsWorkforcePoolsRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4741,11 +5023,11 @@ export const testIamPermissionsLocationsWorkforcePoolsProvidersScimTenants: API.
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    264,
-    __c33,
+    352,
+    __c44,
     0,
   ) as any as S.Schema<TestIamPermissionsLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(344, __c43, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4768,11 +5050,11 @@ export const testIamPermissionsProjectsLocationsWorkloadIdentityPools: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    272,
-    __c34,
+    360,
+    __c45,
     0,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(344, __c43, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4794,8 +5076,8 @@ export const testIamPermissionsProjectsServiceAccounts: API.OperationMethod<
   TestIamPermissionsProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<TestIamPermissionsProjectsServiceAccountsRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<TestIamPermissionsProjectsServiceAccountsRequest>,
+  output: __S(344, __c43, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4818,14 +5100,37 @@ export const undeleteLocationsWorkforcePools: API.OperationMethod<
   UndeleteLocationsWorkforcePoolsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(376, __c47, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UndeleteLocationsWorkforcePools",
+}));
+
+export type UndeleteLocationsWorkforcePoolsInstalledAppsError =
+  | NotFound
+  | Forbidden
+  | BadRequest
+  | Conflict
+  | GcpOpError;
+/** Undeletes a WorkforcePoolInstalledApp, as long as it was deleted fewer than 30 days ago. */
+export const undeleteLocationsWorkforcePoolsInstalledApps: API.OperationMethod<
+  UndeleteLocationsWorkforcePoolsInstalledAppsRequest,
+  WorkforcePoolInstalledApp,
+  UndeleteLocationsWorkforcePoolsInstalledAppsError,
+  GcpOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c48, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsInstalledAppsRequest>,
+  output: __S(1233, __c154, 1) as any as S.Schema<WorkforcePoolInstalledApp>,
+  errors: [NotFound, Forbidden, BadRequest, Conflict],
+  serviceErrors: GcpServiceErrors,
+  protocol: GcpProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UndeleteLocationsWorkforcePoolsInstalledApps",
 }));
 
 export type UndeleteLocationsWorkforcePoolsProvidersError =
@@ -4841,8 +5146,8 @@ export const undeleteLocationsWorkforcePoolsProviders: API.OperationMethod<
   UndeleteLocationsWorkforcePoolsProvidersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsProvidersRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(392, __c49, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsProvidersRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4864,8 +5169,8 @@ export const undeleteLocationsWorkforcePoolsProvidersKeys: API.OperationMethod<
   UndeleteLocationsWorkforcePoolsProvidersKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsProvidersKeysRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(400, __c50, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsProvidersKeysRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4888,11 +5193,11 @@ export const undeleteLocationsWorkforcePoolsProvidersScimTenants: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    312,
-    __c39,
+    408,
+    __c51,
     0,
   ) as any as S.Schema<UndeleteLocationsWorkforcePoolsProvidersScimTenantsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
+  output: __S(112, __c14, 0) as any as S.Schema<WorkforcePoolProviderScimTenant>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4914,8 +5219,8 @@ export const undeleteLocationsWorkforcePoolsSubjects: API.OperationMethod<
   UndeleteLocationsWorkforcePoolsSubjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsSubjectsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  input: __S(416, __c52, 0) as any as S.Schema<UndeleteLocationsWorkforcePoolsSubjectsRequest>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4937,8 +5242,8 @@ export const undeleteOrganizationsRoles: API.OperationMethod<
   UndeleteOrganizationsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<UndeleteOrganizationsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(448, __c56, 0) as any as S.Schema<UndeleteOrganizationsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4960,8 +5265,8 @@ export const undeleteProjectsLocationsOauthClients: API.OperationMethod<
   UndeleteProjectsLocationsOauthClientsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<UndeleteProjectsLocationsOauthClientsRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<OauthClient>,
+  input: __S(464, __c58, 0) as any as S.Schema<UndeleteProjectsLocationsOauthClientsRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<OauthClient>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4984,11 +5289,11 @@ export const undeleteProjectsLocationsWorkloadIdentityPools: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    376,
-    __c47,
+    472,
+    __c59,
     0,
   ) as any as S.Schema<UndeleteProjectsLocationsWorkloadIdentityPoolsRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5011,11 +5316,11 @@ export const undeleteProjectsLocationsWorkloadIdentityPoolsNamespaces: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    384,
-    __c48,
+    480,
+    __c60,
     0,
   ) as any as S.Schema<UndeleteProjectsLocationsWorkloadIdentityPoolsNamespacesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5038,11 +5343,11 @@ export const undeleteProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIden
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    392,
-    __c49,
+    488,
+    __c61,
     0,
   ) as any as S.Schema<UndeleteProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5065,11 +5370,11 @@ export const undeleteProjectsLocationsWorkloadIdentityPoolsProviders: API.Operat
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    400,
-    __c50,
+    496,
+    __c62,
     0,
   ) as any as S.Schema<UndeleteProjectsLocationsWorkloadIdentityPoolsProvidersRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5092,11 +5397,11 @@ export const undeleteProjectsLocationsWorkloadIdentityPoolsProvidersKeys: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    408,
-    __c51,
+    504,
+    __c63,
     0,
   ) as any as S.Schema<UndeleteProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest>,
-  output: __S(859, __c107, 3) as any as S.Schema<Operation>,
+  output: __S(947, __c118, 3) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5113,8 +5418,8 @@ export const undeleteProjectsRoles: API.OperationMethod<
   UndeleteProjectsRolesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<UndeleteProjectsRolesRequest>,
-  output: __S(224, __c28, 0) as any as S.Schema<Role>,
+  input: __S(512, __c64, 0) as any as S.Schema<UndeleteProjectsRolesRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<Role>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5136,8 +5441,8 @@ export const undeleteProjectsServiceAccounts: API.OperationMethod<
   UndeleteProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<UndeleteProjectsServiceAccountsRequest>,
-  output: __S(425, __c53, 1) as any as S.Schema<UndeleteServiceAccountResponse>,
+  input: __S(520, __c65, 0) as any as S.Schema<UndeleteProjectsServiceAccountsRequest>,
+  output: __S(521, __c65, 1) as any as S.Schema<UndeleteServiceAccountResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5159,8 +5464,8 @@ export const updateProjectsServiceAccounts: API.OperationMethod<
   UpdateProjectsServiceAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<UpdateProjectsServiceAccountsRequest>,
-  output: __S(568, __c71, 0) as any as S.Schema<ServiceAccount>,
+  input: __S(528, __c66, 0) as any as S.Schema<UpdateProjectsServiceAccountsRequest>,
+  output: __S(664, __c83, 0) as any as S.Schema<ServiceAccount>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5182,8 +5487,8 @@ export const uploadProjectsServiceAccountsKeys: API.OperationMethod<
   UploadProjectsServiceAccountsKeysError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(457, __c57, 1) as any as S.Schema<UploadProjectsServiceAccountsKeysRequest>,
-  output: __S(586, __c73, 2) as any as S.Schema<ServiceAccountKey>,
+  input: __S(553, __c69, 1) as any as S.Schema<UploadProjectsServiceAccountsKeysRequest>,
+  output: __S(682, __c85, 2) as any as S.Schema<ServiceAccountKey>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5198,19 +5503,19 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(8, __c1, 0),
+          __S(16, __c2, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
-            workforcePoolProviderScimTenantId: S.optional(S.String.pipe(T.Query())),
+            workforcePoolProviderKeyId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
             method: "POST",
-            uri: "v1/{+parent}/scimTenants",
+            uri: "v1/{+parent}/keys",
             baseUrl: "https://iam.googleapis.com/",
           }),
         ),
-      ).annotate({ identifier: "CreateLocationsWorkforcePoolsProvidersScimTenantsRequest" });
+      ).annotate({ identifier: "CreateLocationsWorkforcePoolsProvidersKeysRequest" });
   }
 }
 function __c1(j: number): any {
@@ -5218,19 +5523,140 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          serviceAgent: S.optional(S.String),
-          state: S.optional(S.String),
-          baseUri: S.optional(S.String),
-          claimMapping: S.optional(__S(1160, __c145, 0)),
-          description: S.optional(S.String),
-          purgeTime: S.optional(S.String),
+          key: S.optional(S.String),
+          notBeforeTime: S.optional(S.String),
+          format: S.optional(S.String),
+          notAfterTime: S.optional(S.String),
+          keySpec: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkforcePoolProviderScimTenant" });
+      ).annotate({ identifier: "KeyData" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          expireTime: S.optional(S.String),
+          keyData: S.optional(__S(8, __c1, 0)),
+          state: S.optional(S.String),
+          use: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkforcePoolProviderKey" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          parent: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "v1/roles", baseUrl: "https://iam.googleapis.com/" })),
+      ).annotate({ identifier: "ListRolesRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1139, __c142, 3),
+          S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "PatchLocationsWorkforcePoolsRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1233, __c154, 1),
+          S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "PatchLocationsWorkforcePoolsInstalledAppsRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1398, __c174, 6),
+          S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "PatchLocationsWorkforcePoolsProvidersRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(112, __c14, 0),
+          S.Struct({
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "PatchLocationsWorkforcePoolsProvidersScimTenantsRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(208, __c26, 0),
+          S.Struct({
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "PatchLocationsWorkforcePoolsProvidersScimTenantsTokensRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(579, __c72, 3),
+          S.Struct({
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "PatchOrganizationsLocationsWorkloadIdentityPoolsRequest" });
+  }
+}
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5243,15 +5669,31 @@ function __c2(j: number): any {
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
         ),
-      ).annotate({ identifier: "PatchProjectsLocationsOauthClientsRequest" });
+      ).annotate({ identifier: "PatchOrganizationsRolesRequest" });
   }
 }
-function __c3(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(440, __c55, 0),
+          __S(432, __c54, 0),
+          S.Struct({
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "PatchProjectsLocationsOauthClientsRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(544, __c68, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -5262,15 +5704,52 @@ function __c3(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsOauthClientsCredentialsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(483, __c60, 3),
+          __S(112, __c14, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
+            workforcePoolProviderScimTenantId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+parent}/scimTenants",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateLocationsWorkforcePoolsProvidersScimTenantsRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serviceAgent: S.optional(S.String),
+          displayName: S.optional(S.String),
+          purgeTime: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          baseUri: S.optional(S.String),
+          state: S.optional(S.String),
+          claimMapping: S.optional(__S(1368, __c171, 0)),
+        }),
+      ).annotate({ identifier: "WorkforcePoolProviderScimTenant" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(579, __c72, 3),
+          S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -5278,12 +5757,12 @@ function __c4(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(497, __c62, 1),
+          __S(593, __c74, 1),
           S.Struct({
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -5294,12 +5773,12 @@ function __c5(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsWorkloadIdentityPoolsNamespacesRequest" });
   }
 }
-function __c6(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(512, __c64, 0),
+          __S(608, __c76, 0),
           S.Struct({
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5312,15 +5791,15 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(531, __c66, 3),
+          __S(627, __c78, 3),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -5328,15 +5807,15 @@ function __c7(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsWorkloadIdentityPoolsProvidersRequest" });
   }
 }
-function __c8(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(224, __c28, 0),
+          __S(328, __c41, 0),
           S.Struct({
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
@@ -5344,19 +5823,19 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PatchProjectsRolesRequest" });
   }
 }
-function __c9(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          serviceAccount: S.optional(__S(664, __c83, 0)),
           updateMask: S.optional(S.String),
-          serviceAccount: S.optional(__S(568, __c71, 0)),
         }),
       ).annotate({ identifier: "PatchServiceAccountRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(72, __c9, 0),
+          __S(160, __c20, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5366,7 +5845,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PatchProjectsServiceAccountsRequest" });
   }
 }
-function __c10(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5376,7 +5855,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "QueryAuditableServicesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(80, __c10, 0), S.Struct({})).pipe(
+        S.Extend(__S(168, __c21, 0), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v1/iamPolicies:queryAuditableServices",
@@ -5391,29 +5870,29 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "AuditableService" });
     case 3:
-      return S.Array(__S(82, __c10, 2));
+      return S.Array(__S(170, __c21, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          services: S.optional(__S(83, __c10, 3)),
+          services: S.optional(__S(171, __c21, 3)),
         }),
       ).annotate({ identifier: "QueryAuditableServicesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fullResourceName: S.optional(S.String),
-          view: S.optional(S.String),
           pageSize: S.optional(S.Number),
+          view: S.optional(S.String),
           pageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryGrantableRolesRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(88, __c11, 0), S.Struct({})).pipe(
+        S.Extend(__S(176, __c22, 0), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v1/roles:queryGrantableRoles",
@@ -5421,54 +5900,28 @@ function __c11(j: number): any {
           }),
         ),
       ).annotate({ identifier: "QueryGrantableRolesRolesRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(104, __c13, 0),
-          S.Struct({
-            workforcePoolProviderScimTokenId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+parent}/tokens",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateLocationsWorkforcePoolsProvidersScimTenantsTokensRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          securityToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
+          nextPageToken: S.optional(S.String),
+          roles: S.optional(__S(1352, __c169, 0)),
         }),
-      ).annotate({ identifier: "WorkforcePoolProviderScimToken" });
+      ).annotate({ identifier: "QueryGrantableRolesResponse" });
   }
 }
-function __c14(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String),
-          pageSize: S.optional(S.Number),
           fullResourceName: S.optional(S.String),
+          pageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryTestablePermissionsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(112, __c14, 0), S.Struct({})).pipe(
+        S.Extend(__S(184, __c23, 0), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v1/permissions:queryTestablePermissions",
@@ -5479,33 +5932,33 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          stage: S.optional(S.String),
-          onlyInPredefinedRoles: S.optional(S.Boolean),
-          primaryPermission: S.optional(S.String),
           customRolesSupportLevel: S.optional(S.String),
-          apiDisabled: S.optional(S.Boolean),
-          title: S.optional(S.String),
           description: S.optional(S.String),
+          stage: S.optional(S.String),
+          name: S.optional(S.String),
+          title: S.optional(S.String),
+          primaryPermission: S.optional(S.String),
+          apiDisabled: S.optional(S.Boolean),
+          onlyInPredefinedRoles: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Permission" });
     case 3:
-      return S.Array(__S(114, __c14, 2));
+      return S.Array(__S(186, __c23, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(115, __c14, 3)),
           nextPageToken: S.optional(S.String),
+          permissions: S.optional(__S(187, __c23, 3)),
         }),
       ).annotate({ identifier: "QueryTestablePermissionsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(848, __c106, 0),
+          __S(936, __c117, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5521,12 +5974,45 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(848, __c106, 0),
+          __S(208, __c26, 0),
+          S.Struct({
+            workforcePoolProviderScimTokenId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+parent}/tokens",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateLocationsWorkforcePoolsProvidersScimTenantsTokensRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          securityToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkforcePoolProviderScimToken" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(936, __c117, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5543,13 +6029,13 @@ function __c16(j: number): any {
       });
   }
 }
-function __c17(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5560,12 +6046,12 @@ function __c17(j: number): any {
       ).annotate({ identifier: "RevokeSessionsLocationsWorkforcePoolsSubjectsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(152, __c19, 0),
+          __S(240, __c30, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5581,22 +6067,22 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attestationRules: S.optional(__S(1120, __c140, 0)),
+          attestationRules: S.optional(__S(1256, __c157, 0)),
         }),
       ).annotate({ identifier: "SetAttestationRulesRequest" });
   }
 }
-function __c20(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(152, __c19, 0),
+          __S(240, __c30, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5613,12 +6099,12 @@ function __c20(j: number): any {
       });
   }
 }
-function __c21(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(176, __c22, 0),
+          __S(264, __c33, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5632,23 +6118,23 @@ function __c21(j: number): any {
       ).annotate({ identifier: "SetIamPolicyLocationsWorkforcePoolsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(790, __c98, 6)),
+          policy: S.optional(__S(894, __c111, 6)),
           updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }
 }
-function __c23(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(176, __c22, 0),
+          __S(264, __c33, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5662,12 +6148,12 @@ function __c23(j: number): any {
       ).annotate({ identifier: "SetIamPolicyLocationsWorkforcePoolsProvidersScimTenantsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(176, __c22, 0),
+          __S(264, __c33, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5681,12 +6167,12 @@ function __c24(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(176, __c22, 0),
+          __S(264, __c33, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5700,53 +6186,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsServiceAccountsRequest" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(216, __c27, 0),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+parent}/roles",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateOrganizationsRolesRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          role: S.optional(__S(224, __c28, 0)),
-          roleId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRoleRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deleted: S.optional(S.Boolean),
-          title: S.optional(S.String),
-          name: S.optional(S.String),
-          etag: S.optional(S.String),
-          includedPermissions: S.optional(__S(1168, __c146, 0)),
-          stage: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Role" });
-  }
-}
-function __c29(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5757,7 +6197,7 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(232, __c29, 0),
+          __S(296, __c37, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5772,13 +6212,13 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.optional(S.String),
           signature: S.optional(S.String),
+          keyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignBlobResponse" });
   }
 }
-function __c30(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5789,7 +6229,7 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(240, __c30, 0),
+          __S(304, __c38, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -5810,12 +6250,58 @@ function __c30(j: number): any {
       ).annotate({ identifier: "SignJwtResponse" });
   }
 }
-function __c31(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(256, __c32, 0),
+          __S(320, __c40, 0),
+          S.Struct({
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+parent}/roles",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateOrganizationsRolesRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          roleId: S.optional(S.String),
+          role: S.optional(__S(328, __c41, 0)),
+        }),
+      ).annotate({ identifier: "CreateRoleRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.optional(S.Boolean),
+          etag: S.optional(S.String),
+          description: S.optional(S.String),
+          includedPermissions: S.optional(__S(1376, __c172, 0)),
+          name: S.optional(S.String),
+          title: S.optional(S.String),
+          stage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Role" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(344, __c43, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5829,22 +6315,22 @@ function __c31(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsLocationsWorkforcePoolsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(1168, __c146, 0)),
+          permissions: S.optional(__S(1376, __c172, 0)),
         }),
       ).annotate({ identifier: "TestIamPermissionsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(256, __c32, 0),
+          __S(344, __c43, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5860,12 +6346,12 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(256, __c32, 0),
+          __S(344, __c43, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5879,12 +6365,12 @@ function __c34(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c35(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(256, __c32, 0),
+          __S(344, __c43, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -5898,13 +6384,13 @@ function __c35(j: number): any {
       ).annotate({ identifier: "TestIamPermissionsProjectsServiceAccountsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5915,13 +6401,30 @@ function __c36(j: number): any {
       ).annotate({ identifier: "UndeleteLocationsWorkforcePoolsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+name}:undelete",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "UndeleteLocationsWorkforcePoolsInstalledAppsRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5932,13 +6435,13 @@ function __c37(j: number): any {
       ).annotate({ identifier: "UndeleteLocationsWorkforcePoolsProvidersRequest" });
   }
 }
-function __c38(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5949,13 +6452,13 @@ function __c38(j: number): any {
       ).annotate({ identifier: "UndeleteLocationsWorkforcePoolsProvidersKeysRequest" });
   }
 }
-function __c39(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5966,15 +6469,32 @@ function __c39(j: number): any {
       ).annotate({ identifier: "UndeleteLocationsWorkforcePoolsProvidersScimTenantsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+name}:undelete",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "UndeleteLocationsWorkforcePoolsSubjectsRequest" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(328, __c41, 0),
+          __S(432, __c54, 0),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             oauthClientId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5986,55 +6506,38 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsOauthClientsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedRedirectUris: S.optional(__S(1168, __c146, 0)),
-          disabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          clientId: S.optional(S.String),
-          allowedScopes: S.optional(__S(1168, __c146, 0)),
           displayName: S.optional(S.String),
-          expireTime: S.optional(S.String),
+          allowedScopes: S.optional(__S(1376, __c172, 0)),
+          description: S.optional(S.String),
+          allowedRedirectUris: S.optional(__S(1376, __c172, 0)),
           clientType: S.optional(S.String),
-          allowedGrantTypes: S.optional(__S(336, __c42, 0)),
           state: S.optional(S.String),
+          allowedGrantTypes: S.optional(__S(440, __c55, 0)),
+          disabled: S.optional(S.Boolean),
+          clientId: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "OauthClient" });
   }
 }
-function __c42(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+name}:undelete",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "UndeleteLocationsWorkforcePoolsSubjectsRequest" });
-  }
-}
-function __c44(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(360, __c45, 0),
+          __S(456, __c57, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -6048,7 +6551,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "UndeleteOrganizationsRolesRequest" });
   }
 }
-function __c45(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6058,13 +6561,13 @@ function __c45(j: number): any {
       ).annotate({ identifier: "UndeleteRoleRequest" });
   }
 }
-function __c46(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6075,13 +6578,13 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UndeleteProjectsLocationsOauthClientsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6092,13 +6595,13 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UndeleteProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6109,13 +6612,13 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UndeleteProjectsLocationsWorkloadIdentityPoolsNamespacesRequest" });
   }
 }
-function __c49(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6129,13 +6632,13 @@ function __c49(j: number): any {
       });
   }
 }
-function __c50(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6146,13 +6649,13 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UndeleteProjectsLocationsWorkloadIdentityPoolsProvidersRequest" });
   }
 }
-function __c51(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6165,12 +6668,12 @@ function __c51(j: number): any {
       });
   }
 }
-function __c52(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(360, __c45, 0),
+          __S(456, __c57, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -6184,13 +6687,13 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UndeleteProjectsRolesRequest" });
   }
 }
-function __c53(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6202,17 +6705,32 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          restoredAccount: S.optional(__S(568, __c71, 0)),
+          restoredAccount: S.optional(__S(664, __c83, 0)),
         }),
       ).annotate({ identifier: "UndeleteServiceAccountResponse" });
   }
 }
-function __c54(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(440, __c55, 0),
+          __S(664, __c83, 0),
+          S.Struct({
+            name: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({ method: "PUT", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "UpdateProjectsServiceAccountsRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(544, __c68, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             oauthClientCredentialId: S.optional(S.String.pipe(T.Query())),
@@ -6227,35 +6745,20 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsOauthClientsCredentialsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           disabled: S.optional(S.Boolean),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "OauthClientCredential" });
   }
 }
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(568, __c71, 0),
-          S.Struct({
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({ method: "PUT", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "UpdateProjectsServiceAccountsRequest" });
-  }
-}
-function __c57(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6266,7 +6769,7 @@ function __c57(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(456, __c57, 0),
+          __S(552, __c69, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -6280,15 +6783,15 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UploadProjectsServiceAccountsKeysRequest" });
   }
 }
-function __c58(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(483, __c60, 3),
+          __S(579, __c72, 3),
           S.Struct({
-            parent: S.String.pipe(T.Label()),
             workloadIdentityPoolId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6300,71 +6803,71 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pemCertificate: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TrustAnchor" });
+      ).annotate({ identifier: "IntermediateCA" });
     case 1:
-      return S.Array(__S(472, __c59, 0));
+      return S.Array(__S(568, __c71, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          trustAnchors: S.optional(__S(473, __c59, 1)),
-          intermediateCas: S.optional(__S(473, __c59, 1)),
           trustDefaultSharedCa: S.optional(S.Boolean),
+          intermediateCas: S.optional(__S(569, __c71, 1)),
+          trustAnchors: S.optional(__S(569, __c71, 1)),
         }),
       ).annotate({ identifier: "TrustStore" });
   }
 }
-function __c60(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(474, __c59, 2));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          additionalTrustBundles: S.optional(__S(480, __c60, 0)),
-        }),
-      ).annotate({ identifier: "InlineTrustConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           lifetime: S.optional(S.String),
-          useDefaultSharedCa: S.optional(S.Boolean),
-          rotationWindowPercentage: S.optional(S.Number),
+          caPools: S.optional(__S(1368, __c171, 0)),
           keyAlgorithm: S.optional(S.String),
-          caPools: S.optional(__S(1160, __c145, 0)),
+          rotationWindowPercentage: S.optional(S.Number),
+          useDefaultSharedCa: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InlineCertificateIssuanceConfig" });
+    case 1:
+      return S.Record(S.String, __S(570, __c71, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          additionalTrustBundles: S.optional(__S(577, __c72, 1)),
+        }),
+      ).annotate({ identifier: "InlineTrustConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          mode: S.optional(S.String),
-          inlineTrustConfig: S.optional(__S(481, __c60, 1)),
-          state: S.optional(S.String),
           displayName: S.optional(S.String),
           name: S.optional(S.String),
-          inlineCertificateIssuanceConfig: S.optional(__S(482, __c60, 2)),
-          disabled: S.optional(S.Boolean),
+          state: S.optional(S.String),
+          description: S.optional(S.String),
           expireTime: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          inlineCertificateIssuanceConfig: S.optional(__S(576, __c72, 0)),
+          inlineTrustConfig: S.optional(__S(578, __c72, 2)),
+          mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadIdentityPool" });
   }
 }
-function __c61(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(497, __c62, 1),
+          __S(593, __c74, 1),
           S.Struct({
-            workloadIdentityPoolNamespaceId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            workloadIdentityPoolNamespaceId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6376,7 +6879,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsWorkloadIdentityPoolsNamespacesRequest" });
   }
 }
-function __c62(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6389,20 +6892,20 @@ function __c62(j: number): any {
         S.Struct({
           state: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          ownerService: S.optional(__S(496, __c62, 0)),
-          description: S.optional(S.String),
           name: S.optional(S.String),
           expireTime: S.optional(S.String),
+          ownerService: S.optional(__S(592, __c74, 0)),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkloadIdentityPoolNamespace" });
   }
 }
-function __c63(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(512, __c64, 0),
+          __S(608, __c76, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             workloadIdentityPoolManagedIdentityId: S.optional(S.String.pipe(T.Query())),
@@ -6420,29 +6923,29 @@ function __c63(j: number): any {
       });
   }
 }
-function __c64(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
           expireTime: S.optional(S.String),
           state: S.optional(S.String),
-          name: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "WorkloadIdentityPoolManagedIdentity" });
   }
 }
-function __c65(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(531, __c66, 3),
+          __S(627, __c78, 3),
           S.Struct({
-            workloadIdentityPoolProviderId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            workloadIdentityPoolProviderId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6454,55 +6957,55 @@ function __c65(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsWorkloadIdentityPoolsProvidersRequest" });
   }
 }
-function __c66(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowedAudiences: S.optional(__S(1376, __c172, 0)),
+          jwksJson: S.optional(S.String),
+          discoveryUri: S.optional(S.String),
+          issuerUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Oidc" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          trustStore: S.optional(__S(570, __c71, 2)),
+        }),
+      ).annotate({ identifier: "X509" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Aws" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          jwksJson: S.optional(S.String),
-          allowedAudiences: S.optional(__S(1168, __c146, 0)),
-          discoveryUri: S.optional(S.String),
-          issuerUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Oidc" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          trustStore: S.optional(__S(474, __c59, 2)),
-        }),
-      ).annotate({ identifier: "X509" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           expireTime: S.optional(S.String),
-          actorProviders: S.optional(__S(1168, __c146, 0)),
           displayName: S.optional(S.String),
-          attributeMapping: S.optional(__S(1160, __c145, 0)),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          description: S.optional(S.String),
-          aws: S.optional(__S(528, __c66, 0)),
-          saml: S.optional(__S(1176, __c147, 0)),
-          oidc: S.optional(__S(529, __c66, 1)),
+          oidc: S.optional(__S(624, __c78, 0)),
           disabled: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          actorProviders: S.optional(__S(1376, __c172, 0)),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          saml: S.optional(__S(1384, __c173, 0)),
+          attributeMapping: S.optional(__S(1368, __c171, 0)),
           attributeCondition: S.optional(S.String),
-          x509: S.optional(__S(530, __c66, 2)),
+          x509: S.optional(__S(625, __c78, 1)),
+          aws: S.optional(__S(626, __c78, 2)),
         }),
       ).annotate({ identifier: "WorkloadIdentityPoolProvider" });
   }
 }
-function __c67(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(544, __c68, 0),
+          __S(640, __c80, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             workloadIdentityPoolProviderKeyId: S.optional(S.String.pipe(T.Query())),
@@ -6519,26 +7022,26 @@ function __c67(j: number): any {
       });
   }
 }
-function __c68(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keyData: S.optional(__S(1288, __c161, 0)),
-          state: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
           use: S.optional(S.String),
           expireTime: S.optional(S.String),
+          keyData: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "WorkloadIdentityPoolProviderKey" });
   }
 }
-function __c69(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(216, __c27, 0),
+          __S(320, __c40, 0),
           S.Struct({
             parent: S.String.pipe(T.Label()),
           }),
@@ -6552,19 +7055,19 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreateProjectsRolesRequest" });
   }
 }
-function __c70(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceAccount: S.optional(__S(568, __c71, 0)),
+          serviceAccount: S.optional(__S(664, __c83, 0)),
           accountId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateServiceAccountRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(560, __c70, 0),
+          __S(656, __c82, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -6578,25 +7081,25 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreateProjectsServiceAccountsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uniqueId: S.optional(S.String),
-          projectId: S.optional(S.String),
-          oauth2ClientId: S.optional(S.String),
-          name: S.optional(S.String),
           etag: S.optional(S.String),
-          email: S.optional(S.String),
+          uniqueId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          oauth2ClientId: S.optional(S.String),
           description: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
+          email: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceAccount" });
   }
 }
-function __c72(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6608,7 +7111,7 @@ function __c72(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(576, __c72, 0),
+          __S(672, __c84, 0),
           S.Struct({
             name: S.String.pipe(T.Label()),
           }),
@@ -6622,37 +7125,37 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateProjectsServiceAccountsKeysRequest" });
   }
 }
-function __c73(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
           value: S.optional(S.String),
+          key: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtendedStatus" });
     case 1:
-      return S.Array(__S(584, __c73, 0));
+      return S.Array(__S(680, __c85, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-          validBeforeTime: S.optional(S.String),
-          privateKeyData: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          extendedStatus: S.optional(__S(585, __c73, 1)),
-          keyOrigin: S.optional(S.String),
-          keyType: S.optional(S.String),
-          disableReason: S.optional(S.String),
-          privateKeyType: S.optional(S.String),
-          keyAlgorithm: S.optional(S.String),
-          validAfterTime: S.optional(S.String),
           publicKeyData: S.optional(S.String),
+          privateKeyData: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          validAfterTime: S.optional(S.String),
+          keyOrigin: S.optional(S.String),
+          name: S.optional(S.String),
+          privateKeyType: S.optional(S.String),
+          validBeforeTime: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          keyAlgorithm: S.optional(S.String),
+          keyType: S.optional(S.String),
+          extendedStatus: S.optional(__S(681, __c85, 1)),
+          disableReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceAccountKey" });
   }
 }
-function __c74(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6664,7 +7167,19 @@ function __c74(j: number): any {
       ).annotate({ identifier: "DeleteLocationsWorkforcePoolsRequest" });
   }
 }
-function __c75(j: number): any {
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "DeleteLocationsWorkforcePoolsInstalledAppsRequest" });
+  }
+}
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6676,7 +7191,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "DeleteLocationsWorkforcePoolsProvidersRequest" });
   }
 }
-function __c76(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6688,7 +7203,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "DeleteLocationsWorkforcePoolsProvidersKeysRequest" });
   }
 }
-function __c77(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6701,7 +7216,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "DeleteLocationsWorkforcePoolsProvidersScimTenantsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6713,7 +7228,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "DeleteLocationsWorkforcePoolsProvidersScimTenantsTokensRequest" });
   }
 }
-function __c79(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6725,7 +7240,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "DeleteLocationsWorkforcePoolsSubjectsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6738,7 +7253,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationsRolesRequest" });
   }
 }
-function __c81(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6750,7 +7265,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsOauthClientsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6762,13 +7277,13 @@ function __c82(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsOauthClientsCredentialsRequest" });
   }
 }
-function __c83(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "Empty" });
   }
 }
-function __c84(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6780,7 +7295,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6792,7 +7307,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsWorkloadIdentityPoolsNamespacesRequest" });
   }
 }
-function __c86(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6807,7 +7322,7 @@ function __c86(j: number): any {
       });
   }
 }
-function __c87(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6819,7 +7334,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "DeleteProjectsLocationsWorkloadIdentityPoolsProvidersRequest" });
   }
 }
-function __c88(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6833,20 +7348,20 @@ function __c88(j: number): any {
       });
   }
 }
-function __c89(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
           etag: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
         ),
       ).annotate({ identifier: "DeleteProjectsRolesRequest" });
   }
 }
-function __c90(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6858,7 +7373,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "DeleteProjectsServiceAccountsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6870,13 +7385,13 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DeleteProjectsServiceAccountsKeysRequest" });
   }
 }
-function __c92(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6887,13 +7402,13 @@ function __c92(j: number): any {
       ).annotate({ identifier: "DisableProjectsServiceAccountsRequest" });
   }
 }
-function __c93(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6904,13 +7419,13 @@ function __c93(j: number): any {
       ).annotate({ identifier: "DisableProjectsServiceAccountsKeysRequest" });
   }
 }
-function __c94(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6921,13 +7436,13 @@ function __c94(j: number): any {
       ).annotate({ identifier: "EnableProjectsServiceAccountsRequest" });
   }
 }
-function __c95(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(664, __c83, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(768, __c96, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6938,12 +7453,12 @@ function __c95(j: number): any {
       ).annotate({ identifier: "EnableProjectsServiceAccountsKeysRequest" });
   }
 }
-function __c96(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(777, __c97, 1),
+          __S(881, __c110, 1),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -6957,7 +7472,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GetIamPolicyLocationsWorkforcePoolsRequest" });
   }
 }
-function __c97(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6968,71 +7483,71 @@ function __c97(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          options: S.optional(__S(776, __c97, 0)),
+          options: S.optional(__S(880, __c110, 0)),
         }),
       ).annotate({ identifier: "GetIamPolicyRequest" });
   }
 }
-function __c98(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          condition: S.optional(__S(792, __c99, 0)),
-          role: S.optional(S.String),
-          members: S.optional(__S(1168, __c146, 0)),
+          exemptedMembers: S.optional(__S(1376, __c172, 0)),
+          logType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Binding" });
+      ).annotate({ identifier: "AuditLogConfig" });
     case 1:
-      return S.Array(__S(784, __c98, 0));
+      return S.Array(__S(888, __c111, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(1168, __c146, 0)),
+          service: S.optional(S.String),
+          auditLogConfigs: S.optional(__S(889, __c111, 1)),
         }),
-      ).annotate({ identifier: "AuditLogConfig" });
+      ).annotate({ identifier: "AuditConfig" });
     case 3:
-      return S.Array(__S(786, __c98, 2));
+      return S.Array(__S(890, __c111, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          auditLogConfigs: S.optional(__S(787, __c98, 3)),
-          service: S.optional(S.String),
+          condition: S.optional(__S(896, __c112, 0)),
+          members: S.optional(__S(1376, __c172, 0)),
+          role: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AuditConfig" });
+      ).annotate({ identifier: "Binding" });
     case 5:
-      return S.Array(__S(788, __c98, 4));
+      return S.Array(__S(892, __c111, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(__S(785, __c98, 1)),
-          etag: S.optional(S.String),
-          auditConfigs: S.optional(__S(789, __c98, 5)),
+          auditConfigs: S.optional(__S(891, __c111, 3)),
           version: S.optional(S.Number),
+          etag: S.optional(S.String),
+          bindings: S.optional(__S(893, __c111, 5)),
         }),
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c99(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          title: S.optional(S.String),
+          location: S.optional(S.String),
           expression: S.optional(S.String),
           description: S.optional(S.String),
-          location: S.optional(S.String),
-          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
   }
 }
-function __c100(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(777, __c97, 1),
+          __S(881, __c110, 1),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7046,12 +7561,12 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GetIamPolicyLocationsWorkforcePoolsProvidersScimTenantsRequest" });
   }
 }
-function __c101(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(777, __c97, 1),
+          __S(881, __c110, 1),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7065,7 +7580,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c102(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7082,36 +7597,12 @@ function __c102(j: number): any {
       ).annotate({ identifier: "GetIamPolicyProjectsServiceAccountsRequest" });
   }
 }
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetLocationsWorkforcePoolsRequest" });
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetLocationsWorkforcePoolsOperationsRequest" });
-  }
-}
-function __c105(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(848, __c106, 0),
+          __S(936, __c117, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7125,43 +7616,43 @@ function __c105(j: number): any {
       ).annotate({ identifier: "AddAttestationRuleProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c106(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attestationRule: S.optional(__S(864, __c108, 0)),
+          attestationRule: S.optional(__S(952, __c119, 0)),
         }),
       ).annotate({ identifier: "AddAttestationRuleRequest" });
   }
 }
-function __c107(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
-      return S.Array(__S(856, __c107, 0));
+      return S.Array(__S(944, __c118, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          details: S.optional(__S(945, __c118, 1)),
           code: S.optional(S.Number),
-          details: S.optional(__S(857, __c107, 1)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(856, __c107, 0)),
-          done: S.optional(S.Boolean),
+          response: S.optional(__S(944, __c118, 0)),
+          error: S.optional(__S(946, __c118, 2)),
+          metadata: S.optional(__S(944, __c118, 0)),
           name: S.optional(S.String),
-          response: S.optional(__S(856, __c107, 0)),
-          error: S.optional(__S(858, __c107, 2)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c108(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7171,7 +7662,43 @@ function __c108(j: number): any {
       ).annotate({ identifier: "AttestationRule" });
   }
 }
-function __c109(j: number): any {
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetLocationsWorkforcePoolsRequest" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetLocationsWorkforcePoolsInstalledAppsRequest" });
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetLocationsWorkforcePoolsOperationsRequest" });
+  }
+}
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7183,7 +7710,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "GetLocationsWorkforcePoolsProvidersRequest" });
   }
 }
-function __c110(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7195,7 +7722,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetLocationsWorkforcePoolsProvidersKeysRequest" });
   }
 }
-function __c111(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7207,7 +7734,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetLocationsWorkforcePoolsProvidersKeysOperationsRequest" });
   }
 }
-function __c112(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7219,7 +7746,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetLocationsWorkforcePoolsProvidersOperationsRequest" });
   }
 }
-function __c113(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7231,7 +7758,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetLocationsWorkforcePoolsProvidersScimTenantsRequest" });
   }
 }
-function __c114(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7243,7 +7770,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "GetLocationsWorkforcePoolsProvidersScimTenantsTokensRequest" });
   }
 }
-function __c115(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7255,48 +7782,12 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetLocationsWorkforcePoolsSubjectsOperationsRequest" });
   }
 }
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetOrganizationsRolesRequest" });
-  }
-}
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsOauthClientsRequest" });
-  }
-}
-function __c118(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "GetProjectsLocationsOauthClientsCredentialsRequest" });
-  }
-}
-function __c119(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(848, __c106, 0),
+          __S(936, __c117, 0),
           S.Struct({
             resource: S.String.pipe(T.Label()),
           }),
@@ -7313,7 +7804,55 @@ function __c119(j: number): any {
       });
   }
 }
-function __c120(j: number): any {
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetOrganizationsLocationsWorkloadIdentityPoolsRequest" });
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetOrganizationsRolesRequest" });
+  }
+}
+function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsOauthClientsRequest" });
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "GetProjectsLocationsOauthClientsCredentialsRequest" });
+  }
+}
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7325,7 +7864,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsWorkloadIdentityPoolsRequest" });
   }
 }
-function __c121(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7337,7 +7876,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsWorkloadIdentityPoolsNamespacesRequest" });
   }
 }
-function __c122(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7351,7 +7890,7 @@ function __c122(j: number): any {
       });
   }
 }
-function __c123(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7366,7 +7905,7 @@ function __c123(j: number): any {
       });
   }
 }
-function __c124(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7381,7 +7920,7 @@ function __c124(j: number): any {
       });
   }
 }
-function __c125(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7395,7 +7934,60 @@ function __c125(j: number): any {
       });
   }
 }
-function __c126(j: number): any {
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1139, __c142, 3),
+          S.Struct({
+            location: S.String.pipe(T.Label()),
+            workforcePoolId: S.optional(S.String.pipe(T.Query())),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+location}/workforcePools",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateLocationsWorkforcePoolsRequest" });
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceConfig" });
+    case 1:
+      return S.Array(__S(1136, __c142, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allowedServices: S.optional(__S(1137, __c142, 1)),
+          disableProgrammaticSignin: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AccessRestrictions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          sessionDuration: S.optional(S.String),
+          accessRestrictions: S.optional(__S(1138, __c142, 2)),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          displayName: S.optional(S.String),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkforcePool" });
+  }
+}
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7407,7 +7999,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsWorkloadIdentityPoolsOperationsRequest" });
   }
 }
-function __c127(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7419,7 +8011,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsWorkloadIdentityPoolsProvidersRequest" });
   }
 }
-function __c128(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7431,7 +8023,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "GetProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest" });
   }
 }
-function __c129(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7445,60 +8037,7 @@ function __c129(j: number): any {
       });
   }
 }
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1051, __c131, 3),
-          S.Struct({
-            workforcePoolId: S.optional(S.String.pipe(T.Query())),
-            location: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+location}/workforcePools",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateLocationsWorkforcePoolsRequest" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceConfig" });
-    case 1:
-      return S.Array(__S(1048, __c131, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          allowedServices: S.optional(__S(1049, __c131, 1)),
-          disableProgrammaticSignin: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AccessRestrictions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          accessRestrictions: S.optional(__S(1050, __c131, 2)),
-          expireTime: S.optional(S.String),
-          description: S.optional(S.String),
-          parent: S.optional(S.String),
-          displayName: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-          sessionDuration: S.optional(S.String),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkforcePool" });
-  }
-}
-function __c132(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7512,7 +8051,7 @@ function __c132(j: number): any {
       });
   }
 }
-function __c133(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7524,7 +8063,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "GetProjectsRolesRequest" });
   }
 }
-function __c134(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7536,7 +8075,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "GetProjectsServiceAccountsRequest" });
   }
 }
-function __c135(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7549,7 +8088,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "GetProjectsServiceAccountsKeysRequest" });
   }
 }
-function __c136(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7561,18 +8100,18 @@ function __c136(j: number): any {
       ).annotate({ identifier: "GetRolesRequest" });
   }
 }
-function __c137(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fullResourceName: S.optional(S.String),
-          condition: S.optional(__S(792, __c99, 0)),
+          condition: S.optional(__S(896, __c112, 0)),
         }),
       ).annotate({ identifier: "LintPolicyRequest" });
     case 1:
       return S.suspend(() =>
-        S.Extend(__S(1096, __c137, 0), S.Struct({})).pipe(
+        S.Extend(__S(1216, __c152, 0), S.Struct({})).pipe(
           T.Http({
             method: "POST",
             uri: "v1/iamPolicies:lintPolicy",
@@ -7583,33 +8122,75 @@ function __c137(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          validationUnitName: S.optional(S.String),
           locationOffset: S.optional(S.Number),
           level: S.optional(S.String),
-          severity: S.optional(S.String),
-          fieldName: S.optional(S.String),
-          validationUnitName: S.optional(S.String),
           debugMessage: S.optional(S.String),
+          fieldName: S.optional(S.String),
+          severity: S.optional(S.String),
         }),
       ).annotate({ identifier: "LintResult" });
     case 3:
-      return S.Array(__S(1098, __c137, 2));
+      return S.Array(__S(1218, __c152, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          lintResults: S.optional(__S(1099, __c137, 3)),
+          lintResults: S.optional(__S(1219, __c152, 3)),
         }),
       ).annotate({ identifier: "LintPolicyResponse" });
   }
 }
-function __c138(j: number): any {
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Extend(
+          __S(1233, __c154, 1),
+          S.Struct({
+            workforcePoolInstalledAppId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+          }),
+        ).pipe(
+          T.Http({
+            method: "POST",
+            uri: "v1/{+parent}/installedApps",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "CreateLocationsWorkforcePoolsInstalledAppsRequest" });
+  }
+}
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          clientId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppMetadata" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          appMetadata: S.optional(__S(1232, __c154, 0)),
+          expireTime: S.optional(S.String),
+          name: S.optional(S.String),
+          state: S.optional(S.String),
+          allScopesGranted: S.optional(S.Boolean),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkforcePoolInstalledApp" });
+  }
+}
+function __c155(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7622,32 +8203,32 @@ function __c138(j: number): any {
       });
   }
 }
-function __c139(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attestationRules: S.optional(__S(1120, __c140, 0)),
           nextPageToken: S.optional(S.String),
+          attestationRules: S.optional(__S(1256, __c157, 0)),
         }),
       ).annotate({ identifier: "ListAttestationRulesResponse" });
   }
 }
-function __c140(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(864, __c108, 0));
+      return S.Array(__S(952, __c119, 0));
   }
 }
-function __c141(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           resource: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7661,16 +8242,16 @@ function __c141(j: number): any {
       });
   }
 }
-function __c142(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          location: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.optional(S.String.pipe(T.Query())),
+          location: S.String.pipe(T.Label()),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7680,25 +8261,53 @@ function __c142(j: number): any {
         ),
       ).annotate({ identifier: "ListLocationsWorkforcePoolsRequest" });
     case 1:
-      return S.Array(__S(1051, __c131, 3));
+      return S.Array(__S(1139, __c142, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          workforcePools: S.optional(__S(1273, __c159, 1)),
           nextPageToken: S.optional(S.String),
-          workforcePools: S.optional(__S(1137, __c142, 1)),
         }),
       ).annotate({ identifier: "ListWorkforcePoolsResponse" });
   }
 }
-function __c143(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/installedApps",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListLocationsWorkforcePoolsInstalledAppsRequest" });
+    case 1:
+      return S.Array(__S(1233, __c154, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          workforcePoolInstalledApps: S.optional(__S(1281, __c160, 1)),
+        }),
+      ).annotate({ identifier: "ListWorkforcePoolInstalledAppsResponse" });
+  }
+}
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7708,22 +8317,175 @@ function __c143(j: number): any {
         ),
       ).annotate({ identifier: "ListLocationsWorkforcePoolsProvidersRequest" });
     case 1:
-      return S.Array(__S(1190, __c148, 6));
+      return S.Array(__S(1398, __c174, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          workforcePoolProviders: S.optional(__S(1145, __c143, 1)),
+          workforcePoolProviders: S.optional(__S(1289, __c161, 1)),
         }),
       ).annotate({ identifier: "ListWorkforcePoolProvidersResponse" });
   }
 }
-function __c144(j: number): any {
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/keys",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListLocationsWorkforcePoolsProvidersKeysRequest" });
+    case 1:
+      return S.Array(__S(16, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          workforcePoolProviderKeys: S.optional(__S(1297, __c162, 1)),
+        }),
+      ).annotate({ identifier: "ListWorkforcePoolProviderKeysResponse" });
+  }
+}
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/scimTenants",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListLocationsWorkforcePoolsProvidersScimTenantsRequest" });
+    case 1:
+      return S.Array(__S(112, __c14, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          workforcePoolProviderScimTenants: S.optional(__S(1305, __c163, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListWorkforcePoolProviderScimTenantsResponse" });
+  }
+}
+function __c164(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/tokens",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListLocationsWorkforcePoolsProvidersScimTenantsTokensRequest" });
+    case 1:
+      return S.Array(__S(208, __c26, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          workforcePoolProviderScimTokens: S.optional(__S(1313, __c164, 1)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListWorkforcePoolProviderScimTokensResponse" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/workloadIdentityPools",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListOrganizationsLocationsWorkloadIdentityPoolsRequest" });
+  }
+}
+function __c166(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(579, __c72, 3));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          workloadIdentityPools: S.optional(__S(1328, __c166, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListWorkloadIdentityPoolsResponse" });
+  }
+}
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.String.pipe(T.Label()),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          view: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "v1/{+parent}/roles",
+            baseUrl: "https://iam.googleapis.com/",
+          }),
+        ),
+      ).annotate({ identifier: "ListOrganizationsRolesRequest" });
+  }
+}
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          roles: S.optional(__S(1352, __c169, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListRolesResponse" });
+  }
+}
+function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(328, __c41, 0));
+  }
+}
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1190, __c148, 6),
+          __S(1398, __c174, 6),
           S.Struct({
             parent: S.String.pipe(T.Label()),
             workforcePoolProviderId: S.optional(S.String.pipe(T.Query())),
@@ -7738,19 +8500,19 @@ function __c144(j: number): any {
       ).annotate({ identifier: "CreateLocationsWorkforcePoolsProvidersRequest" });
   }
 }
-function __c145(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c146(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c147(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7760,22 +8522,40 @@ function __c147(j: number): any {
       ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderSaml" });
   }
 }
-function __c148(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          plainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          thumbprint: S.optional(S.String),
+          additionalScopes: S.optional(__S(1376, __c172, 0)),
+          assertionClaimsBehavior: S.optional(S.String),
+          responseType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderOidcClientSecretValue" });
+      ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(1184, __c148, 0)),
+          thumbprint: S.optional(S.String),
+          plainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderOidcClientSecretValue" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(__S(1393, __c174, 1)),
         }),
       ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderOidcClientSecret" });
-    case 2:
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String),
+          jwksJson: S.optional(S.String),
+          webSsoConfig: S.optional(__S(1392, __c174, 0)),
+          clientSecret: S.optional(__S(1394, __c174, 2)),
+          issuerUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderOidc" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
@@ -7784,185 +8564,50 @@ function __c148(j: number): any {
         identifier:
           "GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2ClientQueryParameters",
       });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          issuerUri: S.optional(S.String),
+          queryParameters: S.optional(__S(1396, __c174, 4)),
           clientId: S.optional(S.String),
-          clientSecret: S.optional(__S(1185, __c148, 1)),
-          queryParameters: S.optional(__S(1186, __c148, 2)),
+          issuerUri: S.optional(S.String),
+          clientSecret: S.optional(__S(1394, __c174, 2)),
           attributesType: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleIamAdminV1WorkforcePoolProviderExtraAttributesOAuth2Client",
       });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          assertionClaimsBehavior: S.optional(S.String),
-          additionalScopes: S.optional(__S(1168, __c146, 0)),
-          responseType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderOidcWebSsoConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          clientSecret: S.optional(__S(1185, __c148, 1)),
-          webSsoConfig: S.optional(__S(1188, __c148, 4)),
-          clientId: S.optional(S.String),
-          jwksJson: S.optional(S.String),
-          issuerUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleIamAdminV1WorkforcePoolProviderOidc" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          attributeCondition: S.optional(S.String),
-          extendedAttributesOauth2Client: S.optional(__S(1187, __c148, 3)),
-          oidc: S.optional(__S(1189, __c148, 5)),
+          oidc: S.optional(__S(1395, __c174, 3)),
           scimUsage: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          saml: S.optional(__S(1176, __c147, 0)),
-          disabled: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          vendorType: S.optional(S.String),
-          attributeMapping: S.optional(__S(1160, __c145, 0)),
-          extraAttributesOauth2Client: S.optional(__S(1187, __c148, 3)),
-          detailedAuditLogging: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          state: S.optional(S.String),
+          attributeCondition: S.optional(S.String),
           attributeSyncInterval: S.optional(S.String),
+          detailedAuditLogging: S.optional(S.Boolean),
           description: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
+          expireTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          extraAttributesOauth2Client: S.optional(__S(1397, __c174, 5)),
+          extendedAttributesOauth2Client: S.optional(__S(1397, __c174, 5)),
+          name: S.optional(S.String),
+          saml: S.optional(__S(1384, __c173, 0)),
+          state: S.optional(S.String),
+          vendorType: S.optional(S.String),
+          attributeMapping: S.optional(__S(1368, __c171, 0)),
         }),
       ).annotate({ identifier: "WorkforcePoolProvider" });
   }
 }
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/keys",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListLocationsWorkforcePoolsProvidersKeysRequest" });
-    case 1:
-      return S.Array(__S(1296, __c162, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workforcePoolProviderKeys: S.optional(__S(1193, __c149, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListWorkforcePoolProviderKeysResponse" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/scimTenants",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListLocationsWorkforcePoolsProvidersScimTenantsRequest" });
-    case 1:
-      return S.Array(__S(8, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workforcePoolProviderScimTenants: S.optional(__S(1201, __c150, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListWorkforcePoolProviderScimTenantsResponse" });
-  }
-}
-function __c151(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageToken: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/tokens",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListLocationsWorkforcePoolsProvidersScimTenantsTokensRequest" });
-    case 1:
-      return S.Array(__S(104, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workforcePoolProviderScimTokens: S.optional(__S(1209, __c151, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListWorkforcePoolProviderScimTokensResponse" });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "v1/{+parent}/roles",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "ListOrganizationsRolesRequest" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(224, __c28, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          roles: S.optional(__S(1224, __c153, 0)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListRolesResponse" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7972,17 +8617,17 @@ function __c154(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsOauthClientsRequest" });
     case 1:
-      return S.Array(__S(328, __c41, 0));
+      return S.Array(__S(432, __c54, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          oauthClients: S.optional(__S(1233, __c154, 1)),
+          oauthClients: S.optional(__S(1401, __c175, 1)),
         }),
       ).annotate({ identifier: "ListOauthClientsResponse" });
   }
 }
-function __c155(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7997,24 +8642,24 @@ function __c155(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsOauthClientsCredentialsRequest" });
     case 1:
-      return S.Array(__S(440, __c55, 0));
+      return S.Array(__S(544, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          oauthClientCredentials: S.optional(__S(1241, __c155, 1)),
+          oauthClientCredentials: S.optional(__S(1409, __c176, 1)),
         }),
       ).annotate({ identifier: "ListOauthClientCredentialsResponse" });
   }
 }
-function __c156(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8023,26 +8668,17 @@ function __c156(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsWorkloadIdentityPoolsRequest" });
-    case 1:
-      return S.Array(__S(483, __c60, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workloadIdentityPools: S.optional(__S(1249, __c156, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListWorkloadIdentityPoolsResponse" });
   }
 }
-function __c157(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8052,25 +8688,25 @@ function __c157(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsWorkloadIdentityPoolsNamespacesRequest" });
     case 1:
-      return S.Array(__S(497, __c62, 1));
+      return S.Array(__S(593, __c74, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          workloadIdentityPoolNamespaces: S.optional(__S(1425, __c178, 1)),
           nextPageToken: S.optional(S.String),
-          workloadIdentityPoolNamespaces: S.optional(__S(1257, __c157, 1)),
         }),
       ).annotate({ identifier: "ListWorkloadIdentityPoolNamespacesResponse" });
   }
 }
-function __c158(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8082,25 +8718,25 @@ function __c158(j: number): any {
         identifier: "ListProjectsLocationsWorkloadIdentityPoolsNamespacesManagedIdentitiesRequest",
       });
     case 1:
-      return S.Array(__S(512, __c64, 0));
+      return S.Array(__S(608, __c76, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workloadIdentityPoolManagedIdentities: S.optional(__S(1265, __c158, 1)),
+          workloadIdentityPoolManagedIdentities: S.optional(__S(1433, __c179, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkloadIdentityPoolManagedIdentitiesResponse" });
   }
 }
-function __c159(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8110,73 +8746,25 @@ function __c159(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsWorkloadIdentityPoolsProvidersRequest" });
     case 1:
-      return S.Array(__S(531, __c66, 3));
+      return S.Array(__S(627, __c78, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          workloadIdentityPoolProviders: S.optional(__S(1441, __c180, 1)),
           nextPageToken: S.optional(S.String),
-          workloadIdentityPoolProviders: S.optional(__S(1273, __c159, 1)),
         }),
       ).annotate({ identifier: "ListWorkloadIdentityPoolProvidersResponse" });
   }
 }
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1296, __c162, 0),
-          S.Struct({
-            parent: S.String.pipe(T.Label()),
-            workforcePoolProviderKeyId: S.optional(S.String.pipe(T.Query())),
-          }),
-        ).pipe(
-          T.Http({
-            method: "POST",
-            uri: "v1/{+parent}/keys",
-            baseUrl: "https://iam.googleapis.com/",
-          }),
-        ),
-      ).annotate({ identifier: "CreateLocationsWorkforcePoolsProvidersKeysRequest" });
-  }
-}
-function __c161(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          notBeforeTime: S.optional(S.String),
-          key: S.optional(S.String),
-          format: S.optional(S.String),
-          notAfterTime: S.optional(S.String),
-          keySpec: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "KeyData" });
-  }
-}
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          use: S.optional(S.String),
-          keyData: S.optional(__S(1288, __c161, 0)),
-          state: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkforcePoolProviderKey" });
-  }
-}
-function __c163(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8186,24 +8774,24 @@ function __c163(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsWorkloadIdentityPoolsProvidersKeysRequest" });
     case 1:
-      return S.Array(__S(544, __c68, 0));
+      return S.Array(__S(640, __c80, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workloadIdentityPoolProviderKeys: S.optional(__S(1305, __c163, 1)),
           nextPageToken: S.optional(S.String),
+          workloadIdentityPoolProviderKeys: S.optional(__S(1449, __c181, 1)),
         }),
       ).annotate({ identifier: "ListWorkloadIdentityPoolProviderKeysResponse" });
   }
 }
-function __c164(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -8216,7 +8804,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "ListProjectsRolesRequest" });
   }
 }
-function __c165(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8233,129 +8821,35 @@ function __c165(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsServiceAccountsRequest" });
     case 1:
-      return S.Array(__S(568, __c71, 0));
+      return S.Array(__S(664, __c83, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: S.optional(__S(1321, __c165, 1)),
           nextPageToken: S.optional(S.String),
+          accounts: S.optional(__S(1465, __c183, 1)),
         }),
       ).annotate({ identifier: "ListServiceAccountsResponse" });
   }
 }
-function __c166(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keyTypes: S.optional(__S(336, __c42, 0).pipe(T.Query())),
+          keyTypes: S.optional(__S(440, __c55, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}/keys", baseUrl: "https://iam.googleapis.com/" }),
         ),
       ).annotate({ identifier: "ListProjectsServiceAccountsKeysRequest" });
     case 1:
-      return S.Array(__S(586, __c73, 2));
+      return S.Array(__S(682, __c85, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: S.optional(__S(1329, __c166, 1)),
+          keys: S.optional(__S(1473, __c184, 1)),
         }),
       ).annotate({ identifier: "ListServiceAccountKeysResponse" });
-  }
-}
-function __c167(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          showDeleted: S.optional(S.Boolean.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.optional(S.String.pipe(T.Query())),
-          view: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "v1/roles", baseUrl: "https://iam.googleapis.com/" })),
-      ).annotate({ identifier: "ListRolesRequest" });
-  }
-}
-function __c168(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1051, __c131, 3),
-          S.Struct({
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-          }),
-        ).pipe(
-          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "PatchLocationsWorkforcePoolsRequest" });
-  }
-}
-function __c169(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(1190, __c148, 6),
-          S.Struct({
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-          }),
-        ).pipe(
-          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "PatchLocationsWorkforcePoolsProvidersRequest" });
-  }
-}
-function __c170(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(8, __c1, 0),
-          S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "PatchLocationsWorkforcePoolsProvidersScimTenantsRequest" });
-  }
-}
-function __c171(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(104, __c13, 0),
-          S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "PatchLocationsWorkforcePoolsProvidersScimTenantsTokensRequest" });
-  }
-}
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Extend(
-          __S(224, __c28, 0),
-          S.Struct({
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-          }),
-        ).pipe(
-          T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://iam.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "PatchOrganizationsRolesRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

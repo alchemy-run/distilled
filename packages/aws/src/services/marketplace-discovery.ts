@@ -183,6 +183,10 @@ export type FulfillmentOptionType =
   | "SAAS"
   | "SAGEMAKER_ALGORITHM"
   | "SAGEMAKER_MODEL"
+  | "RTB_MODULE"
+  | "ECR_PUBLIC"
+  | "DATA_AS_A_SERVICE"
+  | "AWS_VPC_SSE_CONNECT"
   | (string & {});
 export interface FulfillmentOptionSummary {
   fulfillmentOptionType: FulfillmentOptionType;
@@ -324,12 +328,27 @@ export type PurchaseOptionBadgeType =
   | "FUTURE_DATED"
   | "REPLACEMENT_OFFER"
   | "AUTO_RENEW"
+  | "AMENDMENT"
   | (string & {});
 export interface PurchaseOptionBadge {
   displayName: string;
   badgeType: PurchaseOptionBadgeType;
 }
 export type PurchaseOptionBadgeList = PurchaseOptionBadge[];
+export type CountryCode = string;
+export type SellerComplianceDocumentType =
+  | "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"
+  | "IN_TAX_RESIDENCY_CERTIFICATE"
+  | "IN_FORM_41"
+  | (string & {});
+export interface SellerComplianceDocument {
+  contentType: ResourceContentType;
+  value: string;
+  displayName?: string | undefined;
+  documentType: SellerComplianceDocumentType;
+}
+export type SellerComplianceDocumentList = SellerComplianceDocument[];
+export type SellerComplianceDocumentMap = { [key: string]: SellerComplianceDocument[] | undefined };
 export interface GetOfferOutput {
   locale?: string | undefined;
   offerId: string;
@@ -341,8 +360,10 @@ export interface GetOfferOutput {
   associatedEntities: OfferAssociatedEntity[];
   agreementProposalId: string;
   replacementAgreementId?: string | undefined;
+  amendmentAgreementId?: string | undefined;
   pricingModel: PricingModel;
   badges: PurchaseOptionBadge[];
+  sellerComplianceDocuments?: { [key: string]: SellerComplianceDocument[] | undefined } | undefined;
 }
 export interface GetOfferSetInput {
   locale?: string | undefined;
@@ -552,11 +573,18 @@ export interface ValidityTerm {
   agreementEndDate?: Date | undefined;
   agreementStartDate?: Date | undefined;
 }
+export type VariablePaymentRequestApprovalStrategy =
+  | "AUTO_APPROVE_ON_CREATION"
+  | "AUTO_APPROVE_ON_EXPIRATION"
+  | "WAIT_FOR_APPROVAL"
+  | (string & {});
+export type VariablePaymentRequestApprovalStrategyList = VariablePaymentRequestApprovalStrategy[];
 export interface VariablePaymentTerm {
   id: string;
   type: TermType;
   currencyCode: string;
   maxTotalChargeAmount: string;
+  paymentRequestApprovalStrategies: VariablePaymentRequestApprovalStrategy[];
 }
 export interface NetPaymentTerm {
   id: string;
@@ -993,6 +1021,34 @@ export interface SageMakerModelFulfillmentOption {
   supportedContentTypes?: string[] | undefined;
   supportedResponseMimeTypes?: string[] | undefined;
 }
+export interface RtbModuleFulfillmentOption {
+  fulfillmentOptionId: string;
+  fulfillmentOptionType: FulfillmentOptionType;
+  fulfillmentOptionDisplayName: string;
+  usageInstructions?: string | undefined;
+  fulfillmentUrl?: string | undefined;
+}
+export interface EcrPublicFulfillmentOption {
+  fulfillmentOptionId: string;
+  fulfillmentOptionType: FulfillmentOptionType;
+  fulfillmentOptionDisplayName: string;
+  usageInstructions?: string | undefined;
+  fulfillmentUrl?: string | undefined;
+}
+export interface DataAsAServiceFulfillmentOption {
+  fulfillmentOptionId: string;
+  fulfillmentOptionType: FulfillmentOptionType;
+  fulfillmentOptionDisplayName: string;
+  usageInstructions?: string | undefined;
+  fulfillmentUrl?: string | undefined;
+}
+export interface AwsVpcSseConnectFulfillmentOption {
+  fulfillmentOptionId: string;
+  fulfillmentOptionType: FulfillmentOptionType;
+  fulfillmentOptionDisplayName: string;
+  usageInstructions?: string | undefined;
+  fulfillmentUrl?: string | undefined;
+}
 export type FulfillmentOption =
   | {
       amazonMachineImageFulfillmentOption: AmazonMachineImageFulfillmentOption;
@@ -1007,6 +1063,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1021,6 +1081,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1035,6 +1099,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1049,6 +1117,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1063,6 +1135,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1077,6 +1153,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1091,6 +1171,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1105,6 +1189,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1119,6 +1207,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1133,6 +1225,10 @@ export type FulfillmentOption =
       saasFulfillmentOption: SaasFulfillmentOption;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1147,6 +1243,10 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption: SageMakerAlgorithmFulfillmentOption;
       sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
     }
   | {
       amazonMachineImageFulfillmentOption?: undefined;
@@ -1161,6 +1261,82 @@ export type FulfillmentOption =
       saasFulfillmentOption?: undefined;
       sageMakerAlgorithmFulfillmentOption?: undefined;
       sageMakerModelFulfillmentOption: SageMakerModelFulfillmentOption;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
+    }
+  | {
+      amazonMachineImageFulfillmentOption?: undefined;
+      apiFulfillmentOption?: undefined;
+      cloudFormationFulfillmentOption?: undefined;
+      containerFulfillmentOption?: undefined;
+      helmFulfillmentOption?: undefined;
+      eksAddOnFulfillmentOption?: undefined;
+      ec2ImageBuilderComponentFulfillmentOption?: undefined;
+      dataExchangeFulfillmentOption?: undefined;
+      professionalServicesFulfillmentOption?: undefined;
+      saasFulfillmentOption?: undefined;
+      sageMakerAlgorithmFulfillmentOption?: undefined;
+      sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption: RtbModuleFulfillmentOption;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
+    }
+  | {
+      amazonMachineImageFulfillmentOption?: undefined;
+      apiFulfillmentOption?: undefined;
+      cloudFormationFulfillmentOption?: undefined;
+      containerFulfillmentOption?: undefined;
+      helmFulfillmentOption?: undefined;
+      eksAddOnFulfillmentOption?: undefined;
+      ec2ImageBuilderComponentFulfillmentOption?: undefined;
+      dataExchangeFulfillmentOption?: undefined;
+      professionalServicesFulfillmentOption?: undefined;
+      saasFulfillmentOption?: undefined;
+      sageMakerAlgorithmFulfillmentOption?: undefined;
+      sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption: EcrPublicFulfillmentOption;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption?: undefined;
+    }
+  | {
+      amazonMachineImageFulfillmentOption?: undefined;
+      apiFulfillmentOption?: undefined;
+      cloudFormationFulfillmentOption?: undefined;
+      containerFulfillmentOption?: undefined;
+      helmFulfillmentOption?: undefined;
+      eksAddOnFulfillmentOption?: undefined;
+      ec2ImageBuilderComponentFulfillmentOption?: undefined;
+      dataExchangeFulfillmentOption?: undefined;
+      professionalServicesFulfillmentOption?: undefined;
+      saasFulfillmentOption?: undefined;
+      sageMakerAlgorithmFulfillmentOption?: undefined;
+      sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption: DataAsAServiceFulfillmentOption;
+      awsVpcSseConnectFulfillmentOption?: undefined;
+    }
+  | {
+      amazonMachineImageFulfillmentOption?: undefined;
+      apiFulfillmentOption?: undefined;
+      cloudFormationFulfillmentOption?: undefined;
+      containerFulfillmentOption?: undefined;
+      helmFulfillmentOption?: undefined;
+      eksAddOnFulfillmentOption?: undefined;
+      ec2ImageBuilderComponentFulfillmentOption?: undefined;
+      dataExchangeFulfillmentOption?: undefined;
+      professionalServicesFulfillmentOption?: undefined;
+      saasFulfillmentOption?: undefined;
+      sageMakerAlgorithmFulfillmentOption?: undefined;
+      sageMakerModelFulfillmentOption?: undefined;
+      rtbModuleFulfillmentOption?: undefined;
+      ecrPublicFulfillmentOption?: undefined;
+      dataAsAServiceFulfillmentOption?: undefined;
+      awsVpcSseConnectFulfillmentOption: AwsVpcSseConnectFulfillmentOption;
     };
 export type FulfillmentOptionsList = FulfillmentOption[];
 export interface ListFulfillmentOptionsOutput {
@@ -1589,7 +1765,7 @@ export const getOffer: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetOfferInput>,
-  output: __S(547, __c17, 3) as any as S.Schema<GetOfferOutput>,
+  output: __S(550, __c17, 6) as any as S.Schema<GetOfferOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1691,8 +1867,8 @@ export const getProduct: API.OperationMethod<
   GetProductError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetProductInput>,
-  output: __S(705, __c22, 1) as any as S.Schema<GetProductOutput>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetProductInput>,
+  output: __S(737, __c23, 1) as any as S.Schema<GetProductOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1725,7 +1901,7 @@ export const listFulfillmentOptions: API.PaginatedOperationMethod<
   FulfillmentOption
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListFulfillmentOptionsInput>,
-  output: __S(31, __c0, 31) as any as S.Schema<ListFulfillmentOptionsOutput>,
+  output: __S(32, __c1, 0) as any as S.Schema<ListFulfillmentOptionsOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1755,6 +1931,8 @@ export type ListListingAttributesError =
   | CommonErrors;
 /**
  * Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use `nextToken` to retrieve the next page.
+ *
+ * **Do not depend on the order of attribute types in the response.** The order does not follow the order of the values in `attributeTypes`. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.
  */
 export const listListingAttributes: API.PaginatedOperationMethod<
   ListListingAttributesInput & RegionInput,
@@ -1763,8 +1941,8 @@ export const listListingAttributes: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListingAttributeResults
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<ListListingAttributesInput>,
-  output: __S(48, __c1, 16) as any as S.Schema<ListListingAttributesOutput>,
+  input: __S(64, __c2, 0) as any as S.Schema<ListListingAttributesInput>,
+  output: __S(80, __c2, 16) as any as S.Schema<ListListingAttributesOutput>,
   errors: [ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2150,6 +2328,16 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "SageMakerModelFulfillmentOption" });
     case 29:
+      return S.suspend(() =>
+        S.Struct({
+          fulfillmentOptionId: S.String,
+          fulfillmentOptionType: S.String,
+          fulfillmentOptionDisplayName: S.String,
+          usageInstructions: S.optional(S.String),
+          fulfillmentUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RtbModuleFulfillmentOption" });
+    case 30:
       return S.Union([
         /*@__PURE__*/ S.Struct({ amazonMachineImageFulfillmentOption: __S(7, __c0, 7) }),
         /*@__PURE__*/ S.Struct({ apiFulfillmentOption: __S(10, __c0, 10) }),
@@ -2163,17 +2351,13 @@ function __c0(j: number): any {
         /*@__PURE__*/ S.Struct({ saasFulfillmentOption: __S(24, __c0, 24) }),
         /*@__PURE__*/ S.Struct({ sageMakerAlgorithmFulfillmentOption: __S(26, __c0, 26) }),
         /*@__PURE__*/ S.Struct({ sageMakerModelFulfillmentOption: __S(28, __c0, 28) }),
+        /*@__PURE__*/ S.Struct({ rtbModuleFulfillmentOption: __S(29, __c0, 29) }),
+        /*@__PURE__*/ S.Struct({ ecrPublicFulfillmentOption: __S(29, __c0, 29) }),
+        /*@__PURE__*/ S.Struct({ dataAsAServiceFulfillmentOption: __S(29, __c0, 29) }),
+        /*@__PURE__*/ S.Struct({ awsVpcSseConnectFulfillmentOption: __S(29, __c0, 29) }),
       ]);
-    case 30:
-      return S.Array(__S(29, __c0, 29));
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.String),
-          fulfillmentOptions: __S(30, __c0, 30),
-          nextToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListFulfillmentOptionsOutput" });
+      return S.Array(__S(30, __c0, 30));
   }
 }
 function __c1(j: number): any {
@@ -2182,8 +2366,20 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           locale: S.optional(S.String),
+          fulfillmentOptions: __S(31, __c0, 31),
+          nextToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListFulfillmentOptionsOutput" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.String),
           listingId: S.String,
-          attributeTypes: __S(64, __c2, 0),
+          attributeTypes: __S(704, __c22, 0),
           maxResults: S.optional(S.Number),
           nextToken: S.optional(S.String),
         }).pipe(
@@ -2214,19 +2410,19 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "CaseStudyResource" });
     case 3:
-      return S.Array(__S(34, __c1, 2));
+      return S.Array(__S(66, __c2, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           caseStudyId: S.String,
           caseStudyName: S.String,
           shortDescription: S.String,
-          engagementDates: S.optional(__S(33, __c1, 1)),
+          engagementDates: S.optional(__S(65, __c2, 1)),
           challenge: S.optional(S.String),
           resolution: S.optional(S.String),
           implementationApproach: S.optional(S.String),
           outcome: S.optional(S.String),
-          resources: S.optional(__S(35, __c1, 3)),
+          resources: S.optional(__S(67, __c2, 3)),
         }),
       ).annotate({ identifier: "CaseStudy" });
     case 5:
@@ -2234,14 +2430,14 @@ function __c1(j: number): any {
         S.Struct({ specializationType: S.String, displayName: S.String }),
       ).annotate({ identifier: "SpecializationTypeDetail" });
     case 6:
-      return S.Array(__S(37, __c1, 5));
+      return S.Array(__S(69, __c2, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           specializationId: S.String,
           specializationName: S.String,
           description: S.optional(S.String),
-          specializationTypes: __S(38, __c1, 6),
+          specializationTypes: __S(70, __c2, 6),
           caseStudyIds: S.optional(__S(480, __c15, 0)),
         }),
       ).annotate({ identifier: "Specialization" });
@@ -2255,8 +2451,8 @@ function __c1(j: number): any {
       ).annotate({ identifier: "SpecializationCategory" });
     case 9:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ specialization: __S(39, __c1, 7) }),
-        /*@__PURE__*/ S.Struct({ specializationCategory: __S(40, __c1, 8) }),
+        /*@__PURE__*/ S.Struct({ specialization: __S(71, __c2, 7) }),
+        /*@__PURE__*/ S.Struct({ specializationCategory: __S(72, __c2, 8) }),
       ]);
     case 10:
       return S.suspend(() =>
@@ -2270,7 +2466,11 @@ function __c1(j: number): any {
       ).annotate({ identifier: "TrustCenterDocumentAttribute" });
     case 11:
       return S.suspend(() =>
-        S.Struct({ name: S.String, description: S.optional(S.String), domains: __S(64, __c2, 0) }),
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          domains: __S(704, __c22, 0),
+        }),
       ).annotate({ identifier: "TrustCenterControl" });
     case 12:
       return S.suspend(() =>
@@ -2286,31 +2486,25 @@ function __c1(j: number): any {
       ).annotate({ identifier: "TrustCenterUpdateAttribute" });
     case 14:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ caseStudy: __S(36, __c1, 4) }),
-        /*@__PURE__*/ S.Struct({ specializationDetail: __S(41, __c1, 9) }),
+        /*@__PURE__*/ S.Struct({ caseStudy: __S(68, __c2, 4) }),
+        /*@__PURE__*/ S.Struct({ specializationDetail: __S(73, __c2, 9) }),
         /*@__PURE__*/ S.Struct({ trustCenterSource: __S(96, __c3, 0) }),
         /*@__PURE__*/ S.Struct({ trustCenterCertification: __S(97, __c3, 1) }),
-        /*@__PURE__*/ S.Struct({ trustCenterDocument: __S(42, __c1, 10) }),
-        /*@__PURE__*/ S.Struct({ trustCenterControl: __S(43, __c1, 11) }),
-        /*@__PURE__*/ S.Struct({ trustCenterFaq: __S(44, __c1, 12) }),
-        /*@__PURE__*/ S.Struct({ trustCenterUpdate: __S(45, __c1, 13) }),
+        /*@__PURE__*/ S.Struct({ trustCenterDocument: __S(74, __c2, 10) }),
+        /*@__PURE__*/ S.Struct({ trustCenterControl: __S(75, __c2, 11) }),
+        /*@__PURE__*/ S.Struct({ trustCenterFaq: __S(76, __c2, 12) }),
+        /*@__PURE__*/ S.Struct({ trustCenterUpdate: __S(77, __c2, 13) }),
       ]);
     case 15:
-      return S.Array(__S(46, __c1, 14));
+      return S.Array(__S(78, __c2, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           locale: S.optional(S.String),
-          listingAttributes: __S(47, __c1, 15),
+          listingAttributes: __S(79, __c2, 15),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListListingAttributesOutput" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
@@ -2403,7 +2597,7 @@ function __c6(j: number): any {
           locale: S.optional(S.String),
           searchText: S.optional(S.String),
           filters: S.optional(__S(161, __c5, 1)),
-          facetTypes: S.optional(__S(64, __c2, 0)),
+          facetTypes: S.optional(__S(704, __c22, 0)),
           nextToken: S.optional(S.String),
         }).pipe(
           T.all(
@@ -2759,6 +2953,19 @@ function __c17(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          contentType: S.String,
+          value: S.String,
+          displayName: S.optional(S.String),
+          documentType: S.String,
+        }),
+      ).annotate({ identifier: "SellerComplianceDocument" });
+    case 4:
+      return S.Array(__S(547, __c17, 3));
+    case 5:
+      return S.Record(S.String, /*@__PURE__*/ __S(548, __c17, 4).pipe(S.optional));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           locale: S.optional(S.String),
           offerId: S.String,
           catalog: S.String,
@@ -2769,8 +2976,10 @@ function __c17(j: number): any {
           associatedEntities: __S(546, __c17, 2),
           agreementProposalId: S.String,
           replacementAgreementId: S.optional(S.String),
+          amendmentAgreementId: S.optional(S.String),
           pricingModel: __S(320, __c10, 0),
           badges: __S(354, __c11, 2),
+          sellerComplianceDocuments: S.optional(__S(549, __c17, 5)),
         }),
       ).annotate({ identifier: "GetOfferOutput" });
   }
@@ -3054,6 +3263,7 @@ function __c21(j: number): any {
           type: S.String,
           currencyCode: S.String,
           maxTotalChargeAmount: S.String,
+          paymentRequestApprovalStrategies: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "VariablePaymentTerm" });
     case 7:
@@ -3089,6 +3299,12 @@ function __c21(j: number): any {
   }
 }
 function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -5169,6 +5169,487 @@ export interface CompromisedLeakedCredentialTimeseriesGroupResponse {
   meta: LeakedCredentialsTimeseriesGroupsCompromisedResponseMeta;
   serie_0: LeakedCredentialsTimeseriesGroupsCompromisedResponseSerie0;
 }
+export type CvesEpssRequestFormat = "JSON" | "CSV";
+export interface CvesEpssRequest {
+  /** CVE ID, in any case. */
+  cveId: string;
+  /** The last day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the latest day. */
+  dateEnd?: string | undefined;
+  /** Filters the history by a relative range of whole UTC days ending today: `<n>d` for the last n days, today included (up to `364d`; today has no score until FIRST publishes it, see `until`), or `<n>w` for weeks (up to `52w`). Append `control` for the previous period, as in other `dateRange` parameters. Mutually exclusive with `dateStart`/`dateEnd`; without any of them, the whole history is returned. */
+  dateRange?: string | undefined;
+  /** The first day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the start of the history. */
+  dateStart?: string | undefined;
+  /** Format in which results will be returned. */
+  format?: CvesEpssRequestFormat | (string & {}) | undefined;
+}
+export type CvesEpssResponseEventsItemType = "MODEL" | "SHIFT";
+export interface CvesEpssResponseEventsItem {
+  /** The day, `YYYY-MM-DD`. */
+  date: string;
+  /** `MODEL`: FIRST released a new model. `SHIFT`: at least a quarter of all scores changed that day. */
+  type: CvesEpssResponseEventsItemType;
+  /** The share of scored CVEs whose score changed from the day before, 0 to 1; `SHIFT` only. */
+  changed?: number | null | undefined;
+  /** The new model's version, as FIRST names it; `MODEL` only. */
+  model?: string | null | undefined;
+}
+export type CvesEpssResponseEventsList = Array<CvesEpssResponseEventsItem>;
+export interface CvesEpssResponseScoresItem {
+  /** The day the score and percentile took effect, `YYYY-MM-DD`. */
+  date: string;
+  /** Share of scored CVEs with the same score or lower, 0 to 1, within 0.01 until the next point. `null` before FIRST published percentiles, or with a `null` score. */
+  percentile: number;
+  /** Probability of exploitation in the next 30 days, 0 to 1. `null` from a day FIRST stopped scoring the CVE. */
+  score: number;
+}
+export type CvesEpssResponseScoresList = Array<CvesEpssResponseScoresItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface CvesEpssResponse {
+  /** The CVE ID. */
+  cveId: string;
+  /** Days in the range when FIRST changed all scores at once, oldest first. */
+  events: CvesEpssResponseEventsList;
+  /** Points where the score or percentile changed, oldest first. Each holds from its `date` until the next point, or `until` for the last, so draw them as steps. The first is the one in effect at `dateStart`, dated `dateStart`. Empty for CVEs FIRST never scored. */
+  scores: CvesEpssResponseScoresList;
+  /** The last day the history covers, `YYYY-MM-DD`: FIRST's latest file applied in the range. `null` before the history starts. */
+  until: string;
+}
+export type CvesSummaryRequestDimension =
+  | "severity"
+  | "state"
+  | "assigner"
+  | "kev"
+  | "cvss_source"
+  | "cwe"
+  | "vendor"
+  | "cvss_version";
+export type CvesSummaryRequestAssignerList = Array<string>;
+export type CvesSummaryRequestCvssSourceList = Array<string>;
+export type CvesSummaryRequestDateEndList = Array<string>;
+export type CvesSummaryRequestDateRangeList = Array<string>;
+export type CvesSummaryRequestDateStartList = Array<string>;
+export type CvesSummaryRequestFormat = "JSON" | "CSV";
+export type CvesSummaryRequestNameList = Array<string>;
+export type CvesSummaryRequestNormalization = "RAW_VALUES" | "PERCENTAGE";
+export type CvesSummaryRequestSeverity =
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "NONE"
+  | "UNSCORED";
+export type CvesSummaryRequestSeverityList = Array<CvesSummaryRequestSeverity | (string & {})>;
+export type CvesSummaryRequestState = "PUBLISHED" | "REJECTED";
+export type CvesSummaryRequestStateList = Array<CvesSummaryRequestState | (string & {})>;
+export interface CvesSummaryRequest {
+  /** Specifies the CVE attribute by which to group the results. `cwe`, `vendor` and `cvss_version` count published CVEs, and a CVE counts once in each of its CWEs, vendors and CVSS versions, so their shares can add up to more than 100%. */
+  dimension: CvesSummaryRequestDimension | (string & {});
+  /** Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name. */
+  assigner?: CvesSummaryRequestAssignerList | undefined;
+  /** Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet. */
+  cvssSource?: CvesSummaryRequestCvssSourceList | undefined;
+  /** End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected. */
+  dateEnd?: CvesSummaryRequestDateEndList | undefined;
+  /** Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters). */
+  dateRange?: CvesSummaryRequestDateRangeList | undefined;
+  /** Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected. */
+  dateStart?: CvesSummaryRequestDateStartList | undefined;
+  /** Format in which results will be returned. */
+  format?: CvesSummaryRequestFormat | (string & {}) | undefined;
+  /** Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog. */
+  kev?: boolean | undefined;
+  /** Limits the number of items to the top ones within the date range, 10 by default. Single-valued dimensions group the rest under `other`; `cwe`, `vendor` and `cvss_version` leave them out. Minimum value is 2. */
+  limitPerGroup?: number | undefined;
+  /** Array of names used to label the series in the response. */
+  name?: CvesSummaryRequestNameList | undefined;
+  /** Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/). */
+  normalization?: CvesSummaryRequestNormalization | (string & {}) | undefined;
+  /** Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet. */
+  severity?: CvesSummaryRequestSeverityList | undefined;
+  /** Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state. */
+  state?: CvesSummaryRequestStateList | undefined;
+}
+export type CvesSummaryResponseMetaConfidenceInfoAnnotationsItemDataSource =
+  | "ALL"
+  | "AI_BOTS"
+  | "AI_GATEWAY"
+  | "BGP"
+  | "BOTS"
+  | "CONNECTION_ANOMALY"
+  | "CT"
+  | "DNS"
+  | "DNS_MAGNITUDE"
+  | "DNS_AS112"
+  | "DOS"
+  | "EMAIL_ROUTING"
+  | "EMAIL_SECURITY"
+  | "FW"
+  | "FW_PG"
+  | "HTTP"
+  | "HTTP_CONTROL"
+  | "HTTP_CRAWLER_REFERER"
+  | "HTTP_ORIGINS"
+  | "IQI"
+  | "LEAKED_CREDENTIALS"
+  | "NET"
+  | "ROBOTS_TXT"
+  | "SPEED"
+  | "WORKERS_AI";
+export type CvesSummaryResponseMetaConfidenceInfoAnnotationsItemEventType =
+  | "GENERAL"
+  | "OUTAGE"
+  | "PARTIAL_PROJECTION"
+  | "PIPELINE"
+  | "TRAFFIC_ANOMALY";
+export type CvesSummaryResponseMetaConfidenceInfoAnnotationsItemTagsList = Array<string>;
+export interface CvesSummaryResponseMetaConfidenceInfoAnnotationsItem {
+  /** Data source for annotations. */
+  dataSource: CvesSummaryResponseMetaConfidenceInfoAnnotationsItemDataSource;
+  description: string;
+  endDate: string;
+  /** Event type for annotations. */
+  eventType: CvesSummaryResponseMetaConfidenceInfoAnnotationsItemEventType;
+  /** Whether event is a single point in time or a time range. */
+  isInstantaneous: boolean;
+  linkedUrl: string;
+  startDate: string;
+  tags?: CvesSummaryResponseMetaConfidenceInfoAnnotationsItemTagsList | null | undefined;
+}
+export type CvesSummaryResponseMetaConfidenceInfoAnnotationsList =
+  Array<CvesSummaryResponseMetaConfidenceInfoAnnotationsItem>;
+export interface CvesSummaryResponseMetaConfidenceInfo {
+  annotations: CvesSummaryResponseMetaConfidenceInfoAnnotationsList;
+  /** Provides an indication of how much confidence Cloudflare has in the data. */
+  level: number;
+}
+export type CvesSummaryResponseMetaDateRangeItem =
+  AiTimeseriesGroupsSummaryResponseMetaDateRangeItem;
+export type CvesSummaryResponseMetaDateRangeList =
+  Array<AiTimeseriesGroupsSummaryResponseMetaDateRangeItem>;
+export type CvesSummaryResponseMetaNormalization =
+  | "PERCENTAGE"
+  | "MIN0_MAX"
+  | "MIN_MAX"
+  | "RAW_VALUES"
+  | "PERCENTAGE_CHANGE"
+  | "ROLLING_AVERAGE"
+  | "OVERLAPPED_PERCENTAGE"
+  | "RATIO";
+export type CvesSummaryResponseMetaTotalsMap = { [key: string]: string | undefined };
+export type CvesSummaryResponseMetaUnitsItem = AiTimeseriesGroupsSummaryResponseMetaUnitsItem;
+export type CvesSummaryResponseMetaUnitsList =
+  Array<AiTimeseriesGroupsSummaryResponseMetaUnitsItem>;
+export type CvesSummaryResponseMetaLabelsMap = { [key: string]: string | undefined };
+export interface CvesSummaryResponseMeta {
+  confidenceInfo: CvesSummaryResponseMetaConfidenceInfo;
+  dateRange: CvesSummaryResponseMetaDateRangeList;
+  /** Timestamp of the last dataset update. */
+  lastUpdated: string;
+  /** Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/). */
+  normalization: CvesSummaryResponseMetaNormalization;
+  /** CVEs matching the filters, by series. */
+  totals: CvesSummaryResponseMetaTotalsMap;
+  /** Measurement units for the results. */
+  units: CvesSummaryResponseMetaUnitsList;
+  /** Names of the series' keys, for dimensions keyed by ID: MITRE's CWE names, and vendors' names. */
+  labels?: CvesSummaryResponseMetaLabelsMap | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface CvesSummaryResponse {
+  meta: CvesSummaryResponseMeta;
+}
+export type CvesTimeseriesRequestAggInterval = "1h" | "1d" | "1w" | "1M" | "1y";
+export type CvesTimeseriesRequestAssignerList = Array<string>;
+export type CvesTimeseriesRequestCvssSourceList = Array<string>;
+export type CvesTimeseriesRequestDateEndList = Array<string>;
+export type CvesTimeseriesRequestDateRangeList = Array<string>;
+export type CvesTimeseriesRequestDateStartList = Array<string>;
+export type CvesTimeseriesRequestFormat = "JSON" | "CSV";
+export type CvesTimeseriesRequestNameList = Array<string>;
+export type CvesTimeseriesRequestSeverity =
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "NONE"
+  | "UNSCORED";
+export type CvesTimeseriesRequestSeverityList = Array<
+  CvesTimeseriesRequestSeverity | (string & {})
+>;
+export type CvesTimeseriesRequestState = "PUBLISHED" | "REJECTED";
+export type CvesTimeseriesRequestStateList = Array<CvesTimeseriesRequestState | (string & {})>;
+export interface CvesTimeseriesRequest {
+  /** Aggregation interval of the results, in UTC. Weeks start on Monday. `1h` is only available for time series of up to 7 days. When omitted, it is selected from the date range. */
+  aggInterval?: CvesTimeseriesRequestAggInterval | (string & {}) | undefined;
+  /** Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name. */
+  assigner?: CvesTimeseriesRequestAssignerList | undefined;
+  /** Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet. */
+  cvssSource?: CvesTimeseriesRequestCvssSourceList | undefined;
+  /** End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected. */
+  dateEnd?: CvesTimeseriesRequestDateEndList | undefined;
+  /** Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters). */
+  dateRange?: CvesTimeseriesRequestDateRangeList | undefined;
+  /** Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected. */
+  dateStart?: CvesTimeseriesRequestDateStartList | undefined;
+  /** Format in which results will be returned. */
+  format?: CvesTimeseriesRequestFormat | (string & {}) | undefined;
+  /** Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog. */
+  kev?: boolean | undefined;
+  /** Array of names used to label the series in the response. */
+  name?: CvesTimeseriesRequestNameList | undefined;
+  /** Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet. */
+  severity?: CvesTimeseriesRequestSeverityList | undefined;
+  /** Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state. */
+  state?: CvesTimeseriesRequestStateList | undefined;
+}
+export type CvesTimeseriesResponseMetaAggInterval =
+  | "ONE_HOUR"
+  | "ONE_DAY"
+  | "ONE_WEEK"
+  | "ONE_MONTH"
+  | "ONE_YEAR";
+export type CvesTimeseriesResponseMetaConfidenceInfoAnnotationsItemDataSource =
+  | "ALL"
+  | "AI_BOTS"
+  | "AI_GATEWAY"
+  | "BGP"
+  | "BOTS"
+  | "CONNECTION_ANOMALY"
+  | "CT"
+  | "DNS"
+  | "DNS_MAGNITUDE"
+  | "DNS_AS112"
+  | "DOS"
+  | "EMAIL_ROUTING"
+  | "EMAIL_SECURITY"
+  | "FW"
+  | "FW_PG"
+  | "HTTP"
+  | "HTTP_CONTROL"
+  | "HTTP_CRAWLER_REFERER"
+  | "HTTP_ORIGINS"
+  | "IQI"
+  | "LEAKED_CREDENTIALS"
+  | "NET"
+  | "ROBOTS_TXT"
+  | "SPEED"
+  | "WORKERS_AI";
+export type CvesTimeseriesResponseMetaConfidenceInfoAnnotationsItemEventType =
+  | "GENERAL"
+  | "OUTAGE"
+  | "PARTIAL_PROJECTION"
+  | "PIPELINE"
+  | "TRAFFIC_ANOMALY";
+export type CvesTimeseriesResponseMetaConfidenceInfoAnnotationsItemTagsList = Array<string>;
+export interface CvesTimeseriesResponseMetaConfidenceInfoAnnotationsItem {
+  /** Data source for annotations. */
+  dataSource: CvesTimeseriesResponseMetaConfidenceInfoAnnotationsItemDataSource;
+  description: string;
+  endDate: string;
+  /** Event type for annotations. */
+  eventType: CvesTimeseriesResponseMetaConfidenceInfoAnnotationsItemEventType;
+  /** Whether event is a single point in time or a time range. */
+  isInstantaneous: boolean;
+  linkedUrl: string;
+  startDate: string;
+  tags?: CvesTimeseriesResponseMetaConfidenceInfoAnnotationsItemTagsList | null | undefined;
+}
+export type CvesTimeseriesResponseMetaConfidenceInfoAnnotationsList =
+  Array<CvesTimeseriesResponseMetaConfidenceInfoAnnotationsItem>;
+export interface CvesTimeseriesResponseMetaConfidenceInfo {
+  annotations: CvesTimeseriesResponseMetaConfidenceInfoAnnotationsList;
+  /** Provides an indication of how much confidence Cloudflare has in the data. */
+  level: number;
+}
+export type CvesTimeseriesResponseMetaDateRangeItem =
+  AiTimeseriesGroupsSummaryResponseMetaDateRangeItem;
+export type CvesTimeseriesResponseMetaDateRangeList =
+  Array<AiTimeseriesGroupsSummaryResponseMetaDateRangeItem>;
+export type CvesTimeseriesResponseMetaNormalization =
+  | "PERCENTAGE"
+  | "MIN0_MAX"
+  | "MIN_MAX"
+  | "RAW_VALUES"
+  | "PERCENTAGE_CHANGE"
+  | "ROLLING_AVERAGE"
+  | "OVERLAPPED_PERCENTAGE"
+  | "RATIO";
+export type CvesTimeseriesResponseMetaUnitsItem = AiTimeseriesGroupsSummaryResponseMetaUnitsItem;
+export type CvesTimeseriesResponseMetaUnitsList =
+  Array<AiTimeseriesGroupsSummaryResponseMetaUnitsItem>;
+export interface CvesTimeseriesResponseMeta {
+  /** Aggregation interval of the results. */
+  aggInterval: CvesTimeseriesResponseMetaAggInterval;
+  confidenceInfo: CvesTimeseriesResponseMetaConfidenceInfo;
+  dateRange: CvesTimeseriesResponseMetaDateRangeList;
+  /** Timestamp of the last dataset update. */
+  lastUpdated: string;
+  /** Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/). */
+  normalization: CvesTimeseriesResponseMetaNormalization;
+  /** Measurement units for the results. */
+  units: CvesTimeseriesResponseMetaUnitsList;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface CvesTimeseriesResponse {
+  meta: CvesTimeseriesResponseMeta;
+}
+export type CvesTimeseriesGroupsRequestDimension =
+  | "severity"
+  | "state"
+  | "assigner"
+  | "kev"
+  | "cvss_source"
+  | "cwe"
+  | "vendor"
+  | "cvss_version";
+export type CvesTimeseriesGroupsRequestAggInterval = "1d" | "1w" | "1M" | "1y";
+export type CvesTimeseriesGroupsRequestAssignerList = Array<string>;
+export type CvesTimeseriesGroupsRequestCvssSourceList = Array<string>;
+export type CvesTimeseriesGroupsRequestDateEndList = Array<string>;
+export type CvesTimeseriesGroupsRequestDateRangeList = Array<string>;
+export type CvesTimeseriesGroupsRequestDateStartList = Array<string>;
+export type CvesTimeseriesGroupsRequestFormat = "JSON" | "CSV";
+export type CvesTimeseriesGroupsRequestNameList = Array<string>;
+export type CvesTimeseriesGroupsRequestNormalization = "RAW_VALUES" | "PERCENTAGE";
+export type CvesTimeseriesGroupsRequestSeverity =
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "NONE"
+  | "UNSCORED";
+export type CvesTimeseriesGroupsRequestSeverityList = Array<
+  CvesTimeseriesGroupsRequestSeverity | (string & {})
+>;
+export type CvesTimeseriesGroupsRequestState = "PUBLISHED" | "REJECTED";
+export type CvesTimeseriesGroupsRequestStateList = Array<
+  CvesTimeseriesGroupsRequestState | (string & {})
+>;
+export interface CvesTimeseriesGroupsRequest {
+  /** Specifies the CVE attribute by which to group the results. `cwe`, `vendor` and `cvss_version` count published CVEs, and a CVE counts once in each of its CWEs, vendors and CVSS versions, so their shares can add up to more than 100%. */
+  dimension: CvesTimeseriesGroupsRequestDimension | (string & {});
+  /** Aggregation interval of the results, in UTC. Weeks start on Monday. When omitted, it is selected from the date range. */
+  aggInterval?: CvesTimeseriesGroupsRequestAggInterval | (string & {}) | undefined;
+  /** Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name. */
+  assigner?: CvesTimeseriesGroupsRequestAssignerList | undefined;
+  /** Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet. */
+  cvssSource?: CvesTimeseriesGroupsRequestCvssSourceList | undefined;
+  /** End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected. */
+  dateEnd?: CvesTimeseriesGroupsRequestDateEndList | undefined;
+  /** Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters). */
+  dateRange?: CvesTimeseriesGroupsRequestDateRangeList | undefined;
+  /** Start of the date range. Alternative to `dateRange`; provide together with `dateEnd`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected. */
+  dateStart?: CvesTimeseriesGroupsRequestDateStartList | undefined;
+  /** Format in which results will be returned. */
+  format?: CvesTimeseriesGroupsRequestFormat | (string & {}) | undefined;
+  /** Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog. */
+  kev?: boolean | undefined;
+  /** Limits the number of items to the top ones within the date range, 10 by default. Single-valued dimensions group the rest under `other`; `cwe`, `vendor` and `cvss_version` leave them out. Minimum value is 2. */
+  limitPerGroup?: number | undefined;
+  /** Array of names used to label the series in the response. */
+  name?: CvesTimeseriesGroupsRequestNameList | undefined;
+  /** Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/). */
+  normalization?: CvesTimeseriesGroupsRequestNormalization | (string & {}) | undefined;
+  /** Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet. */
+  severity?: CvesTimeseriesGroupsRequestSeverityList | undefined;
+  /** Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state. */
+  state?: CvesTimeseriesGroupsRequestStateList | undefined;
+}
+export type CvesTimeseriesGroupsResponseMetaAggInterval =
+  | "ONE_HOUR"
+  | "ONE_DAY"
+  | "ONE_WEEK"
+  | "ONE_MONTH"
+  | "ONE_YEAR";
+export type CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsItemDataSource =
+  | "ALL"
+  | "AI_BOTS"
+  | "AI_GATEWAY"
+  | "BGP"
+  | "BOTS"
+  | "CONNECTION_ANOMALY"
+  | "CT"
+  | "DNS"
+  | "DNS_MAGNITUDE"
+  | "DNS_AS112"
+  | "DOS"
+  | "EMAIL_ROUTING"
+  | "EMAIL_SECURITY"
+  | "FW"
+  | "FW_PG"
+  | "HTTP"
+  | "HTTP_CONTROL"
+  | "HTTP_CRAWLER_REFERER"
+  | "HTTP_ORIGINS"
+  | "IQI"
+  | "LEAKED_CREDENTIALS"
+  | "NET"
+  | "ROBOTS_TXT"
+  | "SPEED"
+  | "WORKERS_AI";
+export type CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsItemEventType =
+  | "GENERAL"
+  | "OUTAGE"
+  | "PARTIAL_PROJECTION"
+  | "PIPELINE"
+  | "TRAFFIC_ANOMALY";
+export type CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsItemTagsList = Array<string>;
+export interface CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsItem {
+  /** Data source for annotations. */
+  dataSource: CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsItemDataSource;
+  description: string;
+  endDate: string;
+  /** Event type for annotations. */
+  eventType: CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsItemEventType;
+  /** Whether event is a single point in time or a time range. */
+  isInstantaneous: boolean;
+  linkedUrl: string;
+  startDate: string;
+  tags?: CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsItemTagsList | null | undefined;
+}
+export type CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsList =
+  Array<CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsItem>;
+export interface CvesTimeseriesGroupsResponseMetaConfidenceInfo {
+  annotations: CvesTimeseriesGroupsResponseMetaConfidenceInfoAnnotationsList;
+  /** Provides an indication of how much confidence Cloudflare has in the data. */
+  level: number;
+}
+export type CvesTimeseriesGroupsResponseMetaDateRangeItem =
+  AiTimeseriesGroupsSummaryResponseMetaDateRangeItem;
+export type CvesTimeseriesGroupsResponseMetaDateRangeList =
+  Array<AiTimeseriesGroupsSummaryResponseMetaDateRangeItem>;
+export type CvesTimeseriesGroupsResponseMetaNormalization =
+  | "PERCENTAGE"
+  | "MIN0_MAX"
+  | "MIN_MAX"
+  | "RAW_VALUES"
+  | "PERCENTAGE_CHANGE"
+  | "ROLLING_AVERAGE"
+  | "OVERLAPPED_PERCENTAGE"
+  | "RATIO";
+export type CvesTimeseriesGroupsResponseMetaUnitsItem =
+  AiTimeseriesGroupsSummaryResponseMetaUnitsItem;
+export type CvesTimeseriesGroupsResponseMetaUnitsList =
+  Array<AiTimeseriesGroupsSummaryResponseMetaUnitsItem>;
+export type CvesTimeseriesGroupsResponseMetaLabelsMap = { [key: string]: string | undefined };
+export interface CvesTimeseriesGroupsResponseMeta {
+  /** Aggregation interval of the results. */
+  aggInterval: CvesTimeseriesGroupsResponseMetaAggInterval;
+  confidenceInfo: CvesTimeseriesGroupsResponseMetaConfidenceInfo;
+  dateRange: CvesTimeseriesGroupsResponseMetaDateRangeList;
+  /** Timestamp of the last dataset update. */
+  lastUpdated: string;
+  /** Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/). */
+  normalization: CvesTimeseriesGroupsResponseMetaNormalization;
+  /** Measurement units for the results. */
+  units: CvesTimeseriesGroupsResponseMetaUnitsList;
+  /** Names of the series' keys, for dimensions keyed by ID: MITRE's CWE names, and vendors' names. */
+  labels?: CvesTimeseriesGroupsResponseMetaLabelsMap | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface CvesTimeseriesGroupsResponse {
+  meta: CvesTimeseriesGroupsResponseMeta;
+}
 export type HttpSummaryDeviceTypeRequestAsnList = Array<string>;
 export type HttpSummaryDeviceTypeRequestBotClass = "LIKELY_AUTOMATED" | "LIKELY_HUMAN";
 export type HttpSummaryDeviceTypeRequestBotClassList = Array<
@@ -10866,6 +11347,724 @@ export interface CtLogsGetResponseCertificateLog {
 /** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetCtLogResponse {
   certificateLog: CtLogsGetResponseCertificateLog;
+}
+export type GetCveRequestFormat = "JSON" | "CSV";
+export interface GetCveRequest {
+  /** CVE ID, in any case. */
+  cveId: string;
+  /** Format in which results will be returned. */
+  format?: GetCveRequestFormat | (string & {}) | undefined;
+}
+export type GetCveResponseCveAffectedItemVersionsItemStatus = "affected" | "unaffected" | "unknown";
+export interface GetCveResponseCveAffectedItemVersionsItem {
+  /** As in the CVE record format. */
+  status: GetCveResponseCveAffectedItemVersionsItemStatus;
+  /** A version, or the first of a range. */
+  version: string;
+  /** The end of the range, exclusive. */
+  lessThan?: string | null | undefined;
+  /** The end of the range, inclusive. */
+  lessThanOrEqual?: string | null | undefined;
+}
+export type GetCveResponseCveAffectedItemVersionsList =
+  Array<GetCveResponseCveAffectedItemVersionsItem>;
+export interface GetCveResponseCveAffectedItem {
+  /** The product, or the package name for ecosystem packages. */
+  product: string;
+  /** Versions and ranges the CNA lists, with their status. */
+  versions: GetCveResponseCveAffectedItemVersionsList;
+  /** The package registry, for ecosystem packages, e.g. `https://pypi.org`. */
+  collectionURL?: string | null | undefined;
+  /** Missing for ecosystem packages, which have `collectionURL` instead. */
+  vendor?: string | null | undefined;
+}
+export type GetCveResponseCveAffectedList = Array<GetCveResponseCveAffectedItem>;
+export interface GetCveResponseCveCpesItem {
+  /** The CPE 2.3 name matched. */
+  criteria: string;
+  /** The first version not vulnerable: usually the fix. */
+  versionEndExcluding?: string | null | undefined;
+  /** The last vulnerable version, inclusive. */
+  versionEndIncluding?: string | null | undefined;
+  /** The version vulnerable ones come after, exclusive. */
+  versionStartExcluding?: string | null | undefined;
+  /** The first vulnerable version, inclusive. */
+  versionStartIncluding?: string | null | undefined;
+}
+export type GetCveResponseCveCpesList = Array<GetCveResponseCveCpesItem>;
+export type GetCveResponseCveCvssItemSeverity = "NONE" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+export interface GetCveResponseCveCvssItemSource {
+  /** An email or UUID, as NVD cites it. */
+  id: string;
+  /** NVD's name for it. */
+  name?: string | null | undefined;
+}
+export type GetCveResponseCveCvssItemType = "PRIMARY" | "SECONDARY";
+export type GetCveResponseCveCvssItemVersion = "4.0" | "3.1" | "3.0" | "2.0";
+export interface GetCveResponseCveCvssItem {
+  /** The CVSS base score, 0 to 10. */
+  score: number;
+  /** The score's severity. */
+  severity: GetCveResponseCveCvssItemSeverity;
+  /** Who scored it. */
+  source: GetCveResponseCveCvssItemSource;
+  /** `PRIMARY` is the scorer of record. */
+  type: GetCveResponseCveCvssItemType;
+  /** The CVSS vector string. */
+  vector: string;
+  /** The CVSS version. */
+  version: GetCveResponseCveCvssItemVersion;
+}
+export type GetCveResponseCveCvssList = Array<GetCveResponseCveCvssItem>;
+export type GetCveResponseCveReferencesItemTagsList = Array<string>;
+export interface GetCveResponseCveReferencesItem {
+  /** The reference URL. */
+  url: string;
+  /** NVD's tags, e.g. `Patch`, `Vendor Advisory`; the CNA's, lowercase, until NVD analyzes it. */
+  tags?: GetCveResponseCveReferencesItemTagsList | null | undefined;
+}
+export type GetCveResponseCveReferencesList = Array<GetCveResponseCveReferencesItem>;
+export interface GetCveResponseCveSourcesCvelist {
+  /** When its CNA last updated it in the CVE List. */
+  dateUpdated: string;
+}
+export interface GetCveResponseCveSourcesNvd {
+  /** When NVD last changed it. */
+  lastModified: string;
+  /** NVD's analysis status, e.g. `Analyzed` or `Awaiting Analysis`. */
+  status: string;
+}
+export interface GetCveResponseCveSources {
+  /** The CVE List's record; left out when it wasn't read. */
+  cvelist?: GetCveResponseCveSourcesCvelist | null | undefined;
+  /** NVD's entry; left out until NVD has it. */
+  nvd?: GetCveResponseCveSourcesNvd | null | undefined;
+}
+export type GetCveResponseCveState = "PUBLISHED" | "REJECTED";
+export type GetCveResponseCveWeaknessesItemAffectedResourcesList = Array<string>;
+export interface GetCveResponseCveWeaknessesItemAlternateTermsItem {
+  /** Another name for it. */
+  term: string;
+  /** Where the name is used. */
+  description?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemAlternateTermsList =
+  Array<GetCveResponseCveWeaknessesItemAlternateTermsItem>;
+export interface GetCveResponseCveWeaknessesItemAttackPatternsItem {
+  /** The CAPEC ID. */
+  id: string;
+  /** Likelihood of attack. */
+  likelihood?: string | null | undefined;
+  /** MITRE's name; left out for IDs its catalog doesn't list. */
+  name?: string | null | undefined;
+  /** Typical severity. */
+  severity?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemAttackPatternsList =
+  Array<GetCveResponseCveWeaknessesItemAttackPatternsItem>;
+export type GetCveResponseCveWeaknessesItemConsequencesItemImpactsList = Array<string>;
+export type GetCveResponseCveWeaknessesItemConsequencesItemScopesList = Array<string>;
+export interface GetCveResponseCveWeaknessesItemConsequencesItem {
+  /** How, e.g. `Read Memory`. */
+  impacts: GetCveResponseCveWeaknessesItemConsequencesItemImpactsList;
+  /** What it hits, e.g. `Confidentiality`. */
+  scopes: GetCveResponseCveWeaknessesItemConsequencesItemScopesList;
+  /** MITRE's value, e.g. `High`, `Medium`, `Low`. */
+  likelihood?: string | null | undefined;
+  /** More about the consequence. */
+  note?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemConsequencesList =
+  Array<GetCveResponseCveWeaknessesItemConsequencesItem>;
+export interface GetCveResponseCveWeaknessesItemDetectionMethodsItem {
+  /** The method, e.g. `Automated Static Analysis`. */
+  method: string;
+  /** How it detects the weakness. */
+  description?: string | null | undefined;
+  /** MITRE's rating, e.g. `High`. */
+  effectiveness?: string | null | undefined;
+  /** More about how effective it is. */
+  effectivenessNotes?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemDetectionMethodsList =
+  Array<GetCveResponseCveWeaknessesItemDetectionMethodsItem>;
+export type GetCveResponseCveWeaknessesItemFunctionalAreasList = Array<string>;
+export interface GetCveResponseCveWeaknessesItemIntroductionItem {
+  /** The phase, e.g. `Implementation`. */
+  phase: string;
+  /** How it gets introduced then. */
+  note?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemIntroductionList =
+  Array<GetCveResponseCveWeaknessesItemIntroductionItem>;
+export type GetCveResponseCveWeaknessesItemMitigationsItemPhasesList = Array<string>;
+export interface GetCveResponseCveWeaknessesItemMitigationsItem {
+  /** What to do. */
+  description: string;
+  /** When to apply it, e.g. `Implementation`. */
+  phases: GetCveResponseCveWeaknessesItemMitigationsItemPhasesList;
+  /** MITRE's rating, e.g. `High`. */
+  effectiveness?: string | null | undefined;
+  /** More about how effective it is. */
+  effectivenessNotes?: string | null | undefined;
+  /** The strategy, e.g. `Input Validation`. */
+  strategy?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemMitigationsList =
+  Array<GetCveResponseCveWeaknessesItemMitigationsItem>;
+export interface GetCveResponseCveWeaknessesItemObservedExamplesItem {
+  /** How it shows the weakness. */
+  description: string;
+  /** The example, usually a CVE ID. */
+  reference: string;
+}
+export type GetCveResponseCveWeaknessesItemObservedExamplesList =
+  Array<GetCveResponseCveWeaknessesItemObservedExamplesItem>;
+export interface GetCveResponseCveWeaknessesItemOrdinalitiesItem {
+  /** `Primary`, `Resultant` or `Indirect`. */
+  ordinality: string;
+  /** When it applies. */
+  description?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemOrdinalitiesList =
+  Array<GetCveResponseCveWeaknessesItemOrdinalitiesItem>;
+export interface GetCveResponseCveWeaknessesItemParentsItem {
+  /** The parent's CWE ID. */
+  id: string;
+  /** The parent's name. */
+  name?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemParentsList =
+  Array<GetCveResponseCveWeaknessesItemParentsItem>;
+export interface GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem {
+  /** MITRE's name, e.g. `Java`, or class, e.g. `Not Language-Specific`. */
+  name: string;
+  /** MITRE's value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`. */
+  prevalence?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemPlatformsArchitecturesList =
+  Array<GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem>;
+export type GetCveResponseCveWeaknessesItemPlatformsLanguagesItem =
+  GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem;
+export type GetCveResponseCveWeaknessesItemPlatformsLanguagesList =
+  Array<GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem>;
+export type GetCveResponseCveWeaknessesItemPlatformsOperatingSystemsItem =
+  GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem;
+export type GetCveResponseCveWeaknessesItemPlatformsOperatingSystemsList =
+  Array<GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem>;
+export type GetCveResponseCveWeaknessesItemPlatformsTechnologiesItem =
+  GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem;
+export type GetCveResponseCveWeaknessesItemPlatformsTechnologiesList =
+  Array<GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem>;
+export interface GetCveResponseCveWeaknessesItemPlatforms {
+  /** Hardware architectures. */
+  architectures?: GetCveResponseCveWeaknessesItemPlatformsArchitecturesList | null | undefined;
+  /** Programming languages. */
+  languages?: GetCveResponseCveWeaknessesItemPlatformsLanguagesList | null | undefined;
+  /** Operating systems. */
+  operatingSystems?:
+    | GetCveResponseCveWeaknessesItemPlatformsOperatingSystemsList
+    | null
+    | undefined;
+  /** Technologies, e.g. `Web Server`. */
+  technologies?: GetCveResponseCveWeaknessesItemPlatformsTechnologiesList | null | undefined;
+}
+export interface GetCveResponseCveWeaknessesItemRelatedWeaknessesItem {
+  /** The related CWE's ID. */
+  id: string;
+  /** e.g. `ChildOf`, `CanPrecede`. */
+  nature: string;
+  /** The view the relationship is in, e.g. `1000`. */
+  view?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemRelatedWeaknessesList =
+  Array<GetCveResponseCveWeaknessesItemRelatedWeaknessesItem>;
+export interface GetCveResponseCveWeaknessesItemTaxonomyMappingsItem {
+  /** The taxonomy. */
+  taxonomy: string;
+  /** The entry's ID in it. */
+  id?: string | null | undefined;
+  /** How well it fits, e.g. `Exact`, `CWE More Specific`. */
+  fit?: string | null | undefined;
+  /** The entry's name in it. */
+  name?: string | null | undefined;
+}
+export type GetCveResponseCveWeaknessesItemTaxonomyMappingsList =
+  Array<GetCveResponseCveWeaknessesItemTaxonomyMappingsItem>;
+export interface GetCveResponseCveWeaknessesItem {
+  /** The CWE ID, or NVD's `NVD-CWE-noinfo` and `NVD-CWE-Other`. */
+  id: string;
+  /** MITRE's value, e.g. `Pillar`, `Class`, `Base`, `Variant`, `Compound`. */
+  abstraction?: string | null | undefined;
+  /** Resources it affects, e.g. `Memory`. */
+  affectedResources?: GetCveResponseCveWeaknessesItemAffectedResourcesList | null | undefined;
+  /** Other names for it. */
+  alternateTerms?: GetCveResponseCveWeaknessesItemAlternateTermsList | null | undefined;
+  /** CAPEC attack patterns that exploit it, most severe first (unknown severity last), then by ID. */
+  attackPatterns?: GetCveResponseCveWeaknessesItemAttackPatternsList | null | undefined;
+  /** What exploiting it can lead to. */
+  consequences?: GetCveResponseCveWeaknessesItemConsequencesList | null | undefined;
+  /** MITRE's description. */
+  description?: string | null | undefined;
+  /** Ways to detect it. */
+  detectionMethods?: GetCveResponseCveWeaknessesItemDetectionMethodsList | null | undefined;
+  /** MITRE's longer description. */
+  extendedDescription?: string | null | undefined;
+  /** Functional areas it shows up in, e.g. `Authentication`. */
+  functionalAreas?: GetCveResponseCveWeaknessesItemFunctionalAreasList | null | undefined;
+  /** When in the lifecycle it gets introduced. */
+  introduction?: GetCveResponseCveWeaknessesItemIntroductionList | null | undefined;
+  /** MITRE's value, e.g. `High`, `Medium`, `Low`. */
+  likelihoodOfExploit?: string | null | undefined;
+  /** Whether CVEs should cite it. */
+  mappingUsage?: string | null | undefined;
+  /** Ways to prevent it or limit its impact. */
+  mitigations?: GetCveResponseCveWeaknessesItemMitigationsList | null | undefined;
+  /** When MITRE last changed it, `YYYY-MM-DD`. */
+  modified?: string | null | undefined;
+  /** MITRE's name; left out for IDs its catalog doesn't list. */
+  name?: string | null | undefined;
+  /** Real vulnerabilities that show it. */
+  observedExamples?: GetCveResponseCveWeaknessesItemObservedExamplesList | null | undefined;
+  /** Whether it occurs on its own or results from another weakness. */
+  ordinalities?: GetCveResponseCveWeaknessesItemOrdinalitiesList | null | undefined;
+  /** The CWEs it's a child of in the Research Concepts view (CWE-1000), else in any view, primary first. */
+  parents?: GetCveResponseCveWeaknessesItemParentsList | null | undefined;
+  /** Where it shows up, and how often. */
+  platforms?: GetCveResponseCveWeaknessesItemPlatforms | null | undefined;
+  /** How it relates to other CWEs. */
+  relatedWeaknesses?: GetCveResponseCveWeaknessesItemRelatedWeaknessesList | null | undefined;
+  /** When MITRE added it, `YYYY-MM-DD`. */
+  submitted?: string | null | undefined;
+  /** Entries in other taxonomies it maps to. */
+  taxonomyMappings?: GetCveResponseCveWeaknessesItemTaxonomyMappingsList | null | undefined;
+}
+export type GetCveResponseCveWeaknessesList = Array<GetCveResponseCveWeaknessesItem>;
+export type GetCveResponseCveAssigner = GetCveResponseCveCvssItemSource;
+export type GetCveResponseCveCvssVersion = "4.0" | "3.1" | "3.0" | "2.0";
+export interface GetCveResponseCveEpss {
+  /** The score date. */
+  date: string;
+  /** Share of scored CVEs with a lower score. */
+  percentile: number;
+  /** Probability of exploitation in the next 30 days. */
+  score: number;
+}
+export interface GetCveResponseCveKev {
+  /** When CISA added it to the catalog. */
+  dateAdded: string;
+  /** CISA's name for the vulnerability. */
+  name: string;
+  /** When US federal agencies must have acted on it. */
+  dueDate?: string | null | undefined;
+  /** Whether CISA asks agencies to check for compromise, not only patch. */
+  forensicTriage?: boolean | null | undefined;
+  /** Whether CISA knows of ransomware campaigns using it. */
+  ransomware?: boolean | null | undefined;
+  /** What CISA requires agencies to do. */
+  requiredAction?: string | null | undefined;
+}
+export type GetCveResponseCveSeverity = "NONE" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+export type GetCveResponseCveSolutionsList = Array<string>;
+export type GetCveResponseCveSsvcExploitation = "NONE" | "POC" | "ACTIVE";
+export type GetCveResponseCveSsvcTechnicalImpact = "PARTIAL" | "TOTAL";
+export interface GetCveResponseCveSsvc {
+  /** Whether an attacker can automate exploiting it. */
+  automatable: boolean;
+  /** `POC`: a public proof of concept exists; `ACTIVE`: exploited in the wild. */
+  exploitation: GetCveResponseCveSsvcExploitation;
+  /** `TOTAL`: the attacker gets full control of the affected system. */
+  technicalImpact: GetCveResponseCveSsvcTechnicalImpact;
+  /** When CISA assessed it. */
+  assessed?: string | null | undefined;
+}
+export type GetCveResponseCveWorkaroundsList = Array<string>;
+export interface GetCveResponseCve {
+  /** The CVE ID. */
+  id: string;
+  /** Products the CNA lists as affected. */
+  affected: GetCveResponseCveAffectedList;
+  /** Vulnerable CPE matches from NVD's analysis; empty until NVD analyzes it. */
+  cpes: GetCveResponseCveCpesList;
+  /** CVSS scores, best first: newest version, then primary before secondary. */
+  cvss: GetCveResponseCveCvssList;
+  /** The CNA's description, in English. */
+  description: string;
+  /** When the CVE was published. */
+  published: string;
+  /** Advisories, patches and other links about the CVE. */
+  references: GetCveResponseCveReferencesList;
+  /** The record's sources: NVD and the CVE List. */
+  sources: GetCveResponseCveSources;
+  /** CVE state. */
+  state: GetCveResponseCveState;
+  /** When the CVE was last updated. */
+  updated: string;
+  /** The CWEs the CVE cites, in NVD's order. */
+  weaknesses: GetCveResponseCveWeaknessesList;
+  /** Who assigned the ID; left out when NVD doesn't say. */
+  assigner?: GetCveResponseCveCvssItemSource | null | undefined;
+  /** Short name of the CNA that assigned the ID. */
+  cna?: string | null | undefined;
+  /** The lead score's CVSS version. */
+  cvssVersion?: GetCveResponseCveCvssVersion | null | undefined;
+  /** FIRST's EPSS score, updated daily. */
+  epss?: GetCveResponseCveEpss | null | undefined;
+  /** `true` when NVD's analysis shows a fix: a reference tagged `Patch`, or a vulnerable range ending before a fixed version. Left out otherwise. */
+  fixAvailable?: boolean | null | undefined;
+  /** CISA's Known Exploited Vulnerabilities entry. */
+  kev?: GetCveResponseCveKev | null | undefined;
+  /** The lead CVSS score. */
+  score?: number | null | undefined;
+  /** Severity of the CVE's lead CVSS score: the best Primary score, else the best. Left out when unscored. */
+  severity?: GetCveResponseCveSeverity | null | undefined;
+  /** The CNA's fixes. */
+  solutions?: GetCveResponseCveSolutionsList | null | undefined;
+  /** CISA's Stakeholder-Specific Vulnerability Categorization, from its Vulnrichment. */
+  ssvc?: GetCveResponseCveSsvc | null | undefined;
+  /** The CNA's title; many CVEs have none. */
+  title?: string | null | undefined;
+  /** The CNA's workarounds. */
+  workarounds?: GetCveResponseCveWorkaroundsList | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface GetCveResponse {
+  /** The CVE. */
+  cve: GetCveResponseCve;
+}
+export type GetCvesCapecRequestFormat = "JSON" | "CSV";
+export interface GetCvesCapecRequest {
+  /** CAPEC ID, with or without its `CAPEC-` prefix. */
+  capecId: string;
+  /** Format in which results will be returned. */
+  format?: GetCvesCapecRequestFormat | (string & {}) | undefined;
+}
+export type GetCvesCapecResponseCapecAlternateTermsItem =
+  GetCveResponseCveWeaknessesItemAlternateTermsItem;
+export type GetCvesCapecResponseCapecAlternateTermsList =
+  Array<GetCveResponseCveWeaknessesItemAlternateTermsItem>;
+export interface GetCvesCapecResponseCapecAttackTechniquesItem {
+  /** The ATT&amp;CK technique ID. */
+  id: string;
+  /** The technique's name. */
+  name?: string | null | undefined;
+}
+export type GetCvesCapecResponseCapecAttackTechniquesList =
+  Array<GetCvesCapecResponseCapecAttackTechniquesItem>;
+export type GetCvesCapecResponseCapecConsequencesItemImpactsList = Array<string>;
+export type GetCvesCapecResponseCapecConsequencesItemScopesList = Array<string>;
+export interface GetCvesCapecResponseCapecConsequencesItem {
+  /** How, e.g. `Modify Data`. */
+  impacts: GetCvesCapecResponseCapecConsequencesItemImpactsList;
+  /** What it hits, e.g. `Confidentiality`. */
+  scopes: GetCvesCapecResponseCapecConsequencesItemScopesList;
+  /** MITRE's likelihood, e.g. `High`. */
+  likelihood?: string | null | undefined;
+  /** More about the consequence. */
+  note?: string | null | undefined;
+}
+export type GetCvesCapecResponseCapecConsequencesList =
+  Array<GetCvesCapecResponseCapecConsequencesItem>;
+export type GetCvesCapecResponseCapecExamplesList = Array<string>;
+export type GetCvesCapecResponseCapecExecutionFlowItemTechniquesList = Array<string>;
+export interface GetCvesCapecResponseCapecExecutionFlowItem {
+  /** What the attacker does. */
+  description?: string | null | undefined;
+  /** `Explore`, `Experiment` or `Exploit`. */
+  phase?: string | null | undefined;
+  /** The step number. */
+  step?: number | null | undefined;
+  /** Ways to do it. */
+  techniques?: GetCvesCapecResponseCapecExecutionFlowItemTechniquesList | null | undefined;
+}
+export type GetCvesCapecResponseCapecExecutionFlowList =
+  Array<GetCvesCapecResponseCapecExecutionFlowItem>;
+export type GetCvesCapecResponseCapecIndicatorsList = Array<string>;
+export type GetCvesCapecResponseCapecMitigationsList = Array<string>;
+export interface GetCvesCapecResponseCapecNotesItem {
+  /** The note. */
+  text: string;
+  /** e.g. `Relationship`, `Terminology`. */
+  type?: string | null | undefined;
+}
+export type GetCvesCapecResponseCapecNotesList = Array<GetCvesCapecResponseCapecNotesItem>;
+export type GetCvesCapecResponseCapecPrerequisitesList = Array<string>;
+export type GetCvesCapecResponseCapecReferencesItemAuthorsList = Array<string>;
+export interface GetCvesCapecResponseCapecReferencesItem {
+  /** MITRE's reference ID. */
+  id: string;
+  /** The title. */
+  title: string;
+  /** The authors. */
+  authors?: GetCvesCapecResponseCapecReferencesItemAuthorsList | null | undefined;
+  /** Where it was published. */
+  publication?: string | null | undefined;
+  /** The publisher. */
+  publisher?: string | null | undefined;
+  /** Where in the source, e.g. `Chapter 10`. */
+  section?: string | null | undefined;
+  /** Where to read it. */
+  url?: string | null | undefined;
+  /** The year it was published. */
+  year?: string | null | undefined;
+}
+export type GetCvesCapecResponseCapecReferencesList =
+  Array<GetCvesCapecResponseCapecReferencesItem>;
+export interface GetCvesCapecResponseCapecRelatedPatternsItem {
+  /** The related pattern's CAPEC ID. */
+  id: string;
+  /** e.g. `ChildOf`. */
+  nature: string;
+}
+export type GetCvesCapecResponseCapecRelatedPatternsList =
+  Array<GetCvesCapecResponseCapecRelatedPatternsItem>;
+export type GetCvesCapecResponseCapecRelatedWeaknessesList = Array<string>;
+export type GetCvesCapecResponseCapecResourcesList = Array<string>;
+export interface GetCvesCapecResponseCapecSkillsItem {
+  /** The skill. */
+  description?: string | null | undefined;
+  /** MITRE's level, e.g. `High`, `Medium`, `Low`. */
+  level?: string | null | undefined;
+}
+export type GetCvesCapecResponseCapecSkillsList = Array<GetCvesCapecResponseCapecSkillsItem>;
+export type GetCvesCapecResponseCapecTaxonomyMappingsItem =
+  GetCveResponseCveWeaknessesItemTaxonomyMappingsItem;
+export type GetCvesCapecResponseCapecTaxonomyMappingsList =
+  Array<GetCveResponseCveWeaknessesItemTaxonomyMappingsItem>;
+export interface GetCvesCapecResponseCapec {
+  /** The CAPEC ID. */
+  id: string;
+  /** MITRE's name. */
+  name: string;
+  /** MITRE's status, e.g. `Draft`. */
+  status: string;
+  /** Other names for it. */
+  alternateTerms?: GetCvesCapecResponseCapecAlternateTermsList | null | undefined;
+  /** MITRE ATT&amp;CK techniques it maps to. */
+  attackTechniques?: GetCvesCapecResponseCapecAttackTechniquesList | null | undefined;
+  /** What a successful attack leads to. */
+  consequences?: GetCvesCapecResponseCapecConsequencesList | null | undefined;
+  /** MITRE's description. */
+  description?: string | null | undefined;
+  /** Example attacks. */
+  examples?: GetCvesCapecResponseCapecExamplesList | null | undefined;
+  /** The steps of the attack, in order. */
+  executionFlow?: GetCvesCapecResponseCapecExecutionFlowList | null | undefined;
+  /** MITRE's longer description. */
+  extendedDescription?: string | null | undefined;
+  /** Signs an attack is under way. */
+  indicators?: GetCvesCapecResponseCapecIndicatorsList | null | undefined;
+  /** Likelihood of attack. */
+  likelihood?: string | null | undefined;
+  /** Ways to prevent it. */
+  mitigations?: GetCvesCapecResponseCapecMitigationsList | null | undefined;
+  /** When MITRE last changed it, `YYYY-MM-DD`. */
+  modified?: string | null | undefined;
+  /** MITRE's notes. */
+  notes?: GetCvesCapecResponseCapecNotesList | null | undefined;
+  /** What must be true for the attack to work. */
+  prerequisites?: GetCvesCapecResponseCapecPrerequisitesList | null | undefined;
+  /** Sources MITRE cites. */
+  references?: GetCvesCapecResponseCapecReferencesList | null | undefined;
+  /** How it relates to other attack patterns. */
+  relatedPatterns?: GetCvesCapecResponseCapecRelatedPatternsList | null | undefined;
+  /** CWEs it exploits. */
+  relatedWeaknesses?: GetCvesCapecResponseCapecRelatedWeaknessesList | null | undefined;
+  /** What an attacker needs to have. */
+  resources?: GetCvesCapecResponseCapecResourcesList | null | undefined;
+  /** Typical severity. */
+  severity?: string | null | undefined;
+  /** What an attacker needs to know, and how well. */
+  skills?: GetCvesCapecResponseCapecSkillsList | null | undefined;
+  /** When MITRE added it, `YYYY-MM-DD`. */
+  submitted?: string | null | undefined;
+  /** Entries in other taxonomies it maps to. */
+  taxonomyMappings?: GetCvesCapecResponseCapecTaxonomyMappingsList | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface GetCvesCapecResponse {
+  /** MITRE's CAPEC entry. */
+  capec: GetCvesCapecResponseCapec;
+}
+export type GetCvesCweRequestFormat = "JSON" | "CSV";
+export interface GetCvesCweRequest {
+  /** CWE ID, with or without its `CWE-` prefix. */
+  cweId: string;
+  /** Format in which results will be returned. */
+  format?: GetCvesCweRequestFormat | (string & {}) | undefined;
+}
+export type GetCvesCweResponseCweKind = "WEAKNESS" | "CATEGORY" | "GROUPING" | "VIEW";
+export type GetCvesCweResponseCweAffectedResourcesList = Array<string>;
+export type GetCvesCweResponseCweAlternateTermsItem =
+  GetCveResponseCveWeaknessesItemAlternateTermsItem;
+export type GetCvesCweResponseCweAlternateTermsList =
+  Array<GetCveResponseCveWeaknessesItemAlternateTermsItem>;
+export type GetCvesCweResponseCweAttackPatternsList = Array<string>;
+export type GetCvesCweResponseCweBackgroundDetailsList = Array<string>;
+export type GetCvesCweResponseCweConsequencesItemImpactsList = Array<string>;
+export type GetCvesCweResponseCweConsequencesItemScopesList = Array<string>;
+export interface GetCvesCweResponseCweConsequencesItem {
+  /** How, e.g. `Read Memory`. */
+  impacts: GetCvesCweResponseCweConsequencesItemImpactsList;
+  /** What it hits, e.g. `Confidentiality`. */
+  scopes: GetCvesCweResponseCweConsequencesItemScopesList;
+  /** MITRE's value, e.g. `High`, `Medium`, `Low`. */
+  likelihood?: string | null | undefined;
+  /** More about the consequence. */
+  note?: string | null | undefined;
+}
+export type GetCvesCweResponseCweConsequencesList = Array<GetCvesCweResponseCweConsequencesItem>;
+export type GetCvesCweResponseCweDetectionMethodsItem =
+  GetCveResponseCveWeaknessesItemDetectionMethodsItem;
+export type GetCvesCweResponseCweDetectionMethodsList =
+  Array<GetCveResponseCveWeaknessesItemDetectionMethodsItem>;
+export type GetCvesCweResponseCweFunctionalAreasList = Array<string>;
+export type GetCvesCweResponseCweIntroductionItem = GetCveResponseCveWeaknessesItemIntroductionItem;
+export type GetCvesCweResponseCweIntroductionList =
+  Array<GetCveResponseCveWeaknessesItemIntroductionItem>;
+export type GetCvesCweResponseCweMitigationsItemPhasesList = Array<string>;
+export interface GetCvesCweResponseCweMitigationsItem {
+  /** What to do. */
+  description: string;
+  /** When to apply it, e.g. `Implementation`. */
+  phases: GetCvesCweResponseCweMitigationsItemPhasesList;
+  /** MITRE's rating, e.g. `High`. */
+  effectiveness?: string | null | undefined;
+  /** More about how effective it is. */
+  effectivenessNotes?: string | null | undefined;
+  /** The strategy, e.g. `Input Validation`. */
+  strategy?: string | null | undefined;
+}
+export type GetCvesCweResponseCweMitigationsList = Array<GetCvesCweResponseCweMitigationsItem>;
+export type GetCvesCweResponseCweNotesItem = GetCvesCapecResponseCapecNotesItem;
+export type GetCvesCweResponseCweNotesList = Array<GetCvesCapecResponseCapecNotesItem>;
+export type GetCvesCweResponseCweObservedExamplesItem =
+  GetCveResponseCveWeaknessesItemObservedExamplesItem;
+export type GetCvesCweResponseCweObservedExamplesList =
+  Array<GetCveResponseCveWeaknessesItemObservedExamplesItem>;
+export type GetCvesCweResponseCweOrdinalitiesItem = GetCveResponseCveWeaknessesItemOrdinalitiesItem;
+export type GetCvesCweResponseCweOrdinalitiesList =
+  Array<GetCveResponseCveWeaknessesItemOrdinalitiesItem>;
+export type GetCvesCweResponseCweParentsItem = GetCveResponseCveWeaknessesItemParentsItem;
+export type GetCvesCweResponseCweParentsList = Array<GetCveResponseCveWeaknessesItemParentsItem>;
+export type GetCvesCweResponseCwePlatformsArchitecturesItem =
+  GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem;
+export type GetCvesCweResponseCwePlatformsArchitecturesList =
+  Array<GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem>;
+export type GetCvesCweResponseCwePlatformsLanguagesItem =
+  GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem;
+export type GetCvesCweResponseCwePlatformsLanguagesList =
+  Array<GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem>;
+export type GetCvesCweResponseCwePlatformsOperatingSystemsItem =
+  GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem;
+export type GetCvesCweResponseCwePlatformsOperatingSystemsList =
+  Array<GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem>;
+export type GetCvesCweResponseCwePlatformsTechnologiesItem =
+  GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem;
+export type GetCvesCweResponseCwePlatformsTechnologiesList =
+  Array<GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem>;
+export interface GetCvesCweResponseCwePlatforms {
+  /** Hardware architectures. */
+  architectures?: GetCvesCweResponseCwePlatformsArchitecturesList | null | undefined;
+  /** Programming languages. */
+  languages?: GetCvesCweResponseCwePlatformsLanguagesList | null | undefined;
+  /** Operating systems. */
+  operatingSystems?: GetCvesCweResponseCwePlatformsOperatingSystemsList | null | undefined;
+  /** Technologies, e.g. `Web Server`. */
+  technologies?: GetCvesCweResponseCwePlatformsTechnologiesList | null | undefined;
+}
+export type GetCvesCweResponseCweReferencesItemAuthorsList = Array<string>;
+export interface GetCvesCweResponseCweReferencesItem {
+  /** MITRE's reference ID. */
+  id: string;
+  /** The title. */
+  title: string;
+  /** The authors. */
+  authors?: GetCvesCweResponseCweReferencesItemAuthorsList | null | undefined;
+  /** Where it was published. */
+  publication?: string | null | undefined;
+  /** The publisher. */
+  publisher?: string | null | undefined;
+  /** Where in the source, e.g. `Chapter 10`. */
+  section?: string | null | undefined;
+  /** Where to read it. */
+  url?: string | null | undefined;
+  /** The year it was published. */
+  year?: string | null | undefined;
+}
+export type GetCvesCweResponseCweReferencesList = Array<GetCvesCweResponseCweReferencesItem>;
+export type GetCvesCweResponseCweRelatedWeaknessesItem =
+  GetCveResponseCveWeaknessesItemRelatedWeaknessesItem;
+export type GetCvesCweResponseCweRelatedWeaknessesList =
+  Array<GetCveResponseCveWeaknessesItemRelatedWeaknessesItem>;
+export type GetCvesCweResponseCweTaxonomyMappingsItem =
+  GetCveResponseCveWeaknessesItemTaxonomyMappingsItem;
+export type GetCvesCweResponseCweTaxonomyMappingsList =
+  Array<GetCveResponseCveWeaknessesItemTaxonomyMappingsItem>;
+export interface GetCvesCweResponseCwe {
+  /** The CWE ID. */
+  id: string;
+  /** What the entry is in MITRE's catalog. */
+  kind: GetCvesCweResponseCweKind;
+  /** MITRE's name. */
+  name: string;
+  /** MITRE's status, e.g. `Draft`. */
+  status: string;
+  /** MITRE's value, e.g. `Pillar`, `Class`, `Base`, `Variant`, `Compound`. */
+  abstraction?: string | null | undefined;
+  /** Resources it affects, e.g. `Memory`. */
+  affectedResources?: GetCvesCweResponseCweAffectedResourcesList | null | undefined;
+  /** Other names for it. */
+  alternateTerms?: GetCvesCweResponseCweAlternateTermsList | null | undefined;
+  /** IDs of CAPEC attack patterns that exploit it. */
+  attackPatterns?: GetCvesCweResponseCweAttackPatternsList | null | undefined;
+  /** Background to understand it. */
+  backgroundDetails?: GetCvesCweResponseCweBackgroundDetailsList | null | undefined;
+  /** What exploiting it can lead to. */
+  consequences?: GetCvesCweResponseCweConsequencesList | null | undefined;
+  /** MITRE's description. */
+  description?: string | null | undefined;
+  /** Ways to detect it. */
+  detectionMethods?: GetCvesCweResponseCweDetectionMethodsList | null | undefined;
+  /** MITRE's longer description. */
+  extendedDescription?: string | null | undefined;
+  /** Functional areas it shows up in, e.g. `Authentication`. */
+  functionalAreas?: GetCvesCweResponseCweFunctionalAreasList | null | undefined;
+  /** When in the lifecycle it gets introduced. */
+  introduction?: GetCvesCweResponseCweIntroductionList | null | undefined;
+  /** MITRE's value, e.g. `High`, `Medium`, `Low`. */
+  likelihoodOfExploit?: string | null | undefined;
+  /** Whether CVEs should cite it. */
+  mappingUsage?: string | null | undefined;
+  /** Ways to prevent it or limit its impact. */
+  mitigations?: GetCvesCweResponseCweMitigationsList | null | undefined;
+  /** When MITRE last changed it, `YYYY-MM-DD`. */
+  modified?: string | null | undefined;
+  /** MITRE's notes. */
+  notes?: GetCvesCweResponseCweNotesList | null | undefined;
+  /** Real vulnerabilities that show it. */
+  observedExamples?: GetCvesCweResponseCweObservedExamplesList | null | undefined;
+  /** Whether it occurs on its own or results from another weakness. */
+  ordinalities?: GetCvesCweResponseCweOrdinalitiesList | null | undefined;
+  /** The CWEs it's a child of in the Research Concepts view (CWE-1000), else in any view, primary first. */
+  parents?: GetCvesCweResponseCweParentsList | null | undefined;
+  /** Where it shows up, and how often. */
+  platforms?: GetCvesCweResponseCwePlatforms | null | undefined;
+  /** Sources MITRE cites. */
+  references?: GetCvesCweResponseCweReferencesList | null | undefined;
+  /** How it relates to other CWEs. */
+  relatedWeaknesses?: GetCvesCweResponseCweRelatedWeaknessesList | null | undefined;
+  /** When MITRE added it, `YYYY-MM-DD`. */
+  submitted?: string | null | undefined;
+  /** Entries in other taxonomies it maps to. */
+  taxonomyMappings?: GetCvesCweResponseCweTaxonomyMappingsList | null | undefined;
+  /** Technical subtleties of it. */
+  technicalNuance?: string | null | undefined;
+}
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface GetCvesCweResponse {
+  /** MITRE's CWE entry. */
+  cwe: GetCvesCweResponseCwe;
 }
 export interface GetDatasetRequest {
   /** Dataset alias or ID. */
@@ -20949,6 +22148,88 @@ export type CtLogsListResponseCertificateLogsList = Array<CtLogsListResponseCert
 export interface ListCtLogsResponse {
   certificateLogs: CtLogsListResponseCertificateLogsList;
 }
+export type ListCvesRequestAssignerList = Array<string>;
+export type ListCvesRequestCvssSourceList = Array<string>;
+export type ListCvesRequestFormat = "JSON" | "CSV";
+export type ListCvesRequestSeverity = "CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "NONE" | "UNSCORED";
+export type ListCvesRequestSeverityList = Array<ListCvesRequestSeverity | (string & {})>;
+export type ListCvesRequestSortBy = "PUBLISHED" | "SCORE";
+export type ListCvesRequestSortOrder = "ASC" | "DESC";
+export type ListCvesRequestState = "PUBLISHED" | "REJECTED";
+export type ListCvesRequestStateList = Array<ListCvesRequestState | (string & {})>;
+export interface ListCvesRequest {
+  /** Filters results by the name of the CVE Numbering Authority (CNA) that assigned the CVE ID, as in the `assigner` dimension. `UNKNOWN` is CVEs whose CNA NVD doesn't name. */
+  assigner?: ListCvesRequestAssignerList | undefined;
+  /** Filters results by the name of the organization that gave the CVE's lead CVSS score, as in the `cvss_source` dimension. `UNSCORED` is CVEs with no score yet. */
+  cvssSource?: ListCvesRequestCvssSourceList | undefined;
+  /** Filters CVEs published before this time. */
+  dateEnd?: string | undefined;
+  /** Filters CVEs published in a relative date range ending at the current time: `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Mutually exclusive with `dateStart`/`dateEnd`. */
+  dateRange?: string | undefined;
+  /** Filters CVEs published at or after this time. */
+  dateStart?: string | undefined;
+  /** Format in which results will be returned. */
+  format?: ListCvesRequestFormat | (string & {}) | undefined;
+  /** Filters results by whether the CVE is in CISA's Known Exploited Vulnerabilities (KEV) catalog. */
+  kev?: boolean | undefined;
+  /** Limits the number of CVEs returned, up to 100. */
+  limit?: number | undefined;
+  /** Skips the specified number of CVEs, up to 1,000,000. */
+  offset?: number | undefined;
+  /** Searches CVEs. An ID, its start or its number (`CVE-2021-44228`, `2021-442`, `44228`) match by ID, and a year (`2021`) matches its IDs; other text matches the title, description, products and weaknesses, up to the 50 best matches, before the filters and sort apply. */
+  query?: string | undefined;
+  /** Filters CVEs whose lead CVSS score is at most this, from 0 to 10. Leaves out unscored CVEs. */
+  scoreMax?: number | undefined;
+  /** Filters CVEs whose lead CVSS score is at least this, from 0 to 10. Leaves out unscored CVEs. */
+  scoreMin?: number | undefined;
+  /** Filters results by the severity of the CVE's lead CVSS score. `UNSCORED` is CVEs with no score yet. */
+  severity?: ListCvesRequestSeverityList | undefined;
+  /** Sorts CVEs by when they were published or by their lead CVSS score. Sorting by score leaves out unscored CVEs. */
+  sortBy?: ListCvesRequestSortBy | (string & {}) | undefined;
+  /** Sort order. */
+  sortOrder?: ListCvesRequestSortOrder | (string & {}) | undefined;
+  /** Filters results by CVE state. Defaults to `PUBLISHED`, except when grouping by state. */
+  state?: ListCvesRequestStateList | undefined;
+}
+export type ListCvesResponseCvesItemState = "PUBLISHED" | "REJECTED";
+export type ListCvesResponseCvesItemCvssVersion = "4.0" | "3.1" | "3.0" | "2.0";
+export interface ListCvesResponseCvesItemKev {
+  /** When CISA added it to the catalog. */
+  dateAdded: string;
+}
+export type ListCvesResponseCvesItemSeverity = "NONE" | "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
+export interface ListCvesResponseCvesItem {
+  /** The CVE ID. */
+  id: string;
+  /** The CNA's description, in English. */
+  description: string;
+  /** When the CVE was published. */
+  published: string;
+  /** CVE state. */
+  state: ListCvesResponseCvesItemState;
+  /** When the CVE was last updated. */
+  updated: string;
+  /** The lead score's CVSS version. */
+  cvssVersion?: ListCvesResponseCvesItemCvssVersion | null | undefined;
+  /** `true` when NVD's analysis shows a fix: a reference tagged `Patch`, or a vulnerable range ending before a fixed version. Left out otherwise. */
+  fixAvailable?: boolean | null | undefined;
+  /** CISA's Known Exploited Vulnerabilities entry, when it lists the CVE: the details have the rest. */
+  kev?: ListCvesResponseCvesItemKev | null | undefined;
+  /** The lead CVSS score. */
+  score?: number | null | undefined;
+  /** Severity of the CVE's lead CVSS score: the best Primary score, else the best. Left out when unscored. */
+  severity?: ListCvesResponseCvesItemSeverity | null | undefined;
+  /** The CNA's title; many CVEs have none. */
+  title?: string | null | undefined;
+}
+export type ListCvesResponseCvesList = Array<ListCvesResponseCvesItem>;
+/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+export interface ListCvesResponse {
+  /** A page of CVEs, sorted as requested. */
+  cves: ListCvesResponseCvesList;
+  /** CVEs matching the query and filters, read with the page in one snapshot. With the same filters and dates, it matches the CVE stats. */
+  totalCount: number;
+}
 export type DatasetsListRequestDatasetType = "RANKING_BUCKET" | "REPORT";
 export type DatasetsListRequestFormat = "JSON" | "CSV";
 export interface ListDatasetsRequest {
@@ -29016,13 +30297,15 @@ export type SearchGlobalRequestExclude =
   | "BOT_OPERATORS"
   | "CERTIFICATE_AUTHORITIES"
   | "CERTIFICATE_LOGS"
+  | "CVES"
   | "ORIGINS"
   | "ORIGIN_REGIONS"
   | "INDUSTRIES"
   | "LOCATIONS"
   | "NOTEBOOKS"
   | "TLDS"
-  | "VERTICALS";
+  | "VERTICALS"
+  | "ZERO_WIRE_BRIEFINGS";
 export type SearchGlobalRequestExcludeList = Array<SearchGlobalRequestExclude | (string & {})>;
 export type SearchGlobalRequestFormat = "JSON" | "CSV";
 export type SearchGlobalRequestInclude =
@@ -29032,13 +30315,15 @@ export type SearchGlobalRequestInclude =
   | "BOT_OPERATORS"
   | "CERTIFICATE_AUTHORITIES"
   | "CERTIFICATE_LOGS"
+  | "CVES"
   | "ORIGINS"
   | "ORIGIN_REGIONS"
   | "INDUSTRIES"
   | "LOCATIONS"
   | "NOTEBOOKS"
   | "TLDS"
-  | "VERTICALS";
+  | "VERTICALS"
+  | "ZERO_WIRE_BRIEFINGS";
 export type SearchGlobalRequestIncludeList = Array<SearchGlobalRequestInclude | (string & {})>;
 export interface SearchGlobalRequest {
   /** String used to perform the search operation. */
@@ -43089,7 +44374,7 @@ export const aiTimeseriesGroupsSummary: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AiTimeseriesGroupsSummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<AiTimeseriesGroupsSummaryResponse>,
+  output: __S(192, __c6, 0) as any as S.Schema<AiTimeseriesGroupsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43106,8 +44391,8 @@ export const aiTimeseriesGroupsTimeseries: API.OperationMethod<
   AiTimeseriesGroupsTimeseriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<AiTimeseriesGroupsTimeseriesRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<AiTimeseriesGroupsTimeseriesResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<AiTimeseriesGroupsTimeseriesRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<AiTimeseriesGroupsTimeseriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43124,8 +44409,8 @@ export const aiTimeseriesGroupsTimeseriesGroups: API.OperationMethod<
   AiTimeseriesGroupsTimeseriesGroupsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<AiTimeseriesGroupsTimeseriesGroupsRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<AiTimeseriesGroupsTimeseriesGroupsResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<AiTimeseriesGroupsTimeseriesGroupsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<AiTimeseriesGroupsTimeseriesGroupsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43142,8 +44427,8 @@ export const arcEmailRoutingSummary: API.OperationMethod<
   ArcEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c238, 0) as any as S.Schema<ArcEmailRoutingSummaryRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<ArcEmailRoutingSummaryResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<ArcEmailRoutingSummaryRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<ArcEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43160,8 +44445,8 @@ export const arcEmailRoutingTimeseriesGroup: API.OperationMethod<
   ArcEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c254, 0) as any as S.Schema<ArcEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<ArcEmailRoutingTimeseriesGroupResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<ArcEmailRoutingTimeseriesGroupRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<ArcEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43178,8 +44463,8 @@ export const arcEmailSecuritySummary: API.OperationMethod<
   ArcEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c270, 0) as any as S.Schema<ArcEmailSecuritySummaryRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<ArcEmailSecuritySummaryResponse>,
+  input: __S(8896, __c278, 0) as any as S.Schema<ArcEmailSecuritySummaryRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<ArcEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43196,8 +44481,8 @@ export const arcEmailSecurityTimeseriesGroup: API.OperationMethod<
   ArcEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c282, 0) as any as S.Schema<ArcEmailSecurityTimeseriesGroupRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<ArcEmailSecurityTimeseriesGroupResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<ArcEmailSecurityTimeseriesGroupRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<ArcEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43214,8 +44499,8 @@ export const asesBgpIpTop: API.OperationMethod<
   AsesBgpIpTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c296, 0) as any as S.Schema<AsesBgpIpTopRequest>,
-  output: __S(4739, __c296, 3) as any as S.Schema<AsesBgpIpTopResponse>,
+  input: __S(9856, __c308, 0) as any as S.Schema<AsesBgpIpTopRequest>,
+  output: __S(9859, __c308, 3) as any as S.Schema<AsesBgpIpTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43232,8 +44517,8 @@ export const asesBgpRoute: API.OperationMethod<
   AsesBgpRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4944, __c309, 0) as any as S.Schema<AsesBgpRouteRequest>,
-  output: __S(4948, __c309, 4) as any as S.Schema<AsesBgpRouteResponse>,
+  input: __S(10304, __c322, 0) as any as S.Schema<AsesBgpRouteRequest>,
+  output: __S(10308, __c322, 4) as any as S.Schema<AsesBgpRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43250,8 +44535,8 @@ export const asesDnsTop: API.OperationMethod<
   AsesDnsTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c320, 0) as any as S.Schema<AsesDnsTopRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<AsesDnsTopResponse>,
+  input: __S(10720, __c335, 0) as any as S.Schema<AsesDnsTopRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<AsesDnsTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43268,8 +44553,8 @@ export const asesNetflowTop: API.OperationMethod<
   AsesNetflowTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<AsesNetflowTopRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<AsesNetflowTopResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<AsesNetflowTopRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<AsesNetflowTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43286,8 +44571,8 @@ export const asesQualitySpeedTop: API.OperationMethod<
   AsesQualitySpeedTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<AsesQualitySpeedTopRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<AsesQualitySpeedTopResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<AsesQualitySpeedTopRequest>,
+  output: __S(835, __c26, 3) as any as S.Schema<AsesQualitySpeedTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43304,8 +44589,8 @@ export const asSetEntityAsn: API.OperationMethod<
   AsSetEntityAsnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<AsSetEntityAsnRequest>,
-  output: __S(612, __c38, 4) as any as S.Schema<AsSetEntityAsnResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<AsSetEntityAsnRequest>,
+  output: __S(1252, __c39, 4) as any as S.Schema<AsSetEntityAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43322,8 +44607,8 @@ export const attacksAttackLayer3Top: API.OperationMethod<
   AttacksAttackLayer3TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<AttacksAttackLayer3TopRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<AttacksAttackLayer3TopResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<AttacksAttackLayer3TopRequest>,
+  output: __S(1699, __c53, 3) as any as S.Schema<AttacksAttackLayer3TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43340,8 +44625,8 @@ export const attacksAttackLayer7Top: API.OperationMethod<
   AttacksAttackLayer7TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<AttacksAttackLayer7TopRequest>,
-  output: __S(995, __c62, 3) as any as S.Schema<AttacksAttackLayer7TopResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<AttacksAttackLayer7TopRequest>,
+  output: __S(2083, __c65, 3) as any as S.Schema<AttacksAttackLayer7TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43358,8 +44643,8 @@ export const bgpRoutesUpstreamsTimeseries: API.OperationMethod<
   BgpRoutesUpstreamsTimeseriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<BgpRoutesUpstreamsTimeseriesRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<BgpRoutesUpstreamsTimeseriesResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<BgpRoutesUpstreamsTimeseriesRequest>,
+  output: __S(2433, __c76, 1) as any as S.Schema<BgpRoutesUpstreamsTimeseriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43376,8 +44661,8 @@ export const bitrateAttackLayer3Summary: API.OperationMethod<
   BitrateAttackLayer3SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<BitrateAttackLayer3SummaryRequest>,
-  output: __S(1394, __c87, 2) as any as S.Schema<BitrateAttackLayer3SummaryResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<BitrateAttackLayer3SummaryRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<BitrateAttackLayer3SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43394,8 +44679,8 @@ export const bitrateAttackLayer3TimeseriesGroup: API.OperationMethod<
   BitrateAttackLayer3TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<BitrateAttackLayer3TimeseriesGroupRequest>,
-  output: __S(1570, __c98, 2) as any as S.Schema<BitrateAttackLayer3TimeseriesGroupResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<BitrateAttackLayer3TimeseriesGroupRequest>,
+  output: __S(3234, __c101, 2) as any as S.Schema<BitrateAttackLayer3TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43412,8 +44697,8 @@ export const botClassHttpSummary: API.OperationMethod<
   BotClassHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<BotClassHttpSummaryRequest>,
-  output: __S(1793, __c112, 1) as any as S.Schema<BotClassHttpSummaryResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<BotClassHttpSummaryRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<BotClassHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43430,8 +44715,8 @@ export const botClassHttpTimeseriesGroup: API.OperationMethod<
   BotClassHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<BotClassHttpTimeseriesGroupRequest>,
-  output: __S(1985, __c124, 1) as any as S.Schema<BotClassHttpTimeseriesGroupResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<BotClassHttpTimeseriesGroupRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<BotClassHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43448,8 +44733,8 @@ export const botClassLeakedCredentialSummary: API.OperationMethod<
   BotClassLeakedCredentialSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<BotClassLeakedCredentialSummaryRequest>,
-  output: __S(1793, __c112, 1) as any as S.Schema<BotClassLeakedCredentialSummaryResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<BotClassLeakedCredentialSummaryRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<BotClassLeakedCredentialSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43466,8 +44751,8 @@ export const botClassLeakedCredentialTimeseriesGroup: API.OperationMethod<
   BotClassLeakedCredentialTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<BotClassLeakedCredentialTimeseriesGroupRequest>,
-  output: __S(1985, __c124, 1) as any as S.Schema<BotClassLeakedCredentialTimeseriesGroupResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<BotClassLeakedCredentialTimeseriesGroupRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<BotClassLeakedCredentialTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43484,8 +44769,8 @@ export const botnetThreatFeedEntityAsn: API.OperationMethod<
   BotnetThreatFeedEntityAsnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<BotnetThreatFeedEntityAsnRequest>,
-  output: __S(2564, __c160, 4) as any as S.Schema<BotnetThreatFeedEntityAsnResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<BotnetThreatFeedEntityAsnRequest>,
+  output: __S(5220, __c163, 4) as any as S.Schema<BotnetThreatFeedEntityAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43502,8 +44787,8 @@ export const botsVerifiedBotTop: API.OperationMethod<
   BotsVerifiedBotTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<BotsVerifiedBotTopRequest>,
-  output: __S(2755, __c172, 3) as any as S.Schema<BotsVerifiedBotTopResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<BotsVerifiedBotTopRequest>,
+  output: __S(5571, __c174, 3) as any as S.Schema<BotsVerifiedBotTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43520,8 +44805,8 @@ export const browserFamilyHttpTimeseriesGroup: API.OperationMethod<
   BrowserFamilyHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c186, 0) as any as S.Schema<BrowserFamilyHttpTimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<BrowserFamilyHttpTimeseriesGroupResponse>,
+  input: __S(5952, __c186, 0) as any as S.Schema<BrowserFamilyHttpTimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<BrowserFamilyHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43538,8 +44823,8 @@ export const browserFamilyHttpTop: API.OperationMethod<
   BrowserFamilyHttpTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3152, __c197, 0) as any as S.Schema<BrowserFamilyHttpTopRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<BrowserFamilyHttpTopResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<BrowserFamilyHttpTopRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<BrowserFamilyHttpTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43556,8 +44841,8 @@ export const browserHttpTimeseriesGroup: API.OperationMethod<
   BrowserHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3344, __c209, 0) as any as S.Schema<BrowserHttpTimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<BrowserHttpTimeseriesGroupResponse>,
+  input: __S(6784, __c212, 0) as any as S.Schema<BrowserHttpTimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<BrowserHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43574,8 +44859,8 @@ export const browserHttpTop: API.OperationMethod<
   BrowserHttpTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c220, 0) as any as S.Schema<BrowserHttpTopRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<BrowserHttpTopResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<BrowserHttpTopRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<BrowserHttpTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43592,8 +44877,8 @@ export const cacheHitDnsSummary: API.OperationMethod<
   CacheHitDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3696, __c231, 0) as any as S.Schema<CacheHitDnsSummaryRequest>,
-  output: __S(3712, __c232, 0) as any as S.Schema<CacheHitDnsSummaryResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<CacheHitDnsSummaryRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<CacheHitDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43610,8 +44895,8 @@ export const cacheHitDnsTimeseriesGroup: API.OperationMethod<
   CacheHitDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3760, __c235, 0) as any as S.Schema<CacheHitDnsTimeseriesGroupRequest>,
-  output: __S(3776, __c236, 0) as any as S.Schema<CacheHitDnsTimeseriesGroupResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<CacheHitDnsTimeseriesGroupRequest>,
+  output: __S(7904, __c247, 0) as any as S.Schema<CacheHitDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43628,8 +44913,8 @@ export const categoriesRankingInternetService: API.OperationMethod<
   CategoriesRankingInternetServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c240, 0) as any as S.Schema<CategoriesRankingInternetServiceRequest>,
-  output: __S(3843, __c240, 3) as any as S.Schema<CategoriesRankingInternetServiceResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<CategoriesRankingInternetServiceRequest>,
+  output: __S(8035, __c251, 3) as any as S.Schema<CategoriesRankingInternetServiceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43646,8 +44931,8 @@ export const categoriesVerifiedBotTop: API.OperationMethod<
   CategoriesVerifiedBotTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3856, __c241, 0) as any as S.Schema<CategoriesVerifiedBotTopRequest>,
-  output: __S(3859, __c241, 3) as any as S.Schema<CategoriesVerifiedBotTopResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<CategoriesVerifiedBotTopRequest>,
+  output: __S(8067, __c252, 3) as any as S.Schema<CategoriesVerifiedBotTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43664,8 +44949,8 @@ export const changesBgpRpkiAspa: API.OperationMethod<
   ChangesBgpRpkiAspaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c242, 0) as any as S.Schema<ChangesBgpRpkiAspaRequest>,
-  output: __S(3877, __c242, 5) as any as S.Schema<ChangesBgpRpkiAspaResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<ChangesBgpRpkiAspaRequest>,
+  output: __S(8101, __c253, 5) as any as S.Schema<ChangesBgpRpkiAspaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43682,8 +44967,8 @@ export const compromisedLeakedCredentialSummary: API.OperationMethod<
   CompromisedLeakedCredentialSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3952, __c247, 0) as any as S.Schema<CompromisedLeakedCredentialSummaryRequest>,
-  output: __S(3954, __c247, 2) as any as S.Schema<CompromisedLeakedCredentialSummaryResponse>,
+  input: __S(8256, __c258, 0) as any as S.Schema<CompromisedLeakedCredentialSummaryRequest>,
+  output: __S(8258, __c258, 2) as any as S.Schema<CompromisedLeakedCredentialSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43700,10 +44985,10 @@ export const compromisedLeakedCredentialTimeseriesGroup: API.OperationMethod<
   CompromisedLeakedCredentialTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c248, 0) as any as S.Schema<CompromisedLeakedCredentialTimeseriesGroupRequest>,
+  input: __S(8288, __c259, 0) as any as S.Schema<CompromisedLeakedCredentialTimeseriesGroupRequest>,
   output: __S(
-    3970,
-    __c248,
+    8290,
+    __c259,
     2,
   ) as any as S.Schema<CompromisedLeakedCredentialTimeseriesGroupResponse>,
   errors: [],
@@ -43714,6 +44999,78 @@ export const compromisedLeakedCredentialTimeseriesGroup: API.OperationMethod<
   span: "CompromisedLeakedCredentialTimeseriesGroup",
 }));
 
+export type CvesEpssError = CloudflareOpError;
+/** Retrieves FIRST's EPSS score and percentile for a CVE over time, since FIRST's history starts (2021-04-14), updated daily. Rather than a point per day, `scores` has the points where the score or percentile changed: each holds until the next one. `events` marks days FIRST changed every score at once, with a new model or a broad shift. */
+export const cvesEpss: API.OperationMethod<
+  CvesEpssRequest,
+  CvesEpssResponse,
+  CvesEpssError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8320, __c260, 0) as any as S.Schema<CvesEpssRequest>,
+  output: __S(8324, __c260, 4) as any as S.Schema<CvesEpssResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CvesEpss",
+}));
+
+export type CvesSummaryError = CloudflareOpError;
+/** Retrieves the distribution of CVEs published in the date range by the specified dimension. Single-valued dimensions group the rest under `other`. `meta.totals` has the CVEs each series counts, what percentages divide by. A CVE counts once in each of its `cwe`, `vendor` and `cvss_version` values, so with `normalization=PERCENTAGE` their percentages can add up to more than 100%, and `meta.normalization` is `OVERLAPPED_PERCENTAGE`. They only accept the `severity` and `kev` filters. */
+export const cvesSummary: API.OperationMethod<
+  CvesSummaryRequest,
+  CvesSummaryResponse,
+  CvesSummaryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8384, __c262, 0) as any as S.Schema<CvesSummaryRequest>,
+  output: __S(8386, __c262, 2) as any as S.Schema<CvesSummaryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CvesSummary",
+}));
+
+export type CvesTimeseriesError = CloudflareOpError;
+/** Retrieves the number of CVEs published over time, by publication date (UTC). Counts published CVEs unless filtered by state. `1h` intervals cover up to the last 7 days. */
+export const cvesTimeseries: API.OperationMethod<
+  CvesTimeseriesRequest,
+  CvesTimeseriesResponse,
+  CvesTimeseriesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8416, __c263, 0) as any as S.Schema<CvesTimeseriesRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<CvesTimeseriesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CvesTimeseries",
+}));
+
+export type CvesTimeseriesGroupsError = CloudflareOpError;
+/** Retrieves the distribution of CVEs published over time by the specified dimension, for the dimension's top items in the date range. Single-valued dimensions group the rest under `other`; percentages divide by the CVEs published in each interval. A CVE counts once in each of its `cwe`, `vendor` and `cvss_version` values, so with `normalization=PERCENTAGE` their percentages can add up to more than 100%, and `meta.normalization` is `OVERLAPPED_PERCENTAGE`. They only accept the `severity` and `kev` filters. */
+export const cvesTimeseriesGroups: API.OperationMethod<
+  CvesTimeseriesGroupsRequest,
+  CvesTimeseriesGroupsResponse,
+  CvesTimeseriesGroupsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8448, __c264, 0) as any as S.Schema<CvesTimeseriesGroupsRequest>,
+  output: __S(8450, __c264, 2) as any as S.Schema<CvesTimeseriesGroupsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CvesTimeseriesGroups",
+}));
+
 export type DeviceTypeHttpSummaryError = CloudflareOpError;
 /** Retrieves the distribution of HTTP requests generated by mobile, desktop, and other types of devices. */
 export const deviceTypeHttpSummary: API.OperationMethod<
@@ -43722,8 +45079,8 @@ export const deviceTypeHttpSummary: API.OperationMethod<
   DeviceTypeHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3984, __c249, 0) as any as S.Schema<DeviceTypeHttpSummaryRequest>,
-  output: __S(3986, __c249, 2) as any as S.Schema<DeviceTypeHttpSummaryResponse>,
+  input: __S(8480, __c265, 0) as any as S.Schema<DeviceTypeHttpSummaryRequest>,
+  output: __S(8482, __c265, 2) as any as S.Schema<DeviceTypeHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43740,8 +45097,8 @@ export const deviceTypeHttpTimeseriesGroup: API.OperationMethod<
   DeviceTypeHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c250, 0) as any as S.Schema<DeviceTypeHttpTimeseriesGroupRequest>,
-  output: __S(4002, __c250, 2) as any as S.Schema<DeviceTypeHttpTimeseriesGroupResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<DeviceTypeHttpTimeseriesGroupRequest>,
+  output: __S(8578, __c268, 2) as any as S.Schema<DeviceTypeHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43758,8 +45115,8 @@ export const directiveRobotsTxtTopUserAgent: API.OperationMethod<
   DirectiveRobotsTxtTopUserAgentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4016, __c251, 0) as any as S.Schema<DirectiveRobotsTxtTopUserAgentRequest>,
-  output: __S(4019, __c251, 3) as any as S.Schema<DirectiveRobotsTxtTopUserAgentResponse>,
+  input: __S(8608, __c269, 0) as any as S.Schema<DirectiveRobotsTxtTopUserAgentRequest>,
+  output: __S(8611, __c269, 3) as any as S.Schema<DirectiveRobotsTxtTopUserAgentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43776,8 +45133,8 @@ export const dkimEmailRoutingSummary: API.OperationMethod<
   DkimEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c252, 0) as any as S.Schema<DkimEmailRoutingSummaryRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<DkimEmailRoutingSummaryResponse>,
+  input: __S(8640, __c270, 0) as any as S.Schema<DkimEmailRoutingSummaryRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<DkimEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43794,8 +45151,8 @@ export const dkimEmailRoutingTimeseriesGroup: API.OperationMethod<
   DkimEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4048, __c253, 0) as any as S.Schema<DkimEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<DkimEmailRoutingTimeseriesGroupResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<DkimEmailRoutingTimeseriesGroupRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<DkimEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43812,8 +45169,8 @@ export const dkimEmailSecuritySummary: API.OperationMethod<
   DkimEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c256, 0) as any as S.Schema<DkimEmailSecuritySummaryRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<DkimEmailSecuritySummaryResponse>,
+  input: __S(8704, __c272, 0) as any as S.Schema<DkimEmailSecuritySummaryRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<DkimEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43830,8 +45187,8 @@ export const dkimEmailSecurityTimeseriesGroup: API.OperationMethod<
   DkimEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4112, __c257, 0) as any as S.Schema<DkimEmailSecurityTimeseriesGroupRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<DkimEmailSecurityTimeseriesGroupResponse>,
+  input: __S(8736, __c273, 0) as any as S.Schema<DkimEmailSecurityTimeseriesGroupRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<DkimEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43848,8 +45205,8 @@ export const dmarcEmailRoutingSummary: API.OperationMethod<
   DmarcEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c258, 0) as any as S.Schema<DmarcEmailRoutingSummaryRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<DmarcEmailRoutingSummaryResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<DmarcEmailRoutingSummaryRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<DmarcEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43866,8 +45223,8 @@ export const dmarcEmailRoutingTimeseriesGroup: API.OperationMethod<
   DmarcEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4144, __c259, 0) as any as S.Schema<DmarcEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<DmarcEmailRoutingTimeseriesGroupResponse>,
+  input: __S(8800, __c275, 0) as any as S.Schema<DmarcEmailRoutingTimeseriesGroupRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<DmarcEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43884,8 +45241,8 @@ export const dmarcEmailSecuritySummary: API.OperationMethod<
   DmarcEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c260, 0) as any as S.Schema<DmarcEmailSecuritySummaryRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<DmarcEmailSecuritySummaryResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<DmarcEmailSecuritySummaryRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<DmarcEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43902,8 +45259,8 @@ export const dmarcEmailSecurityTimeseriesGroup: API.OperationMethod<
   DmarcEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4176, __c261, 0) as any as S.Schema<DmarcEmailSecurityTimeseriesGroupRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<DmarcEmailSecurityTimeseriesGroupResponse>,
+  input: __S(8864, __c277, 0) as any as S.Schema<DmarcEmailSecurityTimeseriesGroupRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<DmarcEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43920,8 +45277,8 @@ export const dnssecAs112Summary: API.OperationMethod<
   DnssecAs112SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c262, 0) as any as S.Schema<DnssecAs112SummaryRequest>,
-  output: __S(4209, __c263, 1) as any as S.Schema<DnssecAs112SummaryResponse>,
+  input: __S(8928, __c279, 0) as any as S.Schema<DnssecAs112SummaryRequest>,
+  output: __S(8961, __c280, 1) as any as S.Schema<DnssecAs112SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43938,8 +45295,8 @@ export const dnssecAs112TimeseriesGroup: API.OperationMethod<
   DnssecAs112TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c264, 0) as any as S.Schema<DnssecAs112TimeseriesGroupRequest>,
-  output: __S(4241, __c265, 1) as any as S.Schema<DnssecAs112TimeseriesGroupResponse>,
+  input: __S(8992, __c281, 0) as any as S.Schema<DnssecAs112TimeseriesGroupRequest>,
+  output: __S(9025, __c282, 1) as any as S.Schema<DnssecAs112TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43956,8 +45313,8 @@ export const dnssecAs112Top: API.OperationMethod<
   DnssecAs112TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c266, 0) as any as S.Schema<DnssecAs112TopRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<DnssecAs112TopResponse>,
+  input: __S(9056, __c283, 0) as any as S.Schema<DnssecAs112TopRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<DnssecAs112TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43974,8 +45331,8 @@ export const dnssecAwareDnsSummary: API.OperationMethod<
   DnssecAwareDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4304, __c269, 0) as any as S.Schema<DnssecAwareDnsSummaryRequest>,
-  output: __S(4209, __c263, 1) as any as S.Schema<DnssecAwareDnsSummaryResponse>,
+  input: __S(9152, __c286, 0) as any as S.Schema<DnssecAwareDnsSummaryRequest>,
+  output: __S(8961, __c280, 1) as any as S.Schema<DnssecAwareDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -43992,8 +45349,8 @@ export const dnssecAwareDnsTimeseriesGroup: API.OperationMethod<
   DnssecAwareDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4336, __c271, 0) as any as S.Schema<DnssecAwareDnsTimeseriesGroupRequest>,
-  output: __S(4241, __c265, 1) as any as S.Schema<DnssecAwareDnsTimeseriesGroupResponse>,
+  input: __S(9184, __c287, 0) as any as S.Schema<DnssecAwareDnsTimeseriesGroupRequest>,
+  output: __S(9025, __c282, 1) as any as S.Schema<DnssecAwareDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44010,8 +45367,8 @@ export const dnssecDnsSummary: API.OperationMethod<
   DnssecDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c272, 0) as any as S.Schema<DnssecDnsSummaryRequest>,
-  output: __S(4354, __c272, 2) as any as S.Schema<DnssecDnsSummaryResponse>,
+  input: __S(9216, __c288, 0) as any as S.Schema<DnssecDnsSummaryRequest>,
+  output: __S(9218, __c288, 2) as any as S.Schema<DnssecDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44028,8 +45385,8 @@ export const dnssecDnsTimeseriesGroup: API.OperationMethod<
   DnssecDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4368, __c273, 0) as any as S.Schema<DnssecDnsTimeseriesGroupRequest>,
-  output: __S(4370, __c273, 2) as any as S.Schema<DnssecDnsTimeseriesGroupResponse>,
+  input: __S(9248, __c289, 0) as any as S.Schema<DnssecDnsTimeseriesGroupRequest>,
+  output: __S(9250, __c289, 2) as any as S.Schema<DnssecDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44046,8 +45403,8 @@ export const dnssecE2EDnsSummary: API.OperationMethod<
   DnssecE2EDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c274, 0) as any as S.Schema<DnssecE2EDnsSummaryRequest>,
-  output: __S(3712, __c232, 0) as any as S.Schema<DnssecE2EDnsSummaryResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<DnssecE2EDnsSummaryRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<DnssecE2EDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44064,8 +45421,8 @@ export const dnssecE2EDnsTimeseriesGroup: API.OperationMethod<
   DnssecE2EDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4400, __c275, 0) as any as S.Schema<DnssecE2EDnsTimeseriesGroupRequest>,
-  output: __S(3776, __c236, 0) as any as S.Schema<DnssecE2EDnsTimeseriesGroupResponse>,
+  input: __S(9312, __c291, 0) as any as S.Schema<DnssecE2EDnsTimeseriesGroupRequest>,
+  output: __S(7904, __c247, 0) as any as S.Schema<DnssecE2EDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44082,8 +45439,8 @@ export const domainCategoriesRobotsTxtTop: API.OperationMethod<
   DomainCategoriesRobotsTxtTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c276, 0) as any as S.Schema<DomainCategoriesRobotsTxtTopRequest>,
-  output: __S(4417, __c276, 1) as any as S.Schema<DomainCategoriesRobotsTxtTopResponse>,
+  input: __S(9344, __c292, 0) as any as S.Schema<DomainCategoriesRobotsTxtTopRequest>,
+  output: __S(9345, __c292, 1) as any as S.Schema<DomainCategoriesRobotsTxtTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44100,8 +45457,8 @@ export const downloadDataset: API.OperationMethod<
   DownloadDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c278, 0) as any as S.Schema<DownloadDatasetRequest>,
-  output: __S(4450, __c278, 2) as any as S.Schema<DownloadDatasetResponse>,
+  input: __S(9440, __c295, 0) as any as S.Schema<DownloadDatasetRequest>,
+  output: __S(9442, __c295, 2) as any as S.Schema<DownloadDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44118,8 +45475,8 @@ export const durationAttackLayer3Summary: API.OperationMethod<
   DurationAttackLayer3SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4464, __c279, 0) as any as S.Schema<DurationAttackLayer3SummaryRequest>,
-  output: __S(4466, __c279, 2) as any as S.Schema<DurationAttackLayer3SummaryResponse>,
+  input: __S(9472, __c296, 0) as any as S.Schema<DurationAttackLayer3SummaryRequest>,
+  output: __S(9474, __c296, 2) as any as S.Schema<DurationAttackLayer3SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44136,8 +45493,8 @@ export const durationAttackLayer3TimeseriesGroup: API.OperationMethod<
   DurationAttackLayer3TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c280, 0) as any as S.Schema<DurationAttackLayer3TimeseriesGroupRequest>,
-  output: __S(4482, __c280, 2) as any as S.Schema<DurationAttackLayer3TimeseriesGroupResponse>,
+  input: __S(9504, __c297, 0) as any as S.Schema<DurationAttackLayer3TimeseriesGroupRequest>,
+  output: __S(9506, __c297, 2) as any as S.Schema<DurationAttackLayer3TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44154,8 +45511,8 @@ export const ednsAs112Summary: API.OperationMethod<
   EdnsAs112SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4496, __c281, 0) as any as S.Schema<EdnsAs112SummaryRequest>,
-  output: __S(4209, __c263, 1) as any as S.Schema<EdnsAs112SummaryResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<EdnsAs112SummaryRequest>,
+  output: __S(8961, __c280, 1) as any as S.Schema<EdnsAs112SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44172,8 +45529,8 @@ export const ednsAs112TimeseriesGroup: API.OperationMethod<
   EdnsAs112TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4528, __c283, 0) as any as S.Schema<EdnsAs112TimeseriesGroupRequest>,
-  output: __S(4241, __c265, 1) as any as S.Schema<EdnsAs112TimeseriesGroupResponse>,
+  input: __S(9568, __c299, 0) as any as S.Schema<EdnsAs112TimeseriesGroupRequest>,
+  output: __S(9025, __c282, 1) as any as S.Schema<EdnsAs112TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44190,8 +45547,8 @@ export const ednsAs112Top: API.OperationMethod<
   EdnsAs112TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c284, 0) as any as S.Schema<EdnsAs112TopRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<EdnsAs112TopResponse>,
+  input: __S(9600, __c300, 0) as any as S.Schema<EdnsAs112TopRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<EdnsAs112TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44208,8 +45565,8 @@ export const encryptedEmailRoutingSummary: API.OperationMethod<
   EncryptedEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4560, __c285, 0) as any as S.Schema<EncryptedEmailRoutingSummaryRequest>,
-  output: __S(4562, __c285, 2) as any as S.Schema<EncryptedEmailRoutingSummaryResponse>,
+  input: __S(9632, __c301, 0) as any as S.Schema<EncryptedEmailRoutingSummaryRequest>,
+  output: __S(9634, __c301, 2) as any as S.Schema<EncryptedEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44226,8 +45583,8 @@ export const encryptedEmailRoutingTimeseriesGroup: API.OperationMethod<
   EncryptedEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c286, 0) as any as S.Schema<EncryptedEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4578, __c286, 2) as any as S.Schema<EncryptedEmailRoutingTimeseriesGroupResponse>,
+  input: __S(9664, __c302, 0) as any as S.Schema<EncryptedEmailRoutingTimeseriesGroupRequest>,
+  output: __S(9666, __c302, 2) as any as S.Schema<EncryptedEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44244,8 +45601,8 @@ export const getAnnotationOutage: API.OperationMethod<
   GetAnnotationOutageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4592, __c287, 0) as any as S.Schema<GetAnnotationOutageRequest>,
-  output: __S(4616, __c288, 8) as any as S.Schema<GetAnnotationOutageResponse>,
+  input: __S(9696, __c303, 0) as any as S.Schema<GetAnnotationOutageRequest>,
+  output: __S(9768, __c305, 8) as any as S.Schema<GetAnnotationOutageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44262,8 +45619,8 @@ export const getBgpTopAs: API.OperationMethod<
   GetBgpTopAsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c290, 0) as any as S.Schema<GetBgpTopAsRequest>,
-  output: __S(4643, __c290, 3) as any as S.Schema<GetBgpTopAsResponse>,
+  input: __S(9792, __c306, 0) as any as S.Schema<GetBgpTopAsRequest>,
+  output: __S(9795, __c306, 3) as any as S.Schema<GetBgpTopAsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44280,8 +45637,8 @@ export const getBot: API.OperationMethod<
   GetBotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c292, 0) as any as S.Schema<GetBotRequest>,
-  output: __S(4674, __c292, 2) as any as S.Schema<GetBotResponse>,
+  input: __S(9888, __c309, 0) as any as S.Schema<GetBotRequest>,
+  output: __S(9890, __c309, 2) as any as S.Schema<GetBotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44298,8 +45655,8 @@ export const getCtAuthority: API.OperationMethod<
   GetCtAuthorityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4688, __c293, 0) as any as S.Schema<GetCtAuthorityRequest>,
-  output: __S(4692, __c293, 4) as any as S.Schema<GetCtAuthorityResponse>,
+  input: __S(9920, __c310, 0) as any as S.Schema<GetCtAuthorityRequest>,
+  output: __S(9924, __c310, 4) as any as S.Schema<GetCtAuthorityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44316,14 +45673,68 @@ export const getCtLog: API.OperationMethod<
   GetCtLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c294, 0) as any as S.Schema<GetCtLogRequest>,
-  output: __S(4711, __c294, 7) as any as S.Schema<GetCtLogResponse>,
+  input: __S(9952, __c311, 0) as any as S.Schema<GetCtLogRequest>,
+  output: __S(9959, __c311, 7) as any as S.Schema<GetCtLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCtLog",
+}));
+
+export type GetCveError = CloudflareOpError;
+/** Retrieves a CVE from the CVE List and NVD, with its CVSS scores, CWE weaknesses and their CAPEC attack patterns, affected products, references, CISA's KEV entry and SSVC decision, and FIRST's EPSS score. A CVE that isn't published here yet is a 404, whose `errors[0].state` is the CVE Program's state for the ID when known: `RESERVED` until its CNA publishes it, `PUBLISHED` until it is ingested, or `REJECTED`. */
+export const getCve: API.OperationMethod<
+  GetCveRequest,
+  GetCveResponse,
+  GetCveError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(9984, __c312, 0) as any as S.Schema<GetCveRequest>,
+  output: __S(10005, __c312, 21) as any as S.Schema<GetCveResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCve",
+}));
+
+export type GetCvesCapecError = CloudflareOpError;
+/** Retrieves everything MITRE's CAPEC catalog says about an attack pattern, synced weekly. Fields MITRE gives nothing for are left out. */
+export const getCvesCapec: API.OperationMethod<
+  GetCvesCapecRequest,
+  GetCvesCapecResponse,
+  GetCvesCapecError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(10080, __c315, 0) as any as S.Schema<GetCvesCapecRequest>,
+  output: __S(10088, __c315, 8) as any as S.Schema<GetCvesCapecResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCvesCapec",
+}));
+
+export type GetCvesCweError = CloudflareOpError;
+/** Retrieves everything MITRE's CWE catalog keeps about a weakness, category, grouping or view, synced weekly: what CVE details show, plus background details, technical nuance, notes, references and every observed example. Fields MITRE gives nothing for are left out. */
+export const getCvesCwe: API.OperationMethod<
+  GetCvesCweRequest,
+  GetCvesCweResponse,
+  GetCvesCweError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(10144, __c317, 0) as any as S.Schema<GetCvesCweRequest>,
+  output: __S(10146, __c317, 2) as any as S.Schema<GetCvesCweResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCvesCwe",
 }));
 
 export type GetDatasetError = CloudflareOpError;
@@ -44334,8 +45745,8 @@ export const getDataset: API.OperationMethod<
   GetDatasetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4720, __c295, 0) as any as S.Schema<GetDatasetRequest>,
-  output: __S(4721, __c295, 1) as any as S.Schema<GetDatasetResponse>,
+  input: __S(10176, __c318, 0) as any as S.Schema<GetDatasetRequest>,
+  output: __S(10177, __c318, 1) as any as S.Schema<GetDatasetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44352,8 +45763,8 @@ export const getEmailSecurityTopTld: API.OperationMethod<
   GetEmailSecurityTopTldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4752, __c297, 0) as any as S.Schema<GetEmailSecurityTopTldRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<GetEmailSecurityTopTldResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<GetEmailSecurityTopTldRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<GetEmailSecurityTopTldResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44370,8 +45781,8 @@ export const getEmailSecurityTopTldMalicious: API.OperationMethod<
   GetEmailSecurityTopTldMaliciousError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c298, 0) as any as S.Schema<GetEmailSecurityTopTldMaliciousRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<GetEmailSecurityTopTldMaliciousResponse>,
+  input: __S(10240, __c320, 0) as any as S.Schema<GetEmailSecurityTopTldMaliciousRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<GetEmailSecurityTopTldMaliciousResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44388,8 +45799,8 @@ export const getEmailSecurityTopTldSpam: API.OperationMethod<
   GetEmailSecurityTopTldSpamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4784, __c299, 0) as any as S.Schema<GetEmailSecurityTopTldSpamRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<GetEmailSecurityTopTldSpamResponse>,
+  input: __S(10272, __c321, 0) as any as S.Schema<GetEmailSecurityTopTldSpamRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<GetEmailSecurityTopTldSpamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44406,8 +45817,8 @@ export const getEmailSecurityTopTldSpoof: API.OperationMethod<
   GetEmailSecurityTopTldSpoofError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c300, 0) as any as S.Schema<GetEmailSecurityTopTldSpoofRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<GetEmailSecurityTopTldSpoofResponse>,
+  input: __S(10336, __c323, 0) as any as S.Schema<GetEmailSecurityTopTldSpoofRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<GetEmailSecurityTopTldSpoofResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44424,8 +45835,8 @@ export const getEntity: API.OperationMethod<
   GetEntityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4816, __c301, 0) as any as S.Schema<GetEntityRequest>,
-  output: __S(4818, __c301, 2) as any as S.Schema<GetEntityResponse>,
+  input: __S(10368, __c324, 0) as any as S.Schema<GetEntityRequest>,
+  output: __S(10370, __c324, 2) as any as S.Schema<GetEntityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44442,8 +45853,8 @@ export const getEntityAsn: API.OperationMethod<
   GetEntityAsnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c302, 0) as any as S.Schema<GetEntityAsnRequest>,
-  output: __S(4834, __c302, 2) as any as S.Schema<GetEntityAsnResponse>,
+  input: __S(10400, __c325, 0) as any as S.Schema<GetEntityAsnRequest>,
+  output: __S(10402, __c325, 2) as any as S.Schema<GetEntityAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44460,8 +45871,8 @@ export const getEntityLocation: API.OperationMethod<
   GetEntityLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c304, 0) as any as S.Schema<GetEntityLocationRequest>,
-  output: __S(4866, __c304, 2) as any as S.Schema<GetEntityLocationResponse>,
+  input: __S(10464, __c327, 0) as any as S.Schema<GetEntityLocationRequest>,
+  output: __S(10466, __c327, 2) as any as S.Schema<GetEntityLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44478,8 +45889,8 @@ export const getGeolocation: API.OperationMethod<
   GetGeolocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4880, __c305, 0) as any as S.Schema<GetGeolocationRequest>,
-  output: __S(4881, __c305, 1) as any as S.Schema<GetGeolocationResponse>,
+  input: __S(10496, __c328, 0) as any as S.Schema<GetGeolocationRequest>,
+  output: __S(10497, __c328, 1) as any as S.Schema<GetGeolocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44496,8 +45907,8 @@ export const getHttpAs: API.OperationMethod<
   GetHttpAsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4912, __c307, 0) as any as S.Schema<GetHttpAsRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsResponse>,
+  input: __S(10560, __c330, 0) as any as S.Schema<GetHttpAsRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44514,8 +45925,8 @@ export const getHttpAsBotClass: API.OperationMethod<
   GetHttpAsBotClassError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c308, 0) as any as S.Schema<GetHttpAsBotClassRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsBotClassResponse>,
+  input: __S(10592, __c331, 0) as any as S.Schema<GetHttpAsBotClassRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsBotClassResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44532,8 +45943,8 @@ export const getHttpAsBrowserFamily: API.OperationMethod<
   GetHttpAsBrowserFamilyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c310, 0) as any as S.Schema<GetHttpAsBrowserFamilyRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsBrowserFamilyResponse>,
+  input: __S(10624, __c332, 0) as any as S.Schema<GetHttpAsBrowserFamilyRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsBrowserFamilyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44550,8 +45961,8 @@ export const getHttpAsDeviceType: API.OperationMethod<
   GetHttpAsDeviceTypeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4976, __c311, 0) as any as S.Schema<GetHttpAsDeviceTypeRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsDeviceTypeResponse>,
+  input: __S(10656, __c333, 0) as any as S.Schema<GetHttpAsDeviceTypeRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsDeviceTypeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44568,8 +45979,8 @@ export const getHttpAsHttpMethod: API.OperationMethod<
   GetHttpAsHttpMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c312, 0) as any as S.Schema<GetHttpAsHttpMethodRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsHttpMethodResponse>,
+  input: __S(10688, __c334, 0) as any as S.Schema<GetHttpAsHttpMethodRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsHttpMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44586,8 +45997,8 @@ export const getHttpAsHttpProtocol: API.OperationMethod<
   GetHttpAsHttpProtocolError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5008, __c313, 0) as any as S.Schema<GetHttpAsHttpProtocolRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsHttpProtocolResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<GetHttpAsHttpProtocolRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsHttpProtocolResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44604,8 +46015,8 @@ export const getHttpAsIpVersion: API.OperationMethod<
   GetHttpAsIpVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c314, 0) as any as S.Schema<GetHttpAsIpVersionRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsIpVersionResponse>,
+  input: __S(10848, __c339, 0) as any as S.Schema<GetHttpAsIpVersionRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsIpVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44622,8 +46033,8 @@ export const getHttpAsOs: API.OperationMethod<
   GetHttpAsOsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5040, __c315, 0) as any as S.Schema<GetHttpAsOsRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsOsResponse>,
+  input: __S(10880, __c340, 0) as any as S.Schema<GetHttpAsOsRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsOsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44640,8 +46051,8 @@ export const getHttpAsTlsVersion: API.OperationMethod<
   GetHttpAsTlsVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c316, 0) as any as S.Schema<GetHttpAsTlsVersionRequest>,
-  output: __S(5138, __c321, 2) as any as S.Schema<GetHttpAsTlsVersionResponse>,
+  input: __S(10912, __c341, 0) as any as S.Schema<GetHttpAsTlsVersionRequest>,
+  output: __S(10754, __c336, 2) as any as S.Schema<GetHttpAsTlsVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44658,8 +46069,8 @@ export const getHttpLocation: API.OperationMethod<
   GetHttpLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5072, __c317, 0) as any as S.Schema<GetHttpLocationRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationResponse>,
+  input: __S(10944, __c342, 0) as any as S.Schema<GetHttpLocationRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44676,8 +46087,8 @@ export const getHttpLocationBotClass: API.OperationMethod<
   GetHttpLocationBotClassError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c318, 0) as any as S.Schema<GetHttpLocationBotClassRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationBotClassResponse>,
+  input: __S(10976, __c343, 0) as any as S.Schema<GetHttpLocationBotClassRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationBotClassResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44694,8 +46105,8 @@ export const getHttpLocationBrowserFamily: API.OperationMethod<
   GetHttpLocationBrowserFamilyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5104, __c319, 0) as any as S.Schema<GetHttpLocationBrowserFamilyRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationBrowserFamilyResponse>,
+  input: __S(11008, __c344, 0) as any as S.Schema<GetHttpLocationBrowserFamilyRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationBrowserFamilyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44712,8 +46123,8 @@ export const getHttpLocationDeviceType: API.OperationMethod<
   GetHttpLocationDeviceTypeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5168, __c323, 0) as any as S.Schema<GetHttpLocationDeviceTypeRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationDeviceTypeResponse>,
+  input: __S(11040, __c345, 0) as any as S.Schema<GetHttpLocationDeviceTypeRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationDeviceTypeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44730,8 +46141,8 @@ export const getHttpLocationHttpMethod: API.OperationMethod<
   GetHttpLocationHttpMethodError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c324, 0) as any as S.Schema<GetHttpLocationHttpMethodRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationHttpMethodResponse>,
+  input: __S(11072, __c346, 0) as any as S.Schema<GetHttpLocationHttpMethodRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationHttpMethodResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44748,8 +46159,8 @@ export const getHttpLocationHttpProtocol: API.OperationMethod<
   GetHttpLocationHttpProtocolError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5200, __c325, 0) as any as S.Schema<GetHttpLocationHttpProtocolRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationHttpProtocolResponse>,
+  input: __S(11104, __c347, 0) as any as S.Schema<GetHttpLocationHttpProtocolRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationHttpProtocolResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44766,8 +46177,8 @@ export const getHttpLocationIpVersion: API.OperationMethod<
   GetHttpLocationIpVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c326, 0) as any as S.Schema<GetHttpLocationIpVersionRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationIpVersionResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetHttpLocationIpVersionRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationIpVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44784,8 +46195,8 @@ export const getHttpLocationOs: API.OperationMethod<
   GetHttpLocationOsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5232, __c327, 0) as any as S.Schema<GetHttpLocationOsRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationOsResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetHttpLocationOsRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationOsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44802,8 +46213,8 @@ export const getHttpLocationTlsVersion: API.OperationMethod<
   GetHttpLocationTlsVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c328, 0) as any as S.Schema<GetHttpLocationTlsVersionRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<GetHttpLocationTlsVersionResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetHttpLocationTlsVersionRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetHttpLocationTlsVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44820,8 +46231,8 @@ export const getOrigin: API.OperationMethod<
   GetOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5264, __c329, 0) as any as S.Schema<GetOriginRequest>,
-  output: __S(5265, __c329, 1) as any as S.Schema<GetOriginResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetOriginRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<GetOriginResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44838,8 +46249,8 @@ export const getRankingDomain: API.OperationMethod<
   GetRankingDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5296, __c331, 0) as any as S.Schema<GetRankingDomainRequest>,
-  output: __S(5300, __c331, 4) as any as S.Schema<GetRankingDomainResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetRankingDomainRequest>,
+  output: __S(580, __c18, 4) as any as S.Schema<GetRankingDomainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44856,8 +46267,8 @@ export const getTld: API.OperationMethod<
   GetTldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5328, __c333, 0) as any as S.Schema<GetTldRequest>,
-  output: __S(5329, __c333, 1) as any as S.Schema<GetTldResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetTldRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<GetTldResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44874,8 +46285,8 @@ export const getTrafficAnomaly: API.OperationMethod<
   GetTrafficAnomalyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5360, __c335, 0) as any as S.Schema<GetTrafficAnomalyRequest>,
-  output: __S(5363, __c335, 3) as any as S.Schema<GetTrafficAnomalyResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetTrafficAnomalyRequest>,
+  output: __S(707, __c22, 3) as any as S.Schema<GetTrafficAnomalyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44892,8 +46303,8 @@ export const getTrafficAnomalyLocation: API.OperationMethod<
   GetTrafficAnomalyLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetTrafficAnomalyLocationRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<GetTrafficAnomalyLocationResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetTrafficAnomalyLocationRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<GetTrafficAnomalyLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44910,8 +46321,8 @@ export const histogramQualitySpeed: API.OperationMethod<
   HistogramQualitySpeedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<HistogramQualitySpeedRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<HistogramQualitySpeedResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<HistogramQualitySpeedRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<HistogramQualitySpeedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44928,8 +46339,8 @@ export const httpMethodAttackLayer7Summary: API.OperationMethod<
   HttpMethodAttackLayer7SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<HttpMethodAttackLayer7SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<HttpMethodAttackLayer7SummaryResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<HttpMethodAttackLayer7SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<HttpMethodAttackLayer7SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44946,8 +46357,8 @@ export const httpMethodAttackLayer7TimeseriesGroup: API.OperationMethod<
   HttpMethodAttackLayer7TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<HttpMethodAttackLayer7TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<HttpMethodAttackLayer7TimeseriesGroupResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<HttpMethodAttackLayer7TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<HttpMethodAttackLayer7TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44964,8 +46375,8 @@ export const httpProtocolHttpSummary: API.OperationMethod<
   HttpProtocolHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<HttpProtocolHttpSummaryRequest>,
-  output: __S(274, __c17, 2) as any as S.Schema<HttpProtocolHttpSummaryResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<HttpProtocolHttpSummaryRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<HttpProtocolHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -44982,8 +46393,8 @@ export const httpProtocolHttpTimeseriesGroup: API.OperationMethod<
   HttpProtocolHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<HttpProtocolHttpTimeseriesGroupRequest>,
-  output: __S(290, __c18, 2) as any as S.Schema<HttpProtocolHttpTimeseriesGroupResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<HttpProtocolHttpTimeseriesGroupRequest>,
+  output: __S(930, __c29, 2) as any as S.Schema<HttpProtocolHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45000,8 +46411,8 @@ export const httpVersionAttackLayer7Summary: API.OperationMethod<
   HttpVersionAttackLayer7SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<HttpVersionAttackLayer7SummaryRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<HttpVersionAttackLayer7SummaryResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<HttpVersionAttackLayer7SummaryRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<HttpVersionAttackLayer7SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45018,8 +46429,8 @@ export const httpVersionAttackLayer7TimeseriesGroup: API.OperationMethod<
   HttpVersionAttackLayer7TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<HttpVersionAttackLayer7TimeseriesGroupRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<HttpVersionAttackLayer7TimeseriesGroupResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<HttpVersionAttackLayer7TimeseriesGroupRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<HttpVersionAttackLayer7TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45036,8 +46447,8 @@ export const httpVersionHttpSummary: API.OperationMethod<
   HttpVersionHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<HttpVersionHttpSummaryRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<HttpVersionHttpSummaryResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<HttpVersionHttpSummaryRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<HttpVersionHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45054,8 +46465,8 @@ export const httpVersionHttpTimeseriesGroup: API.OperationMethod<
   HttpVersionHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<HttpVersionHttpTimeseriesGroupRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<HttpVersionHttpTimeseriesGroupResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<HttpVersionHttpTimeseriesGroupRequest>,
+  output: __S(1057, __c33, 1) as any as S.Schema<HttpVersionHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45072,8 +46483,8 @@ export const industryAttackLayer3Summary: API.OperationMethod<
   IndustryAttackLayer3SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<IndustryAttackLayer3SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<IndustryAttackLayer3SummaryResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<IndustryAttackLayer3SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<IndustryAttackLayer3SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45090,8 +46501,8 @@ export const industryAttackLayer3TimeseriesGroup: API.OperationMethod<
   IndustryAttackLayer3TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<IndustryAttackLayer3TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<IndustryAttackLayer3TimeseriesGroupResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<IndustryAttackLayer3TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<IndustryAttackLayer3TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45108,8 +46519,8 @@ export const industryAttackLayer3Top: API.OperationMethod<
   IndustryAttackLayer3TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<IndustryAttackLayer3TopRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<IndustryAttackLayer3TopResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<IndustryAttackLayer3TopRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<IndustryAttackLayer3TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45126,8 +46537,8 @@ export const industryAttackLayer7Summary: API.OperationMethod<
   IndustryAttackLayer7SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<IndustryAttackLayer7SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<IndustryAttackLayer7SummaryResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<IndustryAttackLayer7SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<IndustryAttackLayer7SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45144,8 +46555,8 @@ export const industryAttackLayer7TimeseriesGroup: API.OperationMethod<
   IndustryAttackLayer7TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<IndustryAttackLayer7TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<IndustryAttackLayer7TimeseriesGroupResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<IndustryAttackLayer7TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<IndustryAttackLayer7TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45162,8 +46573,8 @@ export const industryAttackLayer7Top: API.OperationMethod<
   IndustryAttackLayer7TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<IndustryAttackLayer7TopRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<IndustryAttackLayer7TopResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<IndustryAttackLayer7TopRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<IndustryAttackLayer7TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45180,8 +46591,8 @@ export const ipEntityAsn: API.OperationMethod<
   IpEntityAsnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<IpEntityAsnRequest>,
-  output: __S(514, __c32, 2) as any as S.Schema<IpEntityAsnResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<IpEntityAsnRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<IpEntityAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45198,8 +46609,8 @@ export const ipVersionAs112Summary: API.OperationMethod<
   IpVersionAs112SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<IpVersionAs112SummaryRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<IpVersionAs112SummaryResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<IpVersionAs112SummaryRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<IpVersionAs112SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45216,8 +46627,8 @@ export const ipVersionAs112TimeseriesGroup: API.OperationMethod<
   IpVersionAs112TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<IpVersionAs112TimeseriesGroupRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<IpVersionAs112TimeseriesGroupResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<IpVersionAs112TimeseriesGroupRequest>,
+  output: __S(1505, __c47, 1) as any as S.Schema<IpVersionAs112TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45234,8 +46645,8 @@ export const ipVersionAs112Top: API.OperationMethod<
   IpVersionAs112TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<IpVersionAs112TopRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<IpVersionAs112TopResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<IpVersionAs112TopRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<IpVersionAs112TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45252,8 +46663,8 @@ export const ipVersionAttackLayer3Summary: API.OperationMethod<
   IpVersionAttackLayer3SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<IpVersionAttackLayer3SummaryRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<IpVersionAttackLayer3SummaryResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<IpVersionAttackLayer3SummaryRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<IpVersionAttackLayer3SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45270,8 +46681,8 @@ export const ipVersionAttackLayer3TimeseriesGroup: API.OperationMethod<
   IpVersionAttackLayer3TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<IpVersionAttackLayer3TimeseriesGroupRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<IpVersionAttackLayer3TimeseriesGroupResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<IpVersionAttackLayer3TimeseriesGroupRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<IpVersionAttackLayer3TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45288,8 +46699,8 @@ export const ipVersionAttackLayer7Summary: API.OperationMethod<
   IpVersionAttackLayer7SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<IpVersionAttackLayer7SummaryRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<IpVersionAttackLayer7SummaryResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<IpVersionAttackLayer7SummaryRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<IpVersionAttackLayer7SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45306,8 +46717,8 @@ export const ipVersionAttackLayer7TimeseriesGroup: API.OperationMethod<
   IpVersionAttackLayer7TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<IpVersionAttackLayer7TimeseriesGroupRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<IpVersionAttackLayer7TimeseriesGroupResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<IpVersionAttackLayer7TimeseriesGroupRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<IpVersionAttackLayer7TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45324,8 +46735,8 @@ export const ipVersionDnsSummary: API.OperationMethod<
   IpVersionDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<IpVersionDnsSummaryRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<IpVersionDnsSummaryResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<IpVersionDnsSummaryRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<IpVersionDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45342,8 +46753,8 @@ export const ipVersionDnsTimeseriesGroup: API.OperationMethod<
   IpVersionDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<IpVersionDnsTimeseriesGroupRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<IpVersionDnsTimeseriesGroupResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<IpVersionDnsTimeseriesGroupRequest>,
+  output: __S(1505, __c47, 1) as any as S.Schema<IpVersionDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45360,8 +46771,8 @@ export const ipVersionEmailRoutingSummary: API.OperationMethod<
   IpVersionEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<IpVersionEmailRoutingSummaryRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<IpVersionEmailRoutingSummaryResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<IpVersionEmailRoutingSummaryRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<IpVersionEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45378,8 +46789,8 @@ export const ipVersionEmailRoutingTimeseriesGroup: API.OperationMethod<
   IpVersionEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<IpVersionEmailRoutingTimeseriesGroupRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<IpVersionEmailRoutingTimeseriesGroupResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<IpVersionEmailRoutingTimeseriesGroupRequest>,
+  output: __S(1505, __c47, 1) as any as S.Schema<IpVersionEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45396,8 +46807,8 @@ export const ipVersionHttpSummary: API.OperationMethod<
   IpVersionHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<IpVersionHttpSummaryRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<IpVersionHttpSummaryResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<IpVersionHttpSummaryRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<IpVersionHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45414,8 +46825,8 @@ export const ipVersionHttpTimeseriesGroup: API.OperationMethod<
   IpVersionHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<IpVersionHttpTimeseriesGroupRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<IpVersionHttpTimeseriesGroupResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<IpVersionHttpTimeseriesGroupRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<IpVersionHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45432,8 +46843,8 @@ export const listAnnotations: API.OperationMethod<
   ListAnnotationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ListAnnotationsRequest>,
-  output: __S(4616, __c288, 8) as any as S.Schema<ListAnnotationsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ListAnnotationsRequest>,
+  output: __S(9768, __c305, 8) as any as S.Schema<ListAnnotationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45450,8 +46861,8 @@ export const listBgpHijackEvents: API.OperationMethod<
   ListBgpHijackEventsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ListBgpHijackEventsRequest>,
-  output: __S(837, __c52, 5) as any as S.Schema<ListBgpHijackEventsResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ListBgpHijackEventsRequest>,
+  output: __S(1989, __c62, 5) as any as S.Schema<ListBgpHijackEventsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45468,8 +46879,8 @@ export const listBgpLeakEvents: API.OperationMethod<
   ListBgpLeakEventsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ListBgpLeakEventsRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<ListBgpLeakEventsResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<ListBgpLeakEventsRequest>,
+  output: __S(2051, __c64, 3) as any as S.Schema<ListBgpLeakEventsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45486,8 +46897,8 @@ export const listBgpRoutesPaths: API.OperationMethod<
   ListBgpRoutesPathsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ListBgpRoutesPathsRequest>,
-  output: __S(884, __c55, 4) as any as S.Schema<ListBgpRoutesPathsResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ListBgpRoutesPathsRequest>,
+  output: __S(2116, __c66, 4) as any as S.Schema<ListBgpRoutesPathsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45504,8 +46915,8 @@ export const listBots: API.OperationMethod<
   ListBotsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ListBotsRequest>,
-  output: __S(899, __c56, 3) as any as S.Schema<ListBotsResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ListBotsRequest>,
+  output: __S(2147, __c67, 3) as any as S.Schema<ListBotsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45522,8 +46933,8 @@ export const listCtAuthorities: API.OperationMethod<
   ListCtAuthoritiesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ListCtAuthoritiesRequest>,
-  output: __S(915, __c57, 3) as any as S.Schema<ListCtAuthoritiesResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ListCtAuthoritiesRequest>,
+  output: __S(2179, __c68, 3) as any as S.Schema<ListCtAuthoritiesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45540,14 +46951,32 @@ export const listCtLogs: API.OperationMethod<
   ListCtLogsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListCtLogsRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<ListCtLogsResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ListCtLogsRequest>,
+  output: __S(2211, __c69, 3) as any as S.Schema<ListCtLogsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCtLogs",
+}));
+
+export type ListCvesError = CloudflareOpError;
+/** Retrieves CVEs, newest first by default, from the CVE List and NVD, with CISA KEV entries. Filters work as in the CVE stats, plus a lead CVSS score range and a published date range. `totalCount` is how many CVEs match. */
+export const listCves: API.OperationMethod<
+  ListCvesRequest,
+  ListCvesResponse,
+  ListCvesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2240, __c70, 0) as any as S.Schema<ListCvesRequest>,
+  output: __S(2244, __c70, 4) as any as S.Schema<ListCvesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCves",
 }));
 
 export type ListDatasetsError = CloudflareOpError;
@@ -45558,8 +46987,8 @@ export const listDatasets: API.OperationMethod<
   ListDatasetsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ListDatasetsRequest>,
-  output: __S(947, __c59, 3) as any as S.Schema<ListDatasetsResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ListDatasetsRequest>,
+  output: __S(2275, __c71, 3) as any as S.Schema<ListDatasetsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45576,8 +47005,8 @@ export const listEntityAsns: API.OperationMethod<
   ListEntityAsnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ListEntityAsnsRequest>,
-  output: __S(964, __c60, 4) as any as S.Schema<ListEntityAsnsResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListEntityAsnsRequest>,
+  output: __S(2308, __c72, 4) as any as S.Schema<ListEntityAsnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45594,8 +47023,8 @@ export const listEntityLocations: API.OperationMethod<
   ListEntityLocationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ListEntityLocationsRequest>,
-  output: __S(979, __c61, 3) as any as S.Schema<ListEntityLocationsResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ListEntityLocationsRequest>,
+  output: __S(2339, __c73, 3) as any as S.Schema<ListEntityLocationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45612,8 +47041,8 @@ export const listGeolocations: API.OperationMethod<
   ListGeolocationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<ListGeolocationsRequest>,
-  output: __S(1010, __c63, 2) as any as S.Schema<ListGeolocationsResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListGeolocationsRequest>,
+  output: __S(2370, __c74, 2) as any as S.Schema<ListGeolocationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45630,8 +47059,8 @@ export const listOrigins: API.OperationMethod<
   ListOriginsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<ListOriginsRequest>,
-  output: __S(1026, __c64, 2) as any as S.Schema<ListOriginsResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ListOriginsRequest>,
+  output: __S(2402, __c75, 2) as any as S.Schema<ListOriginsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45648,8 +47077,8 @@ export const listTlds: API.OperationMethod<
   ListTldsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<ListTldsRequest>,
-  output: __S(1042, __c65, 2) as any as S.Schema<ListTldsResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ListTldsRequest>,
+  output: __S(2498, __c78, 2) as any as S.Schema<ListTldsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45666,8 +47095,8 @@ export const locationsAnnotationOutage: API.OperationMethod<
   LocationsAnnotationOutageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<LocationsAnnotationOutageRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<LocationsAnnotationOutageResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<LocationsAnnotationOutageRequest>,
+  output: __S(2529, __c79, 1) as any as S.Schema<LocationsAnnotationOutageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45684,8 +47113,8 @@ export const locationsAs112Top: API.OperationMethod<
   LocationsAs112TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<LocationsAs112TopRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<LocationsAs112TopResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<LocationsAs112TopRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<LocationsAs112TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45702,8 +47131,8 @@ export const locationsDnsTop: API.OperationMethod<
   LocationsDnsTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<LocationsDnsTopRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<LocationsDnsTopResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<LocationsDnsTopRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<LocationsDnsTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45720,8 +47149,8 @@ export const locationsNetflowTop: API.OperationMethod<
   LocationsNetflowTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<LocationsNetflowTopRequest>,
-  output: __S(4288, __c268, 0) as any as S.Schema<LocationsNetflowTopResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<LocationsNetflowTopRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<LocationsNetflowTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45738,8 +47167,8 @@ export const locationsQualitySpeedTop: API.OperationMethod<
   LocationsQualitySpeedTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<LocationsQualitySpeedTopRequest>,
-  output: __S(1123, __c70, 3) as any as S.Schema<LocationsQualitySpeedTopResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<LocationsQualitySpeedTopRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<LocationsQualitySpeedTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45756,8 +47185,8 @@ export const maliciousEmailSecuritySummary: API.OperationMethod<
   MaliciousEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<MaliciousEmailSecuritySummaryRequest>,
-  output: __S(1138, __c71, 2) as any as S.Schema<MaliciousEmailSecuritySummaryResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<MaliciousEmailSecuritySummaryRequest>,
+  output: __S(2690, __c84, 2) as any as S.Schema<MaliciousEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45774,8 +47203,8 @@ export const maliciousEmailSecurityTimeseriesGroup: API.OperationMethod<
   MaliciousEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<MaliciousEmailSecurityTimeseriesGroupRequest>,
-  output: __S(1154, __c72, 2) as any as S.Schema<MaliciousEmailSecurityTimeseriesGroupResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<MaliciousEmailSecurityTimeseriesGroupRequest>,
+  output: __S(2722, __c85, 2) as any as S.Schema<MaliciousEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45792,8 +47221,8 @@ export const managedRulesAttackLayer7Summary: API.OperationMethod<
   ManagedRulesAttackLayer7SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<ManagedRulesAttackLayer7SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<ManagedRulesAttackLayer7SummaryResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ManagedRulesAttackLayer7SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<ManagedRulesAttackLayer7SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45810,8 +47239,8 @@ export const managedRulesAttackLayer7TimeseriesGroup: API.OperationMethod<
   ManagedRulesAttackLayer7TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<ManagedRulesAttackLayer7TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<ManagedRulesAttackLayer7TimeseriesGroupResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ManagedRulesAttackLayer7TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<ManagedRulesAttackLayer7TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45828,8 +47257,8 @@ export const matchingAnswerDnsSummary: API.OperationMethod<
   MatchingAnswerDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<MatchingAnswerDnsSummaryRequest>,
-  output: __S(3712, __c232, 0) as any as S.Schema<MatchingAnswerDnsSummaryResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<MatchingAnswerDnsSummaryRequest>,
+  output: __S(7520, __c235, 0) as any as S.Schema<MatchingAnswerDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45846,8 +47275,8 @@ export const matchingAnswerDnsTimeseriesGroup: API.OperationMethod<
   MatchingAnswerDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<MatchingAnswerDnsTimeseriesGroupRequest>,
-  output: __S(3776, __c236, 0) as any as S.Schema<MatchingAnswerDnsTimeseriesGroupResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<MatchingAnswerDnsTimeseriesGroupRequest>,
+  output: __S(7904, __c247, 0) as any as S.Schema<MatchingAnswerDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45864,8 +47293,8 @@ export const mitigationProductAttackLayer7Summary: API.OperationMethod<
   MitigationProductAttackLayer7SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<MitigationProductAttackLayer7SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<MitigationProductAttackLayer7SummaryResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<MitigationProductAttackLayer7SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<MitigationProductAttackLayer7SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45883,13 +47312,13 @@ export const mitigationProductAttackLayer7TimeseriesGroup: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1280,
-    __c80,
+    2944,
+    __c92,
     0,
   ) as any as S.Schema<MitigationProductAttackLayer7TimeseriesGroupRequest>,
   output: __S(
-    2192,
-    __c137,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<MitigationProductAttackLayer7TimeseriesGroupResponse>,
   errors: [],
@@ -45908,8 +47337,8 @@ export const moasBgpRoute: API.OperationMethod<
   MoasBgpRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<MoasBgpRouteRequest>,
-  output: __S(1301, __c81, 5) as any as S.Schema<MoasBgpRouteResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<MoasBgpRouteRequest>,
+  output: __S(2981, __c93, 5) as any as S.Schema<MoasBgpRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45926,8 +47355,8 @@ export const modelAiInferenceSummary: API.OperationMethod<
   ModelAiInferenceSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<ModelAiInferenceSummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<ModelAiInferenceSummaryResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<ModelAiInferenceSummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<ModelAiInferenceSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45944,8 +47373,8 @@ export const modelAiInferenceTimeseriesGroupSummary: API.OperationMethod<
   ModelAiInferenceTimeseriesGroupSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<ModelAiInferenceTimeseriesGroupSummaryRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<ModelAiInferenceTimeseriesGroupSummaryResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ModelAiInferenceTimeseriesGroupSummaryRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<ModelAiInferenceTimeseriesGroupSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45962,8 +47391,8 @@ export const originAttackLayer3TopLocation: API.OperationMethod<
   OriginAttackLayer3TopLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<OriginAttackLayer3TopLocationRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<OriginAttackLayer3TopLocationResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<OriginAttackLayer3TopLocationRequest>,
+  output: __S(3138, __c98, 2) as any as S.Schema<OriginAttackLayer3TopLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45980,8 +47409,8 @@ export const originAttackLayer7TopAs: API.OperationMethod<
   OriginAttackLayer7TopAsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<OriginAttackLayer7TopAsRequest>,
-  output: __S(1411, __c88, 3) as any as S.Schema<OriginAttackLayer7TopAsResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<OriginAttackLayer7TopAsRequest>,
+  output: __S(3171, __c99, 3) as any as S.Schema<OriginAttackLayer7TopAsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -45998,8 +47427,8 @@ export const originAttackLayer7TopLocation: API.OperationMethod<
   OriginAttackLayer7TopLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<OriginAttackLayer7TopLocationRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<OriginAttackLayer7TopLocationResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<OriginAttackLayer7TopLocationRequest>,
+  output: __S(3138, __c98, 2) as any as S.Schema<OriginAttackLayer7TopLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46016,8 +47445,8 @@ export const originsSummary: API.OperationMethod<
   OriginsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<OriginsSummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<OriginsSummaryResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<OriginsSummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<OriginsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46034,8 +47463,8 @@ export const originsTimeseries: API.OperationMethod<
   OriginsTimeseriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<OriginsTimeseriesRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<OriginsTimeseriesResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<OriginsTimeseriesRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<OriginsTimeseriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46052,8 +47481,8 @@ export const originsTimeseriesGroups: API.OperationMethod<
   OriginsTimeseriesGroupsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<OriginsTimeseriesGroupsRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<OriginsTimeseriesGroupsResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<OriginsTimeseriesGroupsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<OriginsTimeseriesGroupsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46070,8 +47499,8 @@ export const osHttpSummary: API.OperationMethod<
   OsHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<OsHttpSummaryRequest>,
-  output: __S(1490, __c93, 2) as any as S.Schema<OsHttpSummaryResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<OsHttpSummaryRequest>,
+  output: __S(3362, __c105, 2) as any as S.Schema<OsHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46088,8 +47517,8 @@ export const osHttpTimeseriesGroup: API.OperationMethod<
   OsHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<OsHttpTimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<OsHttpTimeseriesGroupResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<OsHttpTimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<OsHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46106,8 +47535,8 @@ export const pfx2asBgpRoute: API.OperationMethod<
   Pfx2asBgpRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<Pfx2asBgpRouteRequest>,
-  output: __S(1523, __c95, 3) as any as S.Schema<Pfx2asBgpRouteResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<Pfx2asBgpRouteRequest>,
+  output: __S(3427, __c107, 3) as any as S.Schema<Pfx2asBgpRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46124,8 +47553,8 @@ export const postQuantumHttpSummary: API.OperationMethod<
   PostQuantumHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<PostQuantumHttpSummaryRequest>,
-  output: __S(4209, __c263, 1) as any as S.Schema<PostQuantumHttpSummaryResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<PostQuantumHttpSummaryRequest>,
+  output: __S(8961, __c280, 1) as any as S.Schema<PostQuantumHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46142,8 +47571,8 @@ export const postQuantumHttpTimeseriesGroup: API.OperationMethod<
   PostQuantumHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<PostQuantumHttpTimeseriesGroupRequest>,
-  output: __S(1554, __c97, 2) as any as S.Schema<PostQuantumHttpTimeseriesGroupResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<PostQuantumHttpTimeseriesGroupRequest>,
+  output: __S(3490, __c109, 2) as any as S.Schema<PostQuantumHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46160,8 +47589,8 @@ export const prefixesBgpTop: API.OperationMethod<
   PrefixesBgpTopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<PrefixesBgpTopRequest>,
-  output: __S(1587, __c99, 3) as any as S.Schema<PrefixesBgpTopResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<PrefixesBgpTopRequest>,
+  output: __S(3523, __c110, 3) as any as S.Schema<PrefixesBgpTopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46178,8 +47607,8 @@ export const prefixesBgpTopAs: API.OperationMethod<
   PrefixesBgpTopAsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<PrefixesBgpTopAsRequest>,
-  output: __S(1603, __c100, 3) as any as S.Schema<PrefixesBgpTopAsResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<PrefixesBgpTopAsRequest>,
+  output: __S(3555, __c111, 3) as any as S.Schema<PrefixesBgpTopAsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46196,8 +47625,8 @@ export const protocolAs112Summary: API.OperationMethod<
   ProtocolAs112SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<ProtocolAs112SummaryRequest>,
-  output: __S(1633, __c102, 1) as any as S.Schema<ProtocolAs112SummaryResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<ProtocolAs112SummaryRequest>,
+  output: __S(3681, __c115, 1) as any as S.Schema<ProtocolAs112SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46214,8 +47643,8 @@ export const protocolAs112TimeseriesGroup: API.OperationMethod<
   ProtocolAs112TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<ProtocolAs112TimeseriesGroupRequest>,
-  output: __S(1665, __c104, 1) as any as S.Schema<ProtocolAs112TimeseriesGroupResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<ProtocolAs112TimeseriesGroupRequest>,
+  output: __S(3745, __c117, 1) as any as S.Schema<ProtocolAs112TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46232,8 +47661,8 @@ export const protocolAttackLayer3Summary: API.OperationMethod<
   ProtocolAttackLayer3SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<ProtocolAttackLayer3SummaryRequest>,
-  output: __S(1682, __c105, 2) as any as S.Schema<ProtocolAttackLayer3SummaryResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<ProtocolAttackLayer3SummaryRequest>,
+  output: __S(3778, __c118, 2) as any as S.Schema<ProtocolAttackLayer3SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46250,8 +47679,8 @@ export const protocolAttackLayer3TimeseriesGroup: API.OperationMethod<
   ProtocolAttackLayer3TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<ProtocolAttackLayer3TimeseriesGroupRequest>,
-  output: __S(1698, __c106, 2) as any as S.Schema<ProtocolAttackLayer3TimeseriesGroupResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<ProtocolAttackLayer3TimeseriesGroupRequest>,
+  output: __S(3810, __c119, 2) as any as S.Schema<ProtocolAttackLayer3TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46268,8 +47697,8 @@ export const protocolDnsSummary: API.OperationMethod<
   ProtocolDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<ProtocolDnsSummaryRequest>,
-  output: __S(1633, __c102, 1) as any as S.Schema<ProtocolDnsSummaryResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<ProtocolDnsSummaryRequest>,
+  output: __S(3681, __c115, 1) as any as S.Schema<ProtocolDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46286,8 +47715,8 @@ export const protocolDnsTimeseriesGroup: API.OperationMethod<
   ProtocolDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<ProtocolDnsTimeseriesGroupRequest>,
-  output: __S(1665, __c104, 1) as any as S.Schema<ProtocolDnsTimeseriesGroupResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<ProtocolDnsTimeseriesGroupRequest>,
+  output: __S(3745, __c117, 1) as any as S.Schema<ProtocolDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46304,8 +47733,8 @@ export const queryTypeAs112Summary: API.OperationMethod<
   QueryTypeAs112SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<QueryTypeAs112SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<QueryTypeAs112SummaryResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<QueryTypeAs112SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<QueryTypeAs112SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46322,8 +47751,8 @@ export const queryTypeAs112TimeseriesGroup: API.OperationMethod<
   QueryTypeAs112TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<QueryTypeAs112TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<QueryTypeAs112TimeseriesGroupResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<QueryTypeAs112TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<QueryTypeAs112TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46340,8 +47769,8 @@ export const queryTypeDnsSummary: API.OperationMethod<
   QueryTypeDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<QueryTypeDnsSummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<QueryTypeDnsSummaryResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<QueryTypeDnsSummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<QueryTypeDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46358,8 +47787,8 @@ export const queryTypeDnsTimeseriesGroup: API.OperationMethod<
   QueryTypeDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<QueryTypeDnsTimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<QueryTypeDnsTimeseriesGroupResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<QueryTypeDnsTimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<QueryTypeDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46376,8 +47805,8 @@ export const realtimeBgpRoute: API.OperationMethod<
   RealtimeBgpRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<RealtimeBgpRouteRequest>,
-  output: __S(1850, __c115, 10) as any as S.Schema<RealtimeBgpRouteResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<RealtimeBgpRouteRequest>,
+  output: __S(4106, __c128, 10) as any as S.Schema<RealtimeBgpRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46394,8 +47823,8 @@ export const relEntityAsn: API.OperationMethod<
   RelEntityAsnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<RelEntityAsnRequest>,
-  output: __S(1859, __c116, 3) as any as S.Schema<RelEntityAsnResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<RelEntityAsnRequest>,
+  output: __S(4131, __c129, 3) as any as S.Schema<RelEntityAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46412,8 +47841,8 @@ export const responseCodeDnsSummary: API.OperationMethod<
   ResponseCodeDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<ResponseCodeDnsSummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<ResponseCodeDnsSummaryResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<ResponseCodeDnsSummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<ResponseCodeDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46430,8 +47859,8 @@ export const responseCodeDnsTimeseriesGroup: API.OperationMethod<
   ResponseCodeDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<ResponseCodeDnsTimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<ResponseCodeDnsTimeseriesGroupResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<ResponseCodeDnsTimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<ResponseCodeDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46448,8 +47877,8 @@ export const responseCodesAs112Summary: API.OperationMethod<
   ResponseCodesAs112SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<ResponseCodesAs112SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<ResponseCodesAs112SummaryResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<ResponseCodesAs112SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<ResponseCodesAs112SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46466,8 +47895,8 @@ export const responseCodesAs112TimeseriesGroup: API.OperationMethod<
   ResponseCodesAs112TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<ResponseCodesAs112TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<ResponseCodesAs112TimeseriesGroupResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<ResponseCodesAs112TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<ResponseCodesAs112TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46484,8 +47913,8 @@ export const responseTTLDnsSummary: API.OperationMethod<
   ResponseTTLDnsSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<ResponseTTLDnsSummaryRequest>,
-  output: __S(1938, __c121, 2) as any as S.Schema<ResponseTTLDnsSummaryResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<ResponseTTLDnsSummaryRequest>,
+  output: __S(4290, __c134, 2) as any as S.Schema<ResponseTTLDnsSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46502,8 +47931,8 @@ export const responseTTLDnsTimeseriesGroup: API.OperationMethod<
   ResponseTTLDnsTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<ResponseTTLDnsTimeseriesGroupRequest>,
-  output: __S(1954, __c122, 2) as any as S.Schema<ResponseTTLDnsTimeseriesGroupResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<ResponseTTLDnsTimeseriesGroupRequest>,
+  output: __S(4322, __c135, 2) as any as S.Schema<ResponseTTLDnsTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46513,15 +47942,15 @@ export const responseTTLDnsTimeseriesGroup: API.OperationMethod<
 }));
 
 export type SearchGlobalError = CloudflareOpError;
-/** Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries and verticals. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity. */
+/** Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries, verticals, CVEs and Zero Wire briefings. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity. */
 export const searchGlobal: API.OperationMethod<
   SearchGlobalRequest,
   SearchGlobalResponse,
   SearchGlobalError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<SearchGlobalRequest>,
-  output: __S(2007, __c125, 7) as any as S.Schema<SearchGlobalResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<SearchGlobalRequest>,
+  output: __S(4359, __c136, 7) as any as S.Schema<SearchGlobalResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46538,8 +47967,8 @@ export const snapshotBgpRpkiAspa: API.OperationMethod<
   SnapshotBgpRpkiAspaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<SnapshotBgpRpkiAspaRequest>,
-  output: __S(2020, __c126, 4) as any as S.Schema<SnapshotBgpRpkiAspaResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<SnapshotBgpRpkiAspaRequest>,
+  output: __S(4388, __c137, 4) as any as S.Schema<SnapshotBgpRpkiAspaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46556,8 +47985,8 @@ export const spamEmailSecuritySummary: API.OperationMethod<
   SpamEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<SpamEmailSecuritySummaryRequest>,
-  output: __S(2034, __c127, 2) as any as S.Schema<SpamEmailSecuritySummaryResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<SpamEmailSecuritySummaryRequest>,
+  output: __S(4546, __c142, 2) as any as S.Schema<SpamEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46574,8 +48003,8 @@ export const spamEmailSecurityTimeseriesGroup: API.OperationMethod<
   SpamEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<SpamEmailSecurityTimeseriesGroupRequest>,
-  output: __S(2050, __c128, 2) as any as S.Schema<SpamEmailSecurityTimeseriesGroupResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<SpamEmailSecurityTimeseriesGroupRequest>,
+  output: __S(4578, __c143, 2) as any as S.Schema<SpamEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46592,8 +48021,8 @@ export const spfEmailRoutingSummary: API.OperationMethod<
   SpfEmailRoutingSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<SpfEmailRoutingSummaryRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<SpfEmailRoutingSummaryResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<SpfEmailRoutingSummaryRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<SpfEmailRoutingSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46610,8 +48039,8 @@ export const spfEmailRoutingTimeseriesGroup: API.OperationMethod<
   SpfEmailRoutingTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<SpfEmailRoutingTimeseriesGroupRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<SpfEmailRoutingTimeseriesGroupResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<SpfEmailRoutingTimeseriesGroupRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<SpfEmailRoutingTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46628,8 +48057,8 @@ export const spfEmailSecuritySummary: API.OperationMethod<
   SpfEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<SpfEmailSecuritySummaryRequest>,
-  output: __S(3825, __c239, 1) as any as S.Schema<SpfEmailSecuritySummaryResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<SpfEmailSecuritySummaryRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<SpfEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46646,8 +48075,8 @@ export const spfEmailSecurityTimeseriesGroup: API.OperationMethod<
   SpfEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<SpfEmailSecurityTimeseriesGroupRequest>,
-  output: __S(4081, __c255, 1) as any as S.Schema<SpfEmailSecurityTimeseriesGroupResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<SpfEmailSecurityTimeseriesGroupRequest>,
+  output: __S(8545, __c267, 1) as any as S.Schema<SpfEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46664,8 +48093,8 @@ export const spoofEmailSecuritySummary: API.OperationMethod<
   SpoofEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<SpoofEmailSecuritySummaryRequest>,
-  output: __S(2130, __c133, 2) as any as S.Schema<SpoofEmailSecuritySummaryResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<SpoofEmailSecuritySummaryRequest>,
+  output: __S(4738, __c148, 2) as any as S.Schema<SpoofEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46682,8 +48111,8 @@ export const spoofEmailSecurityTimeseriesGroup: API.OperationMethod<
   SpoofEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<SpoofEmailSecurityTimeseriesGroupRequest>,
-  output: __S(2146, __c134, 2) as any as S.Schema<SpoofEmailSecurityTimeseriesGroupResponse>,
+  input: __S(4768, __c149, 0) as any as S.Schema<SpoofEmailSecurityTimeseriesGroupRequest>,
+  output: __S(4770, __c149, 2) as any as S.Schema<SpoofEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46700,8 +48129,8 @@ export const statsBgpRoute: API.OperationMethod<
   StatsBgpRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<StatsBgpRouteRequest>,
-  output: __S(2226, __c139, 2) as any as S.Schema<StatsBgpRouteResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<StatsBgpRouteRequest>,
+  output: __S(4802, __c150, 2) as any as S.Schema<StatsBgpRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46718,8 +48147,8 @@ export const summaryAgentReadiness: API.OperationMethod<
   SummaryAgentReadinessError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<SummaryAgentReadinessRequest>,
-  output: __S(2242, __c140, 2) as any as S.Schema<SummaryAgentReadinessResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<SummaryAgentReadinessRequest>,
+  output: __S(4834, __c151, 2) as any as S.Schema<SummaryAgentReadinessResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46736,8 +48165,8 @@ export const summaryAiMarkdownForAgent: API.OperationMethod<
   SummaryAiMarkdownForAgentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<SummaryAiMarkdownForAgentRequest>,
-  output: __S(2258, __c141, 2) as any as S.Schema<SummaryAiMarkdownForAgentResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<SummaryAiMarkdownForAgentRequest>,
+  output: __S(4898, __c153, 2) as any as S.Schema<SummaryAiMarkdownForAgentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46754,8 +48183,8 @@ export const summaryAiTimeseriesGroup: API.OperationMethod<
   SummaryAiTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<SummaryAiTimeseriesGroupRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryAiTimeseriesGroupResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<SummaryAiTimeseriesGroupRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryAiTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46772,8 +48201,8 @@ export const summaryBot: API.OperationMethod<
   SummaryBotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<SummaryBotRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryBotResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<SummaryBotRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryBotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46790,8 +48219,8 @@ export const summaryBotWebCrawler: API.OperationMethod<
   SummaryBotWebCrawlerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<SummaryBotWebCrawlerRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryBotWebCrawlerResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<SummaryBotWebCrawlerRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryBotWebCrawlerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46808,8 +48237,8 @@ export const summaryCt: API.OperationMethod<
   SummaryCtError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<SummaryCtRequest>,
-  output: __S(2328, __c145, 8) as any as S.Schema<SummaryCtResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<SummaryCtRequest>,
+  output: __S(5032, __c157, 8) as any as S.Schema<SummaryCtResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46826,8 +48255,8 @@ export const summaryNetflow: API.OperationMethod<
   SummaryNetflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<SummaryNetflowRequest>,
-  output: __S(2338, __c146, 2) as any as S.Schema<SummaryNetflowResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<SummaryNetflowRequest>,
+  output: __S(5058, __c158, 2) as any as S.Schema<SummaryNetflowResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46844,8 +48273,8 @@ export const summaryPostQuantumOrigin: API.OperationMethod<
   SummaryPostQuantumOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<SummaryPostQuantumOriginRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryPostQuantumOriginResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<SummaryPostQuantumOriginRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryPostQuantumOriginResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46862,8 +48291,8 @@ export const summaryQualityIqi: API.OperationMethod<
   SummaryQualityIqiError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<SummaryQualityIqiRequest>,
-  output: __S(2370, __c148, 2) as any as S.Schema<SummaryQualityIqiResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<SummaryQualityIqiRequest>,
+  output: __S(5122, __c160, 2) as any as S.Schema<SummaryQualityIqiResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46880,8 +48309,8 @@ export const summaryQualitySpeed: API.OperationMethod<
   SummaryQualitySpeedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<SummaryQualitySpeedRequest>,
-  output: __S(2402, __c150, 2) as any as S.Schema<SummaryQualitySpeedResponse>,
+  input: __S(5152, __c161, 0) as any as S.Schema<SummaryQualitySpeedRequest>,
+  output: __S(5154, __c161, 2) as any as S.Schema<SummaryQualitySpeedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46898,8 +48327,8 @@ export const summaryTcpResetsTimeout: API.OperationMethod<
   SummaryTcpResetsTimeoutError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<SummaryTcpResetsTimeoutRequest>,
-  output: __S(2418, __c151, 2) as any as S.Schema<SummaryTcpResetsTimeoutResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<SummaryTcpResetsTimeoutRequest>,
+  output: __S(5186, __c162, 2) as any as S.Schema<SummaryTcpResetsTimeoutResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46916,8 +48345,8 @@ export const summaryV2AiInference: API.OperationMethod<
   SummaryV2AiInferenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<SummaryV2AiInferenceRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2AiInferenceResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<SummaryV2AiInferenceRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2AiInferenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46934,8 +48363,8 @@ export const summaryV2As112: API.OperationMethod<
   SummaryV2As112Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<SummaryV2As112Request>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2As112Response>,
+  input: __S(5280, __c165, 0) as any as S.Schema<SummaryV2As112Request>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2As112Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46952,8 +48381,8 @@ export const summaryV2AttackLayer3: API.OperationMethod<
   SummaryV2AttackLayer3Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<SummaryV2AttackLayer3Request>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2AttackLayer3Response>,
+  input: __S(5312, __c166, 0) as any as S.Schema<SummaryV2AttackLayer3Request>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2AttackLayer3Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46970,8 +48399,8 @@ export const summaryV2AttackLayer7: API.OperationMethod<
   SummaryV2AttackLayer7Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<SummaryV2AttackLayer7Request>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2AttackLayer7Response>,
+  input: __S(5344, __c167, 0) as any as S.Schema<SummaryV2AttackLayer7Request>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2AttackLayer7Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -46988,8 +48417,8 @@ export const summaryV2Dns: API.OperationMethod<
   SummaryV2DnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<SummaryV2DnsRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2DnsResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<SummaryV2DnsRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2DnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47006,8 +48435,8 @@ export const summaryV2EmailRouting: API.OperationMethod<
   SummaryV2EmailRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2512, __c157, 0) as any as S.Schema<SummaryV2EmailRoutingRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2EmailRoutingResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<SummaryV2EmailRoutingRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2EmailRoutingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47024,8 +48453,8 @@ export const summaryV2EmailSecurity: API.OperationMethod<
   SummaryV2EmailSecurityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c158, 0) as any as S.Schema<SummaryV2EmailSecurityRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2EmailSecurityResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<SummaryV2EmailSecurityRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2EmailSecurityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47042,8 +48471,8 @@ export const summaryV2Http: API.OperationMethod<
   SummaryV2HttpError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2544, __c159, 0) as any as S.Schema<SummaryV2HttpRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2HttpResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<SummaryV2HttpRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2HttpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47060,8 +48489,8 @@ export const summaryV2LeakedCredential: API.OperationMethod<
   SummaryV2LeakedCredentialError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c161, 0) as any as S.Schema<SummaryV2LeakedCredentialRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2LeakedCredentialResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<SummaryV2LeakedCredentialRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2LeakedCredentialResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47078,8 +48507,8 @@ export const summaryV2Netflow: API.OperationMethod<
   SummaryV2NetflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c162, 0) as any as S.Schema<SummaryV2NetflowRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<SummaryV2NetflowResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<SummaryV2NetflowRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<SummaryV2NetflowResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47096,8 +48525,8 @@ export const supportPostQuantumTls: API.OperationMethod<
   SupportPostQuantumTlsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<SupportPostQuantumTlsRequest>,
-  output: __S(2610, __c163, 2) as any as S.Schema<SupportPostQuantumTlsResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<SupportPostQuantumTlsRequest>,
+  output: __S(5602, __c175, 2) as any as S.Schema<SupportPostQuantumTlsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47114,8 +48543,8 @@ export const targetAttackLayer3TopLocation: API.OperationMethod<
   TargetAttackLayer3TopLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c164, 0) as any as S.Schema<TargetAttackLayer3TopLocationRequest>,
-  output: __S(2642, __c165, 2) as any as S.Schema<TargetAttackLayer3TopLocationResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<TargetAttackLayer3TopLocationRequest>,
+  output: __S(5666, __c177, 2) as any as S.Schema<TargetAttackLayer3TopLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47132,8 +48561,8 @@ export const targetAttackLayer7TopLocation: API.OperationMethod<
   TargetAttackLayer7TopLocationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<TargetAttackLayer7TopLocationRequest>,
-  output: __S(2642, __c165, 2) as any as S.Schema<TargetAttackLayer7TopLocationResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<TargetAttackLayer7TopLocationRequest>,
+  output: __S(5666, __c177, 2) as any as S.Schema<TargetAttackLayer7TopLocationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47150,8 +48579,8 @@ export const taskAiInferenceSummary: API.OperationMethod<
   TaskAiInferenceSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c167, 0) as any as S.Schema<TaskAiInferenceSummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<TaskAiInferenceSummaryResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<TaskAiInferenceSummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<TaskAiInferenceSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47168,8 +48597,8 @@ export const taskAiInferenceTimeseriesGroupSummary: API.OperationMethod<
   TaskAiInferenceTimeseriesGroupSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<TaskAiInferenceTimeseriesGroupSummaryRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TaskAiInferenceTimeseriesGroupSummaryResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<TaskAiInferenceTimeseriesGroupSummaryRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TaskAiInferenceTimeseriesGroupSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47186,8 +48615,8 @@ export const threatCategoryEmailSecuritySummary: API.OperationMethod<
   ThreatCategoryEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<ThreatCategoryEmailSecuritySummaryRequest>,
-  output: __S(2706, __c169, 2) as any as S.Schema<ThreatCategoryEmailSecuritySummaryResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<ThreatCategoryEmailSecuritySummaryRequest>,
+  output: __S(5794, __c181, 2) as any as S.Schema<ThreatCategoryEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47204,10 +48633,10 @@ export const threatCategoryEmailSecurityTimeseriesGroup: API.OperationMethod<
   ThreatCategoryEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<ThreatCategoryEmailSecurityTimeseriesGroupRequest>,
+  input: __S(5824, __c182, 0) as any as S.Schema<ThreatCategoryEmailSecurityTimeseriesGroupRequest>,
   output: __S(
-    2722,
-    __c170,
+    5826,
+    __c182,
     2,
   ) as any as S.Schema<ThreatCategoryEmailSecurityTimeseriesGroupResponse>,
   errors: [],
@@ -47226,8 +48655,8 @@ export const timeseriesAiBot: API.OperationMethod<
   TimeseriesAiBotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c171, 0) as any as S.Schema<TimeseriesAiBotRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<TimeseriesAiBotResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<TimeseriesAiBotRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<TimeseriesAiBotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47244,8 +48673,8 @@ export const timeseriesAiMarkdownForAgent: API.OperationMethod<
   TimeseriesAiMarkdownForAgentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c173, 0) as any as S.Schema<TimeseriesAiMarkdownForAgentRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<TimeseriesAiMarkdownForAgentResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<TimeseriesAiMarkdownForAgentRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<TimeseriesAiMarkdownForAgentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47262,8 +48691,8 @@ export const timeseriesAs112: API.OperationMethod<
   TimeseriesAs112Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<TimeseriesAs112Request>,
-  output: __S(160, __c10, 0) as any as S.Schema<TimeseriesAs112Response>,
+  input: __S(5920, __c185, 0) as any as S.Schema<TimeseriesAs112Request>,
+  output: __S(352, __c11, 0) as any as S.Schema<TimeseriesAs112Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47280,8 +48709,8 @@ export const timeseriesAttackLayer3: API.OperationMethod<
   TimeseriesAttackLayer3Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<TimeseriesAttackLayer3Request>,
-  output: __S(160, __c10, 0) as any as S.Schema<TimeseriesAttackLayer3Response>,
+  input: __S(5984, __c187, 0) as any as S.Schema<TimeseriesAttackLayer3Request>,
+  output: __S(352, __c11, 0) as any as S.Schema<TimeseriesAttackLayer3Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47298,8 +48727,8 @@ export const timeseriesAttackLayer7: API.OperationMethod<
   TimeseriesAttackLayer7Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c176, 0) as any as S.Schema<TimeseriesAttackLayer7Request>,
-  output: __S(2848, __c178, 0) as any as S.Schema<TimeseriesAttackLayer7Response>,
+  input: __S(6016, __c188, 0) as any as S.Schema<TimeseriesAttackLayer7Request>,
+  output: __S(6080, __c190, 0) as any as S.Schema<TimeseriesAttackLayer7Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47316,8 +48745,8 @@ export const timeseriesBgp: API.OperationMethod<
   TimeseriesBgpError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<TimeseriesBgpRequest>,
-  output: __S(2866, __c179, 2) as any as S.Schema<TimeseriesBgpResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<TimeseriesBgpRequest>,
+  output: __S(6114, __c191, 2) as any as S.Schema<TimeseriesBgpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47334,8 +48763,8 @@ export const timeseriesBgpIp: API.OperationMethod<
   TimeseriesBgpIpError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c180, 0) as any as S.Schema<TimeseriesBgpIpRequest>,
-  output: __S(2888, __c180, 8) as any as S.Schema<TimeseriesBgpIpResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<TimeseriesBgpIpRequest>,
+  output: __S(6152, __c192, 8) as any as S.Schema<TimeseriesBgpIpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47352,8 +48781,8 @@ export const timeseriesBgpRpkiAspa: API.OperationMethod<
   TimeseriesBgpRpkiAspaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<TimeseriesBgpRpkiAspaRequest>,
-  output: __S(2912, __c182, 0) as any as S.Schema<TimeseriesBgpRpkiAspaResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<TimeseriesBgpRpkiAspaRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<TimeseriesBgpRpkiAspaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47370,8 +48799,8 @@ export const timeseriesBgpRpkiRoa: API.OperationMethod<
   TimeseriesBgpRpkiRoaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2928, __c183, 0) as any as S.Schema<TimeseriesBgpRpkiRoaRequest>,
-  output: __S(2912, __c182, 0) as any as S.Schema<TimeseriesBgpRpkiRoaResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<TimeseriesBgpRpkiRoaRequest>,
+  output: __S(6208, __c194, 0) as any as S.Schema<TimeseriesBgpRpkiRoaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47388,8 +48817,8 @@ export const timeseriesBot: API.OperationMethod<
   TimeseriesBotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c184, 0) as any as S.Schema<TimeseriesBotRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<TimeseriesBotResponse>,
+  input: __S(6272, __c196, 0) as any as S.Schema<TimeseriesBotRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<TimeseriesBotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47406,8 +48835,8 @@ export const timeseriesCt: API.OperationMethod<
   TimeseriesCtError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2960, __c185, 0) as any as S.Schema<TimeseriesCtRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<TimeseriesCtResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<TimeseriesCtRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<TimeseriesCtResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47424,8 +48853,8 @@ export const timeseriesDns: API.OperationMethod<
   TimeseriesDnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2992, __c187, 0) as any as S.Schema<TimeseriesDnsRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<TimeseriesDnsResponse>,
+  input: __S(6336, __c198, 0) as any as S.Schema<TimeseriesDnsRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<TimeseriesDnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47442,8 +48871,8 @@ export const timeseriesGroupsAiBot: API.OperationMethod<
   TimeseriesGroupsAiBotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c188, 0) as any as S.Schema<TimeseriesGroupsAiBotRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsAiBotResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<TimeseriesGroupsAiBotRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsAiBotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47460,8 +48889,8 @@ export const timeseriesGroupsBot: API.OperationMethod<
   TimeseriesGroupsBotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3024, __c189, 0) as any as S.Schema<TimeseriesGroupsBotRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsBotResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<TimeseriesGroupsBotRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsBotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47478,8 +48907,8 @@ export const timeseriesGroupsBotWebCrawler: API.OperationMethod<
   TimeseriesGroupsBotWebCrawlerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c190, 0) as any as S.Schema<TimeseriesGroupsBotWebCrawlerRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsBotWebCrawlerResponse>,
+  input: __S(6496, __c203, 0) as any as S.Schema<TimeseriesGroupsBotWebCrawlerRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsBotWebCrawlerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47496,8 +48925,8 @@ export const timeseriesGroupsCt: API.OperationMethod<
   TimeseriesGroupsCtError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3056, __c191, 0) as any as S.Schema<TimeseriesGroupsCtRequest>,
-  output: __S(3064, __c191, 8) as any as S.Schema<TimeseriesGroupsCtResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<TimeseriesGroupsCtRequest>,
+  output: __S(6536, __c204, 8) as any as S.Schema<TimeseriesGroupsCtResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47514,8 +48943,8 @@ export const timeseriesGroupsNetflow: API.OperationMethod<
   TimeseriesGroupsNetflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c192, 0) as any as S.Schema<TimeseriesGroupsNetflowRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsNetflowResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<TimeseriesGroupsNetflowRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsNetflowResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47532,8 +48961,8 @@ export const timeseriesGroupsPostQuantumOrigin: API.OperationMethod<
   TimeseriesGroupsPostQuantumOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3088, __c193, 0) as any as S.Schema<TimeseriesGroupsPostQuantumOriginRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsPostQuantumOriginResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<TimeseriesGroupsPostQuantumOriginRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsPostQuantumOriginResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47550,8 +48979,8 @@ export const timeseriesGroupsQualityIqi: API.OperationMethod<
   TimeseriesGroupsQualityIqiError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c194, 0) as any as S.Schema<TimeseriesGroupsQualityIqiRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsQualityIqiResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<TimeseriesGroupsQualityIqiRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsQualityIqiResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47568,8 +48997,8 @@ export const timeseriesGroupsRanking: API.OperationMethod<
   TimeseriesGroupsRankingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3120, __c195, 0) as any as S.Schema<TimeseriesGroupsRankingRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsRankingResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<TimeseriesGroupsRankingRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsRankingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47586,8 +49015,8 @@ export const timeseriesGroupsRankingInternetService: API.OperationMethod<
   TimeseriesGroupsRankingInternetServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c196, 0) as any as S.Schema<TimeseriesGroupsRankingInternetServiceRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsRankingInternetServiceResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<TimeseriesGroupsRankingInternetServiceRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsRankingInternetServiceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47604,8 +49033,8 @@ export const timeseriesGroupsTcpResetsTimeout: API.OperationMethod<
   TimeseriesGroupsTcpResetsTimeoutError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3184, __c199, 0) as any as S.Schema<TimeseriesGroupsTcpResetsTimeoutRequest>,
-  output: __S(3186, __c199, 2) as any as S.Schema<TimeseriesGroupsTcpResetsTimeoutResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<TimeseriesGroupsTcpResetsTimeoutRequest>,
+  output: __S(6722, __c210, 2) as any as S.Schema<TimeseriesGroupsTcpResetsTimeoutResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47622,8 +49051,8 @@ export const timeseriesGroupsV2AiInference: API.OperationMethod<
   TimeseriesGroupsV2AiInferenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c200, 0) as any as S.Schema<TimeseriesGroupsV2AiInferenceRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2AiInferenceResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<TimeseriesGroupsV2AiInferenceRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2AiInferenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47640,8 +49069,8 @@ export const timeseriesGroupsV2As112: API.OperationMethod<
   TimeseriesGroupsV2As112Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3216, __c201, 0) as any as S.Schema<TimeseriesGroupsV2As112Request>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2As112Response>,
+  input: __S(6816, __c213, 0) as any as S.Schema<TimeseriesGroupsV2As112Request>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2As112Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47658,8 +49087,8 @@ export const timeseriesGroupsV2AttackLayer3: API.OperationMethod<
   TimeseriesGroupsV2AttackLayer3Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c202, 0) as any as S.Schema<TimeseriesGroupsV2AttackLayer3Request>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2AttackLayer3Response>,
+  input: __S(6848, __c214, 0) as any as S.Schema<TimeseriesGroupsV2AttackLayer3Request>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2AttackLayer3Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47676,8 +49105,8 @@ export const timeseriesGroupsV2AttackLayer7: API.OperationMethod<
   TimeseriesGroupsV2AttackLayer7Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3248, __c203, 0) as any as S.Schema<TimeseriesGroupsV2AttackLayer7Request>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2AttackLayer7Response>,
+  input: __S(6880, __c215, 0) as any as S.Schema<TimeseriesGroupsV2AttackLayer7Request>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2AttackLayer7Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47694,8 +49123,8 @@ export const timeseriesGroupsV2Dns: API.OperationMethod<
   TimeseriesGroupsV2DnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c204, 0) as any as S.Schema<TimeseriesGroupsV2DnsRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2DnsResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<TimeseriesGroupsV2DnsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2DnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47712,8 +49141,8 @@ export const timeseriesGroupsV2EmailRouting: API.OperationMethod<
   TimeseriesGroupsV2EmailRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3280, __c205, 0) as any as S.Schema<TimeseriesGroupsV2EmailRoutingRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2EmailRoutingResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<TimeseriesGroupsV2EmailRoutingRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2EmailRoutingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47730,8 +49159,8 @@ export const timeseriesGroupsV2EmailSecurity: API.OperationMethod<
   TimeseriesGroupsV2EmailSecurityError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c206, 0) as any as S.Schema<TimeseriesGroupsV2EmailSecurityRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2EmailSecurityResponse>,
+  input: __S(6976, __c218, 0) as any as S.Schema<TimeseriesGroupsV2EmailSecurityRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2EmailSecurityResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47748,8 +49177,8 @@ export const timeseriesGroupsV2Http: API.OperationMethod<
   TimeseriesGroupsV2HttpError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3312, __c207, 0) as any as S.Schema<TimeseriesGroupsV2HttpRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2HttpResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<TimeseriesGroupsV2HttpRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2HttpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47766,8 +49195,8 @@ export const timeseriesGroupsV2LeakedCredential: API.OperationMethod<
   TimeseriesGroupsV2LeakedCredentialError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c208, 0) as any as S.Schema<TimeseriesGroupsV2LeakedCredentialRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TimeseriesGroupsV2LeakedCredentialResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<TimeseriesGroupsV2LeakedCredentialRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TimeseriesGroupsV2LeakedCredentialResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47784,8 +49213,8 @@ export const timeseriesHttp: API.OperationMethod<
   TimeseriesHttpError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c210, 0) as any as S.Schema<TimeseriesHttpRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<TimeseriesHttpResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<TimeseriesHttpRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<TimeseriesHttpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47802,8 +49231,8 @@ export const timeseriesNetflow: API.OperationMethod<
   TimeseriesNetflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3376, __c211, 0) as any as S.Schema<TimeseriesNetflowRequest>,
-  output: __S(2848, __c178, 0) as any as S.Schema<TimeseriesNetflowResponse>,
+  input: __S(7104, __c222, 0) as any as S.Schema<TimeseriesNetflowRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<TimeseriesNetflowResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47820,8 +49249,8 @@ export const tldsPerformanceSummary: API.OperationMethod<
   TldsPerformanceSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c212, 0) as any as S.Schema<TldsPerformanceSummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<TldsPerformanceSummaryResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<TldsPerformanceSummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<TldsPerformanceSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47838,8 +49267,8 @@ export const tldsPerformanceTimeseriesGroups: API.OperationMethod<
   TldsPerformanceTimeseriesGroupsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3408, __c213, 0) as any as S.Schema<TldsPerformanceTimeseriesGroupsRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<TldsPerformanceTimeseriesGroupsResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<TldsPerformanceTimeseriesGroupsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<TldsPerformanceTimeseriesGroupsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47856,8 +49285,8 @@ export const tlsVersionEmailSecuritySummary: API.OperationMethod<
   TlsVersionEmailSecuritySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c214, 0) as any as S.Schema<TlsVersionEmailSecuritySummaryRequest>,
-  output: __S(3426, __c214, 2) as any as S.Schema<TlsVersionEmailSecuritySummaryResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<TlsVersionEmailSecuritySummaryRequest>,
+  output: __S(7234, __c226, 2) as any as S.Schema<TlsVersionEmailSecuritySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47874,8 +49303,8 @@ export const tlsVersionEmailSecurityTimeseriesGroup: API.OperationMethod<
   TlsVersionEmailSecurityTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3440, __c215, 0) as any as S.Schema<TlsVersionEmailSecurityTimeseriesGroupRequest>,
-  output: __S(3442, __c215, 2) as any as S.Schema<TlsVersionEmailSecurityTimeseriesGroupResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<TlsVersionEmailSecurityTimeseriesGroupRequest>,
+  output: __S(7266, __c227, 2) as any as S.Schema<TlsVersionEmailSecurityTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47892,8 +49321,8 @@ export const tlsVersionHttpSummary: API.OperationMethod<
   TlsVersionHttpSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c216, 0) as any as S.Schema<TlsVersionHttpSummaryRequest>,
-  output: __S(3458, __c216, 2) as any as S.Schema<TlsVersionHttpSummaryResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<TlsVersionHttpSummaryRequest>,
+  output: __S(7298, __c228, 2) as any as S.Schema<TlsVersionHttpSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47910,8 +49339,8 @@ export const tlsVersionHttpTimeseriesGroup: API.OperationMethod<
   TlsVersionHttpTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3472, __c217, 0) as any as S.Schema<TlsVersionHttpTimeseriesGroupRequest>,
-  output: __S(3474, __c217, 2) as any as S.Schema<TlsVersionHttpTimeseriesGroupResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<TlsVersionHttpTimeseriesGroupRequest>,
+  output: __S(7330, __c229, 2) as any as S.Schema<TlsVersionHttpTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47928,8 +49357,8 @@ export const topRanking: API.OperationMethod<
   TopRankingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c218, 0) as any as S.Schema<TopRankingRequest>,
-  output: __S(3493, __c218, 5) as any as S.Schema<TopRankingResponse>,
+  input: __S(7360, __c230, 0) as any as S.Schema<TopRankingRequest>,
+  output: __S(7365, __c230, 5) as any as S.Schema<TopRankingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47946,8 +49375,8 @@ export const topRankingInternetService: API.OperationMethod<
   TopRankingInternetServiceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3504, __c219, 0) as any as S.Schema<TopRankingInternetServiceRequest>,
-  output: __S(3509, __c219, 5) as any as S.Schema<TopRankingInternetServiceResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<TopRankingInternetServiceRequest>,
+  output: __S(7397, __c231, 5) as any as S.Schema<TopRankingInternetServiceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47964,8 +49393,8 @@ export const transformToMarkdown: API.OperationMethod<
   TransformToMarkdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3536, __c221, 0) as any as S.Schema<TransformToMarkdownRequest>,
-  output: __S(3539, __c221, 3) as any as S.Schema<TransformToMarkdownResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<TransformToMarkdownRequest>,
+  output: __S(7427, __c232, 3) as any as S.Schema<TransformToMarkdownResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -47982,8 +49411,8 @@ export const userAgentAiBotSummary: API.OperationMethod<
   UserAgentAiBotSummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c222, 0) as any as S.Schema<UserAgentAiBotSummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<UserAgentAiBotSummaryResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<UserAgentAiBotSummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<UserAgentAiBotSummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48000,8 +49429,8 @@ export const userAgentAiTimeseriesGroup: API.OperationMethod<
   UserAgentAiTimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3568, __c223, 0) as any as S.Schema<UserAgentAiTimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<UserAgentAiTimeseriesGroupResponse>,
+  input: __S(7584, __c237, 0) as any as S.Schema<UserAgentAiTimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<UserAgentAiTimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48018,8 +49447,8 @@ export const vectorAttackLayer3Summary: API.OperationMethod<
   VectorAttackLayer3SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c224, 0) as any as S.Schema<VectorAttackLayer3SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<VectorAttackLayer3SummaryResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<VectorAttackLayer3SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<VectorAttackLayer3SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48036,8 +49465,8 @@ export const vectorAttackLayer3TimeseriesGroup: API.OperationMethod<
   VectorAttackLayer3TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3600, __c225, 0) as any as S.Schema<VectorAttackLayer3TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<VectorAttackLayer3TimeseriesGroupResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<VectorAttackLayer3TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<VectorAttackLayer3TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48054,8 +49483,8 @@ export const verticalAttackLayer3Summary: API.OperationMethod<
   VerticalAttackLayer3SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c226, 0) as any as S.Schema<VerticalAttackLayer3SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<VerticalAttackLayer3SummaryResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<VerticalAttackLayer3SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<VerticalAttackLayer3SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48072,8 +49501,8 @@ export const verticalAttackLayer3TimeseriesGroup: API.OperationMethod<
   VerticalAttackLayer3TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3632, __c227, 0) as any as S.Schema<VerticalAttackLayer3TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<VerticalAttackLayer3TimeseriesGroupResponse>,
+  input: __S(7712, __c241, 0) as any as S.Schema<VerticalAttackLayer3TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<VerticalAttackLayer3TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48090,8 +49519,8 @@ export const verticalAttackLayer3Top: API.OperationMethod<
   VerticalAttackLayer3TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c228, 0) as any as S.Schema<VerticalAttackLayer3TopRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<VerticalAttackLayer3TopResponse>,
+  input: __S(7744, __c242, 0) as any as S.Schema<VerticalAttackLayer3TopRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<VerticalAttackLayer3TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48108,8 +49537,8 @@ export const verticalAttackLayer7Summary: API.OperationMethod<
   VerticalAttackLayer7SummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3664, __c229, 0) as any as S.Schema<VerticalAttackLayer7SummaryRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<VerticalAttackLayer7SummaryResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<VerticalAttackLayer7SummaryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<VerticalAttackLayer7SummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48126,8 +49555,8 @@ export const verticalAttackLayer7TimeseriesGroup: API.OperationMethod<
   VerticalAttackLayer7TimeseriesGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c230, 0) as any as S.Schema<VerticalAttackLayer7TimeseriesGroupRequest>,
-  output: __S(2192, __c137, 0) as any as S.Schema<VerticalAttackLayer7TimeseriesGroupResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<VerticalAttackLayer7TimeseriesGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<VerticalAttackLayer7TimeseriesGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48144,8 +49573,8 @@ export const verticalAttackLayer7Top: API.OperationMethod<
   VerticalAttackLayer7TopError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c234, 0) as any as S.Schema<VerticalAttackLayer7TopRequest>,
-  output: __S(3168, __c198, 0) as any as S.Schema<VerticalAttackLayer7TopResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<VerticalAttackLayer7TopRequest>,
+  output: __S(6432, __c201, 0) as any as S.Schema<VerticalAttackLayer7TopResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -48185,22 +49614,22 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          crawlPurpose: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          crawlPurpose: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          industry: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          industry: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatus: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatusCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          userAgent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          vertical: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatus: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatusCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          userAgent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          vertical: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ai/bots/summary/{dimension}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -48223,7 +49652,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "AiTimeseriesGroupsSummaryResponseMetaDateRangeItem" });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(64, __c2, 0));
   }
 }
 function __c3(j: number): any {
@@ -48236,7 +49665,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "AiTimeseriesGroupsSummaryResponseMetaUnitsItem" });
     case 1:
-      return S.Array(__S(48, __c3, 0));
+      return S.Array(__S(96, __c3, 0));
   }
 }
 function __c4(j: number): any {
@@ -48251,17 +49680,17 @@ function __c4(j: number): any {
           isInstantaneous: S.Boolean,
           linkedUrl: S.String,
           startDate: S.String,
-          tags: S.optional(S.NullOr(__S(16, __c1, 0))),
+          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({
         identifier: "AiTimeseriesGroupsSummaryResponseMetaConfidenceInfoAnnotationsItem",
       });
     case 1:
-      return S.Array(__S(64, __c4, 0));
+      return S.Array(__S(128, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          annotations: __S(65, __c4, 1),
+          annotations: __S(129, __c4, 1),
           level: S.Number,
         }),
       ).annotate({ identifier: "AiTimeseriesGroupsSummaryResponseMetaConfidenceInfo" });
@@ -48276,7 +49705,12 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          summary_0: __S(256, __c8, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AiTimeseriesGroupsSummaryResponse" });
   }
 }
 function __c7(j: number): any {
@@ -48284,24 +49718,19 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(96, __c6, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AiTimeseriesGroupsSummaryResponse" });
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
+          lastUpdated: S.String,
+          normalization: S.String,
+          units: __S(97, __c3, 1),
+        }),
+      ).annotate({ identifier: "AiTimeseriesGroupsSummaryResponseMeta" });
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          confidenceInfo: __S(66, __c4, 2),
-          dateRange: __S(33, __c2, 1),
-          lastUpdated: S.String,
-          normalization: S.String,
-          units: __S(49, __c3, 1),
-        }),
-      ).annotate({ identifier: "AiTimeseriesGroupsSummaryResponseMeta" });
+      return S.Record(S.String, S.String);
   }
 }
 function __c9(j: number): any {
@@ -48310,22 +49739,22 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          crawlPurpose: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          crawlPurpose: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          industry: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          industry: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatus: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatusCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          userAgent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          vertical: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatus: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatusCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          userAgent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          vertical: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ai/bots/timeseries", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -48337,9 +49766,14 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesResponse" });
+          aggInterval: S.String,
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
+          lastUpdated: S.String,
+          normalization: S.String,
+          units: __S(97, __c3, 1),
+        }),
+      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesResponseMeta" });
   }
 }
 function __c11(j: number): any {
@@ -48347,14 +49781,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aggInterval: S.String,
-          confidenceInfo: __S(66, __c4, 2),
-          dateRange: __S(33, __c2, 1),
-          lastUpdated: S.String,
-          normalization: S.String,
-          units: __S(49, __c3, 1),
-        }),
-      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesResponseMeta" });
+          meta: __S(320, __c10, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesResponse" });
   }
 }
 function __c12(j: number): any {
@@ -48362,17 +49791,17 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/netflows/top/ases", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -48380,6 +49809,281 @@ function __c12(j: number): any {
   }
 }
 function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ipVersion: S.String.pipe(T.Label("ip_version")),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/http/top/locations/ip_version/{ip_version}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHttpLocationIpVersionRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          os: S.String.pipe(T.Label()),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/top/locations/os/{os}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHttpLocationOsRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tlsVersion: S.String.pipe(T.Label("tls_version")),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/http/top/locations/tls_version/{tls_version}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHttpLocationTlsVersionRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String.pipe(T.Label()),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/origins/{slug}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetOriginRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          origin: __S(546, __c17, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetOriginResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.String,
+        }),
+      ).annotate({ identifier: "GetOriginResponseOriginRegionsItem" });
+    case 1:
+      return S.Array(__S(544, __c17, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          regions: __S(545, __c17, 1),
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "GetOriginResponseOrigin" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String.pipe(T.Label()),
+          date: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          includeTopLocations: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          rankingType: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/ranking/domain/{domain}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRankingDomainRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          locationCode: S.String,
+          locationName: S.String,
+          rank: S.Number,
+        }),
+      ).annotate({ identifier: "RankingDomainGetResponseDetails0TopLocationsItem" });
+    case 2:
+      return S.Array(__S(577, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          categories: __S(609, __c19, 1),
+          bucket: S.optional(S.NullOr(S.String)),
+          rank: S.optional(S.NullOr(S.Number)),
+          topLocations: S.optional(S.NullOr(__S(578, __c18, 2)).pipe(T.Body("top_locations"))),
+        }),
+      ).annotate({ identifier: "RankingDomainGetResponseDetails0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          details_0: __S(579, __c18, 3),
+          meta: __S(9824, __c307, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRankingDomainResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          name: S.String,
+          superCategoryId: S.Number,
+        }),
+      ).annotate({ identifier: "RankingDomainGetResponseDetails0CategoriesItem" });
+    case 1:
+      return S.Array(__S(608, __c19, 0));
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tld: S.String.pipe(T.Label()),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/tlds/{tld}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTldRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          tld: __S(672, __c21, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTldResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          manager: S.String,
+          tld: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetTldResponseTld" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(S.Number.pipe(T.Query())),
+          dataSource: S.optional(S.String.pipe(T.Query())),
+          dateEnd: S.optional(S.String.pipe(T.Query())),
+          dateRange: S.optional(S.String.pipe(T.Query())),
+          dateStart: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          origin: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/traffic_anomalies", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTrafficAnomalyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          asnDetails: __S(9729, __c304, 1),
+          endDate: S.String,
+          locationDetails: __S(9728, __c304, 0),
+          originDetails: __S(9730, __c304, 2),
+          outageId: S.String,
+          startDate: S.String,
+          status: S.String,
+          type: S.String,
+          uuid: S.String,
+          visibleInDataSources: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "TrafficAnomaliesGetResponseTrafficAnomaliesItem" });
+    case 2:
+      return S.Array(__S(705, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          trafficAnomalies: __S(706, __c22, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTrafficAnomalyResponse" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -48397,24 +50101,24 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          trafficAnomalies: __S(4273, __c267, 1),
+          trafficAnomalies: __S(9089, __c284, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetTrafficAnomalyLocationResponse" });
   }
 }
-function __c14(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           bucketSize: S.optional(S.Number.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           metricGroup: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/quality/speed/histogram", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -48422,49 +50126,49 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bandwidthDownload: __S(16, __c1, 0),
-          bandwidthUpload: __S(16, __c1, 0),
-          bucketMin: __S(16, __c1, 0),
+          bandwidthDownload: __S(32, __c1, 0),
+          bandwidthUpload: __S(32, __c1, 0),
+          bucketMin: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "QualitySpeedHistogramResponseHistogram0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           bucketSize: S.Number,
-          confidenceInfo: __S(66, __c4, 2),
-          dateRange: __S(33, __c2, 1),
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
           lastUpdated: S.String,
           normalization: S.String,
-          totalTests: __S(3936, __c246, 0),
-          units: __S(49, __c3, 1),
+          totalTests: __S(8224, __c257, 0),
+          units: __S(97, __c3, 1),
         }),
       ).annotate({ identifier: "QualitySpeedHistogramResponseMeta" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          histogram_0: __S(225, __c14, 1),
-          meta: __S(226, __c14, 2),
+          histogram_0: __S(769, __c24, 1),
+          meta: __S(770, __c24, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "HistogramQualitySpeedResponse" });
   }
 }
-function __c15(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/http_method", code: 200 }),
@@ -48473,289 +50177,18 @@ function __c15(j: number): any {
       ).annotate({ identifier: "HttpMethodAttackLayer7SummaryRequest" });
   }
 }
-function __c16(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/attacks/layer7/timeseries_groups/http_method",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpMethodAttackLayer7TimeseriesGroupRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/http_protocol", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpProtocolHttpSummaryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          http: S.String,
-          https: S.String,
-        }),
-      ).annotate({ identifier: "HttpSummaryHttpProtocolResponseSummary0" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(273, __c17, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpProtocolHttpSummaryResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/http/timeseries_groups/http_protocol",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpProtocolHttpTimeseriesGroupRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          http: __S(16, __c1, 0),
-          https: __S(16, __c1, 0),
-          timestamps: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "HttpTimeseriesGroupsHttpProtocolResponseSerie0" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(289, __c18, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpProtocolHttpTimeseriesGroupResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/http_version", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpVersionAttackLayer7SummaryRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          HTTP_1_x: S.String.pipe(T.Body("HTTP/1.x")),
-          HTTP_2: S.String.pipe(T.Body("HTTP/2")),
-          HTTP_3: S.String.pipe(T.Body("HTTP/3")),
-        }),
-      ).annotate({ identifier: "AttacksLayer7SummaryHttpVersionResponseSummary0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(320, __c20, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpVersionAttackLayer7SummaryResponse" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/attacks/layer7/timeseries_groups/http_version",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpVersionAttackLayer7TimeseriesGroupRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          HTTP_1_x: __S(16, __c1, 0).pipe(T.Body("HTTP/1.x")),
-          HTTP_2: __S(16, __c1, 0).pipe(T.Body("HTTP/2")),
-          HTTP_3: __S(16, __c1, 0).pipe(T.Body("HTTP/3")),
-          timestamps: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "AttacksLayer7TimeseriesGroupsHttpVersionResponseSerie0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(352, __c22, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpVersionAttackLayer7TimeseriesGroupResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/http_version", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpVersionHttpSummaryRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/http_version", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "HttpVersionHttpTimeseriesGroupRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           reverse: S.optional(S.Boolean.pipe(T.Query())),
         })
@@ -48778,36 +50211,14 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "QualitySpeedTopAsesResponseTop0Item" });
     case 2:
-      return S.Array(__S(401, __c25, 1));
+      return S.Array(__S(833, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(402, __c25, 2),
+          meta: __S(224, __c7, 0),
+          top_0: __S(834, __c26, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AsesQualitySpeedTopResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/industry", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IndustryAttackLayer3SummaryRequest" });
   }
 }
 function __c27(j: number): any {
@@ -48816,18 +50227,311 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/attacks/layer7/timeseries_groups/http_method",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpMethodAttackLayer7TimeseriesGroupRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/http_protocol", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpProtocolHttpSummaryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          http: S.String,
+          https: S.String,
+        }),
+      ).annotate({ identifier: "HttpSummaryHttpProtocolResponseSummary0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          summary_0: __S(897, __c28, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpProtocolHttpSummaryResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/http/timeseries_groups/http_protocol",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpProtocolHttpTimeseriesGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          http: __S(32, __c1, 0),
+          https: __S(32, __c1, 0),
+          timestamps: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "HttpTimeseriesGroupsHttpProtocolResponseSerie0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(929, __c29, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpProtocolHttpTimeseriesGroupResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/http_version", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpVersionAttackLayer7SummaryRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          HTTP_1_x: S.String.pipe(T.Body("HTTP/1.x")),
+          HTTP_2: S.String.pipe(T.Body("HTTP/2")),
+          HTTP_3: S.String.pipe(T.Body("HTTP/3")),
+        }),
+      ).annotate({ identifier: "AttacksLayer7SummaryHttpVersionResponseSummary0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          summary_0: __S(992, __c31, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpVersionAttackLayer7SummaryResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/attacks/layer7/timeseries_groups/http_version",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpVersionAttackLayer7TimeseriesGroupRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          HTTP_1_x: __S(32, __c1, 0).pipe(T.Body("HTTP/1.x")),
+          HTTP_2: __S(32, __c1, 0).pipe(T.Body("HTTP/2")),
+          HTTP_3: __S(32, __c1, 0).pipe(T.Body("HTTP/3")),
+          timestamps: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "AttacksLayer7TimeseriesGroupsHttpVersionResponseSerie0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(1056, __c33, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpVersionAttackLayer7TimeseriesGroupResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/http_version", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpVersionHttpSummaryRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/http_version", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "HttpVersionHttpTimeseriesGroupRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/industry", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IndustryAttackLayer3SummaryRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -48840,250 +50544,28 @@ function __c27(j: number): any {
       ).annotate({ identifier: "IndustryAttackLayer3TimeseriesGroupRequest" });
   }
 }
-function __c28(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/top/industry", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "IndustryAttackLayer3TopRequest" });
   }
 }
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/industry", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IndustryAttackLayer7SummaryRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/attacks/layer7/timeseries_groups/industry",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IndustryAttackLayer7TimeseriesGroupRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/top/industry", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IndustryAttackLayer7TopRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ip: S.String.pipe(T.Query()),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/entities/asns/ip", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpEntityAsnRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.Number,
-          category: S.String,
-          country: S.String,
-          countryName: S.String,
-          estimatedUsers: __S(4850, __c303, 2),
-          name: S.String,
-          orgName: S.String,
-          related: __S(4852, __c303, 4),
-          source: S.String,
-          website: S.String,
-          aka: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "EntitiesAsnsIpResponseAsn" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          asn: __S(513, __c32, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpEntityAsnResponse" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/ip_version", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionAs112SummaryRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          iPv4: S.String.pipe(T.Body("IPv4")),
-          iPv6: S.String.pipe(T.Body("IPv6")),
-        }),
-      ).annotate({ identifier: "As112SummaryIpVersionResponseSummary0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(544, __c34, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionAs112SummaryResponse" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/as112/timeseries_groups/ip_version", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionAs112TimeseriesGroupRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          iPv4: __S(16, __c1, 0).pipe(T.Body("IPv4")),
-          iPv6: __S(16, __c1, 0).pipe(T.Body("IPv6")),
-        }),
-      ).annotate({ identifier: "As112TimeseriesGroupsIpVersionResponseSerie0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(576, __c36, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionAs112TimeseriesGroupResponse" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ipVersion: S.String.pipe(T.Label("ip_version")),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/as112/top/locations/ip_version/{ip_version}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionAs112TopRequest" });
-  }
-}
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49101,7 +50583,7 @@ function __c38(j: number): any {
           asSetMembersCount: S.Number.pipe(T.Body("as_set_members_count")),
           asSetUpstreamsCount: S.Number.pipe(T.Body("as_set_upstreams_count")),
           asnConeSize: S.Number.pipe(T.Body("asn_cone_size")),
-          irrSources: __S(16, __c1, 0).pipe(T.Body("irr_sources")),
+          irrSources: __S(32, __c1, 0).pipe(T.Body("irr_sources")),
           name: S.String,
           hierarchicalAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("hierarchical_asn"))),
           inferredAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("inferred_asn"))),
@@ -49109,32 +50591,254 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "EntitiesAsnsAsSetResponseAsSetsItem" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
-      return S.Array(__S(16, __c1, 0));
+      return S.Array(__S(32, __c1, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          asSets: __S(610, __c38, 2).pipe(T.Body("as_sets")),
-          paths: __S(611, __c38, 3),
+          asSets: __S(1250, __c39, 2).pipe(T.Body("as_sets")),
+          paths: __S(1251, __c39, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AsSetEntityAsnResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/industry", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IndustryAttackLayer7SummaryRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/attacks/layer7/timeseries_groups/industry",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IndustryAttackLayer7TimeseriesGroupRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/top/industry", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IndustryAttackLayer7TopRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ip: S.String.pipe(T.Query()),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/entities/asns/ip", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpEntityAsnRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.Number,
+          category: S.String,
+          country: S.String,
+          countryName: S.String,
+          estimatedUsers: __S(10434, __c326, 2),
+          name: S.String,
+          orgName: S.String,
+          related: __S(10436, __c326, 4),
+          source: S.String,
+          website: S.String,
+          aka: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "EntitiesAsnsIpResponseAsn" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          asn: __S(1377, __c43, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpEntityAsnResponse" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/ip_version", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionAs112SummaryRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          iPv4: S.String.pipe(T.Body("IPv4")),
+          iPv6: S.String.pipe(T.Body("IPv6")),
+        }),
+      ).annotate({ identifier: "As112SummaryIpVersionResponseSummary0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          summary_0: __S(1440, __c45, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionAs112SummaryResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/as112/timeseries_groups/ip_version", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionAs112TimeseriesGroupRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          iPv4: __S(32, __c1, 0).pipe(T.Body("IPv4")),
+          iPv6: __S(32, __c1, 0).pipe(T.Body("IPv6")),
+        }),
+      ).annotate({ identifier: "As112TimeseriesGroupsIpVersionResponseSerie0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(1504, __c47, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionAs112TimeseriesGroupResponse" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ipVersion: S.String.pipe(T.Label("ip_version")),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/as112/top/locations/ip_version/{ip_version}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionAs112TopRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/ip_version", code: 200 }),
@@ -49143,22 +50847,22 @@ function __c39(j: number): any {
       ).annotate({ identifier: "IpVersionAttackLayer3SummaryRequest" });
   }
 }
-function __c40(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -49171,41 +50875,41 @@ function __c40(j: number): any {
       ).annotate({ identifier: "IpVersionAttackLayer3TimeseriesGroupRequest" });
   }
 }
-function __c41(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iPv4: __S(16, __c1, 0).pipe(T.Body("IPv4")),
-          iPv6: __S(16, __c1, 0).pipe(T.Body("IPv6")),
-          timestamps: __S(16, __c1, 0),
+          iPv4: __S(32, __c1, 0).pipe(T.Body("IPv4")),
+          iPv6: __S(32, __c1, 0).pipe(T.Body("IPv6")),
+          timestamps: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "AttacksLayer3TimeseriesGroupsIpVersionResponseSerie0" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(656, __c41, 0),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(1632, __c51, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "IpVersionAttackLayer3TimeseriesGroupResponse" });
   }
 }
-function __c42(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/ip_version", code: 200 }),
@@ -49214,214 +50918,25 @@ function __c42(j: number): any {
       ).annotate({ identifier: "IpVersionAttackLayer7SummaryRequest" });
   }
 }
-function __c43(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/attacks/layer7/timeseries_groups/ip_version",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionAttackLayer7TimeseriesGroupRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/ip_version", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionDnsSummaryRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/ip_version", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionDnsTimeseriesGroupRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/email/routing/summary/ip_version", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionEmailRoutingSummaryRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/email/routing/timeseries_groups/ip_version",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionEmailRoutingTimeseriesGroupRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/ip_version", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionHttpSummaryRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/ip_version", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "IpVersionHttpTimeseriesGroupRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           limitDirection: S.optional(S.String.pipe(T.Query())),
           limitPerLocation: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           magnitude: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/top/attacks", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -49435,17 +50950,206 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "AttacksLayer3TopAttacksResponseTop0Item" });
     case 2:
-      return S.Array(__S(801, __c50, 1));
+      return S.Array(__S(1697, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(802, __c50, 2),
+          meta: __S(224, __c7, 0),
+          top_0: __S(1698, __c53, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AttacksAttackLayer3TopResponse" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/attacks/layer7/timeseries_groups/ip_version",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionAttackLayer7TimeseriesGroupRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/ip_version", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionDnsSummaryRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/ip_version", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionDnsTimeseriesGroupRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/email/routing/summary/ip_version", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionEmailRoutingSummaryRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/email/routing/timeseries_groups/ip_version",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionEmailRoutingTimeseriesGroupRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/ip_version", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionHttpSummaryRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/ip_version", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "IpVersionHttpTimeseriesGroupRequest" });
+  }
+}
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49468,7 +51172,7 @@ function __c51(j: number): any {
           outageCause: S.optional(S.String.pipe(T.Query())),
           outageType: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          tags: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           tld: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/annotations", code: 200 }))
@@ -49476,7 +51180,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "ListAnnotationsRequest" });
   }
 }
-function __c52(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49509,7 +51213,7 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "BgpHijacksEventsListResponseEventsItemTagsItem" });
     case 2:
-      return S.Array(__S(833, __c52, 1));
+      return S.Array(__S(1985, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -49525,27 +51229,27 @@ function __c52(j: number): any {
           maxMsgTs: S.String.pipe(T.Body("max_msg_ts")),
           minHijackTs: S.String.pipe(T.Body("min_hijack_ts")),
           onGoingCount: S.Number.pipe(T.Body("on_going_count")),
-          peerAsns: __S(3936, __c246, 0).pipe(T.Body("peer_asns")),
+          peerAsns: __S(8224, __c257, 0).pipe(T.Body("peer_asns")),
           peerIpCount: S.Number.pipe(T.Body("peer_ip_count")),
-          prefixes: __S(16, __c1, 0),
-          tags: __S(834, __c52, 2),
-          victimAsns: __S(3936, __c246, 0).pipe(T.Body("victim_asns")),
-          victimCountries: __S(16, __c1, 0).pipe(T.Body("victim_countries")),
+          prefixes: __S(32, __c1, 0),
+          tags: __S(1986, __c62, 2),
+          victimAsns: __S(8224, __c257, 0).pipe(T.Body("victim_asns")),
+          victimCountries: __S(32, __c1, 0).pipe(T.Body("victim_countries")),
         }),
       ).annotate({ identifier: "BgpHijacksEventsListResponseEventsItem" });
     case 4:
-      return S.Array(__S(835, __c52, 3));
+      return S.Array(__S(1987, __c62, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          asnInfo: __S(849, __c53, 1).pipe(T.Body("asn_info")),
-          events: __S(836, __c52, 4),
+          asnInfo: __S(2017, __c63, 1).pipe(T.Body("asn_info")),
+          events: __S(1988, __c62, 4),
           totalMonitors: S.Number.pipe(T.Body("total_monitors")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBgpHijackEventsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49556,10 +51260,10 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "BgpHijacksEventsListResponseAsnInfoItem" });
     case 1:
-      return S.Array(__S(848, __c53, 0));
+      return S.Array(__S(2016, __c63, 0));
   }
 }
-function __c54(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49584,12 +51288,12 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
-          countries: __S(16, __c1, 0),
+          countries: __S(32, __c1, 0),
           detectedTs: S.String.pipe(T.Body("detected_ts")),
           finished: S.Boolean,
           leakAsn: S.Number.pipe(T.Body("leak_asn")),
           leakCount: S.Number.pipe(T.Body("leak_count")),
-          leakSeg: __S(3936, __c246, 0).pipe(T.Body("leak_seg")),
+          leakSeg: __S(8224, __c257, 0).pipe(T.Body("leak_seg")),
           leakType: S.Number.pipe(T.Body("leak_type")),
           maxTs: S.String.pipe(T.Body("max_ts")),
           minTs: S.String.pipe(T.Body("min_ts")),
@@ -49599,17 +51303,60 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "BgpLeaksEventsListResponseEventsItem" });
     case 2:
-      return S.Array(__S(865, __c54, 1));
+      return S.Array(__S(2049, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          asnInfo: __S(849, __c53, 1).pipe(T.Body("asn_info")),
-          events: __S(866, __c54, 2),
+          asnInfo: __S(2017, __c63, 1).pipe(T.Body("asn_info")),
+          events: __S(2050, __c64, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBgpLeakEventsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          limitDirection: S.optional(S.String.pipe(T.Query())),
+          limitPerLocation: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/top/attacks", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AttacksAttackLayer7TopRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          originCountryAlpha2: S.String,
+          originCountryName: S.String,
+          targetCountryAlpha2: S.String,
+          targetCountryName: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "AttacksLayer7TopAttacksResponseTop0Item" });
+    case 2:
+      return S.Array(__S(2081, __c65, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          top_0: __S(2082, __c65, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AttacksAttackLayer7TopResponse" });
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49623,30 +51370,30 @@ function __c55(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBgpRoutesPathsRequest" });
     case 1:
-      return S.Record(S.String, __S(3888, __c243, 0));
+      return S.Record(S.String, __S(8128, __c254, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          collectors: __S(16, __c1, 0),
+          collectors: __S(32, __c1, 0),
           pathsCount: S.Number,
           peersCount: S.Number,
-          segment: __S(3936, __c246, 0),
+          segment: __S(8224, __c257, 0),
         }),
       ).annotate({ identifier: "ListBgpRoutesPathsResponsePathsItem" });
     case 3:
-      return S.Array(__S(882, __c55, 2));
+      return S.Array(__S(2114, __c66, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          asnInfo: __S(881, __c55, 1),
-          collectors: __S(16, __c1, 0),
-          meta: __S(1184, __c74, 0),
-          paths: __S(883, __c55, 3),
+          asnInfo: __S(2113, __c66, 1),
+          collectors: __S(32, __c1, 0),
+          meta: __S(2464, __c77, 0),
+          paths: __S(2115, __c66, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBgpRoutesPathsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49666,7 +51413,7 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessLevel: S.String,
-          categories: __S(16, __c1, 0),
+          categories: __S(32, __c1, 0),
           category: S.String,
           contentUse: S.String,
           description: S.String,
@@ -49674,20 +51421,20 @@ function __c56(j: number): any {
           name: S.String,
           operator: S.String,
           slug: S.String,
-          userAgentPatterns: __S(16, __c1, 0),
+          userAgentPatterns: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "BotsListResponseBotsItem" });
     case 2:
-      return S.Array(__S(897, __c56, 1));
+      return S.Array(__S(2145, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          bots: __S(898, __c56, 2),
+          bots: __S(2146, __c67, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListBotsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49714,16 +51461,16 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "CtAuthoritiesListResponseCertificateAuthoritiesItem" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(2177, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificateAuthorities: __S(914, __c57, 2),
+          certificateAuthorities: __S(2178, __c68, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCtAuthoritiesResponse" });
   }
 }
-function __c58(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49750,16 +51497,74 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "CtLogsListResponseCertificateLogsItem" });
     case 2:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(2209, __c69, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificateLogs: __S(930, __c58, 2),
+          certificateLogs: __S(2210, __c69, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCtLogsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          assigner: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cvssSource: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(S.String.pipe(T.Query())),
+          dateRange: S.optional(S.String.pipe(T.Query())),
+          dateStart: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          kev: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          scoreMax: S.optional(S.Number.pipe(T.Query())),
+          scoreMin: S.optional(S.Number.pipe(T.Query())),
+          severity: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          sortBy: S.optional(S.String.pipe(T.Query())),
+          sortOrder: S.optional(S.String.pipe(T.Query())),
+          state: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/cves", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCvesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dateAdded: S.String,
+        }),
+      ).annotate({ identifier: "ListCvesResponseCvesItemKev" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          description: S.String,
+          published: S.String,
+          state: S.String,
+          updated: S.String,
+          cvssVersion: S.optional(S.NullOr(S.String)),
+          fixAvailable: S.optional(S.NullOr(S.Boolean)),
+          kev: S.optional(S.NullOr(__S(2241, __c70, 1))),
+          score: S.optional(S.NullOr(S.Number)),
+          severity: S.optional(S.NullOr(S.String)),
+          title: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListCvesResponseCvesItem" });
+    case 3:
+      return S.Array(__S(2242, __c70, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cves: __S(2243, __c70, 3),
+          totalCount: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCvesResponse" });
+  }
+}
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49779,22 +51584,22 @@ function __c59(j: number): any {
           id: S.Number,
           description: S.String,
           meta: S.Unknown,
-          tags: __S(16, __c1, 0),
+          tags: __S(32, __c1, 0),
           title: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "DatasetsListResponseDatasetsItem" });
     case 2:
-      return S.Array(__S(945, __c59, 1));
+      return S.Array(__S(2273, __c71, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          datasets: __S(946, __c59, 2),
+          datasets: __S(2274, __c71, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDatasetsResponse" });
   }
 }
-function __c60(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49822,7 +51627,7 @@ function __c60(j: number): any {
           category: S.String,
           country: S.String,
           countryName: S.String,
-          estimatedUsers: __S(961, __c60, 1),
+          estimatedUsers: __S(2305, __c72, 1),
           name: S.String,
           aka: S.optional(S.NullOr(S.String)),
           orgName: S.optional(S.NullOr(S.String)),
@@ -49830,16 +51635,16 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "EntitiesAsnsListResponseAsnsItem" });
     case 3:
-      return S.Array(__S(962, __c60, 2));
+      return S.Array(__S(2306, __c72, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          asns: __S(963, __c60, 3),
+          asns: __S(2307, __c72, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEntityAsnsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49868,59 +51673,16 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "EntitiesLocationsListResponseLocationsItem" });
     case 2:
-      return S.Array(__S(977, __c61, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          locations: __S(978, __c61, 2),
+          locations: __S(2338, __c73, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEntityLocationsResponse" });
   }
 }
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          limitDirection: S.optional(S.String.pipe(T.Query())),
-          limitPerLocation: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/top/attacks", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AttacksAttackLayer7TopRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          originCountryAlpha2: S.String,
-          originCountryName: S.String,
-          targetCountryAlpha2: S.String,
-          targetCountryName: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "AttacksLayer7TopAttacksResponseTop0Item" });
-    case 2:
-      return S.Array(__S(993, __c62, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(994, __c62, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AttacksAttackLayer7TopResponse" });
-  }
-}
-function __c63(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49935,16 +51697,16 @@ function __c63(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListGeolocationsRequest" });
     case 1:
-      return S.Array(__S(4898, __c306, 2));
+      return S.Array(__S(10530, __c329, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          geolocations: __S(1009, __c63, 1),
+          geolocations: __S(2369, __c74, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListGeolocationsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -49957,261 +51719,16 @@ function __c64(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOriginsRequest" });
     case 1:
-      return S.Array(__S(5282, __c330, 2));
+      return S.Array(__S(546, __c17, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          origins: __S(1025, __c64, 1),
+          origins: __S(2401, __c75, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListOriginsResponse" });
   }
 }
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          tld: S.optional(S.String.pipe(T.Query())),
-          tldManager: S.optional(S.String.pipe(T.Query())),
-          tldType: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/tlds", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListTldsRequest" });
-    case 1:
-      return S.Array(__S(5344, __c334, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          tlds: __S(1041, __c65, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListTldsResponse" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dateEnd: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(S.String.pipe(T.Query())),
-          dateStart: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/annotations/outages/locations", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LocationsAnnotationOutageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          annotations: __S(4273, __c267, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LocationsAnnotationOutageResponse" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/as112/top/locations", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LocationsAs112TopRequest" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          domain: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseTtl: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/dns/top/locations", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LocationsDnsTopRequest" });
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/netflows/top/locations", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LocationsNetflowTopRequest" });
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          reverse: S.optional(S.Boolean.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/quality/speed/top/locations", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LocationsQualitySpeedTopRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          bandwidthDownload: S.String,
-          bandwidthUpload: S.String,
-          clientCountryAlpha2: S.String,
-          clientCountryName: S.String,
-          jitterIdle: S.String,
-          jitterLoaded: S.String,
-          latencyIdle: S.String,
-          latencyLoaded: S.String,
-          numTests: S.Number,
-          rankPower: S.Number,
-        }),
-      ).annotate({ identifier: "QualitySpeedTopLocationsResponseTop0Item" });
-    case 2:
-      return S.Array(__S(1121, __c70, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(1122, __c70, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LocationsQualitySpeedTopResponse" });
-  }
-}
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/email/security/summary/malicious", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MaliciousEmailSecuritySummaryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          mALICIOUS: S.String.pipe(T.Body("MALICIOUS")),
-          nOTMALICIOUS: S.String.pipe(T.Body("NOT_MALICIOUS")),
-        }),
-      ).annotate({ identifier: "EmailSecuritySummaryMaliciousResponseSummary0" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(1137, __c71, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MaliciousEmailSecuritySummaryResponse" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/email/security/timeseries_groups/malicious",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MaliciousEmailSecurityTimeseriesGroupRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          mALICIOUS: __S(16, __c1, 0).pipe(T.Body("MALICIOUS")),
-          nOTMALICIOUS: __S(16, __c1, 0).pipe(T.Body("NOT_MALICIOUS")),
-        }),
-      ).annotate({ identifier: "EmailSecurityTimeseriesGroupsMaliciousResponseSerie0" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(1153, __c72, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MaliciousEmailSecurityTimeseriesGroupResponse" });
-  }
-}
-function __c73(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50235,13 +51752,13 @@ function __c73(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(1184, __c74, 0),
-          serie_0: __S(2176, __c136, 0),
+          meta: __S(2464, __c77, 0),
+          serie_0: __S(4448, __c139, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BgpRoutesUpstreamsTimeseriesResponse" });
   }
 }
-function __c74(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50254,24 +51771,269 @@ function __c74(j: number): any {
       ).annotate({ identifier: "BgpRoutesUpstreamsTimeseriesResponseMeta" });
   }
 }
-function __c75(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          tld: S.optional(S.String.pipe(T.Query())),
+          tldManager: S.optional(S.String.pipe(T.Query())),
+          tldType: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/tlds", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListTldsRequest" });
+    case 1:
+      return S.Array(__S(672, __c21, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          tlds: __S(2497, __c78, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListTldsResponse" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dateEnd: S.optional(S.String.pipe(T.Query())),
+          dateRange: S.optional(S.String.pipe(T.Query())),
+          dateStart: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/annotations/outages/locations", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LocationsAnnotationOutageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          annotations: __S(9089, __c284, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LocationsAnnotationOutageResponse" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/as112/top/locations", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LocationsAs112TopRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dnssec: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecAware: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          domain: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseTtl: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/dns/top/locations", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LocationsDnsTopRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/netflows/top/locations", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LocationsNetflowTopRequest" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          reverse: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/quality/speed/top/locations", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LocationsQualitySpeedTopRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bandwidthDownload: S.String,
+          bandwidthUpload: S.String,
+          clientCountryAlpha2: S.String,
+          clientCountryName: S.String,
+          jitterIdle: S.String,
+          jitterLoaded: S.String,
+          latencyIdle: S.String,
+          latencyLoaded: S.String,
+          numTests: S.Number,
+          rankPower: S.Number,
+        }),
+      ).annotate({ identifier: "QualitySpeedTopLocationsResponseTop0Item" });
+    case 2:
+      return S.Array(__S(2657, __c83, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          top_0: __S(2658, __c83, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "LocationsQualitySpeedTopResponse" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/email/security/summary/malicious", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "MaliciousEmailSecuritySummaryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mALICIOUS: S.String.pipe(T.Body("MALICIOUS")),
+          nOTMALICIOUS: S.String.pipe(T.Body("NOT_MALICIOUS")),
+        }),
+      ).annotate({ identifier: "EmailSecuritySummaryMaliciousResponseSummary0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          summary_0: __S(2689, __c84, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "MaliciousEmailSecuritySummaryResponse" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/email/security/timeseries_groups/malicious",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "MaliciousEmailSecurityTimeseriesGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mALICIOUS: __S(32, __c1, 0).pipe(T.Body("MALICIOUS")),
+          nOTMALICIOUS: __S(32, __c1, 0).pipe(T.Body("NOT_MALICIOUS")),
+        }),
+      ).annotate({ identifier: "EmailSecurityTimeseriesGroupsMaliciousResponseSerie0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(2721, __c85, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "MaliciousEmailSecurityTimeseriesGroupResponse" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -50284,25 +52046,25 @@ function __c75(j: number): any {
       ).annotate({ identifier: "ManagedRulesAttackLayer7SummaryRequest" });
   }
 }
-function __c76(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -50316,49 +52078,87 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ManagedRulesAttackLayer7TimeseriesGroupRequest" });
   }
 }
-function __c77(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/bitrate", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BitrateAttackLayer3SummaryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          "1_GBPS_TO_10_GBPS": S.String.pipe(T.Body("_1_GBPS_TO_10_GBPS")),
+          "10_GBPS_TO_100_GBPS": S.String.pipe(T.Body("_10_GBPS_TO_100_GBPS")),
+          "500_MBPS_TO_1_GBPS": S.String.pipe(T.Body("_500_MBPS_TO_1_GBPS")),
+          OVER_100_GBPS: S.String,
+          UNDER_500_MBPS: S.String,
+        }),
+      ).annotate({ identifier: "AttacksLayer3SummaryBitrateResponseSummary0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          summary_0: __S(2817, __c88, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BitrateAttackLayer3SummaryResponse" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/matching_answer", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "MatchingAnswerDnsSummaryRequest" });
   }
 }
-function __c78(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -50371,23 +52171,23 @@ function __c78(j: number): any {
       ).annotate({ identifier: "MatchingAnswerDnsTimeseriesGroupRequest" });
   }
 }
-function __c79(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -50400,24 +52200,24 @@ function __c79(j: number): any {
       ).annotate({ identifier: "MitigationProductAttackLayer7SummaryRequest" });
   }
 }
-function __c80(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -50431,7 +52231,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "MitigationProductAttackLayer7TimeseriesGroupRequest" });
   }
 }
-function __c81(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50453,26 +52253,26 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "BgpRoutesMoasResponseMoasItemOriginsItem" });
     case 2:
-      return S.Array(__S(1297, __c81, 1));
+      return S.Array(__S(2977, __c93, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          origins: __S(1298, __c81, 2),
+          origins: __S(2978, __c93, 2),
           prefix: S.String,
         }),
       ).annotate({ identifier: "BgpRoutesMoasResponseMoasItem" });
     case 4:
-      return S.Array(__S(1299, __c81, 3));
+      return S.Array(__S(2979, __c93, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(1312, __c82, 0),
-          moas: __S(1300, __c81, 4),
+          meta: __S(3008, __c94, 0),
+          moas: __S(2980, __c93, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "MoasBgpRouteResponse" });
   }
 }
-function __c82(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50484,35 +52284,35 @@ function __c82(j: number): any {
       ).annotate({ identifier: "BgpRoutesMoasResponseMeta" });
   }
 }
-function __c83(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ai/inference/summary/model", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ModelAiInferenceSummaryRequest" });
   }
 }
-function __c84(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -50525,21 +52325,21 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ModelAiInferenceTimeseriesGroupSummaryRequest" });
   }
 }
-function __c85(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/attacks/layer3/top/locations/origin", code: 200 }),
@@ -50548,7 +52348,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "OriginAttackLayer3TopLocationRequest" });
   }
 }
-function __c86(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50560,72 +52360,34 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "AttacksLayer3TopLocationsOriginResponseTop0Item" });
     case 1:
-      return S.Array(__S(1376, __c86, 0));
+      return S.Array(__S(3136, __c98, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(1377, __c86, 1),
+          meta: __S(224, __c7, 0),
+          top_0: __S(3137, __c98, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginAttackLayer3TopLocationResponse" });
   }
 }
-function __c87(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/bitrate", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BitrateAttackLayer3SummaryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          "1_GBPS_TO_10_GBPS": S.String.pipe(T.Body("_1_GBPS_TO_10_GBPS")),
-          "10_GBPS_TO_100_GBPS": S.String.pipe(T.Body("_10_GBPS_TO_100_GBPS")),
-          "500_MBPS_TO_1_GBPS": S.String.pipe(T.Body("_500_MBPS_TO_1_GBPS")),
-          OVER_100_GBPS: S.String,
-          UNDER_500_MBPS: S.String,
-        }),
-      ).annotate({ identifier: "AttacksLayer3SummaryBitrateResponseSummary0" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(1393, __c87, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BitrateAttackLayer3SummaryResponse" });
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/top/ases/origin", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -50640,34 +52402,34 @@ function __c88(j: number): any {
         }),
       ).annotate({ identifier: "AttacksLayer7TopAsesOriginResponseTop0Item" });
     case 2:
-      return S.Array(__S(1409, __c88, 1));
+      return S.Array(__S(3169, __c99, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(1410, __c88, 2),
+          meta: __S(224, __c7, 0),
+          top_0: __S(3170, __c99, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginAttackLayer7TopAsResponse" });
   }
 }
-function __c89(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/attacks/layer7/top/locations/origin", code: 200 }),
@@ -50676,48 +52438,95 @@ function __c89(j: number): any {
       ).annotate({ identifier: "OriginAttackLayer7TopLocationRequest" });
   }
 }
-function __c90(j: number): any {
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/attacks/layer3/timeseries_groups/bitrate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BitrateAttackLayer3TimeseriesGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          "1_GBPS_TO_10_GBPS": __S(32, __c1, 0).pipe(T.Body("_1_GBPS_TO_10_GBPS")),
+          "10_GBPS_TO_100_GBPS": __S(32, __c1, 0).pipe(T.Body("_10_GBPS_TO_100_GBPS")),
+          "500_MBPS_TO_1_GBPS": __S(32, __c1, 0).pipe(T.Body("_500_MBPS_TO_1_GBPS")),
+          OVER_100_GBPS: __S(32, __c1, 0),
+          timestamps: __S(32, __c1, 0),
+          UNDER_500_MBPS: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "AttacksLayer3TimeseriesGroupsBitrateResponseSerie0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(3233, __c101, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BitrateAttackLayer3TimeseriesGroupResponse" });
+  }
+}
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           metric: S.String.pipe(T.Query()),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          origin: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          region: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          origin: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          region: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/origins/summary/{dimension}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginsSummaryRequest" });
   }
 }
-function __c91(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           metric: S.String.pipe(T.Query()),
-          origin: __S(80, __c5, 0).pipe(T.Query()),
+          origin: __S(160, __c5, 0).pipe(T.Query()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          region: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          region: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/origins/timeseries", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OriginsTimeseriesRequest" });
   }
 }
-function __c92(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50725,15 +52534,15 @@ function __c92(j: number): any {
           dimension: S.String.pipe(T.Label()),
           metric: S.String.pipe(T.Query()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          origin: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          region: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          origin: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          region: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -50746,27 +52555,27 @@ function __c92(j: number): any {
       ).annotate({ identifier: "OriginsTimeseriesGroupsRequest" });
   }
 }
-function __c93(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/os", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -50781,41 +52590,41 @@ function __c93(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(1489, __c93, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(3361, __c105, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OsHttpSummaryResponse" });
   }
 }
-function __c94(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/os", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "OsHttpTimeseriesGroupRequest" });
   }
 }
-function __c95(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -50839,67 +52648,67 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "BgpRoutesPfx2asResponsePrefixOriginsItem" });
     case 2:
-      return S.Array(__S(1521, __c95, 1));
+      return S.Array(__S(3425, __c107, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(1312, __c82, 0),
-          prefixOrigins: __S(1522, __c95, 2).pipe(T.Body("prefix_origins")),
+          meta: __S(3008, __c94, 0),
+          prefixOrigins: __S(3426, __c107, 2).pipe(T.Body("prefix_origins")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "Pfx2asBgpRouteResponse" });
   }
 }
-function __c96(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/post_quantum", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PostQuantumHttpSummaryRequest" });
   }
 }
-function __c97(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/post_quantum", code: 200 }),
@@ -50909,80 +52718,33 @@ function __c97(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nOTSUPPORTED: __S(16, __c1, 0).pipe(T.Body("NOT_SUPPORTED")),
-          sUPPORTED: __S(16, __c1, 0).pipe(T.Body("SUPPORTED")),
-          timestamps: __S(16, __c1, 0),
+          nOTSUPPORTED: __S(32, __c1, 0).pipe(T.Body("NOT_SUPPORTED")),
+          sUPPORTED: __S(32, __c1, 0).pipe(T.Body("SUPPORTED")),
+          timestamps: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "HttpTimeseriesGroupsPostQuantumResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(1553, __c97, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(3489, __c109, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PostQuantumHttpTimeseriesGroupResponse" });
   }
 }
-function __c98(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/attacks/layer3/timeseries_groups/bitrate",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BitrateAttackLayer3TimeseriesGroupRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          "1_GBPS_TO_10_GBPS": __S(16, __c1, 0).pipe(T.Body("_1_GBPS_TO_10_GBPS")),
-          "10_GBPS_TO_100_GBPS": __S(16, __c1, 0).pipe(T.Body("_10_GBPS_TO_100_GBPS")),
-          "500_MBPS_TO_1_GBPS": __S(16, __c1, 0).pipe(T.Body("_500_MBPS_TO_1_GBPS")),
-          OVER_100_GBPS: __S(16, __c1, 0),
-          timestamps: __S(16, __c1, 0),
-          UNDER_500_MBPS: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "AttacksLayer3TimeseriesGroupsBitrateResponseSerie0" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(1569, __c98, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BitrateAttackLayer3TimeseriesGroupResponse" });
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          updateType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          updateType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/bgp/top/prefixes", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -50995,17 +52757,17 @@ function __c99(j: number): any {
         }),
       ).annotate({ identifier: "BgpTopPrefixesResponseTop0Item" });
     case 2:
-      return S.Array(__S(1585, __c99, 1));
+      return S.Array(__S(3521, __c110, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(4656, __c291, 0),
-          top_0: __S(1586, __c99, 2),
+          meta: __S(9824, __c307, 0),
+          top_0: __S(3522, __c110, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PrefixesBgpTopResponse" });
   }
 }
-function __c100(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51027,37 +52789,82 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "BgpTopAsesPrefixesResponseAsnsItem" });
     case 2:
-      return S.Array(__S(1601, __c100, 1));
+      return S.Array(__S(3553, __c111, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          asns: __S(1602, __c100, 2),
-          meta: __S(1312, __c82, 0),
+          asns: __S(3554, __c111, 2),
+          meta: __S(3008, __c94, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PrefixesBgpTopAsResponse" });
   }
 }
-function __c101(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/bot_class", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BotClassHttpSummaryRequest" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bot: S.String,
+          human: S.String,
+        }),
+      ).annotate({ identifier: "HttpSummaryBotClassResponseSummary0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          summary_0: __S(3616, __c113, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BotClassHttpSummaryResponse" });
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/protocol", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolAs112SummaryRequest" });
   }
 }
-function __c102(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51071,27 +52878,27 @@ function __c102(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(1632, __c102, 0),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(3680, __c115, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolAs112SummaryResponse" });
   }
 }
-function __c103(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/as112/timeseries_groups/protocol", code: 200 }),
@@ -51100,40 +52907,40 @@ function __c103(j: number): any {
       ).annotate({ identifier: "ProtocolAs112TimeseriesGroupRequest" });
   }
 }
-function __c104(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hTTPS: __S(16, __c1, 0).pipe(T.Body("HTTPS")),
-          tCP: __S(16, __c1, 0).pipe(T.Body("TCP")),
-          tLS: __S(16, __c1, 0).pipe(T.Body("TLS")),
-          uDP: __S(16, __c1, 0).pipe(T.Body("UDP")),
+          hTTPS: __S(32, __c1, 0).pipe(T.Body("HTTPS")),
+          tCP: __S(32, __c1, 0).pipe(T.Body("TCP")),
+          tLS: __S(32, __c1, 0).pipe(T.Body("TLS")),
+          uDP: __S(32, __c1, 0).pipe(T.Body("UDP")),
         }),
       ).annotate({ identifier: "As112TimeseriesGroupsProtocolResponseSerie0" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(1664, __c104, 0),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(3744, __c117, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolAs112TimeseriesGroupResponse" });
   }
 }
-function __c105(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/protocol", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -51150,27 +52957,27 @@ function __c105(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(1681, __c105, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(3777, __c118, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolAttackLayer3SummaryResponse" });
   }
 }
-function __c106(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -51185,106 +52992,106 @@ function __c106(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gRE: __S(16, __c1, 0).pipe(T.Body("GRE")),
-          iCMP: __S(16, __c1, 0).pipe(T.Body("ICMP")),
-          tCP: __S(16, __c1, 0).pipe(T.Body("TCP")),
-          timestamps: __S(16, __c1, 0),
-          uDP: __S(16, __c1, 0).pipe(T.Body("UDP")),
+          gRE: __S(32, __c1, 0).pipe(T.Body("GRE")),
+          iCMP: __S(32, __c1, 0).pipe(T.Body("ICMP")),
+          tCP: __S(32, __c1, 0).pipe(T.Body("TCP")),
+          timestamps: __S(32, __c1, 0),
+          uDP: __S(32, __c1, 0).pipe(T.Body("UDP")),
         }),
       ).annotate({ identifier: "AttacksLayer3TimeseriesGroupsProtocolResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(1697, __c106, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(3809, __c119, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolAttackLayer3TimeseriesGroupResponse" });
   }
 }
-function __c107(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/protocol", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolDnsSummaryRequest" });
   }
 }
-function __c108(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/protocol", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ProtocolDnsTimeseriesGroupRequest" });
   }
 }
-function __c109(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/query_type", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "QueryTypeAs112SummaryRequest" });
   }
 }
-function __c110(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/as112/timeseries_groups/query_type", code: 200 }),
@@ -51293,94 +53100,49 @@ function __c110(j: number): any {
       ).annotate({ identifier: "QueryTypeAs112TimeseriesGroupRequest" });
   }
 }
-function __c111(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/bot_class", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BotClassHttpSummaryRequest" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bot: S.String,
-          human: S.String,
-        }),
-      ).annotate({ identifier: "HttpSummaryBotClassResponseSummary0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(1792, __c112, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BotClassHttpSummaryResponse" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/query_type", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "QueryTypeDnsSummaryRequest" });
   }
 }
-function __c114(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/query_type", code: 200 }),
@@ -51389,7 +53151,56 @@ function __c114(j: number): any {
       ).annotate({ identifier: "QueryTypeDnsTimeseriesGroupRequest" });
   }
 }
-function __c115(j: number): any {
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/bot_class", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BotClassHttpTimeseriesGroupRequest" });
+  }
+}
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bot: __S(32, __c1, 0),
+          human: __S(32, __c1, 0),
+          timestamps: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "HttpTimeseriesGroupsBotClassResponseSerie0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(4064, __c127, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BotClassHttpTimeseriesGroupResponse" });
+  }
+}
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51411,7 +53222,7 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "BgpRoutesRealtimeResponseMetaAsnInfoItem" });
     case 2:
-      return S.Array(__S(1841, __c115, 1));
+      return S.Array(__S(4097, __c128, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -51425,7 +53236,7 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "BgpRoutesRealtimeResponseMetaCollectorsItem" });
     case 4:
-      return S.Array(__S(1843, __c115, 3));
+      return S.Array(__S(4099, __c128, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -51438,39 +53249,39 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "BgpRoutesRealtimeResponseMetaPrefixOriginsItem" });
     case 6:
-      return S.Array(__S(1845, __c115, 5));
+      return S.Array(__S(4101, __c128, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          asnInfo: __S(1842, __c115, 2).pipe(T.Body("asn_info")),
-          collectors: __S(1844, __c115, 4),
+          asnInfo: __S(4098, __c128, 2).pipe(T.Body("asn_info")),
+          collectors: __S(4100, __c128, 4),
           dataTime: S.String.pipe(T.Body("data_time")),
-          prefixOrigins: __S(1846, __c115, 6).pipe(T.Body("prefix_origins")),
+          prefixOrigins: __S(4102, __c128, 6).pipe(T.Body("prefix_origins")),
           queryTime: S.String.pipe(T.Body("query_time")),
         }),
       ).annotate({ identifier: "BgpRoutesRealtimeResponseMeta" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          asPath: __S(3936, __c246, 0).pipe(T.Body("as_path")),
+          asPath: __S(8224, __c257, 0).pipe(T.Body("as_path")),
           collector: S.String,
-          communities: __S(16, __c1, 0),
+          communities: __S(32, __c1, 0),
           prefix: S.String,
           timestamp: S.String,
         }),
       ).annotate({ identifier: "BgpRoutesRealtimeResponseRoutesItem" });
     case 9:
-      return S.Array(__S(1848, __c115, 8));
+      return S.Array(__S(4104, __c128, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(1847, __c115, 7),
-          routes: __S(1849, __c115, 9),
+          meta: __S(4103, __c128, 7),
+          routes: __S(4105, __c128, 9),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "RealtimeBgpRouteResponse" });
   }
 }
-function __c116(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51495,59 +53306,59 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "EntitiesAsnsRelResponseRelsItem" });
     case 2:
-      return S.Array(__S(1857, __c116, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(1312, __c82, 0),
-          rels: __S(1858, __c116, 2),
+          meta: __S(3008, __c94, 0),
+          rels: __S(4130, __c129, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "RelEntityAsnResponse" });
   }
 }
-function __c117(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/response_code", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ResponseCodeDnsSummaryRequest" });
   }
 }
-function __c118(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/response_code", code: 200 }),
@@ -51556,43 +53367,43 @@ function __c118(j: number): any {
       ).annotate({ identifier: "ResponseCodeDnsTimeseriesGroupRequest" });
   }
 }
-function __c119(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/response_codes", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ResponseCodesAs112SummaryRequest" });
   }
 }
-function __c120(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -51605,24 +53416,24 @@ function __c120(j: number): any {
       ).annotate({ identifier: "ResponseCodesAs112TimeseriesGroupRequest" });
   }
 }
-function __c121(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/response_ttl", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -51642,31 +53453,31 @@ function __c121(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(1937, __c121, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(4289, __c134, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ResponseTTLDnsSummaryResponse" });
   }
 }
-function __c122(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/response_ttl", code: 200 }),
@@ -51676,82 +53487,33 @@ function __c122(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gt_15m_lte_1h: __S(16, __c1, 0),
-          gt_1d_lte_1w: __S(16, __c1, 0),
-          gt_1h_lte_1d: __S(16, __c1, 0),
-          gt_1m_lte_5m: __S(16, __c1, 0),
-          gt_1w: __S(16, __c1, 0),
-          gt_5m_lte_15m: __S(16, __c1, 0),
-          lte_1m: __S(16, __c1, 0),
+          gt_15m_lte_1h: __S(32, __c1, 0),
+          gt_1d_lte_1w: __S(32, __c1, 0),
+          gt_1h_lte_1d: __S(32, __c1, 0),
+          gt_1m_lte_5m: __S(32, __c1, 0),
+          gt_1w: __S(32, __c1, 0),
+          gt_5m_lte_15m: __S(32, __c1, 0),
+          lte_1m: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "DnsTimeseriesGroupsResponseTtlResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(1953, __c122, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(4321, __c135, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ResponseTTLDnsTimeseriesGroupResponse" });
   }
 }
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/bot_class", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BotClassHttpTimeseriesGroupRequest" });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bot: __S(16, __c1, 0),
-          human: __S(16, __c1, 0),
-          timestamps: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "HttpTimeseriesGroupsBotClassResponseSerie0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(1984, __c124, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BotClassHttpTimeseriesGroupResponse" });
-  }
-}
-function __c125(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           query: S.String.pipe(T.Query()),
-          exclude: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          exclude: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          include: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
         })
@@ -51781,31 +53543,31 @@ function __c125(j: number): any {
         S.Struct({
           geoId: S.String,
           name: S.String,
-          parent: __S(2002, __c125, 2),
+          parent: __S(4354, __c136, 2),
         }),
       ).annotate({ identifier: "SearchGlobalResponseSearchItemEntityCase1" });
     case 4:
-      return S.Union([__S(2001, __c125, 1), __S(2003, __c125, 3)]);
+      return S.Union([__S(4353, __c136, 1), __S(4355, __c136, 3)]);
     case 5:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           name: S.String,
           type: S.String,
-          entity: S.optional(S.NullOr(__S(2004, __c125, 4))),
+          entity: S.optional(S.NullOr(__S(4356, __c136, 4))),
         }),
       ).annotate({ identifier: "SearchGlobalResponseSearchItem" });
     case 6:
-      return S.Array(__S(2005, __c125, 5));
+      return S.Array(__S(4357, __c136, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          search: __S(2006, __c125, 6),
+          search: __S(4358, __c136, 6),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchGlobalResponse" });
   }
 }
-function __c126(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -51823,11 +53585,11 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerAsn: S.Number,
-          providers: __S(3936, __c246, 0),
+          providers: __S(8224, __c257, 0),
         }),
       ).annotate({ identifier: "BgpRpkiAspaSnapshotResponseAspaObjectsItem" });
     case 2:
-      return S.Array(__S(2017, __c126, 1));
+      return S.Array(__S(4385, __c137, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -51839,28 +53601,108 @@ function __c126(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          asnInfo: __S(3904, __c244, 0),
-          aspaObjects: __S(2018, __c126, 2),
-          meta: __S(2019, __c126, 3),
+          asnInfo: __S(8160, __c255, 0),
+          aspaObjects: __S(4386, __c137, 2),
+          meta: __S(4387, __c137, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SnapshotBgpRpkiAspaResponse" });
   }
 }
-function __c127(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          dimension: S.String.pipe(T.Label()),
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          crawlPurpose: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          industry: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+          responseStatus: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatusCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          userAgent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          vertical: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/ai/bots/timeseries_groups/{dimension}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesGroupsRequest" });
+  }
+}
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          timestamps: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesGroupsResponseSerie0" });
+  }
+}
+function __c140(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(4448, __c139, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesGroupsResponse" });
+  }
+}
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          compromised: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/leaked_credential_checks/summary/bot_class",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BotClassLeakedCredentialSummaryRequest" });
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/security/summary/spam", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -51875,28 +53717,28 @@ function __c127(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2033, __c127, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(4545, __c142, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SpamEmailSecuritySummaryResponse" });
   }
 }
-function __c128(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -51910,56 +53752,56 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nOTSPAM: __S(16, __c1, 0).pipe(T.Body("NOT_SPAM")),
-          sPAM: __S(16, __c1, 0).pipe(T.Body("SPAM")),
+          nOTSPAM: __S(32, __c1, 0).pipe(T.Body("NOT_SPAM")),
+          sPAM: __S(32, __c1, 0).pipe(T.Body("SPAM")),
         }),
       ).annotate({ identifier: "EmailSecurityTimeseriesGroupsSpamResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(2049, __c128, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(4577, __c143, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SpamEmailSecurityTimeseriesGroupResponse" });
   }
 }
-function __c129(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/routing/summary/spf", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SpfEmailRoutingSummaryRequest" });
   }
 }
-function __c130(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/email/routing/timeseries_groups/spf", code: 200 }),
@@ -51968,41 +53810,41 @@ function __c130(j: number): any {
       ).annotate({ identifier: "SpfEmailRoutingTimeseriesGroupRequest" });
   }
 }
-function __c131(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/security/summary/spf", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SpfEmailSecuritySummaryRequest" });
   }
 }
-function __c132(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -52015,21 +53857,21 @@ function __c132(j: number): any {
       ).annotate({ identifier: "SpfEmailSecurityTimeseriesGroupRequest" });
   }
 }
-function __c133(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/security/summary/spoof", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -52044,28 +53886,28 @@ function __c133(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2129, __c133, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(4737, __c148, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SpoofEmailSecuritySummaryResponse" });
   }
 }
-function __c134(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -52079,100 +53921,20 @@ function __c134(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nOTSPOOF: __S(16, __c1, 0).pipe(T.Body("NOT_SPOOF")),
-          sPOOF: __S(16, __c1, 0).pipe(T.Body("SPOOF")),
+          nOTSPOOF: __S(32, __c1, 0).pipe(T.Body("NOT_SPOOF")),
+          sPOOF: __S(32, __c1, 0).pipe(T.Body("SPOOF")),
         }),
       ).annotate({ identifier: "EmailSecurityTimeseriesGroupsSpoofResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(2145, __c134, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(4769, __c149, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SpoofEmailSecurityTimeseriesGroupResponse" });
   }
 }
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          crawlPurpose: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          industry: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-          responseStatus: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatusCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          userAgent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          vertical: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/ai/bots/timeseries_groups/{dimension}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesGroupsRequest" });
-  }
-}
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          timestamps: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesGroupsResponseSerie0" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(2176, __c136, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AiTimeseriesGroupsTimeseriesGroupsResponse" });
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          compromised: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/leaked_credential_checks/summary/bot_class",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BotClassLeakedCredentialSummaryRequest" });
-  }
-}
-function __c139(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52210,22 +53972,22 @@ function __c139(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(1312, __c82, 0),
-          stats: __S(2225, __c139, 1),
+          meta: __S(3008, __c94, 0),
+          stats: __S(4801, __c150, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "StatsBgpRouteResponse" });
   }
 }
-function __c140(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           date: S.optional(S.String.pipe(T.Query())),
-          domainCategory: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          domainCategory: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/agent_readiness/summary/{dimension}", code: 200 }),
@@ -52236,33 +53998,57 @@ function __c140(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.String,
-          domainCategories: __S(4433, __c277, 1),
+          domainCategories: __S(9377, __c293, 1),
           lastUpdated: S.String,
           normalization: S.String,
           successfulDomains: S.Number,
           totalDomains: S.Number,
-          units: __S(49, __c3, 1),
+          units: __S(97, __c3, 1),
         }),
       ).annotate({ identifier: "AgentReadinessSummaryResponseMeta" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(2241, __c140, 1),
-          summary_0: __S(96, __c6, 0),
+          meta: __S(4833, __c151, 1),
+          summary_0: __S(256, __c8, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryAgentReadinessResponse" });
   }
 }
-function __c141(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          compromised: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/leaked_credential_checks/timeseries_groups/bot_class",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BotClassLeakedCredentialTimeseriesGroupRequest" });
+  }
+}
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ai/markdown_for_agents/summary", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -52276,84 +54062,84 @@ function __c141(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2257, __c141, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(4897, __c153, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryAiMarkdownForAgentResponse" });
   }
 }
-function __c142(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          crawlPurpose: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          crawlPurpose: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          industry: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          industry: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatus: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatusCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          userAgent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          vertical: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatus: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatusCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          userAgent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          vertical: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ai/bots/summary/{dimension}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryAiTimeseriesGroupRequest" });
   }
 }
-function __c143(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          bot: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          botKind: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          botOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botVerificationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          bot: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          botKind: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          botOperator: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botVerificationStatus: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/bots/summary/{dimension}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryBotRequest" });
   }
 }
-function __c144(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          botOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          clientType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          botOperator: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          clientType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          industry: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          industry: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatus: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatusCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          vertical: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatus: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatusCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          vertical: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/bots/crawlers/summary/{dimension}", code: 200 }),
@@ -52362,34 +54148,34 @@ function __c144(j: number): any {
       ).annotate({ identifier: "SummaryBotWebCrawlerRequest" });
   }
 }
-function __c145(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          ca: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          caOwner: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          duration: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          entryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          expirationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ca: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          caOwner: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          duration: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          entryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          expirationStatus: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          hasIps: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          hasWildcards: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
+          hasIps: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          hasWildcards: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          log: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          logApi: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          logOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          log: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          logApi: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          logOperator: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          publicKeyAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          signatureAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          uniqueEntries: S.optional(__S(5152, __c322, 0).pipe(T.Query(), T.StringEncoded())),
-          validationLevel: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          publicKeyAlgorithm: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          signatureAlgorithm: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          uniqueEntries: S.optional(__S(10784, __c337, 0).pipe(T.Query(), T.StringEncoded())),
+          validationLevel: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ct/summary/{dimension}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -52445,38 +54231,38 @@ function __c145(j: number): any {
       ).annotate({ identifier: "CtSummaryResponseSummary0Case7" });
     case 7:
       return S.Union([
-        __S(96, __c6, 0),
-        __S(2321, __c145, 1),
-        __S(2322, __c145, 2),
-        __S(2323, __c145, 3),
-        __S(2324, __c145, 4),
-        __S(3728, __c233, 0),
-        __S(2325, __c145, 5),
-        __S(2326, __c145, 6),
+        __S(256, __c8, 0),
+        __S(5025, __c157, 1),
+        __S(5026, __c157, 2),
+        __S(5027, __c157, 3),
+        __S(5028, __c157, 4),
+        __S(7552, __c236, 0),
+        __S(5029, __c157, 5),
+        __S(5030, __c157, 6),
       ]);
     case 8:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2327, __c145, 7),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(5031, __c157, 7),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryCtResponse" });
   }
 }
-function __c146(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/netflows/summary", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -52491,23 +54277,23 @@ function __c146(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2337, __c146, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(5057, __c158, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryNetflowResponse" });
   }
 }
-function __c147(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -52520,20 +54306,20 @@ function __c147(j: number): any {
       ).annotate({ identifier: "SummaryPostQuantumOriginRequest" });
   }
 }
-function __c148(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           metric: S.String.pipe(T.Query()),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/quality/iqi/summary", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -52549,47 +54335,23 @@ function __c148(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2369, __c148, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(5121, __c160, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryQualityIqiResponse" });
   }
 }
-function __c149(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          compromised: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/leaked_credential_checks/timeseries_groups/bot_class",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BotClassLeakedCredentialTimeseriesGroupRequest" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/quality/speed/summary", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -52609,25 +54371,25 @@ function __c150(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2401, __c150, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(5153, __c161, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryQualitySpeedResponse" });
   }
 }
-function __c151(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/tcp_resets_timeouts/summary", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -52645,234 +54407,18 @@ function __c151(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2417, __c151, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(5185, __c162, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryTcpResetsTimeoutResponse" });
   }
 }
-function __c152(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/ai/inference/summary/{dimension}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SummaryV2AiInferenceRequest" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/{dimension}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SummaryV2As112Request" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/{dimension}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SummaryV2AttackLayer3Request" });
-  }
-}
-function __c155(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/{dimension}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SummaryV2AttackLayer7Request" });
-  }
-}
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseTtl: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/{dimension}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SummaryV2DnsRequest" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/email/routing/summary/{dimension}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SummaryV2EmailRoutingRequest" });
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/email/security/summary/{dimension}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SummaryV2EmailSecurityRequest" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dimension: S.String.pipe(T.Label()),
-          apiTraffic: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/{dimension}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SummaryV2HttpRequest" });
-  }
-}
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           compareDateRange: S.optional(S.String.pipe(T.Query())),
           date: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
@@ -52898,7 +54444,7 @@ function __c160(j: number): any {
         }),
       ).annotate({ identifier: "EntitiesAsnsBotnetThreatFeedResponseAsesItem" });
     case 2:
-      return S.Array(__S(2561, __c160, 1));
+      return S.Array(__S(5217, __c163, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -52910,29 +54456,245 @@ function __c160(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ases: __S(2562, __c160, 2),
-          meta: __S(2563, __c160, 3),
+          ases: __S(5218, __c163, 2),
+          meta: __S(5219, __c163, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BotnetThreatFeedEntityAsnResponse" });
   }
 }
-function __c161(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          compromised: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/ai/inference/summary/{dimension}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SummaryV2AiInferenceRequest" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/{dimension}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SummaryV2As112Request" });
+  }
+}
+function __c166(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/{dimension}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SummaryV2AttackLayer3Request" });
+  }
+}
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/{dimension}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SummaryV2AttackLayer7Request" });
+  }
+}
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dnssec: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecAware: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseTtl: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/{dimension}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SummaryV2DnsRequest" });
+  }
+}
+function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/email/routing/summary/{dimension}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SummaryV2EmailRoutingRequest" });
+  }
+}
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/email/security/summary/{dimension}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SummaryV2EmailSecurityRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          apiTraffic: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/{dimension}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SummaryV2HttpRequest" });
+  }
+}
+function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          compromised: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -52945,31 +54707,69 @@ function __c161(j: number): any {
       ).annotate({ identifier: "SummaryV2LeakedCredentialRequest" });
   }
 }
-function __c162(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          product: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          product: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/netflows/summary/{dimension}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SummaryV2NetflowRequest" });
   }
 }
-function __c163(j: number): any {
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/verified_bots/top/bots", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BotsVerifiedBotTopRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          botCategory: S.String,
+          botName: S.String,
+          botOwner: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "VerifiedBotsTopBotsResponseTop0Item" });
+    case 2:
+      return S.Array(__S(5569, __c174, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          top_0: __S(5570, __c174, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BotsVerifiedBotTopResponse" });
+  }
+}
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -52990,7 +54790,7 @@ function __c163(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bugs: __S(2609, __c163, 1),
+          bugs: __S(5601, __c175, 1),
           host: S.String,
           kex: S.Number,
           kexName: S.String,
@@ -52999,21 +54799,21 @@ function __c163(j: number): any {
       ).annotate({ identifier: "SupportPostQuantumTlsResponse" });
   }
 }
-function __c164(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/attacks/layer3/top/locations/target", code: 200 }),
@@ -53022,7 +54822,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "TargetAttackLayer3TopLocationRequest" });
   }
 }
-function __c165(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -53034,29 +54834,29 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "AttacksLayer3TopLocationsTargetResponseTop0Item" });
     case 1:
-      return S.Array(__S(2640, __c165, 0));
+      return S.Array(__S(5664, __c177, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(2641, __c165, 1),
+          meta: __S(224, __c7, 0),
+          top_0: __S(5665, __c177, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TargetAttackLayer3TopLocationResponse" });
   }
 }
-function __c166(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/attacks/layer7/top/locations/target", code: 200 }),
@@ -53065,35 +54865,35 @@ function __c166(j: number): any {
       ).annotate({ identifier: "TargetAttackLayer7TopLocationRequest" });
   }
 }
-function __c167(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ai/inference/summary/task", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TaskAiInferenceSummaryRequest" });
   }
 }
-function __c168(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/ai/inference/timeseries_groups/task", code: 200 }),
@@ -53102,21 +54902,21 @@ function __c168(j: number): any {
       ).annotate({ identifier: "TaskAiInferenceTimeseriesGroupSummaryRequest" });
   }
 }
-function __c169(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -53139,28 +54939,28 @@ function __c169(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(2705, __c169, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(5793, __c181, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ThreatCategoryEmailSecuritySummaryResponse" });
   }
 }
-function __c170(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -53174,352 +54974,19 @@ function __c170(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          brandImpersonation: __S(16, __c1, 0).pipe(T.Body("BrandImpersonation")),
-          credentialHarvester: __S(16, __c1, 0).pipe(T.Body("CredentialHarvester")),
-          identityDeception: __S(16, __c1, 0).pipe(T.Body("IdentityDeception")),
-          link: __S(16, __c1, 0).pipe(T.Body("Link")),
+          brandImpersonation: __S(32, __c1, 0).pipe(T.Body("BrandImpersonation")),
+          credentialHarvester: __S(32, __c1, 0).pipe(T.Body("CredentialHarvester")),
+          identityDeception: __S(32, __c1, 0).pipe(T.Body("IdentityDeception")),
+          link: __S(32, __c1, 0).pipe(T.Body("Link")),
         }),
       ).annotate({ identifier: "EmailSecurityTimeseriesGroupsThreatCategoryResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(2721, __c170, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(5825, __c182, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ThreatCategoryEmailSecurityTimeseriesGroupResponse" });
-  }
-}
-function __c171(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          crawlPurpose: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          industry: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatus: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatusCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          userAgent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          vertical: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/ai/bots/timeseries", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesAiBotRequest" });
-  }
-}
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/verified_bots/top/bots", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BotsVerifiedBotTopRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          botCategory: S.String,
-          botName: S.String,
-          botOwner: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "VerifiedBotsTopBotsResponseTop0Item" });
-    case 2:
-      return S.Array(__S(2753, __c172, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(2754, __c172, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BotsVerifiedBotTopResponse" });
-  }
-}
-function __c173(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/ai/markdown_for_agents/timeseries", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesAiMarkdownForAgentRequest" });
-  }
-}
-function __c174(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/as112/timeseries", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesAs112Request" });
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          metric: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/timeseries", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesAttackLayer3Request" });
-  }
-}
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          normalization: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/timeseries", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesAttackLayer7Request" });
-  }
-}
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          timestamps: __S(16, __c1, 0),
-          values: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "AttacksLayer7TimeseriesResponseSerie0" });
-  }
-}
-function __c178(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(2832, __c177, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesAttackLayer7Response" });
-  }
-}
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          prefix: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          updateType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/bgp/timeseries", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesBgpRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.String,
-          confidenceInfo: __S(66, __c4, 2),
-          dateRange: __S(33, __c2, 1),
-          lastUpdated: S.String,
-        }),
-      ).annotate({ identifier: "BgpTimeseriesResponseMeta" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(2865, __c179, 1),
-          serie_0: __S(2832, __c177, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesBgpResponse" });
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          includeDelay: S.optional(S.Boolean.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/bgp/ips/timeseries", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesBgpIpRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          entriesCount: S.Number.pipe(T.Body("entries_count")),
-          path: S.String,
-          timestamp: S.Number,
-        }),
-      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelayAsnDataLatest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          delaySecs: S.Number,
-          delayStr: S.String,
-          healthy: S.Boolean,
-          latest: __S(2881, __c180, 1),
-        }),
-      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelayAsnData" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          timestamp: S.Number,
-        }),
-      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelayCountryDataLatest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          delaySecs: S.Number,
-          delayStr: S.String,
-          healthy: S.Boolean,
-          latest: __S(2883, __c180, 3),
-        }),
-      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelayCountryData" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          asnData: __S(2882, __c180, 2).pipe(T.Body("asn_data")),
-          countryData: __S(2884, __c180, 4).pipe(T.Body("country_data")),
-          healthy: S.Boolean,
-          nowTs: S.Number,
-        }),
-      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelay" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.String,
-          confidenceInfo: __S(66, __c4, 2),
-          dateRange: __S(33, __c2, 1),
-          lastUpdated: S.String,
-          normalization: S.String,
-          units: __S(49, __c3, 1),
-          delay: S.optional(S.NullOr(__S(2885, __c180, 5))),
-        }),
-      ).annotate({ identifier: "BgpIpsTimeseriesResponseMeta" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          ipv4: __S(16, __c1, 0),
-          ipv6: __S(16, __c1, 0),
-          timestamps: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "BgpIpsTimeseriesResponseSerie0" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(2886, __c180, 6),
-          serie_0: __S(2887, __c180, 7),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesBgpIpResponse" });
-  }
-}
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dateEnd: S.optional(S.String.pipe(T.Query())),
-          dateStart: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          rir: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/bgp/rpki/aspa/timeseries", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesBgpRpkiAspaRequest" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(3920, __c245, 0),
-          serie_0: __S(2832, __c177, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesBgpRpkiAspaResponse" });
   }
 }
 function __c183(j: number): any {
@@ -53527,17 +54994,27 @@ function __c183(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(S.String.pipe(T.Query())),
-          dateStart: S.optional(S.String.pipe(T.Query())),
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          crawlPurpose: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          metric: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          industry: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatus: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatusCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          userAgent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          vertical: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
-          .pipe(T.Http({ method: "GET", uri: "/radar/bgp/rpki/roas/timeseries", code: 200 }))
+          .pipe(T.Http({ method: "GET", uri: "/radar/ai/bots/timeseries", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesBgpRpkiRoaRequest" });
+      ).annotate({ identifier: "TimeseriesAiBotRequest" });
   }
 }
 function __c184(j: number): any {
@@ -53546,23 +55023,17 @@ function __c184(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          bot: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          botKind: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          botOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botVerificationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
-          .pipe(T.Http({ method: "GET", uri: "/radar/bots/timeseries", code: 200 }))
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/ai/markdown_for_agents/timeseries", code: 200 }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesBotRequest" });
+      ).annotate({ identifier: "TimeseriesAiMarkdownForAgentRequest" });
   }
 }
 function __c185(j: number): any {
@@ -53571,30 +55042,20 @@ function __c185(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          ca: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          caOwner: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          duration: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          entryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          expirationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          hasIps: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          hasWildcards: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          log: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          logApi: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          logOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          publicKeyAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          signatureAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          uniqueEntries: S.optional(__S(5152, __c322, 0).pipe(T.Query(), T.StringEncoded())),
-          validationLevel: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
-          .pipe(T.Http({ method: "GET", uri: "/radar/ct/timeseries", code: 200 }))
+          .pipe(T.Http({ method: "GET", uri: "/radar/as112/timeseries", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesCtRequest" });
+      ).annotate({ identifier: "TimeseriesAs112Request" });
   }
 }
 function __c186(j: number): any {
@@ -53603,23 +55064,23 @@ function __c186(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -53638,31 +55099,23 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseTtl: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          metric: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
-          .pipe(T.Http({ method: "GET", uri: "/radar/dns/timeseries", code: 200 }))
+          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/timeseries", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TimeseriesDnsRequest" });
+      ).annotate({ identifier: "TimeseriesAttackLayer3Request" });
   }
 }
 function __c188(j: number): any {
@@ -53670,25 +55123,334 @@ function __c188(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesAttackLayer7Request" });
+  }
+}
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          timestamps: __S(32, __c1, 0),
+          values: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "AttacksLayer7TimeseriesResponseSerie0" });
+  }
+}
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(6048, __c189, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesAttackLayer7Response" });
+  }
+}
+function __c191(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          prefix: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          updateType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/bgp/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesBgpRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.String,
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
+          lastUpdated: S.String,
+        }),
+      ).annotate({ identifier: "BgpTimeseriesResponseMeta" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(6113, __c191, 1),
+          serie_0: __S(6048, __c189, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesBgpResponse" });
+  }
+}
+function __c192(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          includeDelay: S.optional(S.Boolean.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/bgp/ips/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesBgpIpRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          entriesCount: S.Number.pipe(T.Body("entries_count")),
+          path: S.String,
+          timestamp: S.Number,
+        }),
+      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelayAsnDataLatest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          delaySecs: S.Number,
+          delayStr: S.String,
+          healthy: S.Boolean,
+          latest: __S(6145, __c192, 1),
+        }),
+      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelayAsnData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          timestamp: S.Number,
+        }),
+      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelayCountryDataLatest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          delaySecs: S.Number,
+          delayStr: S.String,
+          healthy: S.Boolean,
+          latest: __S(6147, __c192, 3),
+        }),
+      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelayCountryData" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          asnData: __S(6146, __c192, 2).pipe(T.Body("asn_data")),
+          countryData: __S(6148, __c192, 4).pipe(T.Body("country_data")),
+          healthy: S.Boolean,
+          nowTs: S.Number,
+        }),
+      ).annotate({ identifier: "BgpIpsTimeseriesResponseMetaDelay" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.String,
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
+          lastUpdated: S.String,
+          normalization: S.String,
+          units: __S(97, __c3, 1),
+          delay: S.optional(S.NullOr(__S(6149, __c192, 5))),
+        }),
+      ).annotate({ identifier: "BgpIpsTimeseriesResponseMeta" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4: __S(32, __c1, 0),
+          ipv6: __S(32, __c1, 0),
+          timestamps: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "BgpIpsTimeseriesResponseSerie0" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(6150, __c192, 6),
+          serie_0: __S(6151, __c192, 7),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesBgpIpResponse" });
+  }
+}
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dateEnd: S.optional(S.String.pipe(T.Query())),
+          dateStart: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          rir: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/bgp/rpki/aspa/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesBgpRpkiAspaRequest" });
+  }
+}
+function __c194(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(8192, __c256, 0),
+          serie_0: __S(6048, __c189, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesBgpRpkiAspaResponse" });
+  }
+}
+function __c195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(S.String.pipe(T.Query())),
+          dateStart: S.optional(S.String.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          metric: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/bgp/rpki/roas/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesBgpRpkiRoaRequest" });
+  }
+}
+function __c196(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          bot: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          botKind: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          botOperator: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botVerificationStatus: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/bots/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesBotRequest" });
+  }
+}
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          ca: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          caOwner: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          duration: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          entryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          expirationStatus: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          hasIps: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          hasWildcards: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          log: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          logApi: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          logOperator: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          publicKeyAlgorithm: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          signatureAlgorithm: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          uniqueEntries: S.optional(__S(10784, __c337, 0).pipe(T.Query(), T.StringEncoded())),
+          validationLevel: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/ct/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesCtRequest" });
+  }
+}
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dnssec: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecAware: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseTtl: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/dns/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TimeseriesDnsRequest" });
+  }
+}
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          crawlPurpose: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          crawlPurpose: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          industry: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          industry: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          responseStatus: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatusCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          userAgent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          vertical: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          responseStatus: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatusCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          userAgent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          vertical: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -53701,27 +55463,66 @@ function __c188(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsAiBotRequest" });
   }
 }
-function __c189(j: number): any {
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/top/browser_family", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BrowserFamilyHttpTopRequest" });
+  }
+}
+function __c201(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          top_0: __S(97, __c3, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BrowserFamilyHttpTopResponse" });
+  }
+}
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          bot: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          botKind: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          botOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botVerificationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          bot: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          botKind: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          botOperator: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botVerificationStatus: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/bots/timeseries_groups/{dimension}", code: 200 }),
@@ -53730,26 +55531,26 @@ function __c189(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsBotRequest" });
   }
 }
-function __c190(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          botOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          clientType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          botOperator: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          clientType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          industry: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          industry: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          responseStatus: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          responseStatusCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          vertical: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          responseStatus: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          responseStatusCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          vertical: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -53762,35 +55563,35 @@ function __c190(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsBotWebCrawlerRequest" });
   }
 }
-function __c191(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          ca: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          caOwner: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          duration: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          entryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          expirationStatus: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ca: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          caOwner: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          duration: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          entryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          expirationStatus: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          hasIps: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          hasWildcards: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
+          hasIps: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          hasWildcards: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          log: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          logApi: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          logOperator: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          log: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          logApi: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          logOperator: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          publicKeyAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          signatureAlgorithm: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          uniqueEntries: S.optional(__S(5152, __c322, 0).pipe(T.Query(), T.StringEncoded())),
-          validationLevel: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          publicKeyAlgorithm: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          signatureAlgorithm: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          uniqueEntries: S.optional(__S(10784, __c337, 0).pipe(T.Query(), T.StringEncoded())),
+          validationLevel: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/ct/timeseries_groups/{dimension}", code: 200 }),
@@ -53800,92 +55601,92 @@ function __c191(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rfc6962: __S(16, __c1, 0),
-          static: __S(16, __c1, 0),
+          rfc6962: __S(32, __c1, 0),
+          static: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case1" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gt_121d: __S(16, __c1, 0),
-          gt_16d_lte_31d: __S(16, __c1, 0),
-          gt_31d_lte_91d: __S(16, __c1, 0),
-          gt_3d_lte_16d: __S(16, __c1, 0),
-          gt_91d_lte_121d: __S(16, __c1, 0),
-          lte_3d: __S(16, __c1, 0),
+          gt_121d: __S(32, __c1, 0),
+          gt_16d_lte_31d: __S(32, __c1, 0),
+          gt_31d_lte_91d: __S(32, __c1, 0),
+          gt_3d_lte_16d: __S(32, __c1, 0),
+          gt_91d_lte_121d: __S(32, __c1, 0),
+          lte_3d: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case2" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cERTIFICATE: __S(16, __c1, 0).pipe(T.Body("CERTIFICATE")),
-          pRECERTIFICATE: __S(16, __c1, 0).pipe(T.Body("PRECERTIFICATE")),
+          cERTIFICATE: __S(32, __c1, 0).pipe(T.Body("CERTIFICATE")),
+          pRECERTIFICATE: __S(32, __c1, 0).pipe(T.Body("PRECERTIFICATE")),
         }),
       ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case3" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          eXPIRED: __S(16, __c1, 0).pipe(T.Body("EXPIRED")),
-          vALID: __S(16, __c1, 0).pipe(T.Body("VALID")),
+          eXPIRED: __S(32, __c1, 0).pipe(T.Body("EXPIRED")),
+          vALID: __S(32, __c1, 0).pipe(T.Body("VALID")),
         }),
       ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case4" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dSA: __S(16, __c1, 0).pipe(T.Body("DSA")),
-          eCDSA: __S(16, __c1, 0).pipe(T.Body("ECDSA")),
-          rSA: __S(16, __c1, 0).pipe(T.Body("RSA")),
+          dSA: __S(32, __c1, 0).pipe(T.Body("DSA")),
+          eCDSA: __S(32, __c1, 0).pipe(T.Body("ECDSA")),
+          rSA: __S(32, __c1, 0).pipe(T.Body("RSA")),
         }),
       ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case6" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          domain: __S(16, __c1, 0),
-          extended: __S(16, __c1, 0),
-          organization: __S(16, __c1, 0),
-          unknown: __S(16, __c1, 0),
+          domain: __S(32, __c1, 0),
+          extended: __S(32, __c1, 0),
+          organization: __S(32, __c1, 0),
+          unknown: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "CtTimeseriesGroupsResponseSerie0Case7" });
     case 7:
       return S.Union([
-        __S(2176, __c136, 0),
-        __S(3057, __c191, 1),
-        __S(3058, __c191, 2),
-        __S(3059, __c191, 3),
-        __S(3060, __c191, 4),
-        __S(3792, __c237, 0),
-        __S(3061, __c191, 5),
-        __S(3062, __c191, 6),
+        __S(4448, __c139, 0),
+        __S(6529, __c204, 1),
+        __S(6530, __c204, 2),
+        __S(6531, __c204, 3),
+        __S(6532, __c204, 4),
+        __S(7936, __c248, 0),
+        __S(6533, __c204, 5),
+        __S(6534, __c204, 6),
       ]);
     case 8:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(3063, __c191, 7),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(6535, __c204, 7),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TimeseriesGroupsCtResponse" });
   }
 }
-function __c192(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          product: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          product: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -53898,17 +55699,17 @@ function __c192(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsNetflowRequest" });
   }
 }
-function __c193(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -53921,42 +55722,42 @@ function __c193(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsPostQuantumOriginRequest" });
   }
 }
-function __c194(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           metric: S.String.pipe(T.Query()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           interpolation: S.optional(S.Boolean.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/quality/iqi/timeseries_groups", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TimeseriesGroupsQualityIqiRequest" });
   }
 }
-function __c195(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          domainCategory: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          domains: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          domainCategory: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          domains: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           rankingType: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ranking/timeseries_groups", code: 200 }))
@@ -53964,18 +55765,18 @@ function __c195(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsRankingRequest" });
   }
 }
-function __c196(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          serviceCategory: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          serviceCategory: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -53988,59 +55789,20 @@ function __c196(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsRankingInternetServiceRequest" });
   }
 }
-function __c197(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/top/browser_family", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BrowserFamilyHttpTopRequest" });
-  }
-}
-function __c198(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(49, __c3, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BrowserFamilyHttpTopResponse" });
-  }
-}
-function __c199(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54054,39 +55816,39 @@ function __c199(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          laterInFlow: __S(16, __c1, 0).pipe(T.Body("later_in_flow")),
-          noMatch: __S(16, __c1, 0).pipe(T.Body("no_match")),
-          postAck: __S(16, __c1, 0).pipe(T.Body("post_ack")),
-          postPsh: __S(16, __c1, 0).pipe(T.Body("post_psh")),
-          postSyn: __S(16, __c1, 0).pipe(T.Body("post_syn")),
-          timestamps: __S(16, __c1, 0),
+          laterInFlow: __S(32, __c1, 0).pipe(T.Body("later_in_flow")),
+          noMatch: __S(32, __c1, 0).pipe(T.Body("no_match")),
+          postAck: __S(32, __c1, 0).pipe(T.Body("post_ack")),
+          postPsh: __S(32, __c1, 0).pipe(T.Body("post_psh")),
+          postSyn: __S(32, __c1, 0).pipe(T.Body("post_syn")),
+          timestamps: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "TcpResetsTimeoutsTimeseriesGroupsResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(3185, __c199, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(6721, __c210, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TimeseriesGroupsTcpResetsTimeoutResponse" });
   }
 }
-function __c200(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -54100,24 +55862,54 @@ function __c200(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2AiInferenceRequest" });
   }
 }
-function __c201(j: number): any {
+function __c212(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/browser", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BrowserHttpTimeseriesGroupRequest" });
+  }
+}
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/as112/timeseries_groups/{dimension}", code: 200 }),
@@ -54126,25 +55918,25 @@ function __c201(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2As112Request" });
   }
 }
-function __c202(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54157,27 +55949,27 @@ function __c202(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2AttackLayer3Request" });
   }
 }
-function __c203(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -54191,36 +55983,36 @@ function __c203(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2AttackLayer7Request" });
   }
 }
-function __c204(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dnssec: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecAware: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseTtl: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseTtl: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/{dimension}", code: 200 }),
@@ -54229,25 +56021,25 @@ function __c204(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2DnsRequest" });
   }
 }
-function __c205(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54260,24 +56052,24 @@ function __c205(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2EmailRoutingRequest" });
   }
 }
-function __c206(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54290,34 +56082,34 @@ function __c206(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2EmailSecurityRequest" });
   }
 }
-function __c207(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          apiTraffic: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          apiTraffic: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/{dimension}", code: 200 }),
@@ -54326,25 +56118,25 @@ function __c207(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2HttpRequest" });
   }
 }
-function __c208(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          checkResult: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          compromised: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          checkResult: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          compromised: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -54358,109 +56150,108 @@ function __c208(j: number): any {
       ).annotate({ identifier: "TimeseriesGroupsV2LeakedCredentialRequest" });
   }
 }
-function __c209(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          apiTraffic: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          contentType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/browser", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BrowserHttpTimeseriesGroupRequest" });
-  }
-}
-function __c210(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          apiTraffic: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          contentType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/http/timeseries", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TimeseriesHttpRequest" });
   }
 }
-function __c211(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          product: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          product: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/netflows/timeseries", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TimeseriesNetflowRequest" });
   }
 }
-function __c212(j: number): any {
+function __c223(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/top/browser", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BrowserHttpTopRequest" });
+  }
+}
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           nameserver: S.optional(S.String.pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54473,23 +56264,23 @@ function __c212(j: number): any {
       ).annotate({ identifier: "TldsPerformanceSummaryRequest" });
   }
 }
-function __c213(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dimension: S.String.pipe(T.Label()),
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           nameserver: S.optional(S.String.pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54502,20 +56293,20 @@ function __c213(j: number): any {
       ).annotate({ identifier: "TldsPerformanceTimeseriesGroupsRequest" });
   }
 }
-function __c214(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/email/security/summary/tls_version", code: 200 }),
@@ -54534,27 +56325,27 @@ function __c214(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(3425, __c214, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(7233, __c226, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TlsVersionEmailSecuritySummaryResponse" });
   }
 }
-function __c215(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54568,42 +56359,42 @@ function __c215(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          TLS_1_0: __S(16, __c1, 0).pipe(T.Body("TLS 1.0")),
-          TLS_1_1: __S(16, __c1, 0).pipe(T.Body("TLS 1.1")),
-          TLS_1_2: __S(16, __c1, 0).pipe(T.Body("TLS 1.2")),
-          TLS_1_3: __S(16, __c1, 0).pipe(T.Body("TLS 1.3")),
+          TLS_1_0: __S(32, __c1, 0).pipe(T.Body("TLS 1.0")),
+          TLS_1_1: __S(32, __c1, 0).pipe(T.Body("TLS 1.1")),
+          TLS_1_2: __S(32, __c1, 0).pipe(T.Body("TLS 1.2")),
+          TLS_1_3: __S(32, __c1, 0).pipe(T.Body("TLS 1.3")),
         }),
       ).annotate({ identifier: "EmailSecurityTimeseriesGroupsTlsVersionResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(3441, __c215, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(7265, __c227, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TlsVersionEmailSecurityTimeseriesGroupResponse" });
   }
 }
-function __c216(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/tls_version", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -54621,34 +56412,34 @@ function __c216(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(3457, __c216, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(7297, __c228, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TlsVersionHttpSummaryResponse" });
   }
 }
-function __c217(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/tls_version", code: 200 }),
@@ -54658,34 +56449,34 @@ function __c217(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timestamps: __S(16, __c1, 0),
-          TLS_1_0: __S(16, __c1, 0).pipe(T.Body("TLS 1.0")),
-          TLS_1_1: __S(16, __c1, 0).pipe(T.Body("TLS 1.1")),
-          TLS_1_2: __S(16, __c1, 0).pipe(T.Body("TLS 1.2")),
-          TLS_1_3: __S(16, __c1, 0).pipe(T.Body("TLS 1.3")),
-          tLSQUIC: __S(16, __c1, 0).pipe(T.Body("TLS QUIC")),
+          timestamps: __S(32, __c1, 0),
+          TLS_1_0: __S(32, __c1, 0).pipe(T.Body("TLS 1.0")),
+          TLS_1_1: __S(32, __c1, 0).pipe(T.Body("TLS 1.1")),
+          TLS_1_2: __S(32, __c1, 0).pipe(T.Body("TLS 1.2")),
+          TLS_1_3: __S(32, __c1, 0).pipe(T.Body("TLS 1.3")),
+          tLSQUIC: __S(32, __c1, 0).pipe(T.Body("TLS QUIC")),
         }),
       ).annotate({ identifier: "HttpTimeseriesGroupsTlsVersionResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(3473, __c217, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(7329, __c229, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TlsVersionHttpTimeseriesGroupResponse" });
   }
 }
-function __c218(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          domainCategory: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          date: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          domainCategory: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           rankingType: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ranking/top", code: 200 }))
@@ -54700,44 +56491,44 @@ function __c218(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          confidenceInfo: __S(66, __c4, 2),
-          dateRange: __S(33, __c2, 1),
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
           lastUpdated: S.String,
           normalization: S.String,
-          top_0: __S(3489, __c218, 1),
-          units: __S(49, __c3, 1),
+          top_0: __S(7361, __c230, 1),
+          units: __S(97, __c3, 1),
         }),
       ).annotate({ identifier: "RankingTopResponseMeta" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(5313, __c332, 1),
+          categories: __S(609, __c19, 1),
           domain: S.String,
           rank: S.Number,
           pctRankChange: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "RankingTopResponseTop0Item" });
     case 4:
-      return S.Array(__S(3491, __c218, 3));
+      return S.Array(__S(7363, __c230, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(3490, __c218, 2),
-          top_0: __S(3492, __c218, 4),
+          meta: __S(7362, __c230, 2),
+          top_0: __S(7364, __c230, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TopRankingResponse" });
   }
 }
-function __c219(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          date: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          serviceCategory: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          serviceCategory: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ranking/internet_services/top", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -54752,12 +56543,12 @@ function __c219(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          confidenceInfo: __S(66, __c4, 2),
-          dateRange: __S(33, __c2, 1),
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
           lastUpdated: S.String,
           normalization: S.String,
-          top_0: __S(3505, __c219, 1),
-          units: __S(49, __c3, 1),
+          top_0: __S(7393, __c231, 1),
+          units: __S(97, __c3, 1),
         }),
       ).annotate({ identifier: "RankingInternetServicesTopResponseMeta" });
     case 3:
@@ -54768,52 +56559,23 @@ function __c219(j: number): any {
         }),
       ).annotate({ identifier: "RankingInternetServicesTopResponseTop0Item" });
     case 4:
-      return S.Array(__S(3507, __c219, 3));
+      return S.Array(__S(7395, __c231, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(3506, __c219, 2),
-          top_0: __S(3508, __c219, 4),
+          meta: __S(7394, __c231, 2),
+          top_0: __S(7396, __c231, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TopRankingInternetServiceResponse" });
   }
 }
-function __c220(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/top/browser", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BrowserHttpTopRequest" });
-  }
-}
-function __c221(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          files: __S(16, __c1, 0),
+          files: __S(32, __c1, 0),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/ai/tomarkdown", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -54829,48 +56591,94 @@ function __c221(j: number): any {
         }),
       ).annotate({ identifier: "AiToMarkdownCreateResultItem" });
     case 2:
-      return S.Array(__S(3537, __c221, 1));
+      return S.Array(__S(7425, __c232, 1));
     case 3:
       return S.suspend(() =>
-        __S(3538, __c221, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(7426, __c232, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TransformToMarkdownResponse" });
   }
 }
-function __c222(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/ai/bots/summary/user_agent", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UserAgentAiBotSummaryRequest" });
   }
 }
-function __c223(j: number): any {
+function __c234(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/cache_hit", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CacheHitDnsSummaryRequest" });
+  }
+}
+function __c235(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          summary_0: __S(7552, __c236, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CacheHitDnsSummaryResponse" });
+  }
+}
+function __c236(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          nEGATIVE: S.String.pipe(T.Body("NEGATIVE")),
+          pOSITIVE: S.String.pipe(T.Body("POSITIVE")),
+        }),
+      ).annotate({ identifier: "DnsSummaryCacheHitResponseSummary0" });
+  }
+}
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54883,46 +56691,46 @@ function __c223(j: number): any {
       ).annotate({ identifier: "UserAgentAiTimeseriesGroupRequest" });
   }
 }
-function __c224(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/vector", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "VectorAttackLayer3SummaryRequest" });
   }
 }
-function __c225(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54935,46 +56743,46 @@ function __c225(j: number): any {
       ).annotate({ identifier: "VectorAttackLayer3TimeseriesGroupRequest" });
   }
 }
-function __c226(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/vertical", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "VerticalAttackLayer3SummaryRequest" });
   }
 }
-function __c227(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -54987,70 +56795,70 @@ function __c227(j: number): any {
       ).annotate({ identifier: "VerticalAttackLayer3TimeseriesGroupRequest" });
   }
 }
-function __c228(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/top/vertical", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "VerticalAttackLayer3TopRequest" });
   }
 }
-function __c229(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/summary/vertical", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "VerticalAttackLayer7SummaryRequest" });
   }
 }
-function __c230(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limitPerGroup: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -55064,145 +56872,99 @@ function __c230(j: number): any {
       ).annotate({ identifier: "VerticalAttackLayer7TimeseriesGroupRequest" });
   }
 }
-function __c231(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/cache_hit", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CacheHitDnsSummaryRequest" });
-  }
-}
-function __c232(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(3728, __c233, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CacheHitDnsSummaryResponse" });
-  }
-}
-function __c233(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          nEGATIVE: S.String.pipe(T.Body("NEGATIVE")),
-          pOSITIVE: S.String.pipe(T.Body("POSITIVE")),
-        }),
-      ).annotate({ identifier: "DnsSummaryCacheHitResponseSummary0" });
-  }
-}
-function __c234(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          httpMethod: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          httpMethod: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          mitigationProduct: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          mitigationProduct: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer7/top/vertical", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "VerticalAttackLayer7TopRequest" });
   }
 }
-function __c235(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/cache_hit", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CacheHitDnsTimeseriesGroupRequest" });
   }
 }
-function __c236(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(3792, __c237, 0),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(7936, __c248, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CacheHitDnsTimeseriesGroupResponse" });
   }
 }
-function __c237(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nEGATIVE: __S(16, __c1, 0).pipe(T.Body("NEGATIVE")),
-          pOSITIVE: __S(16, __c1, 0).pipe(T.Body("POSITIVE")),
+          nEGATIVE: __S(32, __c1, 0).pipe(T.Body("NEGATIVE")),
+          pOSITIVE: __S(32, __c1, 0).pipe(T.Body("POSITIVE")),
         }),
       ).annotate({ identifier: "DnsTimeseriesGroupsCacheHitResponseSerie0" });
   }
 }
-function __c238(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/routing/summary/arc", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ArcEmailRoutingSummaryRequest" });
   }
 }
-function __c239(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55215,21 +56977,21 @@ function __c239(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(3824, __c239, 0),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(8000, __c250, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ArcEmailRoutingSummaryResponse" });
   }
 }
-function __c240(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          date: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -55247,29 +57009,29 @@ function __c240(j: number): any {
         }),
       ).annotate({ identifier: "RankingInternetServicesCategoriesResponseCategories0Item" });
     case 2:
-      return S.Array(__S(3841, __c240, 1));
+      return S.Array(__S(8033, __c251, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          categories_0: __S(3842, __c240, 2),
+          categories_0: __S(8034, __c251, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CategoriesRankingInternetServiceResponse" });
   }
 }
-function __c241(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/verified_bots/top/categories", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -55282,17 +57044,17 @@ function __c241(j: number): any {
         }),
       ).annotate({ identifier: "VerifiedBotsTopCategoriesResponseTop0Item" });
     case 2:
-      return S.Array(__S(3857, __c241, 1));
+      return S.Array(__S(8065, __c252, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(3858, __c241, 2),
+          meta: __S(224, __c7, 0),
+          top_0: __S(8066, __c252, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CategoriesVerifiedBotTopResponse" });
   }
 }
-function __c242(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55310,37 +57072,37 @@ function __c242(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerAsn: S.Number,
-          providers: __S(3936, __c246, 0),
+          providers: __S(8224, __c257, 0),
           type: S.String,
         }),
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseChangesItemEntriesItem" });
     case 2:
-      return S.Array(__S(3873, __c242, 1));
+      return S.Array(__S(8097, __c253, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           customersAdded: S.Number,
           customersRemoved: S.Number,
           date: S.String,
-          entries: __S(3874, __c242, 2),
+          entries: __S(8098, __c253, 2),
           providersAdded: S.Number,
           providersRemoved: S.Number,
           totalCount: S.Number,
         }),
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseChangesItem" });
     case 4:
-      return S.Array(__S(3875, __c242, 3));
+      return S.Array(__S(8099, __c253, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          asnInfo: __S(3904, __c244, 0),
-          changes: __S(3876, __c242, 4),
-          meta: __S(3920, __c245, 0),
+          asnInfo: __S(8160, __c255, 0),
+          changes: __S(8100, __c253, 4),
+          meta: __S(8192, __c256, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ChangesBgpRpkiAspaResponse" });
   }
 }
-function __c243(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55352,17 +57114,17 @@ function __c243(j: number): any {
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseAsnInfo13335" });
   }
 }
-function __c244(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "13335": __S(3888, __c243, 0),
+          "13335": __S(8128, __c254, 0),
         }),
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseAsnInfo" });
   }
 }
-function __c245(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55373,23 +57135,23 @@ function __c245(j: number): any {
       ).annotate({ identifier: "BgpRpkiAspaChangesResponseMeta" });
   }
 }
-function __c246(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c247(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -55410,24 +57172,24 @@ function __c247(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(3953, __c247, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(8257, __c258, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CompromisedLeakedCredentialSummaryResponse" });
   }
 }
-function __c248(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -55441,41 +57203,200 @@ function __c248(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cLEAN: __S(16, __c1, 0).pipe(T.Body("CLEAN")),
-          cOMPROMISED: __S(16, __c1, 0).pipe(T.Body("COMPROMISED")),
-          timestamps: __S(16, __c1, 0),
+          cLEAN: __S(32, __c1, 0).pipe(T.Body("CLEAN")),
+          cOMPROMISED: __S(32, __c1, 0).pipe(T.Body("COMPROMISED")),
+          timestamps: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "LeakedCredentialsTimeseriesGroupsCompromisedResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(3969, __c248, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(8289, __c259, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CompromisedLeakedCredentialTimeseriesGroupResponse" });
   }
 }
-function __c249(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          cveId: S.String.pipe(T.Label("cve_id")),
+          dateEnd: S.optional(S.String.pipe(T.Query())),
+          dateRange: S.optional(S.String.pipe(T.Query())),
+          dateStart: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/cves/{cve_id}/epss", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CvesEpssRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          type: S.String,
+          changed: S.optional(S.NullOr(S.Number)),
+          model: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CvesEpssResponseEventsItem" });
+    case 2:
+      return S.Array(__S(8321, __c260, 1));
+    case 3:
+      return S.Array(__S(8352, __c261, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cveId: S.String,
+          events: __S(8322, __c260, 2),
+          scores: __S(8323, __c260, 3),
+          until: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CvesEpssResponse" });
+  }
+}
+function __c261(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          percentile: S.Number,
+          score: S.Number,
+        }),
+      ).annotate({ identifier: "CvesEpssResponseScoresItem" });
+  }
+}
+function __c262(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          assigner: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cvssSource: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          kev: S.optional(S.Boolean.pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+          severity: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          state: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/cves/summary/{dimension}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CvesSummaryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
+          lastUpdated: S.String,
+          normalization: S.String,
+          totals: __S(256, __c8, 0),
+          units: __S(97, __c3, 1),
+          labels: S.optional(S.NullOr(__S(256, __c8, 0))),
+        }),
+      ).annotate({ identifier: "CvesSummaryResponseMeta" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(8385, __c262, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CvesSummaryResponse" });
+  }
+}
+function __c263(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          assigner: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cvssSource: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          kev: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          severity: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          state: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/cves/timeseries", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CvesTimeseriesRequest" });
+  }
+}
+function __c264(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String.pipe(T.Label()),
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          assigner: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cvssSource: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          kev: S.optional(S.Boolean.pipe(T.Query())),
+          limitPerGroup: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          normalization: S.optional(S.String.pipe(T.Query())),
+          severity: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          state: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/cves/timeseries_groups/{dimension}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CvesTimeseriesGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.String,
+          confidenceInfo: __S(130, __c4, 2),
+          dateRange: __S(65, __c2, 1),
+          lastUpdated: S.String,
+          normalization: S.String,
+          units: __S(97, __c3, 1),
+          labels: S.optional(S.NullOr(__S(256, __c8, 0))),
+        }),
+      ).annotate({ identifier: "CvesTimeseriesGroupsResponseMeta" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(8449, __c264, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CvesTimeseriesGroupsResponse" });
+  }
+}
+function __c265(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/http/summary/device_type", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -55491,34 +57412,77 @@ function __c249(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(3985, __c249, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(8481, __c265, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeviceTypeHttpSummaryResponse" });
   }
 }
-function __c250(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/email/routing/timeseries_groups/arc", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ArcEmailRoutingTimeseriesGroupRequest" });
+  }
+}
+function __c267(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fAIL: __S(32, __c1, 0).pipe(T.Body("FAIL")),
+          nONE: __S(32, __c1, 0).pipe(T.Body("NONE")),
+          pASS: __S(32, __c1, 0).pipe(T.Body("PASS")),
+        }),
+      ).annotate({ identifier: "EmailRoutingTimeseriesGroupsArcResponseSerie0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(320, __c10, 0),
+          serie_0: __S(8544, __c267, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ArcEmailRoutingTimeseriesGroupResponse" });
+  }
+}
+function __c268(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/http/timeseries_groups/device_type", code: 200 }),
@@ -55528,32 +57492,32 @@ function __c250(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          desktop: __S(16, __c1, 0),
-          mobile: __S(16, __c1, 0),
-          other: __S(16, __c1, 0),
-          timestamps: __S(16, __c1, 0),
+          desktop: __S(32, __c1, 0),
+          mobile: __S(32, __c1, 0),
+          other: __S(32, __c1, 0),
+          timestamps: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "HttpTimeseriesGroupsDeviceTypeResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(4001, __c250, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(8577, __c268, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeviceTypeHttpTimeseriesGroupResponse" });
   }
 }
-function __c251(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          date: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           directive: S.optional(S.String.pipe(T.Query())),
-          domainCategory: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          domainCategory: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           userAgentCategory: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -55575,53 +57539,53 @@ function __c251(j: number): any {
         }),
       ).annotate({ identifier: "RobotsTxtTopUserAgentsDirectiveResponseTop0Item" });
     case 2:
-      return S.Array(__S(4017, __c251, 1));
+      return S.Array(__S(8609, __c269, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(4018, __c251, 2),
+          meta: __S(224, __c7, 0),
+          top_0: __S(8610, __c269, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DirectiveRobotsTxtTopUserAgentResponse" });
   }
 }
-function __c252(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/routing/summary/dkim", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DkimEmailRoutingSummaryRequest" });
   }
 }
-function __c253(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -55634,84 +57598,41 @@ function __c253(j: number): any {
       ).annotate({ identifier: "DkimEmailRoutingTimeseriesGroupRequest" });
   }
 }
-function __c254(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/email/routing/timeseries_groups/arc", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ArcEmailRoutingTimeseriesGroupRequest" });
-  }
-}
-function __c255(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fAIL: __S(16, __c1, 0).pipe(T.Body("FAIL")),
-          nONE: __S(16, __c1, 0).pipe(T.Body("NONE")),
-          pASS: __S(16, __c1, 0).pipe(T.Body("PASS")),
-        }),
-      ).annotate({ identifier: "EmailRoutingTimeseriesGroupsArcResponseSerie0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(4080, __c255, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ArcEmailRoutingTimeseriesGroupResponse" });
-  }
-}
-function __c256(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/security/summary/dkim", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DkimEmailSecuritySummaryRequest" });
   }
 }
-function __c257(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -55724,43 +57645,43 @@ function __c257(j: number): any {
       ).annotate({ identifier: "DkimEmailSecurityTimeseriesGroupRequest" });
   }
 }
-function __c258(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/routing/summary/dmarc", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DmarcEmailRoutingSummaryRequest" });
   }
 }
-function __c259(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          encrypted: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          encrypted: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -55773,41 +57694,41 @@ function __c259(j: number): any {
       ).annotate({ identifier: "DmarcEmailRoutingTimeseriesGroupRequest" });
   }
 }
-function __c260(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/security/summary/dmarc", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DmarcEmailSecuritySummaryRequest" });
   }
 }
-function __c261(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -55820,28 +57741,48 @@ function __c261(j: number): any {
       ).annotate({ identifier: "DmarcEmailSecurityTimeseriesGroupRequest" });
   }
 }
-function __c262(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/email/security/summary/arc", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ArcEmailSecuritySummaryRequest" });
+  }
+}
+function __c279(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/dnssec", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAs112SummaryRequest" });
   }
 }
-function __c263(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55853,66 +57794,66 @@ function __c263(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(4208, __c263, 0),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(8960, __c280, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAs112SummaryResponse" });
   }
 }
-function __c264(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/as112/timeseries_groups/dnssec", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAs112TimeseriesGroupRequest" });
   }
 }
-function __c265(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nOTSUPPORTED: __S(16, __c1, 0).pipe(T.Body("NOT_SUPPORTED")),
-          sUPPORTED: __S(16, __c1, 0).pipe(T.Body("SUPPORTED")),
+          nOTSUPPORTED: __S(32, __c1, 0).pipe(T.Body("NOT_SUPPORTED")),
+          sUPPORTED: __S(32, __c1, 0).pipe(T.Body("SUPPORTED")),
         }),
       ).annotate({ identifier: "As112TimeseriesGroupsDnssecResponseSerie0" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(4240, __c265, 0),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(9024, __c282, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAs112TimeseriesGroupResponse" });
   }
 }
-function __c266(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dnssec: S.String.pipe(T.Label()),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/as112/top/locations/dnssec/{dnssec}", code: 200 }),
@@ -55921,7 +57862,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "DnssecAs112TopRequest" });
   }
 }
-function __c267(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -55932,83 +57873,63 @@ function __c267(j: number): any {
         }),
       ).annotate({ identifier: "As112TopDnssecResponseTop0Item" });
     case 1:
-      return S.Array(__S(4272, __c267, 0));
+      return S.Array(__S(9088, __c284, 0));
   }
 }
-function __c268(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(4273, __c267, 1),
+          meta: __S(224, __c7, 0),
+          top_0: __S(9089, __c284, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAs112TopResponse" });
   }
 }
-function __c269(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/dnssec_aware", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecAwareDnsSummaryRequest" });
   }
 }
-function __c270(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/email/security/summary/arc", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ArcEmailSecuritySummaryRequest" });
-  }
-}
-function __c271(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/dnssec_aware", code: 200 }),
@@ -56017,24 +57938,24 @@ function __c271(j: number): any {
       ).annotate({ identifier: "DnssecAwareDnsTimeseriesGroupRequest" });
   }
 }
-function __c272(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/dnssec", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -56051,31 +57972,31 @@ function __c272(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(4353, __c272, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(9217, __c288, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecDnsSummaryResponse" });
   }
 }
-function __c273(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/dnssec", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -56083,64 +58004,64 @@ function __c273(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          iNSECURE: __S(16, __c1, 0).pipe(T.Body("INSECURE")),
-          iNVALID: __S(16, __c1, 0).pipe(T.Body("INVALID")),
-          oTHER: __S(16, __c1, 0).pipe(T.Body("OTHER")),
-          sECURE: __S(16, __c1, 0).pipe(T.Body("SECURE")),
+          iNSECURE: __S(32, __c1, 0).pipe(T.Body("INSECURE")),
+          iNVALID: __S(32, __c1, 0).pipe(T.Body("INVALID")),
+          oTHER: __S(32, __c1, 0).pipe(T.Body("OTHER")),
+          sECURE: __S(32, __c1, 0).pipe(T.Body("SECURE")),
         }),
       ).annotate({ identifier: "DnsTimeseriesGroupsDnssecResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(4369, __c273, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(9249, __c289, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecDnsTimeseriesGroupResponse" });
   }
 }
-function __c274(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/dns/summary/dnssec_e2e", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DnssecE2EDnsSummaryRequest" });
   }
 }
-function __c275(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tld: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tld: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/dns/timeseries_groups/dnssec_e2e", code: 200 }),
@@ -56149,15 +58070,15 @@ function __c275(j: number): any {
       ).annotate({ identifier: "DnssecE2EDnsTimeseriesGroupRequest" });
   }
 }
-function __c276(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          date: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           userAgentCategory: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
@@ -56168,13 +58089,13 @@ function __c276(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(4433, __c277, 1),
+          meta: __S(224, __c7, 0),
+          top_0: __S(9377, __c293, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DomainCategoriesRobotsTxtTopResponse" });
   }
 }
-function __c277(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56184,10 +58105,37 @@ function __c277(j: number): any {
         }),
       ).annotate({ identifier: "RobotsTxtTopDomainCategoriesResponseTop0Item" });
     case 1:
-      return S.Array(__S(4432, __c277, 0));
+      return S.Array(__S(9376, __c293, 0));
   }
 }
-function __c278(j: number): any {
+function __c294(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggInterval: S.optional(S.String.pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/email/security/timeseries_groups/arc",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ArcEmailSecurityTimeseriesGroupRequest" });
+  }
+}
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56207,26 +58155,26 @@ function __c278(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dataset: __S(4449, __c278, 1),
+          dataset: __S(9441, __c295, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DownloadDatasetResponse" });
   }
 }
-function __c279(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/attacks/layer3/summary/duration", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -56245,29 +58193,29 @@ function __c279(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(4465, __c279, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(9473, __c296, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DurationAttackLayer3SummaryResponse" });
   }
 }
-function __c280(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           normalization: S.optional(S.String.pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -56281,129 +58229,102 @@ function __c280(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          "1_HOUR_TO_3_HOURS": __S(16, __c1, 0).pipe(T.Body("_1_HOUR_TO_3_HOURS")),
-          "10_MINS_TO_20_MINS": __S(16, __c1, 0).pipe(T.Body("_10_MINS_TO_20_MINS")),
-          "20_MINS_TO_40_MINS": __S(16, __c1, 0).pipe(T.Body("_20_MINS_TO_40_MINS")),
-          "40_MINS_TO_1_HOUR": __S(16, __c1, 0).pipe(T.Body("_40_MINS_TO_1_HOUR")),
-          OVER_3_HOURS: __S(16, __c1, 0),
-          timestamps: __S(16, __c1, 0),
-          UNDER_10_MINS: __S(16, __c1, 0),
+          "1_HOUR_TO_3_HOURS": __S(32, __c1, 0).pipe(T.Body("_1_HOUR_TO_3_HOURS")),
+          "10_MINS_TO_20_MINS": __S(32, __c1, 0).pipe(T.Body("_10_MINS_TO_20_MINS")),
+          "20_MINS_TO_40_MINS": __S(32, __c1, 0).pipe(T.Body("_20_MINS_TO_40_MINS")),
+          "40_MINS_TO_1_HOUR": __S(32, __c1, 0).pipe(T.Body("_40_MINS_TO_1_HOUR")),
+          OVER_3_HOURS: __S(32, __c1, 0),
+          timestamps: __S(32, __c1, 0),
+          UNDER_10_MINS: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "AttacksLayer3TimeseriesGroupsDurationResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(4481, __c280, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(9505, __c297, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DurationAttackLayer3TimeseriesGroupResponse" });
   }
 }
-function __c281(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/as112/summary/edns", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EdnsAs112SummaryRequest" });
   }
 }
-function __c282(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/email/security/timeseries_groups/arc",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ArcEmailSecurityTimeseriesGroupRequest" });
-  }
-}
-function __c283(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aggInterval: S.optional(S.String.pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/as112/timeseries_groups/edns", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EdnsAs112TimeseriesGroupRequest" });
   }
 }
-function __c284(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           edns: S.String.pipe(T.Label()),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/as112/top/locations/edns/{edns}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EdnsAs112TopRequest" });
   }
 }
-function __c285(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/routing/summary/encrypted", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -56418,28 +58339,28 @@ function __c285(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(128, __c8, 0),
-          summary_0: __S(4561, __c285, 1),
+          meta: __S(224, __c7, 0),
+          summary_0: __S(9633, __c301, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EncryptedEmailRoutingSummaryResponse" });
   }
 }
-function __c286(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           aggInterval: S.optional(S.String.pipe(T.Query())),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -56453,20 +58374,20 @@ function __c286(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          eNCRYPTED: __S(16, __c1, 0).pipe(T.Body("ENCRYPTED")),
-          nOTENCRYPTED: __S(16, __c1, 0).pipe(T.Body("NOT_ENCRYPTED")),
+          eNCRYPTED: __S(32, __c1, 0).pipe(T.Body("ENCRYPTED")),
+          nOTENCRYPTED: __S(32, __c1, 0).pipe(T.Body("NOT_ENCRYPTED")),
         }),
       ).annotate({ identifier: "EmailRoutingTimeseriesGroupsEncryptedResponseSerie0" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(176, __c11, 0),
-          serie_0: __S(4577, __c286, 1),
+          meta: __S(320, __c10, 0),
+          serie_0: __S(9665, __c302, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EncryptedEmailRoutingTimeseriesGroupResponse" });
   }
 }
-function __c287(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56488,7 +58409,7 @@ function __c287(j: number): any {
           outageCause: S.optional(S.String.pipe(T.Query())),
           outageType: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          tags: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           tld: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/annotations/outages", code: 200 }))
@@ -56496,66 +58417,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "GetAnnotationOutageRequest" });
   }
 }
-function __c288(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(4625, __c289, 1));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          entityLocation: S.String,
-          entityName: S.String,
-          entityType: S.String,
-          entityValue: S.String,
-        }),
-      ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemEntitiesItem" });
-    case 2:
-      return S.Array(__S(4609, __c288, 1));
-    case 3:
-      return S.Array(__S(4624, __c289, 0));
-    case 4:
-      return S.Array(__S(4626, __c289, 2));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          outageCause: S.String,
-          outageType: S.String,
-        }),
-      ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemOutage" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          asns: __S(3936, __c246, 0),
-          asnsDetails: __S(4608, __c288, 0),
-          dataSource: S.String,
-          description: S.String,
-          endDate: S.String,
-          entities: __S(4610, __c288, 2),
-          eventType: S.String,
-          geoIds: __S(16, __c1, 0),
-          linkedUrl: S.String,
-          locations: __S(16, __c1, 0),
-          locationsDetails: __S(4611, __c288, 3),
-          origins: __S(16, __c1, 0),
-          originsDetails: __S(4612, __c288, 4),
-          outage: __S(4613, __c288, 5),
-          scope: S.String,
-          startDate: S.String,
-          tags: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItem" });
-    case 7:
-      return S.Array(__S(4614, __c288, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          annotations: __S(4615, __c288, 7),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAnnotationOutageResponse" });
-  }
-}
-function __c289(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56570,7 +58432,7 @@ function __c289(j: number): any {
       return S.suspend(() =>
         S.Struct({
           asn: S.String,
-          location: __S(4624, __c289, 0),
+          location: __S(9728, __c304, 0),
           name: S.String,
         }),
       ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemAsnsDetailsItem" });
@@ -56583,20 +58445,79 @@ function __c289(j: number): any {
       ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemOriginsDetailsItem" });
   }
 }
-function __c290(j: number): any {
+function __c305(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(9729, __c304, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          entityLocation: S.String,
+          entityName: S.String,
+          entityType: S.String,
+          entityValue: S.String,
+        }),
+      ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemEntitiesItem" });
+    case 2:
+      return S.Array(__S(9761, __c305, 1));
+    case 3:
+      return S.Array(__S(9728, __c304, 0));
+    case 4:
+      return S.Array(__S(9730, __c304, 2));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          outageCause: S.String,
+          outageType: S.String,
+        }),
+      ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItemOutage" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          asns: __S(8224, __c257, 0),
+          asnsDetails: __S(9760, __c305, 0),
+          dataSource: S.String,
+          description: S.String,
+          endDate: S.String,
+          entities: __S(9762, __c305, 2),
+          eventType: S.String,
+          geoIds: __S(32, __c1, 0),
+          linkedUrl: S.String,
+          locations: __S(32, __c1, 0),
+          locationsDetails: __S(9763, __c305, 3),
+          origins: __S(32, __c1, 0),
+          originsDetails: __S(9764, __c305, 4),
+          outage: __S(9765, __c305, 5),
+          scope: S.String,
+          startDate: S.String,
+          tags: __S(32, __c1, 0),
+        }),
+      ).annotate({ identifier: "AnnotationsOutagesGetResponseAnnotationsItem" });
+    case 7:
+      return S.Array(__S(9766, __c305, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          annotations: __S(9767, __c305, 7),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAnnotationOutageResponse" });
+  }
+}
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          prefix: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          updateType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          prefix: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          updateType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/bgp/top/ases", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -56610,204 +58531,27 @@ function __c290(j: number): any {
         }),
       ).annotate({ identifier: "BgpTopAsesGetResponseTop0Item" });
     case 2:
-      return S.Array(__S(4641, __c290, 1));
+      return S.Array(__S(9793, __c306, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          meta: __S(4656, __c291, 0),
-          top_0: __S(4642, __c290, 2),
+          meta: __S(9824, __c307, 0),
+          top_0: __S(9794, __c306, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBgpTopAsResponse" });
   }
 }
-function __c291(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateRange: __S(33, __c2, 1),
+          dateRange: __S(65, __c2, 1),
         }),
       ).annotate({ identifier: "BgpTopAsesGetResponseMeta" });
   }
 }
-function __c292(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          botSlug: S.String.pipe(T.Label("bot_slug")),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/bots/{bot_slug}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBotRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accessLevel: S.String,
-          categories: __S(16, __c1, 0),
-          category: S.String,
-          contentUse: S.String,
-          description: S.String,
-          documentationUrl: S.String,
-          kind: S.String,
-          name: S.String,
-          operator: S.String,
-          operatorUrl: S.String,
-          operatorWebsiteUrl: S.String,
-          slug: S.String,
-          userAgentPatterns: __S(16, __c1, 0),
-          userAgents: __S(16, __c1, 0),
-          signatureAgentUrl: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BotsGetResponseBot" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bot: __S(4673, __c292, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBotResponse" });
-  }
-}
-function __c293(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          caSlug: S.String.pipe(T.Label("ca_slug")),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/ct/authorities/{ca_slug}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCtAuthorityRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          certificateRecordType: S.String,
-          name: S.String,
-          revocationStatus: S.String,
-          sha256Fingerprint: S.String,
-        }),
-      ).annotate({ identifier: "CtAuthoritiesGetResponseCertificateAuthorityRelatedItem" });
-    case 2:
-      return S.Array(__S(4689, __c293, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          appleStatus: S.String,
-          authorityKeyIdentifier: S.String,
-          certificateRecordType: S.String,
-          chromeStatus: S.String,
-          country: S.String,
-          countryName: S.String,
-          microsoftStatus: S.String,
-          mozillaStatus: S.String,
-          name: S.String,
-          owner: S.String,
-          parentName: S.String,
-          parentSha256Fingerprint: S.String,
-          related: __S(4690, __c293, 2),
-          revocationStatus: S.String,
-          sha256Fingerprint: S.String,
-          subjectKeyIdentifier: S.String,
-          validFrom: S.String,
-          validTo: S.String,
-        }),
-      ).annotate({ identifier: "CtAuthoritiesGetResponseCertificateAuthority" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          certificateAuthority: __S(4691, __c293, 3),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCtAuthorityResponse" });
-  }
-}
-function __c294(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          logSlug: S.String.pipe(T.Label("log_slug")),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/ct/logs/{log_slug}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCtLogRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          endpoint: S.String,
-          responseTime: S.Number,
-          uptime: S.Number,
-        }),
-      ).annotate({ identifier: "CtLogsGetResponseCertificateLogPerformanceEndpointsItem" });
-    case 2:
-      return S.Array(__S(4705, __c294, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          endpoints: __S(4706, __c294, 2),
-          responseTime: S.Number,
-          uptime: S.Number,
-        }),
-      ).annotate({ identifier: "CtLogsGetResponseCertificateLogPerformance" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          endExclusive: S.String,
-          slug: S.String,
-          startInclusive: S.String,
-          state: S.String,
-        }),
-      ).annotate({ identifier: "CtLogsGetResponseCertificateLogRelatedItem" });
-    case 5:
-      return S.Array(__S(4708, __c294, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          api: S.String,
-          avgThroughput: S.Number,
-          description: S.String,
-          endExclusive: S.String,
-          lastUpdate: S.String,
-          operator: S.String,
-          performance: __S(4707, __c294, 3),
-          related: __S(4709, __c294, 5),
-          slug: S.String,
-          startInclusive: S.String,
-          state: S.String,
-          stateTimestamp: S.String,
-          submittableCertCount: S.String,
-          submittedCertCount: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CtLogsGetResponseCertificateLog" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          certificateLog: __S(4710, __c294, 6),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCtLogResponse" });
-  }
-}
-function __c295(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.String.pipe(T.Label()),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/datasets/{alias}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatasetRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "GetDatasetResponse",
-      });
-  }
-}
-function __c296(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -56830,59 +58574,704 @@ function __c296(j: number): any {
         }),
       ).annotate({ identifier: "BgpIpsTopAsesResponseAsnsItem" });
     case 2:
-      return S.Array(__S(4737, __c296, 1));
+      return S.Array(__S(9857, __c308, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           anchorTs: S.String,
-          asns: __S(4738, __c296, 2),
+          asns: __S(9858, __c308, 2),
           country: S.String,
           metric: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AsesBgpIpTopResponse" });
   }
 }
-function __c297(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          botSlug: S.String.pipe(T.Label("bot_slug")),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/bots/{bot_slug}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBotRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessLevel: S.String,
+          categories: __S(32, __c1, 0),
+          category: S.String,
+          contentUse: S.String,
+          description: S.String,
+          documentationUrl: S.String,
+          kind: S.String,
+          name: S.String,
+          operator: S.String,
+          operatorUrl: S.String,
+          operatorWebsiteUrl: S.String,
+          slug: S.String,
+          userAgentPatterns: __S(32, __c1, 0),
+          userAgents: __S(32, __c1, 0),
+          signatureAgentUrl: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BotsGetResponseBot" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bot: __S(9889, __c309, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBotResponse" });
+  }
+}
+function __c310(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          caSlug: S.String.pipe(T.Label("ca_slug")),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/ct/authorities/{ca_slug}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCtAuthorityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          certificateRecordType: S.String,
+          name: S.String,
+          revocationStatus: S.String,
+          sha256Fingerprint: S.String,
+        }),
+      ).annotate({ identifier: "CtAuthoritiesGetResponseCertificateAuthorityRelatedItem" });
+    case 2:
+      return S.Array(__S(9921, __c310, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          appleStatus: S.String,
+          authorityKeyIdentifier: S.String,
+          certificateRecordType: S.String,
+          chromeStatus: S.String,
+          country: S.String,
+          countryName: S.String,
+          microsoftStatus: S.String,
+          mozillaStatus: S.String,
+          name: S.String,
+          owner: S.String,
+          parentName: S.String,
+          parentSha256Fingerprint: S.String,
+          related: __S(9922, __c310, 2),
+          revocationStatus: S.String,
+          sha256Fingerprint: S.String,
+          subjectKeyIdentifier: S.String,
+          validFrom: S.String,
+          validTo: S.String,
+        }),
+      ).annotate({ identifier: "CtAuthoritiesGetResponseCertificateAuthority" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          certificateAuthority: __S(9923, __c310, 3),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCtAuthorityResponse" });
+  }
+}
+function __c311(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          logSlug: S.String.pipe(T.Label("log_slug")),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/ct/logs/{log_slug}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCtLogRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.String,
+          responseTime: S.Number,
+          uptime: S.Number,
+        }),
+      ).annotate({ identifier: "CtLogsGetResponseCertificateLogPerformanceEndpointsItem" });
+    case 2:
+      return S.Array(__S(9953, __c311, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          endpoints: __S(9954, __c311, 2),
+          responseTime: S.Number,
+          uptime: S.Number,
+        }),
+      ).annotate({ identifier: "CtLogsGetResponseCertificateLogPerformance" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          endExclusive: S.String,
+          slug: S.String,
+          startInclusive: S.String,
+          state: S.String,
+        }),
+      ).annotate({ identifier: "CtLogsGetResponseCertificateLogRelatedItem" });
+    case 5:
+      return S.Array(__S(9956, __c311, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          api: S.String,
+          avgThroughput: S.Number,
+          description: S.String,
+          endExclusive: S.String,
+          lastUpdate: S.String,
+          operator: S.String,
+          performance: __S(9955, __c311, 3),
+          related: __S(9957, __c311, 5),
+          slug: S.String,
+          startInclusive: S.String,
+          state: S.String,
+          stateTimestamp: S.String,
+          submittableCertCount: S.String,
+          submittedCertCount: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CtLogsGetResponseCertificateLog" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          certificateLog: __S(9958, __c311, 6),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCtLogResponse" });
+  }
+}
+function __c312(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cveId: S.String.pipe(T.Label("cve_id")),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/cves/{cve_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCveRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          version: S.String,
+          lessThan: S.optional(S.NullOr(S.String)),
+          lessThanOrEqual: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveAffectedItemVersionsItem" });
+    case 2:
+      return S.Array(__S(9985, __c312, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          product: S.String,
+          versions: __S(9986, __c312, 2),
+          collectionURL: S.optional(S.NullOr(S.String)),
+          vendor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveAffectedItem" });
+    case 4:
+      return S.Array(__S(9987, __c312, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          criteria: S.String,
+          versionEndExcluding: S.optional(S.NullOr(S.String)),
+          versionEndIncluding: S.optional(S.NullOr(S.String)),
+          versionStartExcluding: S.optional(S.NullOr(S.String)),
+          versionStartIncluding: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveCpesItem" });
+    case 6:
+      return S.Array(__S(9989, __c312, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          score: S.Number,
+          severity: S.String,
+          source: __S(10016, __c313, 0),
+          type: S.String,
+          vector: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "GetCveResponseCveCvssItem" });
+    case 8:
+      return S.Array(__S(9991, __c312, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+          tags: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveReferencesItem" });
+    case 10:
+      return S.Array(__S(9993, __c312, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          dateUpdated: S.String,
+        }),
+      ).annotate({ identifier: "GetCveResponseCveSourcesCvelist" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          lastModified: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "GetCveResponseCveSourcesNvd" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cvelist: S.optional(S.NullOr(__S(9995, __c312, 11))),
+          nvd: S.optional(S.NullOr(__S(9996, __c312, 12))),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveSources" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          likelihood: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          severity: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemAttackPatternsItem" });
+    case 15:
+      return S.Array(__S(9998, __c312, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          abstraction: S.optional(S.NullOr(S.String)),
+          affectedResources: S.optional(S.NullOr(__S(32, __c1, 0))),
+          alternateTerms: S.optional(S.NullOr(__S(10018, __c313, 2))),
+          attackPatterns: S.optional(S.NullOr(__S(9999, __c312, 15))),
+          consequences: S.optional(S.NullOr(__S(10020, __c313, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          detectionMethods: S.optional(S.NullOr(__S(10049, __c314, 1))),
+          extendedDescription: S.optional(S.NullOr(S.String)),
+          functionalAreas: S.optional(S.NullOr(__S(32, __c1, 0))),
+          introduction: S.optional(S.NullOr(__S(10051, __c314, 3))),
+          likelihoodOfExploit: S.optional(S.NullOr(S.String)),
+          mappingUsage: S.optional(S.NullOr(S.String)),
+          mitigations: S.optional(S.NullOr(__S(10053, __c314, 5))),
+          modified: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          observedExamples: S.optional(S.NullOr(__S(10055, __c314, 7))),
+          ordinalities: S.optional(S.NullOr(__S(10057, __c314, 9))),
+          parents: S.optional(S.NullOr(__S(10021, __c313, 5))),
+          platforms: S.optional(S.NullOr(__S(10060, __c314, 12))),
+          relatedWeaknesses: S.optional(S.NullOr(__S(10062, __c314, 14))),
+          submitted: S.optional(S.NullOr(S.String)),
+          taxonomyMappings: S.optional(S.NullOr(__S(10023, __c313, 7))),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItem" });
+    case 17:
+      return S.Array(__S(10000, __c312, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          dateAdded: S.String,
+          name: S.String,
+          dueDate: S.optional(S.NullOr(S.String)),
+          forensicTriage: S.optional(S.NullOr(S.Boolean)),
+          ransomware: S.optional(S.NullOr(S.Boolean)),
+          requiredAction: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveKev" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          automatable: S.Boolean,
+          exploitation: S.String,
+          technicalImpact: S.String,
+          assessed: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveSsvc" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          affected: __S(9988, __c312, 4),
+          cpes: __S(9990, __c312, 6),
+          cvss: __S(9992, __c312, 8),
+          description: S.String,
+          published: S.String,
+          references: __S(9994, __c312, 10),
+          sources: __S(9997, __c312, 13),
+          state: S.String,
+          updated: S.String,
+          weaknesses: __S(10001, __c312, 17),
+          assigner: S.optional(S.NullOr(__S(10016, __c313, 0))),
+          cna: S.optional(S.NullOr(S.String)),
+          cvssVersion: S.optional(S.NullOr(S.String)),
+          epss: S.optional(S.NullOr(__S(8352, __c261, 0))),
+          fixAvailable: S.optional(S.NullOr(S.Boolean)),
+          kev: S.optional(S.NullOr(__S(10002, __c312, 18))),
+          score: S.optional(S.NullOr(S.Number)),
+          severity: S.optional(S.NullOr(S.String)),
+          solutions: S.optional(S.NullOr(__S(32, __c1, 0))),
+          ssvc: S.optional(S.NullOr(__S(10003, __c312, 19))),
+          title: S.optional(S.NullOr(S.String)),
+          workarounds: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "GetCveResponseCve" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          cve: __S(10004, __c312, 20),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCveResponse" });
+  }
+}
+function __c313(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveCvssItemSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          term: S.String,
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemAlternateTermsItem" });
+    case 2:
+      return S.Array(__S(10017, __c313, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          impacts: __S(32, __c1, 0),
+          scopes: __S(32, __c1, 0),
+          likelihood: S.optional(S.NullOr(S.String)),
+          note: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemConsequencesItem" });
+    case 4:
+      return S.Array(__S(10019, __c313, 3));
+    case 5:
+      return S.Array(__S(10016, __c313, 0));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          taxonomy: S.String,
+          id: S.optional(S.NullOr(S.String)),
+          fit: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemTaxonomyMappingsItem" });
+    case 7:
+      return S.Array(__S(10022, __c313, 6));
+  }
+}
+function __c314(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          effectiveness: S.optional(S.NullOr(S.String)),
+          effectivenessNotes: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemDetectionMethodsItem" });
+    case 1:
+      return S.Array(__S(10048, __c314, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          phase: S.String,
+          note: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemIntroductionItem" });
+    case 3:
+      return S.Array(__S(10050, __c314, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          phases: __S(32, __c1, 0),
+          effectiveness: S.optional(S.NullOr(S.String)),
+          effectivenessNotes: S.optional(S.NullOr(S.String)),
+          strategy: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemMitigationsItem" });
+    case 5:
+      return S.Array(__S(10052, __c314, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          reference: S.String,
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemObservedExamplesItem" });
+    case 7:
+      return S.Array(__S(10054, __c314, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          ordinality: S.String,
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemOrdinalitiesItem" });
+    case 9:
+      return S.Array(__S(10056, __c314, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          prevalence: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemPlatformsArchitecturesItem" });
+    case 11:
+      return S.Array(__S(10058, __c314, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          architectures: S.optional(S.NullOr(__S(10059, __c314, 11))),
+          languages: S.optional(S.NullOr(__S(10059, __c314, 11))),
+          operatingSystems: S.optional(S.NullOr(__S(10059, __c314, 11))),
+          technologies: S.optional(S.NullOr(__S(10059, __c314, 11))),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemPlatforms" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          nature: S.String,
+          view: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCveResponseCveWeaknessesItemRelatedWeaknessesItem" });
+    case 14:
+      return S.Array(__S(10061, __c314, 13));
+  }
+}
+function __c315(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          capecId: S.String.pipe(T.Label("capec_id")),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/cves/capecs/{capec_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCvesCapecRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          phase: S.optional(S.NullOr(S.String)),
+          step: S.optional(S.NullOr(S.Number)),
+          techniques: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "GetCvesCapecResponseCapecExecutionFlowItem" });
+    case 2:
+      return S.Array(__S(10081, __c315, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          nature: S.String,
+        }),
+      ).annotate({ identifier: "GetCvesCapecResponseCapecRelatedPatternsItem" });
+    case 4:
+      return S.Array(__S(10083, __c315, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          level: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCvesCapecResponseCapecSkillsItem" });
+    case 6:
+      return S.Array(__S(10085, __c315, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          status: S.String,
+          alternateTerms: S.optional(S.NullOr(__S(10018, __c313, 2))),
+          attackTechniques: S.optional(S.NullOr(__S(10021, __c313, 5))),
+          consequences: S.optional(S.NullOr(__S(10020, __c313, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          examples: S.optional(S.NullOr(__S(32, __c1, 0))),
+          executionFlow: S.optional(S.NullOr(__S(10082, __c315, 2))),
+          extendedDescription: S.optional(S.NullOr(S.String)),
+          indicators: S.optional(S.NullOr(__S(32, __c1, 0))),
+          likelihood: S.optional(S.NullOr(S.String)),
+          mitigations: S.optional(S.NullOr(__S(32, __c1, 0))),
+          modified: S.optional(S.NullOr(S.String)),
+          notes: S.optional(S.NullOr(__S(10113, __c316, 1))),
+          prerequisites: S.optional(S.NullOr(__S(32, __c1, 0))),
+          references: S.optional(S.NullOr(__S(10115, __c316, 3))),
+          relatedPatterns: S.optional(S.NullOr(__S(10084, __c315, 4))),
+          relatedWeaknesses: S.optional(S.NullOr(__S(32, __c1, 0))),
+          resources: S.optional(S.NullOr(__S(32, __c1, 0))),
+          severity: S.optional(S.NullOr(S.String)),
+          skills: S.optional(S.NullOr(__S(10086, __c315, 6))),
+          submitted: S.optional(S.NullOr(S.String)),
+          taxonomyMappings: S.optional(S.NullOr(__S(10023, __c313, 7))),
+        }),
+      ).annotate({ identifier: "GetCvesCapecResponseCapec" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          capec: __S(10087, __c315, 7),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCvesCapecResponse" });
+  }
+}
+function __c316(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCvesCapecResponseCapecNotesItem" });
+    case 1:
+      return S.Array(__S(10112, __c316, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          title: S.String,
+          authors: S.optional(S.NullOr(__S(32, __c1, 0))),
+          publication: S.optional(S.NullOr(S.String)),
+          publisher: S.optional(S.NullOr(S.String)),
+          section: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          year: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCvesCapecResponseCapecReferencesItem" });
+    case 3:
+      return S.Array(__S(10114, __c316, 2));
+  }
+}
+function __c317(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cweId: S.String.pipe(T.Label("cwe_id")),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/cves/cwes/{cwe_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCvesCweRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          name: S.String,
+          status: S.String,
+          abstraction: S.optional(S.NullOr(S.String)),
+          affectedResources: S.optional(S.NullOr(__S(32, __c1, 0))),
+          alternateTerms: S.optional(S.NullOr(__S(10018, __c313, 2))),
+          attackPatterns: S.optional(S.NullOr(__S(32, __c1, 0))),
+          backgroundDetails: S.optional(S.NullOr(__S(32, __c1, 0))),
+          consequences: S.optional(S.NullOr(__S(10020, __c313, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          detectionMethods: S.optional(S.NullOr(__S(10049, __c314, 1))),
+          extendedDescription: S.optional(S.NullOr(S.String)),
+          functionalAreas: S.optional(S.NullOr(__S(32, __c1, 0))),
+          introduction: S.optional(S.NullOr(__S(10051, __c314, 3))),
+          likelihoodOfExploit: S.optional(S.NullOr(S.String)),
+          mappingUsage: S.optional(S.NullOr(S.String)),
+          mitigations: S.optional(S.NullOr(__S(10053, __c314, 5))),
+          modified: S.optional(S.NullOr(S.String)),
+          notes: S.optional(S.NullOr(__S(10113, __c316, 1))),
+          observedExamples: S.optional(S.NullOr(__S(10055, __c314, 7))),
+          ordinalities: S.optional(S.NullOr(__S(10057, __c314, 9))),
+          parents: S.optional(S.NullOr(__S(10021, __c313, 5))),
+          platforms: S.optional(S.NullOr(__S(10060, __c314, 12))),
+          references: S.optional(S.NullOr(__S(10115, __c316, 3))),
+          relatedWeaknesses: S.optional(S.NullOr(__S(10062, __c314, 14))),
+          submitted: S.optional(S.NullOr(S.String)),
+          taxonomyMappings: S.optional(S.NullOr(__S(10023, __c313, 7))),
+          technicalNuance: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetCvesCweResponseCwe" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cwe: __S(10145, __c317, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetCvesCweResponse" });
+  }
+}
+function __c318(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.String.pipe(T.Label()),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/datasets/{alias}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDatasetRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "GetDatasetResponse",
+      });
+  }
+}
+function __c319(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           tldCategory: S.optional(S.String.pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/email/security/top/tlds", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetEmailSecurityTopTldRequest" });
   }
 }
-function __c298(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           malicious: S.String.pipe(T.Label()),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           tldCategory: S.optional(S.String.pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -56895,24 +59284,24 @@ function __c298(j: number): any {
       ).annotate({ identifier: "GetEmailSecurityTopTldMaliciousRequest" });
   }
 }
-function __c299(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           spam: S.String.pipe(T.Label()),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           tldCategory: S.optional(S.String.pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/radar/email/security/top/tlds/spam/{spam}", code: 200 }),
@@ -56921,294 +59310,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "GetEmailSecurityTopTldSpamRequest" });
   }
 }
-function __c300(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          spoof: S.String.pipe(T.Label()),
-          arc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dkim: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dmarc: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          spf: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tldCategory: S.optional(S.String.pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/email/security/top/tlds/spoof/{spoof}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEmailSecurityTopTldSpoofRequest" });
-  }
-}
-function __c301(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ip: S.String.pipe(T.Query()),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/entities/ip", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEntityRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.String,
-          asnLocation: S.String,
-          asnName: S.String,
-          asnOrgName: S.String,
-          ip: S.String,
-          ipVersion: S.String,
-          location: S.String,
-          locationName: S.String,
-        }),
-      ).annotate({ identifier: "EntitiesGetResponseIp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ip: __S(4817, __c301, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEntityResponse" });
-  }
-}
-function __c302(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.Number.pipe(T.Label()),
-          format: S.optional(S.String.pipe(T.Query())),
-          includeConfidenceLevel: S.optional(S.Boolean.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/entities/asns/{asn}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEntityAsnRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.Number,
-          category: S.String,
-          country: S.String,
-          countryName: S.String,
-          estimatedUsers: __S(4850, __c303, 2),
-          name: S.String,
-          orgName: S.String,
-          related: __S(4852, __c303, 4),
-          source: S.String,
-          website: S.String,
-          aka: S.optional(S.NullOr(S.String)),
-          confidenceLevel: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "EntitiesAsnsGetResponseAsn" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          asn: __S(4833, __c302, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEntityAsnResponse" });
-  }
-}
-function __c303(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          locationAlpha2: S.String,
-          locationName: S.String,
-          estimatedUsers: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "EntitiesAsnsGetResponseAsnEstimatedUsersLocationsItem" });
-    case 1:
-      return S.Array(__S(4848, __c303, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          locations: __S(4849, __c303, 1),
-          estimatedUsers: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "EntitiesAsnsGetResponseAsnEstimatedUsers" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.Number,
-          category: S.String,
-          name: S.String,
-          aka: S.optional(S.NullOr(S.String)),
-          estimatedUsers: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "EntitiesAsnsGetResponseAsnRelatedItem" });
-    case 4:
-      return S.Array(__S(4851, __c303, 3));
-  }
-}
-function __c304(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.String.pipe(T.Label()),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/entities/locations/{location}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEntityLocationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          alpha2: S.String,
-          confidenceLevel: S.Number,
-          continent: S.String,
-          latitude: S.String,
-          longitude: S.String,
-          name: S.String,
-          region: S.String,
-          subregion: S.String,
-        }),
-      ).annotate({ identifier: "EntitiesLocationsGetResponseLocation" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          location: __S(4865, __c304, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEntityLocationResponse" });
-  }
-}
-function __c305(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          geoId: S.String.pipe(T.Label("geo_id")),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/geolocations/{geo_id}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetGeolocationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          geolocation: __S(4898, __c306, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetGeolocationResponse" });
-  }
-}
-function __c306(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          geoId: S.String,
-          latitude: S.String,
-          longitude: S.String,
-          name: S.String,
-          type: S.String,
-          code: S.optional(S.NullOr(S.String)),
-          locale: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GeolocationsGetResponseGeolocationParentParent" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          geoId: S.String,
-          latitude: S.String,
-          longitude: S.String,
-          name: S.String,
-          parent: __S(4896, __c306, 0),
-          type: S.String,
-          code: S.optional(S.NullOr(S.String)),
-          locale: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GeolocationsGetResponseGeolocationParent" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          geoId: S.String,
-          latitude: S.String,
-          longitude: S.String,
-          name: S.String,
-          parent: __S(4897, __c306, 1),
-          type: S.String,
-          code: S.optional(S.NullOr(S.String)),
-          locale: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GeolocationsGetResponseGeolocation" });
-  }
-}
-function __c307(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/top/ases", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetHttpAsRequest" });
-  }
-}
-function __c308(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          botClass: S.String.pipe(T.Label("bot_class")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/radar/http/top/ases/bot_class/{bot_class}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetHttpAsBotClassRequest" });
-  }
-}
-function __c309(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -57238,7 +59340,7 @@ function __c309(j: number): any {
         }),
       ).annotate({ identifier: "BgpRoutesAsesResponseAsnsItem" });
     case 2:
-      return S.Array(__S(4945, __c309, 1));
+      return S.Array(__S(10305, __c322, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -57250,36 +59352,323 @@ function __c309(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          asns: __S(4946, __c309, 2),
-          meta: __S(4947, __c309, 3),
+          asns: __S(10306, __c322, 2),
+          meta: __S(10307, __c322, 3),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AsesBgpRouteResponse" });
   }
 }
-function __c310(j: number): any {
+function __c323(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          spoof: S.String.pipe(T.Label()),
+          arc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dkim: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dmarc: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          spf: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tldCategory: S.optional(S.String.pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/radar/email/security/top/tlds/spoof/{spoof}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEmailSecurityTopTldSpoofRequest" });
+  }
+}
+function __c324(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ip: S.String.pipe(T.Query()),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/entities/ip", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEntityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.String,
+          asnLocation: S.String,
+          asnName: S.String,
+          asnOrgName: S.String,
+          ip: S.String,
+          ipVersion: S.String,
+          location: S.String,
+          locationName: S.String,
+        }),
+      ).annotate({ identifier: "EntitiesGetResponseIp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ip: __S(10369, __c324, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEntityResponse" });
+  }
+}
+function __c325(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.Number.pipe(T.Label()),
+          format: S.optional(S.String.pipe(T.Query())),
+          includeConfidenceLevel: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/entities/asns/{asn}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEntityAsnRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.Number,
+          category: S.String,
+          country: S.String,
+          countryName: S.String,
+          estimatedUsers: __S(10434, __c326, 2),
+          name: S.String,
+          orgName: S.String,
+          related: __S(10436, __c326, 4),
+          source: S.String,
+          website: S.String,
+          aka: S.optional(S.NullOr(S.String)),
+          confidenceLevel: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "EntitiesAsnsGetResponseAsn" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          asn: __S(10401, __c325, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEntityAsnResponse" });
+  }
+}
+function __c326(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          locationAlpha2: S.String,
+          locationName: S.String,
+          estimatedUsers: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "EntitiesAsnsGetResponseAsnEstimatedUsersLocationsItem" });
+    case 1:
+      return S.Array(__S(10432, __c326, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          locations: __S(10433, __c326, 1),
+          estimatedUsers: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "EntitiesAsnsGetResponseAsnEstimatedUsers" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.Number,
+          category: S.String,
+          name: S.String,
+          aka: S.optional(S.NullOr(S.String)),
+          estimatedUsers: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "EntitiesAsnsGetResponseAsnRelatedItem" });
+    case 4:
+      return S.Array(__S(10435, __c326, 3));
+  }
+}
+function __c327(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.String.pipe(T.Label()),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/entities/locations/{location}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEntityLocationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          alpha2: S.String,
+          confidenceLevel: S.Number,
+          continent: S.String,
+          latitude: S.String,
+          longitude: S.String,
+          name: S.String,
+          region: S.String,
+          subregion: S.String,
+        }),
+      ).annotate({ identifier: "EntitiesLocationsGetResponseLocation" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          location: __S(10465, __c327, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEntityLocationResponse" });
+  }
+}
+function __c328(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          geoId: S.String.pipe(T.Label("geo_id")),
+          format: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/geolocations/{geo_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetGeolocationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          geolocation: __S(10530, __c329, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetGeolocationResponse" });
+  }
+}
+function __c329(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          geoId: S.String,
+          latitude: S.String,
+          longitude: S.String,
+          name: S.String,
+          type: S.String,
+          code: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GeolocationsGetResponseGeolocationParentParent" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          geoId: S.String,
+          latitude: S.String,
+          longitude: S.String,
+          name: S.String,
+          parent: __S(10528, __c329, 0),
+          type: S.String,
+          code: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GeolocationsGetResponseGeolocationParent" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          geoId: S.String,
+          latitude: S.String,
+          longitude: S.String,
+          name: S.String,
+          parent: __S(10529, __c329, 1),
+          type: S.String,
+          code: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GeolocationsGetResponseGeolocation" });
+  }
+}
+function __c330(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/http/top/ases", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHttpAsRequest" });
+  }
+}
+function __c331(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          botClass: S.String.pipe(T.Label("bot_class")),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/radar/http/top/ases/bot_class/{bot_class}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHttpAsBotClassRequest" });
+  }
+}
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           browserFamily: S.String.pipe(T.Label("browser_family")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57292,30 +59681,30 @@ function __c310(j: number): any {
       ).annotate({ identifier: "GetHttpAsBrowserFamilyRequest" });
   }
 }
-function __c311(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deviceType: S.String.pipe(T.Label("device_type")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57328,30 +59717,30 @@ function __c311(j: number): any {
       ).annotate({ identifier: "GetHttpAsDeviceTypeRequest" });
   }
 }
-function __c312(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           httpVersion: S.String.pipe(T.Label("http_version")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57364,30 +59753,90 @@ function __c312(j: number): any {
       ).annotate({ identifier: "GetHttpAsHttpMethodRequest" });
   }
 }
-function __c313(j: number): any {
+function __c335(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          cacheHit: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dnssec: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecAware: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          dnssecE2e: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          domain: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          matchingAnswer: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          nodata: S.optional(__S(10784, __c337, 0).pipe(T.Query())),
+          protocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          queryType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseCode: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          responseTtl: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/radar/dns/top/ases", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AsesDnsTopRequest" });
+  }
+}
+function __c336(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          clientASN: S.Number,
+          clientASName: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "DnsTopAsesResponseTop0Item" });
+    case 1:
+      return S.Array(__S(10752, __c336, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          meta: __S(224, __c7, 0),
+          top_0: __S(10753, __c336, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AsesDnsTopResponse" });
+  }
+}
+function __c337(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Boolean);
+  }
+}
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           httpProtocol: S.String.pipe(T.Label("http_protocol")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57400,30 +59849,30 @@ function __c313(j: number): any {
       ).annotate({ identifier: "GetHttpAsHttpProtocolRequest" });
   }
 }
-function __c314(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ipVersion: S.String.pipe(T.Label("ip_version")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57436,60 +59885,60 @@ function __c314(j: number): any {
       ).annotate({ identifier: "GetHttpAsIpVersionRequest" });
   }
 }
-function __c315(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           os: S.String.pipe(T.Label()),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/http/top/ases/os/{os}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetHttpAsOsRequest" });
   }
 }
-function __c316(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tlsVersion: S.String.pipe(T.Label("tls_version")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57502,60 +59951,60 @@ function __c316(j: number): any {
       ).annotate({ identifier: "GetHttpAsTlsVersionRequest" });
   }
 }
-function __c317(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/radar/http/top/locations", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetHttpLocationRequest" });
   }
 }
-function __c318(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           botClass: S.String.pipe(T.Label("bot_class")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57568,30 +60017,30 @@ function __c318(j: number): any {
       ).annotate({ identifier: "GetHttpLocationBotClassRequest" });
   }
 }
-function __c319(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           browserFamily: S.String.pipe(T.Label("browser_family")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57604,90 +60053,30 @@ function __c319(j: number): any {
       ).annotate({ identifier: "GetHttpLocationBrowserFamilyRequest" });
   }
 }
-function __c320(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          cacheHit: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dnssec: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecAware: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          dnssecE2e: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          domain: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          matchingAnswer: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          nodata: S.optional(__S(5152, __c322, 0).pipe(T.Query())),
-          protocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          queryType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseCode: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          responseTtl: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/dns/top/ases", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AsesDnsTopRequest" });
-  }
-}
-function __c321(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          clientASN: S.Number,
-          clientASName: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "DnsTopAsesResponseTop0Item" });
-    case 1:
-      return S.Array(__S(5136, __c321, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          meta: __S(128, __c8, 0),
-          top_0: __S(5137, __c321, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AsesDnsTopResponse" });
-  }
-}
-function __c322(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Boolean);
-  }
-}
-function __c323(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deviceType: S.String.pipe(T.Label("device_type")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57700,30 +60089,30 @@ function __c323(j: number): any {
       ).annotate({ identifier: "GetHttpLocationDeviceTypeRequest" });
   }
 }
-function __c324(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           httpVersion: S.String.pipe(T.Label("http_version")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpProtocol: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57736,30 +60125,30 @@ function __c324(j: number): any {
       ).annotate({ identifier: "GetHttpLocationHttpMethodRequest" });
   }
 }
-function __c325(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           httpProtocol: S.String.pipe(T.Label("http_protocol")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          asCategory: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          asn: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          botClass: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          browserFamily: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          continent: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateEnd: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          dateStart: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          deviceType: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          geoId: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          httpVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          ipVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          location: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          name: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          os: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          tlsVersion: S.optional(__S(160, __c5, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -57770,281 +60159,6 @@ function __c325(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetHttpLocationHttpProtocolRequest" });
-  }
-}
-function __c326(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ipVersion: S.String.pipe(T.Label("ip_version")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/http/top/locations/ip_version/{ip_version}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetHttpLocationIpVersionRequest" });
-  }
-}
-function __c327(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          os: S.String.pipe(T.Label()),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          tlsVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/http/top/locations/os/{os}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetHttpLocationOsRequest" });
-  }
-}
-function __c328(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tlsVersion: S.String.pipe(T.Label("tls_version")),
-          asCategory: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          asn: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          botClass: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          browserFamily: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          continent: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateEnd: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          dateStart: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          deviceType: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          geoId: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          httpProtocol: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          httpVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          ipVersion: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          os: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/radar/http/top/locations/tls_version/{tls_version}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetHttpLocationTlsVersionRequest" });
-  }
-}
-function __c329(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          slug: S.String.pipe(T.Label()),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/origins/{slug}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOriginRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          origin: __S(5282, __c330, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOriginResponse" });
-  }
-}
-function __c330(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.String,
-        }),
-      ).annotate({ identifier: "GetOriginResponseOriginRegionsItem" });
-    case 1:
-      return S.Array(__S(5280, __c330, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          regions: __S(5281, __c330, 1),
-          slug: S.String,
-        }),
-      ).annotate({ identifier: "GetOriginResponseOrigin" });
-  }
-}
-function __c331(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.String.pipe(T.Label()),
-          date: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          includeTopLocations: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(__S(16, __c1, 0).pipe(T.Query())),
-          rankingType: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/ranking/domain/{domain}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRankingDomainRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          locationCode: S.String,
-          locationName: S.String,
-          rank: S.Number,
-        }),
-      ).annotate({ identifier: "RankingDomainGetResponseDetails0TopLocationsItem" });
-    case 2:
-      return S.Array(__S(5297, __c331, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          categories: __S(5313, __c332, 1),
-          bucket: S.optional(S.NullOr(S.String)),
-          rank: S.optional(S.NullOr(S.Number)),
-          topLocations: S.optional(S.NullOr(__S(5298, __c331, 2)).pipe(T.Body("top_locations"))),
-        }),
-      ).annotate({ identifier: "RankingDomainGetResponseDetails0" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          details_0: __S(5299, __c331, 3),
-          meta: __S(4656, __c291, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRankingDomainResponse" });
-  }
-}
-function __c332(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          name: S.String,
-          superCategoryId: S.Number,
-        }),
-      ).annotate({ identifier: "RankingDomainGetResponseDetails0CategoriesItem" });
-    case 1:
-      return S.Array(__S(5312, __c332, 0));
-  }
-}
-function __c333(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tld: S.String.pipe(T.Label()),
-          format: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/tlds/{tld}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTldRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          tld: __S(5344, __c334, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTldResponse" });
-  }
-}
-function __c334(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          manager: S.String,
-          tld: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GetTldResponseTld" });
-  }
-}
-function __c335(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(S.Number.pipe(T.Query())),
-          dataSource: S.optional(S.String.pipe(T.Query())),
-          dateEnd: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(S.String.pipe(T.Query())),
-          dateStart: S.optional(S.String.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          location: S.optional(S.String.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          origin: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/radar/traffic_anomalies", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTrafficAnomalyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          asnDetails: __S(4625, __c289, 1),
-          endDate: S.String,
-          locationDetails: __S(4624, __c289, 0),
-          originDetails: __S(4626, __c289, 2),
-          outageId: S.String,
-          startDate: S.String,
-          status: S.String,
-          type: S.String,
-          uuid: S.String,
-          visibleInDataSources: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "TrafficAnomaliesGetResponseTrafficAnomaliesItem" });
-    case 2:
-      return S.Array(__S(5361, __c335, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          trafficAnomalies: __S(5362, __c335, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTrafficAnomalyResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

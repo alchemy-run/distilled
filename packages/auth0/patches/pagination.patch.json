@@ -852,17 +852,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.auth0.api#GetVcTemplates/traits/smithy.api#paginated",
-      "value": {
-        "mode": "cursor",
-        "inputToken": "from",
-        "outputToken": "next",
-        "items": "templates",
-        "pageSize": "take"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.auth0.api#GetWorkloadIdentityIssuers/traits/smithy.api#paginated",
       "value": {
         "mode": "cursor",

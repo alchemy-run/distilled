@@ -61,7 +61,12 @@ export interface CreateRegistryRequest {
   project?: string | undefined;
 }
 /** Registry type */
-export type DockerRegistryRegistryType = "internal" | "organization" | "transient" | "backup";
+export type DockerRegistryRegistryType =
+  | "internal"
+  | "organization"
+  | "transient"
+  | "backup"
+  | "cleanup";
 export interface DockerRegistry2 {
   /** Registry ID */
   id: string;

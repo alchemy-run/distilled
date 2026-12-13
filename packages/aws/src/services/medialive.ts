@@ -246,11 +246,21 @@ export interface InputSwitchScheduleActionSettings {
   UrlPath?: string[] | undefined;
 }
 export type __longMin0Max86400000 = number;
+export type __stringMin1Max64 = string;
+export interface MotionGraphicsOverlayActivateSettings {
+  Name?: string | undefined;
+  PasswordParam?: string | undefined;
+  Url?: string | undefined;
+  Username?: string | undefined;
+}
+export type __listOfMotionGraphicsOverlayActivateSettings = MotionGraphicsOverlayActivateSettings[];
+const __listOfMotionGraphicsOverlayActivateSettings = /*@__PURE__*/ __L.at(__c43, 7);
 export interface MotionGraphicsActivateScheduleActionSettings {
   Duration?: number | undefined;
   PasswordParam?: string | undefined;
   Url?: string | undefined;
   Username?: string | undefined;
+  Overlays?: MotionGraphicsOverlayActivateSettings[] | undefined;
 }
 export interface MotionGraphicsDeactivateScheduleActionSettings {}
 export type PipelineId = "PIPELINE_0" | "PIPELINE_1" | (string & {});
@@ -258,7 +268,7 @@ export interface PipelinePauseStateSettings {
   PipelineId?: PipelineId | undefined;
 }
 export type __listOfPipelinePauseStateSettings = PipelinePauseStateSettings[];
-const __listOfPipelinePauseStateSettings = /*@__PURE__*/ __L.at(__c43, 8);
+const __listOfPipelinePauseStateSettings = /*@__PURE__*/ __L.at(__c43, 10);
 export interface PauseStateScheduleActionSettings {
   Pipelines?: PipelinePauseStateSettings[] | undefined;
 }
@@ -323,7 +333,7 @@ export interface Scte35Descriptor {
   Scte35DescriptorSettings?: Scte35DescriptorSettings | undefined;
 }
 export type __listOfScte35Descriptor = Scte35Descriptor[];
-const __listOfScte35Descriptor = /*@__PURE__*/ __L.at(__c43, 17);
+const __listOfScte35Descriptor = /*@__PURE__*/ __L.at(__c43, 19);
 export interface Scte35TimeSignalScheduleActionSettings {
   Scte35Descriptors?: Scte35Descriptor[] | undefined;
 }
@@ -421,7 +431,7 @@ export interface ScheduleAction {
   ScheduleActionStartSettings?: ScheduleActionStartSettings | undefined;
 }
 export type __listOfScheduleAction = ScheduleAction[];
-const __listOfScheduleAction = /*@__PURE__*/ __L.at(__c43, 29);
+const __listOfScheduleAction = /*@__PURE__*/ __L.at(__c43, 31);
 export interface BatchScheduleActionCreateRequest {
   ScheduleActions?: ScheduleAction[] | undefined;
 }
@@ -456,6 +466,12 @@ export interface BatchUpdateScheduleResponse {
               InputClippingSettings: InputClippingSettings & {
                 InputTimecodeSource: InputTimecodeSource;
               };
+            };
+            MotionGraphicsImageActivateSettings: MotionGraphicsActivateScheduleActionSettings & {
+              Overlays: (MotionGraphicsOverlayActivateSettings & {
+                Name: __stringMin1Max64;
+                Url: string;
+              })[];
             };
             PauseStateSettings: PauseStateScheduleActionSettings & {
               Pipelines: (PipelinePauseStateSettings & { PipelineId: PipelineId })[];
@@ -523,6 +539,12 @@ export interface BatchUpdateScheduleResponse {
               InputClippingSettings: InputClippingSettings & {
                 InputTimecodeSource: InputTimecodeSource;
               };
+            };
+            MotionGraphicsImageActivateSettings: MotionGraphicsActivateScheduleActionSettings & {
+              Overlays: (MotionGraphicsOverlayActivateSettings & {
+                Name: __stringMin1Max64;
+                Url: string;
+              })[];
             };
             PauseStateSettings: PauseStateScheduleActionSettings & {
               Pipelines: (PipelinePauseStateSettings & { PipelineId: PipelineId })[];
@@ -1250,9 +1272,16 @@ export interface HtmlMotionGraphicsSettings {}
 export interface MotionGraphicsSettings {
   HtmlMotionGraphicsSettings?: HtmlMotionGraphicsSettings | undefined;
 }
+export interface MotionGraphicsOverlay {
+  Name?: string | undefined;
+  VideoDescriptionNames?: string[] | undefined;
+}
+export type __listOfMotionGraphicsOverlay = MotionGraphicsOverlay[];
+const __listOfMotionGraphicsOverlay = /*@__PURE__*/ __L.at(__c51, 5);
 export interface MotionGraphicsConfiguration {
   MotionGraphicsInsertion?: MotionGraphicsInsertion | undefined;
   MotionGraphicsSettings?: MotionGraphicsSettings | undefined;
+  MotionGraphicsOverlays?: MotionGraphicsOverlay[] | undefined;
 }
 export type NielsenPcmToId3TaggingState = "DISABLED" | "ENABLED" | (string & {});
 export interface NielsenConfiguration {
@@ -1301,7 +1330,7 @@ export interface CaptionLanguageMapping {
   LanguageDescription?: string | undefined;
 }
 export type __listOfCaptionLanguageMapping = CaptionLanguageMapping[];
-const __listOfCaptionLanguageMapping = /*@__PURE__*/ __L.at(__c51, 13);
+const __listOfCaptionLanguageMapping = /*@__PURE__*/ __L.at(__c51, 15);
 export type HlsCaptionLanguageSetting = "INSERT" | "NONE" | "OMIT" | (string & {});
 export type HlsClientCache = "DISABLED" | "ENABLED" | (string & {});
 export type HlsCodecSpecification = "RFC_4281" | "RFC_6381" | (string & {});
@@ -1446,9 +1475,9 @@ export interface MediaPackageAdditionalDestinations {
   Destination?: OutputLocationRef | undefined;
 }
 export type __listOfMediaPackageAdditionalDestinations = MediaPackageAdditionalDestinations[];
-const __listOfMediaPackageAdditionalDestinations = /*@__PURE__*/ __L.at(__c51, 23);
+const __listOfMediaPackageAdditionalDestinations = /*@__PURE__*/ __L.at(__c51, 25);
 export type __listOfOutputLocationRef = OutputLocationRef[];
-const __listOfOutputLocationRef = /*@__PURE__*/ __L.at(__c51, 24);
+const __listOfOutputLocationRef = /*@__PURE__*/ __L.at(__c51, 26);
 export type __doubleMinNegative1Max5 = number;
 export type __doubleMin32Max46 = number;
 export type AbWatermarkingFrequencyMode =
@@ -1606,7 +1635,7 @@ export interface CmafIngestCaptionLanguageMapping {
   LanguageCode?: string | undefined;
 }
 export type __listOfCmafIngestCaptionLanguageMapping = CmafIngestCaptionLanguageMapping[];
-const __listOfCmafIngestCaptionLanguageMapping = /*@__PURE__*/ __L.at(__c52, 3);
+const __listOfCmafIngestCaptionLanguageMapping = /*@__PURE__*/ __L.at(__c52, 5);
 export interface AdditionalDestinations {
   Destination?: OutputLocationRef | undefined;
 }
@@ -1967,14 +1996,14 @@ export interface Output {
   VideoDescriptionName?: string | undefined;
 }
 export type __listOfOutput = Output[];
-const __listOfOutput = /*@__PURE__*/ __L.at(__c53, 5);
+const __listOfOutput = /*@__PURE__*/ __L.at(__c53, 7);
 export interface OutputGroup {
   Name?: string | undefined;
   OutputGroupSettings?: OutputGroupSettings | undefined;
   Outputs?: Output[] | undefined;
 }
 export type __listOfOutputGroup = OutputGroup[];
-const __listOfOutputGroup = /*@__PURE__*/ __L.at(__c53, 7);
+const __listOfOutputGroup = /*@__PURE__*/ __L.at(__c53, 9);
 export type TimecodeConfigSource = "EMBEDDED" | "SYSTEMCLOCK" | "ZEROBASED" | (string & {});
 export type __integerMin1Max1000000 = number;
 export interface TimecodeConfig {
@@ -2444,7 +2473,7 @@ export interface VideoDescription {
   Border?: number | undefined;
 }
 export type __listOfVideoDescription = VideoDescription[];
-const __listOfVideoDescription = /*@__PURE__*/ __L.at(__c53, 26);
+const __listOfVideoDescription = /*@__PURE__*/ __L.at(__c53, 28);
 export type ThumbnailState = "AUTO" | "DISABLED" | (string & {});
 export interface ThumbnailConfiguration {
   State?: ThumbnailState | undefined;
@@ -2456,7 +2485,7 @@ export interface ColorCorrection {
   Uri?: string | undefined;
 }
 export type __listOfColorCorrection = ColorCorrection[];
-const __listOfColorCorrection = /*@__PURE__*/ __L.at(__c53, 29);
+const __listOfColorCorrection = /*@__PURE__*/ __L.at(__c53, 31);
 export interface ColorCorrectionSettings {
   GlobalColorCorrections?: ColorCorrection[] | undefined;
 }
@@ -2840,7 +2869,7 @@ export interface PipelineDetail {
     | undefined;
 }
 export type __listOfPipelineDetail = PipelineDetail[];
-const __listOfPipelineDetail = /*@__PURE__*/ __L.at(__c54, 3);
+const __listOfPipelineDetail = /*@__PURE__*/ __L.at(__c54, 5);
 export type ChannelState =
   | "CREATING"
   | "CREATE_FAILED"
@@ -3180,6 +3209,10 @@ export interface CreateChannelResponse {
           };
           MotionGraphicsConfiguration: MotionGraphicsConfiguration & {
             MotionGraphicsSettings: MotionGraphicsSettings;
+            MotionGraphicsOverlays: (MotionGraphicsOverlay & {
+              Name: __stringMin1Max64;
+              VideoDescriptionNames: __listOf__string;
+            })[];
           };
           ThumbnailConfiguration: ThumbnailConfiguration & { State: ThumbnailState };
           ColorCorrectionSettings: ColorCorrectionSettings & {
@@ -4473,6 +4506,10 @@ export interface DeleteChannelResponse {
         };
         MotionGraphicsConfiguration: MotionGraphicsConfiguration & {
           MotionGraphicsSettings: MotionGraphicsSettings;
+          MotionGraphicsOverlays: (MotionGraphicsOverlay & {
+            Name: __stringMin1Max64;
+            VideoDescriptionNames: __listOf__string;
+          })[];
         };
         ThumbnailConfiguration: ThumbnailConfiguration & { State: ThumbnailState };
         ColorCorrectionSettings: ColorCorrectionSettings & {
@@ -5063,6 +5100,10 @@ export interface DescribeChannelResponse {
         };
         MotionGraphicsConfiguration: MotionGraphicsConfiguration & {
           MotionGraphicsSettings: MotionGraphicsSettings;
+          MotionGraphicsOverlays: (MotionGraphicsOverlay & {
+            Name: __stringMin1Max64;
+            VideoDescriptionNames: __listOf__string;
+          })[];
         };
         ThumbnailConfiguration: ThumbnailConfiguration & { State: ThumbnailState };
         ColorCorrectionSettings: ColorCorrectionSettings & {
@@ -5473,6 +5514,12 @@ export interface DescribeScheduleResponse {
             InputClippingSettings: InputClippingSettings & {
               InputTimecodeSource: InputTimecodeSource;
             };
+          };
+          MotionGraphicsImageActivateSettings: MotionGraphicsActivateScheduleActionSettings & {
+            Overlays: (MotionGraphicsOverlayActivateSettings & {
+              Name: __stringMin1Max64;
+              Url: string;
+            })[];
           };
           PauseStateSettings: PauseStateScheduleActionSettings & {
             Pipelines: (PipelinePauseStateSettings & { PipelineId: PipelineId })[];
@@ -6622,6 +6669,10 @@ export interface RestartChannelPipelinesResponse {
         };
         MotionGraphicsConfiguration: MotionGraphicsConfiguration & {
           MotionGraphicsSettings: MotionGraphicsSettings;
+          MotionGraphicsOverlays: (MotionGraphicsOverlay & {
+            Name: __stringMin1Max64;
+            VideoDescriptionNames: __listOf__string;
+          })[];
         };
         ThumbnailConfiguration: ThumbnailConfiguration & { State: ThumbnailState };
         ColorCorrectionSettings: ColorCorrectionSettings & {
@@ -7002,6 +7053,10 @@ export interface StartChannelResponse {
         };
         MotionGraphicsConfiguration: MotionGraphicsConfiguration & {
           MotionGraphicsSettings: MotionGraphicsSettings;
+          MotionGraphicsOverlays: (MotionGraphicsOverlay & {
+            Name: __stringMin1Max64;
+            VideoDescriptionNames: __listOf__string;
+          })[];
         };
         ThumbnailConfiguration: ThumbnailConfiguration & { State: ThumbnailState };
         ColorCorrectionSettings: ColorCorrectionSettings & {
@@ -7560,6 +7615,10 @@ export interface StopChannelResponse {
         };
         MotionGraphicsConfiguration: MotionGraphicsConfiguration & {
           MotionGraphicsSettings: MotionGraphicsSettings;
+          MotionGraphicsOverlays: (MotionGraphicsOverlay & {
+            Name: __stringMin1Max64;
+            VideoDescriptionNames: __listOf__string;
+          })[];
         };
         ThumbnailConfiguration: ThumbnailConfiguration & { State: ThumbnailState };
         ColorCorrectionSettings: ColorCorrectionSettings & {
@@ -7999,6 +8058,10 @@ export interface UpdateChannelResponse {
           };
           MotionGraphicsConfiguration: MotionGraphicsConfiguration & {
             MotionGraphicsSettings: MotionGraphicsSettings;
+            MotionGraphicsOverlays: (MotionGraphicsOverlay & {
+              Name: __stringMin1Max64;
+              VideoDescriptionNames: __listOf__string;
+            })[];
           };
           ThumbnailConfiguration: ThumbnailConfiguration & { State: ThumbnailState };
           ColorCorrectionSettings: ColorCorrectionSettings & {
@@ -8360,6 +8423,10 @@ export interface UpdateChannelClassResponse {
           };
           MotionGraphicsConfiguration: MotionGraphicsConfiguration & {
             MotionGraphicsSettings: MotionGraphicsSettings;
+            MotionGraphicsOverlays: (MotionGraphicsOverlay & {
+              Name: __stringMin1Max64;
+              VideoDescriptionNames: __listOf__string;
+            })[];
           };
           ThumbnailConfiguration: ThumbnailConfiguration & { State: ThumbnailState };
           ColorCorrectionSettings: ColorCorrectionSettings & {
@@ -13585,7 +13652,7 @@ function __c4(j: number): any {
           ChannelClass: S.optional(S.String),
           Destinations: S.optional(__listOfOutputDestination),
           EgressEndpoints: S.optional(__listOfChannelEgressEndpoint),
-          EncoderSettings: S.optional(__S(1727, __c53, 31)),
+          EncoderSettings: S.optional(__S(1729, __c54, 1)),
           Id: S.optional(S.String),
           InputAttachments: S.optional(__listOfInputAttachment),
           InputSpecification: S.optional(__S(1853, __c57, 29)),
@@ -13974,7 +14041,7 @@ function __c20(j: number): any {
           CdiInputSpecification: S.optional(__S(1792, __c56, 0)),
           ChannelId: S.String.pipe(T.HttpLabel("ChannelId")),
           Destinations: S.optional(__listOfOutputDestination),
-          EncoderSettings: S.optional(__S(1727, __c53, 31)),
+          EncoderSettings: S.optional(__S(1729, __c54, 1)),
           InputAttachments: S.optional(__listOfInputAttachment),
           InputSpecification: S.optional(__S(1853, __c57, 29)),
           LogLevel: S.optional(S.String),
@@ -14722,34 +14789,54 @@ function __c43(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          PasswordParam: S.optional(S.String),
+          Url: S.optional(S.String),
+          Username: S.optional(S.String),
+        }).pipe(
+          S.encodeKeys({
+            Name: "name",
+            PasswordParam: "passwordParam",
+            Url: "url",
+            Username: "username",
+          }),
+        ),
+      ).annotate({ identifier: "MotionGraphicsOverlayActivateSettings" });
+    case 7:
+      return S.Array(__S(1382, __c43, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           Duration: S.optional(S.Number),
           PasswordParam: S.optional(S.String),
           Url: S.optional(S.String),
           Username: S.optional(S.String),
+          Overlays: S.optional(__listOfMotionGraphicsOverlayActivateSettings),
         }).pipe(
           S.encodeKeys({
             Duration: "duration",
             PasswordParam: "passwordParam",
             Url: "url",
             Username: "username",
+            Overlays: "overlays",
           }),
         ),
       ).annotate({ identifier: "MotionGraphicsActivateScheduleActionSettings" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({ PipelineId: S.optional(S.String) }).pipe(
           S.encodeKeys({ PipelineId: "pipelineId" }),
         ),
       ).annotate({ identifier: "PipelinePauseStateSettings" });
-    case 8:
-      return S.Array(__S(1383, __c43, 7));
-    case 9:
+    case 10:
+      return S.Array(__S(1385, __c43, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({ Pipelines: S.optional(__listOfPipelinePauseStateSettings) }).pipe(
           S.encodeKeys({ Pipelines: "pipelines" }),
         ),
       ).annotate({ identifier: "PauseStateScheduleActionSettings" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           InputAttachmentNameReference: S.optional(S.String),
@@ -14761,19 +14848,19 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Scte35InputScheduleActionSettings" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({ SpliceEventId: S.optional(S.Number) }).pipe(
           S.encodeKeys({ SpliceEventId: "spliceEventId" }),
         ),
       ).annotate({ identifier: "Scte35ReturnToNetworkScheduleActionSettings" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({ Duration: S.optional(S.Number), SpliceEventId: S.optional(S.Number) }).pipe(
           S.encodeKeys({ Duration: "duration", SpliceEventId: "spliceEventId" }),
         ),
       ).annotate({ identifier: "Scte35SpliceInsertScheduleActionSettings" });
-    case 13:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           ArchiveAllowedFlag: S.optional(S.String),
@@ -14789,10 +14876,10 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Scte35DeliveryRestrictions" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          DeliveryRestrictions: S.optional(__S(1389, __c43, 13)),
+          DeliveryRestrictions: S.optional(__S(1391, __c43, 15)),
           SegmentNum: S.optional(S.Number),
           SegmentationCancelIndicator: S.optional(S.String),
           SegmentationDuration: S.optional(S.Number),
@@ -14819,10 +14906,10 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Scte35SegmentationDescriptor" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          SegmentationDescriptorScte35DescriptorSettings: S.optional(__S(1390, __c43, 14)),
+          SegmentationDescriptorScte35DescriptorSettings: S.optional(__S(1392, __c43, 16)),
         }).pipe(
           S.encodeKeys({
             SegmentationDescriptorScte35DescriptorSettings:
@@ -14830,21 +14917,21 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Scte35DescriptorSettings" });
-    case 16:
+    case 18:
       return S.suspend(() =>
-        S.Struct({ Scte35DescriptorSettings: S.optional(__S(1391, __c43, 15)) }).pipe(
+        S.Struct({ Scte35DescriptorSettings: S.optional(__S(1393, __c43, 17)) }).pipe(
           S.encodeKeys({ Scte35DescriptorSettings: "scte35DescriptorSettings" }),
         ),
       ).annotate({ identifier: "Scte35Descriptor" });
-    case 17:
-      return S.Array(__S(1392, __c43, 16));
-    case 18:
+    case 19:
+      return S.Array(__S(1394, __c43, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({ Scte35Descriptors: S.optional(__listOfScte35Descriptor) }).pipe(
           S.encodeKeys({ Scte35Descriptors: "scte35Descriptors" }),
         ),
       ).annotate({ identifier: "Scte35TimeSignalScheduleActionSettings" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           Duration: S.optional(S.Number),
@@ -14872,13 +14959,13 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "StaticImageActivateScheduleActionSettings" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({ FadeOut: S.optional(S.Number), Layer: S.optional(S.Number) }).pipe(
           S.encodeKeys({ FadeOut: "fadeOut", Layer: "layer" }),
         ),
       ).annotate({ identifier: "StaticImageDeactivateScheduleActionSettings" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           Duration: S.optional(S.Number),
@@ -14908,7 +14995,7 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "StaticImageOutputActivateScheduleActionSettings" });
-    case 22:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           FadeOut: S.optional(S.Number),
@@ -14916,31 +15003,31 @@ function __c43(j: number): any {
           OutputNames: S.optional(__listOf__string),
         }).pipe(S.encodeKeys({ FadeOut: "fadeOut", Layer: "layer", OutputNames: "outputNames" })),
       ).annotate({ identifier: "StaticImageOutputDeactivateScheduleActionSettings" });
-    case 23:
+    case 25:
       return S.suspend(() =>
         S.Struct({ Id3: S.optional(S.String), Tag: S.optional(S.String) }).pipe(
           S.encodeKeys({ Id3: "id3", Tag: "tag" }),
         ),
       ).annotate({ identifier: "Id3SegmentTaggingScheduleActionSettings" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           HlsId3SegmentTaggingSettings: S.optional(__S(1376, __c43, 0)),
           HlsTimedMetadataSettings: S.optional(__S(1377, __c43, 1)),
           InputPrepareSettings: S.optional(__S(1381, __c43, 5)),
           InputSwitchSettings: S.optional(__S(1381, __c43, 5)),
-          MotionGraphicsImageActivateSettings: S.optional(__S(1382, __c43, 6)),
+          MotionGraphicsImageActivateSettings: S.optional(__S(1384, __c43, 8)),
           MotionGraphicsImageDeactivateSettings: S.optional(__S(32, __c1, 0)),
-          PauseStateSettings: S.optional(__S(1385, __c43, 9)),
-          Scte35InputSettings: S.optional(__S(1386, __c43, 10)),
-          Scte35ReturnToNetworkSettings: S.optional(__S(1387, __c43, 11)),
-          Scte35SpliceInsertSettings: S.optional(__S(1388, __c43, 12)),
-          Scte35TimeSignalSettings: S.optional(__S(1394, __c43, 18)),
-          StaticImageActivateSettings: S.optional(__S(1395, __c43, 19)),
-          StaticImageDeactivateSettings: S.optional(__S(1396, __c43, 20)),
-          StaticImageOutputActivateSettings: S.optional(__S(1397, __c43, 21)),
-          StaticImageOutputDeactivateSettings: S.optional(__S(1398, __c43, 22)),
-          Id3SegmentTaggingSettings: S.optional(__S(1399, __c43, 23)),
+          PauseStateSettings: S.optional(__S(1387, __c43, 11)),
+          Scte35InputSettings: S.optional(__S(1388, __c43, 12)),
+          Scte35ReturnToNetworkSettings: S.optional(__S(1389, __c43, 13)),
+          Scte35SpliceInsertSettings: S.optional(__S(1390, __c43, 14)),
+          Scte35TimeSignalSettings: S.optional(__S(1396, __c43, 20)),
+          StaticImageActivateSettings: S.optional(__S(1397, __c43, 21)),
+          StaticImageDeactivateSettings: S.optional(__S(1398, __c43, 22)),
+          StaticImageOutputActivateSettings: S.optional(__S(1399, __c43, 23)),
+          StaticImageOutputDeactivateSettings: S.optional(__S(1400, __c43, 24)),
+          Id3SegmentTaggingSettings: S.optional(__S(1401, __c43, 25)),
           TimedMetadataSettings: S.optional(__S(1377, __c43, 1)),
         }).pipe(
           S.encodeKeys({
@@ -14964,11 +15051,11 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ScheduleActionSettings" });
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({ Time: S.optional(S.String) }).pipe(S.encodeKeys({ Time: "time" })),
       ).annotate({ identifier: "FixedModeScheduleActionStartSettings" });
-    case 26:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           FollowPoint: S.optional(S.String),
@@ -14977,11 +15064,11 @@ function __c43(j: number): any {
           S.encodeKeys({ FollowPoint: "followPoint", ReferenceActionName: "referenceActionName" }),
         ),
       ).annotate({ identifier: "FollowModeScheduleActionStartSettings" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          FixedModeScheduleActionStartSettings: S.optional(__S(1401, __c43, 25)),
-          FollowModeScheduleActionStartSettings: S.optional(__S(1402, __c43, 26)),
+          FixedModeScheduleActionStartSettings: S.optional(__S(1403, __c43, 27)),
+          FollowModeScheduleActionStartSettings: S.optional(__S(1404, __c43, 28)),
           ImmediateModeScheduleActionStartSettings: S.optional(__S(32, __c1, 0)),
         }).pipe(
           S.encodeKeys({
@@ -14991,12 +15078,12 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ScheduleActionStartSettings" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           ActionName: S.optional(S.String),
-          ScheduleActionSettings: S.optional(__S(1400, __c43, 24)),
-          ScheduleActionStartSettings: S.optional(__S(1403, __c43, 27)),
+          ScheduleActionSettings: S.optional(__S(1402, __c43, 26)),
+          ScheduleActionStartSettings: S.optional(__S(1405, __c43, 29)),
         }).pipe(
           S.encodeKeys({
             ActionName: "actionName",
@@ -15005,8 +15092,8 @@ function __c43(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ScheduleAction" });
-    case 29:
-      return S.Array(__S(1404, __c43, 28));
+    case 31:
+      return S.Array(__S(1406, __c43, 30));
   }
 }
 function __c44(j: number): any {
@@ -15079,7 +15166,7 @@ function __c46(j: number): any {
           CdiInputSpecification: S.optional(__S(1792, __c56, 0)),
           ChannelClass: S.optional(S.String),
           Destinations: S.optional(__listOfOutputDestination),
-          EncoderSettings: S.optional(__S(1727, __c53, 31)),
+          EncoderSettings: S.optional(__S(1729, __c54, 1)),
           InputAttachments: S.optional(__listOfInputAttachment),
           InputSpecification: S.optional(__S(1853, __c57, 29)),
           LogLevel: S.optional(S.String),
@@ -15768,16 +15855,27 @@ function __c51(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
+          Name: S.optional(S.String),
+          VideoDescriptionNames: S.optional(__listOf__string),
+        }).pipe(S.encodeKeys({ Name: "name", VideoDescriptionNames: "videoDescriptionNames" })),
+      ).annotate({ identifier: "MotionGraphicsOverlay" });
+    case 5:
+      return S.Array(__S(1636, __c51, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           MotionGraphicsInsertion: S.optional(S.String),
           MotionGraphicsSettings: S.optional(__S(1635, __c51, 3)),
+          MotionGraphicsOverlays: S.optional(__listOfMotionGraphicsOverlay),
         }).pipe(
           S.encodeKeys({
             MotionGraphicsInsertion: "motionGraphicsInsertion",
             MotionGraphicsSettings: "motionGraphicsSettings",
+            MotionGraphicsOverlays: "motionGraphicsOverlays",
           }),
         ),
       ).annotate({ identifier: "MotionGraphicsConfiguration" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           DistributorId: S.optional(S.String),
@@ -15789,29 +15887,29 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "NielsenConfiguration" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({ CannedAcl: S.optional(S.String) }).pipe(
           S.encodeKeys({ CannedAcl: "cannedAcl" }),
         ),
       ).annotate({ identifier: "ArchiveS3Settings" });
-    case 7:
+    case 9:
       return S.suspend(() =>
-        S.Struct({ ArchiveS3Settings: S.optional(__S(1638, __c51, 6)) }).pipe(
+        S.Struct({ ArchiveS3Settings: S.optional(__S(1640, __c51, 8)) }).pipe(
           S.encodeKeys({ ArchiveS3Settings: "archiveS3Settings" }),
         ),
       ).annotate({ identifier: "ArchiveCdnSettings" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({ DestinationRefId: S.optional(S.String) }).pipe(
           S.encodeKeys({ DestinationRefId: "destinationRefId" }),
         ),
       ).annotate({ identifier: "OutputLocationRef" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          ArchiveCdnSettings: S.optional(__S(1639, __c51, 7)),
-          Destination: S.optional(__S(1640, __c51, 8)),
+          ArchiveCdnSettings: S.optional(__S(1641, __c51, 9)),
+          Destination: S.optional(__S(1642, __c51, 10)),
           RolloverInterval: S.optional(S.Number),
         }).pipe(
           S.encodeKeys({
@@ -15821,17 +15919,17 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ArchiveGroupSettings" });
-    case 10:
+    case 12:
       return S.suspend(() =>
-        S.Struct({ FrameCaptureS3Settings: S.optional(__S(1638, __c51, 6)) }).pipe(
+        S.Struct({ FrameCaptureS3Settings: S.optional(__S(1640, __c51, 8)) }).pipe(
           S.encodeKeys({ FrameCaptureS3Settings: "frameCaptureS3Settings" }),
         ),
       ).annotate({ identifier: "FrameCaptureCdnSettings" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          Destination: S.optional(__S(1640, __c51, 8)),
-          FrameCaptureCdnSettings: S.optional(__S(1642, __c51, 10)),
+          Destination: S.optional(__S(1642, __c51, 10)),
+          FrameCaptureCdnSettings: S.optional(__S(1644, __c51, 12)),
         }).pipe(
           S.encodeKeys({
             Destination: "destination",
@@ -15839,7 +15937,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FrameCaptureGroupSettings" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           CaptionChannel: S.optional(S.Number),
@@ -15853,9 +15951,9 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CaptionLanguageMapping" });
-    case 13:
-      return S.Array(__S(1644, __c51, 12));
-    case 14:
+    case 15:
+      return S.Array(__S(1646, __c51, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           ConnectionRetryInterval: S.optional(S.Number),
@@ -15877,7 +15975,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsAkamaiSettings" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           ConnectionRetryInterval: S.optional(S.Number),
@@ -15893,7 +15991,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsBasicPutSettings" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           ConnectionRetryInterval: S.optional(S.Number),
@@ -15911,7 +16009,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsMediaStoreSettings" });
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           ConnectionRetryInterval: S.optional(S.Number),
@@ -15929,14 +16027,14 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsWebdavSettings" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          HlsAkamaiSettings: S.optional(__S(1646, __c51, 14)),
-          HlsBasicPutSettings: S.optional(__S(1647, __c51, 15)),
-          HlsMediaStoreSettings: S.optional(__S(1648, __c51, 16)),
-          HlsS3Settings: S.optional(__S(1638, __c51, 6)),
-          HlsWebdavSettings: S.optional(__S(1649, __c51, 17)),
+          HlsAkamaiSettings: S.optional(__S(1648, __c51, 16)),
+          HlsBasicPutSettings: S.optional(__S(1649, __c51, 17)),
+          HlsMediaStoreSettings: S.optional(__S(1650, __c51, 18)),
+          HlsS3Settings: S.optional(__S(1640, __c51, 8)),
+          HlsWebdavSettings: S.optional(__S(1651, __c51, 19)),
         }).pipe(
           S.encodeKeys({
             HlsAkamaiSettings: "hlsAkamaiSettings",
@@ -15947,7 +16045,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsCdnSettings" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           KeyProviderServer: S.optional(__S(1344, __c42, 0)),
@@ -15959,13 +16057,13 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "StaticKeySettings" });
-    case 20:
+    case 22:
       return S.suspend(() =>
-        S.Struct({ StaticKeySettings: S.optional(__S(1651, __c51, 19)) }).pipe(
+        S.Struct({ StaticKeySettings: S.optional(__S(1653, __c51, 21)) }).pipe(
           S.encodeKeys({ StaticKeySettings: "staticKeySettings" }),
         ),
       ).annotate({ identifier: "KeyProviderSettings" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           AdMarkers: S.optional(__listOfHlsAdMarkers),
@@ -15978,11 +16076,11 @@ function __c51(j: number): any {
           ClientCache: S.optional(S.String),
           CodecSpecification: S.optional(S.String),
           ConstantIv: S.optional(S.String),
-          Destination: S.optional(__S(1640, __c51, 8)),
+          Destination: S.optional(__S(1642, __c51, 10)),
           DirectoryStructure: S.optional(S.String),
           DiscontinuityTags: S.optional(S.String),
           EncryptionType: S.optional(S.String),
-          HlsCdnSettings: S.optional(__S(1650, __c51, 18)),
+          HlsCdnSettings: S.optional(__S(1652, __c51, 20)),
           HlsId3SegmentTagging: S.optional(S.String),
           IFrameOnlyPlaylists: S.optional(S.String),
           IncompleteSegmentBehavior: S.optional(S.String),
@@ -15993,7 +16091,7 @@ function __c51(j: number): any {
           KeepSegments: S.optional(S.Number),
           KeyFormat: S.optional(S.String),
           KeyFormatVersions: S.optional(S.String),
-          KeyProviderSettings: S.optional(__S(1652, __c51, 20)),
+          KeyProviderSettings: S.optional(__S(1654, __c51, 22)),
           ManifestCompression: S.optional(S.String),
           ManifestDurationFormat: S.optional(S.String),
           MinSegmentLength: S.optional(S.Number),
@@ -16059,17 +16157,17 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsGroupSettings" });
-    case 22:
+    case 24:
       return S.suspend(() =>
-        S.Struct({ Destination: S.optional(__S(1640, __c51, 8)) }).pipe(
+        S.Struct({ Destination: S.optional(__S(1642, __c51, 10)) }).pipe(
           S.encodeKeys({ Destination: "destination" }),
         ),
       ).annotate({ identifier: "MediaPackageAdditionalDestinations" });
-    case 23:
-      return S.Array(__S(1654, __c51, 22));
-    case 24:
-      return S.Array(__S(1640, __c51, 8));
     case 25:
+      return S.Array(__S(1656, __c51, 24));
+    case 26:
+      return S.Array(__S(1642, __c51, 10));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           EmbeddingFrequency: S.optional(S.Number),
@@ -16087,7 +16185,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "AbWatermarkingCustomProfile" });
-    case 26:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           EmbeddingFrequency: S.optional(S.Number),
@@ -16111,18 +16209,18 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "AbWatermarkingVmaskProfile" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           AdditionalDestinationsAlternateDestinations: S.optional(__listOfOutputLocationRef),
-          AlternateDestination: S.optional(__S(1640, __c51, 8)),
-          CustomProfile: S.optional(__S(1657, __c51, 25)),
+          AlternateDestination: S.optional(__S(1642, __c51, 10)),
+          CustomProfile: S.optional(__S(1659, __c51, 27)),
           License: S.optional(S.String),
           OperatorId: S.optional(S.Number),
           PolyPeriod: S.optional(S.Number),
           Profile: S.optional(S.String),
           WatermarkIdLength: S.optional(S.String),
-          VmaskProfile: S.optional(__S(1658, __c51, 26)),
+          VmaskProfile: S.optional(__S(1660, __c51, 28)),
         }).pipe(
           S.encodeKeys({
             AdditionalDestinationsAlternateDestinations:
@@ -16138,17 +16236,17 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaPackageV2AbWatermarkerIrdetoSettings" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          MediaPackageV2AbWatermarkerIrdetoSettings: S.optional(__S(1659, __c51, 27)),
+          MediaPackageV2AbWatermarkerIrdetoSettings: S.optional(__S(1661, __c51, 29)),
         }).pipe(
           S.encodeKeys({
             MediaPackageV2AbWatermarkerIrdetoSettings: "mediaPackageV2AbWatermarkerIrdetoSettings",
           }),
         ),
       ).annotate({ identifier: "MediaPackageV2WatermarkingSettings" });
-    case 29:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           CaptionLanguageMappings: S.optional(__listOfCaptionLanguageMapping),
@@ -16162,7 +16260,7 @@ function __c51(j: number): any {
           TimedMetadataId3Period: S.optional(S.Number),
           TimedMetadataPassthrough: S.optional(S.String),
           AdditionalDestinations: S.optional(__listOfMediaPackageAdditionalDestinations),
-          WatermarkingSettings: S.optional(__S(1660, __c51, 28)),
+          WatermarkingSettings: S.optional(__S(1662, __c51, 30)),
           CaptionLanguageSetting: S.optional(S.String),
         }).pipe(
           S.encodeKeys({
@@ -16182,11 +16280,15 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaPackageV2GroupSettings" });
-    case 30:
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          Destination: S.optional(__S(1640, __c51, 8)),
-          MediapackageV2GroupSettings: S.optional(__S(1661, __c51, 29)),
+          Destination: S.optional(__S(1642, __c51, 10)),
+          MediapackageV2GroupSettings: S.optional(__S(1663, __c51, 31)),
         }).pipe(
           S.encodeKeys({
             Destination: "destination",
@@ -16194,14 +16296,14 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaPackageGroupSettings" });
-    case 31:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           AcquisitionPointId: S.optional(S.String),
           AudioOnlyTimecodeControl: S.optional(S.String),
           CertificateMode: S.optional(S.String),
           ConnectionRetryInterval: S.optional(S.Number),
-          Destination: S.optional(__S(1640, __c51, 8)),
+          Destination: S.optional(__S(1642, __c51, 10)),
           EventId: S.optional(S.String),
           EventIdMode: S.optional(S.String),
           EventStopBehavior: S.optional(S.String),
@@ -16240,11 +16342,7 @@ function __c51(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MsSmoothGroupSettings" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           AdMarkers: S.optional(__listOfRtmpAdMarkers),
@@ -16268,7 +16366,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RtmpGroupSettings" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           InputLossAction: S.optional(S.String),
@@ -16282,26 +16380,26 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UdpGroupSettings" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({ CaptionChannel: S.optional(S.Number), LanguageCode: S.optional(S.String) }).pipe(
           S.encodeKeys({ CaptionChannel: "captionChannel", LanguageCode: "languageCode" }),
         ),
       ).annotate({ identifier: "CmafIngestCaptionLanguageMapping" });
-    case 3:
-      return S.Array(__S(1666, __c52, 2));
-    case 4:
+    case 5:
+      return S.Array(__S(1668, __c52, 4));
+    case 6:
       return S.suspend(() =>
-        S.Struct({ CmafIngestAbWatermarkerIrdetoSettings: S.optional(__S(1659, __c51, 27)) }).pipe(
+        S.Struct({ CmafIngestAbWatermarkerIrdetoSettings: S.optional(__S(1661, __c51, 29)) }).pipe(
           S.encodeKeys({
             CmafIngestAbWatermarkerIrdetoSettings: "cmafIngestAbWatermarkerIrdetoSettings",
           }),
         ),
       ).annotate({ identifier: "CmafIngestWatermarkingSettings" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          Destination: S.optional(__S(1640, __c51, 8)),
+          Destination: S.optional(__S(1642, __c51, 10)),
           NielsenId3Behavior: S.optional(S.String),
           Scte35Type: S.optional(S.String),
           SegmentLength: S.optional(S.Number),
@@ -16318,7 +16416,7 @@ function __c52(j: number): any {
           TimedMetadataId3Period: S.optional(S.Number),
           TimedMetadataPassthrough: S.optional(S.String),
           AdditionalDestinations: S.optional(__listOfAdditionalDestinations),
-          WatermarkingSettings: S.optional(__S(1668, __c52, 4)),
+          WatermarkingSettings: S.optional(__S(1670, __c52, 6)),
         }).pipe(
           S.encodeKeys({
             Destination: "destination",
@@ -16342,32 +16440,32 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CmafIngestGroupSettings" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({ InputLossAction: S.optional(S.String) }).pipe(
           S.encodeKeys({ InputLossAction: "inputLossAction" }),
         ),
       ).annotate({ identifier: "SrtGroupSettings" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({ AvailabilityZones: S.optional(__listOf__string) }).pipe(
           S.encodeKeys({ AvailabilityZones: "availabilityZones" }),
         ),
       ).annotate({ identifier: "MediaConnectRouterGroupSettings" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          ArchiveGroupSettings: S.optional(__S(1641, __c51, 9)),
-          FrameCaptureGroupSettings: S.optional(__S(1643, __c51, 11)),
-          HlsGroupSettings: S.optional(__S(1653, __c51, 21)),
-          MediaPackageGroupSettings: S.optional(__S(1662, __c51, 30)),
-          MsSmoothGroupSettings: S.optional(__S(1663, __c51, 31)),
+          ArchiveGroupSettings: S.optional(__S(1643, __c51, 11)),
+          FrameCaptureGroupSettings: S.optional(__S(1645, __c51, 13)),
+          HlsGroupSettings: S.optional(__S(1655, __c51, 23)),
+          MediaPackageGroupSettings: S.optional(__S(1664, __c52, 0)),
+          MsSmoothGroupSettings: S.optional(__S(1665, __c52, 1)),
           MultiplexGroupSettings: S.optional(__S(32, __c1, 0)),
-          RtmpGroupSettings: S.optional(__S(1664, __c52, 0)),
-          UdpGroupSettings: S.optional(__S(1665, __c52, 1)),
-          CmafIngestGroupSettings: S.optional(__S(1669, __c52, 5)),
-          SrtGroupSettings: S.optional(__S(1670, __c52, 6)),
-          MediaConnectRouterGroupSettings: S.optional(__S(1671, __c52, 7)),
+          RtmpGroupSettings: S.optional(__S(1666, __c52, 2)),
+          UdpGroupSettings: S.optional(__S(1667, __c52, 3)),
+          CmafIngestGroupSettings: S.optional(__S(1671, __c52, 7)),
+          SrtGroupSettings: S.optional(__S(1672, __c52, 8)),
+          MediaConnectRouterGroupSettings: S.optional(__S(1673, __c52, 9)),
         }).pipe(
           S.encodeKeys({
             ArchiveGroupSettings: "archiveGroupSettings",
@@ -16384,7 +16482,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "OutputGroupSettings" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           NetworkId: S.optional(S.Number),
@@ -16398,7 +16496,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DvbNitSettings" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           OutputSdt: S.optional(S.String),
@@ -16414,13 +16512,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DvbSdtSettings" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({ RepInterval: S.optional(S.Number) }).pipe(
           S.encodeKeys({ RepInterval: "repInterval" }),
         ),
       ).annotate({ identifier: "DvbTdtSettings" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           AbsentInputAudioBehavior: S.optional(S.String),
@@ -16434,10 +16532,10 @@ function __c52(j: number): any {
           Bitrate: S.optional(S.Number),
           BufferModel: S.optional(S.String),
           CcDescriptor: S.optional(S.String),
-          DvbNitSettings: S.optional(__S(1673, __c52, 9)),
-          DvbSdtSettings: S.optional(__S(1674, __c52, 10)),
+          DvbNitSettings: S.optional(__S(1675, __c52, 11)),
+          DvbSdtSettings: S.optional(__S(1676, __c52, 12)),
           DvbSubPids: S.optional(S.String),
-          DvbTdtSettings: S.optional(__S(1675, __c52, 11)),
+          DvbTdtSettings: S.optional(__S(1677, __c52, 13)),
           DvbTeletextPid: S.optional(S.String),
           Ebif: S.optional(S.String),
           EbpAudioInterval: S.optional(S.String),
@@ -16524,17 +16622,17 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "M2tsSettings" });
-    case 13:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          M2tsSettings: S.optional(__S(1676, __c52, 12)),
+          M2tsSettings: S.optional(__S(1678, __c52, 14)),
           RawSettings: S.optional(__S(32, __c1, 0)),
         }).pipe(S.encodeKeys({ M2tsSettings: "m2tsSettings", RawSettings: "rawSettings" })),
       ).annotate({ identifier: "ArchiveContainerSettings" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          ContainerSettings: S.optional(__S(1677, __c52, 13)),
+          ContainerSettings: S.optional(__S(1679, __c52, 15)),
           Extension: S.optional(S.String),
           NameModifier: S.optional(S.String),
         }).pipe(
@@ -16545,13 +16643,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ArchiveOutputSettings" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({ NameModifier: S.optional(S.String) }).pipe(
           S.encodeKeys({ NameModifier: "nameModifier" }),
         ),
       ).annotate({ identifier: "FrameCaptureOutputSettings" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           AudioGroupId: S.optional(S.String),
@@ -16567,7 +16665,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "AudioOnlyHlsSettings" });
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           AudioRenditionSets: S.optional(S.String),
@@ -16581,7 +16679,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Fmp4HlsSettings" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           AudioFramesPerPes: S.optional(S.Number),
@@ -16627,22 +16725,22 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "M3u8Settings" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           AudioRenditionSets: S.optional(S.String),
-          M3u8Settings: S.optional(__S(1682, __c52, 18)),
+          M3u8Settings: S.optional(__S(1684, __c52, 20)),
         }).pipe(
           S.encodeKeys({ AudioRenditionSets: "audioRenditionSets", M3u8Settings: "m3u8Settings" }),
         ),
       ).annotate({ identifier: "StandardHlsSettings" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          AudioOnlyHlsSettings: S.optional(__S(1680, __c52, 16)),
-          Fmp4HlsSettings: S.optional(__S(1681, __c52, 17)),
+          AudioOnlyHlsSettings: S.optional(__S(1682, __c52, 18)),
+          Fmp4HlsSettings: S.optional(__S(1683, __c52, 19)),
           FrameCaptureHlsSettings: S.optional(__S(32, __c1, 0)),
-          StandardHlsSettings: S.optional(__S(1683, __c52, 19)),
+          StandardHlsSettings: S.optional(__S(1685, __c52, 21)),
         }).pipe(
           S.encodeKeys({
             AudioOnlyHlsSettings: "audioOnlyHlsSettings",
@@ -16652,11 +16750,11 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsSettings" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           H265PackagingType: S.optional(S.String),
-          HlsSettings: S.optional(__S(1684, __c52, 20)),
+          HlsSettings: S.optional(__S(1686, __c52, 22)),
           NameModifier: S.optional(S.String),
           SegmentModifier: S.optional(S.String),
         }).pipe(
@@ -16668,7 +16766,7 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "HlsOutputSettings" });
-    case 22:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           AudioGroupId: S.optional(S.String),
@@ -16686,13 +16784,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaPackageV2DestinationSettings" });
-    case 23:
+    case 25:
       return S.suspend(() =>
-        S.Struct({ MediaPackageV2DestinationSettings: S.optional(__S(1686, __c52, 22)) }).pipe(
+        S.Struct({ MediaPackageV2DestinationSettings: S.optional(__S(1688, __c52, 24)) }).pipe(
           S.encodeKeys({ MediaPackageV2DestinationSettings: "mediaPackageV2DestinationSettings" }),
         ),
       ).annotate({ identifier: "MediaPackageOutputSettings" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           H265PackagingType: S.optional(S.String),
@@ -16701,7 +16799,7 @@ function __c52(j: number): any {
           S.encodeKeys({ H265PackagingType: "h265PackagingType", NameModifier: "nameModifier" }),
         ),
       ).annotate({ identifier: "MsSmoothOutputSettings" });
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           AbsentInputAudioBehavior: S.optional(S.String),
@@ -16737,27 +16835,27 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MultiplexM2tsSettings" });
-    case 26:
+    case 28:
       return S.suspend(() =>
-        S.Struct({ MultiplexM2tsSettings: S.optional(__S(1689, __c52, 25)) }).pipe(
+        S.Struct({ MultiplexM2tsSettings: S.optional(__S(1691, __c52, 27)) }).pipe(
           S.encodeKeys({ MultiplexM2tsSettings: "multiplexM2tsSettings" }),
         ),
       ).annotate({ identifier: "MultiplexContainerSettings" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          Destination: S.optional(__S(1640, __c51, 8)),
-          ContainerSettings: S.optional(__S(1690, __c52, 26)),
+          Destination: S.optional(__S(1642, __c51, 10)),
+          ContainerSettings: S.optional(__S(1692, __c52, 28)),
         }).pipe(
           S.encodeKeys({ Destination: "destination", ContainerSettings: "containerSettings" }),
         ),
       ).annotate({ identifier: "MultiplexOutputSettings" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           CertificateMode: S.optional(S.String),
           ConnectionRetryInterval: S.optional(S.Number),
-          Destination: S.optional(__S(1640, __c51, 8)),
+          Destination: S.optional(__S(1642, __c51, 10)),
           NumRetries: S.optional(S.Number),
         }).pipe(
           S.encodeKeys({
@@ -16768,13 +16866,17 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RtmpOutputSettings" });
-    case 29:
+    case 31:
       return S.suspend(() =>
-        S.Struct({ M2tsSettings: S.optional(__S(1676, __c52, 12)) }).pipe(
+        S.Struct({ M2tsSettings: S.optional(__S(1678, __c52, 14)) }).pipe(
           S.encodeKeys({ M2tsSettings: "m2tsSettings" }),
         ),
       ).annotate({ identifier: "UdpContainerSettings" });
-    case 30:
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           ColumnDepth: S.optional(S.Number),
@@ -16788,13 +16890,13 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FecOutputSettings" });
-    case 31:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           BufferMsec: S.optional(S.Number),
-          ContainerSettings: S.optional(__S(1693, __c52, 29)),
-          Destination: S.optional(__S(1640, __c51, 8)),
-          FecOutputSettings: S.optional(__S(1694, __c52, 30)),
+          ContainerSettings: S.optional(__S(1695, __c52, 31)),
+          Destination: S.optional(__S(1642, __c51, 10)),
+          FecOutputSettings: S.optional(__S(1696, __c53, 0)),
         }).pipe(
           S.encodeKeys({
             BufferMsec: "bufferMsec",
@@ -16804,16 +16906,12 @@ function __c52(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UdpOutputSettings" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           BufferMsec: S.optional(S.Number),
-          ContainerSettings: S.optional(__S(1693, __c52, 29)),
-          Destination: S.optional(__S(1640, __c51, 8)),
+          ContainerSettings: S.optional(__S(1695, __c52, 31)),
+          Destination: S.optional(__S(1642, __c51, 10)),
           EncryptionType: S.optional(S.String),
           Latency: S.optional(S.Number),
         }).pipe(
@@ -16826,18 +16924,18 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "SrtOutputSettings" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({ Pipeline0: S.optional(S.String), Pipeline1: S.optional(S.String) }).pipe(
           S.encodeKeys({ Pipeline0: "pipeline0", Pipeline1: "pipeline1" }),
         ),
       ).annotate({ identifier: "MediaConnectRouterOutputConnectionMap" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          ConnectedRouterInputs: S.optional(__S(1697, __c53, 1)),
-          ContainerSettings: S.optional(__S(1693, __c52, 29)),
-          Destination: S.optional(__S(1640, __c51, 8)),
+          ConnectedRouterInputs: S.optional(__S(1699, __c53, 3)),
+          ContainerSettings: S.optional(__S(1695, __c52, 31)),
+          Destination: S.optional(__S(1642, __c51, 10)),
         }).pipe(
           S.encodeKeys({
             ConnectedRouterInputs: "connectedRouterInputs",
@@ -16846,20 +16944,20 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MediaConnectRouterOutputSettings" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          ArchiveOutputSettings: S.optional(__S(1678, __c52, 14)),
-          FrameCaptureOutputSettings: S.optional(__S(1679, __c52, 15)),
-          HlsOutputSettings: S.optional(__S(1685, __c52, 21)),
-          MediaPackageOutputSettings: S.optional(__S(1687, __c52, 23)),
-          MsSmoothOutputSettings: S.optional(__S(1688, __c52, 24)),
-          MultiplexOutputSettings: S.optional(__S(1691, __c52, 27)),
-          RtmpOutputSettings: S.optional(__S(1692, __c52, 28)),
-          UdpOutputSettings: S.optional(__S(1695, __c52, 31)),
-          CmafIngestOutputSettings: S.optional(__S(1679, __c52, 15)),
-          SrtOutputSettings: S.optional(__S(1696, __c53, 0)),
-          MediaConnectRouterOutputSettings: S.optional(__S(1698, __c53, 2)),
+          ArchiveOutputSettings: S.optional(__S(1680, __c52, 16)),
+          FrameCaptureOutputSettings: S.optional(__S(1681, __c52, 17)),
+          HlsOutputSettings: S.optional(__S(1687, __c52, 23)),
+          MediaPackageOutputSettings: S.optional(__S(1689, __c52, 25)),
+          MsSmoothOutputSettings: S.optional(__S(1690, __c52, 26)),
+          MultiplexOutputSettings: S.optional(__S(1693, __c52, 29)),
+          RtmpOutputSettings: S.optional(__S(1694, __c52, 30)),
+          UdpOutputSettings: S.optional(__S(1697, __c53, 1)),
+          CmafIngestOutputSettings: S.optional(__S(1681, __c52, 17)),
+          SrtOutputSettings: S.optional(__S(1698, __c53, 2)),
+          MediaConnectRouterOutputSettings: S.optional(__S(1700, __c53, 4)),
         }).pipe(
           S.encodeKeys({
             ArchiveOutputSettings: "archiveOutputSettings",
@@ -16876,13 +16974,13 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "OutputSettings" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           AudioDescriptionNames: S.optional(__listOf__string),
           CaptionDescriptionNames: S.optional(__listOf__string),
           OutputName: S.optional(S.String),
-          OutputSettings: S.optional(__S(1699, __c53, 3)),
+          OutputSettings: S.optional(__S(1701, __c53, 5)),
           VideoDescriptionName: S.optional(S.String),
         }).pipe(
           S.encodeKeys({
@@ -16894,13 +16992,13 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Output" });
-    case 5:
-      return S.Array(__S(1700, __c53, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(1702, __c53, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          OutputGroupSettings: S.optional(__S(1672, __c52, 8)),
+          OutputGroupSettings: S.optional(__S(1674, __c52, 10)),
           Outputs: S.optional(__listOfOutput),
         }).pipe(
           S.encodeKeys({
@@ -16910,15 +17008,15 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "OutputGroup" });
-    case 7:
-      return S.Array(__S(1702, __c53, 6));
-    case 8:
+    case 9:
+      return S.Array(__S(1704, __c53, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({ Source: S.optional(S.String), SyncThreshold: S.optional(S.Number) }).pipe(
           S.encodeKeys({ Source: "source", SyncThreshold: "syncThreshold" }),
         ),
       ).annotate({ identifier: "TimecodeConfig" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           FontSize: S.optional(S.String),
@@ -16926,12 +17024,12 @@ function __c53(j: number): any {
           Prefix: S.optional(S.String),
         }).pipe(S.encodeKeys({ FontSize: "fontSize", Position: "position", Prefix: "prefix" })),
       ).annotate({ identifier: "TimecodeBurninSettings" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           CaptureInterval: S.optional(S.Number),
           CaptureIntervalUnits: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
+          TimecodeBurninSettings: S.optional(__S(1707, __c53, 11)),
         }).pipe(
           S.encodeKeys({
             CaptureInterval: "captureInterval",
@@ -16940,7 +17038,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FrameCaptureSettings" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           ColorSpacePassthroughSettings: S.optional(__S(32, __c1, 0)),
@@ -16954,7 +17052,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H264ColorSpaceSettings" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           PostFilterSharpening: S.optional(S.String),
@@ -16963,18 +17061,18 @@ function __c53(j: number): any {
           S.encodeKeys({ PostFilterSharpening: "postFilterSharpening", Strength: "strength" }),
         ),
       ).annotate({ identifier: "TemporalFilterSettings" });
-    case 13:
+    case 15:
       return S.suspend(() =>
         S.Struct({ Strength: S.optional(S.String) }).pipe(S.encodeKeys({ Strength: "strength" })),
       ).annotate({ identifier: "PerceptualFilterSettings" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          TemporalFilterSettings: S.optional(__S(1708, __c53, 12)),
-          BandwidthReductionFilterSettings: S.optional(__S(1708, __c53, 12)),
+          TemporalFilterSettings: S.optional(__S(1710, __c53, 14)),
+          BandwidthReductionFilterSettings: S.optional(__S(1710, __c53, 14)),
           AutoFilterSettings: S.optional(__S(32, __c1, 0)),
           NoneFilterSettings: S.optional(__S(32, __c1, 0)),
-          PerceptualFilterSettings: S.optional(__S(1709, __c53, 13)),
+          PerceptualFilterSettings: S.optional(__S(1711, __c53, 15)),
         }).pipe(
           S.encodeKeys({
             TemporalFilterSettings: "temporalFilterSettings",
@@ -16985,7 +17083,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H264FilterSettings" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -16994,9 +17092,9 @@ function __c53(j: number): any {
           BufFillPct: S.optional(S.Number),
           BufSize: S.optional(S.Number),
           ColorMetadata: S.optional(S.String),
-          ColorSpaceSettings: S.optional(__S(1707, __c53, 11)),
+          ColorSpaceSettings: S.optional(__S(1709, __c53, 13)),
           EntropyEncoding: S.optional(S.String),
-          FilterSettings: S.optional(__S(1710, __c53, 14)),
+          FilterSettings: S.optional(__S(1712, __c53, 16)),
           FixedAfd: S.optional(S.String),
           FlickerAq: S.optional(S.String),
           ForceFieldPictures: S.optional(S.String),
@@ -17029,7 +17127,7 @@ function __c53(j: number): any {
           Syntax: S.optional(S.String),
           TemporalAq: S.optional(S.String),
           TimecodeInsertion: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
+          TimecodeBurninSettings: S.optional(__S(1707, __c53, 11)),
           MinQp: S.optional(S.Number),
           MinBitrate: S.optional(S.Number),
           AllowExplicitWeightedPrediction: S.optional(S.String),
@@ -17083,7 +17181,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H264Settings" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           ColorSpacePassthroughSettings: S.optional(__S(32, __c1, 0)),
@@ -17105,7 +17203,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H265ColorSpaceSettings" });
-    case 17:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -17114,8 +17212,8 @@ function __c53(j: number): any {
           Bitrate: S.optional(S.Number),
           BufSize: S.optional(S.Number),
           ColorMetadata: S.optional(S.String),
-          ColorSpaceSettings: S.optional(__S(1712, __c53, 16)),
-          FilterSettings: S.optional(__S(1710, __c53, 14)),
+          ColorSpaceSettings: S.optional(__S(1714, __c53, 18)),
+          FilterSettings: S.optional(__S(1712, __c53, 16)),
           FixedAfd: S.optional(S.String),
           FlickerAq: S.optional(S.String),
           FramerateDenominator: S.optional(S.Number),
@@ -17137,7 +17235,7 @@ function __c53(j: number): any {
           Slices: S.optional(S.Number),
           Tier: S.optional(S.String),
           TimecodeInsertion: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
+          TimecodeBurninSettings: S.optional(__S(1707, __c53, 11)),
           MvOverPictureBoundaries: S.optional(S.String),
           MvTemporalPredictor: S.optional(S.String),
           TileHeight: S.optional(S.Number),
@@ -17197,13 +17295,13 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "H265Settings" });
-    case 18:
+    case 20:
       return S.suspend(() =>
-        S.Struct({ TemporalFilterSettings: S.optional(__S(1708, __c53, 12)) }).pipe(
+        S.Struct({ TemporalFilterSettings: S.optional(__S(1710, __c53, 14)) }).pipe(
           S.encodeKeys({ TemporalFilterSettings: "temporalFilterSettings" }),
         ),
       ).annotate({ identifier: "Mpeg2FilterSettings" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           AdaptiveQuantization: S.optional(S.String),
@@ -17211,7 +17309,7 @@ function __c53(j: number): any {
           ColorMetadata: S.optional(S.String),
           ColorSpace: S.optional(S.String),
           DisplayAspectRatio: S.optional(S.String),
-          FilterSettings: S.optional(__S(1714, __c53, 18)),
+          FilterSettings: S.optional(__S(1716, __c53, 20)),
           FixedAfd: S.optional(S.String),
           FramerateDenominator: S.optional(S.Number),
           FramerateNumerator: S.optional(S.Number),
@@ -17222,7 +17320,7 @@ function __c53(j: number): any {
           ScanType: S.optional(S.String),
           SubgopLength: S.optional(S.String),
           TimecodeInsertion: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
+          TimecodeBurninSettings: S.optional(__S(1707, __c53, 11)),
         }).pipe(
           S.encodeKeys({
             AdaptiveQuantization: "adaptiveQuantization",
@@ -17245,7 +17343,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Mpeg2Settings" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           ColorSpacePassthroughSettings: S.optional(__S(32, __c1, 0)),
@@ -17263,12 +17361,12 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Av1ColorSpaceSettings" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           AutoFilterSettings: S.optional(__S(32, __c1, 0)),
           NoneFilterSettings: S.optional(__S(32, __c1, 0)),
-          PerceptualFilterSettings: S.optional(__S(1709, __c53, 13)),
+          PerceptualFilterSettings: S.optional(__S(1711, __c53, 15)),
         }).pipe(
           S.encodeKeys({
             AutoFilterSettings: "autoFilterSettings",
@@ -17277,12 +17375,12 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Av1FilterSettings" });
-    case 22:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           AfdSignaling: S.optional(S.String),
           BufSize: S.optional(S.Number),
-          ColorSpaceSettings: S.optional(__S(1716, __c53, 20)),
+          ColorSpaceSettings: S.optional(__S(1718, __c53, 22)),
           FixedAfd: S.optional(S.String),
           FramerateDenominator: S.optional(S.Number),
           FramerateNumerator: S.optional(S.Number),
@@ -17296,7 +17394,7 @@ function __c53(j: number): any {
           ParNumerator: S.optional(S.Number),
           QvbrQualityLevel: S.optional(S.Number),
           SceneChangeDetect: S.optional(S.String),
-          TimecodeBurninSettings: S.optional(__S(1705, __c53, 9)),
+          TimecodeBurninSettings: S.optional(__S(1707, __c53, 11)),
           Bitrate: S.optional(S.Number),
           RateControlMode: S.optional(S.String),
           MinBitrate: S.optional(S.Number),
@@ -17304,7 +17402,7 @@ function __c53(j: number): any {
           TemporalAq: S.optional(S.String),
           TimecodeInsertion: S.optional(S.String),
           BitDepth: S.optional(S.String),
-          FilterSettings: S.optional(__S(1717, __c53, 21)),
+          FilterSettings: S.optional(__S(1719, __c53, 23)),
         }).pipe(
           S.encodeKeys({
             AfdSignaling: "afdSignaling",
@@ -17335,14 +17433,14 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "Av1Settings" });
-    case 23:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          FrameCaptureSettings: S.optional(__S(1706, __c53, 10)),
-          H264Settings: S.optional(__S(1711, __c53, 15)),
-          H265Settings: S.optional(__S(1713, __c53, 17)),
-          Mpeg2Settings: S.optional(__S(1715, __c53, 19)),
-          Av1Settings: S.optional(__S(1718, __c53, 22)),
+          FrameCaptureSettings: S.optional(__S(1708, __c53, 12)),
+          H264Settings: S.optional(__S(1713, __c53, 17)),
+          H265Settings: S.optional(__S(1715, __c53, 19)),
+          Mpeg2Settings: S.optional(__S(1717, __c53, 21)),
+          Av1Settings: S.optional(__S(1720, __c53, 24)),
         }).pipe(
           S.encodeKeys({
             FrameCaptureSettings: "frameCaptureSettings",
@@ -17353,7 +17451,7 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "VideoCodecSettings" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           Height: S.optional(S.Number),
@@ -17362,18 +17460,18 @@ function __c53(j: number): any {
           Y: S.optional(S.Number),
         }).pipe(S.encodeKeys({ Height: "height", Width: "width", X: "x", Y: "y" })),
       ).annotate({ identifier: "VideoPositionRectangle" });
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          CodecSettings: S.optional(__S(1719, __c53, 23)),
+          CodecSettings: S.optional(__S(1721, __c53, 25)),
           Height: S.optional(S.Number),
           Name: S.optional(S.String),
           RespondToAfd: S.optional(S.String),
           ScalingBehavior: S.optional(S.String),
           Sharpness: S.optional(S.Number),
           Width: S.optional(S.Number),
-          CropRectangle: S.optional(__S(1720, __c53, 24)),
-          OutputPositionRectangle: S.optional(__S(1720, __c53, 24)),
+          CropRectangle: S.optional(__S(1722, __c53, 26)),
+          OutputPositionRectangle: S.optional(__S(1722, __c53, 26)),
           Border: S.optional(S.Number),
         }).pipe(
           S.encodeKeys({
@@ -17390,13 +17488,13 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "VideoDescription" });
-    case 26:
-      return S.Array(__S(1721, __c53, 25));
-    case 27:
+    case 28:
+      return S.Array(__S(1723, __c53, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({ State: S.optional(S.String) }).pipe(S.encodeKeys({ State: "state" })),
       ).annotate({ identifier: "ThumbnailConfiguration" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           InputColorSpace: S.optional(S.String),
@@ -17410,15 +17508,19 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ColorCorrection" });
-    case 29:
-      return S.Array(__S(1724, __c53, 28));
-    case 30:
+    case 31:
+      return S.Array(__S(1726, __c53, 30));
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({ GlobalColorCorrections: S.optional(__listOfColorCorrection) }).pipe(
           S.encodeKeys({ GlobalColorCorrections: "globalColorCorrections" }),
         ),
       ).annotate({ identifier: "ColorCorrectionSettings" });
-    case 31:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           AudioDescriptions: S.optional(__listOfAudioDescription),
@@ -17428,13 +17530,13 @@ function __c53(j: number): any {
           CaptionDescriptions: S.optional(__listOfCaptionDescription),
           FeatureActivations: S.optional(__S(1628, __c50, 28)),
           GlobalConfiguration: S.optional(__S(1634, __c51, 2)),
-          MotionGraphicsConfiguration: S.optional(__S(1636, __c51, 4)),
-          NielsenConfiguration: S.optional(__S(1637, __c51, 5)),
+          MotionGraphicsConfiguration: S.optional(__S(1638, __c51, 6)),
+          NielsenConfiguration: S.optional(__S(1639, __c51, 7)),
           OutputGroups: S.optional(__listOfOutputGroup),
-          TimecodeConfig: S.optional(__S(1704, __c53, 8)),
+          TimecodeConfig: S.optional(__S(1706, __c53, 10)),
           VideoDescriptions: S.optional(__listOfVideoDescription),
-          ThumbnailConfiguration: S.optional(__S(1723, __c53, 27)),
-          ColorCorrectionSettings: S.optional(__S(1726, __c53, 30)),
+          ThumbnailConfiguration: S.optional(__S(1725, __c53, 29)),
+          ColorCorrectionSettings: S.optional(__S(1728, __c54, 0)),
         }).pipe(
           S.encodeKeys({
             AudioDescriptions: "audioDescriptions",
@@ -17454,19 +17556,15 @@ function __c53(j: number): any {
           }),
         ),
       ).annotate({ identifier: "EncoderSettings" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({ RouterInputArn: S.optional(S.String) }).pipe(
           S.encodeKeys({ RouterInputArn: "routerInputArn" }),
         ),
       ).annotate({ identifier: "MediaConnectRouterOutputConnection" });
-    case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(1728, __c54, 0).pipe(S.optional));
-    case 2:
+    case 3:
+      return S.Record(S.String, /*@__PURE__*/ __S(1730, __c54, 2).pipe(S.optional));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           ActiveInputAttachmentName: S.optional(S.String),
@@ -17475,7 +17573,7 @@ function __c54(j: number): any {
           ActiveMotionGraphicsUri: S.optional(S.String),
           PipelineId: S.optional(S.String),
           ChannelEngineVersion: S.optional(__S(1888, __c59, 0)),
-          MediaConnectRouterOutputConnectionMap: S.optional(__S(1729, __c54, 1)),
+          MediaConnectRouterOutputConnectionMap: S.optional(__S(1731, __c54, 3)),
         }).pipe(
           S.encodeKeys({
             ActiveInputAttachmentName: "activeInputAttachmentName",
@@ -17488,8 +17586,8 @@ function __c54(j: number): any {
           }),
         ),
       ).annotate({ identifier: "PipelineDetail" });
-    case 3:
-      return S.Array(__S(1730, __c54, 2));
+    case 5:
+      return S.Array(__S(1732, __c54, 4));
   }
 }
 function __c55(j: number): any {
@@ -17502,7 +17600,7 @@ function __c55(j: number): any {
           ChannelClass: S.optional(S.String),
           Destinations: S.optional(__listOfOutputDestination),
           EgressEndpoints: S.optional(__listOfChannelEgressEndpoint),
-          EncoderSettings: S.optional(__S(1727, __c53, 31)),
+          EncoderSettings: S.optional(__S(1729, __c54, 1)),
           Id: S.optional(S.String),
           InputAttachments: S.optional(__listOfInputAttachment),
           InputSpecification: S.optional(__S(1853, __c57, 29)),
