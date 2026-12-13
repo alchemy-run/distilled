@@ -330,13 +330,13 @@ export interface ClickPipePostObjectStorageSource {
   authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
   path?: string | null | undefined;
   /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
   azureContainerName?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
+  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
+  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
   serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
 }
@@ -607,10 +607,10 @@ function __c0(j: number): any {
           startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           path: S.optional(S.NullOr(S.String)),
           azureContainerName: S.optional(S.NullOr(S.String)),
           accessKey: S.optional(S.NullOr(__S(9, __c0, 9))),
+          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClickPipePostObjectStorageSource" });
