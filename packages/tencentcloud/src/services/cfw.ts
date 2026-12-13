@@ -1313,12 +1313,12 @@ export interface DescribeCfwInsStatusResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeCfwLogsRequest {
+  Limit?: number | undefined;
   LogType?: string | undefined;
+  NextToken?: string | undefined;
   Query?: string | undefined;
   StartTime?: string | undefined;
   TimeRange?: string | undefined;
-  Limit?: number | undefined;
-  NextToken?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -10069,12 +10069,12 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Limit: S.optional(S.Number),
           LogType: S.optional(S.String),
+          NextToken: S.optional(S.String),
           Query: S.optional(S.String),
           StartTime: S.optional(S.String),
           TimeRange: S.optional(S.String),
-          Limit: S.optional(S.Number),
-          NextToken: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfw", version: "2019-09-04", action: "DescribeCfwLogs" })),
       ).annotate({ identifier: "DescribeCfwLogsRequest" });

@@ -254,6 +254,7 @@ export interface ChannelCreateBatchQuickSignUrlRequest {
   PresetApproverInfo?: PresetApproverInfo | undefined;
   CanSkipReadFlow?: boolean | undefined;
   ExpiredOn?: number | undefined;
+  JumpToDetail?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1908,6 +1909,8 @@ export interface HasAuthOrganization {
   AuthorizedOrganizationOpenId?: string | undefined;
   AuthorizedOrganizationName?: string | undefined;
   AuthorizeTime?: number | undefined;
+  SealIds?: StringList | undefined;
+  SealTypes?: StringList | undefined;
 }
 export type HasAuthOrganizationList = Array<HasAuthOrganization>;
 export interface AuthInfoDetail {
@@ -6690,6 +6693,7 @@ function __c90(j: number): any {
           PresetApproverInfo: S.optional(__S(720, __c90, 0)),
           CanSkipReadFlow: S.optional(S.Boolean),
           ExpiredOn: S.optional(S.Number),
+          JumpToDetail: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -7337,6 +7341,8 @@ function __c109(j: number): any {
           AuthorizedOrganizationOpenId: S.optional(S.String),
           AuthorizedOrganizationName: S.optional(S.String),
           AuthorizeTime: S.optional(S.Number),
+          SealIds: S.optional(__S(200, __c25, 0)),
+          SealTypes: S.optional(__S(200, __c25, 0)),
         }),
       ).annotate({ identifier: "HasAuthOrganization" });
     case 2:

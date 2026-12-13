@@ -1212,6 +1212,10 @@ export interface AWSS3 {
   RoleARN: string;
   CompressType?: string | undefined;
 }
+export interface LogStoreDeliveryInfo {
+  ZoneId: string;
+  LogStoreId: string;
+}
 export interface CreateRealtimeLogDeliveryTaskRequest {
   ZoneId: string;
   Area: string;
@@ -1229,6 +1233,7 @@ export interface CreateRealtimeLogDeliveryTaskRequest {
   CustomEndpoint?: CustomEndpoint | undefined;
   S3?: S3 | undefined;
   AWSS3?: AWSS3 | undefined;
+  LogStoreDeliveryInfo?: LogStoreDeliveryInfo | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3899,6 +3904,7 @@ export interface RealtimeLogDeliveryTask {
   CustomEndpoint?: CustomEndpoint | null | undefined;
   S3?: S3 | null | undefined;
   AWSS3?: AWSS3 | null | undefined;
+  LogStoreDeliveryInfo?: LogStoreDeliveryInfo | null | undefined;
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
 }
@@ -12313,6 +12319,7 @@ function __c76(j: number): any {
           CustomEndpoint: S.optional(S.NullOr(__S(7559, __c236, 7))),
           S3: S.optional(S.NullOr(__S(7560, __c236, 8))),
           AWSS3: S.optional(S.NullOr(__S(7561, __c236, 9))),
+          LogStoreDeliveryInfo: S.optional(S.NullOr(__S(7521, __c235, 1))),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
         }),
@@ -16706,6 +16713,7 @@ function __c234(j: number): any {
           CustomEndpoint: S.optional(__S(7559, __c236, 7)),
           S3: S.optional(__S(7560, __c236, 8)),
           AWSS3: S.optional(__S(7561, __c236, 9)),
+          LogStoreDeliveryInfo: S.optional(__S(7521, __c235, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -16727,6 +16735,13 @@ function __c235(j: number): any {
           LogSetRegion: S.String,
         }),
       ).annotate({ identifier: "CLSTopic" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneId: S.String,
+          LogStoreId: S.String,
+        }),
+      ).annotate({ identifier: "LogStoreDeliveryInfo" });
   }
 }
 function __c236(j: number): any {

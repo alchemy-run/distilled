@@ -1315,6 +1315,7 @@ export interface CreateInferenceServiceRequest {
   RuntimeEnv?: string | undefined;
   NetworkConfig?: string | undefined;
   LoraBindings?: LoraAdapterBindingList | undefined;
+  AutoCreateApiKey?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -6713,6 +6714,7 @@ export interface ListApiKeysRequest {
   EndTime?: number | undefined;
   Filters?: FilterList | undefined;
   SortFields?: SortFieldList | undefined;
+  ServiceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -23105,6 +23107,7 @@ function __c248(j: number): any {
           EndTime: S.optional(S.Number),
           Filters: S.optional(__S(1792, __c56, 0)),
           SortFields: S.optional(__S(2529, __c79, 1)),
+          ServiceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "ListApiKeys" })),
       ).annotate({ identifier: "ListApiKeysRequest" });
@@ -27391,6 +27394,7 @@ function __c401(j: number): any {
           RuntimeEnv: S.optional(S.String),
           NetworkConfig: S.optional(S.String),
           LoraBindings: S.optional(__S(65, __c2, 1)),
+          AutoCreateApiKey: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "CreateInferenceService" }),

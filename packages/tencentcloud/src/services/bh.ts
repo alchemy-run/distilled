@@ -894,6 +894,7 @@ export interface DescribeChangePwdTaskRequest {
   DepartmentId?: string | undefined;
   Offset?: number | undefined;
   Limit?: number | undefined;
+  ClientPublicKey?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5663,6 +5664,7 @@ function __c62(j: number): any {
           DepartmentId: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
+          ClientPublicKey: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "bh", version: "2023-04-18", action: "DescribeChangePwdTask" }),

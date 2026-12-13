@@ -1814,6 +1814,7 @@ export interface ReplicationRule {
   Override: boolean;
   Filters: ReplicationFilterList;
   Deletion?: boolean | undefined;
+  Enabled?: boolean | undefined;
 }
 export interface PeerReplicationOption {
   PeerRegistryUin: string;
@@ -4471,6 +4472,7 @@ function __c11(j: number): any {
           Override: S.Boolean,
           Filters: __S(97, __c12, 1),
           Deletion: S.optional(S.Boolean),
+          Enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ReplicationRule" });
     case 1:
