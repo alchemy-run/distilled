@@ -11078,7 +11078,7 @@ export interface LineItem {
   quantity: number | null;
   /** Non-negative decimal with at most 12 decimal places. The quantity of units for the line item. */
   quantity_decimal: string | null;
-  subscription: LineItemSubscription | null;
+  subscription?: LineItemSubscription | null | undefined;
   /** The subtotal of the line item, in cents (or local equivalent), before any discounts or taxes. */
   subtotal: number;
   /** The tax information of the line item. */
@@ -154905,7 +154905,7 @@ function __c985(j: number): any {
           pricing: S.NullOr(__S(31075, __c971, 3)),
           quantity: S.NullOr(S.Number),
           quantity_decimal: S.NullOr(S.String),
-          subscription: S.NullOr(S.Unknown),
+          subscription: S.optional(S.NullOr(S.Unknown)),
           subtotal: S.Number,
           taxes: S.NullOr(__S(28834, __c901, 2)),
         }),
