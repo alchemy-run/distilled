@@ -1391,6 +1391,7 @@ export interface ValidateE911AddressResponse {
 export type AssociatePhoneNumbersWithVoiceConnectorError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -1412,6 +1413,7 @@ export const associatePhoneNumbersWithVoiceConnector: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2143,6 +2145,7 @@ export const deleteVoiceConnector: API.OperationMethod<
 
 export type DeleteVoiceConnectorEmergencyCallingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2172,6 +2175,7 @@ export const deleteVoiceConnectorEmergencyCallingConfiguration: API.OperationMet
   ) as any as S.Schema<DeleteVoiceConnectorEmergencyCallingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2189,6 +2193,7 @@ export const deleteVoiceConnectorEmergencyCallingConfiguration: API.OperationMet
 
 export type DeleteVoiceConnectorExternalSystemsConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2217,6 +2222,7 @@ export const deleteVoiceConnectorExternalSystemsConfiguration: API.OperationMeth
   ) as any as S.Schema<DeleteVoiceConnectorExternalSystemsConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2275,6 +2281,7 @@ export const deleteVoiceConnectorGroup: API.OperationMethod<
 
 export type DeleteVoiceConnectorOriginationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2298,6 +2305,7 @@ export const deleteVoiceConnectorOrigination: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorOriginationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2354,6 +2362,7 @@ export const deleteVoiceConnectorProxy: API.OperationMethod<
 
 export type DeleteVoiceConnectorStreamingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2374,6 +2383,7 @@ export const deleteVoiceConnectorStreamingConfiguration: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorStreamingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2391,6 +2401,7 @@ export const deleteVoiceConnectorStreamingConfiguration: API.OperationMethod<
 
 export type DeleteVoiceConnectorTerminationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2414,6 +2425,7 @@ export const deleteVoiceConnectorTermination: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorTerminationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2431,6 +2443,7 @@ export const deleteVoiceConnectorTermination: API.OperationMethod<
 
 export type DeleteVoiceConnectorTerminationCredentialsError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2452,6 +2465,7 @@ export const deleteVoiceConnectorTerminationCredentials: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorTerminationCredentialsResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2551,6 +2565,7 @@ export const deleteVoiceProfileDomain: API.OperationMethod<
 
 export type DisassociatePhoneNumbersFromVoiceConnectorError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2572,6 +2587,7 @@ export const disassociatePhoneNumbersFromVoiceConnector: API.OperationMethod<
   output: __S(74, __c9, 2) as any as S.Schema<DisassociatePhoneNumbersFromVoiceConnectorResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4160,6 +4176,7 @@ export const putSipMediaApplicationLoggingConfiguration: API.OperationMethod<
 
 export type PutVoiceConnectorEmergencyCallingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4188,6 +4205,7 @@ export const putVoiceConnectorEmergencyCallingConfiguration: API.OperationMethod
   ) as any as S.Schema<PutVoiceConnectorEmergencyCallingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4252,6 +4270,7 @@ export const putVoiceConnectorExternalSystemsConfiguration: API.OperationMethod<
 
 export type PutVoiceConnectorLoggingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4272,6 +4291,7 @@ export const putVoiceConnectorLoggingConfiguration: API.OperationMethod<
   output: __S(673, __c84, 1) as any as S.Schema<PutVoiceConnectorLoggingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4290,6 +4310,7 @@ export const putVoiceConnectorLoggingConfiguration: API.OperationMethod<
 export type PutVoiceConnectorOriginationError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4311,6 +4332,7 @@ export const putVoiceConnectorOrigination: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4369,6 +4391,7 @@ export const putVoiceConnectorProxy: API.OperationMethod<
 
 export type PutVoiceConnectorStreamingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4389,6 +4412,7 @@ export const putVoiceConnectorStreamingConfiguration: API.OperationMethod<
   output: __S(724, __c90, 4) as any as S.Schema<PutVoiceConnectorStreamingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4407,6 +4431,7 @@ export const putVoiceConnectorStreamingConfiguration: API.OperationMethod<
 export type PutVoiceConnectorTerminationError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4428,6 +4453,7 @@ export const putVoiceConnectorTermination: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4445,6 +4471,7 @@ export const putVoiceConnectorTermination: API.OperationMethod<
 
 export type PutVoiceConnectorTerminationCredentialsError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4465,6 +4492,7 @@ export const putVoiceConnectorTerminationCredentials: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<PutVoiceConnectorTerminationCredentialsResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -5105,6 +5133,7 @@ export const updateSipRule: API.OperationMethod<
 
 export type UpdateVoiceConnectorError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -5125,6 +5154,7 @@ export const updateVoiceConnector: API.OperationMethod<
   output: __S(256, __c32, 0) as any as S.Schema<UpdateVoiceConnectorResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,

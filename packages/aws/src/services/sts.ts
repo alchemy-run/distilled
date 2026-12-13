@@ -534,7 +534,7 @@ export type ClientTokenType = string | redacted.Redacted<string>;
 export type UrlType = string;
 export interface AssumeRoleWithWebIdentityRequest {
   RoleArn: string;
-  RoleSessionName: string;
+  RoleSessionName?: string | undefined;
   WebIdentityToken: string | redacted.Redacted<string>;
   ProviderId?: string | undefined;
   PolicyArns?: PolicyDescriptorType[] | undefined;
@@ -2006,7 +2006,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           RoleArn: S.String,
-          RoleSessionName: S.String,
+          RoleSessionName: S.optional(S.String),
           WebIdentityToken: SensitiveString,
           ProviderId: S.optional(S.String),
           PolicyArns: S.optional(__S(16, __c4, 0)),

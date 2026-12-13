@@ -621,8 +621,13 @@ export interface GetTableBucketReplicationRequest {
   tableBucketARN: string;
 }
 export type IAMRole = string;
+export type ReplicationMetricsStatus = "enabled" | "disabled" | (string & {});
+export interface ReplicationMetrics {
+  status: ReplicationMetricsStatus;
+}
 export interface ReplicationDestination {
   destinationTableBucketARN: string;
+  metrics?: ReplicationMetrics | undefined;
 }
 export type ReplicationDestinations = ReplicationDestination[];
 export interface TableBucketReplicationRule {
@@ -3052,7 +3057,7 @@ export type PutRowsError =
  *
  * - The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a `BadRequestException` error.
  *
- * - The maximum number of rows in a payload is 500,000. If the payload contains more rows, the request fails with a `BadRequestException` error.
+ * - The maximum number of rows in a payload is 100,000. If the payload contains more rows, the request fails with a `BadRequestException` error.
  *
  * - Only the `default` channel is supported. If you specify any other `channelId`, the request fails with a `BadRequestException` error.
  *
@@ -4714,26 +4719,30 @@ function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ versionToken: S.String, configuration: __S(628, __c39, 4) }),
+        S.Struct({ versionToken: S.String, configuration: __S(629, __c39, 5) }),
       ).annotate({ identifier: "GetTableBucketReplicationResponse" });
   }
 }
 function __c39(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ destinationTableBucketARN: S.String })).annotate({
-        identifier: "ReplicationDestination",
+      return S.suspend(() => S.Struct({ status: S.String })).annotate({
+        identifier: "ReplicationMetrics",
       });
     case 1:
-      return S.Array(__S(624, __c39, 0));
+      return S.suspend(() =>
+        S.Struct({ destinationTableBucketARN: S.String, metrics: S.optional(__S(624, __c39, 0)) }),
+      ).annotate({ identifier: "ReplicationDestination" });
     case 2:
-      return S.suspend(() => S.Struct({ destinations: __S(625, __c39, 1) })).annotate({
+      return S.Array(__S(625, __c39, 1));
+    case 3:
+      return S.suspend(() => S.Struct({ destinations: __S(626, __c39, 2) })).annotate({
         identifier: "TableBucketReplicationRule",
       });
-    case 3:
-      return S.Array(__S(626, __c39, 2));
     case 4:
-      return S.suspend(() => S.Struct({ role: S.String, rules: __S(627, __c39, 3) })).annotate({
+      return S.Array(__S(627, __c39, 3));
+    case 5:
+      return S.suspend(() => S.Struct({ role: S.String, rules: __S(628, __c39, 4) })).annotate({
         identifier: "TableBucketReplicationConfiguration",
       });
   }
@@ -5531,7 +5540,7 @@ function __c70(j: number): any {
         S.Struct({
           tableBucketARN: S.String.pipe(T.HttpQuery("tableBucketARN")),
           versionToken: S.optional(S.String).pipe(T.HttpQuery("versionToken")),
-          configuration: __S(628, __c39, 4),
+          configuration: __S(629, __c39, 5),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/table-bucket-replication" }),
@@ -5648,7 +5657,7 @@ function __c76(j: number): any {
         S.Struct({
           tableArn: S.String.pipe(T.HttpQuery("tableArn")),
           versionToken: S.optional(S.String).pipe(T.HttpQuery("versionToken")),
-          configuration: __S(628, __c39, 4),
+          configuration: __S(629, __c39, 5),
         }).pipe(
           T.all(T.Http({ method: "PUT", uri: "/table-replication" }), svc, auth, proto, ver, rules),
         ),

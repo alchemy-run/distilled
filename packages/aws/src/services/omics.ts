@@ -1142,9 +1142,11 @@ export type RunStatusMessage = string;
 export type RunFailureReason = string;
 export type EngineLogStream = string;
 export type RunLogStream = string;
+export type ManifestLogStream = string;
 export interface RunLogLocation {
   engineLogStream?: string | undefined;
   runLogStream?: string | undefined;
+  manifestLogStream?: string | undefined;
 }
 export type RunUuid = string;
 export interface ConfigurationDetails {
@@ -9061,7 +9063,11 @@ function __c93(j: number): any {
       ).annotate({ identifier: "GetRunRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ engineLogStream: S.optional(S.String), runLogStream: S.optional(S.String) }),
+        S.Struct({
+          engineLogStream: S.optional(S.String),
+          runLogStream: S.optional(S.String),
+          manifestLogStream: S.optional(S.String),
+        }),
       ).annotate({ identifier: "RunLogLocation" });
     case 2:
       return S.suspend(() =>

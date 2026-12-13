@@ -500,6 +500,7 @@ export type AgentRuntimeId = string;
 export type AgenticModelIdList = string[];
 export type AgenticConnectorIdList = string[];
 export type AgenticContextIdList = string[];
+export type AgenticManagementMode = "SELF_MANAGED" | "AMAZON_MANAGED" | (string & {});
 export interface AgenticPersonaConfiguration {
   Id: string;
   Name: string;
@@ -511,6 +512,7 @@ export interface AgenticPersonaConfiguration {
   CreatedAt: Date;
   WorkspaceEnforcedPolicyId?: string | undefined;
   AgentEnforcedPolicyId?: string | undefined;
+  AgenticManagementMode?: AgenticManagementMode | undefined;
 }
 export type AgenticPersonaConfigurationList = AgenticPersonaConfiguration[];
 export type AgenticPersonaConfigurationErrorCode = "NOT_FOUND" | (string & {});
@@ -655,6 +657,7 @@ export interface CreateAgenticPersonaConfigurationRequest {
   AgenticContextIds?: string[] | undefined;
   WorkspaceEnforcedPolicyId?: string | undefined;
   AgentEnforcedPolicyId?: string | undefined;
+  AgenticManagementMode?: AgenticManagementMode | undefined;
   Tags?: Tag[] | undefined;
 }
 export interface CreateAgenticPersonaConfigurationResult {
@@ -2109,6 +2112,7 @@ export interface AgenticWorkspaceConfiguration {
   WorkspaceEnforcedPolicy?: WorkspaceEnforcedPolicyAssociation | undefined;
   AgentEnforcedPolicy?: AgentEnforcedPolicyAssociation | undefined;
   AgenticRuntimeState?: AgenticRuntimeState | undefined;
+  AgenticManagementMode?: AgenticManagementMode | undefined;
 }
 export interface GetAgenticWorkspaceConfigurationResult {
   AgenticWorkspaceConfiguration: AgenticWorkspaceConfiguration;
@@ -2283,6 +2287,7 @@ export interface AgenticPersonaConfigurationSummary {
   Id: string;
   Name: string;
   Description?: string | undefined;
+  AgenticManagementMode?: AgenticManagementMode | undefined;
 }
 export type AgenticPersonaConfigurationSummaryPage = AgenticPersonaConfigurationSummary[];
 export interface ListAgenticPersonaConfigurationsResult {
@@ -6984,6 +6989,7 @@ function __c10(j: number): any {
           WorkspaceEnforcedPolicy: S.optional(__S(163, __c10, 3)),
           AgentEnforcedPolicy: S.optional(__S(163, __c10, 3)),
           AgenticRuntimeState: S.optional(__S(112, __c7, 0)),
+          AgenticManagementMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgenticWorkspaceConfiguration" });
     case 5:
@@ -7207,7 +7213,12 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ListAgenticPersonaConfigurationsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Id: S.String, Name: S.String, Description: S.optional(S.String) }),
+        S.Struct({
+          Id: S.String,
+          Name: S.String,
+          Description: S.optional(S.String),
+          AgenticManagementMode: S.optional(S.String),
+        }),
       ).annotate({ identifier: "AgenticPersonaConfigurationSummary" });
     case 2:
       return S.Array(__S(321, __c20, 1));
@@ -8023,6 +8034,7 @@ function __c84(j: number): any {
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           WorkspaceEnforcedPolicyId: S.optional(S.String),
           AgentEnforcedPolicyId: S.optional(S.String),
+          AgenticManagementMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgenticPersonaConfiguration" });
     case 2:
@@ -8221,6 +8233,7 @@ function __c97(j: number): any {
           AgenticContextIds: S.optional(__S(1040, __c65, 0)),
           WorkspaceEnforcedPolicyId: S.optional(S.String),
           AgentEnforcedPolicyId: S.optional(S.String),
+          AgenticManagementMode: S.optional(S.String),
           Tags: S.optional(__S(1457, __c91, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateAgenticPersonaConfigurationRequest" });

@@ -289,6 +289,30 @@ export interface VectorBucket {
 export interface GetVectorBucketOutput {
   vectorBucket: VectorBucket;
 }
+export interface GetVectorBucketLoggingInput {
+  vectorBucketName?: string | undefined;
+  vectorBucketArn?: string | undefined;
+}
+export type LoggingTargetBucket = string;
+export type LoggingTargetPrefix = string;
+export type PartitionDateSource = "EventTime" | "DeliveryTime" | (string & {});
+export interface PartitionedPrefix {
+  partitionDateSource: PartitionDateSource;
+}
+export interface TargetObjectKeyFormat {
+  partitionedPrefix: PartitionedPrefix;
+}
+export interface LoggingEnabled {
+  targetBucket: string;
+  targetPrefix: string;
+  targetObjectKeyFormat: TargetObjectKeyFormat;
+}
+export interface VectorBucketLoggingStatus {
+  loggingEnabled?: LoggingEnabled | undefined;
+}
+export interface GetVectorBucketLoggingOutput {
+  vectorBucketLoggingStatus: VectorBucketLoggingStatus;
+}
 export interface GetVectorBucketPolicyInput {
   vectorBucketName?: string | undefined;
   vectorBucketArn?: string | undefined;
@@ -395,6 +419,12 @@ export interface PutVectorBucketDefaultIndexModeInput {
   defaultIndexMode: IndexMode;
 }
 export interface PutVectorBucketDefaultIndexModeOutput {}
+export interface PutVectorBucketLoggingInput {
+  vectorBucketName?: string | undefined;
+  vectorBucketArn?: string | undefined;
+  vectorBucketLoggingStatus: VectorBucketLoggingStatus;
+}
+export interface PutVectorBucketLoggingOutput {}
 export interface PutVectorBucketPolicyInput {
   vectorBucketName?: string | undefined;
   vectorBucketArn?: string | undefined;
@@ -838,6 +868,45 @@ export const getVectorBucket: API.OperationMethod<
   span: "GetVectorBucket",
 }));
 
+export type GetVectorBucketLoggingError =
+  | NotFoundException
+  | ServiceUnavailableException
+  | AccessDeniedException
+  | InternalServerException
+  | RequestTimeoutException
+  | TooManyRequestsException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Gets the server access logging configuration for a vector bucket. To specify the bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN). For more information, see Server access logging for vector buckets in the *Amazon Simple Storage Service User Guide*.
+ *
+ * ### Permissions
+ *
+ * You must have the `s3vectors:GetVectorBucketLogging` permission to use this operation.
+ */
+export const getVectorBucketLogging: API.OperationMethod<
+  GetVectorBucketLoggingInput & RegionInput,
+  GetVectorBucketLoggingOutput,
+  GetVectorBucketLoggingError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c16, 0) as any as S.Schema<GetVectorBucketLoggingInput>,
+  output: __S(257, __c16, 1) as any as S.Schema<GetVectorBucketLoggingOutput>,
+  errors: [NotFoundException, ServiceUnavailableException],
+  serviceErrors: awsServiceErrorsWith(
+    AccessDeniedException,
+    InternalServerException,
+    RequestTimeoutException,
+    TooManyRequestsException,
+    ValidationException,
+  ),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "GetVectorBucketLogging",
+  telemetry: TELEMETRY,
+  span: "GetVectorBucketLogging",
+}));
+
 export type GetVectorBucketPolicyError =
   | NotFoundException
   | ServiceUnavailableException
@@ -860,8 +929,8 @@ export const getVectorBucketPolicy: API.OperationMethod<
   GetVectorBucketPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetVectorBucketPolicyInput>,
-  output: __S(257, __c16, 1) as any as S.Schema<GetVectorBucketPolicyOutput>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetVectorBucketPolicyInput>,
+  output: __S(289, __c18, 1) as any as S.Schema<GetVectorBucketPolicyOutput>,
   errors: [NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -903,8 +972,8 @@ export const getVectors: API.OperationMethod<
   GetVectorsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetVectorsInput>,
-  output: __S(273, __c17, 1) as any as S.Schema<GetVectorsOutput>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetVectorsInput>,
+  output: __S(305, __c19, 1) as any as S.Schema<GetVectorsOutput>,
   errors: [
     KmsDisabledException,
     KmsInvalidKeyUsageException,
@@ -950,8 +1019,8 @@ export const listIndexes: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   IndexSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<ListIndexesInput>,
-  output: __S(323, __c20, 3) as any as S.Schema<ListIndexesOutput>,
+  input: __S(352, __c22, 0) as any as S.Schema<ListIndexesInput>,
+  output: __S(355, __c22, 3) as any as S.Schema<ListIndexesOutput>,
   errors: [NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -997,8 +1066,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<ListTagsForResourceInput>,
-  output: __S(337, __c21, 1) as any as S.Schema<ListTagsForResourceOutput>,
+  input: __S(368, __c23, 0) as any as S.Schema<ListTagsForResourceInput>,
+  output: __S(369, __c23, 1) as any as S.Schema<ListTagsForResourceOutput>,
   errors: [NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1036,8 +1105,8 @@ export const listVectorBuckets: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   VectorBucketSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ListVectorBucketsInput>,
-  output: __S(355, __c22, 3) as any as S.Schema<ListVectorBucketsOutput>,
+  input: __S(384, __c24, 0) as any as S.Schema<ListVectorBucketsInput>,
+  output: __S(387, __c24, 3) as any as S.Schema<ListVectorBucketsOutput>,
   errors: [ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1088,8 +1157,8 @@ export const listVectors: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ListOutputVector
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ListVectorsInput>,
-  output: __S(369, __c23, 1) as any as S.Schema<ListVectorsOutput>,
+  input: __S(400, __c25, 0) as any as S.Schema<ListVectorsInput>,
+  output: __S(401, __c25, 1) as any as S.Schema<ListVectorsOutput>,
   errors: [NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -1133,7 +1202,7 @@ export const putVectorBucketDefaultIndexMode: API.OperationMethod<
   PutVectorBucketDefaultIndexModeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<PutVectorBucketDefaultIndexModeInput>,
+  input: __S(416, __c26, 0) as any as S.Schema<PutVectorBucketDefaultIndexModeInput>,
   output: __S(160, __c10, 0) as any as S.Schema<PutVectorBucketDefaultIndexModeOutput>,
   errors: [NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
@@ -1148,6 +1217,54 @@ export const putVectorBucketDefaultIndexMode: API.OperationMethod<
   operationName: "PutVectorBucketDefaultIndexMode",
   telemetry: TELEMETRY,
   span: "PutVectorBucketDefaultIndexMode",
+}));
+
+export type PutVectorBucketLoggingError =
+  | ConflictException
+  | NotFoundException
+  | ServiceUnavailableException
+  | AccessDeniedException
+  | InternalServerException
+  | RequestTimeoutException
+  | TooManyRequestsException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Sets, updates, or removes the server access logging configuration for a vector bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the vector bucket and its vector indexes to the target general purpose bucket that you specify. To disable logging, call this operation with an empty `vectorBucketLoggingStatus`. For more information, see Server access logging for vector buckets in the *Amazon Simple Storage Service User Guide*.
+ *
+ * To specify the vector bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).
+ *
+ * When you enable or update logging, `PutVectorBucketLogging` checks that the target bucket is in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption, and doesn't have S3 Object Lock enabled. If a check fails, the request returns a `ValidationException` that identifies the failed requirement.
+ *
+ * ### Permissions
+ *
+ * You must have the `s3vectors:PutVectorBucketLogging` permission to use this operation.
+ *
+ * To enable or update logging, you also need the `s3:ListBucket`, `s3:GetBucketLocation`, `s3:GetEncryptionConfiguration`, and `s3:GetBucketObjectLockConfiguration` permissions on the target bucket. S3 Vectors uses your permissions to check the target bucket requirements.
+ *
+ * To deliver logs, the target bucket must have a bucket policy that grants `s3:PutObject` to the logging service principal (`logging.s3.amazonaws.com`). If you enable logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors API, you must add this bucket policy. For more information, see Server access logging for vector buckets in the *Amazon Simple Storage Service User Guide*.
+ */
+export const putVectorBucketLogging: API.OperationMethod<
+  PutVectorBucketLoggingInput & RegionInput,
+  PutVectorBucketLoggingOutput,
+  PutVectorBucketLoggingError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(432, __c27, 0) as any as S.Schema<PutVectorBucketLoggingInput>,
+  output: __S(160, __c10, 0) as any as S.Schema<PutVectorBucketLoggingOutput>,
+  errors: [ConflictException, NotFoundException, ServiceUnavailableException],
+  serviceErrors: awsServiceErrorsWith(
+    AccessDeniedException,
+    InternalServerException,
+    RequestTimeoutException,
+    TooManyRequestsException,
+    ValidationException,
+  ),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "PutVectorBucketLogging",
+  telemetry: TELEMETRY,
+  span: "PutVectorBucketLogging",
 }));
 
 export type PutVectorBucketPolicyError =
@@ -1172,7 +1289,7 @@ export const putVectorBucketPolicy: API.OperationMethod<
   PutVectorBucketPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<PutVectorBucketPolicyInput>,
+  input: __S(448, __c28, 0) as any as S.Schema<PutVectorBucketPolicyInput>,
   output: __S(160, __c10, 0) as any as S.Schema<PutVectorBucketPolicyOutput>,
   errors: [NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
@@ -1220,7 +1337,7 @@ export const putVectors: API.OperationMethod<
   PutVectorsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(418, __c26, 2) as any as S.Schema<PutVectorsInput>,
+  input: __S(466, __c29, 2) as any as S.Schema<PutVectorsInput>,
   output: __S(160, __c10, 0) as any as S.Schema<PutVectorsOutput>,
   errors: [
     KmsDisabledException,
@@ -1280,8 +1397,8 @@ export const queryVectors: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   QueryOutputVector
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(434, __c27, 2) as any as S.Schema<QueryVectorsInput>,
-  output: __S(440, __c27, 8) as any as S.Schema<QueryVectorsOutput>,
+  input: __S(482, __c30, 2) as any as S.Schema<QueryVectorsInput>,
+  output: __S(488, __c30, 8) as any as S.Schema<QueryVectorsOutput>,
   errors: [
     KmsDisabledException,
     KmsInvalidKeyUsageException,
@@ -1330,7 +1447,7 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<TagResourceInput>,
+  input: __S(496, __c31, 0) as any as S.Schema<TagResourceInput>,
   output: __S(160, __c10, 0) as any as S.Schema<TagResourceOutput>,
   errors: [ConflictException, NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
@@ -1372,7 +1489,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<UntagResourceInput>,
+  input: __S(512, __c32, 0) as any as S.Schema<UntagResourceInput>,
   output: __S(160, __c10, 0) as any as S.Schema<UntagResourceOutput>,
   errors: [ConflictException, NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
@@ -1411,7 +1528,7 @@ export const updateIndexMode: API.OperationMethod<
   UpdateIndexModeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<UpdateIndexModeInput>,
+  input: __S(528, __c33, 0) as any as S.Schema<UpdateIndexModeInput>,
   output: __S(160, __c10, 0) as any as S.Schema<UpdateIndexModeOutput>,
   errors: [NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
@@ -1451,7 +1568,7 @@ export const updateMetadataConfiguration: API.OperationMethod<
   UpdateMetadataConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(500, __c31, 4) as any as S.Schema<UpdateMetadataConfigurationInput>,
+  input: __S(548, __c34, 4) as any as S.Schema<UpdateMetadataConfigurationInput>,
   output: __S(112, __c7, 0) as any as S.Schema<UpdateMetadataConfigurationOutput>,
   errors: [ConflictException, NotFoundException, ServiceUnavailableException],
   serviceErrors: awsServiceErrorsWith(
@@ -1719,6 +1836,54 @@ function __c16(j: number): any {
           vectorBucketArn: S.optional(S.String),
         }).pipe(
           T.all(
+            T.Http({ method: "POST", uri: "/GetVectorBucketLogging" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "GetVectorBucketLoggingInput" });
+    case 1:
+      return S.suspend(() => S.Struct({ vectorBucketLoggingStatus: __S(275, __c17, 3) })).annotate({
+        identifier: "GetVectorBucketLoggingOutput",
+      });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ partitionDateSource: S.String })).annotate({
+        identifier: "PartitionedPrefix",
+      });
+    case 1:
+      return S.suspend(() => S.Struct({ partitionedPrefix: __S(272, __c17, 0) })).annotate({
+        identifier: "TargetObjectKeyFormat",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          targetBucket: S.String,
+          targetPrefix: S.String,
+          targetObjectKeyFormat: __S(273, __c17, 1),
+        }),
+      ).annotate({ identifier: "LoggingEnabled" });
+    case 3:
+      return S.suspend(() => S.Struct({ loggingEnabled: S.optional(__S(274, __c17, 2)) })).annotate(
+        { identifier: "VectorBucketLoggingStatus" },
+      );
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vectorBucketName: S.optional(S.String),
+          vectorBucketArn: S.optional(S.String),
+        }).pipe(
+          T.all(
             T.Http({ method: "POST", uri: "/GetVectorBucketPolicy" }),
             svc,
             auth,
@@ -1734,7 +1899,7 @@ function __c16(j: number): any {
       });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1750,34 +1915,34 @@ function __c17(j: number): any {
         ),
       ).annotate({ identifier: "GetVectorsInput" });
     case 1:
-      return S.suspend(() => S.Struct({ vectors: __S(289, __c18, 1) })).annotate({
+      return S.suspend(() => S.Struct({ vectors: __S(321, __c20, 1) })).annotate({
         identifier: "GetVectorsOutput",
       });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          data: S.optional(__S(305, __c19, 1)),
+          data: S.optional(__S(337, __c21, 1)),
           metadata: S.optional(S.Any),
         }),
       ).annotate({ identifier: "GetOutputVector" });
     case 1:
-      return S.Array(__S(288, __c18, 0));
+      return S.Array(__S(320, __c20, 0));
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ float32: __S(304, __c19, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ float32: __S(336, __c21, 0) })]);
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1801,14 +1966,14 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "IndexSummary" });
     case 2:
-      return S.Array(__S(321, __c20, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), indexes: __S(322, __c20, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), indexes: __S(354, __c22, 2) }),
       ).annotate({ identifier: "ListIndexesOutput" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1829,7 +1994,7 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1857,14 +2022,14 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "VectorBucketSummary" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), vectorBuckets: __S(354, __c22, 2) }),
+        S.Struct({ nextToken: S.optional(S.String), vectorBuckets: __S(386, __c24, 2) }),
       ).annotate({ identifier: "ListVectorBucketsOutput" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1884,11 +2049,11 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListVectorsInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ nextToken: S.optional(S.String), vectors: __S(289, __c18, 1) }),
+        S.Struct({ nextToken: S.optional(S.String), vectors: __S(321, __c20, 1) }),
       ).annotate({ identifier: "ListVectorsOutput" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1909,7 +2074,28 @@ function __c24(j: number): any {
       ).annotate({ identifier: "PutVectorBucketDefaultIndexModeInput" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vectorBucketName: S.optional(S.String),
+          vectorBucketArn: S.optional(S.String),
+          vectorBucketLoggingStatus: __S(275, __c17, 3),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/PutVectorBucketLogging" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "PutVectorBucketLoggingInput" });
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1930,35 +2116,35 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PutVectorBucketPolicyInput" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ key: S.String, data: __S(305, __c19, 1), metadata: S.optional(S.Any) }),
+        S.Struct({ key: S.String, data: __S(337, __c21, 1), metadata: S.optional(S.Any) }),
       ).annotate({ identifier: "PutInputVector" });
     case 1:
-      return S.Array(__S(416, __c26, 0));
+      return S.Array(__S(464, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           vectorBucketName: S.optional(S.String),
           indexName: S.optional(S.String),
           indexArn: S.optional(S.String),
-          vectors: __S(417, __c26, 1),
+          vectors: __S(465, __c29, 1),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/PutVectors" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutVectorsInput" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ text: S.String, metadataKey: S.String })).annotate({
         identifier: "QueryText",
       });
     case 1:
-      return S.Array(__S(432, __c27, 0));
+      return S.Array(__S(480, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1966,12 +2152,12 @@ function __c27(j: number): any {
           indexName: S.optional(S.String),
           indexArn: S.optional(S.String),
           topK: S.Number,
-          queryVector: S.optional(__S(305, __c19, 1)),
+          queryVector: S.optional(__S(337, __c21, 1)),
           filter: S.optional(S.Any),
           queryMode: S.optional(S.String),
           returnMetadata: S.optional(S.Boolean),
           returnDistance: S.optional(S.Boolean),
-          queryTexts: S.optional(__S(433, __c27, 1)),
+          queryTexts: S.optional(__S(481, __c30, 1)),
           returnScores: S.optional(S.Boolean),
           nextToken: S.optional(S.String),
         }).pipe(
@@ -1983,12 +2169,12 @@ function __c27(j: number): any {
         identifier: "Bm25Score",
       });
     case 4:
-      return S.Array(__S(435, __c27, 3));
+      return S.Array(__S(483, __c30, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           fused: S.optional(S.Number),
-          bm25Scores: S.optional(__S(436, __c27, 4)),
+          bm25Scores: S.optional(__S(484, __c30, 4)),
           vectorDistance: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryScores" });
@@ -1996,24 +2182,24 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           distance: S.optional(S.Number),
-          scores: S.optional(__S(437, __c27, 5)),
+          scores: S.optional(__S(485, __c30, 5)),
           key: S.String,
           metadata: S.optional(S.Any),
         }),
       ).annotate({ identifier: "QueryOutputVector" });
     case 7:
-      return S.Array(__S(438, __c27, 6));
+      return S.Array(__S(486, __c30, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          vectors: __S(439, __c27, 7),
+          vectors: __S(487, __c30, 7),
           distanceMetric: S.optional(S.String),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryVectorsOutput" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2033,7 +2219,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "TagResourceInput" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2053,7 +2239,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UntagResourceInput" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2068,7 +2254,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateIndexModeInput" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2079,10 +2265,10 @@ function __c31(j: number): any {
         identifier: "TextSearchConfigurationKey",
       });
     case 2:
-      return S.Array(__S(497, __c31, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ textSearchConfigurations: S.optional(__S(498, __c31, 2)) }),
+        S.Struct({ textSearchConfigurations: S.optional(__S(546, __c34, 2)) }),
       ).annotate({ identifier: "MetadataConfigurationDelete" });
     case 4:
       return S.suspend(() =>
@@ -2090,8 +2276,8 @@ function __c31(j: number): any {
           vectorBucketName: S.optional(S.String),
           indexName: S.optional(S.String),
           indexArn: S.optional(S.String),
-          add: S.optional(__S(496, __c31, 0)),
-          delete: S.optional(__S(499, __c31, 3)),
+          add: S.optional(__S(544, __c34, 0)),
+          delete: S.optional(__S(547, __c34, 3)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/UpdateMetadataConfiguration" }),

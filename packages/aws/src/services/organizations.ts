@@ -352,6 +352,17 @@ export class MasterCannotLeaveOrganizationException
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(409),
   ).pipe(C.withConflictError) {}
+export class OneTimePasscodeResendCooldownException
+  extends /*@__PURE__*/ S.TaggedError<OneTimePasscodeResendCooldownException>()(
+    "OneTimePasscodeResendCooldownException",
+    {
+      message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
+      NextPasscodeAvailableAt: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Date.pipe(/*@__PURE__*/ T.TimestampFormat("epoch-seconds")),
+      ),
+    },
+    /*@__PURE__*/ T.HttpError(409),
+  ).pipe(C.withConflictError) {}
 export class OrganizationalUnitNotEmptyException
   extends /*@__PURE__*/ S.TaggedError<OrganizationalUnitNotEmptyException>()(
     "OrganizationalUnitNotEmptyException",
@@ -475,8 +486,10 @@ export class UnsupportedAPIEndpointException
     /*@__PURE__*/ T.HttpError(403),
   ).pipe(C.withAuthError) {}
 export type HandshakeId = string;
+export type OneTimePasscode = string | redacted.Redacted<string>;
 export interface AcceptHandshakeRequest {
   HandshakeId: string;
+  OneTimePasscode?: string | redacted.Redacted<string> | undefined;
 }
 export type HandshakeArn = string;
 export type HandshakePartyId = string | redacted.Redacted<string>;
@@ -517,6 +530,7 @@ export type HandshakeResourceType =
   | "MANAGEMENT_ACCOUNT"
   | "MANAGEMENT_EMAIL"
   | "MANAGEMENT_NAME"
+  | "VERIFICATION_METHOD"
   | (string & {});
 export interface HandshakeResource {
   Value?: string | redacted.Redacted<string> | undefined;
@@ -1200,6 +1214,14 @@ export interface RemoveAccountFromOrganizationRequest {
   AccountId: string;
 }
 export interface RemoveAccountFromOrganizationResponse {}
+export type OneTimePasscodeResourceId = string;
+export interface ResendOneTimePasscodeRequest {
+  ResourceId: string;
+}
+export type PasscodesRemaining = number;
+export interface ResendOneTimePasscodeResponse {
+  PasscodesRemaining?: number | undefined;
+}
 export interface TagResourceRequest {
   ResourceId: string;
   Tags: Tag[];
@@ -1294,6 +1316,13 @@ export type ConstraintViolationExceptionReason =
   | "UNMET_BILLING_PREREQUISITE"
   | "ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY"
   | "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED"
+  | "ONE_TIME_PASSCODE_NOT_APPLICABLE"
+  | "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED"
+  | "INVALID_RESOURCE_STATE"
+  | "ONE_TIME_PASSCODE_REQUIRED"
+  | "ONE_TIME_PASSCODE_INVALID"
+  | "ONE_TIME_PASSCODE_EXPIRED"
+  | "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED"
   | (string & {});
 export type HandshakeConstraintViolationExceptionReason =
   | "ACCOUNT_NUMBER_LIMIT_EXCEEDED"
@@ -1397,6 +1426,13 @@ export type AcceptHandshakeError =
  *
  * For more information, see Responding to invitations and Enabling all features in the *Organizations User Guide*.
  *
+ * Some invitation handshakes require a one-time passcode to join an organization. For
+ * these invitations, the handshake's `Resources` includes a
+ * `VERIFICATION_METHOD` entry with the value `ONE_TIME_PASSCODE`,
+ * and we send a one-time passcode to the primary email address of the invited account.
+ * To accept the invitation, specify the passcode in the `OneTimePasscode`
+ * parameter. A passcode is valid for 15 minutes. To get a new passcode, call ResendOneTimePasscode.
+ *
  * When a handshake is accepted, Organizations logs membership events in CloudTrail, available
  * only in the management account's event history. If the account was standalone and joined
  * a new organization, an `AccountJoinedOrganization` event is logged with
@@ -1419,8 +1455,8 @@ export const acceptHandshake: API.OperationMethod<
   AcceptHandshakeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<AcceptHandshakeRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<AcceptHandshakeResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<AcceptHandshakeRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<AcceptHandshakeResponse>,
   errors: [
     AccessDeniedException,
     AccessDeniedForDependencyException,
@@ -1502,8 +1538,8 @@ export const attachPolicy: API.OperationMethod<
   AttachPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<AttachPolicyRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<AttachPolicyResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<AttachPolicyRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<AttachPolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -1552,8 +1588,8 @@ export const cancelHandshake: API.OperationMethod<
   CancelHandshakeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<CancelHandshakeRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<CancelHandshakeResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<CancelHandshakeRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<CancelHandshakeResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -1640,8 +1676,8 @@ export const closeAccount: API.OperationMethod<
   CloseAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<CloseAccountRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<CloseAccountResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<CloseAccountRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<CloseAccountResponse>,
   errors: [
     AccessDeniedException,
     AccountAlreadyClosedException,
@@ -1752,8 +1788,8 @@ export const createAccount: API.OperationMethod<
   CreateAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreateAccountRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<CreateAccountResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreateAccountRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<CreateAccountResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -1906,8 +1942,8 @@ export const createGovCloudAccount: API.OperationMethod<
   CreateGovCloudAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreateGovCloudAccountRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<CreateGovCloudAccountResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<CreateGovCloudAccountRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<CreateGovCloudAccountResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -1963,8 +1999,8 @@ export const createOrganization: API.OperationMethod<
   CreateOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<CreateOrganizationRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<CreateOrganizationResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<CreateOrganizationRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<CreateOrganizationResponse>,
   errors: [
     AccessDeniedException,
     AccessDeniedForDependencyException,
@@ -2015,8 +2051,8 @@ export const createOrganizationalUnit: API.OperationMethod<
   CreateOrganizationalUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<CreateOrganizationalUnitRequest>,
-  output: __S(232, __c29, 0) as any as S.Schema<CreateOrganizationalUnitResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<CreateOrganizationalUnitRequest>,
+  output: __S(248, __c31, 0) as any as S.Schema<CreateOrganizationalUnitResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2067,8 +2103,8 @@ export const createPolicy: API.OperationMethod<
   CreatePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CreatePolicyRequest>,
-  output: __S(257, __c32, 1) as any as S.Schema<CreatePolicyResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<CreatePolicyRequest>,
+  output: __S(273, __c34, 1) as any as S.Schema<CreatePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2115,8 +2151,8 @@ export const declineHandshake: API.OperationMethod<
   DeclineHandshakeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<DeclineHandshakeRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DeclineHandshakeResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<DeclineHandshakeRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeclineHandshakeResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -2160,8 +2196,8 @@ export const deleteOrganization: API.OperationMethod<
   DeleteOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<DeleteOrganizationRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteOrganizationResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<DeleteOrganizationRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DeleteOrganizationResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2202,8 +2238,8 @@ export const deleteOrganizationalUnit: API.OperationMethod<
   DeleteOrganizationalUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<DeleteOrganizationalUnitRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteOrganizationalUnitResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<DeleteOrganizationalUnitRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DeleteOrganizationalUnitResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2246,8 +2282,8 @@ export const deletePolicy: API.OperationMethod<
   DeletePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeletePolicyRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeletePolicyResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<DeletePolicyRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DeletePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2288,8 +2324,8 @@ export const deleteResourcePolicy: API.OperationMethod<
   DeleteResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<DeleteResourcePolicyRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteResourcePolicyResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<DeleteResourcePolicyRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DeleteResourcePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2342,8 +2378,8 @@ export const deregisterDelegatedAdministrator: API.OperationMethod<
   DeregisterDelegatedAdministratorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<DeregisterDelegatedAdministratorRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeregisterDelegatedAdministratorResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<DeregisterDelegatedAdministratorRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DeregisterDelegatedAdministratorResponse>,
   errors: [
     AccessDeniedException,
     AccountNotFoundException,
@@ -2383,8 +2419,8 @@ export const describeAccount: API.OperationMethod<
   DescribeAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<DescribeAccountRequest>,
-  output: __S(321, __c40, 1) as any as S.Schema<DescribeAccountResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<DescribeAccountRequest>,
+  output: __S(337, __c42, 1) as any as S.Schema<DescribeAccountResponse>,
   errors: [
     AccessDeniedException,
     AccountNotFoundException,
@@ -2421,8 +2457,8 @@ export const describeCreateAccountStatus: API.OperationMethod<
   DescribeCreateAccountStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<DescribeCreateAccountStatusRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<DescribeCreateAccountStatusResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<DescribeCreateAccountStatusRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<DescribeCreateAccountStatusResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2472,8 +2508,8 @@ export const describeEffectivePolicy: API.OperationMethod<
   DescribeEffectivePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<DescribeEffectivePolicyRequest>,
-  output: __S(354, __c44, 2) as any as S.Schema<DescribeEffectivePolicyResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<DescribeEffectivePolicyRequest>,
+  output: __S(370, __c46, 2) as any as S.Schema<DescribeEffectivePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2516,8 +2552,8 @@ export const describeHandshake: API.OperationMethod<
   DescribeHandshakeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<DescribeHandshakeRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<DescribeHandshakeResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<DescribeHandshakeRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<DescribeHandshakeResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -2557,8 +2593,8 @@ export const describeOrganization: API.OperationMethod<
   DescribeOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<DescribeOrganizationRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<DescribeOrganizationResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<DescribeOrganizationRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<DescribeOrganizationResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2593,8 +2629,8 @@ export const describeOrganizationalUnit: API.OperationMethod<
   DescribeOrganizationalUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<DescribeOrganizationalUnitRequest>,
-  output: __S(232, __c29, 0) as any as S.Schema<DescribeOrganizationalUnitResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<DescribeOrganizationalUnitRequest>,
+  output: __S(248, __c31, 0) as any as S.Schema<DescribeOrganizationalUnitResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2631,8 +2667,8 @@ export const describePolicy: API.OperationMethod<
   DescribePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<DescribePolicyRequest>,
-  output: __S(257, __c32, 1) as any as S.Schema<DescribePolicyResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<DescribePolicyRequest>,
+  output: __S(273, __c34, 1) as any as S.Schema<DescribePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2670,8 +2706,8 @@ export const describeResourcePolicy: API.OperationMethod<
   DescribeResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<DescribeResourcePolicyRequest>,
-  output: __S(402, __c50, 2) as any as S.Schema<DescribeResourcePolicyResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<DescribeResourcePolicyRequest>,
+  output: __S(418, __c52, 2) as any as S.Schema<DescribeResourcePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2709,8 +2745,8 @@ export const describeResponsibilityTransfer: API.OperationMethod<
   DescribeResponsibilityTransferError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<DescribeResponsibilityTransferRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<DescribeResponsibilityTransferResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<DescribeResponsibilityTransferRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<DescribeResponsibilityTransferResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2766,8 +2802,8 @@ export const detachPolicy: API.OperationMethod<
   DetachPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<DetachPolicyRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DetachPolicyResponse>,
+  input: __S(448, __c56, 0) as any as S.Schema<DetachPolicyRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DetachPolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2863,8 +2899,8 @@ export const disableAWSServiceAccess: API.OperationMethod<
   DisableAWSServiceAccessError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<DisableAWSServiceAccessRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DisableAWSServiceAccessResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<DisableAWSServiceAccessRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<DisableAWSServiceAccessResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2918,8 +2954,8 @@ export const disablePolicyType: API.OperationMethod<
   DisablePolicyTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<DisablePolicyTypeRequest>,
-  output: __S(456, __c57, 0) as any as S.Schema<DisablePolicyTypeResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<DisablePolicyTypeRequest>,
+  output: __S(472, __c59, 0) as any as S.Schema<DisablePolicyTypeResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -2987,8 +3023,8 @@ export const enableAllFeatures: API.OperationMethod<
   EnableAllFeaturesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<EnableAllFeaturesRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<EnableAllFeaturesResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<EnableAllFeaturesRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<EnableAllFeaturesResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3044,8 +3080,8 @@ export const enableAWSServiceAccess: API.OperationMethod<
   EnableAWSServiceAccessError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<EnableAWSServiceAccessRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<EnableAWSServiceAccessResponse>,
+  input: __S(496, __c62, 0) as any as S.Schema<EnableAWSServiceAccessRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<EnableAWSServiceAccessResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3100,8 +3136,8 @@ export const enablePolicyType: API.OperationMethod<
   EnablePolicyTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<EnablePolicyTypeRequest>,
-  output: __S(456, __c57, 0) as any as S.Schema<EnablePolicyTypeResponse>,
+  input: __S(504, __c63, 0) as any as S.Schema<EnablePolicyTypeRequest>,
+  output: __S(472, __c59, 0) as any as S.Schema<EnablePolicyTypeResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3160,8 +3196,8 @@ export const inviteAccountToOrganization: API.OperationMethod<
   InviteAccountToOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<InviteAccountToOrganizationRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<InviteAccountToOrganizationResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<InviteAccountToOrganizationRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<InviteAccountToOrganizationResponse>,
   errors: [
     AccessDeniedException,
     AccountOwnerNotVerifiedException,
@@ -3208,8 +3244,8 @@ export const inviteOrganizationToTransferResponsibility: API.OperationMethod<
   InviteOrganizationToTransferResponsibilityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<InviteOrganizationToTransferResponsibilityRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<InviteOrganizationToTransferResponsibilityResponse>,
+  input: __S(520, __c65, 0) as any as S.Schema<InviteOrganizationToTransferResponsibilityRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<InviteOrganizationToTransferResponsibilityResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3303,8 +3339,8 @@ export const leaveOrganization: API.OperationMethod<
   LeaveOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<LeaveOrganizationRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<LeaveOrganizationResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<LeaveOrganizationRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<LeaveOrganizationResponse>,
   errors: [
     AccessDeniedException,
     AccountNotFoundException,
@@ -3348,8 +3384,8 @@ export const listAccounts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<ListAccountsRequest>,
-  output: __S(528, __c66, 0) as any as S.Schema<ListAccountsResponse>,
+  input: __S(536, __c67, 0) as any as S.Schema<ListAccountsRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<ListAccountsResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3398,8 +3434,8 @@ export const listAccountsForParent: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<ListAccountsForParentRequest>,
-  output: __S(528, __c66, 0) as any as S.Schema<ListAccountsForParentResponse>,
+  input: __S(560, __c70, 0) as any as S.Schema<ListAccountsForParentRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<ListAccountsForParentResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3446,8 +3482,8 @@ export const listAccountsWithInvalidEffectivePolicy: API.PaginatedOperationMetho
   Credentials | HttpClient.HttpClient,
   Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<ListAccountsWithInvalidEffectivePolicyRequest>,
-  output: __S(553, __c69, 1) as any as S.Schema<ListAccountsWithInvalidEffectivePolicyResponse>,
+  input: __S(568, __c71, 0) as any as S.Schema<ListAccountsWithInvalidEffectivePolicyRequest>,
+  output: __S(569, __c71, 1) as any as S.Schema<ListAccountsWithInvalidEffectivePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3499,8 +3535,8 @@ export const listAWSServiceAccessForOrganization: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<ListAWSServiceAccessForOrganizationRequest>,
-  output: __S(563, __c70, 3) as any as S.Schema<ListAWSServiceAccessForOrganizationResponse>,
+  input: __S(576, __c72, 0) as any as S.Schema<ListAWSServiceAccessForOrganizationRequest>,
+  output: __S(579, __c72, 3) as any as S.Schema<ListAWSServiceAccessForOrganizationResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3549,8 +3585,8 @@ export const listChildren: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<ListChildrenRequest>,
-  output: __S(569, __c71, 1) as any as S.Schema<ListChildrenResponse>,
+  input: __S(584, __c73, 0) as any as S.Schema<ListChildrenRequest>,
+  output: __S(585, __c73, 1) as any as S.Schema<ListChildrenResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3597,8 +3633,8 @@ export const listCreateAccountStatus: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(585, __c73, 1) as any as S.Schema<ListCreateAccountStatusRequest>,
-  output: __S(587, __c73, 3) as any as S.Schema<ListCreateAccountStatusResponse>,
+  input: __S(601, __c75, 1) as any as S.Schema<ListCreateAccountStatusRequest>,
+  output: __S(603, __c75, 3) as any as S.Schema<ListCreateAccountStatusResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3642,8 +3678,8 @@ export const listDelegatedAdministrators: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DelegatedAdministrator
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<ListDelegatedAdministratorsRequest>,
-  output: __S(595, __c74, 3) as any as S.Schema<ListDelegatedAdministratorsResponse>,
+  input: __S(608, __c76, 0) as any as S.Schema<ListDelegatedAdministratorsRequest>,
+  output: __S(611, __c76, 3) as any as S.Schema<ListDelegatedAdministratorsResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3691,8 +3727,8 @@ export const listDelegatedServicesForAccount: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DelegatedService
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<ListDelegatedServicesForAccountRequest>,
-  output: __S(603, __c75, 3) as any as S.Schema<ListDelegatedServicesForAccountResponse>,
+  input: __S(616, __c77, 0) as any as S.Schema<ListDelegatedServicesForAccountRequest>,
+  output: __S(619, __c77, 3) as any as S.Schema<ListDelegatedServicesForAccountResponse>,
   errors: [
     AccessDeniedException,
     AccountNotFoundException,
@@ -3742,8 +3778,8 @@ export const listEffectivePolicyValidationErrors: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EffectivePolicyValidationError
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<ListEffectivePolicyValidationErrorsRequest>,
-  output: __S(611, __c76, 3) as any as S.Schema<ListEffectivePolicyValidationErrorsResponse>,
+  input: __S(624, __c78, 0) as any as S.Schema<ListEffectivePolicyValidationErrorsRequest>,
+  output: __S(627, __c78, 3) as any as S.Schema<ListEffectivePolicyValidationErrorsResponse>,
   errors: [
     AccessDeniedException,
     AccountNotFoundException,
@@ -3796,8 +3832,8 @@ export const listHandshakesForAccount: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<ListHandshakesForAccountRequest>,
-  output: __S(626, __c78, 2) as any as S.Schema<ListHandshakesForAccountResponse>,
+  input: __S(632, __c79, 0) as any as S.Schema<ListHandshakesForAccountRequest>,
+  output: __S(642, __c80, 2) as any as S.Schema<ListHandshakesForAccountResponse>,
   errors: [
     AccessDeniedException,
     ConcurrentModificationException,
@@ -3846,8 +3882,8 @@ export const listHandshakesForOrganization: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<ListHandshakesForOrganizationRequest>,
-  output: __S(626, __c78, 2) as any as S.Schema<ListHandshakesForOrganizationResponse>,
+  input: __S(648, __c81, 0) as any as S.Schema<ListHandshakesForOrganizationRequest>,
+  output: __S(642, __c80, 2) as any as S.Schema<ListHandshakesForOrganizationResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3893,8 +3929,8 @@ export const listInboundResponsibilityTransfers: API.OperationMethod<
   ListInboundResponsibilityTransfersError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<ListInboundResponsibilityTransfersRequest>,
-  output: __S(649, __c81, 1) as any as S.Schema<ListInboundResponsibilityTransfersResponse>,
+  input: __S(656, __c82, 0) as any as S.Schema<ListInboundResponsibilityTransfersRequest>,
+  output: __S(665, __c83, 1) as any as S.Schema<ListInboundResponsibilityTransfersResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3937,8 +3973,8 @@ export const listOrganizationalUnitsForParent: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<ListOrganizationalUnitsForParentRequest>,
-  output: __S(658, __c82, 2) as any as S.Schema<ListOrganizationalUnitsForParentResponse>,
+  input: __S(672, __c84, 0) as any as S.Schema<ListOrganizationalUnitsForParentRequest>,
+  output: __S(674, __c84, 2) as any as S.Schema<ListOrganizationalUnitsForParentResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -3984,8 +4020,8 @@ export const listOutboundResponsibilityTransfers: API.OperationMethod<
   ListOutboundResponsibilityTransfersError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<ListOutboundResponsibilityTransfersRequest>,
-  output: __S(649, __c81, 1) as any as S.Schema<ListOutboundResponsibilityTransfersResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<ListOutboundResponsibilityTransfersRequest>,
+  output: __S(665, __c83, 1) as any as S.Schema<ListOutboundResponsibilityTransfersResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4031,8 +4067,8 @@ export const listParents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<ListParentsRequest>,
-  output: __S(673, __c84, 1) as any as S.Schema<ListParentsResponse>,
+  input: __S(688, __c86, 0) as any as S.Schema<ListParentsRequest>,
+  output: __S(689, __c86, 1) as any as S.Schema<ListParentsResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4078,8 +4114,8 @@ export const listPolicies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<ListPoliciesRequest>,
-  output: __S(689, __c86, 1) as any as S.Schema<ListPoliciesResponse>,
+  input: __S(696, __c87, 0) as any as S.Schema<ListPoliciesRequest>,
+  output: __S(705, __c88, 1) as any as S.Schema<ListPoliciesResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4128,8 +4164,8 @@ export const listPoliciesForTarget: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<ListPoliciesForTargetRequest>,
-  output: __S(689, __c86, 1) as any as S.Schema<ListPoliciesForTargetResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<ListPoliciesForTargetRequest>,
+  output: __S(705, __c88, 1) as any as S.Schema<ListPoliciesForTargetResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4181,8 +4217,8 @@ export const listRoots: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListRootsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<ListRootsResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<ListRootsRequest>,
+  output: __S(10, __c1, 2) as any as S.Schema<ListRootsResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4233,8 +4269,8 @@ export const listTagsForResource: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Tag
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4278,8 +4314,8 @@ export const listTargetsForPolicy: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<ListTargetsForPolicyRequest>,
-  output: __S(19, __c2, 3) as any as S.Schema<ListTargetsForPolicyResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<ListTargetsForPolicyRequest>,
+  output: __S(27, __c3, 3) as any as S.Schema<ListTargetsForPolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4326,8 +4362,8 @@ export const moveAccount: API.OperationMethod<
   MoveAccountError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<MoveAccountRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<MoveAccountResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<MoveAccountRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<MoveAccountResponse>,
   errors: [
     AccessDeniedException,
     AccountNotFoundException,
@@ -4369,8 +4405,8 @@ export const putResourcePolicy: API.OperationMethod<
   PutResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<PutResourcePolicyRequest>,
-  output: __S(402, __c50, 2) as any as S.Schema<PutResourcePolicyResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<PutResourcePolicyRequest>,
+  output: __S(418, __c52, 2) as any as S.Schema<PutResourcePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4419,8 +4455,8 @@ export const registerDelegatedAdministrator: API.OperationMethod<
   RegisterDelegatedAdministratorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<RegisterDelegatedAdministratorRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<RegisterDelegatedAdministratorResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<RegisterDelegatedAdministratorRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<RegisterDelegatedAdministratorResponse>,
   errors: [
     AccessDeniedException,
     AccountAlreadyRegisteredException,
@@ -4492,8 +4528,8 @@ export const removeAccountFromOrganization: API.OperationMethod<
   RemoveAccountFromOrganizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<RemoveAccountFromOrganizationRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<RemoveAccountFromOrganizationResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<RemoveAccountFromOrganizationRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<RemoveAccountFromOrganizationResponse>,
   errors: [
     AccessDeniedException,
     AccountNotFoundException,
@@ -4511,6 +4547,56 @@ export const removeAccountFromOrganization: API.OperationMethod<
   operationName: "RemoveAccountFromOrganization",
   telemetry: TELEMETRY,
   span: "RemoveAccountFromOrganization",
+}));
+
+export type ResendOneTimePasscodeError =
+  | AccessDeniedException
+  | ConcurrentModificationException
+  | ConstraintViolationException
+  | HandshakeNotFoundException
+  | InvalidInputException
+  | OneTimePasscodeResendCooldownException
+  | ServiceException
+  | TooManyRequestsException
+  | UnsupportedAPIEndpointException
+  | CommonErrors;
+/**
+ * Sends a new one-time passcode for a resource that requires one. We send the
+ * passcode to the primary email address of the account. The new passcode replaces the
+ * previous one, which no longer works. The new passcode is valid for 15 minutes.
+ *
+ * You can request up to three new passcodes for each resource. If you request one too
+ * soon after the previous one was sent, the operation fails with
+ * `OneTimePasscodeResendCooldownException`, which tells you when you can
+ * request the next passcode.
+ *
+ * Only the account that receives the one-time passcode can call this operation.
+ */
+export const resendOneTimePasscode: API.OperationMethod<
+  ResendOneTimePasscodeRequest & RegionInput,
+  ResendOneTimePasscodeResponse,
+  ResendOneTimePasscodeError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c8, 0) as any as S.Schema<ResendOneTimePasscodeRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<ResendOneTimePasscodeResponse>,
+  errors: [
+    AccessDeniedException,
+    ConcurrentModificationException,
+    ConstraintViolationException,
+    HandshakeNotFoundException,
+    InvalidInputException,
+    OneTimePasscodeResendCooldownException,
+    ServiceException,
+    TooManyRequestsException,
+    UnsupportedAPIEndpointException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ResendOneTimePasscode",
+  telemetry: TELEMETRY,
+  span: "ResendOneTimePasscode",
 }));
 
 export type TagResourceError =
@@ -4544,8 +4630,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4594,8 +4680,8 @@ export const terminateResponsibilityTransfer: API.OperationMethod<
   TerminateResponsibilityTransferError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<TerminateResponsibilityTransferRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<TerminateResponsibilityTransferResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<TerminateResponsibilityTransferRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<TerminateResponsibilityTransferResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4648,8 +4734,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4691,8 +4777,8 @@ export const updateOrganizationalUnit: API.OperationMethod<
   UpdateOrganizationalUnitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<UpdateOrganizationalUnitRequest>,
-  output: __S(232, __c29, 0) as any as S.Schema<UpdateOrganizationalUnitResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<UpdateOrganizationalUnitRequest>,
+  output: __S(248, __c31, 0) as any as S.Schema<UpdateOrganizationalUnitResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4738,8 +4824,8 @@ export const updatePolicy: API.OperationMethod<
   UpdatePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<UpdatePolicyRequest>,
-  output: __S(257, __c32, 1) as any as S.Schema<UpdatePolicyResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<UpdatePolicyRequest>,
+  output: __S(273, __c34, 1) as any as S.Schema<UpdatePolicyResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4785,8 +4871,8 @@ export const updateResponsibilityTransfer: API.OperationMethod<
   UpdateResponsibilityTransferError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<UpdateResponsibilityTransferRequest>,
-  output: __S(416, __c52, 0) as any as S.Schema<UpdateResponsibilityTransferResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpdateResponsibilityTransferRequest>,
+  output: __S(432, __c54, 0) as any as S.Schema<UpdateResponsibilityTransferResponse>,
   errors: [
     AccessDeniedException,
     AWSOrganizationsNotInUseException,
@@ -4810,19 +4896,32 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          TargetId: S.String,
+          Filter: S.String,
+          NextToken: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListPoliciesForTargetRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({ NextToken: S.optional(S.String), MaxResults: S.optional(S.Number) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "ListRootsRequest" });
     case 1:
-      return S.Array(__S(464, __c58, 0));
+      return S.Array(__S(480, __c60, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ Roots: S.optional(__S(1, __c0, 1)), NextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ Roots: S.optional(__S(9, __c1, 1)), NextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListRootsResponse" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4832,13 +4931,13 @@ function __c1(j: number): any {
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Tags: S.optional(__S(169, __c21, 1)), NextToken: S.optional(S.String) }).pipe(
+        S.Struct({ Tags: S.optional(__S(185, __c23, 1)), NextToken: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListTagsForResourceResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4858,16 +4957,16 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "PolicyTargetSummary" });
     case 2:
-      return S.Array(__S(17, __c2, 1));
+      return S.Array(__S(25, __c3, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Targets: S.optional(__S(18, __c2, 2)), NextToken: S.optional(S.String) }).pipe(
+        S.Struct({ Targets: S.optional(__S(26, __c3, 2)), NextToken: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListTargetsForPolicyResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4879,17 +4978,17 @@ function __c3(j: number): any {
       ).annotate({ identifier: "MoveAccountRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Content: S.String, Tags: S.optional(__S(169, __c21, 1)) }).pipe(
+        S.Struct({ Content: S.String, Tags: S.optional(__S(185, __c23, 1)) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "PutResourcePolicyRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4899,7 +4998,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "RegisterDelegatedAdministratorRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4909,17 +5008,31 @@ function __c6(j: number): any {
       ).annotate({ identifier: "RemoveAccountFromOrganizationRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, Tags: __S(169, __c21, 1) }).pipe(
+        S.Struct({ ResourceId: S.String }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "ResendOneTimePasscodeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ PasscodesRemaining: S.optional(S.Number) }).pipe(ns),
+      ).annotate({ identifier: "ResendOneTimePasscodeResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ResourceId: S.String, Tags: __S(185, __c23, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4930,17 +5043,17 @@ function __c8(j: number): any {
       ).annotate({ identifier: "TerminateResponsibilityTransferRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceId: S.String, TagKeys: __S(336, __c42, 0) }).pipe(
+        S.Struct({ ResourceId: S.String, TagKeys: __S(352, __c44, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4950,7 +5063,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationalUnitRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4963,7 +5076,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpdatePolicyRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4973,45 +5086,45 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdateResponsibilityTransferRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ HandshakeId: S.String }).pipe(
+        S.Struct({ HandshakeId: S.String, OneTimePasscode: S.optional(SensitiveString) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "AcceptHandshakeRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Handshake: S.optional(__S(124, __c15, 4)) }).pipe(ns),
+        S.Struct({ Handshake: S.optional(__S(140, __c17, 4)) }).pipe(ns),
       ).annotate({ identifier: "AcceptHandshakeResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Id: SensitiveString, Type: S.String })).annotate({
         identifier: "HandshakeParty",
       });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(136, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Value: S.optional(SensitiveString),
           Type: S.optional(S.String),
           Resources: S.optional(
-            S.suspend(() => __S(123, __c15, 3)).annotate({ identifier: "HandshakeResources" }),
+            S.suspend(() => __S(139, __c17, 3)).annotate({ identifier: "HandshakeResources" }),
           ),
         }),
       ).annotate({ identifier: "HandshakeResource" });
     case 3:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<HandshakeResource> => __S(122, __c15, 2)).annotate({
+        /*@__PURE__*/ S.suspend((): S.Schema<HandshakeResource> => __S(138, __c17, 2)).annotate({
           identifier: "HandshakeResource",
         }),
       );
@@ -5020,17 +5133,17 @@ function __c15(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
-          Parties: S.optional(__S(121, __c15, 1)),
+          Parties: S.optional(__S(137, __c17, 1)),
           State: S.optional(S.String),
           RequestedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ExpirationTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Action: S.optional(S.String),
-          Resources: S.optional(__S(123, __c15, 3)),
+          Resources: S.optional(__S(139, __c17, 3)),
         }),
       ).annotate({ identifier: "Handshake" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5040,7 +5153,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "AttachPolicyRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(ns)).annotate({
@@ -5048,7 +5161,7 @@ function __c17(j: number): any {
       });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5058,7 +5171,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CancelHandshakeRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5068,7 +5181,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CloseAccountRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5077,30 +5190,30 @@ function __c20(j: number): any {
           AccountName: SensitiveString,
           RoleName: S.optional(S.String),
           IamUserAccessToBilling: S.optional(S.String),
-          Tags: S.optional(__S(169, __c21, 1)),
+          Tags: S.optional(__S(185, __c23, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateAccountRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Key: S.String, Value: S.String })).annotate({
         identifier: "Tag",
       });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(184, __c23, 0));
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CreateAccountStatus: S.optional(__S(184, __c23, 0)) }).pipe(ns),
+        S.Struct({ CreateAccountStatus: S.optional(__S(200, __c25, 0)) }).pipe(ns),
       ).annotate({ identifier: "CreateAccountResponse" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5117,7 +5230,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateAccountStatus" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5126,12 +5239,12 @@ function __c24(j: number): any {
           AccountName: SensitiveString,
           RoleName: S.optional(S.String),
           IamUserAccessToBilling: S.optional(S.String),
-          Tags: S.optional(__S(169, __c21, 1)),
+          Tags: S.optional(__S(185, __c23, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateGovCloudAccountRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5141,7 +5254,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateOrganizationRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5152,44 +5265,44 @@ function __c26(j: number): any {
           MasterAccountArn: S.optional(S.String),
           MasterAccountId: S.optional(S.String),
           MasterAccountEmail: S.optional(SensitiveString),
-          AvailablePolicyTypes: S.optional(__S(217, __c27, 1)),
+          AvailablePolicyTypes: S.optional(__S(233, __c29, 1)),
         }),
       ).annotate({ identifier: "Organization" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Organization: S.optional(__S(208, __c26, 0)) }).pipe(ns),
+        S.Struct({ Organization: S.optional(__S(224, __c28, 0)) }).pipe(ns),
       ).annotate({ identifier: "CreateOrganizationResponse" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ Type: S.optional(S.String), Status: S.optional(S.String) }),
-      ).annotate({ identifier: "PolicyTypeSummary" });
-    case 1:
-      return S.Array(__S(216, __c27, 0));
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ ParentId: S.String, Name: S.String, Tags: S.optional(__S(169, __c21, 1)) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
-        ),
-      ).annotate({ identifier: "CreateOrganizationalUnitRequest" });
   }
 }
 function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ OrganizationalUnit: S.optional(__S(240, __c30, 0)) }).pipe(ns),
-      ).annotate({ identifier: "CreateOrganizationalUnitResponse" });
+        S.Struct({ Type: S.optional(S.String), Status: S.optional(S.String) }),
+      ).annotate({ identifier: "PolicyTypeSummary" });
+    case 1:
+      return S.Array(__S(232, __c29, 0));
   }
 }
 function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ParentId: S.String, Name: S.String, Tags: S.optional(__S(185, __c23, 1)) }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "CreateOrganizationalUnitRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ OrganizationalUnit: S.optional(__S(256, __c32, 0)) }).pipe(ns),
+      ).annotate({ identifier: "CreateOrganizationalUnitResponse" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5202,7 +5315,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "OrganizationalUnit" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5211,24 +5324,24 @@ function __c31(j: number): any {
           Description: S.String,
           Name: S.String,
           Type: S.String,
-          Tags: S.optional(__S(169, __c21, 1)),
+          Tags: S.optional(__S(185, __c23, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreatePolicyRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ PolicySummary: S.optional(__S(264, __c33, 0)), Content: S.optional(S.String) }),
+        S.Struct({ PolicySummary: S.optional(__S(280, __c35, 0)), Content: S.optional(S.String) }),
       ).annotate({ identifier: "Policy" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Policy: S.optional(__S(256, __c32, 0)) }).pipe(ns),
+        S.Struct({ Policy: S.optional(__S(272, __c34, 0)) }).pipe(ns),
       ).annotate({ identifier: "CreatePolicyResponse" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5243,7 +5356,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "PolicySummary" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5253,7 +5366,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeclineHandshakeRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5263,7 +5376,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationRequest" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5273,7 +5386,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationalUnitRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5283,7 +5396,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeletePolicyRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5293,7 +5406,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteResourcePolicyRequest" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5303,7 +5416,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeregisterDelegatedAdministratorRequest" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5313,11 +5426,11 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DescribeAccountRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Account: S.optional(__S(328, __c41, 0)) }).pipe(ns),
+        S.Struct({ Account: S.optional(__S(344, __c43, 0)) }).pipe(ns),
       ).annotate({ identifier: "DescribeAccountResponse" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5328,20 +5441,20 @@ function __c41(j: number): any {
           Name: S.optional(SensitiveString),
           Status: S.optional(S.String),
           State: S.optional(S.String),
-          Paths: S.optional(__S(336, __c42, 0)),
+          Paths: S.optional(__S(352, __c44, 0)),
           JoinedMethod: S.optional(S.String),
           JoinedTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "Account" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5351,7 +5464,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DescribeCreateAccountStatusRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5370,11 +5483,11 @@ function __c44(j: number): any {
       ).annotate({ identifier: "EffectivePolicy" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ EffectivePolicy: S.optional(__S(353, __c44, 1)) }).pipe(ns),
+        S.Struct({ EffectivePolicy: S.optional(__S(369, __c46, 1)) }).pipe(ns),
       ).annotate({ identifier: "DescribeEffectivePolicyResponse" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5384,7 +5497,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DescribeHandshakeRequest" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5394,7 +5507,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DescribeOrganizationRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5404,7 +5517,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DescribeOrganizationalUnitRequest" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5414,7 +5527,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "DescribePolicyRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5424,7 +5537,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DescribeResourcePolicyRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5433,17 +5546,17 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ResourcePolicySummary: S.optional(__S(400, __c50, 0)),
+          ResourcePolicySummary: S.optional(__S(416, __c52, 0)),
           Content: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResourcePolicy" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ ResourcePolicy: S.optional(__S(401, __c50, 1)) }).pipe(ns),
+        S.Struct({ ResourcePolicy: S.optional(__S(417, __c52, 1)) }).pipe(ns),
       ).annotate({ identifier: "DescribeResourcePolicyResponse" });
   }
 }
-function __c51(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5453,15 +5566,15 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DescribeResponsibilityTransferRequest" });
   }
 }
-function __c52(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResponsibilityTransfer: S.optional(__S(425, __c53, 1)) }).pipe(ns),
+        S.Struct({ ResponsibilityTransfer: S.optional(__S(441, __c55, 1)) }).pipe(ns),
       ).annotate({ identifier: "DescribeResponsibilityTransferResponse" });
   }
 }
-function __c53(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5478,8 +5591,8 @@ function __c53(j: number): any {
           Id: S.optional(S.String),
           Type: S.optional(S.String),
           Status: S.optional(S.String),
-          Source: S.optional(__S(424, __c53, 0)),
-          Target: S.optional(__S(424, __c53, 0)),
+          Source: S.optional(__S(440, __c55, 0)),
+          Target: S.optional(__S(440, __c55, 0)),
           StartTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EndTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           ActiveHandshakeId: S.optional(S.String),
@@ -5487,7 +5600,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ResponsibilityTransfer" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5497,7 +5610,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "DetachPolicyRequest" });
   }
 }
-function __c55(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5507,7 +5620,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "DisableAWSServiceAccessRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5517,15 +5630,15 @@ function __c56(j: number): any {
       ).annotate({ identifier: "DisablePolicyTypeRequest" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Root: S.optional(__S(464, __c58, 0)) }).pipe(ns)).annotate({
+      return S.suspend(() => S.Struct({ Root: S.optional(__S(480, __c60, 0)) }).pipe(ns)).annotate({
         identifier: "DisablePolicyTypeResponse",
       });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5533,12 +5646,12 @@ function __c58(j: number): any {
           Id: S.optional(S.String),
           Arn: S.optional(S.String),
           Name: S.optional(S.String),
-          PolicyTypes: S.optional(__S(217, __c27, 1)),
+          PolicyTypes: S.optional(__S(233, __c29, 1)),
         }),
       ).annotate({ identifier: "Root" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5548,7 +5661,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "EnableAllFeaturesRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5558,7 +5671,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "EnableAWSServiceAccessRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5568,34 +5681,34 @@ function __c61(j: number): any {
       ).annotate({ identifier: "EnablePolicyTypeRequest" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Target: __S(120, __c15, 0),
+          Target: __S(136, __c17, 0),
           Notes: S.optional(SensitiveString),
-          Tags: S.optional(__S(169, __c21, 1)),
+          Tags: S.optional(__S(185, __c23, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "InviteAccountToOrganizationRequest" });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          Target: __S(120, __c15, 0),
+          Target: __S(136, __c17, 0),
           Notes: S.optional(SensitiveString),
           StartTimestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           SourceName: SensitiveString,
-          Tags: S.optional(__S(169, __c21, 1)),
+          Tags: S.optional(__S(185, __c23, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "InviteOrganizationToTransferResponsibilityRequest" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5605,7 +5718,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "LeaveOrganizationRequest" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5615,24 +5728,24 @@ function __c65(j: number): any {
       ).annotate({ identifier: "ListAccountsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Accounts: S.optional(__S(536, __c67, 0)),
+          Accounts: S.optional(__S(552, __c69, 0)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAccountsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(328, __c41, 0));
+      return S.Array(__S(344, __c43, 0));
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5644,7 +5757,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ListAccountsForParentRequest" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5657,14 +5770,14 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Accounts: S.optional(__S(536, __c67, 0)),
+          Accounts: S.optional(__S(552, __c69, 0)),
           PolicyType: S.optional(S.String),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAccountsWithInvalidEffectivePolicyResponse" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5680,17 +5793,17 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "EnabledServicePrincipal" });
     case 2:
-      return S.Array(__S(561, __c70, 1));
+      return S.Array(__S(577, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EnabledServicePrincipals: S.optional(__S(562, __c70, 2)),
+          EnabledServicePrincipals: S.optional(__S(578, __c72, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListAWSServiceAccessForOrganizationResponse" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5704,46 +5817,46 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Children: S.optional(__S(577, __c72, 1)),
+          Children: S.optional(__S(593, __c74, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListChildrenResponse" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Id: S.optional(S.String), Type: S.optional(S.String) }),
       ).annotate({ identifier: "Child" });
     case 1:
-      return S.Array(__S(576, __c72, 0));
+      return S.Array(__S(592, __c74, 0));
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          States: S.optional(__S(584, __c73, 0)),
+          States: S.optional(__S(600, __c75, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListCreateAccountStatusRequest" });
     case 2:
-      return S.Array(__S(184, __c23, 0));
+      return S.Array(__S(200, __c25, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CreateAccountStatuses: S.optional(__S(586, __c73, 2)),
+          CreateAccountStatuses: S.optional(__S(602, __c75, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListCreateAccountStatusResponse" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5768,17 +5881,17 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "DelegatedAdministrator" });
     case 2:
-      return S.Array(__S(593, __c74, 1));
+      return S.Array(__S(609, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DelegatedAdministrators: S.optional(__S(594, __c74, 2)),
+          DelegatedAdministrators: S.optional(__S(610, __c76, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListDelegatedAdministratorsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5796,17 +5909,17 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "DelegatedService" });
     case 2:
-      return S.Array(__S(601, __c75, 1));
+      return S.Array(__S(617, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DelegatedServices: S.optional(__S(602, __c75, 2)),
+          DelegatedServices: S.optional(__S(618, __c77, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListDelegatedServicesForAccountResponse" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5823,11 +5936,11 @@ function __c76(j: number): any {
           ErrorCode: S.optional(S.String),
           ErrorMessage: S.optional(S.String),
           PathToError: S.optional(S.String),
-          ContributingPolicies: S.optional(__S(336, __c42, 0)),
+          ContributingPolicies: S.optional(__S(352, __c44, 0)),
         }),
       ).annotate({ identifier: "EffectivePolicyValidationError" });
     case 2:
-      return S.Array(__S(609, __c76, 1));
+      return S.Array(__S(625, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5836,38 +5949,9 @@ function __c76(j: number): any {
           Path: S.optional(S.String),
           EvaluationTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           NextToken: S.optional(S.String),
-          EffectivePolicyValidationErrors: S.optional(__S(610, __c76, 2)),
+          EffectivePolicyValidationErrors: S.optional(__S(626, __c78, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "ListEffectivePolicyValidationErrorsResponse" });
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Filter: S.optional(__S(624, __c78, 0)),
-          NextToken: S.optional(S.String),
-          MaxResults: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ListHandshakesForAccountRequest" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ ActionType: S.optional(S.String), ParentHandshakeId: S.optional(S.String) }),
-      ).annotate({ identifier: "HandshakeFilter" });
-    case 1:
-      return S.Array(__S(124, __c15, 4));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Handshakes: S.optional(__S(625, __c78, 1)),
-          NextToken: S.optional(S.String),
-        }).pipe(ns),
-      ).annotate({ identifier: "ListHandshakesForAccountResponse" });
   }
 }
 function __c79(j: number): any {
@@ -5875,14 +5959,43 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filter: S.optional(__S(624, __c78, 0)),
+          Filter: S.optional(__S(640, __c80, 0)),
+          NextToken: S.optional(S.String),
+          MaxResults: S.optional(S.Number),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListHandshakesForAccountRequest" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ ActionType: S.optional(S.String), ParentHandshakeId: S.optional(S.String) }),
+      ).annotate({ identifier: "HandshakeFilter" });
+    case 1:
+      return S.Array(__S(140, __c17, 4));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Handshakes: S.optional(__S(641, __c80, 1)),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListHandshakesForAccountResponse" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Filter: S.optional(__S(640, __c80, 0)),
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListHandshakesForOrganizationRequest" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5895,20 +6008,20 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ListInboundResponsibilityTransfersRequest" });
   }
 }
-function __c81(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(425, __c53, 1));
+      return S.Array(__S(441, __c55, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ResponsibilityTransfers: S.optional(__S(648, __c81, 0)),
+          ResponsibilityTransfers: S.optional(__S(664, __c83, 0)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListInboundResponsibilityTransfersResponse" });
   }
 }
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5919,17 +6032,17 @@ function __c82(j: number): any {
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListOrganizationalUnitsForParentRequest" });
     case 1:
-      return S.Array(__S(240, __c30, 0));
+      return S.Array(__S(256, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          OrganizationalUnits: S.optional(__S(657, __c82, 1)),
+          OrganizationalUnits: S.optional(__S(673, __c84, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListOrganizationalUnitsForParentResponse" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5941,7 +6054,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "ListOutboundResponsibilityTransfersRequest" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5953,13 +6066,13 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ListParentsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Parents: S.optional(__S(577, __c72, 1)), NextToken: S.optional(S.String) }).pipe(
+        S.Struct({ Parents: S.optional(__S(593, __c74, 1)), NextToken: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListParentsResponse" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5971,30 +6084,17 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ListPoliciesRequest" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(264, __c33, 0));
+      return S.Array(__S(280, __c35, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Policies: S.optional(__S(688, __c86, 0)),
+          Policies: S.optional(__S(704, __c88, 0)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListPoliciesResponse" });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TargetId: S.String,
-          Filter: S.String,
-          NextToken: S.optional(S.String),
-          MaxResults: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "ListPoliciesForTargetRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

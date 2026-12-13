@@ -4300,6 +4300,7 @@ export interface ReplicationStatusSummary {
   Region?: string | undefined;
   ReplicationStatus?: InstanceReplicationStatus | undefined;
   ReplicationStatusReason?: string | undefined;
+  RegionalAccessUrl?: string | undefined;
 }
 export type ReplicationStatusSummaryList = ReplicationStatusSummary[];
 export type GlobalSignInEndpoint = string;
@@ -4327,6 +4328,7 @@ export type InstanceAttributeType =
   | "ENHANCED_CHAT_MONITORING"
   | "MULTI_PARTY_CHAT_CONFERENCE"
   | "MESSAGE_STREAMING"
+  | "LIVE_SCREEN_MONITORING"
   | (string & {});
 export interface DescribeInstanceAttributeRequest {
   InstanceId: string;
@@ -28669,6 +28671,7 @@ function __c83(j: number): any {
           Region: S.optional(S.String),
           ReplicationStatus: S.optional(S.String),
           ReplicationStatusReason: S.optional(S.String),
+          RegionalAccessUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReplicationStatusSummary" });
     case 4:

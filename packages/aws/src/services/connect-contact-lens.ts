@@ -171,6 +171,12 @@ export interface IssueDetected {
 }
 export type IssuesDetected = IssueDetected[];
 export type LanguageCode = string;
+export type InteractionStage =
+  | "AUTOMATED_INTERACTION"
+  | "AGENT_INTERACTION"
+  | "AFTER_CONTACT_WORK"
+  | (string & {});
+export type InputType = "DTMF" | "VOICE" | (string & {});
 export interface Transcript {
   Id?: string | undefined;
   ParticipantId?: string | undefined;
@@ -181,6 +187,8 @@ export interface Transcript {
   Sentiment?: SentimentValue | undefined;
   IssuesDetected?: IssueDetected[] | undefined;
   LanguageCode?: string | undefined;
+  InteractionStage?: InteractionStage | undefined;
+  InputType?: InputType | undefined;
 }
 export type CategoryName = string;
 export type MatchedCategories = string[];
@@ -198,6 +206,7 @@ export type MatchedDetails = { [key: string]: CategoryDetails | undefined };
 export interface Categories {
   MatchedCategories?: string[] | undefined;
   MatchedDetails?: { [key: string]: CategoryDetails | undefined } | undefined;
+  InteractionStage?: InteractionStage | undefined;
 }
 export type PostContactSummaryContent = string;
 export type PostContactSummaryStatus = "FAILED" | "COMPLETED" | (string & {});
@@ -207,6 +216,7 @@ export type PostContactSummaryFailureCode =
   | "FAILED_SAFETY_GUIDELINES"
   | "INVALID_ANALYSIS_CONFIGURATION"
   | "INTERNAL_ERROR"
+  | "CRIS_ONLY_FEATURE"
   | (string & {});
 export interface PostContactSummary {
   Content?: string | undefined;
@@ -235,12 +245,29 @@ export interface ExtractedInformation {
   ExtractionDefinitionDisplayLabel?: string | undefined;
   ExtractedValues?: ExtractedInformationValue[] | undefined;
   FailureCode?: ExtractedInformationFailureCode | undefined;
+  InteractionStage?: InteractionStage | undefined;
+}
+export type AutomatedInteractionSummaryContent = string;
+export type AutomatedInteractionSummaryStatus = "FAILED" | "COMPLETED" | (string & {});
+export type AutomatedInteractionSummaryFailureCode =
+  | "QUOTA_EXCEEDED"
+  | "INSUFFICIENT_CONVERSATION_CONTENT"
+  | "FAILED_SAFETY_GUIDELINES"
+  | "INVALID_ANALYSIS_CONFIGURATION"
+  | "INTERNAL_ERROR"
+  | "CRIS_ONLY_FEATURE"
+  | (string & {});
+export interface AutomatedInteractionSummary {
+  Content?: string | undefined;
+  Status?: AutomatedInteractionSummaryStatus | undefined;
+  FailureCode?: AutomatedInteractionSummaryFailureCode | undefined;
 }
 export interface RealtimeContactAnalysisSegment {
   Transcript?: Transcript | undefined;
   Categories?: Categories | undefined;
   PostContactSummary?: PostContactSummary | undefined;
   ExtractedInformation?: ExtractedInformation | undefined;
+  AutomatedInteractionSummary?: AutomatedInteractionSummary | undefined;
 }
 export type RealtimeContactAnalysisSegments = RealtimeContactAnalysisSegment[];
 export interface ListRealtimeContactAnalysisSegmentsResponse {
@@ -283,6 +310,9 @@ export interface ListRealtimeContactAnalysisSegmentsResponse {
           EndOffsetMillis: OffsetMillis;
         })[];
       })[];
+    };
+    AutomatedInteractionSummary: AutomatedInteractionSummary & {
+      Status: AutomatedInteractionSummaryStatus;
     };
   })[];
   NextToken?: string | undefined;
@@ -403,6 +433,8 @@ function __c0(j: number): any {
           Sentiment: S.optional(S.String),
           IssuesDetected: S.optional(__S(9, __c0, 9)),
           LanguageCode: S.optional(S.String),
+          InteractionStage: S.optional(S.String),
+          InputType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Transcript" });
     case 11:
@@ -427,6 +459,7 @@ function __c0(j: number): any {
         S.Struct({
           MatchedCategories: S.optional(__S(11, __c0, 11)),
           MatchedDetails: S.optional(__S(15, __c0, 15)),
+          InteractionStage: S.optional(S.String),
         }),
       ).annotate({ identifier: "Categories" });
     case 17:
@@ -454,6 +487,7 @@ function __c0(j: number): any {
           ExtractionDefinitionDisplayLabel: S.optional(S.String),
           ExtractedValues: S.optional(__S(19, __c0, 19)),
           FailureCode: S.optional(S.String),
+          InteractionStage: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtractedInformation" });
     case 21:
@@ -463,6 +497,7 @@ function __c0(j: number): any {
           Categories: S.optional(__S(16, __c0, 16)),
           PostContactSummary: S.optional(__S(17, __c0, 17)),
           ExtractedInformation: S.optional(__S(20, __c0, 20)),
+          AutomatedInteractionSummary: S.optional(__S(17, __c0, 17)),
         }),
       ).annotate({ identifier: "RealtimeContactAnalysisSegment" });
     case 22:
