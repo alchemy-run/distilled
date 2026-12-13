@@ -7,6 +7,7 @@ export * as checks from "./checks.ts";
 export * as clusters from "./clusters.ts";
 export * as code from "./code.ts";
 export * as deployments from "./deployments.ts";
+export * as durableSessions from "./durable_sessions.ts";
 export * as environments from "./environments.ts";
 export * as experts from "./experts.ts";
 export * as gitMeta from "./git_meta.ts";
