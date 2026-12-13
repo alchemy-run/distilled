@@ -2194,8 +2194,21 @@ export type CreateRecordRequestType =
   | "SVCB"
   | "TLSA"
   | "URI";
-/** Components of a CAA record. */
-export type CreateRecordRequestData = DnsRecordsCAARecordInputData;
+/** Components of a record whose content is structured: one arm per record type. */
+export type DnsRecordsRecordInputData =
+  | DnsRecordsCAARecordInputData
+  | DnsRecordsCERTRecordInputData
+  | DnsRecordsDNSKEYRecordInputData
+  | DnsRecordsDSRecordInputData
+  | DnsRecordsHTTPSRecordInputData
+  | DnsRecordsLOCRecordInputData
+  | DnsRecordsNAPTRRecordInputData
+  | DnsRecordsSMIMEARecordInputData
+  | DnsRecordsSRVRecordInputData
+  | DnsRecordsSSHFPRecordInputData
+  | DnsRecordsHTTPSRecordInputData
+  | DnsRecordsSMIMEARecordInputData
+  | DnsRecordsURIRecordInputData;
 export interface CreateRecordRequest {
   /** Identifier. */
   zoneId: string;
@@ -2215,8 +2228,8 @@ export interface CreateRecordRequest {
   type?: CreateRecordRequestType | (string & {}) | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
-  /** Components of a CAA record. */
-  data?: DnsRecordsCAARecordInputData | undefined;
+  /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
+  data?: DnsRecordsRecordInputData | undefined;
 }
 export type CreateRecordResponse = DnsRecordsDnsRecordResponse;
 /** The list of zones linked to this view. */
@@ -3263,8 +3276,6 @@ export type PatchRecordRequestType =
   | "SVCB"
   | "TLSA"
   | "URI";
-/** Components of a CAA record. */
-export type PatchRecordRequestData = DnsRecordsCAARecordInputData;
 export interface PatchRecordRequest {
   /** Identifier. */
   zoneId: string;
@@ -3286,8 +3297,8 @@ export interface PatchRecordRequest {
   type?: PatchRecordRequestType | (string & {}) | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
-  /** Components of a CAA record. */
-  data?: DnsRecordsCAARecordInputData | undefined;
+  /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
+  data?: DnsRecordsRecordInputData | undefined;
 }
 export type PatchRecordResponse = DnsRecordsDnsRecordResponse;
 /** Settings for this internal zone. */
@@ -3489,8 +3500,6 @@ export type UpdateRecordRequestType =
   | "SVCB"
   | "TLSA"
   | "URI";
-/** Components of a CAA record. */
-export type UpdateRecordRequestData = DnsRecordsCAARecordInputData;
 export interface UpdateRecordRequest {
   /** Identifier. */
   zoneId: string;
@@ -3512,8 +3521,8 @@ export interface UpdateRecordRequest {
   type?: UpdateRecordRequestType | (string & {}) | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
-  /** Components of a CAA record. */
-  data?: DnsRecordsCAARecordInputData | undefined;
+  /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
+  data?: DnsRecordsRecordInputData | undefined;
 }
 export type UpdateRecordResponse = DnsRecordsDnsRecordResponse;
 export interface UpdateZoneTransferAclRequest {
@@ -3631,8 +3640,8 @@ export const createSettingAccountView: API.OperationMethod<
   CreateSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<CreateSettingAccountViewRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<CreateSettingAccountViewResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateSettingAccountViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<CreateSettingAccountViewResponse>,
   errors: [InternalDnsNotAvailable],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3649,8 +3658,8 @@ export const createSettingsAccountNameserverSet: API.OperationMethod<
   CreateSettingsAccountNameserverSetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(322, __c10, 2) as any as S.Schema<CreateSettingsAccountNameserverSetRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<CreateSettingsAccountNameserverSetResponse>,
+  input: __S(354, __c11, 2) as any as S.Schema<CreateSettingsAccountNameserverSetRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<CreateSettingsAccountNameserverSetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3667,8 +3676,8 @@ export const createZoneTransferAcl: API.OperationMethod<
   CreateZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<CreateZoneTransferAclRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreateZoneTransferAclResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateZoneTransferAclRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<CreateZoneTransferAclResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3685,8 +3694,8 @@ export const createZoneTransferForceAxfr: API.OperationMethod<
   CreateZoneTransferForceAxfrError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<CreateZoneTransferForceAxfrRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<CreateZoneTransferForceAxfrResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<CreateZoneTransferForceAxfrRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<CreateZoneTransferForceAxfrResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3703,8 +3712,8 @@ export const createZoneTransferIncoming: API.OperationMethod<
   CreateZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<CreateZoneTransferIncomingRequest>,
-  output: __S(576, __c18, 0) as any as S.Schema<CreateZoneTransferIncomingResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateZoneTransferIncomingRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<CreateZoneTransferIncomingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3721,8 +3730,8 @@ export const createZoneTransferOutgoing: API.OperationMethod<
   CreateZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreateZoneTransferOutgoingRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<CreateZoneTransferOutgoingResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<CreateZoneTransferOutgoingRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<CreateZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3739,8 +3748,8 @@ export const createZoneTransferPeer: API.OperationMethod<
   CreateZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<CreateZoneTransferPeerRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<CreateZoneTransferPeerResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<CreateZoneTransferPeerRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<CreateZoneTransferPeerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3757,8 +3766,8 @@ export const createZoneTransferTsig: API.OperationMethod<
   CreateZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<CreateZoneTransferTsigRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<CreateZoneTransferTsigResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreateZoneTransferTsigRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<CreateZoneTransferTsigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3775,8 +3784,8 @@ export const deleteDnssec: API.OperationMethod<
   DeleteDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteDnssecRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<DeleteDnssecResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<DeleteDnssecRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<DeleteDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3793,8 +3802,8 @@ export const deleteRecord: API.OperationMethod<
   DeleteRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteRecordRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteRecordResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<DeleteRecordRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteRecordResponse>,
   errors: [RecordNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3811,8 +3820,8 @@ export const deleteSettingAccountView: API.OperationMethod<
   DeleteSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteSettingAccountViewRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteSettingAccountViewResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteSettingAccountViewRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteSettingAccountViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3829,8 +3838,8 @@ export const deleteSettingsAccountNameserverSet: API.OperationMethod<
   DeleteSettingsAccountNameserverSetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeleteSettingsAccountNameserverSetRequest>,
-  output: __S(929, __c29, 1) as any as S.Schema<DeleteSettingsAccountNameserverSetResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeleteSettingsAccountNameserverSetRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<DeleteSettingsAccountNameserverSetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3847,8 +3856,8 @@ export const deleteZoneTransferAcl: API.OperationMethod<
   DeleteZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteZoneTransferAclRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteZoneTransferAclResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DeleteZoneTransferAclRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3865,8 +3874,8 @@ export const deleteZoneTransferIncoming: API.OperationMethod<
   DeleteZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeleteZoneTransferIncomingRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteZoneTransferIncomingResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteZoneTransferIncomingRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3886,8 +3895,8 @@ export const deleteZoneTransferOutgoing: API.OperationMethod<
   DeleteZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteZoneTransferOutgoingRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteZoneTransferOutgoingResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DeleteZoneTransferOutgoingRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3904,8 +3913,8 @@ export const deleteZoneTransferPeer: API.OperationMethod<
   DeleteZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteZoneTransferPeerRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteZoneTransferPeerResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteZoneTransferPeerRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3922,8 +3931,8 @@ export const deleteZoneTransferTsig: API.OperationMethod<
   DeleteZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteZoneTransferTsigRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteZoneTransferTsigResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteZoneTransferTsigRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3940,8 +3949,8 @@ export const disableZoneTransferOutgoing: API.OperationMethod<
   DisableZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DisableZoneTransferOutgoingRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<DisableZoneTransferOutgoingResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DisableZoneTransferOutgoingRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<DisableZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3958,8 +3967,8 @@ export const domainconnectGetDomainSettings: API.OperationMethod<
   DomainconnectGetDomainSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DomainconnectGetDomainSettingsRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<DomainconnectGetDomainSettingsResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DomainconnectGetDomainSettingsRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<DomainconnectGetDomainSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3976,8 +3985,8 @@ export const domainconnectGetProviderConfiguration: API.OperationMethod<
   DomainconnectGetProviderConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DomainconnectGetProviderConfigurationRequest>,
-  output: __S(1218, __c38, 2) as any as S.Schema<DomainConnectNeededByStratus>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DomainconnectGetProviderConfigurationRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<DomainConnectNeededByStratus>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3994,8 +4003,8 @@ export const domainconnectGetProviderTemplate: API.OperationMethod<
   DomainconnectGetProviderTemplateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DomainconnectGetProviderTemplateRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<DomainconnectGetProviderTemplateResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DomainconnectGetProviderTemplateRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<DomainconnectGetProviderTemplateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4012,8 +4021,8 @@ export const domainconnectPostVerify: API.OperationMethod<
   DomainconnectPostVerifyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DomainconnectPostVerifyRequest>,
-  output: __S(1281, __c40, 1) as any as S.Schema<DomainConnectHttpStatus>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DomainconnectPostVerifyRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<DomainConnectHttpStatus>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4030,8 +4039,8 @@ export const enableZoneTransferOutgoing: API.OperationMethod<
   EnableZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<EnableZoneTransferOutgoingRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<EnableZoneTransferOutgoingResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<EnableZoneTransferOutgoingRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<EnableZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4048,8 +4057,8 @@ export const exportRecord: API.OperationMethod<
   ExportRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<ExportRecordRequest>,
-  output: __S(1345, __c42, 1) as any as S.Schema<ExportRecordResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<ExportRecordRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<ExportRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4066,8 +4075,8 @@ export const forceNotifyZoneTransferOutgoing: API.OperationMethod<
   ForceNotifyZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4084,8 +4093,8 @@ export const getAnalyticReport: API.OperationMethod<
   GetAnalyticReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetAnalyticReportRequest>,
-  output: __S(1476, __c46, 4) as any as S.Schema<GetAnalyticReportResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetAnalyticReportRequest>,
+  output: __S(1508, __c47, 4) as any as S.Schema<GetAnalyticReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4102,8 +4111,8 @@ export const getAnalyticReportBytime: API.OperationMethod<
   GetAnalyticReportBytimeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
-  output: __S(1542, __c48, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
+  output: __S(1574, __c49, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4120,8 +4129,8 @@ export const getDnssec: API.OperationMethod<
   GetDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetDnssecRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<GetDnssecResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetDnssecRequest>,
+  output: __S(1632, __c51, 0) as any as S.Schema<GetDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4138,7 +4147,7 @@ export const getRecord: API.OperationMethod<
   GetRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetRecordRequest>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<GetRecordResponse>,
   errors: [Forbidden, RecordNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4156,8 +4165,8 @@ export const getSettingAccount: API.OperationMethod<
   GetSettingAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetSettingAccountRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<GetSettingAccountResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetSettingAccountRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<GetSettingAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4174,8 +4183,8 @@ export const getSettingAccountView: API.OperationMethod<
   GetSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetSettingAccountViewRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<GetSettingAccountViewResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetSettingAccountViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetSettingAccountViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4192,8 +4201,8 @@ export const getSettingsAccountNameserverSet: API.OperationMethod<
   GetSettingsAccountNameserverSetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetSettingsAccountNameserverSetRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<GetSettingsAccountNameserverSetResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetSettingsAccountNameserverSetRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<GetSettingsAccountNameserverSetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4210,8 +4219,8 @@ export const getSettingZone: API.OperationMethod<
   GetSettingZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetSettingZoneRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<GetSettingZoneResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetSettingZoneRequest>,
+  output: __S(1891, __c59, 3) as any as S.Schema<GetSettingZoneResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4228,8 +4237,8 @@ export const getUsageAccount: API.OperationMethod<
   GetUsageAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetUsageAccountRequest>,
-  output: __S(1889, __c59, 1) as any as S.Schema<GetUsageAccountResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetUsageAccountRequest>,
+  output: __S(1921, __c60, 1) as any as S.Schema<GetUsageAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4246,8 +4255,8 @@ export const getUsageZone: API.OperationMethod<
   GetUsageZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetUsageZoneRequest>,
-  output: __S(1921, __c60, 1) as any as S.Schema<GetUsageZoneResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetUsageZoneRequest>,
+  output: __S(1953, __c61, 1) as any as S.Schema<GetUsageZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4264,8 +4273,8 @@ export const getZoneTransferAcl: API.OperationMethod<
   GetZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetZoneTransferAclRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetZoneTransferAclResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetZoneTransferAclRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<GetZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4282,8 +4291,8 @@ export const getZoneTransferIncoming: API.OperationMethod<
   GetZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetZoneTransferIncomingRequest>,
-  output: __S(576, __c18, 0) as any as S.Schema<GetZoneTransferIncomingResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetZoneTransferIncomingRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<GetZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4303,8 +4312,8 @@ export const getZoneTransferOutgoing: API.OperationMethod<
   GetZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetZoneTransferOutgoingRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<GetZoneTransferOutgoingResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetZoneTransferOutgoingRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<GetZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4321,8 +4330,8 @@ export const getZoneTransferOutgoingStatus: API.OperationMethod<
   GetZoneTransferOutgoingStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetZoneTransferOutgoingStatusRequest>,
-  output: __S(512, __c16, 0) as any as S.Schema<GetZoneTransferOutgoingStatusResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetZoneTransferOutgoingStatusRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<GetZoneTransferOutgoingStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4339,8 +4348,8 @@ export const getZoneTransferPeer: API.OperationMethod<
   GetZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetZoneTransferPeerRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<GetZoneTransferPeerResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetZoneTransferPeerRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4357,8 +4366,8 @@ export const getZoneTransferTsig: API.OperationMethod<
   GetZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetZoneTransferTsigRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<GetZoneTransferTsigResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetZoneTransferTsigRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<GetZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4375,8 +4384,8 @@ export const importRecord: API.OperationMethod<
   ImportRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ImportRecordRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<ImportRecordResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ImportRecordRequest>,
+  output: __S(2208, __c69, 0) as any as S.Schema<ImportRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4393,8 +4402,8 @@ export const listDnssecZsk: API.OperationMethod<
   ListDnssecZskError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ListDnssecZskRequest>,
-  output: __S(2214, __c69, 6) as any as S.Schema<ListDnssecZskResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListDnssecZskRequest>,
+  output: __S(2246, __c70, 6) as any as S.Schema<ListDnssecZskResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4413,8 +4422,8 @@ export const listRecords: API.PaginatedOperationMethod<
   DnsRecordsDnsRecordResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2240, __c70, 0) as any as S.Schema<ListRecordsRequest>,
-    output: __S(2272, __c71, 0) as any as S.Schema<ListRecordsResponse>,
+    input: __S(2272, __c71, 0) as any as S.Schema<ListRecordsRequest>,
+    output: __S(2304, __c72, 0) as any as S.Schema<ListRecordsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4442,8 +4451,8 @@ export const listSettingAccountViews: API.PaginatedOperationMethod<
   DnsSettingsDnsViewResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2304, __c72, 0) as any as S.Schema<ListSettingAccountViewsRequest>,
-    output: __S(2307, __c72, 3) as any as S.Schema<ListSettingAccountViewsResponse>,
+    input: __S(2336, __c73, 0) as any as S.Schema<ListSettingAccountViewsRequest>,
+    output: __S(2339, __c73, 3) as any as S.Schema<ListSettingAccountViewsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4471,8 +4480,8 @@ export const listSettingsAccountNameserverSets: API.PaginatedOperationMethod<
   DnsSettingsNameserverSetResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2336, __c73, 0) as any as S.Schema<ListSettingsAccountNameserverSetsRequest>,
-    output: __S(2338, __c73, 2) as any as S.Schema<ListSettingsAccountNameserverSetsResponse>,
+    input: __S(2368, __c74, 0) as any as S.Schema<ListSettingsAccountNameserverSetsRequest>,
+    output: __S(2370, __c74, 2) as any as S.Schema<ListSettingsAccountNameserverSetsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4500,8 +4509,8 @@ export const listZoneTransferAcls: API.PaginatedOperationMethod<
   SecondaryDnsAcl
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2368, __c74, 0) as any as S.Schema<ListZoneTransferAclsRequest>,
-    output: __S(2371, __c74, 3) as any as S.Schema<ListZoneTransferAclsResponse>,
+    input: __S(2400, __c75, 0) as any as S.Schema<ListZoneTransferAclsRequest>,
+    output: __S(2403, __c75, 3) as any as S.Schema<ListZoneTransferAclsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4523,8 +4532,8 @@ export const listZoneTransferPeers: API.PaginatedOperationMethod<
   SecondaryDnsPeer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2400, __c75, 0) as any as S.Schema<ListZoneTransferPeersRequest>,
-    output: __S(2403, __c75, 3) as any as S.Schema<ListZoneTransferPeersResponse>,
+    input: __S(2432, __c76, 0) as any as S.Schema<ListZoneTransferPeersRequest>,
+    output: __S(2435, __c76, 3) as any as S.Schema<ListZoneTransferPeersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4546,8 +4555,8 @@ export const listZoneTransferTsigs: API.PaginatedOperationMethod<
   SecondaryDnsTsig
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2432, __c76, 0) as any as S.Schema<ListZoneTransferTsigsRequest>,
-    output: __S(2435, __c76, 3) as any as S.Schema<ListZoneTransferTsigsResponse>,
+    input: __S(2464, __c77, 0) as any as S.Schema<ListZoneTransferTsigsRequest>,
+    output: __S(2467, __c77, 3) as any as S.Schema<ListZoneTransferTsigsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4567,8 +4576,8 @@ export const patchDnssec: API.OperationMethod<
   PatchDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<PatchDnssecRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<PatchDnssecResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<PatchDnssecRequest>,
+  output: __S(1632, __c51, 0) as any as S.Schema<PatchDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4585,7 +4594,7 @@ export const patchRecord: API.OperationMethod<
   PatchRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<PatchRecordRequest>,
+  input: __S(2528, __c79, 0) as any as S.Schema<PatchRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<PatchRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4603,8 +4612,8 @@ export const patchSettingAccount: API.OperationMethod<
   PatchSettingAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2530, __c79, 2) as any as S.Schema<PatchSettingAccountRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<PatchSettingAccountResponse>,
+  input: __S(2562, __c80, 2) as any as S.Schema<PatchSettingAccountRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<PatchSettingAccountResponse>,
   errors: [DnsSettingNotAvailable],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4621,8 +4630,8 @@ export const patchSettingAccountView: API.OperationMethod<
   PatchSettingAccountViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<PatchSettingAccountViewRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<PatchSettingAccountViewResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<PatchSettingAccountViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<PatchSettingAccountViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4639,8 +4648,8 @@ export const patchSettingZone: API.OperationMethod<
   PatchSettingZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<PatchSettingZoneRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<PatchSettingZoneResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<PatchSettingZoneRequest>,
+  output: __S(1891, __c59, 3) as any as S.Schema<PatchSettingZoneResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4659,8 +4668,8 @@ export const scanListRecord: API.PaginatedOperationMethod<
   DnsRecordsDnsRecordResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2656, __c83, 0) as any as S.Schema<ScanListRecordRequest>,
-    output: __S(2272, __c71, 0) as any as S.Schema<ScanListRecordResponse>,
+    input: __S(2688, __c84, 0) as any as S.Schema<ScanListRecordRequest>,
+    output: __S(2304, __c72, 0) as any as S.Schema<ScanListRecordResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4680,8 +4689,8 @@ export const scanRecord: API.OperationMethod<
   ScanRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ScanRecordRequest>,
-  output: __S(2176, __c68, 0) as any as S.Schema<ScanRecordResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ScanRecordRequest>,
+  output: __S(2208, __c69, 0) as any as S.Schema<ScanRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4698,8 +4707,8 @@ export const scanReviewRecord: API.OperationMethod<
   ScanReviewRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ScanReviewRecordRequest>,
-  output: __S(2721, __c85, 1) as any as S.Schema<ScanReviewRecordResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ScanReviewRecordRequest>,
+  output: __S(2753, __c86, 1) as any as S.Schema<ScanReviewRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4716,8 +4725,8 @@ export const scanTriggerRecord: API.OperationMethod<
   ScanTriggerRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<ScanTriggerRecordRequest>,
-  output: __S(2756, __c86, 4) as any as S.Schema<ScanTriggerRecordResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ScanTriggerRecordRequest>,
+  output: __S(2788, __c87, 4) as any as S.Schema<ScanTriggerRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4734,7 +4743,7 @@ export const updateRecord: API.OperationMethod<
   UpdateRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<UpdateRecordRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<UpdateRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<UpdateRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4752,8 +4761,8 @@ export const updateZoneTransferAcl: API.OperationMethod<
   UpdateZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<UpdateZoneTransferAclRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<UpdateZoneTransferAclResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UpdateZoneTransferAclRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<UpdateZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4770,8 +4779,8 @@ export const updateZoneTransferIncoming: API.OperationMethod<
   UpdateZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UpdateZoneTransferIncomingRequest>,
-  output: __S(576, __c18, 0) as any as S.Schema<UpdateZoneTransferIncomingResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<UpdateZoneTransferIncomingRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<UpdateZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4791,8 +4800,8 @@ export const updateZoneTransferOutgoing: API.OperationMethod<
   UpdateZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<UpdateZoneTransferOutgoingRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<UpdateZoneTransferOutgoingResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UpdateZoneTransferOutgoingRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<UpdateZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4809,8 +4818,8 @@ export const updateZoneTransferPeer: API.OperationMethod<
   UpdateZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<UpdateZoneTransferPeerRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<UpdateZoneTransferPeerResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<UpdateZoneTransferPeerRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<UpdateZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4827,8 +4836,8 @@ export const updateZoneTransferTsig: API.OperationMethod<
   UpdateZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<UpdateZoneTransferTsigRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<UpdateZoneTransferTsigResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<UpdateZoneTransferTsigRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<UpdateZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4907,7 +4916,7 @@ function __c0(j: number): any {
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
           deletes: S.optional(__S(161, __c5, 1)),
           patches: S.optional(__S(2, __c0, 2)),
-          posts: S.optional(__S(189, __c5, 29)),
+          posts: S.optional(__S(179, __c5, 19)),
           puts: S.optional(__S(2, __c0, 2)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/batch", code: 200 }))
@@ -5454,6 +5463,102 @@ function __c3(j: number): any {
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsRecordsCAARecordInputData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.Number),
+          certificate: S.optional(S.String),
+          keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
+          type: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DnsRecordsCERTRecordInputData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.Number),
+          flags: S.optional(S.Number),
+          protocol: S.optional(S.Number),
+          publicKey: S.optional(S.String.pipe(T.Body("public_key"))),
+        }),
+      ).annotate({ identifier: "DnsRecordsDNSKEYRecordInputData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.Number),
+          digest: S.optional(S.String),
+          digestType: S.optional(S.Number.pipe(T.Body("digest_type"))),
+          keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
+        }),
+      ).annotate({ identifier: "DnsRecordsDSRecordInputData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          priority: S.optional(S.Number),
+          target: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DnsRecordsHTTPSRecordInputData" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          altitude: S.optional(S.Number),
+          latDegrees: S.optional(S.Number.pipe(T.Body("lat_degrees"))),
+          latDirection: S.optional(S.String.pipe(T.Body("lat_direction"))),
+          latMinutes: S.optional(S.Number.pipe(T.Body("lat_minutes"))),
+          latSeconds: S.optional(S.Number.pipe(T.Body("lat_seconds"))),
+          longDegrees: S.optional(S.Number.pipe(T.Body("long_degrees"))),
+          longDirection: S.optional(S.String.pipe(T.Body("long_direction"))),
+          longMinutes: S.optional(S.Number.pipe(T.Body("long_minutes"))),
+          longSeconds: S.optional(S.Number.pipe(T.Body("long_seconds"))),
+          precisionHorz: S.optional(S.Number.pipe(T.Body("precision_horz"))),
+          precisionVert: S.optional(S.Number.pipe(T.Body("precision_vert"))),
+          size: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DnsRecordsLOCRecordInputData" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          flags: S.optional(S.String),
+          order: S.optional(S.Number),
+          preference: S.optional(S.Number),
+          regex: S.optional(S.String),
+          replacement: S.optional(S.String),
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DnsRecordsNAPTRRecordInputData" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.optional(S.String),
+          matchingType: S.optional(S.Number.pipe(T.Body("matching_type"))),
+          selector: S.optional(S.Number),
+          usage: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DnsRecordsSMIMEARecordInputData" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          port: S.optional(S.Number),
+          priority: S.optional(S.Number),
+          target: S.optional(S.String),
+          weight: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DnsRecordsSRVRecordInputData" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.Number),
+          fingerprint: S.optional(S.String),
+          type: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DnsRecordsSSHFPRecordInputData" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          target: S.optional(S.String),
+          weight: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DnsRecordsURIRecordInputData" });
   }
 }
 function __c4(j: number): any {
@@ -5550,12 +5655,16 @@ function __c5(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          algorithm: S.optional(S.Number),
-          certificate: S.optional(S.String),
-          keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
-          type: S.optional(S.Number),
+          comment: S.optional(S.String),
+          name: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(65, __c2, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+          ttl: S.optional(__S(64, __c2, 0)),
+          data: S.optional(__S(97, __c3, 1)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsCERTRecordInputData" });
+      ).annotate({ identifier: "DnsRecordsCERTRecordInput" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -5565,19 +5674,23 @@ function __c5(j: number): any {
           settings: S.optional(__S(65, __c2, 1)),
           tags: S.optional(__S(32, __c1, 0)),
           ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(168, __c5, 8)),
+          data: S.optional(__S(98, __c3, 2)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsCERTRecordInput" });
+      ).annotate({ identifier: "DnsRecordsDNSKEYRecordInput" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          algorithm: S.optional(S.Number),
-          flags: S.optional(S.Number),
-          protocol: S.optional(S.Number),
-          publicKey: S.optional(S.String.pipe(T.Body("public_key"))),
+          comment: S.optional(S.String),
+          name: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(65, __c2, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+          ttl: S.optional(__S(64, __c2, 0)),
+          data: S.optional(__S(99, __c3, 3)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsDNSKEYRecordInputData" });
+      ).annotate({ identifier: "DnsRecordsDSRecordInput" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -5587,19 +5700,23 @@ function __c5(j: number): any {
           settings: S.optional(__S(65, __c2, 1)),
           tags: S.optional(__S(32, __c1, 0)),
           ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(170, __c5, 10)),
+          data: S.optional(__S(100, __c3, 4)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsDNSKEYRecordInput" });
+      ).annotate({ identifier: "DnsRecordsHTTPSRecordInput" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          algorithm: S.optional(S.Number),
-          digest: S.optional(S.String),
-          digestType: S.optional(S.Number.pipe(T.Body("digest_type"))),
-          keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
+          comment: S.optional(S.String),
+          name: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(65, __c2, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+          ttl: S.optional(__S(64, __c2, 0)),
+          data: S.optional(__S(101, __c3, 5)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsDSRecordInputData" });
+      ).annotate({ identifier: "DnsRecordsLOCRecordInput" });
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -5609,18 +5726,23 @@ function __c5(j: number): any {
           settings: S.optional(__S(65, __c2, 1)),
           tags: S.optional(__S(32, __c1, 0)),
           ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(172, __c5, 12)),
+          data: S.optional(__S(102, __c3, 6)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsDSRecordInput" });
+      ).annotate({ identifier: "DnsRecordsNAPTRRecordInput" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          priority: S.optional(S.Number),
-          target: S.optional(S.String),
-          value: S.optional(S.String),
+          comment: S.optional(S.String),
+          name: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(65, __c2, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+          ttl: S.optional(__S(64, __c2, 0)),
+          data: S.optional(__S(103, __c3, 7)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsHTTPSRecordInputData" });
+      ).annotate({ identifier: "DnsRecordsSMIMEARecordInput" });
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -5630,27 +5752,23 @@ function __c5(j: number): any {
           settings: S.optional(__S(65, __c2, 1)),
           tags: S.optional(__S(32, __c1, 0)),
           ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(174, __c5, 14)),
+          data: S.optional(__S(104, __c3, 8)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsHTTPSRecordInput" });
+      ).annotate({ identifier: "DnsRecordsSRVRecordInput" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          altitude: S.optional(S.Number),
-          latDegrees: S.optional(S.Number.pipe(T.Body("lat_degrees"))),
-          latDirection: S.optional(S.String.pipe(T.Body("lat_direction"))),
-          latMinutes: S.optional(S.Number.pipe(T.Body("lat_minutes"))),
-          latSeconds: S.optional(S.Number.pipe(T.Body("lat_seconds"))),
-          longDegrees: S.optional(S.Number.pipe(T.Body("long_degrees"))),
-          longDirection: S.optional(S.String.pipe(T.Body("long_direction"))),
-          longMinutes: S.optional(S.Number.pipe(T.Body("long_minutes"))),
-          longSeconds: S.optional(S.Number.pipe(T.Body("long_seconds"))),
-          precisionHorz: S.optional(S.Number.pipe(T.Body("precision_horz"))),
-          precisionVert: S.optional(S.Number.pipe(T.Body("precision_vert"))),
-          size: S.optional(S.Number),
+          comment: S.optional(S.String),
+          name: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(65, __c2, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+          ttl: S.optional(__S(64, __c2, 0)),
+          data: S.optional(__S(105, __c3, 9)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsLOCRecordInputData" });
+      ).annotate({ identifier: "DnsRecordsSSHFPRecordInput" });
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -5660,121 +5778,12 @@ function __c5(j: number): any {
           settings: S.optional(__S(65, __c2, 1)),
           tags: S.optional(__S(32, __c1, 0)),
           ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(176, __c5, 16)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsLOCRecordInput" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          flags: S.optional(S.String),
-          order: S.optional(S.Number),
-          preference: S.optional(S.Number),
-          regex: S.optional(S.String),
-          replacement: S.optional(S.String),
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsNAPTRRecordInputData" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(178, __c5, 18)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsNAPTRRecordInput" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          certificate: S.optional(S.String),
-          matchingType: S.optional(S.Number.pipe(T.Body("matching_type"))),
-          selector: S.optional(S.Number),
-          usage: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DnsRecordsSMIMEARecordInputData" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(180, __c5, 20)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsSMIMEARecordInput" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          port: S.optional(S.Number),
-          priority: S.optional(S.Number),
-          target: S.optional(S.String),
-          weight: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DnsRecordsSRVRecordInputData" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(182, __c5, 22)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsSRVRecordInput" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.optional(S.Number),
-          fingerprint: S.optional(S.String),
-          type: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DnsRecordsSSHFPRecordInputData" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(184, __c5, 24)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsRecordsSSHFPRecordInput" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          target: S.optional(S.String),
-          weight: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DnsRecordsURIRecordInputData" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          data: S.optional(__S(186, __c5, 26)),
+          data: S.optional(__S(106, __c3, 10)),
           priority: S.optional(S.Number),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsRecordsURIRecordInput" });
-    case 28:
+    case 18:
       return S.Union([
         __S(163, __c5, 3),
         __S(163, __c5, 3),
@@ -5785,21 +5794,21 @@ function __c5(j: number): any {
         __S(166, __c5, 6),
         __S(166, __c5, 6),
         __S(167, __c5, 7),
+        __S(168, __c5, 8),
         __S(169, __c5, 9),
+        __S(170, __c5, 10),
         __S(171, __c5, 11),
+        __S(172, __c5, 12),
         __S(173, __c5, 13),
+        __S(174, __c5, 14),
         __S(175, __c5, 15),
+        __S(176, __c5, 16),
+        __S(171, __c5, 11),
+        __S(174, __c5, 14),
         __S(177, __c5, 17),
-        __S(179, __c5, 19),
-        __S(181, __c5, 21),
-        __S(183, __c5, 23),
-        __S(185, __c5, 25),
-        __S(175, __c5, 15),
-        __S(181, __c5, 21),
-        __S(187, __c5, 27),
       ]);
-    case 29:
-      return S.Array(__S(188, __c5, 28));
+    case 19:
+      return S.Array(__S(178, __c5, 18));
   }
 }
 function __c6(j: number): any {
@@ -5819,7 +5828,7 @@ function __c6(j: number): any {
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
           type: S.optional(S.String),
           priority: S.optional(S.Number),
-          data: S.optional(__S(96, __c3, 0)),
+          data: S.optional(__S(256, __c8, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -5837,6 +5846,26 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([
+        __S(96, __c3, 0),
+        __S(97, __c3, 1),
+        __S(98, __c3, 2),
+        __S(99, __c3, 3),
+        __S(100, __c3, 4),
+        __S(101, __c3, 5),
+        __S(102, __c3, 6),
+        __S(103, __c3, 7),
+        __S(104, __c3, 8),
+        __S(105, __c3, 9),
+        __S(100, __c3, 4),
+        __S(103, __c3, 7),
+        __S(106, __c3, 10),
+      ]);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -5850,7 +5879,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateSettingAccountViewRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5864,7 +5893,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateSettingAccountViewResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5874,7 +5903,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "DnsSettingsNameserverSetCreateMember" });
     case 1:
-      return S.Array(__S(320, __c10, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5882,7 +5911,7 @@ function __c10(j: number): any {
           advanced: S.optional(S.Boolean),
           ipSet: S.optional(S.Number.pipe(T.Body("ip_set"))),
           name: S.String,
-          nameservers: __S(321, __c10, 1),
+          nameservers: __S(353, __c11, 1),
         })
           .pipe(
             T.Http({
@@ -5895,15 +5924,15 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateSettingsAccountNameserverSetRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(391, __c12, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(423, __c13, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSettingsAccountNameserverSetResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5914,7 +5943,7 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "DnsSettingsNameserverSetResponseMember" });
     case 1:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(416, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5923,7 +5952,7 @@ function __c12(j: number): any {
           ipSet: S.Number.pipe(T.Body("ip_set")),
           name: S.String,
           advanced: S.Boolean,
-          nameservers: __S(385, __c12, 1),
+          nameservers: __S(417, __c13, 1),
         }),
       ).annotate({ identifier: "DnsSettingsNameserverSetStandardResponse" });
     case 3:
@@ -5932,14 +5961,14 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ipv4: __S(32, __c1, 0),
-          ipv4Groups: __S(387, __c12, 3).pipe(T.Body("ipv4_groups")),
+          ipv4Groups: __S(419, __c13, 3).pipe(T.Body("ipv4_groups")),
           ipv6: __S(32, __c1, 0),
-          ipv6Groups: __S(387, __c12, 3).pipe(T.Body("ipv6_groups")),
+          ipv6Groups: __S(419, __c13, 3).pipe(T.Body("ipv6_groups")),
           name: S.String,
         }),
       ).annotate({ identifier: "DnsSettingsNameserverSetAdvancedResponseMember" });
     case 5:
-      return S.Array(__S(388, __c12, 4));
+      return S.Array(__S(420, __c13, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5948,14 +5977,14 @@ function __c12(j: number): any {
           ipSet: S.Number.pipe(T.Body("ip_set")),
           name: S.String,
           advanced: S.Boolean,
-          nameservers: __S(389, __c12, 5),
+          nameservers: __S(421, __c13, 5),
         }),
       ).annotate({ identifier: "DnsSettingsNameserverSetAdvancedResponse" });
     case 7:
-      return S.Union([__S(386, __c12, 2), __S(390, __c12, 6)]);
+      return S.Union([__S(418, __c13, 2), __S(422, __c13, 6)]);
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5971,7 +6000,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferAclRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5983,7 +6012,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferAclResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5997,7 +6026,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferForceAxfrRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6005,7 +6034,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferForceAxfrResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6022,7 +6051,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferIncomingRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6039,7 +6068,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferIncomingResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6055,7 +6084,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferOutgoingRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6071,7 +6100,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferOutgoingResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6090,7 +6119,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferPeerRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6105,7 +6134,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferPeerResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6126,7 +6155,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferTsigRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6139,7 +6168,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferTsigResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6151,7 +6180,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteDnssecRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6170,7 +6199,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteRecordRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6180,7 +6209,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteRecordResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6199,7 +6228,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteSettingAccountViewRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6224,7 +6253,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteSettingsAccountNameserverSetResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6243,7 +6272,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferAclRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6257,7 +6286,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferIncomingRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6271,7 +6300,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferOutgoingRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6290,7 +6319,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferPeerRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6309,7 +6338,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferTsigRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6327,7 +6356,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DisableZoneTransferOutgoingRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6339,17 +6368,17 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DomainconnectGetDomainSettingsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
       return S.suspend(() =>
-        __S(1184, __c37, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1216, __c38, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DomainconnectGetDomainSettingsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6380,12 +6409,12 @@ function __c38(j: number): any {
         S.Struct({
           logo: S.optional(S.NullOr(S.String)),
           template: S.optional(S.NullOr(S.Unknown)),
-          templateSpec: S.optional(S.NullOr(__S(1217, __c38, 1)).pipe(T.Body("template_spec"))),
+          templateSpec: S.optional(S.NullOr(__S(1249, __c39, 1)).pipe(T.Body("template_spec"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DomainConnectNeededByStratus" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6405,7 +6434,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DomainconnectGetProviderTemplateRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6425,7 +6454,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DomainConnectHttpStatus" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6443,7 +6472,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "EnableZoneTransferOutgoingRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6458,10 +6487,10 @@ function __c42(j: number): any {
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
           shadowedByName: S.optional(S.String.pipe(T.Query("shadowed_by_name"))),
           shadowingName: S.optional(S.String.pipe(T.Query("shadowing_name"))),
-          name: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("name"))),
-          content: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("content"))),
-          comment: S.optional(__S(1376, __c43, 0).pipe(T.DeepQuery("comment"))),
-          tag: S.optional(__S(1376, __c43, 0).pipe(T.DeepQuery("tag"))),
+          name: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("name"))),
+          content: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("content"))),
+          comment: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("comment"))),
+          tag: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("tag"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records/export", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -6472,7 +6501,7 @@ function __c42(j: number): any {
       });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6487,7 +6516,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ExportRecordRequestComment" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6500,7 +6529,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ExportRecordRequestName" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6518,7 +6547,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ForceNotifyZoneTransferOutgoingRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6539,11 +6568,11 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(32, __c1, 0),
-          metrics: __S(1504, __c47, 0),
+          metrics: __S(1536, __c48, 0),
         }),
       ).annotate({ identifier: "GetAnalyticReportResponseDataItem" });
     case 2:
-      return S.Array(__S(1473, __c46, 1));
+      return S.Array(__S(1505, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6559,24 +6588,24 @@ function __c46(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1474, __c46, 2),
+          data: __S(1506, __c47, 2),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(1475, __c46, 3),
+          query: __S(1507, __c47, 3),
           rows: S.Number,
           totals: S.Unknown,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6601,16 +6630,16 @@ function __c48(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportBytimeRequest" });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.Array(__S(1536, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(32, __c1, 0),
-          metrics: __S(1537, __c48, 1),
+          metrics: __S(1569, __c49, 1),
         }),
       ).annotate({ identifier: "GetAnalyticReportBytimeResponseDataItem" });
     case 3:
-      return S.Array(__S(1538, __c48, 2));
+      return S.Array(__S(1570, __c49, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -6629,19 +6658,19 @@ function __c48(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1539, __c48, 3),
+          data: __S(1571, __c49, 3),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(1540, __c48, 4),
+          query: __S(1572, __c49, 4),
           rows: S.Number,
           totals: S.Unknown,
-          timeIntervals: __S(1541, __c48, 5).pipe(T.Body("time_intervals")),
+          timeIntervals: __S(1573, __c49, 5).pipe(T.Body("time_intervals")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAnalyticReportBytimeResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6653,7 +6682,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetDnssecRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6676,7 +6705,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetDnssecResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6696,7 +6725,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetRecordRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6708,7 +6737,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetSettingAccountRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6736,31 +6765,31 @@ function __c53(j: number): any {
       ).annotate({ identifier: "DnsSettingsDnsSettingsAccountResponseNameservers" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(1696, __c53, 0).pipe(T.Body("internal_dns")),
+          internalDns: __S(1728, __c54, 0).pipe(T.Body("internal_dns")),
           multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
           nsTtl: S.Number.pipe(T.Body("ns_ttl")),
           secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(1697, __c53, 1),
+          soa: __S(1729, __c54, 1),
           zoneMode: S.String.pipe(T.Body("zone_mode")),
-          nameservers: __S(1698, __c53, 2),
+          nameservers: __S(1730, __c54, 2),
         }),
       ).annotate({ identifier: "DnsSettingsDnsSettingsAccountResponse" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           enforceDnsOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enforce_dns_only"))),
-          zoneDefaults: __S(1728, __c54, 0).pipe(T.Body("zone_defaults")),
+          zoneDefaults: __S(1760, __c55, 0).pipe(T.Body("zone_defaults")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingAccountResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6779,7 +6808,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetSettingAccountViewRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6798,7 +6827,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetSettingsAccountNameserverSetRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6810,7 +6839,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetSettingZoneRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6827,23 +6856,23 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "DnsSettingsZoneNameserversCustomSet" });
     case 2:
-      return S.Union([__S(1698, __c53, 2), __S(1856, __c58, 0), __S(1857, __c58, 1)]);
+      return S.Union([__S(1730, __c54, 2), __S(1888, __c59, 0), __S(1889, __c59, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(1696, __c53, 0).pipe(T.Body("internal_dns")),
+          internalDns: __S(1728, __c54, 0).pipe(T.Body("internal_dns")),
           multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
           nsTtl: S.Number.pipe(T.Body("ns_ttl")),
           secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(1697, __c53, 1),
+          soa: __S(1729, __c54, 1),
           zoneMode: S.String.pipe(T.Body("zone_mode")),
-          nameservers: __S(1858, __c58, 2),
+          nameservers: __S(1890, __c59, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingZoneResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6866,7 +6895,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "GetUsageAccountResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6885,7 +6914,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetUsageZoneResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6904,7 +6933,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "GetZoneTransferAclRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6918,7 +6947,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetZoneTransferIncomingRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6932,7 +6961,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetZoneTransferOutgoingRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6950,7 +6979,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetZoneTransferOutgoingStatusRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6969,7 +6998,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetZoneTransferPeerRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6988,7 +7017,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetZoneTransferTsigRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7009,7 +7038,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ImportRecordRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7020,7 +7049,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ImportRecordResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7045,7 +7074,7 @@ function __c69(j: number): any {
         S.Struct({
           algorithm: S.optional(S.NullOr(S.Number).pipe(T.Body("Algorithm"))),
           flags: S.optional(S.NullOr(S.Number).pipe(T.Body("Flags"))),
-          hdr: S.optional(S.NullOr(__S(2209, __c69, 1)).pipe(T.Body("Hdr"))),
+          hdr: S.optional(S.NullOr(__S(2241, __c70, 1)).pipe(T.Body("Hdr"))),
           protocol: S.optional(S.NullOr(S.Number).pipe(T.Body("Protocol"))),
           publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("PublicKey"))),
         }),
@@ -7061,22 +7090,22 @@ function __c69(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dNSKEY: S.optional(S.NullOr(__S(2210, __c69, 2)).pipe(T.Body("DNSKEY"))),
+          dNSKEY: S.optional(S.NullOr(__S(2242, __c70, 2)).pipe(T.Body("DNSKEY"))),
           location: S.optional(S.NullOr(S.String).pipe(T.Body("Location"))),
           name: S.optional(S.NullOr(S.String).pipe(T.Body("Name"))),
-          signingKey: S.optional(S.NullOr(__S(2211, __c69, 3)).pipe(T.Body("SigningKey"))),
+          signingKey: S.optional(S.NullOr(__S(2243, __c70, 3)).pipe(T.Body("SigningKey"))),
           tag: S.optional(S.NullOr(S.String).pipe(T.Body("Tag"))),
         }),
       ).annotate({ identifier: "DnssecDnssecZsk" });
     case 5:
-      return S.Array(__S(2212, __c69, 4));
+      return S.Array(__S(2244, __c70, 4));
     case 6:
       return S.suspend(() =>
-        __S(2213, __c69, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(2245, __c70, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDnssecZskResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7096,17 +7125,17 @@ function __c70(j: number): any {
           includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
           shadowedByName: S.optional(S.String.pipe(T.Query("shadowed_by_name"))),
           shadowingName: S.optional(S.String.pipe(T.Query("shadowing_name"))),
-          name: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("name"))),
-          content: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("content"))),
-          comment: S.optional(__S(1376, __c43, 0).pipe(T.DeepQuery("comment"))),
-          tag: S.optional(__S(1376, __c43, 0).pipe(T.DeepQuery("tag"))),
+          name: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("name"))),
+          content: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("content"))),
+          comment: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("comment"))),
+          tag: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("tag"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRecordsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7117,7 +7146,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ListRecordsResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7130,7 +7159,7 @@ function __c72(j: number): any {
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(__S(1408, __c44, 0).pipe(T.DeepQuery("name"))),
+          name: S.optional(__S(1440, __c45, 0).pipe(T.DeepQuery("name"))),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/accounts/{account_id}/dns_settings/views", code: 200 }),
@@ -7148,17 +7177,17 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "DnsSettingsDnsViewResponse" });
     case 2:
-      return S.Array(__S(2305, __c72, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2306, __c72, 2).pipe(T.EnvelopePayload()),
+          result: __S(2338, __c73, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingAccountViewsResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7177,17 +7206,17 @@ function __c73(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsAccountNameserverSetsRequest" });
     case 1:
-      return S.Array(__S(391, __c12, 7));
+      return S.Array(__S(423, __c13, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2337, __c73, 1).pipe(T.EnvelopePayload()),
+          result: __S(2369, __c74, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsAccountNameserverSetsResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7208,17 +7237,17 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "SecondaryDnsAcl" });
     case 2:
-      return S.Array(__S(2369, __c74, 1));
+      return S.Array(__S(2401, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2370, __c74, 2).pipe(T.EnvelopePayload()),
+          result: __S(2402, __c75, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferAclsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7242,17 +7271,17 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "SecondaryDnsPeer" });
     case 2:
-      return S.Array(__S(2401, __c75, 1));
+      return S.Array(__S(2433, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2402, __c75, 2).pipe(T.EnvelopePayload()),
+          result: __S(2434, __c76, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferPeersResponse" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7274,17 +7303,17 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "SecondaryDnsTsig" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2434, __c76, 2).pipe(T.EnvelopePayload()),
+          result: __S(2466, __c77, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferTsigsResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7300,7 +7329,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "PatchDnssecRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7318,7 +7347,7 @@ function __c78(j: number): any {
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
           type: S.optional(S.String),
           priority: S.optional(S.Number),
-          data: S.optional(__S(96, __c3, 0)),
+          data: S.optional(__S(256, __c8, 0)),
         })
           .pipe(
             T.Http({
@@ -7331,7 +7360,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "PatchRecordRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7343,13 +7372,13 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
-          internalDns: S.optional(__S(2560, __c80, 0).pipe(T.Body("internal_dns"))),
+          internalDns: S.optional(__S(2592, __c81, 0).pipe(T.Body("internal_dns"))),
           multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
           nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
           secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
-          soa: S.optional(__S(2561, __c80, 1)),
+          soa: S.optional(__S(2593, __c81, 1)),
           zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
-          nameservers: S.optional(__S(2528, __c79, 0)),
+          nameservers: S.optional(__S(2560, __c80, 0)),
         }),
       ).annotate({ identifier: "DnsSettingsDnsSettingsAccountPatch" });
     case 2:
@@ -7357,14 +7386,14 @@ function __c79(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           enforceDnsOnly: S.optional(S.Boolean.pipe(T.Body("enforce_dns_only"))),
-          zoneDefaults: S.optional(__S(2529, __c79, 1).pipe(T.Body("zone_defaults"))),
+          zoneDefaults: S.optional(__S(2561, __c80, 1).pipe(T.Body("zone_defaults"))),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/accounts/{account_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchSettingAccountRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7386,7 +7415,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "DnsSettingsSoaBase" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7407,27 +7436,27 @@ function __c81(j: number): any {
       ).annotate({ identifier: "PatchSettingAccountViewRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
-          internalDns: S.optional(__S(2560, __c80, 0).pipe(T.Body("internal_dns"))),
+          internalDns: S.optional(__S(2592, __c81, 0).pipe(T.Body("internal_dns"))),
           multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
           nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
           secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
-          soa: S.optional(__S(2561, __c80, 1)),
+          soa: S.optional(__S(2593, __c81, 1)),
           zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
-          nameservers: S.optional(__S(1858, __c58, 2)),
+          nameservers: S.optional(__S(1890, __c59, 2)),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchSettingZoneRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7441,7 +7470,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "ScanListRecordRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7453,13 +7482,13 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ScanRecordRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          accepts: S.optional(__S(189, __c5, 29)),
+          accepts: S.optional(__S(179, __c5, 19)),
           rejects: S.optional(__S(161, __c5, 1)),
         })
           .pipe(
@@ -7476,7 +7505,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ScanReviewRecordResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7500,22 +7529,22 @@ function __c86(j: number): any {
           code: S.Number,
           documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
           message: S.String,
-          source: S.optional(S.NullOr(__S(2753, __c86, 1))),
+          source: S.optional(S.NullOr(__S(2785, __c87, 1))),
         }),
       ).annotate({ identifier: "DnsRecordsMessagesItem" });
     case 3:
-      return S.Array(__S(2754, __c86, 2));
+      return S.Array(__S(2786, __c87, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(2755, __c86, 3),
-          messages: __S(2755, __c86, 3),
+          errors: __S(2787, __c87, 3),
+          messages: __S(2787, __c87, 3),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ScanTriggerRecordResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7533,7 +7562,7 @@ function __c87(j: number): any {
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
           type: S.optional(S.String),
           priority: S.optional(S.Number),
-          data: S.optional(__S(96, __c3, 0)),
+          data: S.optional(__S(256, __c8, 0)),
         })
           .pipe(
             T.Http({
@@ -7546,7 +7575,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UpdateRecordRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7567,7 +7596,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferAclRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7584,7 +7613,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferIncomingRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7600,7 +7629,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferOutgoingRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7624,7 +7653,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferPeerRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

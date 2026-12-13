@@ -2925,45 +2925,75 @@ export interface AccessDestinationOverridesItem {
 }
 /** Rules that override how Access handles requests to this destination. Each rule can make a matching path public, bypassing Access authentication. Overrides are supported for public destinations and Worker destinations. */
 export type AccessDestinationOverrides = Array<AccessDestinationOverridesItem>;
-export type AccessEndUserPublicDestinationType = "public";
-export interface AccessEndUserPublicDestination {
+export type AccessDestinationsPublicDestinationType = "public";
+/** A public hostname that Access will secure. Public destinations support sub-domain and path. Wildcard '*' can be used in the definition. */
+export interface AccessDestinationsPublicDestination {
   overrides?: AccessDestinationOverrides | null | undefined;
-  type?: AccessEndUserPublicDestinationType | (string & {}) | null | undefined;
-  /** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
-  uri: string;
+  type?: AccessDestinationsPublicDestinationType | (string & {}) | null | undefined;
+  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
+  uri?: string | null | undefined;
 }
-export type AccessEndUserWorkerDestinationType = "worker";
-export interface AccessEndUserWorkerDestination {
+/** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. */
+export type AccessDestinationsPrivateDestinationL4Protocol = "tcp" | "udp";
+export type AccessDestinationsPrivateDestinationType = "private";
+export interface AccessDestinationsPrivateDestination {
+  /** The CIDR range of the destination. Single IPs will be computed as /32. */
+  cidr?: string | null | undefined;
+  /** The hostname of the destination. Matches a valid SNI served by an HTTPS origin. */
+  hostname?: string | null | undefined;
+  /** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. */
+  l4Protocol?: AccessDestinationsPrivateDestinationL4Protocol | (string & {}) | null | undefined;
+  /** The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match. */
+  portRange?: string | null | undefined;
+  type?: AccessDestinationsPrivateDestinationType | (string & {}) | null | undefined;
+  /** The VNET ID to match the destination. When omitted, all VNETs will match. */
+  vnetId?: string | null | undefined;
+}
+export type AccessDestinationsViaMCPServerPortalDestinationType = "via_mcp_server_portal";
+/** A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal. */
+export interface AccessDestinationsViaMCPServerPortalDestination {
+  /** The MCP server id configured in ai-controls. */
+  mcpServerId?: string | null | undefined;
+  type?: AccessDestinationsViaMCPServerPortalDestinationType | (string & {}) | null | undefined;
+}
+export type AccessDestinationsWorkerDestinationType = "worker";
+/** A specific Cloudflare Worker that Access will secure. All requests routed to the specified Worker, including its preview deployments, will be protected. The `preview_worker` and `public` destination types takes precedence, so you can create separate applications to override the policies for the Worker's previews or specific paths. */
+export interface AccessDestinationsWorkerDestination {
   overrides?: AccessDestinationOverrides | null | undefined;
-  type: AccessEndUserWorkerDestinationType;
-  /** The ID of the Cloudflare Worker to secure. */
+  type: AccessDestinationsWorkerDestinationType;
+  /** The ID of the Cloudflare Worker to protect with Access. */
   workerId: string;
 }
-export type AccessEndUserPreviewWorkerDestinationType = "preview_worker";
-export interface AccessEndUserPreviewWorkerDestination {
+export type AccessDestinationsPreviewWorkerDestinationType = "preview_worker";
+/** A specific Cloudflare Worker whose preview deployments Access will secure. Only requests routed to the preview deployments of the specified Worker will be protected. The `public` destination type takes precedence, so you can create separate applications to override the policies for specific paths. */
+export interface AccessDestinationsPreviewWorkerDestination {
   overrides?: AccessDestinationOverrides | null | undefined;
-  type: AccessEndUserPreviewWorkerDestinationType;
-  /** The ID of the Cloudflare Worker whose previews to secure. */
+  type: AccessDestinationsPreviewWorkerDestinationType;
+  /** The ID of the Cloudflare Worker whose preview deployments to protect with Access. */
   workerId: string;
 }
-export type AccessEndUserAllWorkersDestinationType = "all_workers";
-export interface AccessEndUserAllWorkersDestination {
+export type AccessDestinationsAllWorkersDestinationType = "all_workers";
+/** Protects all Cloudflare Workers on the account with Access, including their preview deployments. At most one destination of this type can exist per account. The `worker`, `preview_worker`, `all_preview_workers`, and `public` destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. */
+export interface AccessDestinationsAllWorkersDestination {
   overrides?: AccessDestinationOverrides | null | undefined;
-  type: AccessEndUserAllWorkersDestinationType;
+  type: AccessDestinationsAllWorkersDestinationType;
 }
-export type AccessEndUserAllPreviewWorkersDestinationType = "all_preview_workers";
-export interface AccessEndUserAllPreviewWorkersDestination {
+export type AccessDestinationsAllPreviewWorkersDestinationType = "all_preview_workers";
+/** Protects the preview deployments of all Cloudflare Workers on the account with Access. At most one destination of this type can exist per account. The `worker`, `preview_worker`, and `public` destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. */
+export interface AccessDestinationsAllPreviewWorkersDestination {
   overrides?: AccessDestinationOverrides | null | undefined;
-  type: AccessEndUserAllPreviewWorkersDestinationType;
+  type: AccessDestinationsAllPreviewWorkersDestinationType;
 }
-export type AccessEndUserDestinationsItem =
-  | AccessEndUserPublicDestination
-  | AccessEndUserWorkerDestination
-  | AccessEndUserPreviewWorkerDestination
-  | AccessEndUserAllWorkersDestination
-  | AccessEndUserAllPreviewWorkersDestination;
-/** Public hostname and Workers destinations secured by Access. */
-export type AccessEndUserDestinations = Array<AccessEndUserDestinationsItem>;
+export type AccessDestinationsItem =
+  | AccessDestinationsPublicDestination
+  | AccessDestinationsPrivateDestination
+  | AccessDestinationsViaMCPServerPortalDestination
+  | AccessDestinationsWorkerDestination
+  | AccessDestinationsPreviewWorkerDestination
+  | AccessDestinationsAllWorkersDestination
+  | AccessDestinationsAllPreviewWorkersDestination;
+/** List of destinations secured by Access. This supersedes `self_hosted_domains` to allow for more flexibility in defining different types of domains. If `destinations` are provided, then `self_hosted_domains` will be ignored. */
+export type AccessDestinations = Array<AccessDestinationsItem>;
 /** Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. */
 export interface AccessEndUserOauthConfigurationDeviceAuthorization {
   /** Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted. */
@@ -3170,7 +3200,7 @@ export interface CreateAccessApplicationForAccountRequestPoliciesItemCase2 {
   decision: AccessDecision | (string & {});
   exclude?: AccessExclude2 | undefined;
   include: AccessInclude2;
-  name: string;
+  name?: string | undefined;
   policyResolutionAccountId?: string | undefined;
   require?: AccessRequire2 | undefined;
   approvalGroups?: AccessApprovalGroups | undefined;
@@ -3182,10 +3212,25 @@ export interface CreateAccessApplicationForAccountRequestPoliciesItemCase2 {
   purposeJustificationRequired?: boolean | undefined;
   sessionDuration?: string | null | undefined;
 }
+/** A reference to an existing policy with application-specific overrides. */
+export interface AccessAppPolicyOverride {
+  /** The UUID of the policy */
+  id: string;
+  precedence?: number | undefined;
+  approvalGroups?: AccessApprovalGroups | undefined;
+  approvalRequired?: boolean | undefined;
+  connectionRules?: AccessConnectionRules | undefined;
+  isolationRequired?: boolean | undefined;
+  mfaConfig?: AccessMfaConfig | undefined;
+  purposeJustificationPrompt?: string | undefined;
+  purposeJustificationRequired?: boolean | undefined;
+  sessionDuration?: string | undefined;
+}
 export type CreateAccessApplicationForAccountRequestPoliciesItem =
   | AccessAppPolicyLink
   | string
-  | CreateAccessApplicationForAccountRequestPoliciesItemCase2;
+  | CreateAccessApplicationForAccountRequestPoliciesItemCase2
+  | AccessAppPolicyOverride;
 /** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. */
 export type CreateAccessApplicationForAccountRequestPoliciesList =
   Array<CreateAccessApplicationForAccountRequestPoliciesItem>;
@@ -3383,7 +3428,7 @@ export interface CreateAccessApplicationForAccountRequest {
   /** Identifier. */
   accountId: string;
   allowedIdps?: AccessAllowedIdps | undefined;
-  destinations?: AccessEndUserDestinations | undefined;
+  destinations?: AccessDestinations | undefined;
   domain?: string | undefined;
   name?: string | undefined;
   oauthConfiguration?: AccessEndUserOauthConfiguration | undefined;
@@ -3427,6 +3472,45 @@ export interface CreateAccessApplicationForAccountRequest {
   skipAppLauncherLoginPage?: boolean | undefined;
   targetCriteria?: CreateAccessApplicationForAccountRequestTargetCriteriaList | undefined;
 }
+export type AccessEndUserPublicDestinationType = "public";
+export interface AccessEndUserPublicDestination {
+  overrides?: AccessDestinationOverrides | null | undefined;
+  type?: AccessEndUserPublicDestinationType | null | undefined;
+  /** The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded. */
+  uri: string;
+}
+export type AccessEndUserWorkerDestinationType = "worker";
+export interface AccessEndUserWorkerDestination {
+  overrides?: AccessDestinationOverrides | null | undefined;
+  type: AccessEndUserWorkerDestinationType;
+  /** The ID of the Cloudflare Worker to secure. */
+  workerId: string;
+}
+export type AccessEndUserPreviewWorkerDestinationType = "preview_worker";
+export interface AccessEndUserPreviewWorkerDestination {
+  overrides?: AccessDestinationOverrides | null | undefined;
+  type: AccessEndUserPreviewWorkerDestinationType;
+  /** The ID of the Cloudflare Worker whose previews to secure. */
+  workerId: string;
+}
+export type AccessEndUserAllWorkersDestinationType = "all_workers";
+export interface AccessEndUserAllWorkersDestination {
+  overrides?: AccessDestinationOverrides | null | undefined;
+  type: AccessEndUserAllWorkersDestinationType;
+}
+export type AccessEndUserAllPreviewWorkersDestinationType = "all_preview_workers";
+export interface AccessEndUserAllPreviewWorkersDestination {
+  overrides?: AccessDestinationOverrides | null | undefined;
+  type: AccessEndUserAllPreviewWorkersDestinationType;
+}
+export type AccessEndUserDestinationsItem =
+  | AccessEndUserPublicDestination
+  | AccessEndUserWorkerDestination
+  | AccessEndUserPreviewWorkerDestination
+  | AccessEndUserAllWorkersDestination
+  | AccessEndUserAllPreviewWorkersDestination;
+/** Public hostname and Workers destinations secured by Access. */
+export type AccessEndUserDestinations = Array<AccessEndUserDestinationsItem>;
 /** The application type. */
 export type AccessAppResponseEndUserApplicationType = "end_user";
 /** The single user population associated with this application. */
@@ -3447,75 +3531,6 @@ export interface AccessAppResponseEndUserApplication {
   /** The single user population associated with this application. */
   userPopulations: AccessAppResponseEndUserApplicationUserPopulationsList;
 }
-export type AccessDestinationsPublicDestinationType = "public";
-/** A public hostname that Access will secure. Public destinations support sub-domain and path. Wildcard '*' can be used in the definition. */
-export interface AccessDestinationsPublicDestination {
-  overrides?: AccessDestinationOverrides | null | undefined;
-  type?: AccessDestinationsPublicDestinationType | null | undefined;
-  /** The URI of the destination. Public destinations' URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded. */
-  uri?: string | null | undefined;
-}
-/** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. */
-export type AccessDestinationsPrivateDestinationL4Protocol = "tcp" | "udp";
-export type AccessDestinationsPrivateDestinationType = "private";
-export interface AccessDestinationsPrivateDestination {
-  /** The CIDR range of the destination. Single IPs will be computed as /32. */
-  cidr?: string | null | undefined;
-  /** The hostname of the destination. Matches a valid SNI served by an HTTPS origin. */
-  hostname?: string | null | undefined;
-  /** The L4 protocol of the destination. When omitted, both UDP and TCP traffic will match. */
-  l4Protocol?: AccessDestinationsPrivateDestinationL4Protocol | null | undefined;
-  /** The port range of the destination. Can be a single port or a range of ports. When omitted, all ports will match. */
-  portRange?: string | null | undefined;
-  type?: AccessDestinationsPrivateDestinationType | null | undefined;
-  /** The VNET ID to match the destination. When omitted, all VNETs will match. */
-  vnetId?: string | null | undefined;
-}
-export type AccessDestinationsViaMCPServerPortalDestinationType = "via_mcp_server_portal";
-/** A MCP server id configured in ai-controls. Access will secure the MCP server if accessed through a MCP portal. */
-export interface AccessDestinationsViaMCPServerPortalDestination {
-  /** The MCP server id configured in ai-controls. */
-  mcpServerId?: string | null | undefined;
-  type?: AccessDestinationsViaMCPServerPortalDestinationType | null | undefined;
-}
-export type AccessDestinationsWorkerDestinationType = "worker";
-/** A specific Cloudflare Worker that Access will secure. All requests routed to the specified Worker, including its preview deployments, will be protected. The `preview_worker` and `public` destination types takes precedence, so you can create separate applications to override the policies for the Worker's previews or specific paths. */
-export interface AccessDestinationsWorkerDestination {
-  overrides?: AccessDestinationOverrides | null | undefined;
-  type: AccessDestinationsWorkerDestinationType;
-  /** The ID of the Cloudflare Worker to protect with Access. */
-  workerId: string;
-}
-export type AccessDestinationsPreviewWorkerDestinationType = "preview_worker";
-/** A specific Cloudflare Worker whose preview deployments Access will secure. Only requests routed to the preview deployments of the specified Worker will be protected. The `public` destination type takes precedence, so you can create separate applications to override the policies for specific paths. */
-export interface AccessDestinationsPreviewWorkerDestination {
-  overrides?: AccessDestinationOverrides | null | undefined;
-  type: AccessDestinationsPreviewWorkerDestinationType;
-  /** The ID of the Cloudflare Worker whose preview deployments to protect with Access. */
-  workerId: string;
-}
-export type AccessDestinationsAllWorkersDestinationType = "all_workers";
-/** Protects all Cloudflare Workers on the account with Access, including their preview deployments. At most one destination of this type can exist per account. The `worker`, `preview_worker`, `all_preview_workers`, and `public` destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. */
-export interface AccessDestinationsAllWorkersDestination {
-  overrides?: AccessDestinationOverrides | null | undefined;
-  type: AccessDestinationsAllWorkersDestinationType;
-}
-export type AccessDestinationsAllPreviewWorkersDestinationType = "all_preview_workers";
-/** Protects the preview deployments of all Cloudflare Workers on the account with Access. At most one destination of this type can exist per account. The `worker`, `preview_worker`, and `public` destination types take precedence, so you can create separate applications to override the policies for specific Workers, their previews, or specific paths. */
-export interface AccessDestinationsAllPreviewWorkersDestination {
-  overrides?: AccessDestinationOverrides | null | undefined;
-  type: AccessDestinationsAllPreviewWorkersDestinationType;
-}
-export type AccessDestinationsItem =
-  | AccessDestinationsPublicDestination
-  | AccessDestinationsPrivateDestination
-  | AccessDestinationsViaMCPServerPortalDestination
-  | AccessDestinationsWorkerDestination
-  | AccessDestinationsPreviewWorkerDestination
-  | AccessDestinationsAllWorkersDestination
-  | AccessDestinationsAllPreviewWorkersDestination;
-/** List of destinations secured by Access. This supersedes `self_hosted_domains` to allow for more flexibility in defining different types of domains. If `destinations` are provided, then `self_hosted_domains` will be ignored. */
-export type AccessDestinations = Array<AccessDestinationsItem>;
 /** Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. */
 export type AccessOauthConfigurationDeviceAuthorization =
   AccessEndUserOauthConfigurationDeviceAuthorization;
@@ -10259,6 +10274,8 @@ export interface CreateNetworkRouteRequest {
   accountId: string;
   comment?: string | undefined;
   network: string;
+  /** UUID of the tunnel. */
+  tunnelId: string;
   virtualNetworkId?: string | undefined;
 }
 export interface CreateNetworkRouteResponse {
@@ -21940,6 +21957,8 @@ export interface PatchNetworkRouteRequest {
   routeId: string;
   comment?: string | undefined;
   network?: string | undefined;
+  /** UUID of the tunnel. */
+  tunnelId?: string | undefined;
   virtualNetworkId?: string | undefined;
 }
 export interface PatchNetworkRouteResponse {
@@ -23570,7 +23589,8 @@ export type UpdateAccessApplicationForAccountRequestPoliciesItemCase2 =
 export type UpdateAccessApplicationForAccountRequestPoliciesItem =
   | AccessAppPolicyLink
   | string
-  | CreateAccessApplicationForAccountRequestPoliciesItemCase2;
+  | CreateAccessApplicationForAccountRequestPoliciesItemCase2
+  | AccessAppPolicyOverride;
 /** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. */
 export type UpdateAccessApplicationForAccountRequestPoliciesList =
   Array<UpdateAccessApplicationForAccountRequestPoliciesItem>;
@@ -23582,7 +23602,7 @@ export interface UpdateAccessApplicationForAccountRequest {
   accountId: string;
   appId: string;
   allowedIdps?: AccessAllowedIdps | undefined;
-  destinations?: AccessEndUserDestinations | undefined;
+  destinations?: AccessDestinations | undefined;
   domain?: string | undefined;
   name?: string | undefined;
   oauthConfiguration?: AccessEndUserOauthConfiguration | undefined;
@@ -42852,6 +42872,7 @@ function __c142(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           comment: S.optional(S.String),
           network: S.String,
+          tunnelId: S.String.pipe(T.Body("tunnel_id")),
           virtualNetworkId: S.optional(S.String.pipe(T.Body("virtual_network_id"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/teamnet/routes", code: 200 }))
@@ -58208,6 +58229,7 @@ function __c704(j: number): any {
           routeId: S.String.pipe(T.Label("route_id")),
           comment: S.optional(S.String),
           network: S.optional(S.String),
+          tunnelId: S.optional(S.String.pipe(T.Body("tunnel_id"))),
           virtualNetworkId: S.optional(S.String.pipe(T.Body("virtual_network_id"))),
         })
           .pipe(
@@ -59824,10 +59846,12 @@ function __c777(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           allowedIdps: S.optional(__S(11200, __c350, 0).pipe(T.Body("allowed_idps"))),
-          destinations: S.optional(__S(26438, __c826, 6)),
+          destinations: S.optional(__S(26440, __c826, 8)),
           domain: S.optional(S.String),
           name: S.optional(S.String),
-          oauthConfiguration: S.optional(__S(26441, __c826, 9).pipe(T.Body("oauth_configuration"))),
+          oauthConfiguration: S.optional(
+            __S(26443, __c826, 11).pipe(T.Body("oauth_configuration")),
+          ),
           selfHostedDomains: S.optional(__S(11200, __c350, 0).pipe(T.Body("self_hosted_domains"))),
           type: S.optional(S.String),
           userPopulations: S.optional(__S(11200, __c350, 0).pipe(T.Body("user_populations"))),
@@ -59865,17 +59889,17 @@ function __c777(j: number): any {
           useClientlessIsolationAppLauncherUrl: S.optional(
             S.Boolean.pipe(T.Body("use_clientless_isolation_app_launcher_url")),
           ),
-          policies: S.optional(__S(26531, __c829, 3)),
-          saasApp: S.optional(__S(26448, __c826, 16).pipe(T.Body("saas_app"))),
+          policies: S.optional(__S(26532, __c829, 4)),
+          saasApp: S.optional(__S(26450, __c826, 18).pipe(T.Body("saas_app"))),
           appLauncherLogoUrl: S.optional(S.String.pipe(T.Body("app_launcher_logo_url"))),
           bgColor: S.optional(S.String.pipe(T.Body("bg_color"))),
-          footerLinks: S.optional(__S(26449, __c826, 17).pipe(T.Body("footer_links"))),
+          footerLinks: S.optional(__S(26451, __c826, 19).pipe(T.Body("footer_links"))),
           headerBgColor: S.optional(S.String.pipe(T.Body("header_bg_color"))),
-          landingPageDesign: S.optional(__S(26450, __c826, 18).pipe(T.Body("landing_page_design"))),
+          landingPageDesign: S.optional(__S(26452, __c826, 20).pipe(T.Body("landing_page_design"))),
           skipAppLauncherLoginPage: S.optional(
             S.Boolean.pipe(T.Body("skip_app_launcher_login_page")),
           ),
-          targetCriteria: S.optional(__S(26454, __c826, 22).pipe(T.Body("target_criteria"))),
+          targetCriteria: S.optional(__S(26456, __c826, 24).pipe(T.Body("target_criteria"))),
         })
           .pipe(
             T.Http({
@@ -61042,10 +61066,12 @@ function __c822(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           allowedIdps: S.optional(__S(11200, __c350, 0).pipe(T.Body("allowed_idps"))),
-          destinations: S.optional(__S(26438, __c826, 6)),
+          destinations: S.optional(__S(26440, __c826, 8)),
           domain: S.optional(S.String),
           name: S.optional(S.String),
-          oauthConfiguration: S.optional(__S(26441, __c826, 9).pipe(T.Body("oauth_configuration"))),
+          oauthConfiguration: S.optional(
+            __S(26443, __c826, 11).pipe(T.Body("oauth_configuration")),
+          ),
           selfHostedDomains: S.optional(__S(11200, __c350, 0).pipe(T.Body("self_hosted_domains"))),
           type: S.optional(S.String),
           userPopulations: S.optional(__S(11200, __c350, 0).pipe(T.Body("user_populations"))),
@@ -61083,17 +61109,17 @@ function __c822(j: number): any {
           useClientlessIsolationAppLauncherUrl: S.optional(
             S.Boolean.pipe(T.Body("use_clientless_isolation_app_launcher_url")),
           ),
-          policies: S.optional(__S(26531, __c829, 3)),
-          saasApp: S.optional(__S(26448, __c826, 16).pipe(T.Body("saas_app"))),
+          policies: S.optional(__S(26532, __c829, 4)),
+          saasApp: S.optional(__S(26450, __c826, 18).pipe(T.Body("saas_app"))),
           appLauncherLogoUrl: S.optional(S.String.pipe(T.Body("app_launcher_logo_url"))),
           bgColor: S.optional(S.String.pipe(T.Body("bg_color"))),
-          footerLinks: S.optional(__S(26449, __c826, 17).pipe(T.Body("footer_links"))),
+          footerLinks: S.optional(__S(26451, __c826, 19).pipe(T.Body("footer_links"))),
           headerBgColor: S.optional(S.String.pipe(T.Body("header_bg_color"))),
-          landingPageDesign: S.optional(__S(26450, __c826, 18).pipe(T.Body("landing_page_design"))),
+          landingPageDesign: S.optional(__S(26452, __c826, 20).pipe(T.Body("landing_page_design"))),
           skipAppLauncherLoginPage: S.optional(
             S.Boolean.pipe(T.Body("skip_app_launcher_login_page")),
           ),
-          targetCriteria: S.optional(__S(26454, __c826, 22).pipe(T.Body("target_criteria"))),
+          targetCriteria: S.optional(__S(26456, __c826, 24).pipe(T.Body("target_criteria"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/access/apps", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -61143,35 +61169,55 @@ function __c826(j: number): any {
         S.Struct({
           overrides: S.optional(S.NullOr(__S(26433, __c826, 1))),
           type: S.optional(S.NullOr(S.String)),
-          uri: S.String,
+          uri: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AccessEndUserPublicDestination" });
+      ).annotate({ identifier: "AccessDestinationsPublicDestination" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cidr: S.optional(S.NullOr(S.String)),
+          hostname: S.optional(S.NullOr(S.String)),
+          l4Protocol: S.optional(S.NullOr(S.String).pipe(T.Body("l4_protocol"))),
+          portRange: S.optional(S.NullOr(S.String).pipe(T.Body("port_range"))),
+          type: S.optional(S.NullOr(S.String)),
+          vnetId: S.optional(S.NullOr(S.String).pipe(T.Body("vnet_id"))),
+        }),
+      ).annotate({ identifier: "AccessDestinationsPrivateDestination" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          mcpServerId: S.optional(S.NullOr(S.String).pipe(T.Body("mcp_server_id"))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AccessDestinationsViaMCPServerPortalDestination" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           overrides: S.optional(S.NullOr(__S(26433, __c826, 1))),
           type: S.String,
           workerId: S.String.pipe(T.Body("worker_id")),
         }),
-      ).annotate({ identifier: "AccessEndUserWorkerDestination" });
-    case 4:
+      ).annotate({ identifier: "AccessDestinationsWorkerDestination" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           overrides: S.optional(S.NullOr(__S(26433, __c826, 1))),
           type: S.String,
         }),
-      ).annotate({ identifier: "AccessEndUserAllWorkersDestination" });
-    case 5:
+      ).annotate({ identifier: "AccessDestinationsAllWorkersDestination" });
+    case 7:
       return S.Union([
         __S(26434, __c826, 2),
         __S(26435, __c826, 3),
-        __S(26435, __c826, 3),
         __S(26436, __c826, 4),
-        __S(26436, __c826, 4),
+        __S(26437, __c826, 5),
+        __S(26437, __c826, 5),
+        __S(26438, __c826, 6),
+        __S(26438, __c826, 6),
       ]);
-    case 6:
-      return S.Array(__S(26437, __c826, 5));
-    case 7:
+    case 8:
+      return S.Array(__S(26439, __c826, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           allowAnyOnLocalhost: S.optional(
@@ -61182,27 +61228,27 @@ function __c826(j: number): any {
           enabled: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AccessEndUserOauthConfigurationDynamicClientRegistration" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           accessTokenLifetime: S.optional(S.NullOr(S.String).pipe(T.Body("access_token_lifetime"))),
           sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
         }),
       ).annotate({ identifier: "AccessEndUserOauthConfigurationGrant" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           deviceAuthorization: S.optional(
             S.NullOr(__S(26336, __c823, 0)).pipe(T.Body("device_authorization")),
           ),
           dynamicClientRegistration: S.optional(
-            S.NullOr(__S(26439, __c826, 7)).pipe(T.Body("dynamic_client_registration")),
+            S.NullOr(__S(26441, __c826, 9)).pipe(T.Body("dynamic_client_registration")),
           ),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          grant: S.optional(S.NullOr(__S(26440, __c826, 8))),
+          grant: S.optional(S.NullOr(__S(26442, __c826, 10))),
         }),
       ).annotate({ identifier: "AccessEndUserOauthConfiguration" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           friendlyName: S.optional(S.NullOr(S.String).pipe(T.Body("friendly_name"))),
@@ -61212,16 +61258,16 @@ function __c826(j: number): any {
           source: S.optional(S.NullOr(__S(26574, __c830, 14))),
         }),
       ).annotate({ identifier: "AccessSamlSaasAppCustomAttributesItem" });
-    case 11:
-      return S.Array(__S(26442, __c826, 10));
-    case 12:
+    case 13:
+      return S.Array(__S(26444, __c826, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           authType: S.optional(S.NullOr(S.String).pipe(T.Body("auth_type"))),
           consumerServiceUrl: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_service_url"))),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           customAttributes: S.optional(
-            S.NullOr(__S(26443, __c826, 11)).pipe(T.Body("custom_attributes")),
+            S.NullOr(__S(26445, __c826, 13)).pipe(T.Body("custom_attributes")),
           ),
           defaultRelayState: S.optional(S.NullOr(S.String).pipe(T.Body("default_relay_state"))),
           idpEntityId: S.optional(S.NullOr(S.String).pipe(T.Body("idp_entity_id"))),
@@ -61238,7 +61284,7 @@ function __c826(j: number): any {
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
       ).annotate({ identifier: "AccessSamlSaasApp" });
-    case 13:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
@@ -61247,9 +61293,9 @@ function __c826(j: number): any {
           source: S.optional(S.NullOr(__S(26575, __c830, 15))),
         }),
       ).annotate({ identifier: "AccessOidcSaasAppCustomClaimsItem" });
-    case 14:
-      return S.Array(__S(26445, __c826, 13));
-    case 15:
+    case 16:
+      return S.Array(__S(26447, __c826, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           accessTokenLifetime: S.optional(S.NullOr(S.String).pipe(T.Body("access_token_lifetime"))),
@@ -61263,7 +61309,7 @@ function __c826(j: number): any {
             S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
           ),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          customClaims: S.optional(S.NullOr(__S(26446, __c826, 14)).pipe(T.Body("custom_claims"))),
+          customClaims: S.optional(S.NullOr(__S(26448, __c826, 16)).pipe(T.Body("custom_claims"))),
           grantTypes: S.optional(S.NullOr(__S(17760, __c555, 0)).pipe(T.Body("grant_types"))),
           groupFilterRegex: S.optional(S.NullOr(S.String).pipe(T.Body("group_filter_regex"))),
           hybridAndImplicitOptions: S.optional(
@@ -61278,11 +61324,11 @@ function __c826(j: number): any {
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
       ).annotate({ identifier: "AccessOidcSaasApp" });
-    case 16:
-      return S.Union([__S(26444, __c826, 12), __S(26447, __c826, 15)]);
-    case 17:
-      return S.Array(__S(26400, __c825, 0));
     case 18:
+      return S.Union([__S(26446, __c826, 14), __S(26449, __c826, 17)]);
+    case 19:
+      return S.Array(__S(26400, __c825, 0));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           buttonColor: S.optional(S.NullOr(S.String).pipe(T.Body("button_color"))),
@@ -61292,37 +61338,55 @@ function __c826(j: number): any {
           title: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AccessLandingPageDesign" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           hostname: S.optional(S.NullOr(__S(11200, __c350, 0))),
         }),
       ).annotate({ identifier: "AccessTargetRuleAttributes" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           tags: S.optional(S.NullOr(__S(26368, __c824, 0))),
           targetAttributes: S.optional(
-            S.NullOr(__S(26451, __c826, 19)).pipe(T.Body("target_attributes")),
+            S.NullOr(__S(26453, __c826, 21)).pipe(T.Body("target_attributes")),
           ),
         }),
       ).annotate({ identifier: "AccessTargetRule" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          exclude: S.optional(S.NullOr(__S(26452, __c826, 20))),
-          include: S.optional(S.NullOr(__S(26452, __c826, 20))),
+          exclude: S.optional(S.NullOr(__S(26454, __c826, 22))),
+          include: S.optional(S.NullOr(__S(26454, __c826, 22))),
           port: S.Number,
-          require: S.optional(S.NullOr(__S(26452, __c826, 20))),
+          require: S.optional(S.NullOr(__S(26454, __c826, 22))),
           targetAttributes: S.optional(
             S.NullOr(__S(26368, __c824, 0)).pipe(T.Body("target_attributes")),
           ),
           protocol: S.String,
         }),
       ).annotate({ identifier: "AccessTargetCriteriaInfraApp" });
-    case 22:
-      return S.Array(__S(26453, __c826, 21));
-    case 23:
+    case 24:
+      return S.Array(__S(26455, __c826, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          overrides: S.optional(S.NullOr(__S(26433, __c826, 1))),
+          type: S.optional(S.NullOr(S.String)),
+          uri: S.String,
+        }),
+      ).annotate({ identifier: "AccessEndUserPublicDestination" });
+    case 26:
+      return S.Union([
+        __S(26457, __c826, 25),
+        __S(26437, __c826, 5),
+        __S(26437, __c826, 5),
+        __S(26438, __c826, 6),
+        __S(26438, __c826, 6),
+      ]);
+    case 27:
+      return S.Array(__S(26458, __c826, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           aud: S.optional(S.NullOr(S.String)),
@@ -61330,10 +61394,10 @@ function __c826(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           allowedIdps: S.optional(S.NullOr(__S(11200, __c350, 0)).pipe(T.Body("allowed_idps"))),
-          destinations: S.optional(S.NullOr(__S(26438, __c826, 6))),
+          destinations: S.optional(S.NullOr(__S(26459, __c826, 27))),
           domain: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          oauthConfiguration: __S(26441, __c826, 9).pipe(T.Body("oauth_configuration")),
+          oauthConfiguration: __S(26443, __c826, 11).pipe(T.Body("oauth_configuration")),
           selfHostedDomains: S.optional(
             S.NullOr(__S(11200, __c350, 0)).pipe(T.Body("self_hosted_domains")),
           ),
@@ -61341,44 +61405,6 @@ function __c826(j: number): any {
           userPopulations: __S(11200, __c350, 0).pipe(T.Body("user_populations")),
         }),
       ).annotate({ identifier: "AccessAppResponseEndUserApplication" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          overrides: S.optional(S.NullOr(__S(26433, __c826, 1))),
-          type: S.optional(S.NullOr(S.String)),
-          uri: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AccessDestinationsPublicDestination" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          cidr: S.optional(S.NullOr(S.String)),
-          hostname: S.optional(S.NullOr(S.String)),
-          l4Protocol: S.optional(S.NullOr(S.String).pipe(T.Body("l4_protocol"))),
-          portRange: S.optional(S.NullOr(S.String).pipe(T.Body("port_range"))),
-          type: S.optional(S.NullOr(S.String)),
-          vnetId: S.optional(S.NullOr(S.String).pipe(T.Body("vnet_id"))),
-        }),
-      ).annotate({ identifier: "AccessDestinationsPrivateDestination" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          mcpServerId: S.optional(S.NullOr(S.String).pipe(T.Body("mcp_server_id"))),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AccessDestinationsViaMCPServerPortalDestination" });
-    case 27:
-      return S.Union([
-        __S(26456, __c826, 24),
-        __S(26457, __c826, 25),
-        __S(26458, __c826, 26),
-        __S(26435, __c826, 3),
-        __S(26435, __c826, 3),
-        __S(26436, __c826, 4),
-        __S(26436, __c826, 4),
-      ]);
-    case 28:
-      return S.Array(__S(26459, __c826, 27));
     case 29:
       return S.Array(__S(17792, __c556, 0));
     case 30:
@@ -61404,7 +61430,7 @@ function __c826(j: number): any {
             S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
           ),
           customPages: S.optional(S.NullOr(__S(11200, __c350, 0)).pipe(T.Body("custom_pages"))),
-          destinations: S.optional(S.NullOr(__S(26460, __c826, 28))),
+          destinations: S.optional(S.NullOr(__S(26440, __c826, 8))),
           domain: S.String,
           eagerRedirectCookieSetting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("eager_redirect_cookie_setting")),
@@ -61419,7 +61445,7 @@ function __c826(j: number): any {
           mfaConfig: S.optional(S.NullOr(__S(17955, __c561, 3)).pipe(T.Body("mfa_config"))),
           name: S.optional(S.NullOr(S.String)),
           oauthConfiguration: S.optional(
-            S.NullOr(__S(26441, __c826, 9)).pipe(T.Body("oauth_configuration")),
+            S.NullOr(__S(26443, __c826, 11)).pipe(T.Body("oauth_configuration")),
           ),
           optionsPreflightBypass: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
@@ -61463,7 +61489,7 @@ function __c826(j: number): any {
           customPages: S.optional(S.NullOr(__S(11200, __c350, 0)).pipe(T.Body("custom_pages"))),
           logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
           name: S.optional(S.NullOr(S.String)),
-          saasApp: S.optional(S.NullOr(__S(26448, __c826, 16)).pipe(T.Body("saas_app"))),
+          saasApp: S.optional(S.NullOr(__S(26450, __c826, 18)).pipe(T.Body("saas_app"))),
           scimConfig: S.optional(S.NullOr(__S(26571, __c830, 11)).pipe(T.Body("scim_config"))),
           tags: S.optional(S.NullOr(__S(11200, __c350, 0))),
           type: S.optional(S.NullOr(S.String)),
@@ -61498,10 +61524,10 @@ function __c827(j: number): any {
           type: S.String,
           appLauncherLogoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("app_launcher_logo_url"))),
           bgColor: S.optional(S.NullOr(S.String).pipe(T.Body("bg_color"))),
-          footerLinks: S.optional(S.NullOr(__S(26449, __c826, 17)).pipe(T.Body("footer_links"))),
+          footerLinks: S.optional(S.NullOr(__S(26451, __c826, 19)).pipe(T.Body("footer_links"))),
           headerBgColor: S.optional(S.NullOr(S.String).pipe(T.Body("header_bg_color"))),
           landingPageDesign: S.optional(
-            S.NullOr(__S(26450, __c826, 18)).pipe(T.Body("landing_page_design")),
+            S.NullOr(__S(26452, __c826, 20)).pipe(T.Body("landing_page_design")),
           ),
           skipAppLauncherLoginPage: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("skip_app_launcher_login_page")),
@@ -61561,7 +61587,7 @@ function __c827(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           sessionDuration: S.optional(S.NullOr(S.String).pipe(T.Body("session_duration"))),
           type: S.String,
-          targetCriteria: __S(26454, __c826, 22).pipe(T.Body("target_criteria")),
+          targetCriteria: __S(26456, __c826, 24).pipe(T.Body("target_criteria")),
           policies: S.optional(S.NullOr(__S(26467, __c827, 3))),
         }),
       ).annotate({ identifier: "AccessAppResponseInfrastructureApplication" });
@@ -61572,7 +61598,7 @@ function __c827(j: number): any {
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           id: S.optional(S.NullOr(S.String)),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-          targetCriteria: __S(26454, __c826, 22).pipe(T.Body("target_criteria")),
+          targetCriteria: __S(26456, __c826, 24).pipe(T.Body("target_criteria")),
           allowAuthenticateViaWarp: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("allow_authenticate_via_warp")),
           ),
@@ -61589,7 +61615,7 @@ function __c827(j: number): any {
             S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
           ),
           customPages: S.optional(S.NullOr(__S(11200, __c350, 0)).pipe(T.Body("custom_pages"))),
-          destinations: S.optional(S.NullOr(__S(26460, __c826, 28))),
+          destinations: S.optional(S.NullOr(__S(26440, __c826, 8))),
           domain: S.String,
           eagerRedirectCookieSetting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("eager_redirect_cookie_setting")),
@@ -61604,7 +61630,7 @@ function __c827(j: number): any {
           mfaConfig: S.optional(S.NullOr(__S(17955, __c561, 3)).pipe(T.Body("mfa_config"))),
           name: S.optional(S.NullOr(S.String)),
           oauthConfiguration: S.optional(
-            S.NullOr(__S(26441, __c826, 9)).pipe(T.Body("oauth_configuration")),
+            S.NullOr(__S(26443, __c826, 11)).pipe(T.Body("oauth_configuration")),
           ),
           optionsPreflightBypass: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
@@ -61653,14 +61679,14 @@ function __c827(j: number): any {
             S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
           ),
           customPages: S.optional(S.NullOr(__S(11200, __c350, 0)).pipe(T.Body("custom_pages"))),
-          destinations: S.optional(S.NullOr(__S(26460, __c826, 28))),
+          destinations: S.optional(S.NullOr(__S(26440, __c826, 8))),
           httpOnlyCookieAttribute: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
           ),
           logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
           name: S.optional(S.NullOr(S.String)),
           oauthConfiguration: S.optional(
-            S.NullOr(__S(26441, __c826, 9)).pipe(T.Body("oauth_configuration")),
+            S.NullOr(__S(26443, __c826, 11)).pipe(T.Body("oauth_configuration")),
           ),
           optionsPreflightBypass: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
@@ -61695,7 +61721,7 @@ function __c827(j: number): any {
             S.NullOr(S.String).pipe(T.Body("custom_non_identity_deny_url")),
           ),
           customPages: S.optional(S.NullOr(__S(11200, __c350, 0)).pipe(T.Body("custom_pages"))),
-          destinations: S.optional(S.NullOr(__S(26460, __c826, 28))),
+          destinations: S.optional(S.NullOr(__S(26440, __c826, 8))),
           domain: S.optional(S.NullOr(S.String)),
           httpOnlyCookieAttribute: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("http_only_cookie_attribute")),
@@ -61703,7 +61729,7 @@ function __c827(j: number): any {
           logoUrl: S.optional(S.NullOr(S.String).pipe(T.Body("logo_url"))),
           name: S.optional(S.NullOr(S.String)),
           oauthConfiguration: S.optional(
-            S.NullOr(__S(26441, __c826, 9)).pipe(T.Body("oauth_configuration")),
+            S.NullOr(__S(26443, __c826, 11)).pipe(T.Body("oauth_configuration")),
           ),
           optionsPreflightBypass: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("options_preflight_bypass")),
@@ -61720,7 +61746,7 @@ function __c827(j: number): any {
       ).annotate({ identifier: "AccessAppResponseMCPServerPortalApplication" });
     case 8:
       return S.Union([
-        __S(26455, __c826, 23),
+        __S(26460, __c826, 28),
         __S(26462, __c826, 30),
         __S(26463, __c826, 31),
         __S(26462, __c826, 30),
@@ -61763,7 +61789,7 @@ function __c829(j: number): any {
           decision: S.String,
           exclude: S.optional(__S(17904, __c559, 16)),
           include: __S(17904, __c559, 16),
-          name: S.String,
+          name: S.optional(S.String),
           policyResolutionAccountId: S.optional(
             S.String.pipe(T.Body("policy_resolution_account_id")),
           ),
@@ -61783,9 +61809,33 @@ function __c829(j: number): any {
         }),
       ).annotate({ identifier: "CreateAccessApplicationForAccountRequestPoliciesItemCase2" });
     case 2:
-      return S.Union([__S(26528, __c829, 0), S.String, __S(26529, __c829, 1)]);
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          precedence: S.optional(S.Number),
+          approvalGroups: S.optional(__S(17921, __c560, 1).pipe(T.Body("approval_groups"))),
+          approvalRequired: S.optional(S.Boolean.pipe(T.Body("approval_required"))),
+          connectionRules: S.optional(__S(17954, __c561, 2).pipe(T.Body("connection_rules"))),
+          isolationRequired: S.optional(S.Boolean.pipe(T.Body("isolation_required"))),
+          mfaConfig: S.optional(__S(17955, __c561, 3).pipe(T.Body("mfa_config"))),
+          purposeJustificationPrompt: S.optional(
+            S.String.pipe(T.Body("purpose_justification_prompt")),
+          ),
+          purposeJustificationRequired: S.optional(
+            S.Boolean.pipe(T.Body("purpose_justification_required")),
+          ),
+          sessionDuration: S.optional(S.String.pipe(T.Body("session_duration"))),
+        }),
+      ).annotate({ identifier: "AccessAppPolicyOverride" });
     case 3:
-      return S.Array(__S(26530, __c829, 2));
+      return S.Union([
+        __S(26528, __c829, 0),
+        S.String,
+        __S(26529, __c829, 1),
+        __S(26530, __c829, 2),
+      ]);
+    case 4:
+      return S.Array(__S(26531, __c829, 3));
   }
 }
 function __c830(j: number): any {

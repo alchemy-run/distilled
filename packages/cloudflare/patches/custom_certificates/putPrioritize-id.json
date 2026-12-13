@@ -1,0 +1,16 @@
+{
+  "description": "The PUT /zones/{zone_id}/custom_certificates/prioritize body is `certificates: [{ id, priority }]` in openapi.json, but `id` references `tls-certificates-and-hostnames_custom_certificate_identifier`, which is marked `readOnly` because the certificate responses share it. The converter drops read-only members from requests, which leaves only `priority`, so the request cannot say which certificate each priority is for. `id` is added back to the request item.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.custom_certificates#PutPrioritizeRequestCertificatesItem/members/id",
+      "before": "priority",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Custom certificate identifier tag."
+        }
+      }
+    }
+  ]
+}

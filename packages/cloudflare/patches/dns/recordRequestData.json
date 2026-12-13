@@ -1,0 +1,86 @@
+{
+  "description": "openapi.json types the DNS record create, overwrite and update bodies (POST /zones/{zone_id}/dns_records, PUT and PATCH /zones/{zone_id}/dns_records/{dns_record_id}) as a `oneOf` of record types. The converter merges the arms into one structure and keeps the first arm's `data`, so `data` is the CAA record's components only: SRV, LOC, NAPTR, HTTPS and the other structured types cannot be typed, and their keys (LOC's `lat_degrees`, ...) would be mapped with the CAA arm's names. `data` is retargeted to a union of every arm's `*RecordInputData` shape.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsRecordInputData",
+      "value": {
+        "type": "union",
+        "members": {
+          "CAARecord": {
+            "target": "com.cloudflare.dns#DnsRecordsCAARecordInputData"
+          },
+          "CERTRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsCERTRecordInputData"
+          },
+          "DNSKEYRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsDNSKEYRecordInputData"
+          },
+          "DSRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsDSRecordInputData"
+          },
+          "HTTPSRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsHTTPSRecordInputData"
+          },
+          "LOCRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsLOCRecordInputData"
+          },
+          "NAPTRRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsNAPTRRecordInputData"
+          },
+          "SMIMEARecord": {
+            "target": "com.cloudflare.dns#DnsRecordsSMIMEARecordInputData"
+          },
+          "SRVRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsSRVRecordInputData"
+          },
+          "SSHFPRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsSSHFPRecordInputData"
+          },
+          "SVCBRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsSVCBRecordInputData"
+          },
+          "TLSARecord": {
+            "target": "com.cloudflare.dns#DnsRecordsTLSARecordInputData"
+          },
+          "URIRecord": {
+            "target": "com.cloudflare.dns#DnsRecordsURIRecordInputData"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Components of a record whose content is structured: one arm per record type."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.dns#CreateRecordRequest/members/data",
+      "value": {
+        "target": "com.cloudflare.dns#DnsRecordsRecordInputData",
+        "traits": {
+          "smithy.api#documentation": "Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI)."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.dns#UpdateRecordRequest/members/data",
+      "value": {
+        "target": "com.cloudflare.dns#DnsRecordsRecordInputData",
+        "traits": {
+          "smithy.api#documentation": "Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI)."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.dns#PatchRecordRequest/members/data",
+      "value": {
+        "target": "com.cloudflare.dns#DnsRecordsRecordInputData",
+        "traits": {
+          "smithy.api#documentation": "Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI)."
+        }
+      }
+    }
+  ]
+}
