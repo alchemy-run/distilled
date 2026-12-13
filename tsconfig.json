@@ -899,6 +899,8 @@
     { "path": "./packages/unifi/tsconfig.json" },
     { "path": "./packages/unifi/tsconfig.scripts.json" },
     { "path": "./packages/mcp-registry/tsconfig.json" },
-    { "path": "./packages/mcp-registry/tsconfig.scripts.json" }
+    { "path": "./packages/mcp-registry/tsconfig.scripts.json" },
+    { "path": "./packages/clowder/tsconfig.json" },
+    { "path": "./packages/clowder/tsconfig.scripts.json" }
   ]
 }

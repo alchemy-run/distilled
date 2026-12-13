@@ -778,3 +778,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-circleci.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/clowder/specs/spec-mirror-clowder"]
+	path = packages/clowder/specs/spec-mirror-clowder
+	url = https://github.com/distilled-mirror/spec-mirror-clowder.git
+	ignore = dirty
+	shallow = true
