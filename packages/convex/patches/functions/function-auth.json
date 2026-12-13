@@ -1,0 +1,74 @@
+{
+  "description": "The public deployment spec includes POST /function and componentPath but omits the Authorization header. POST /run/{*functionIdentifier} cannot select a component. get-convex/convex-backend crates/local_backend/src/public_api.rs extracts an authentication token for each of these handlers except query_ts. The Convex JS client (src/browser/http_client.ts) sends Convex <admin key> or Bearer <user JWT>. On convex-local-backend precompiled-2026-11-30, observed 2026-12-13, /function without authorization returned 403 BadDeployKey, an invalid admin key returned 401 BadAdminKey and an authenticated call returned a UdfResponse. POST /query with Convex authorization and path _system/frontend/components:list returned 200 with the mounted components. Never attach an ambient team token to these calls.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PublicQueryGetRequest/members/authorization",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Authorization",
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "Full Authorization header (`Bearer <user JWT>` or `Convex <admin key>`). Omit for an anonymous call."
+        }
+      }
+    },
+    {
+      "op": "copy",
+      "path": "/shapes/com.convex.functions#PublicQueryPostRequest/members/authorization",
+      "from": "/shapes/com.convex.functions#PublicQueryGetRequest/members/authorization"
+    },
+    {
+      "op": "copy",
+      "path": "/shapes/com.convex.functions#PublicQueryAtTsPostRequest/members/authorization",
+      "from": "/shapes/com.convex.functions#PublicQueryGetRequest/members/authorization"
+    },
+    {
+      "op": "copy",
+      "path": "/shapes/com.convex.functions#PublicQueryBatchPostRequest/members/authorization",
+      "from": "/shapes/com.convex.functions#PublicQueryGetRequest/members/authorization"
+    },
+    {
+      "op": "copy",
+      "path": "/shapes/com.convex.functions#PublicMutationPostRequest/members/authorization",
+      "from": "/shapes/com.convex.functions#PublicQueryGetRequest/members/authorization"
+    },
+    {
+      "op": "copy",
+      "path": "/shapes/com.convex.functions#PublicActionPostRequest/members/authorization",
+      "from": "/shapes/com.convex.functions#PublicQueryGetRequest/members/authorization"
+    },
+    {
+      "op": "copy",
+      "path": "/shapes/com.convex.functions#PublicFunctionPostWithPathRequest/members/authorization",
+      "from": "/shapes/com.convex.functions#PublicQueryGetRequest/members/authorization"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PublicFunctionPostRequest/members/authorization",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Authorization",
+          "smithy.api#sensitive": {},
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Full Authorization header (`Convex <admin key>`)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PublicFunctionPost/errors",
+      "value": [
+        {
+          "target": "com.convex.functions#BadAdminKey"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.functions#PublicFunctionPost/traits/smithy.api#documentation",
+      "value": "Run a function with admin authorization. Set componentPath to call a function in a mounted component. Check status even on HTTP 200."
+    }
+  ]
+}
