@@ -109,6 +109,7 @@
  * shows only as `null`. The members a shorthand names without a value are
  * left untyped without one.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 
@@ -229,7 +230,13 @@ const splitRow = (line: string): string[] =>
     .map((cell) => cell.replace(/\\\|/g, "|").trim());
 
 /** Every twin opens with a pointer to the index, quoted above its title. */
-const INDEX_POINTER = /^> ## Documentation Index\n(?:>.*\n)*/;
+const INDEX_POINTER = /^\n*> ## Documentation Index\n(?:>.*\n)*/;
+
+/** YAML front matter above the pointer (since 2026-12, a search hint for agents). */
+const FRONT_MATTER = /^---\n(?:.*\n)*?---\n/;
+
+/** Blank a page's preamble, keeping its line count so line numbers still match the file. */
+const blank = (preamble: string) => preamble.replace(/.+/g, "");
 
 const readPage = (page: string, markdown: string): Section[] => {
   const top: Section = {
@@ -294,9 +301,7 @@ const readPage = (page: string, markdown: string): Section[] => {
     table = undefined;
   };
 
-  const lines = markdown
-    .replace(INDEX_POINTER, (pointer) => pointer.replace(/.+/g, ""))
-    .split("\n");
+  const lines = markdown.replace(FRONT_MATTER, blank).replace(INDEX_POINTER, blank).split("\n");
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i]!;
     const line = i + 1;

@@ -21,6 +21,7 @@
  * if (event.type === "instance.status.updated") event.data.status;
  * ```
  */
+
 import { fromBase64 } from "@distilled.cloud/core/base64";
 import * as CoreCrypto from "@distilled.cloud/core/crypto";
 import * as Effect from "effect/Effect";

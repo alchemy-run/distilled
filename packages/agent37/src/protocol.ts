@@ -1,14 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import type { EncodeArgs, ErrorOf, Operation } from "@distilled.cloud/core/protocol";
-import { invalidHostLabel } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  type RestErrorInfo,
-  type RestParseErrorInfo,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * Agent37 protocols -- hand-written.
  *
@@ -33,6 +22,18 @@ import {
  *                service's classes, then the shared HTTP-status classes, then
  *                {@link UnknownAgent37Error}.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
+import type { EncodeArgs, ErrorOf, Operation } from "@distilled.cloud/core/protocol";
+import { invalidHostLabel } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";

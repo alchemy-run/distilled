@@ -9,6 +9,7 @@
  * server closes it. An event whose data is not JSON fails with the SDK's
  * parse error.
  */
+
 import type { CollectedBody, StreamFraming } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import * as Sse from "effect/encoding/Sse";

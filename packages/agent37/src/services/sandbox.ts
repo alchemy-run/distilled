@@ -343,7 +343,7 @@ export interface CreateTemplateRequest {
   registry_auth?: TemplateRegistryAuth | undefined;
   /** Optional free-text description. */
   description?: string | undefined;
-  /** The port the bare instance URL (`https://{instanceId}.agent37.app`) routes to. Your service must bind it on `0.0.0.0`, not only localhost. Creation never waits for it to open, so poll health (or your own endpoint) to know when your service is up. An integer 1 to 65535. Only `22022` (SSH) is rejected, because the platform injects its own SSH server there; every other port is yours, `8080` and `3000` included. Omitted, the bare URL falls back to `3737` (right for images built on the Hermes base image, whose gateway serves it). A private sandbox can listen on nothing and be driven by exec, but its main process must still stay running. Every other port needs no declaration: it is already reachable at `https://{instanceId}-{port}.agent37.app`. With auto-sleep on, a sandbox nothing ever requests only wakes by an explicit `start`. */
+  /** The port the bare instance URL (`https://{instanceId}.agent37.app`) routes to. Your service must bind it on `0.0.0.0`, not only localhost. Creation never waits for it to open, so poll health (or your own endpoint) to know when your service is up. An integer 1 to 65535. Only `22022` (SSH) and `22023` (the terminal in the dashboard) are rejected, because the platform answers those two itself; every other port is yours, `8080` and `3000` included. Omitted, the bare URL falls back to `3737` (right for images built on the Hermes base image, whose gateway serves it). A private sandbox can listen on nothing and be driven by exec, but its main process must still stay running. Every other port needs no declaration: it is already reachable at `https://{instanceId}-{port}.agent37.app`. With auto-sleep on, a sandbox nothing ever requests only wakes by an explicit `start`. */
   default_port?: number | undefined;
   /** The command the instance runs, replacing the image's own `ENTRYPOINT` and `CMD`. Exactly what `docker run --entrypoint` does. An array of arguments, not a shell line: `["/bin/sh", "-c", "node server.js"]`. Omitted, the image decides, which is what you want for an image you built. Set it to run a stock image you did not build, like `node:24-slim`, whose own command opens a REPL and exits. Changing it publishes a new revision, so a pin freezes the command along with the image. */
   entrypoint?: CreateTemplateRequestEntrypointList | undefined;
@@ -500,7 +500,7 @@ export interface DeleteWebhookResponse {
   id: string;
   deleted: boolean;
 }
-/** Your key/value pairs, up to 4 KB serialized. The object replaces the stored one, it is not merged. `null` or `{}` clears it. */
+/** Your key/value pairs, up to 4 KB serialized. The keys you send are merged into the stored object: a key it already has takes the new value, and the rest stay. `null` or `{}` clears the whole object. */
 export type EditInstanceRequestMetadataMap = { [key: string]: string | null | undefined };
 export type EditInstanceRequestEnvMap = {
   [key: string]: string | Redacted.Redacted<string> | null | undefined;
@@ -1061,7 +1061,7 @@ export interface RunInstanceCronRequest {
 export interface SendFeedbackRequest {
   /** The feedback, in plain text, up to 4,000 characters. */
   message: string;
-  /** One of `bug`, `feature`, `docs`, or `other`. */
+  /** One of `bug`, `feature`, `docs`, `other`, or `incident`. `incident` pages our on-call engineer and needs paging on your contract. */
   kind?: string | undefined;
   /** The instance the feedback is about, if any. It must belong to your workspace. */
   instance_id?: string | undefined;
@@ -2204,7 +2204,7 @@ export const runInstanceCron: API.OperationMethod<
 }));
 
 export type SendFeedbackError = Agent37OpError;
-/** Send feedback Tell the Agent37 team about a bug, a missing feature, or a gap in these docs, straight from your agent. */
+/** Page us in an outage If your contract includes paging, send `"kind": "incident"` when production is down. It rings our on-call engineer right away, and **Page Agent37** in the dashboard sidebar does the same. Say what is failing, since when, and which instances. Without paging on your contract the call answers `403 forbidden`; send it as `bug` instead. */
 export const sendFeedback: API.OperationMethod<
   SendFeedbackRequest,
   SendFeedbackResponse,
