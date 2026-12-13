@@ -108,6 +108,8 @@ export interface Key {
   srn?: string | undefined;
   /** ID of the Project containing the key. (UUID format) */
   project_id?: string | undefined;
+  /** ID of the Organization containing the key. (UUID format) */
+  organization_id?: string | undefined;
   /** Name of the key. */
   name?: string | undefined;
   /** Key usage. See the `Key.Usage` enum for a description of possible values. */
@@ -1009,6 +1011,7 @@ function __c1(j: number): any {
           id: S.optional(S.String),
           srn: S.optional(S.String),
           project_id: S.optional(S.String),
+          organization_id: S.optional(S.String),
           name: S.optional(S.String),
           usage: S.optional(__S(4, __c1, 0)),
           state: S.optional(S.String),

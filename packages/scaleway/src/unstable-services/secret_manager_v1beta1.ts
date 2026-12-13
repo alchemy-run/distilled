@@ -123,6 +123,8 @@ export interface Secret {
   id?: string | undefined;
   /** The SRN of the secret. */
   srn?: string | undefined;
+  /** ID of the Organization containing the secret. (UUID format) */
+  organization_id?: string | undefined;
   /** ID of the Project containing the secret. (UUID format) */
   project_id?: string | undefined;
   /** Name of the secret. */
@@ -1084,6 +1086,7 @@ function __c16(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           srn: S.optional(S.String),
+          organization_id: S.optional(S.String),
           project_id: S.optional(S.String),
           name: S.optional(S.String),
           status: S.optional(S.String),

@@ -39,7 +39,6 @@ export * as rdbEncryptionV1 from "./rdb_encryption_v1.ts";
 export * as rdbV1 from "./rdb_v1.ts";
 export * as redisV1 from "./redis_v1.ts";
 export * as registryV1 from "./registry_v1.ts";
-export * as resellerV1 from "./reseller_v1.ts";
 export * as vpcGwV2 from "./vpc_gw_v2.ts";
 export * as vpcPrivateNetworkWithNicsV2 from "./vpc_private_network_with_nics_v2.ts";
 export * as vpcRoutesWithNexthopV2 from "./vpc_routes_with_nexthop_v2.ts";

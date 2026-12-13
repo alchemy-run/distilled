@@ -63,6 +63,7 @@ export type ResourceType =
   | "mnq_nats_account"
   | "sbs_volume"
   | "sbs_snapshot"
+  | "iam_ssh_key"
   | "serverless_job_definition"
   | "serverless_sqldb_database"
   | "serverless_sqldb_backup"
@@ -144,6 +145,10 @@ export interface BrmServerInfo {
   /** IP address of the Baremetal server. */
   ip?: string | undefined;
 }
+export interface IamSSHKeyInfo {
+  /** Fingerprint of the SSH key. */
+  fingerprint?: string | undefined;
+}
 export type ObsDatasourceInfoDataType = "unknown_data_type" | "metrics" | "logs" | "traces";
 export interface ObsDatasourceInfo {
   /** Type of data handled by the OBS datasource. */
@@ -175,27 +180,29 @@ export interface Resource {
   zone?: string | null | undefined;
   /** Locality the resource is in if this is a regional resource. Precisely one of global, zone, region can be set. */
   region?: string | null | undefined;
-  /** Additional information for a VPC Private Network. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Additional information for a VPC Private Network. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   vpc_private_network_info?: VpcPrivateNetworkInfo | null | undefined;
-  /** Additional information for a Serverless Function. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Additional information for a Serverless Function. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   serverless_functions_function_info?: ServerlessFunctionsFunctionInfo | null | undefined;
-  /** Additional information for a Serverless Container. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Additional information for a Serverless Container. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   serverless_containers_container_info?: ServerlessContainersContainerInfo | null | undefined;
-  /** Additional information for a Serverless SQL database backup. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Additional information for a Serverless SQL database backup. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   serverless_sqldb_backup_info?: ServerlessSqldbBackupInfo | null | undefined;
-  /** Additional information for a Baremetal server. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Additional information for a Baremetal server. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   baremetal_server_info?: BrmServerInfo | null | undefined;
-  /** Additional information for an OBS datasource. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Additional information for an IAM SSH key. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  iam_ssh_key_info?: IamSSHKeyInfo | null | undefined;
+  /** Additional information for an OBS datasource. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   obs_datasource_info?: ObsDatasourceInfo | null | undefined;
-  /** Additional information for an OBS exporter. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Additional information for an OBS exporter. Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   obs_exporter_info?: ObsExporterInfo | null | undefined;
   /** Creation date. (RFC 3339 format) */
   created_at?: string | null | undefined;
   /** Last update date. (RFC 3339 format) */
   updated_at?: string | null | undefined;
-  /** Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   wofl_definition_info?: WoflDefinitionInfo | null | undefined;
-  /** Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
+  /** Precisely one of vpc_private_network_info, serverless_functions_function_info, serverless_containers_container_info, serverless_sqldb_backup_info, baremetal_server_info, iam_ssh_key_info, obs_datasource_info, obs_exporter_info, wofl_definition_info, wofl_run_info can be set. */
   wofl_run_info?: WoflDefinitionInfo | null | undefined;
 }
 /** Top resources found. */
@@ -217,7 +224,7 @@ export const searchResources: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2, __c0, 2) as any as S.Schema<SearchResourcesRequest>,
-    output: __S(12, __c0, 12) as any as S.Schema<SearchResourcesResponse>,
+    output: __S(13, __c0, 13) as any as S.Schema<SearchResourcesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -293,22 +300,28 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          fingerprint: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IamSSHKeyInfo" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObsDatasourceInfo" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           destination_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObsExporterInfo" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           workflow_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "WoflDefinitionInfo" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -324,20 +337,21 @@ function __c0(j: number): any {
           serverless_containers_container_info: S.optional(S.NullOr(__S(4, __c0, 4))),
           serverless_sqldb_backup_info: S.optional(S.NullOr(__S(5, __c0, 5))),
           baremetal_server_info: S.optional(S.NullOr(__S(6, __c0, 6))),
-          obs_datasource_info: S.optional(S.NullOr(__S(7, __c0, 7))),
-          obs_exporter_info: S.optional(S.NullOr(__S(8, __c0, 8))),
+          iam_ssh_key_info: S.optional(S.NullOr(__S(7, __c0, 7))),
+          obs_datasource_info: S.optional(S.NullOr(__S(8, __c0, 8))),
+          obs_exporter_info: S.optional(S.NullOr(__S(9, __c0, 9))),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
-          wofl_definition_info: S.optional(S.NullOr(__S(9, __c0, 9))),
-          wofl_run_info: S.optional(S.NullOr(__S(9, __c0, 9))),
+          wofl_definition_info: S.optional(S.NullOr(__S(10, __c0, 10))),
+          wofl_run_info: S.optional(S.NullOr(__S(10, __c0, 10))),
         }),
       ).annotate({ identifier: "Resource" });
-    case 11:
-      return S.Array(__S(10, __c0, 10));
     case 12:
+      return S.Array(__S(11, __c0, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(11, __c0, 11),
+          resources: __S(12, __c0, 12),
           next_page_token: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchResourcesResponse" });
