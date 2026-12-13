@@ -1,4 +1,6 @@
 import { createHmac } from "node:crypto";
+import type { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
+import * as TimingSafeEqualNode from "@distilled.cloud/core/timing-safe-equal-node";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
@@ -12,6 +14,9 @@ const TIMESTAMP = "1614265330";
 const PAYLOAD = '{"test": 2432232314}';
 const SIGNATURE = "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=";
 
+const run = <A, E>(effect: Effect.Effect<A, E, TimingSafeEqual>) =>
+  Effect.runPromise(effect.pipe(Effect.provide(TimingSafeEqualNode.layer)));
+
 const headers = { id: ID, timestamp: TIMESTAMP, signature: SIGNATURE };
 
 const sign = (id: string, timestamp: string, payload: string) =>
@@ -19,18 +24,16 @@ const sign = (id: string, timestamp: string, payload: string) =>
     .update(`${id}.${timestamp}.${payload}`)
     .digest("base64")}`;
 
-const failure = <A, E>(effect: Effect.Effect<A, E>) =>
-  Effect.runPromise(Effect.flip(effect)) as Promise<E & { _tag: string; message: string }>;
+const failure = <A, E>(effect: Effect.Effect<A, E, TimingSafeEqual>) =>
+  run(Effect.flip(effect)) as Promise<E & { _tag: string; message: string }>;
 
 describe("verifySignature", () => {
   test("accepts the docs example delivery", async () => {
-    await Effect.runPromise(
-      verifySignature({ payload: PAYLOAD, headers, secret: SECRET, toleranceSeconds: 0 }),
-    );
+    await run(verifySignature({ payload: PAYLOAD, headers, secret: SECRET, toleranceSeconds: 0 }));
   });
 
   test("accepts a Redacted secret, a secret without whsec_, and byte payloads", async () => {
-    await Effect.runPromise(
+    await run(
       verifySignature({
         payload: new TextEncoder().encode(PAYLOAD),
         headers,
@@ -46,7 +49,7 @@ describe("verifySignature", () => {
       "Svix-Timestamp": TIMESTAMP,
       "Svix-Signature": SIGNATURE,
     });
-    await Effect.runPromise(
+    await run(
       verifySignature({
         payload: PAYLOAD,
         headers: fetchHeaders,
@@ -54,7 +57,7 @@ describe("verifySignature", () => {
         toleranceSeconds: 0,
       }),
     );
-    await Effect.runPromise(
+    await run(
       verifySignature({
         payload: PAYLOAD,
         headers: {
@@ -69,7 +72,7 @@ describe("verifySignature", () => {
   });
 
   test("accepts a header carrying several signatures when one matches", async () => {
-    await Effect.runPromise(
+    await run(
       verifySignature({
         payload: PAYLOAD,
         headers: { ...headers, signature: `v1,bm90IGl0 v2,abc ${SIGNATURE}` },
@@ -131,7 +134,7 @@ describe("verifySignature", () => {
 
   test("accepts a fresh delivery under the default tolerance", async () => {
     const now = String(Math.floor(Date.now() / 1000));
-    await Effect.runPromise(
+    await run(
       verifySignature({
         payload: PAYLOAD,
         headers: { id: ID, timestamp: now, signature: sign(ID, now, PAYLOAD) },
@@ -175,7 +178,7 @@ describe("constructEvent", () => {
         },
       },
     });
-    const event: WebhookEvent = await Effect.runPromise(
+    const event: WebhookEvent = await run(
       constructEvent({
         payload,
         headers: { id: ID, timestamp: TIMESTAMP, signature: sign(ID, TIMESTAMP, payload) },

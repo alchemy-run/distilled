@@ -1,5 +1,6 @@
 import { reveal } from "@distilled.cloud/core/redacted";
 import * as StandardWebhooks from "@distilled.cloud/core/standard-webhooks";
+import type { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 /**
  * Resend webhook verification -- hand-written.
  *
@@ -97,7 +98,7 @@ export const verifySignature = ({
   headers,
   secret,
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
-}: VerifySignatureOptions): Effect.Effect<void, ResendWebhookSignatureError> =>
+}: VerifySignatureOptions): Effect.Effect<void, ResendWebhookSignatureError, TimingSafeEqual> =>
   Effect.gen(function* () {
     const key = StandardWebhooks.secretKey(reveal(secret));
     if (key === undefined) {
@@ -131,7 +132,11 @@ const payloadParseError = (message: string, cause?: unknown) =>
  */
 export const constructEvent = (
   options: ConstructEventOptions,
-): Effect.Effect<WebhookEvent, ResendWebhookSignatureError | ResendWebhookPayloadParseError> =>
+): Effect.Effect<
+  WebhookEvent,
+  ResendWebhookSignatureError | ResendWebhookPayloadParseError,
+  TimingSafeEqual
+> =>
   Effect.gen(function* () {
     yield* verifySignature(options);
     const parsed: unknown = yield* Effect.try({

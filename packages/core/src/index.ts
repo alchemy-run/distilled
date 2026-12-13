@@ -23,6 +23,7 @@ export * as ProtocolHttp from "./protocol-http.ts";
 export * as ProtocolRest from "./protocol-rest.ts";
 export { Query } from "./query.ts";
 export * as Crypto from "./crypto.ts";
+export * as TimingSafeEqual from "./timing-safe-equal.ts";
 export * as ResponseValidation from "./response-validation.ts";
 export * as Retry from "./retry.ts";
 export * as RetryAfter from "./retry-after.ts";
