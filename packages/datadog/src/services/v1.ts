@@ -7553,9 +7553,9 @@ export interface SyntheticsTestOptionsMonitorOptions {
     | SyntheticsTestOptionsMonitorOptionsNotificationPresetName
     | (string & {})
     | undefined;
-  /** Time interval before renotifying if the test is still failing (in minutes). */
+  /** Minimum wait in minutes from the last notification. The monitor can re-notify only if its current status allows it. If the stored value is `0` or the field is absent from the stored configuration, the monitor does not re-notify. */
   renotify_interval?: number | undefined;
-  /** The number of times to renotify if the test is still failing. */
+  /** Maximum number of re-notifications for the monitor's current status, at the configured `renotify_interval`. If this field is `0` or absent in the saved configuration, there is no cap. Re-notification requires a positive `renotify_interval`. */
   renotify_occurrences?: number | undefined;
 }
 /** The RUM data collection settings for the Synthetic browser test. **Note:** There are 3 ways to format RUM settings: `{ isEnabled: false }` RUM data is not collected. `{ isEnabled: true }` RUM data is collected from the Synthetic test's default application. `{ isEnabled: true, applicationId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", clientTokenId: 12345 }` RUM data is collected using the specified application. */
@@ -10029,8 +10029,8 @@ export interface SyntheticsCIBatchMetadata {
   ci?: SyntheticsCIBatchMetadataCI | undefined;
   git?: SyntheticsCIBatchMetadataGit | undefined;
 }
-/** Determines whether the batch has passed, failed, or is in progress. */
-export type SyntheticsBatchStatus = "passed" | "skipped" | "failed";
+/** Status of a CI batch or an individual run. A batch status is `in_progress`, `passed`, or `failed`. An individual run status can also be `skipped`. */
+export type SyntheticsBatchStatus = "passed" | "skipped" | "failed" | "in_progress";
 /** Type of the Synthetic test. */
 export type SyntheticsTestDetailsType = "api" | "browser" | "mobile" | "network";
 /** Object with the results of a Synthetic batch. */
@@ -11356,7 +11356,7 @@ export type SyntheticsTriggerCITestsResponseResultsList = Array<SyntheticsTrigge
 export type SyntheticsTriggerCITestsResponseTriggeredCheckIdsList = Array<string>;
 /** Object containing information about the tests triggered. */
 export interface SyntheticsTriggerCITestsResponse {
-  /** The public ID of the batch triggered. */
+  /** The CI batch ID, or `null` if no CI batch was created. */
   batch_id?: string | null | undefined;
   /** List of Synthetic locations. */
   locations?: SyntheticsTriggerCITestsResponseLocationsList | undefined;
@@ -12374,7 +12374,7 @@ export const createSLOCorrection: API.OperationMethod<
 }));
 
 export type CreateSyntheticsAPITestError = BadRequest | Forbidden | DatadogOpError;
-/** Create an API test Create a Synthetic API test. */
+/** Create an API test Create a Synthetic API test. Set `status` to `paused` to create the test without enabling scheduled runs. If you omit `status`, it defaults to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint before enabling scheduled runs. */
 export const createSyntheticsAPITest: API.OperationMethod<
   CreateSyntheticsAPITestRequest,
   SyntheticsAPITest,
@@ -12392,7 +12392,7 @@ export const createSyntheticsAPITest: API.OperationMethod<
 }));
 
 export type CreateSyntheticsBrowserTestError = BadRequest | Forbidden | DatadogOpError;
-/** Create a browser test Create a Synthetic browser test. */
+/** Create a browser test Create a Synthetic browser test. Set `status` to `paused` to create the test without enabling scheduled runs. If you omit `status`, it defaults to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint before enabling scheduled runs. */
 export const createSyntheticsBrowserTest: API.OperationMethod<
   CreateSyntheticsBrowserTestRequest,
   SyntheticsBrowserTest,
@@ -13292,7 +13292,7 @@ export const getMobileTest: API.OperationMethod<
 }));
 
 export type GetMonitorError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Get a monitor's details Get details about the specified monitor from your organization. */
+/** Get a monitor's details Get a monitor's configuration and current status. To see when it alerted, recovered, or recorded a re-notification, use the Search events endpoint and filter by `@monitor.id`. */
 export const getMonitor: API.OperationMethod<
   GetMonitorRequest,
   Monitor,
@@ -13544,7 +13544,7 @@ export const getSLOHistory: API.OperationMethod<
 }));
 
 export type GetSyntheticsCIBatchError = NotFound | DatadogOpError;
-/** Get details of batch Get a batch's updated details. */
+/** Get details of batch Get the status and individual results of a CI batch. Use the `batch_id` returned by the Trigger tests from CI/CD pipelines endpoint. Poll while `data.status` is `in_progress`. The batch has finished when `data.status` is `passed` or `failed`. Read `data.results` for individual run statuses. */
 export const getSyntheticsCIBatch: API.OperationMethod<
   GetSyntheticsCIBatchRequest,
   SyntheticsBatchDetails,
@@ -14088,7 +14088,7 @@ export const muteHost: API.OperationMethod<
 }));
 
 export type PatchTestError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Patch a Synthetic test Patch the configuration of a Synthetic test with partial data. */
+/** Patch a Synthetic test Apply JSON Patch operations to specific fields of a saved Synthetic test. Before editing an assertion or step by array index, retrieve the current test configuration to identify the entry you want to change. */
 export const patchTest: API.OperationMethod<
   PatchTestRequest,
   SyntheticsTestDetails,
@@ -14304,7 +14304,7 @@ export const submitServiceCheck: API.OperationMethod<
 }));
 
 export type TriggerCITestsError = BadRequest | DatadogOpError;
-/** Trigger tests from CI/CD pipelines Trigger a set of Synthetic tests for continuous integration. */
+/** Trigger tests from CI/CD pipelines Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside CI/CD, use the Trigger Synthetic tests endpoint. Pass the run IDs in `results[].result_id` to the Poll for test results endpoint to check whether each run passed or failed. */
 export const triggerCITests: API.OperationMethod<
   TriggerCITestsRequest,
   SyntheticsTriggerCITestsResponse,
@@ -14322,7 +14322,7 @@ export const triggerCITests: API.OperationMethod<
 }));
 
 export type TriggerTestsError = BadRequest | DatadogOpError;
-/** Trigger Synthetic tests Trigger a set of Synthetic tests. */
+/** Trigger Synthetic tests Trigger on-demand runs for one or more saved Synthetic tests by public ID. Without overrides, each test runs with its saved configuration. To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint. The response returns run IDs in `results[].result_id`. A test can return more than one run ID. Use the Poll for test results endpoint to check whether each run passed or failed. */
 export const triggerTests: API.OperationMethod<
   TriggerTestsRequest,
   SyntheticsTriggerCITestsResponse,
@@ -14358,7 +14358,7 @@ export const unmuteHost: API.OperationMethod<
 }));
 
 export type UpdateAPITestError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Edit an API test Edit the configuration of a Synthetic API test. */
+/** Edit an API test Update the configuration of a saved Synthetic API test. To change specific fields, use the Patch a Synthetic test endpoint. */
 export const updateAPITest: API.OperationMethod<
   UpdateAPITestRequest,
   SyntheticsAPITest,
@@ -14412,7 +14412,7 @@ export const updateAzureIntegration: API.OperationMethod<
 }));
 
 export type UpdateBrowserTestError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Edit a browser test Edit the configuration of a Synthetic browser test. */
+/** Edit a browser test Update the configuration of a saved Synthetic browser test. To change specific fields, use the Patch a Synthetic test endpoint. */
 export const updateBrowserTest: API.OperationMethod<
   UpdateBrowserTestRequest,
   SyntheticsBrowserTest,
@@ -14763,7 +14763,7 @@ export const updateSLOCorrection: API.OperationMethod<
 }));
 
 export type UpdateTestPauseStatusError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Pause or start a test Pause or start a Synthetic test by changing the status. */
+/** Pause or start a test Change whether a saved Synthetic test runs on a schedule. Set `new_status` to `live` to enable scheduled runs or `paused` to stop them. To start an on-demand run without changing the schedule, use the Trigger Synthetic tests endpoint. */
 export const updateTestPauseStatus: API.OperationMethod<
   UpdateTestPauseStatusRequest,
   UpdateTestPauseStatusResponse,
