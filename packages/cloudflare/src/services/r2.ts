@@ -54,7 +54,13 @@ export class BucketAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10004 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BucketNotEmpty
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -65,7 +71,13 @@ export class BucketNotEmpty
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: { includes: "is not empty" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BucketNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -76,7 +88,13 @@ export class BucketNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10085 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** R2 blocks creating a bucket under a name deleted less than a minute ago (409 "same-name recreation is blocked until <time>"). */
 export class BucketRecreationBlocked
@@ -88,7 +106,13 @@ export class BucketRecreationBlocked
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: { includes: "same-name recreation is blocked" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CustomDomainInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -99,7 +123,13 @@ export class CustomDomainInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 409, message: { includes: "in use" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DomainNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -110,7 +140,13 @@ export class DomainNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10053 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class EventNotificationConfigNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -124,7 +160,13 @@ export class EventNotificationConfigNotFound
       },
     ),
     [{ code: 11011 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class EventNotificationRuleConflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -135,7 +177,13 @@ export class EventNotificationRuleConflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 11020 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -146,7 +194,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidBucketName
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -157,7 +211,13 @@ export class InvalidBucketName
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10005 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidEventNotificationConfig
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -171,7 +231,13 @@ export class InvalidEventNotificationConfig
       },
     ),
     [{ code: 11014 }, { code: 11019 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidRoute
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -182,7 +248,13 @@ export class InvalidRoute
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidUpstreamCredentials
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -193,7 +265,13 @@ export class InvalidUpstreamCredentials
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10063 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NoCorsConfiguration
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -204,7 +282,13 @@ export class NoCorsConfiguration
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10059 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NoEventNotificationConfig
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -215,7 +299,13 @@ export class NoEventNotificationConfig
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 11015 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NoRoute
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -226,7 +316,13 @@ export class NoRoute
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10015 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NoSuchBucket
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -237,7 +333,13 @@ export class NoSuchBucket
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10006 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NoSuchKey
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -248,7 +350,13 @@ export class NoSuchKey
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "specified key does not exist" } }, { code: 10007 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class QueueNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -259,7 +367,13 @@ export class QueueNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 11000 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SuperSlurperJobOperationFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -273,7 +387,13 @@ export class SuperSlurperJobOperationFailed
       },
     ),
     [{ status: 500, message: "Internal Server Error" }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SuperSlurperPreconnectivityFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -287,7 +407,13 @@ export class SuperSlurperPreconnectivityFailed
       },
     ),
     [{ status: 403, message: "Preconnectivity failed, please verify tokens and try again" }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AbortAllSuperSlurperJobRequest {
   accountId: string;

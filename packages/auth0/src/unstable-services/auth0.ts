@@ -42,7 +42,13 @@ export class ActionModuleInUse
         message: "Module cannot be deleted because it is in use by deployed action versions",
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Another action module already has this name: 409 with no `errorCode`, message "Conflict". */
 export class ActionModuleNameTaken
@@ -54,7 +60,13 @@ export class ActionModuleNameTaken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: "Conflict" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The action module does not exist: 404 with no `errorCode`, message "Not Found". */
 export class ActionModuleNotFound
@@ -69,7 +81,13 @@ export class ActionModuleNotFound
       { status: 404, message: "Not Found" },
       { status: 404, message: "Tenant does not exist." },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BadRequest
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -84,7 +102,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: BadRequestSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The client (application) does not exist: 404 `inexistent_client`. */
@@ -101,7 +122,10 @@ export class ClientNotFound
     [{ status: 404, body: { "/errorCode": "inexistent_client" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly errorCode: string;
   declare readonly body?: NotFoundSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The tenant already holds a client profile (one per tenant): 403 `too_many_entities` "You reached the limit of entities of this type for this tenant.". */
@@ -114,7 +138,13 @@ export class ClientProfileLimitExceeded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, body: { "/errorCode": "too_many_entities" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The client profile does not exist: 404 `resource_not_found` "Client profile not found.". */
 export class ClientProfileNotFound
@@ -126,7 +156,13 @@ export class ClientProfileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Client profile not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -141,7 +177,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ConflictSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Consent signing keys (Early Access) are not enabled for the tenant: 403 "This feature is not enabled for this tenant.". */
@@ -158,7 +197,10 @@ export class ConsentSigningKeysNotEnabled
     [{ status: 403, message: { includes: "This feature is not enabled for this tenant" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly errorCode: string;
   declare readonly body?: ForbiddenSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -174,7 +216,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ForbiddenSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -194,7 +239,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: NotFoundSchema | Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** A client is already associated with the organization: 409 "One or more clients are already associated with this organization.". */
@@ -214,7 +262,10 @@ export class OrganizationClientAlreadyExists
     [{ status: 409, message: { includes: "already associated with this organization" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly errorCode: string;
   declare readonly body?: ConflictSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The client is not associated with the organization: 404 with no `errorCode`, "No client found by that id" (PATCH: "No client association found by that id"). */
@@ -234,7 +285,10 @@ export class OrganizationClientNotFound
     ],
   )
 {
+  declare readonly message: string;
+  declare readonly errorCode: string;
   declare readonly body?: NotFoundSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The organization does not exist: 404 with no `errorCode`, message "No organization found by that id or name" (sub-resources: "No organization found by that id"). */
@@ -251,7 +305,10 @@ export class OrganizationNotFound
     [{ status: 404, message: { includes: "No organization found by that id" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly errorCode: string;
   declare readonly body?: NotFoundSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** A policy with this resource, consumer and consumer selector exists: 409 "policy with this resource, consumer, and consumer_selector already exists for this tenant". */
@@ -264,7 +321,13 @@ export class RateLimitPolicyAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The rate limit policy does not exist: 404 "not found" on `/rate-limit-policies/{id}`. */
 export class RateLimitPolicyNotFound
@@ -276,7 +339,13 @@ export class RateLimitPolicyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -287,7 +356,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The user attribute profile does not exist: 404 "User attribute profile not found.". */
 export class UserAttributeProfileNotFound
@@ -299,7 +374,13 @@ export class UserAttributeProfileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "User attribute profile not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AdvanceExperimentRampRequest {
   /** The ID of the experiment to advance. */

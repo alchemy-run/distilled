@@ -52,6 +52,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body4
     | Error400Body2
@@ -65,6 +67,7 @@ export class BadRequest
     | Error400Body7
     | Error400Body10
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -86,7 +89,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | Error403 | Error403Body3 | Error403Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -102,7 +108,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -129,6 +138,8 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error422Body3
     | Error422Body
@@ -140,6 +151,7 @@ export class UnprocessableEntity
     | Error422
     | Error422Body7
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** An array of one or more CC: emails to which notifications are sent. If you omit this parameter, a notification is sent to all CC: email addresses that are part of the invoice.<blockquote><strong>Note:</strong> Valid values are email addresses in the `additional_recipients` value associated with the invoice.</blockquote> */

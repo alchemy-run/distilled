@@ -106,7 +106,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Cloudflare temporarily refuses to create an application (`can't create application at this time`); the same request succeeds when retried. */
 export class ContainerApplicationCreateUnavailable
@@ -121,7 +127,13 @@ export class ContainerApplicationCreateUnavailable
       },
     ),
     [{ message: { includes: "can't create application at this time" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class ContainerApplicationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -135,7 +147,13 @@ export class ContainerApplicationNotFound
       { code: 1609, message: { includes: "Container application not found" } },
       { code: 1609, message: { includes: "APPLICATION_NOT_FOUND" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The image is invalid or does not exist in this account. */
 export class ContainerImagePreparationInvalidImage
@@ -159,7 +177,13 @@ export class ContainerImagePreparationInvalidImage
       },
       { status: 400, code: 1000, message: { includes: "image does not exist in this account" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DurableObjectAlreadyHasApplication
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -173,7 +197,13 @@ export class DurableObjectAlreadyHasApplication
       },
     ),
     [{ code: 1608, message: { includes: "DURABLE_OBJECT_ALREADY_HAS_APPLICATION" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DurableObjectCheckError
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -184,7 +214,13 @@ export class DurableObjectCheckError
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1000, message: { includes: "checking the application durable object" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Durable Object namespace is not visible to the containers API. Right after a Worker upload creates the namespace this is transient; retry. */
 export class DurableObjectNamespaceNotFound
@@ -199,7 +235,13 @@ export class DurableObjectNamespaceNotFound
       },
     ),
     [{ status: 400, message: { includes: "Durable Object namespace was not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DurableObjectNotContainerEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -213,7 +255,13 @@ export class DurableObjectNotContainerEnabled
       },
     ),
     [{ code: 1607, message: { includes: "DURABLE_OBJECT_NOT_CONTAINER_ENABLED" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The image preparation request is forbidden. */
 export class Forbidden
@@ -225,7 +273,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidRoute
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -236,7 +290,13 @@ export class InvalidRoute
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003, message: { includes: "Could not route" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface UserSSHPublicKey {
   /** An SSH public key. */

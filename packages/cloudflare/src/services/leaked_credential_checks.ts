@@ -40,7 +40,13 @@ export class DetectionAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DetectionNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -51,7 +57,13 @@ export class DetectionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 11002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DetectionQuotaExceeded
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -62,7 +74,13 @@ export class DetectionQuotaExceeded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 50001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -73,7 +91,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LeakedCredentialChecksDisabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -87,7 +111,13 @@ export class LeakedCredentialChecksDisabled
       },
     ),
     [{ code: 11001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateDetectionRequest {
   /** Defines an identifier. */

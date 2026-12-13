@@ -43,7 +43,13 @@ export class WebPubSubAccessDenied
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401 }, { status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection does not exist in the hub (HTTP 404 with an empty body). */
 export class WebPubSubConnectionNotFound
@@ -55,7 +61,13 @@ export class WebPubSubConnectionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The group has no connections in the hub (HTTP 404 with an empty body). */
 export class WebPubSubGroupNotFound
@@ -67,7 +79,13 @@ export class WebPubSubGroupNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection does not hold the permission (HTTP 404 with an empty body). */
 export class WebPubSubPermissionNotGranted
@@ -79,7 +97,13 @@ export class WebPubSubPermissionNotGranted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The user has no connections in the hub (HTTP 404 with an empty body). */
 export class WebPubSubUserNotFound
@@ -91,7 +115,13 @@ export class WebPubSubUserNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Target groups */
 export type AddConnectionsToGroupsRequestGroupsList = Array<string>;

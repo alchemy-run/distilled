@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The workspace's plan, or the API key, does not allow this environment setting. Hobby workspaces get 403 for `protectedStatus` and `networkIsolationEnabled`, which need the Pro plan. */
@@ -67,7 +73,12 @@ export class EnvironmentSettingForbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -82,7 +93,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Environment IP allow lists are only available for Enterprise workspaces. */
@@ -98,7 +112,9 @@ export class IpAllowListRequiresEnterprise
     [{ status: 400, message: { includes: "only available for Enterprise workspaces" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -114,7 +130,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddDiskRequest {

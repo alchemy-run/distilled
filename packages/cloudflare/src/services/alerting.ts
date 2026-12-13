@@ -93,7 +93,13 @@ export class FiltersRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 17103 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The SQL API rejected a `custom_analytics` alert query. */
 export class InvalidAlertQuery
@@ -105,7 +111,13 @@ export class InvalidAlertQuery
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 17203 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidAlertType
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -116,7 +128,13 @@ export class InvalidAlertType
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 17004 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A filter key is invalid, missing or out of range for the alert type (e.g. a `custom_analytics` threshold without `alert_trigger_preferences_short_window`, or a window under 1m, which Cloudflare reports without a code). */
 export class InvalidPolicyFilters
@@ -134,7 +152,13 @@ export class InvalidPolicyFilters
         message: { includes: "unable to parse conditions: alert_trigger_preferences" },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidRoute
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -145,7 +169,13 @@ export class InvalidRoute
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidSilence
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -156,7 +186,13 @@ export class InvalidSilence
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "invalid silence" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidWebhookId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -167,7 +203,13 @@ export class InvalidWebhookId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "invalid Webhook ID" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MechanismRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -178,7 +220,13 @@ export class MechanismRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 17102 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PolicyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -189,7 +237,13 @@ export class PolicyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "Policy not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SilenceAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -200,7 +254,13 @@ export class SilenceAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 15000 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SilenceNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -211,7 +271,13 @@ export class SilenceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "silence not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WebhookNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -222,7 +288,13 @@ export class WebhookNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "Webhook not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WebhookTestFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -236,7 +308,13 @@ export class WebhookTestFailed
       { code: 0, message: { includes: "Webhook test failed" } },
       { status: 422, message: { includes: "Webhook test request failed" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateDestinationPagerdutyRequest {
   /** The account id */

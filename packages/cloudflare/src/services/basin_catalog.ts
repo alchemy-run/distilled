@@ -44,7 +44,13 @@ export class CatalogSnapshotExpirationDisabled
       },
     ).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "catalog-level snapshot expiration must be enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateCredentialsRequest {
   /** Use this to identify the account. */

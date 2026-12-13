@@ -109,7 +109,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LoadBalancerNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -120,7 +126,13 @@ export class LoadBalancerNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LoadBalancingNotEnabledForZone
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -134,7 +146,13 @@ export class LoadBalancingNotEnabledForZone
       },
     ),
     [{ code: 1002, message: { includes: "load balancing not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MonitorGroupInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -145,7 +163,13 @@ export class MonitorGroupInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "still referenced" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MonitorGroupNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -156,7 +180,13 @@ export class MonitorGroupNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MonitorGroupsNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -167,7 +197,13 @@ export class MonitorGroupsNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "monitor groups not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MonitorIntervalOutOfRange
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -178,7 +214,13 @@ export class MonitorIntervalOutOfRange
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "interval is not in range" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MonitorInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -189,7 +231,13 @@ export class MonitorInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "still referenced" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MonitorNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -200,7 +248,13 @@ export class MonitorNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PoolAccessFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -211,7 +265,13 @@ export class PoolAccessFailed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "Access Failed" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PoolInUse
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -222,7 +282,13 @@ export class PoolInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "still referenced" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PoolNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -233,7 +299,13 @@ export class PoolNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type PoolsBulkEditRequestNotificationEmail = "";
 export interface BulkPatchPoolsRequest {

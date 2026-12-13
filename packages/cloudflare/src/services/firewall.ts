@@ -57,7 +57,13 @@ export class AccessRuleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10001, message: { includes: "not_found" } }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DuplicateAccessRule
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +74,13 @@ export class DuplicateAccessRule
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10009, message: { includes: "duplicate_of_existing" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DuplicateLockdown
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -79,7 +91,13 @@ export class DuplicateLockdown
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10009, message: { includes: "zonelockdown.api.duplicate_of_existing" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DuplicateUaRule
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -90,7 +108,13 @@ export class DuplicateUaRule
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10009, message: { includes: "firewalluablock.api.duplicate_of_existing" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -101,7 +125,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LockdownNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -112,7 +142,13 @@ export class LockdownNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10001, message: { includes: "zonelockdown.api.not_found" } }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UaRuleNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -123,7 +159,13 @@ export class UaRuleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10001, message: { includes: "firewalluablock.api.not_found" } }, { status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BulkDeleteRulesRequest {
   /** Defines an identifier. */

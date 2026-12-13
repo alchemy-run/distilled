@@ -40,7 +40,12 @@ export class FeatureUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Not a byoc organization" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Region in which the BYOC infrastructure will be located */
 export type CreateByocInfrastructureRequestRegionId =

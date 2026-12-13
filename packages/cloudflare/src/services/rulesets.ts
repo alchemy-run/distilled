@@ -128,7 +128,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PhaseNotEntitled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -139,7 +145,13 @@ export class PhaseNotEntitled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 50002 }, { status: 400, message: { includes: "not entitled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class RulesetNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -150,7 +162,13 @@ export class RulesetNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10003 }, { code: 10001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The rule is not in the ruleset (`could not find rule with public id`), e.g. it was already deleted. */
 export class RulesetRuleNotFound
@@ -162,7 +180,13 @@ export class RulesetRuleNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404, message: { includes: "could not find rule" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface RulesCreateRequestBodyBlockRulePositionBeforePosition {
   /** The ID of another rule to place the rule before. An empty value causes the rule to be placed at the top. */

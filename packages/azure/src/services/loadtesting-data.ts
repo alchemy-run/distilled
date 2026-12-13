@@ -43,7 +43,13 @@ export class LoadTestFileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "TestFileNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Azure Load Testing data plane: the test does not exist. Azure error code: `TestNotFound` / */
 export class LoadTestNotFound
@@ -55,7 +61,13 @@ export class LoadTestNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "TestNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Azure Load Testing data plane: the test run does not exist. Azure error code: `TestRunNotFound` / */
 export class LoadTestRunNotFound
@@ -67,7 +79,13 @@ export class LoadTestRunNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "TestRunNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CloneLoadTestAdministrationTestRequest {
   endpoint: string;

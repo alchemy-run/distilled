@@ -38,7 +38,9 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -53,7 +55,9 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The device invite does not exist: it was deleted, its device was deleted, or the ID is malformed (Tailscale answers HTTP 400 with `invalid invite`). */
@@ -65,7 +69,12 @@ export class DeviceInviteNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "invalid invite" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tailnet's billing plan does not include this feature (HTTP 403 or 400, 'feature not available on current billing plan' or 'current plan does not allow'). */
 export class FeatureNotAvailable
@@ -85,7 +94,9 @@ export class FeatureNotAvailable
     ],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -100,7 +111,9 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -115,7 +128,9 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class PreconditionFailed
@@ -130,7 +145,9 @@ export class PreconditionFailed
     [{ status: 412 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The credential cannot reach this tailnet: the tailnet ID is wrong, or the tailnet is one the credential has no access to (HTTP 404, 'tailnet "<id>" not found'). A missing object in a tailnet the credential can reach is NotFound instead. */
@@ -146,7 +163,9 @@ export class TailnetNotFound
     [{ status: 404, message: { matches: '^tailnet ".*" not found$' } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -161,7 +180,9 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error422Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The operation is only permitted for user-owned keys, such as a user's API access token, and the credential is not one (HTTP 403, 'operation only permitted for user-owned keys'). */
@@ -173,7 +194,12 @@ export class UserOwnedKeyRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "operation only permitted for user-owned keys" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptDeviceInviteRequest {
   /** The URL of the invite (in the form `https://login.tailscale.com/admin/invite/{code}`) or the `{code}` component of the URL. */

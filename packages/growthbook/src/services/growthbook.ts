@@ -50,7 +50,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body3 | Error409Body4 | Error409Body2 | Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -66,7 +69,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error422Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddContextualBanditLinkedFeatureRequestVariationsItem {

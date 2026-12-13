@@ -55,6 +55,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error403Body
     | ErrorResponse
@@ -67,6 +69,7 @@ export class BadRequest
     | Error400Body
     | Error400Body2
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -87,7 +90,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | ErrorResponse | SkewProtectionThresholdError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -107,7 +113,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -133,6 +142,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error404Body
     | Error403Body
@@ -143,6 +154,7 @@ export class NotFound
     | SkewProtectionThresholdError
     | Error404Body3
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -164,12 +176,15 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error422Body
     | ErrorResponse
     | ErrorWithDetailsResponse
     | WebhookWaiterErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ActivateScheduleV1Request {

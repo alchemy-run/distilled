@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error400Body | Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -64,7 +67,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | Error409Body | Error409Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The hostname's CNAME to the app's switchboard does not resolve yet. Publish it (or wait for it to propagate) and retry. */
@@ -83,7 +89,9 @@ export class DomainDnsNotConfigured
     ],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The workspace has not proved it owns the domain. `body.error.verification` holds the TXT record (`type`, `name`, `value`, `ttl`) to publish before retrying. */
@@ -95,7 +103,12 @@ export class DomainOwnershipRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422, body: { "/error/code": "domain-ownership-required" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -110,7 +123,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -126,7 +142,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The hostname is not one a RoutingUrl can serve. */
@@ -146,7 +165,9 @@ export class RoutingUrlInvalidHostname
     [{ status: 422, body: { "/error/code": "invalid-hostname" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error422Body | Error422Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Another live RoutingUrl on the Branch already has this `logicalId`. */
@@ -162,7 +183,9 @@ export class RoutingUrlLogicalIdTaken
     [{ status: 409, body: { "/error/code": "logical-id-taken" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error409Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The service has reached its hostname quota. Remove a RoutingUrl from it, or use another service. */
@@ -178,7 +201,9 @@ export class RoutingUrlQuotaExceeded
     [{ status: 409, body: { "/error/code": "quota-exceeded" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error409Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The service is not on a Branch, so it cannot have a RoutingUrl. */
@@ -194,7 +219,9 @@ export class RoutingUrlServiceNotOnABranch
     [{ status: 422, body: { "/error/code": "service-not-on-a-branch" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error422Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The new service is on another Branch than the RoutingUrl. */
@@ -213,7 +240,9 @@ export class RoutingUrlServiceOnAnotherBranch
     [{ status: 422, body: { "/error/code": "service-on-another-branch" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error422Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -234,7 +263,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error404Body | Error422Body | Error422Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateAuthGithubActionsTokenRequest {

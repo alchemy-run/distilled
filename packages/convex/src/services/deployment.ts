@@ -35,7 +35,12 @@ export class AuditLogsTooOld
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "AuditLogsTooOld" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AuthConfigMissingEnvironmentVariable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -48,7 +53,12 @@ export class AuthConfigMissingEnvironmentVariable
       },
     ).pipe(C.withBadRequestError),
     [{ body: { "/code": "AuthConfigMissingEnvironmentVariable" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BadDeployKey
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +68,12 @@ export class BadDeployKey
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "BadDeployKey" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DuplicateUsageLimit
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +83,12 @@ export class DuplicateUsageLimit
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "DuplicateUsageLimit" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class EnvironmentVariableNameInvalid
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +101,12 @@ export class EnvironmentVariableNameInvalid
       },
     ).pipe(C.withBadRequestError),
     [{ body: { "/code": "EnvironmentVariableNameInvalid" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidLogStreamId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -91,7 +116,12 @@ export class InvalidLogStreamId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "InvalidLogStreamId" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidUsageLimitId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -101,7 +131,12 @@ export class InvalidUsageLimitId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "InvalidId" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LogStreamAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -111,7 +146,12 @@ export class LogStreamAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ body: { "/code": "LogStreamAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LogStreamDoesntExist
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -121,7 +161,12 @@ export class LogStreamDoesntExist
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "LogStreamDoesntExist" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LogStreamingNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -131,7 +176,12 @@ export class LogStreamingNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "LogStreamingNotEnabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MalformedAccessToken
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -141,7 +191,12 @@ export class MalformedAccessToken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "MalformedAccessToken" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class OperationNotPermitted
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -151,7 +206,12 @@ export class OperationNotPermitted
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "OperationNotPermitted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class RequiredEnvironmentVariable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -161,7 +221,12 @@ export class RequiredEnvironmentVariable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "RequiredEnvironmentVariable" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class StreamingExportNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -171,7 +236,12 @@ export class StreamingExportNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ body: { "/code": "StreamingExportNotEnabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnpauseDeploymentFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -181,7 +251,12 @@ export class UnpauseDeploymentFailed
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "UnpauseDeploymentFailed" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UsageLimitNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -191,7 +266,12 @@ export class UsageLimitNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ body: { "/code": "UsageLimitNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Datadog deployment locations, used to construct URLs */
 export type DatadogSiteLocation =

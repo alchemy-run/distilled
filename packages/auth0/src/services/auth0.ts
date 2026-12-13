@@ -37,7 +37,13 @@ export class ActionNameTaken
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: "That action name has already been taken." }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The action does not exist: 404 with no `errorCode`, message "That action does not exist." (an id that never existed answers "Tenant does not exist."). */
 export class ActionNotFound
@@ -52,7 +58,13 @@ export class ActionNotFound
       { status: 404, message: "That action does not exist." },
       { status: 404, message: "Tenant does not exist." },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BadRequest
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,7 +79,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: BadRequestSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The tenant already has a branding theme (a tenant holds one): 409 `theme_already_exists`. */
@@ -80,7 +95,13 @@ export class BrandingThemeAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/errorCode": "theme_already_exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant has no branding theme, or none with this id: 404 `theme_not_found`. */
 export class BrandingThemeNotFound
@@ -92,7 +113,13 @@ export class BrandingThemeNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "theme_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The client already holds a credential with this public key: 400 `invalid_body` "credentials contains public keys that already exist in client: ...". */
 export class ClientCredentialAlreadyExists
@@ -104,7 +131,13 @@ export class ClientCredentialAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "already exist in client" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The client already holds as many credentials as allowed (two): 403 `too_many_entities` "You reached the limit of entities of this type for this tenant.". */
 export class ClientCredentialLimitExceeded
@@ -116,7 +149,13 @@ export class ClientCredentialLimitExceeded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, body: { "/errorCode": "too_many_entities" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The client has no such credential: 404 `inexistent_credential` "Credential does not exist". */
 export class ClientCredentialNotFound
@@ -128,7 +167,13 @@ export class ClientCredentialNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_credential" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The client grant does not exist: 404 `inexistent_client_grant`. */
 export class ClientGrantNotFound
@@ -140,7 +185,13 @@ export class ClientGrantNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_client_grant" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Only a client grant whose `organization_usage` is `allow` or `require` can be associated with an organization: 400 "Only client grants with organization_usage set to allow or require can be associated with an organization". */
 export class ClientGrantOrganizationUsageRequired
@@ -155,7 +206,13 @@ export class ClientGrantOrganizationUsageRequired
       },
     ).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "Only client grants with organization_usage" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Auth0 could not retrieve the Client ID Metadata Document: 400 `client_metadata_unavailable` "The Client Metadata at ... could not be retrieved.". */
 export class ClientMetadataUnavailable
@@ -167,7 +224,13 @@ export class ClientMetadataUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/errorCode": "client_metadata_unavailable" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The client (application) does not exist: 404 `inexistent_client`. */
 export class ClientNotFound
@@ -179,7 +242,13 @@ export class ClientNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_client" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -190,7 +259,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** No AD/LDAP connector is connected for the connection: 404 with the plain-text body "not connected to any node". */
 export class ConnectionConnectorNotConnected
@@ -205,7 +280,13 @@ export class ConnectionConnectorNotConnected
       },
     ).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "not connected to any node" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection's keys were already provisioned: 409 `keys_already_exist` "Keys have already been created for this connection". */
 export class ConnectionKeysAlreadyExist
@@ -217,7 +298,13 @@ export class ConnectionKeysAlreadyExist
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/errorCode": "keys_already_exist" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant provisioned its daily share of connection keys: 429 `too_many_requests` "Endpoint limit has been reached" with `x-ratelimit-limit: 5` and a `retry-after` of about a day. Not a throttle to wait out: a quota. */
 export class ConnectionKeysLimitReached
@@ -229,7 +316,13 @@ export class ConnectionKeysLimitReached
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 429, message: { includes: "Endpoint limit has been reached" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection can't hold keys of this use: 400 "keys are not available for this connection" (an `oidc` connection asked for an encryption key). */
 export class ConnectionKeysNotAvailable
@@ -241,7 +334,13 @@ export class ConnectionKeysNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "keys are not available for this connection" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection does not exist: 404 `inexistent_connection`. */
 export class ConnectionNotFound
@@ -253,7 +352,13 @@ export class ConnectionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_connection" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection profile does not exist: 404 "Connection profile not found.". */
 export class ConnectionProfileNotFound
@@ -265,7 +370,13 @@ export class ConnectionProfileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Connection profile not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The domain is an IANA special-use name (example.com, its subdomains): 409 "The specified custom domain is prohibited by IANA special use domain names. Please select a different domain name.". */
 export class CustomDomainNameProhibited
@@ -277,7 +388,13 @@ export class CustomDomainNameProhibited
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "prohibited by IANA special use domain names" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The custom domain does not exist: 404 `inexistent_custom_domain` "The custom domain cd_... does not exist". */
 export class CustomDomainNotFound
@@ -289,7 +406,13 @@ export class CustomDomainNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_custom_domain" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The feature needs a custom domain on the tenant: 403 `operation_not_supported` "This feature requires at least one custom domain to be configured for the tenant.". */
 export class CustomDomainRequired
@@ -307,7 +430,13 @@ export class CustomDomainRequired
         message: { includes: "custom domain" },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection already has directory provisioning: 409 "Directory provisioning is already enabled on the specified connection". */
 export class DirectoryProvisioningAlreadyExists
@@ -322,7 +451,13 @@ export class DirectoryProvisioningAlreadyExists
       },
     ).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "Directory provisioning is already enabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection has no directory provisioning configuration: 404 with no `errorCode`, "Directory provisioning configuration not found". */
 export class DirectoryProvisioningNotFound
@@ -334,7 +469,13 @@ export class DirectoryProvisioningNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Directory provisioning configuration not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection can't do directory provisioning: 400 `operation_not_supported`, "The connection strategy does not support inbound directory provisioning" (only `google-apps` does), or "The Google Workspace Users API is not enabled on the connection..." / "...Groups API is not enabled..." (the connection's `api_enable_users` / `api_enable_groups` options). */
 export class DirectoryProvisioningNotSupported
@@ -349,7 +490,13 @@ export class DirectoryProvisioningNotSupported
       },
     ).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/errorCode": "operation_not_supported" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Automatic synchronization needs the connection's Google Workspace administrator setup done: 400 with no `errorCode`, "The connection cannot be synchronized because setup is incomplete. Please complete the Google Workspace connection administrator setup and try again.". */
 export class DirectorySetupIncomplete
@@ -361,7 +508,13 @@ export class DirectorySetupIncomplete
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "setup is incomplete" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant already has an email provider (a tenant holds one): 409 `email_provider_conflict`. */
 export class EmailProviderAlreadyConfigured
@@ -376,7 +529,13 @@ export class EmailProviderAlreadyConfigured
       },
     ).pipe(C.withConflictError),
     [{ status: 409, body: { "/errorCode": "email_provider_conflict" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant has no email provider: 404 `inexistent_email_provider`. */
 export class EmailProviderNotConfigured
@@ -388,7 +547,13 @@ export class EmailProviderNotConfigured
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_email_provider" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The email template is already configured (update it instead): 409 "Template <name> already exists.". */
 export class EmailTemplateAlreadyExists
@@ -400,7 +565,13 @@ export class EmailTemplateAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already exists" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The email template was never configured on this tenant: 404 `inexistent_email_template`. */
 export class EmailTemplateNotFound
@@ -412,7 +583,13 @@ export class EmailTemplateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_email_template" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The encryption key does not exist: 404 `inexistent_encryption_key` "The key does not exist.". */
 export class EncryptionKeyNotFound
@@ -424,7 +601,13 @@ export class EncryptionKeyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_encryption_key" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The event stream (or, on the delivery and redelivery paths, the event) does not exist: 404 with no `errorCode`, message "The requested stream does not exist." or "The requested stream or event does not exist.". */
 export class EventStreamNotFound
@@ -439,7 +622,13 @@ export class EventStreamNotFound
       { status: 404, message: "The requested stream does not exist." },
       { status: 404, message: "The requested stream or event does not exist." },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A form runs the flow, so it can't be deleted: 409 "You cannot delete a flow associated to a form". */
 export class FlowInUse
@@ -451,7 +640,13 @@ export class FlowInUse
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "flow associated to a form" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The flow does not exist: 404 "Flow not found". */
 export class FlowNotFound
@@ -463,7 +658,13 @@ export class FlowNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Flow not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Flows Vault connection does not exist: 404 "Connection not found". */
 export class FlowVaultConnectionNotFound
@@ -475,7 +676,13 @@ export class FlowVaultConnectionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Connection not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -490,7 +697,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ForbiddenSchema | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The form does not exist: 404 "Form not found". */
@@ -503,7 +713,13 @@ export class FormNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Form not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The APNs `p12` is not a usable Apple Push Services PKCS #12 bundle: 400 'The PKCS #12 file is invalid. ...'. */
 export class GuardianApnsCertificateInvalid
@@ -518,7 +734,13 @@ export class GuardianApnsCertificateInvalid
       },
     ).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/message": { includes: "The PKCS #12 file is invalid" } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The Guardian (MFA) enrollment does not exist: 404 `enrollment_not_found`, "Enrollment not found". */
 export class GuardianEnrollmentNotFound
@@ -530,7 +752,13 @@ export class GuardianEnrollmentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "enrollment_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant is not entitled to this MFA factor (passkey as a second factor needs Auth0 Support to enable it): 403 `not_entitled`. */
 export class GuardianFactorNotEntitled
@@ -542,7 +770,13 @@ export class GuardianFactorNotEntitled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, body: { "/errorCode": "not_entitled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The FCM v1 `server_credentials` are not a usable Google service account: 400 'Invalid server credentials.'. */
 export class GuardianFcmCredentialsInvalid
@@ -554,7 +788,13 @@ export class GuardianFcmCredentialsInvalid
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, body: { "/message": "Invalid server credentials." } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant's phone provider can't send this message type (`sms` or `voice`), or no phone provider is configured: 409 'Message Type sms is not supported by the configured phone provider'. */
 export class GuardianPhoneMessageTypeNotSupported
@@ -574,7 +814,13 @@ export class GuardianPhoneMessageTypeNotSupported
         body: { "/message": { includes: "is not supported by the configured phone provider" } },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant already holds as many log streams as its plan allows: 409 `log_stream_conflict` "You have reached the maximum number of log streams for your account.". */
 export class LogStreamLimitExceeded
@@ -586,7 +832,13 @@ export class LogStreamLimitExceeded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/errorCode": "log_stream_conflict" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The log stream does not exist: 404 with no `errorCode`, message "The log stream does not exist.". */
 export class LogStreamNotFound
@@ -598,7 +850,13 @@ export class LogStreamNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: "The log stream does not exist." }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant's plan does not include Tenant ACL Management: 403 `insufficient_scope` "Please upgrade your subscription to enable Tenant ACL Management.". */
 export class NetworkAclNotEntitled
@@ -610,7 +868,13 @@ export class NetworkAclNotEntitled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "Tenant ACL Management" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The network ACL does not exist: 404 "NetworkACL with this ID was not found". */
 export class NetworkAclNotFound
@@ -622,7 +886,13 @@ export class NetworkAclNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "NetworkACL with this ID was not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -633,7 +903,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The client grant is already associated with the organization: 409 "The client grant has already been added to this organization.". */
 export class OrganizationClientGrantAlreadyExists
@@ -648,7 +924,13 @@ export class OrganizationClientGrantAlreadyExists
       },
     ).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already been added to this organization" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization already has the discovery domain: 409 "Domain \"...\" already exists for this organization". */
 export class OrganizationDiscoveryDomainAlreadyExists
@@ -663,7 +945,13 @@ export class OrganizationDiscoveryDomainAlreadyExists
       },
     ).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "already exists for this organization" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has no such discovery domain: 404 with no `errorCode`, "No organization domain found by that id" (by name: "...by that name"; PATCH: "Organization Domain not found"). */
 export class OrganizationDiscoveryDomainNotFound
@@ -681,7 +969,13 @@ export class OrganizationDiscoveryDomainNotFound
       { status: 404, message: { includes: "No organization domain found" } },
       { status: 404, message: { includes: "Organization Domain not found" } },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization does not exist: 404 with no `errorCode`, message "No organization found by that id or name" (sub-resources: "No organization found by that id"). */
 export class OrganizationNotFound
@@ -693,7 +987,13 @@ export class OrganizationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "No organization found by that id" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant already has a phone provider (a tenant holds one), or a `custom` provider has no deployed `custom-phone-provider` Action: 409 "Notification Operation Conflicted". */
 export class PhoneProviderAlreadyExists
@@ -705,7 +1005,13 @@ export class PhoneProviderAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "Notification Operation Conflicted" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** No phone provider with this id: 404 "Notification Resource not found". */
 export class PhoneProviderNotFound
@@ -717,7 +1023,13 @@ export class PhoneProviderNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Notification Resource not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** No phone template with this id: 404 "Notification Resource not found". */
 export class PhoneTemplateNotFound
@@ -729,7 +1041,13 @@ export class PhoneTemplateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Notification Resource not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The resource server (API) does not exist, by id or identifier: 404 `inexistent_resource_server`. */
 export class ResourceServerNotFound
@@ -741,7 +1059,13 @@ export class ResourceServerNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errorCode": "inexistent_resource_server" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The role does not exist: 404 with no `errorCode`, message "The role does not exist." (PATCH says "No such role."). */
 export class RoleNotFound
@@ -756,7 +1080,13 @@ export class RoleNotFound
       { status: 404, message: "The role does not exist." },
       { status: 404, message: "No such role." },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection has no SCIM configuration: 404 with no `errorCode`, message "Not Found". */
 export class ScimConfigurationNotFound
@@ -768,7 +1098,13 @@ export class ScimConfigurationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: "Not Found" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The connection's strategy has no inbound SCIM (a database or social connection): 404 "This connection type does not support SCIM. ...". */
 export class ScimNotSupported
@@ -780,7 +1116,13 @@ export class ScimNotSupported
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "does not support SCIM" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The SCIM token (or the connection's SCIM configuration) does not exist: 404 with no `errorCode`, message "Not Found". */
 export class ScimTokenNotFound
@@ -792,7 +1134,13 @@ export class ScimTokenNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: "Not Found" }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The self-service profile does not exist: 404 with no `errorCode`, "Profile with ID: <id> not found" (PATCH says "Profile with id <id> not found"). */
 export class SelfServiceProfileNotFound
@@ -804,7 +1152,13 @@ export class SelfServiceProfileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { matches: "^Profile with (ID|id):? \\S+ not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The token exchange profile does not exist: 404 "Token exchange profile not found.". */
 export class TokenExchangeProfileNotFound
@@ -816,7 +1170,13 @@ export class TokenExchangeProfileNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Token exchange profile not found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tenant has no Universal Login page template: 404 "Template does not exist." on `GET /branding/templates/universal-login`. */
 export class UniversalLoginTemplateNotFound
@@ -831,7 +1191,13 @@ export class UniversalLoginTemplateNotFound
       },
     ).pipe(C.withBadRequestError),
     [{ status: 404, message: { includes: "Template does not exist" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -842,7 +1208,13 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Custom domains need a verified credit card on the tenant's account: 403 `operation_not_supported` "There must be a verified credit card on file to perform this operation". */
 export class VerifiedCreditCardRequired
@@ -854,7 +1226,13 @@ export class VerifiedCreditCardRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "verified credit card" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly errorCode: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Buttons style */
 export type BrandingThemeBordersButtonsStyleEnum = "pill" | "rounded" | "sharp";

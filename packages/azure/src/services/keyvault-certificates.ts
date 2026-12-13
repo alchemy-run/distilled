@@ -42,7 +42,13 @@ export class CertificateContactsNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "ContactsNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Returned by the Key Vault certificates data plane when the certificate issuer does not exist. Azure error code: `CertificateIssuerNotFound` / */
 export class CertificateIssuerNotFound
@@ -54,7 +60,13 @@ export class CertificateIssuerNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "CertificateIssuerNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Returned by the Key Vault certificates data plane when the certificate (or deleted certificate) does not exist. Azure error code: `CertificateNotFound` / */
 export class CertificateNotFound
@@ -66,7 +78,13 @@ export class CertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "CertificateNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Returned by the Key Vault certificates data plane when a certificate has no pending create operation (it finished and was deleted, or never ran). Azure error code: `PendingCertificateNotFound` / */
 export class PendingCertificateNotFound
@@ -78,7 +96,13 @@ export class PendingCertificateNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ body: { "/error/code": "PendingCertificateNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BackupCertificateRequest {
   vaultBaseUrl: string;

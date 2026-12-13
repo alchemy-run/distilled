@@ -78,7 +78,13 @@ export class AddressMapNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1000 }, { code: 1000, message: { includes: "not_found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BgpPrefixNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -89,7 +95,13 @@ export class BgpPrefixNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class BindingNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -100,7 +112,13 @@ export class BindingNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class DelegationNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -111,7 +129,13 @@ export class DelegationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1000 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class FeatureNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -122,7 +146,13 @@ export class FeatureNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "address_maps_not_enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -133,7 +163,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidAccountId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -144,7 +180,13 @@ export class InvalidAccountId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003, message: { includes: "Could not route" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidHostname
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -155,7 +197,13 @@ export class InvalidHostname
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "forbidden" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidLoaForm
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -166,7 +214,13 @@ export class InvalidLoaForm
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1001, message: { includes: "invalid_loa_form" } }, { code: 1001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidNetworkCidr
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -177,7 +231,13 @@ export class InvalidNetworkCidr
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1001, message: { includes: "invalid_network_cidr" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidZoneId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -188,7 +248,13 @@ export class InvalidZoneId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003, message: { includes: "Could not route" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class IrrEntryNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -199,7 +265,13 @@ export class IrrEntryNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1003, message: { includes: "irr_entry_not_found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class LoaDocumentNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -210,7 +282,13 @@ export class LoaDocumentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1000 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MethodNotAllowed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -224,7 +302,13 @@ export class MethodNotAllowed
       { code: 10405, message: { includes: "not allowed" } },
       { code: 10000, message: { includes: "not allowed" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MissingAccountId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -235,7 +319,13 @@ export class MissingAccountId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1001 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NonexistentAccountPrefix
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -246,7 +336,13 @@ export class NonexistentAccountPrefix
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PrefixNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -261,7 +357,13 @@ export class PrefixNotFound
       { code: 1000, message: { includes: "not_found" } },
       { code: 1002, message: { includes: "forbidden" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class RegionalHostnameEmpty
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -272,7 +374,13 @@ export class RegionalHostnameEmpty
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1000, message: { includes: "not_found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class RegionalHostnameNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -283,7 +391,13 @@ export class RegionalHostnameNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "forbidden" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnsupportedBindingConfiguration
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -297,7 +411,13 @@ export class UnsupportedBindingConfiguration
       },
     ),
     [{ code: 1003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type AddressMapsCreateRequestIpsList = Array<string>;
 export type AddressMapsCreateRequestMembershipsItemKind = "zone" | "account";

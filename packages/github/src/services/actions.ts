@@ -44,7 +44,12 @@ export class WorkflowPermissionsRestrictedByOrganization
       },
     ).pipe(C.withConflictError),
     [{ status: 409, body: { "/errors": { includes: "disabled by the organization" } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The names of the custom labels to add to the runner. */
 export type AddCustomLabelsToSelfHostedRunnerForOrgRequestLabelsList = Array<string>;

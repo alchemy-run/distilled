@@ -179,7 +179,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class IndicatorFeedNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -190,7 +196,13 @@ export class IndicatorFeedNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403, message: { includes: "does not exist" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class IndicatorFeedsNotEntitled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -201,7 +213,13 @@ export class IndicatorFeedsNotEntitled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403, message: { includes: "does not have permission to create a feed" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type AttackSurfaceReportIssuesClassRequestIssueClassList = Array<string>;
 export type AttackSurfaceReportIssuesClassRequestIssueClassNeqList = Array<string>;

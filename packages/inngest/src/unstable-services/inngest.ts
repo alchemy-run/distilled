@@ -39,7 +39,9 @@ export class AppIdMismatch
     [{ status: 422, body: { "/errors/0/code": "app_mismatch" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: V2SyncAppResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The app does not exist in the environment (Inngest `not_found`, HTTP 404). */
@@ -51,7 +53,12 @@ export class AppNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errors/0/code": "not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The app at the sync URL rejected Inngest because it signs with a different signing key (Inngest `unauthorized`, HTTP 422). */
 export class AppUnauthorized
@@ -66,7 +73,9 @@ export class AppUnauthorized
     [{ status: 422, body: { "/errors/0/code": "unauthorized" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: V2SyncAppResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Inngest could not reach the sync URL (HTTP 422 `http_unreachable`, or "We could not reach your URL"). */
@@ -85,7 +94,9 @@ export class AppUnreachable
     ],
   )
 {
+  declare readonly message: string;
   declare readonly body?: V2SyncAppResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class BadRequest
@@ -101,7 +112,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V2ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -117,7 +131,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V2ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The function (or its app) does not exist in the environment (Inngest `not_found`, HTTP 404). */
@@ -129,7 +146,12 @@ export class FunctionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/errors/0/code": "not_found" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -144,7 +166,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V2ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -164,7 +189,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V2SyncAppResponse | V2ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CancelV2BuildRequest {

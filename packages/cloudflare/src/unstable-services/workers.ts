@@ -157,7 +157,13 @@ export class InvalidRoute
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }, { code: 7003, message: { includes: "Could not route" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnknownWorkerEntrypoint
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -168,7 +174,13 @@ export class UnknownWorkerEntrypoint
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10375 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WorkerNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -179,7 +191,13 @@ export class WorkerNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10007 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WorkerVersionNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -190,7 +208,13 @@ export class WorkerVersionNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10071 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type BetaWorkersVersionsProfileRequestProfileType = "cpu" | "heap";
 export interface BetaWorkersVersionsProfileRequest {

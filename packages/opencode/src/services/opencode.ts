@@ -46,6 +46,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | InvalidRequestErrorEncoded
     | Error400Body4
@@ -53,6 +55,7 @@ export class BadRequest
     | Error400Body2
     | Error400Body3
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -73,11 +76,14 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | FormAlreadySettledErrorEncoded
     | SessionBusyErrorEncoded
     | ConflictErrorEncoded
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -93,7 +99,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ForbiddenErrorEncoded | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -130,6 +139,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | LocationNotFoundErrorEncoded
     | Error404Body8
@@ -151,6 +162,7 @@ export class NotFound
     | Error404Body7
     | PermissionSavedNotFoundErrorEncoded
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ActivateCredentialRequest {

@@ -38,7 +38,9 @@ export class GitReferenceNotFound
     [{ status: 404, message: { includes: "reference not found" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** files to add (use . for all files) */

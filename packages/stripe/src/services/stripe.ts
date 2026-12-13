@@ -37,7 +37,13 @@ export class EventDestinationNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "not_found" } }],
-  ) {}
+  )
+{
+  declare readonly code: string;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The product cannot be deleted because it has one or more user-created prices (Stripe `invalid_request_error`, HTTP 400). */
 export class ProductHasPrices
@@ -49,7 +55,13 @@ export class ProductHasPrices
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "user-created prices" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The applicant's gross annual revenue for its preceding fiscal year. */
 export interface CreateAccountRequestBusinessProfileAnnualRevenue {

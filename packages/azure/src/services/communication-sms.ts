@@ -46,7 +46,10 @@ export class SmsSenderNotAuthorized
     [{ status: 401, body: { "/error/code": "Unauthorized" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: StandardErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** A single opt out recipient number. */

@@ -44,7 +44,13 @@ export class IntegrationRuntimeNotManaged
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 405 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Only tumbling window trigger runs can be rerun (HTTP 400 `BadRequest` "Invalid trigger type: ..."). */
 export class TriggerRerunNotSupported
@@ -56,7 +62,13 @@ export class TriggerRerunNotSupported
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "Invalid trigger type" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The trigger has no run with this run ID (HTTP 400 `BadRequest`). */
 export class TriggerRunNotFound
@@ -68,7 +80,13 @@ export class TriggerRunNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { matches: "^Trigger run with id .* does not exist" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Type of data flow. */
 export type FlowletType = "Flowlet";

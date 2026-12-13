@@ -39,7 +39,12 @@ export class DeletionProtectionEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "Deletion protection is enabled" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The feature is not available to this organization or service: its plan does not include it, it is not enabled for the organization, or it is not set up. The message says which. */
 export class FeatureUnavailable
@@ -54,7 +59,12 @@ export class FeatureUnavailable
       { status: 403, message: { includes: "is not enabled for this organization" } },
       { status: 403, message: { includes: "early access API endpoint" } },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The organization has as many services as its plan allows (`INSTANCE_LIMIT_REACHED`). Delete a service or raise the `services-per-organization` quota, then retry. */
 export class InstanceLimitReached
@@ -65,7 +75,12 @@ export class InstanceLimitReached
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "INSTANCE_LIMIT_REACHED" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The service is not idle, so it cannot be awakened. Read its state and send start or stop instead. */
 export class ServiceNotIdle
@@ -80,7 +95,9 @@ export class ServiceNotIdle
     [{ status: 400, message: { includes: "Service must be in idle state to awake" } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The service is in a state that cannot be deleted (running or stopping). Stop it, wait for it to be stopped, and delete it again. */
@@ -92,7 +109,12 @@ export class ServiceNotTerminable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, message: { includes: "can be terminated" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Cloud provider */
 export type CreateServiceRequestProvider = "aws" | "gcp" | "azure";

@@ -42,7 +42,12 @@ export class FeatureUnavailable
       { status: 403, message: { includes: "is not enabled for this organization" } },
       { status: 403, message: { includes: "early access API endpoint" } },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateJwtProviderRequest {
   /** ID of the organization that owns the service. */
