@@ -221,6 +221,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     "Business & analytics",
     [
       "notion",
+      "attio",
       "squarespace",
       "porkbun",
       "metabase",
@@ -299,6 +300,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   multica: "ai coding agents issues task board squads skills runtimes self-hosted",
   auth0: "auth oidc",
   clerk: "auth users platform applications",
+  attio: "crm records companies people deals lists pipelines notes tasks",
   workos: "auth sso",
   okta: "auth sso",
   "microsoft-graph": "entra azure ad active directory microsoft 365 office",

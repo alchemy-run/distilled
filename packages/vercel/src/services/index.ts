@@ -29,6 +29,7 @@ export * as microfrontends from "./microfrontends.ts";
 export * as networking from "./networking.ts";
 export * as observability from "./observability.ts";
 export * as organizations from "./organizations.ts";
+export * as perimeters from "./perimeters.ts";
 export * as projectMembers from "./project_members.ts";
 export * as projectRoutes from "./project_routes.ts";
 export * as projects from "./projects.ts";

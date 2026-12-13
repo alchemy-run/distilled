@@ -614,6 +614,22 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
+  packages/attio:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.0
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+
   packages/auth0:
     dependencies:
       '@distilled.cloud/core':

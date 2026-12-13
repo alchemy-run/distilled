@@ -48,14 +48,15 @@ export class Conflict
     [{ status: 409 }],
   ) {}
 
-/** * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
+/** * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops */
 export type ImportProviderKeyEnum =
   | "customerio"
   | "resend"
   | "postmark"
   | "sendgrid"
   | "mailgun"
-  | "mailchimp";
+  | "mailchimp"
+  | "loops";
 /** Keys of the steps to run, from the `providers` endpoint. They run in the provider's order, whatever order you send. */
 export type CreateMessagingProviderImportRequestStepsList = Array<string>;
 /** Values for the provider's `settings`, by setting key, from the `providers` endpoint. A setting with a null `default` is required, such as Mailgun's `region`. */
@@ -63,11 +64,11 @@ export type CreateMessagingProviderImportRequestSettingsMap = { [key: string]: s
 export interface CreateMessagingProviderImportRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
+  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops */
   provider: ImportProviderKeyEnum | (string & {});
   /** Keys of the steps to run, from the `providers` endpoint. They run in the provider's order, whatever order you send. */
   steps: CreateMessagingProviderImportRequestStepsList;
-  /** The provider's API key. For Customer.io, an App API key: leave it out to reuse the stored key. For Resend, a full access key. For Postmark, a server token or the account token. For SendGrid, a key with read access to the selected steps. For Mailgun, an account key that can read suppressions. For Mailchimp, a Marketing API key ending in its data center, such as -us21. PostHog deletes a Resend, Postmark, SendGrid, Mailgun or Mailchimp key when the run ends, so send it every time. */
+  /** The provider's API key. For Customer.io, an App API key: leave it out to reuse the stored key. For Resend, a full access key. For Postmark, a server token or the account token. For SendGrid, a key with read access to the selected steps. For Mailgun, an account key that can read suppressions. For Mailchimp, a Marketing API key ending in its data center, such as -us21. For Loops, an API key. PostHog deletes a Resend, Postmark, SendGrid, Mailgun, Mailchimp or Loops key when the run ends, so send it every time. */
   api_key?: string | Redacted.Redacted<string> | undefined;
   /** Values for the provider's `settings`, by setting key, from the `providers` endpoint. A setting with a null `default` is required, such as Mailgun's `region`. */
   settings?: CreateMessagingProviderImportRequestSettingsMap | undefined;
@@ -141,7 +142,7 @@ export type ProviderImportRunSettingsMap = { [key: string]: string | undefined }
 export interface ProviderImportRun {
   /** Import run ID. */
   id: string;
-  /** The provider the run imports from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
+  /** The provider the run imports from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops */
   provider: ImportProviderKeyEnum;
   /** `queued` until the first step starts, `running`, then `completed` when every step completed or `failed` when any step failed. * `queued` - Waiting to start * `running` - Importing * `completed` - Imported * `failed` - Failed */
   status: ProviderImportStatusEnum;
@@ -163,7 +164,7 @@ export type CreateMessagingProviderImportsDomainSetupCheckRequestSettingsMap = {
 export interface CreateMessagingProviderImportsDomainSetupCheckRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
+  /** The provider to import from. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops */
   provider: ImportProviderKeyEnum | (string & {});
   /** The provider's API key, the same one you'd start the import with. It isn't stored. */
   api_key: string | Redacted.Redacted<string>;
@@ -244,7 +245,7 @@ export interface ImportSettingOption {
 /** Choices to make before starting an import, such as Mailgun's region. Often empty. */
 export type ImportProviderOptionSettingsList = Array<ImportSettingOption>;
 export interface ImportProviderOption {
-  /** Provider key to send when starting an import. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp */
+  /** Provider key to send when starting an import. * `customerio` - Customer.io * `resend` - Resend * `postmark` - Postmark * `sendgrid` - SendGrid * `mailgun` - Mailgun * `mailchimp` - Mailchimp * `loops` - Loops */
   key: ImportProviderKeyEnum;
   /** Display name of the provider. */
   label: string;

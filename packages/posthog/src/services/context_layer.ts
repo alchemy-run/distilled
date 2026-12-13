@@ -79,14 +79,19 @@ export class NotFound
     [{ status: 404 }],
   ) {}
 
-export interface ContextLayerEnableCreateRequest {
+export interface ContextLayerDreamsPendingApplyCreateRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
   organization_id: string;
+  pending_id: string;
 }
 /** Response shape for the wiki's current state. */
 export interface ContextLayerStatus {
   /** Commit sha of the wiki's current head. */
   head_sha: string;
+}
+export interface ContextLayerEnableCreateRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
 }
 export interface ContextLayerExportRetrieveRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -114,6 +119,12 @@ export interface CreateContextLayerCommitRequest {
   /** Land a dated dreaming branch (`dream/<YYYY-MM-DD>`) as one merge commit instead of rebasing onto `main`. Omit for ordinary commits on `main`. */
   branch?: string | null | undefined;
 }
+export interface CreateContextLayerDreamsPendingDiscardRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  pending_id: string;
+}
+export interface CreateContextLayerDreamsPendingDiscardResponse {}
 export interface GetContextLayerChannelPageRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
   organization_id: string;
@@ -168,6 +179,33 @@ export interface DreamRunDetail {
   run: DreamRun;
   /** Per-file patches, in diff order. */
   files: DreamRunDetailFilesList;
+}
+export interface GetContextLayerDreamsPendingRequest {
+  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
+  organization_id: string;
+  pending_id: string;
+}
+/** A published dream that lands only when a person applies it. */
+export interface PendingDream {
+  /** Pass back as `id` to read, apply or discard this dream. */
+  id: string;
+  /** The run summary the dreaming agent wrote. */
+  summary: string;
+  /** When the dream was published for review. */
+  created_at: string;
+  /** Pages applying it would create. */
+  pages_added: number;
+  /** Pages applying it would edit. */
+  pages_modified: number;
+  /** Pages applying it would remove. */
+  pages_deleted: number;
+}
+/** Per-file patches against the current head, in diff order. */
+export type PendingDreamDetailFilesList = Array<DreamFileDiff>;
+export interface PendingDreamDetail {
+  dream: PendingDream;
+  /** Per-file patches against the current head, in diff order. */
+  files: PendingDreamDetailFilesList;
 }
 export interface GetContextLayerPageRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -258,6 +296,8 @@ export interface UnpublishedDreamRun {
   /** When the unpublished dream task was created. */
   started_at: string;
 }
+/** Published dreams waiting for a person to apply or discard them, newest first. */
+export type DreamRunListPendingDreamsList = Array<PendingDream>;
 /** Every landed dream run, newest first. */
 export type DreamRunListDreamsList = Array<DreamRun>;
 /** Response shape for the wiki's dream run listing. */
@@ -268,6 +308,8 @@ export interface DreamRunList {
   active_run: ActiveDreamRun | null;
   /** The latest finished dream when no update was published after it started, or null otherwise. */
   unpublished_run: UnpublishedDreamRun | null;
+  /** Published dreams waiting for a person to apply or discard them, newest first. */
+  pending_dreams: DreamRunListPendingDreamsList;
   /** Every landed dream run, newest first. */
   dreams: DreamRunListDreamsList;
 }
@@ -328,6 +370,28 @@ export interface HeadConflict {
   /** The wiki's current head sha; re-read pages at this head and retry. */
   current_head: string;
 }
+export type ContextLayerDreamsPendingApplyCreateError =
+  | BadRequest
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Apply a pending dream Land a reviewed dream as its night's `dream: <date>` merge commit. */
+export const contextLayerDreamsPendingApplyCreate: API.OperationMethod<
+  ContextLayerDreamsPendingApplyCreateRequest,
+  ContextLayerStatus,
+  ContextLayerDreamsPendingApplyCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c16, 0) as any as S.Schema<ContextLayerDreamsPendingApplyCreateRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ContextLayerDreamsPendingApplyCreate",
+}));
+
 export type ContextLayerEnableCreateError = PosthogOpError;
 /** Enable the context layer Create the organization's wiki with the default structure and import existing channel CONTEXT.md documents once. Idempotent. */
 export const contextLayerEnableCreate: API.OperationMethod<
@@ -336,8 +400,8 @@ export const contextLayerEnableCreate: API.OperationMethod<
   ContextLayerEnableCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ContextLayerEnableCreateRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(144, __c18, 0) as any as S.Schema<ContextLayerEnableCreateRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -354,8 +418,8 @@ export const contextLayerExportRetrieve: API.OperationMethod<
   ContextLayerExportRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<ContextLayerExportRetrieveRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<WikiExport>,
+  input: __S(152, __c19, 0) as any as S.Schema<ContextLayerExportRetrieveRequest>,
+  output: __S(153, __c19, 1) as any as S.Schema<WikiExport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -372,8 +436,8 @@ export const contextLayerProposalsApplyCreate: API.OperationMethod<
   ContextLayerProposalsApplyCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ContextLayerProposalsApplyCreateRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(160, __c20, 0) as any as S.Schema<ContextLayerProposalsApplyCreateRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -390,14 +454,32 @@ export const createContextLayerCommit: API.OperationMethod<
   CreateContextLayerCommitError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<CreateContextLayerCommitRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreateContextLayerCommitRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateContextLayerCommit",
+}));
+
+export type CreateContextLayerDreamsPendingDiscardError = NotFound | Conflict | PosthogOpError;
+/** Discard a pending dream The organization's context wiki: a git repo of Markdown pages hosted by PostHog. */
+export const createContextLayerDreamsPendingDiscard: API.OperationMethod<
+  CreateContextLayerDreamsPendingDiscardRequest,
+  CreateContextLayerDreamsPendingDiscardResponse,
+  CreateContextLayerDreamsPendingDiscardError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c22, 0) as any as S.Schema<CreateContextLayerDreamsPendingDiscardRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<CreateContextLayerDreamsPendingDiscardResponse>,
+  errors: [NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateContextLayerDreamsPendingDiscard",
 }));
 
 export type GetContextLayerChannelPageError = NotFound | PosthogOpError;
@@ -408,8 +490,8 @@ export const getContextLayerChannelPage: API.OperationMethod<
   GetContextLayerChannelPageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetContextLayerChannelPageRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<ChannelWikiPage>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetContextLayerChannelPageRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<ChannelWikiPage>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -426,14 +508,32 @@ export const getContextLayerDream: API.OperationMethod<
   GetContextLayerDreamError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetContextLayerDreamRequest>,
-  output: __S(131, __c16, 3) as any as S.Schema<DreamRunDetail>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetContextLayerDreamRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<DreamRunDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetContextLayerDream",
+}));
+
+export type GetContextLayerDreamsPendingError = NotFound | PosthogOpError;
+/** Read a pending dream A published dream waiting for review, with the per-file patches applying it would land. */
+export const getContextLayerDreamsPending: API.OperationMethod<
+  GetContextLayerDreamsPendingRequest,
+  PendingDreamDetail,
+  GetContextLayerDreamsPendingError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<GetContextLayerDreamsPendingRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<PendingDreamDetail>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetContextLayerDreamsPending",
 }));
 
 export type GetContextLayerPageError = BadRequest | NotFound | Conflict | PosthogOpError;
@@ -444,8 +544,8 @@ export const getContextLayerPage: API.OperationMethod<
   GetContextLayerPageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetContextLayerPageRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<WikiPage>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetContextLayerPageRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<WikiPage>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -462,8 +562,8 @@ export const getContextLayerStatus: API.OperationMethod<
   GetContextLayerStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetContextLayerStatusRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetContextLayerStatusRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -480,8 +580,8 @@ export const getContextLayerTree: API.OperationMethod<
   GetContextLayerTreeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetContextLayerTreeRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<WikiTree>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetContextLayerTreeRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<WikiTree>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -498,8 +598,8 @@ export const getContextLayerWikiReport: API.OperationMethod<
   GetContextLayerWikiReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetContextLayerWikiReportRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<WikiHealthReport>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetContextLayerWikiReportRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<WikiHealthReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -509,15 +609,15 @@ export const getContextLayerWikiReport: API.OperationMethod<
 }));
 
 export type ListContextLayerDreamsError = NotFound | PosthogOpError;
-/** List dream runs The active dreaming task, when present, plus every landed run newest first. A landed run is one merge commit `dream: <date>` whose body is the summary; its changes are on the detail read. */
+/** List dream runs The active dreaming task, when present, published dreams waiting for review, and every landed run newest first. A landed run is one merge commit `dream: <date>` whose body is the summary; its changes are on the detail read. */
 export const listContextLayerDreams: API.OperationMethod<
   ListContextLayerDreamsRequest,
   DreamRunList,
   ListContextLayerDreamsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListContextLayerDreamsRequest>,
-  output: __S(60, __c7, 4) as any as S.Schema<DreamRunList>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListContextLayerDreamsRequest>,
+  output: __S(109, __c13, 5) as any as S.Schema<DreamRunList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -534,8 +634,8 @@ export const listContextLayerProposals: API.OperationMethod<
   ListContextLayerProposalsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<ListContextLayerProposalsRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<PaginatedWikiPageProposalList>,
+  input: __S(112, __c14, 0) as any as S.Schema<ListContextLayerProposalsRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<PaginatedWikiPageProposalList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -552,8 +652,8 @@ export const updateContextLayerPage: API.OperationMethod<
   UpdateContextLayerPageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdateContextLayerPageRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(120, __c15, 0) as any as S.Schema<UpdateContextLayerPageRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -597,6 +697,124 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
+          channel_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/context_layer/channel-pages/{channel_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetContextLayerChannelPageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          exists: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ChannelWikiPage" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          sha: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/context_layer/dreams/{sha}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetContextLayerDreamRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          run: __S(48, __c6, 0),
+          files: __S(41, __c5, 1),
+        }),
+      ).annotate({ identifier: "DreamRunDetail" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          status: S.String,
+          patch: S.String,
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "DreamFileDiff" });
+    case 1:
+      return S.Array(__S(40, __c5, 0));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sha: S.String,
+          date: S.String,
+          committed_at: S.String,
+          summary: S.String,
+          pages_added: S.Number,
+          pages_modified: S.Number,
+          pages_deleted: S.Number,
+        }),
+      ).annotate({ identifier: "DreamRun" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          pending_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/context_layer/dreams/pending/{pending_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetContextLayerDreamsPendingRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dream: __S(64, __c8, 0),
+          files: __S(41, __c5, 1),
+        }),
+      ).annotate({ identifier: "PendingDreamDetail" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          summary: S.String,
+          created_at: S.String,
+          pages_added: S.Number,
+          pages_modified: S.Number,
+          pages_deleted: S.Number,
+        }),
+      ).annotate({ identifier: "PendingDream" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
           head_sha: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
@@ -624,7 +842,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "WikiPage" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -640,7 +858,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetContextLayerStatusRequest" });
   }
 }
-function __c5(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -663,7 +881,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "WikiTree" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -686,17 +904,17 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "WikiHealthFinding" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(97, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           head_sha: S.String,
-          findings: __S(50, __c6, 2),
+          findings: __S(98, __c12, 2),
         }),
       ).annotate({ identifier: "WikiHealthReport" });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -726,19 +944,22 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "UnpublishedDreamRun" });
     case 3:
-      return S.Array(__S(136, __c17, 0));
+      return S.Array(__S(64, __c8, 0));
     case 4:
+      return S.Array(__S(48, __c6, 0));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           head_sha: S.String,
-          active_run: S.NullOr(__S(57, __c7, 1)),
-          unpublished_run: S.NullOr(__S(58, __c7, 2)),
-          dreams: __S(59, __c7, 3),
+          active_run: S.NullOr(__S(105, __c13, 1)),
+          unpublished_run: S.NullOr(__S(106, __c13, 2)),
+          pending_dreams: __S(107, __c13, 3),
+          dreams: __S(108, __c13, 4),
         }),
       ).annotate({ identifier: "DreamRunList" });
   }
 }
-function __c8(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -767,19 +988,19 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "WikiPageProposal" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(66, __c8, 2),
+          results: __S(114, __c14, 2),
         }),
       ).annotate({ identifier: "PaginatedWikiPageProposalList" });
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -798,7 +1019,34 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UpdateContextLayerPageRequest" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          pending_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/context_layer/dreams/pending/{pending_id}/apply/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ContextLayerDreamsPendingApplyCreateRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          head_sha: S.String,
+        }),
+      ).annotate({ identifier: "ContextLayerStatus" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -814,17 +1062,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ContextLayerEnableCreateRequest" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          head_sha: S.String,
-        }),
-      ).annotate({ identifier: "ContextLayerStatus" });
-  }
-}
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -847,7 +1085,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "WikiExport" });
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -864,7 +1102,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ContextLayerProposalsApplyCreateRequest" });
   }
 }
-function __c14(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -884,79 +1122,25 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateContextLayerCommitRequest" });
   }
 }
-function __c15(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          channel_id: S.String.pipe(T.Label()),
+          pending_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/context_layer/channel-pages/{channel_id}/",
+            method: "POST",
+            uri: "/api/organizations/{organization_id}/context_layer/dreams/pending/{pending_id}/discard/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetContextLayerChannelPageRequest" });
+      ).annotate({ identifier: "CreateContextLayerDreamsPendingDiscardRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          exists: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ChannelWikiPage" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          sha: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/context_layer/dreams/{sha}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetContextLayerDreamRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          status: S.String,
-          patch: S.String,
-          truncated: S.Boolean,
-        }),
-      ).annotate({ identifier: "DreamFileDiff" });
-    case 2:
-      return S.Array(__S(129, __c16, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          run: __S(136, __c17, 0),
-          files: __S(130, __c16, 2),
-        }),
-      ).annotate({ identifier: "DreamRunDetail" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sha: S.String,
-          date: S.String,
-          committed_at: S.String,
-          summary: S.String,
-          pages_added: S.Number,
-          pages_modified: S.Number,
-          pages_deleted: S.Number,
-        }),
-      ).annotate({ identifier: "DreamRun" });
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "CreateContextLayerDreamsPendingDiscardResponse",
+      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
