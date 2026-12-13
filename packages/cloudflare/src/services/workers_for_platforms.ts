@@ -5316,6 +5316,7 @@ export interface PutDispatchNamespaceScriptMetadataObservability {
   logs?: PutDispatchNamespaceScriptObservabilityLogs | null | undefined;
   traces?: PutDispatchNamespaceScriptObservabilityTraces | null | undefined;
   issues?: PutDispatchNamespaceScriptObservabilityIssues | undefined;
+  redactQueryString?: boolean | undefined;
 }
 export type PutDispatchNamespaceScriptPlacementSmartMode = "smart";
 export interface PutDispatchNamespaceScriptPlacementSmart {
@@ -8852,6 +8853,7 @@ function __c29(j: number): any {
           logs: S.optional(S.NullOr(__S(938, __c29, 10))),
           traces: S.optional(S.NullOr(__S(939, __c29, 11))),
           issues: S.optional(__S(928, __c29, 0)),
+          redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataObservability" });
     case 13:
