@@ -452,6 +452,10 @@ export interface UsageLimit {
   /** The current usage counted against the limit. */
   usage: number;
 }
+export interface GpuLimits {
+  /** The concurrent GPU limit and current usage, counted in GPU cards: every running GPU sandbox counts its GPU count. */
+  concurrent: UsageLimit;
+}
 export interface ImageBuildLimits {
   /** The concurrent image-build limit and current usage. */
   concurrent: UsageLimit;
@@ -500,6 +504,8 @@ export interface OrganizationLimits {
   api_keys_per_organization: UsageLimit;
   /** The maximum number of live API keys in any one project and the highest current usage. */
   api_keys_per_project: UsageLimit;
+  /** GPU limits. */
+  gpus: GpuLimits;
   /** Concurrent image-build limits. */
   image_builds: ImageBuildLimits;
   /** Mac reservations the organization holds: pending, active or ending. Renewals do not count again. */
@@ -512,7 +518,7 @@ export interface OrganizationLimits {
   sandbox_timeout: SandboxTimeoutLimits;
   /** Sandbox count limits. */
   sandboxes: SandboxLimits;
-  /** The maximum number of secrets in any one project and the highest current usage. */
+  /** Always `{"limit": null, "usage": 0}`. The secrets-per-project limit is not returned, and its usage is not counted. */
   secrets_per_project: UsageLimit;
   /** Volume, image, and snapshot counts. Their organization limits are not returned. */
   storage: StorageLimits;
@@ -900,6 +906,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -2278,7 +2285,7 @@ function __c25(j: number): any {
         S.Struct({
           concurrent: __S(401, __c25, 1),
         }),
-      ).annotate({ identifier: "ImageBuildLimits" });
+      ).annotate({ identifier: "GpuLimits" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2322,6 +2329,7 @@ function __c25(j: number): any {
         S.Struct({
           api_keys_per_organization: __S(401, __c25, 1),
           api_keys_per_project: __S(401, __c25, 1),
+          gpus: __S(402, __c25, 2),
           image_builds: __S(402, __c25, 2),
           mac_reservations: S.optional(__S(401, __c25, 1)),
           members: S.optional(__S(403, __c25, 3)),

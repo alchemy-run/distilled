@@ -156,6 +156,8 @@ export interface Config {
   built_at?: string | null | undefined;
   /** Public documentation site URL for this deployment. */
   docs_url?: string | null | undefined;
+  /** Public URL of the Daytona MCP endpoint. `null` when unavailable. */
+  mcp_url?: string | null | undefined;
   /** Login settings. `null` when login is unavailable. */
   oidc: OidcPublicConfig | null;
   /** SSH gateway endpoint clients should use. `null` when the deployment does not publish one. */
@@ -201,6 +203,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -448,6 +451,7 @@ function __c1(j: number): any {
           build_sha: S.String,
           built_at: S.optional(S.NullOr(S.String)),
           docs_url: S.optional(S.NullOr(S.String)),
+          mcp_url: S.optional(S.NullOr(S.String)),
           oidc: S.NullOr(__S(10, __c1, 2)),
           ssh_gateway: S.NullOr(__S(11, __c1, 3)),
           toolbox_url: S.optional(S.NullOr(S.String)),

@@ -168,6 +168,8 @@ export interface CpuType {
 export type CpuCatalogCpuTypesList = Array<CpuType>;
 /** CPU defaults for one included region. */
 export interface CpuCatalogRegion {
+  /** Whether a create can be placed in this region without naming it: one that names no region (when no default region is pinned) or names a region that contains this one. `false`: only a create that names this region lands here. Not a health or capacity signal. */
+  automatic_placement: boolean;
   /** Default CPU architecture for an unhinted create. */
   default_arch: CpuArchitecture;
   /** Default CPU type for an unhinted create, when configured. */
@@ -220,11 +222,11 @@ export interface MacModel {
 }
 /** One reservation's price. */
 export interface MacPrice {
-  /** The hourly rate of one Mac in cents, which can be fractional. The amount charged is `period_cents`. */
+  /** The hourly rate of one Mac in cents, which can be fractional. Multiply by total Mac-hours and round up to a whole cent to find the balance required. */
   cents_per_hour: number;
   /** The lowercase ISO 4217 currency code. */
   currency: string;
-  /** Price of one reservation period in cents, rounded up to a whole cent. Each period is charged when it is bought. */
+  /** Price of one reservation period in cents, rounded up to a whole cent. A purchase or renewal charges for all the periods it buys. */
   period_cents: number;
   /** The reservation period in seconds. */
   period_seconds: number;
@@ -235,7 +237,7 @@ export interface MacCatalogModel {
   available: number;
   /** The Mac model, as `GET /mac-models` lists it. */
   model: MacModel;
-  /** What one reservation of this model costs. Null where billing is not enabled. */
+  /** What one period for this model costs. Null where billing is not enabled. */
   price: MacPrice | null;
 }
 /** One entry per Mac model, in `GET /mac-models` order. */
@@ -246,6 +248,8 @@ export interface MacCatalogRegion {
   default_model: string;
   /** The region ID. */
   id: string;
+  /** The most periods a reservation can buy or add in one request in this region. */
+  max_reservation_periods?: number | undefined;
   /** One entry per Mac model, in `GET /mac-models` order. */
   models: MacCatalogRegionModelsList;
 }
@@ -288,6 +292,7 @@ export type ApiErrorCode =
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
+  | "MACOS_OUTBOUND_PROXY_REMOVAL_REQUIRES_STOP"
   | "SANDBOX_TRANSITION_IN_PROGRESS"
   | "BILLING_DISABLED"
   | "BILLING_UNREACHABLE"
@@ -559,6 +564,7 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
+          automatic_placement: S.Boolean,
           default_arch: S.String,
           default_type: S.optional(S.NullOr(S.String)),
           id: S.String,
@@ -608,6 +614,7 @@ function __c2(j: number): any {
         S.Struct({
           default_model: S.String,
           id: S.String,
+          max_reservation_periods: S.optional(S.Number),
           models: __S(35, __c2, 3),
         }),
       ).annotate({ identifier: "MacCatalogRegion" });

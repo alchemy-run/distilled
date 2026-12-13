@@ -209,6 +209,7 @@ export interface Recording {
   id: string;
   sizeBytes?: number | undefined;
   startTime: string;
+  /** Status is recording, completed or failed. failed means the recording did not complete cleanly (ffmpeg ended on its own, exited with an error or had to be killed); its file may be partial or unplayable. */
   status: string;
 }
 export interface GetWindowsRequest {}
@@ -404,6 +405,7 @@ export type DaemonErrorCode =
   | "A11Y_UNAVAILABLE"
   | "RECORDING_STILL_ACTIVE"
   | "RECORDING_FFMPEG_NOT_FOUND"
+  | "RECORDING_CAPTURE_FAILED"
   | "BAD_REQUEST"
   | "INVALID_REQUEST_BODY"
   | "UNAUTHORIZED"
@@ -943,7 +945,7 @@ export const startComputerUse: API.OperationMethod<
 }));
 
 export type StartRecordingError = DaytonaOpError;
-/** Start a new recording Start a new screen recording session */
+/** Start a new recording Start a new screen recording session. Returns once ffmpeg is capturing. If the screen cannot be captured (no display, no active console session), fails with 409 and code RECORDING_CAPTURE_FAILED; the message carries the underlying error. */
 export const startRecording: API.OperationMethod<
   StartRecordingRequest,
   Recording,
@@ -979,7 +981,7 @@ export const stopComputerUse: API.OperationMethod<
 }));
 
 export type StopRecordingError = DaytonaOpError;
-/** Stop a recording Stop an active screen recording session */
+/** Stop a recording Stop an active screen recording session. The returned status is completed, or failed if the recording did not complete cleanly (ffmpeg ended on its own, exited with an error or had to be killed); a failed recording's file may be partial or unplayable, so callers must check status. */
 export const stopRecording: API.OperationMethod<
   StopRecordingRequest,
   Recording,
