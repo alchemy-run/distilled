@@ -62,8 +62,8 @@ export class NotFound
 export type SurveyTypeEnum = "popover" | "widget" | "external_survey" | "api";
 /** * `once` - once * `recurring` - recurring * `always` - always */
 export type SurveyScheduleEnum = "once" | "recurring" | "always";
-/** * `cohort` - cohort * `person` - person * `group` - group */
-export type PropertyGroupTypeEnum = "cohort" | "person" | "group";
+/** * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
+export type PropertyGroupTypeEnum = "cohort" | "person" | "group" | "account_custom_property";
 /** * `exact` - exact * `is_not` - is_not * `icontains` - icontains * `not_icontains` - not_icontains * `starts_with` - starts_with * `not_starts_with` - not_starts_with * `ends_with` - ends_with * `not_ends_with` - not_ends_with * `regex` - regex * `not_regex` - not_regex * `gt` - gt * `gte` - gte * `lt` - lt * `lte` - lte */
 export type FeatureFlagFilterPropertyGenericSchemaOperatorEnum =
   | "exact"
@@ -83,7 +83,7 @@ export type FeatureFlagFilterPropertyGenericSchemaOperatorEnum =
 export interface FeatureFlagFilterPropertyGenericSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -99,7 +99,7 @@ export type ExistenceOperatorEnum = "is_set" | "is_not_set";
 export interface FeatureFlagFilterPropertyExistsSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -115,7 +115,7 @@ export type DateOperatorEnum = "is_date_exact" | "is_date_before" | "is_date_aft
 export interface FeatureFlagFilterPropertyDateSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -140,7 +140,7 @@ export type SemverOperatorEnum =
 export interface FeatureFlagFilterPropertySemverSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -160,7 +160,7 @@ export type FeatureFlagFilterPropertyMultiContainsSchemaValueList = Array<string
 export interface FeatureFlagFilterPropertyMultiContainsSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -594,6 +594,8 @@ export interface SurveyAppearanceSchema {
   allowGoBack?: boolean | undefined;
   /** Optional override for the back button label. Defaults to 'Back'. */
   backButtonText?: string | undefined;
+  /** Optional override for the label of the button that skips an optional question. Defaults to 'Skip'. */
+  skipButtonText?: string | undefined;
   widgetType?: WidgetTypeEnum | (string & {}) | undefined;
   widgetSelector?: string | undefined;
   widgetLabel?: string | undefined;
@@ -908,7 +910,7 @@ export interface GetSurveysActivityRequest {
   project_id: string;
   /** A UUID string identifying this survey. */
   id: string;
-  /** Number of items per page */
+  /** Number of items per page, at most 1000 */
   limit?: number | undefined;
   /** Page number */
   page?: number | undefined;
@@ -1300,8 +1302,12 @@ export interface GeneratedSurveyRootTranslation {
   introScreenDescription?: string | undefined;
   /** Translated intro screen button text. */
   introScreenButtonText?: string | undefined;
+  /** Translated default submit button text. */
+  submitButtonText?: string | undefined;
   /** Translated back button text. */
   backButtonText?: string | undefined;
+  /** Translated skip button text for optional questions. */
+  skipButtonText?: string | undefined;
 }
 /** Survey-level translation patch keyed by language. */
 export type GenerateSurveyTranslationsResponseTranslationsMap = {
@@ -2373,7 +2379,9 @@ function __c9(j: number): any {
           introScreenHeader: S.optional(S.String),
           introScreenDescription: S.optional(S.String),
           introScreenButtonText: S.optional(S.String),
+          submitButtonText: S.optional(S.String),
           backButtonText: S.optional(S.String),
+          skipButtonText: S.optional(S.String),
         }),
       ).annotate({ identifier: "GeneratedSurveyRootTranslation" });
     case 2:
@@ -2811,6 +2819,7 @@ function __c17(j: number): any {
           surveyPopupDelaySeconds: S.optional(S.NullOr(S.Number)),
           allowGoBack: S.optional(S.Boolean),
           backButtonText: S.optional(S.String),
+          skipButtonText: S.optional(S.String),
           widgetType: S.optional(S.String),
           widgetSelector: S.optional(S.String),
           widgetLabel: S.optional(S.String),

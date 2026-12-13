@@ -235,6 +235,12 @@ export type OrganizationOrigin =
   | "account"
   | "book_my_name_one_account"
   | "book_my_name";
+export interface OrganizationBookMyNameAccount {
+  id?: string | undefined;
+  /** (RFC 3339 format) */
+  migrated_at?: string | null | undefined;
+}
+export type OrganizationQarnotAccount = OrganizationBookMyNameAccount;
 export interface Organization {
   /** ID of the Organization. (UUID format) */
   id?: string | undefined;
@@ -298,6 +304,10 @@ export interface Organization {
   establishment_registration_number?: string | null | undefined;
   /** The SRN of the organization. */
   srn?: string | undefined;
+  /** Contains the BMN ID and migration date if a Book My Name account is linked. */
+  book_my_name_account?: OrganizationBookMyNameAccount | undefined;
+  /** Contains the Qarnot ID and migration date if a Qarnot account is linked. */
+  qarnot_account?: OrganizationBookMyNameAccount | undefined;
 }
 export type ListSupportPlansRequestOrderBy =
   | "started_at_asc"
@@ -447,7 +457,7 @@ export const getOrganization: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<Organization>,
+  output: __S(69, __c8, 5) as any as S.Schema<Organization>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -547,7 +557,7 @@ export const skipOnboardingBillingDetails: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<SkipOnboardingBillingDetailsRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<Organization>,
+  output: __S(69, __c8, 5) as any as S.Schema<Organization>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -565,7 +575,7 @@ export const updateOrganizationBillingDetails: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<UpdateOrganizationBillingDetailsRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<Organization>,
+  output: __S(69, __c8, 5) as any as S.Schema<Organization>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -583,7 +593,7 @@ export const updateOrganizationDetails: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<UpdateOrganizationDetailsRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<Organization>,
+  output: __S(69, __c8, 5) as any as S.Schema<Organization>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -768,6 +778,13 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
+          migrated_at: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "OrganizationBookMyNameAccount" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
           name: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
@@ -798,6 +815,8 @@ function __c8(j: number): any {
           company_registration_number: S.optional(S.NullOr(S.String)),
           establishment_registration_number: S.optional(S.NullOr(S.String)),
           srn: S.optional(S.String),
+          book_my_name_account: S.optional(__S(68, __c8, 4)),
+          qarnot_account: S.optional(__S(68, __c8, 4)),
         }),
       ).annotate({ identifier: "Organization" });
   }

@@ -20,6 +20,7 @@
  * `aws4fetch` retries 5xx and 429 responses itself; here, pipe the client
  * through `HttpClient.retryTransient` for the same.
  */
+
 import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";

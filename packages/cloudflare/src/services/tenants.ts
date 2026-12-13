@@ -268,7 +268,7 @@ export const getEntitlement: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetEntitlementRequest>,
-  output: __S(7, __c0, 7) as any as S.Schema<GetEntitlementResponse>,
+  output: __S(8, __c0, 8) as any as S.Schema<GetEntitlementResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -393,38 +393,39 @@ function __c0(j: number): any {
           "EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPIMaxCountAllocation",
       });
     case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "value"],
-            ["type", "value"],
-            ["type", "value"],
-          ],
-          { key: "type", values: ["max_count", "bool", ""] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({
+        identifier:
+          "EntitlementsGetResponseCustomEntitlementsItemAllocationOrganizationsAPINullAllocation",
+      });
     case 4:
+      return S.Union([__S(2, __c0, 2), __S(1, __c0, 1), __S(3, __c0, 3)]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
         }),
       ).annotate({ identifier: "EntitlementsGetResponseCustomEntitlementsItemFeature" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          allocation: __S(3, __c0, 3),
-          feature: __S(4, __c0, 4),
+          allocation: __S(4, __c0, 4),
+          feature: __S(5, __c0, 5),
         }),
       ).annotate({ identifier: "EntitlementsGetResponseCustomEntitlementsItem" });
-    case 6:
-      return S.Array(__S(5, __c0, 5));
     case 7:
+      return S.Array(__S(6, __c0, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           allowAddSubdomain: __S(1, __c0, 1).pipe(T.Body("allow_add_subdomain")),
           allowAutoAcceptInvites: __S(1, __c0, 1).pipe(T.Body("allow_auto_accept_invites")),
           cnameSetupAllowed: __S(1, __c0, 1).pipe(T.Body("cname_setup_allowed")),
-          customEntitlements: __S(6, __c0, 6).pipe(T.Body("custom_entitlements")),
+          customEntitlements: __S(7, __c0, 7).pipe(T.Body("custom_entitlements")),
           mhsCertificateCount: __S(2, __c0, 2).pipe(T.Body("mhs_certificate_count")),
           partialSetupAllowed: __S(1, __c0, 1).pipe(T.Body("partial_setup_allowed")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),

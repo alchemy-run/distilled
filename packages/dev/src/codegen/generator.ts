@@ -1,3 +1,20 @@
+/**
+ * The generic smithy→SDK service generator (dev-time only).
+ *
+ * One driver compiles a Smithy JSON model into an Effect SDK service module.
+ * Everything provider-specific arrives through {@link SdkSpec}: import
+ * header, trait vocabulary (which trait ids mean payload/file/nullable/…),
+ * the `T.*` pipe expressions to emit for each binding, how operations are
+ * declared (protocol/retry/error names), and naming policies. The driver
+ * owns the pipeline: operation discovery, reachability, topological order,
+ * schema/interface emission, error classes, pagination validation, and
+ * operation consts.
+ *
+ * A provider's `scripts/generate.ts` reduces to: load models (its own
+ * pipeline — docs-derived specs, patches, …), define its {@link SdkSpec},
+ * call {@link generateService} per model, write files.
+ */
+
 import type { PaginatedTrait } from "@distilled.cloud/core/pagination";
 import { booleanStringEnums, STRING_ENCODED_TRAIT } from "./boolean-string-enums.ts";
 import {
@@ -20,22 +37,6 @@ import {
   STREAM_WHEN_TRAIT,
   streamsOutput,
 } from "./members.ts";
-/**
- * The generic smithy→SDK service generator (dev-time only).
- *
- * One driver compiles a Smithy JSON model into an Effect SDK service module.
- * Everything provider-specific arrives through {@link SdkSpec}: import
- * header, trait vocabulary (which trait ids mean payload/file/nullable/…),
- * the `T.*` pipe expressions to emit for each binding, how operations are
- * declared (protocol/retry/error names), and naming policies. The driver
- * owns the pipeline: operation discovery, reachability, topological order,
- * schema/interface emission, error classes, pagination validation, and
- * operation consts.
- *
- * A provider's `scripts/generate.ts` reduces to: load models (its own
- * pipeline — docs-derived specs, patches, …), define its {@link SdkSpec},
- * call {@link generateService} per model, write files.
- */
 import { camel as _camel, local, lowerFirst, oneLine, q, tsKey, upperFirst } from "./naming.ts";
 import {
   collectOperations,

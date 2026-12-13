@@ -163,7 +163,7 @@ Failures are typed: `ToolboxStreamError` (with the HTTP `status` and envelope `c
 
 ### Webhooks
 
-`Webhooks.constructEvent` checks the Svix signature (`svix-id`, `svix-timestamp`, `svix-signature`, five-minute tolerance) and decodes the payload as one of the 12 `v2.*` events. An event type newer than this SDK is `Option.none()`, so the receiver can still answer 2xx.
+`Webhooks.constructEvent` checks the Svix signature (`svix-id`, `svix-timestamp`, `svix-signature`, five-minute tolerance) and decodes the payload as one of the 12 `v2.*` events. An event type newer than this SDK is `Option.none()`, so the receiver can still answer 2xx. It compares signatures with core's `TimingSafeEqual` service; provide `node:crypto`'s with `@distilled.cloud/core/timing-safe-equal-node`.
 
 ```ts
 const event = yield* Daytona.Webhooks.constructEvent({
@@ -174,6 +174,9 @@ const event = yield* Daytona.Webhooks.constructEvent({
 if (Option.isSome(event) && event.value.type === "v2.sandbox.status_changed") {
   event.value.sandbox.status;
 }
+
+// once, where you run the program:
+program.pipe(Effect.provide(TimingSafeEqualNode.layer));
 ```
 
 ### Pagination

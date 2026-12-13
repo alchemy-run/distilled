@@ -127,6 +127,7 @@ export class Forbidden
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => OffSessionChargesNotEnabled),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
@@ -147,6 +148,7 @@ export class Forbidden
     | CustomerNotReady
     | AlreadyCanceledSubscription
     | Error403Body
+    | HostedPortalUnavailable
     | OffSessionChargesNotEnabled
     | Error403Body3
     | CannotCreateOrganizationError
@@ -1066,6 +1068,9 @@ export type BenefitGrantsListRequestExternalCustomerIdCase1List = Array<string>;
 export type BenefitGrantsListRequestExternalCustomerId =
   | string
   | BenefitGrantsListRequestExternalCustomerIdCase1List;
+export type BenefitGrantsListRequestBenefitIdCase1List = Array<string>;
+/** Filter by benefit ID. */
+export type BenefitGrantsListRequestBenefitId = string | BenefitGrantsListRequestBenefitIdCase1List;
 export type BenefitGrantsListRequestExternalBenefitIdCase1List = Array<string>;
 /** Filter by benefit external ID. */
 export type BenefitGrantsListRequestExternalBenefitId =
@@ -1094,6 +1099,8 @@ export interface BenefitGrantsListRequest {
   customer_id?: BenefitGrantsListRequestCustomerId | undefined;
   /** Filter by customer external ID. */
   external_customer_id?: BenefitGrantsListRequestExternalCustomerId | undefined;
+  /** Filter by benefit ID. */
+  benefit_id?: BenefitGrantsListRequestBenefitId | undefined;
   /** Filter by benefit external ID. */
   external_benefit_id?: BenefitGrantsListRequestExternalBenefitId | undefined;
   /** Filter by member ID. */
@@ -3440,9 +3447,9 @@ export interface SeatClaimInfo {
   /** ID of the product */
   product_id: string;
   /** Name of the organization */
-  organization_name: string;
+  organization_name: string | null;
   /** Slug of the organization */
-  organization_slug: string;
+  organization_slug: string | null;
   /** Email of the customer assigned to this seat */
   customer_email: string;
   /** Whether the seat can be claimed */
@@ -3553,16 +3560,20 @@ export interface CheckoutOrganization {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   /** Organization name shown in checkout, customer portal, emails etc. */
-  name: string;
-  /** Unique organization slug in checkout, customer portal and credit card statements. */
-  slug: string;
+  name: string | null;
+  /** Organization slug used in checkout, the customer portal and card statements. */
+  slug: string | null;
   /** Avatar URL shown in checkout, customer portal, emails etc. */
   avatar_url: string | null;
   /** Proration behavior applied when customer updates their subscription from the portal. */
   proration_behavior: CheckoutOrganizationProrationBehavior;
   /** Whether customers can update their subscriptions from the customer portal. */
   allow_customer_updates: boolean;
+  /** Whether this organization has a Polar-hosted customer portal. */
+  has_hosted_portal: boolean;
   /** Whether the organization can accept payments. */
   payment_ready: boolean;
   /** Why the organization can't accept payments. */
@@ -3754,7 +3765,11 @@ export type CustomerMetersCreditsRequestBody =
 export interface CustomerMetersCreditsRequest {
   body: CustomerMetersCreditsRequestBody;
 }
-export type MeterCreditedMetadataReason = "benefit" | "manual" | "meter_version_change";
+export type MeterCreditedMetadataReason =
+  | "benefit"
+  | "manual"
+  | "meter_version_change"
+  | "overdraft";
 export interface MeterCreditedMetadata {
   meter_id: string;
   units: number;
@@ -3998,10 +4013,12 @@ export interface BenefitSubscriberOrganization {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   /** Organization name shown in checkout, customer portal, emails etc. */
-  name: string;
-  /** Unique organization slug in checkout, customer portal and credit card statements. */
-  slug: string;
+  name: string | null;
+  /** Organization slug used in checkout, the customer portal and card statements. */
+  slug: string | null;
   /** Avatar URL shown in checkout, customer portal, emails etc. */
   avatar_url: string | null;
   /** Proration behavior applied when customer updates their subscription from the portal. */
@@ -5161,10 +5178,12 @@ export interface CustomerOrganization {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   /** Organization name shown in checkout, customer portal, emails etc. */
-  name: string;
-  /** Unique organization slug in checkout, customer portal and credit card statements. */
-  slug: string;
+  name: string | null;
+  /** Organization slug used in checkout, the customer portal and card statements. */
+  slug: string | null;
   /** Avatar URL shown in checkout, customer portal, emails etc. */
   avatar_url: string | null;
   /** Proration behavior applied when customer updates their subscription from the portal. */
@@ -11018,9 +11037,11 @@ export type Scope =
   | "organization_access_tokens:write";
 export type AuthorizeResponseUserScopesList = Array<Scope>;
 export interface AuthorizeOrganization {
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   id: string;
-  slug: string;
-  name: string;
+  slug: string | null;
+  name: string | null;
   avatar_url: string | null;
 }
 export type AuthorizeResponseUserOrganizationsList = Array<AuthorizeOrganization>;
@@ -11824,24 +11845,6 @@ export interface OrganizationCompanyLegalEntitySchema {
 export type OrganizationsCreateRequestLegalEntity =
   | OrganizationIndividualLegalEntitySchema
   | OrganizationCompanyLegalEntitySchema;
-export type OrganizationSocialPlatforms =
-  | "x"
-  | "github"
-  | "facebook"
-  | "instagram"
-  | "youtube"
-  | "tiktok"
-  | "linkedin"
-  | "threads"
-  | "discord"
-  | "other";
-export interface OrganizationSocialLink {
-  /** The social platform of the URL */
-  platform: OrganizationSocialPlatforms | (string & {});
-  /** The URL to the organization profile */
-  url: string;
-}
-export type OrganizationsCreateRequestSocialsList = Array<OrganizationSocialLink>;
 /** Categories of products being sold. */
 export type OrganizationDetailsInputSellingCategoriesList = Array<string>;
 /** Pricing models used by the organization. */
@@ -12158,8 +12161,6 @@ export interface OrganizationsCreateRequest {
   email?: string | null | undefined;
   /** Official website of the organization. */
   website?: string | null | undefined;
-  /** Link to social profiles. */
-  socials?: OrganizationsCreateRequestSocialsList | null | undefined;
   /** Additional, private, business details Polar needs about active organizations for compliance (KYC). */
   details?: OrganizationDetailsInput | null | undefined;
   /** Two-letter country code (ISO 3166-1 alpha-2). */
@@ -12175,8 +12176,6 @@ export interface OrganizationsCreateRequest {
 }
 /** Proration behavior applied when customer updates their subscription from the portal. */
 export type OrganizationProrationBehavior = SubscriptionProrationBehavior | string;
-/** Links to social profiles. */
-export type OrganizationSocialsList = Array<OrganizationSocialLink>;
 export type OrganizationStatus =
   | "created"
   | "review"
@@ -12494,10 +12493,12 @@ export interface Organization {
   modified_at: string | null;
   /** The ID of the object. */
   id: string;
+  /** Organization name for display, falling back to the slug and then the ID. */
+  display_name: string;
   /** Organization name shown in checkout, customer portal, emails etc. */
-  name: string;
-  /** Unique organization slug in checkout, customer portal and credit card statements. */
-  slug: string;
+  name: string | null;
+  /** Organization slug used in checkout, the customer portal and card statements. */
+  slug: string | null;
   /** Avatar URL shown in checkout, customer portal, emails etc. */
   avatar_url: string | null;
   /** Proration behavior applied when customer updates their subscription from the portal. */
@@ -12508,8 +12509,6 @@ export interface Organization {
   email: string | null;
   /** Official website of the organization. */
   website: string | null;
-  /** Links to social profiles. */
-  socials: OrganizationSocialsList;
   /** Current organization status */
   status: OrganizationStatus;
   /** When the business details were submitted for review. */
@@ -12579,8 +12578,6 @@ export interface OrganizationsRemoveEmbedHostRequest {
   /** The host to remove, as written on the list. */
   host: string;
 }
-/** Links to social profiles. */
-export type OrganizationsUpdateRequestSocialsList = Array<OrganizationSocialLink>;
 export type OrganizationsUpdateRequestCountry =
   | "AD"
   | "AE"
@@ -12838,8 +12835,6 @@ export interface OrganizationsUpdateRequest {
   email?: string | null | undefined;
   /** Official website of the organization. */
   website?: string | null | undefined;
-  /** Links to social profiles. */
-  socials?: OrganizationsUpdateRequestSocialsList | undefined;
   /** Additional, private, business details Polar needs about active organizations for compliance (KYC). */
   details?: OrganizationDetailsInput | undefined;
   /** Two-letter country code (ISO 3166-1 alpha-2). */
@@ -14233,6 +14228,7 @@ export type UpdateSubscriptionPlanNotAllowed = PaymentError;
 export type UpdateSubscriptionSeatsNotAllowed = PaymentError;
 export type UpdateSubscriptionUnitsNotAllowed = PaymentError;
 export type Error403Body = PaymentError | PaymentError | PaymentError | PaymentError | PaymentError;
+export type HostedPortalUnavailable = PaymentError;
 export type OrganizationNotReadyForPayments = PaymentError;
 export type Error403Body3 = OffSessionChargesNotEnabled | PaymentError;
 export type CannotCreateOrganizationError = PaymentError;
@@ -15933,7 +15929,7 @@ export const customerSeatsRevokeSeat: API.OperationMethod<
   span: "CustomerSeatsRevokeSeat",
 }));
 
-export type CustomerSessionsCreateError = Conflict | UnprocessableEntity | PolarOpError;
+export type CustomerSessionsCreateError = Forbidden | Conflict | UnprocessableEntity | PolarOpError;
 /** Create Customer Session Create a customer session. For organizations with `member_model_enabled`, this will automatically create a member session for the owner member of the customer. **Scopes**: `customer_sessions:write` */
 export const customerSessionsCreate: API.OperationMethod<
   CustomerSessionsCreateRequest,
@@ -15943,7 +15939,7 @@ export const customerSessionsCreate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1944, __c243, 0) as any as S.Schema<CustomerSessionsCreateRequest>,
   output: __S(1945, __c243, 1) as any as S.Schema<CustomerSession>,
-  errors: [Conflict, UnprocessableEntity],
+  errors: [Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
   retry: Retry.Retry,
@@ -17675,7 +17671,7 @@ export const organizationsCreate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(728, __c91, 0) as any as S.Schema<OrganizationsCreateRequest>,
-  output: __S(743, __c92, 7) as any as S.Schema<Organization>,
+  output: __S(741, __c92, 5) as any as S.Schema<Organization>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17693,7 +17689,7 @@ export const organizationsGet: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(760, __c95, 0) as any as S.Schema<OrganizationsGetRequest>,
-  output: __S(743, __c92, 7) as any as S.Schema<Organization>,
+  output: __S(741, __c92, 5) as any as S.Schema<Organization>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -17781,7 +17777,7 @@ export const organizationsUpdate: API.OperationMethod<
   PolarOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(793, __c99, 1) as any as S.Schema<OrganizationsUpdateRequest>,
-  output: __S(743, __c92, 7) as any as S.Schema<Organization>,
+  output: __S(741, __c92, 5) as any as S.Schema<Organization>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PolarServiceErrors,
   protocol: PolarProtocol,
@@ -18388,6 +18384,7 @@ function __c1(j: number): any {
           organization_id: S.optional(S.Unknown.pipe(T.Query())),
           customer_id: S.optional(S.Unknown.pipe(T.Query())),
           external_customer_id: S.optional(S.Unknown.pipe(T.Query())),
+          benefit_id: S.optional(S.Unknown.pipe(T.Query())),
           external_benefit_id: S.optional(S.Unknown.pipe(T.Query())),
           member_id: S.optional(S.Unknown.pipe(T.Query())),
           external_member_id: S.optional(S.Unknown.pipe(T.Query())),
@@ -20266,12 +20263,11 @@ function __c91(j: number): any {
           legal_entity: S.optional(S.NullOr(S.Unknown)),
           email: S.optional(S.NullOr(S.String)),
           website: S.optional(S.NullOr(S.String)),
-          socials: S.optional(S.NullOr(__S(737, __c92, 1))),
           details: S.optional(S.NullOr(__S(744, __c93, 0))),
           country: S.optional(S.NullOr(S.String)),
           feature_settings: S.optional(S.NullOr(__S(745, __c93, 1))),
-          subscription_settings: S.optional(S.NullOr(__S(738, __c92, 2))),
-          customer_email_settings: S.optional(S.NullOr(__S(739, __c92, 3))),
+          subscription_settings: S.optional(S.NullOr(__S(736, __c92, 0))),
+          customer_email_settings: S.optional(S.NullOr(__S(737, __c92, 1))),
           customer_portal_settings: S.optional(S.NullOr(__S(1675, __c209, 3))),
           default_presentment_currency: S.optional(S.String),
           default_tax_behavior: S.optional(S.String),
@@ -20284,15 +20280,6 @@ function __c92(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          platform: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "OrganizationSocialLink" });
-    case 1:
-      return S.Array(__S(736, __c92, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           allow_multiple_subscriptions: S.Boolean,
           proration_behavior: S.Unknown,
           benefit_revocation_grace_period: S.Number,
@@ -20301,7 +20288,7 @@ function __c92(j: number): any {
           allow_customer_updates: S.Boolean,
         }),
       ).annotate({ identifier: "OrganizationSubscriptionSettings" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           order_confirmation: S.Boolean,
@@ -20320,7 +20307,7 @@ function __c92(j: number): any {
           subscription_updated: S.Boolean,
         }),
       ).annotate({ identifier: "OrganizationCustomerEmailSettings" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           issue_funding_enabled: S.optional(S.Boolean),
@@ -20340,13 +20327,13 @@ function __c92(j: number): any {
           reducer_unique_meters_enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OrganizationFeatureSettings" });
-    case 5:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           auto_accept_below_amount: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "OrganizationDisputeSettings" });
-    case 6:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           checkout_payments: S.Boolean,
@@ -20357,35 +20344,35 @@ function __c92(j: number): any {
           dashboard_access: S.Boolean,
         }),
       ).annotate({ identifier: "OrganizationCapabilities" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           created_at: S.String,
           modified_at: S.NullOr(S.String),
           id: S.String,
-          name: S.String,
-          slug: S.String,
+          display_name: S.String,
+          name: S.NullOr(S.String),
+          slug: S.NullOr(S.String),
           avatar_url: S.NullOr(S.String),
           proration_behavior: S.Unknown,
           allow_customer_updates: S.Boolean,
           email: S.NullOr(S.String),
           website: S.NullOr(S.String),
-          socials: __S(737, __c92, 1),
           status: S.String,
           details_submitted_at: S.NullOr(S.String),
           onboarding_resubmission_requested_at: S.NullOr(S.String),
           sso_enforced: S.Boolean,
           default_presentment_currency: S.String,
           default_tax_behavior: S.String,
-          feature_settings: S.NullOr(__S(740, __c92, 4)),
-          subscription_settings: __S(738, __c92, 2),
-          customer_email_settings: __S(739, __c92, 3),
+          feature_settings: S.NullOr(__S(738, __c92, 2)),
+          subscription_settings: __S(736, __c92, 0),
+          customer_email_settings: __S(737, __c92, 1),
           customer_portal_settings: __S(1675, __c209, 3),
-          dispute_settings: __S(741, __c92, 5),
+          dispute_settings: __S(739, __c92, 3),
           country: S.optional(S.NullOr(S.String)),
           account_id: S.NullOr(S.String),
           payout_account_id: S.NullOr(S.String),
-          capabilities: __S(742, __c92, 6),
+          capabilities: __S(740, __c92, 4),
         }),
       ).annotate({ identifier: "Organization" });
   }
@@ -20448,7 +20435,7 @@ function __c96(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/organizations/", code: 200 })),
       ).annotate({ identifier: "OrganizationsListRequest" });
     case 1:
-      return S.Array(__S(743, __c92, 7));
+      return S.Array(__S(741, __c92, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20495,12 +20482,11 @@ function __c99(j: number): any {
           avatar_url: S.optional(S.NullOr(S.String)),
           email: S.optional(S.NullOr(S.String)),
           website: S.optional(S.NullOr(S.String)),
-          socials: S.optional(__S(737, __c92, 1)),
           details: S.optional(__S(744, __c93, 0)),
           country: S.optional(S.NullOr(S.String)),
           feature_settings: S.optional(__S(745, __c93, 1)),
-          subscription_settings: S.optional(__S(738, __c92, 2)),
-          customer_email_settings: S.optional(__S(739, __c92, 3)),
+          subscription_settings: S.optional(__S(736, __c92, 0)),
+          customer_email_settings: S.optional(__S(737, __c92, 1)),
           customer_portal_settings: S.optional(__S(1675, __c209, 3)),
           dispute_settings: S.optional(__S(792, __c99, 0)),
           default_presentment_currency: S.optional(S.String),
@@ -21689,8 +21675,8 @@ function __c154(j: number): any {
         S.Struct({
           product_name: S.String,
           product_id: S.String,
-          organization_name: S.String,
-          organization_slug: S.String,
+          organization_name: S.NullOr(S.String),
+          organization_slug: S.NullOr(S.String),
           customer_email: S.String,
           can_claim: S.Boolean,
         }),
@@ -21790,11 +21776,13 @@ function __c156(j: number): any {
           created_at: S.String,
           modified_at: S.NullOr(S.String),
           id: S.String,
-          name: S.String,
-          slug: S.String,
+          display_name: S.String,
+          name: S.NullOr(S.String),
+          slug: S.NullOr(S.String),
           avatar_url: S.NullOr(S.String),
           proration_behavior: S.Unknown,
           allow_customer_updates: S.Boolean,
+          has_hosted_portal: S.Boolean,
           payment_ready: S.Boolean,
           payment_unavailable_reason: S.NullOr(S.String),
         }),
@@ -22891,8 +22879,9 @@ function __c208(j: number): any {
           created_at: S.String,
           modified_at: S.NullOr(S.String),
           id: S.String,
-          name: S.String,
-          slug: S.String,
+          display_name: S.String,
+          name: S.NullOr(S.String),
+          slug: S.NullOr(S.String),
           avatar_url: S.NullOr(S.String),
           proration_behavior: S.Unknown,
           allow_customer_updates: S.Boolean,

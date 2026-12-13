@@ -7,6 +7,7 @@
  * duplicate-query-key handling, the derived-key cache, and service/region
  * guessing from the host when they are not given.
  */
+
 import { fromBase64Url, toBase64Url } from "@distilled.cloud/core/base64";
 import * as CoreCrypto from "@distilled.cloud/core/crypto";
 import * as Context from "effect/Context";

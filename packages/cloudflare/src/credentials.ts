@@ -8,6 +8,7 @@
  * resolves it per request and formats the auth headers via
  * {@link formatHeaders}.
  */
+
 import * as Config from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { refreshing } from "@distilled.cloud/core/token-cache";

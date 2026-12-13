@@ -130,6 +130,8 @@ export interface CreateJobRequest {
   OpenJobDefaultAlarm?: number | undefined;
   Uid?: number | undefined;
   JdkVersion?: string | undefined;
+  RunningMode?: number | undefined;
+  ScheduleEnabled?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -242,6 +244,8 @@ export interface CreateJobConfigRequest {
   OperatorName?: string | undefined;
   ConfigScope?: number | undefined;
   StateCOSBucket?: string | undefined;
+  SessionClusterSerialId?: string | undefined;
+  ScheduleInterval?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -374,6 +378,7 @@ export interface CreateVariableResponse {
 export interface CreateWorkSpaceRequest {
   WorkSpaceName: string;
   Description?: string | undefined;
+  Tags?: TagList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -867,6 +872,7 @@ export interface DescribeJobDetailRequest {
   Path?: string | undefined;
   JobSerialId?: string | undefined;
   Method?: string | undefined;
+  JobInstanceSerialId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -908,6 +914,7 @@ export interface DescribeJobRuntimeInfoRequest {
   JobId: string;
   WorkSpaceId: string;
   IncludeInfo: StringList;
+  JobInstanceSerialId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -934,6 +941,13 @@ export interface DescribeJobsRequest {
 export interface JobEventInfo {
   ErrorEventTotal?: number | null | undefined;
 }
+export interface RecentInstance {
+  JobInstanceId?: number | undefined;
+  Status?: number | undefined;
+  StartTime?: string | undefined;
+  StopTime?: string | undefined;
+}
+export type RecentInstanceList = Array<RecentInstance>;
 export interface JobV1 {
   JobId?: string | null | undefined;
   Region?: string | null | undefined;
@@ -989,6 +1003,16 @@ export interface JobV1 {
   StartupPoint?: string | undefined;
   IsEvent?: boolean | undefined;
   IsAlarm?: boolean | undefined;
+  SessionName?: string | null | undefined;
+  SessionClusterSerialId?: string | null | undefined;
+  RunningMode?: number | undefined;
+  RecentStatuses?: LongList | undefined;
+  JobInstanceCount?: number | undefined;
+  ScheduleInterval?: number | undefined;
+  NextRunTime?: string | undefined;
+  ScheduleEnabled?: number | undefined;
+  RecentInstances?: RecentInstanceList | undefined;
+  SessionClusterStatus?: number | null | undefined;
 }
 export type JobV1List = Array<JobV1>;
 export interface DescribeJobsResponse {
@@ -1363,6 +1387,7 @@ export interface WorkSpaceSetItem {
   RoleAuthCount?: number | undefined;
   WorkSpaceId?: string | undefined;
   JobsCount?: number | null | undefined;
+  Tags?: TagList | null | undefined;
 }
 export type WorkSpaceSetItemList = Array<WorkSpaceSetItem>;
 export interface DescribeWorkSpacesResponse {
@@ -1385,6 +1410,7 @@ export interface FetchSqlGatewayStatementResultRequest {
   SessionId?: string | undefined;
   OperationHandleId?: string | undefined;
   ResultUri?: string | undefined;
+  FlinkVersion?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1416,6 +1442,7 @@ export interface FetchSqlGatewayStatementResultResponse {
   ResultKind?: string | null | undefined;
   Results?: StatementResult | null | undefined;
   NextResultUri?: string | null | undefined;
+  JobID?: string | null | undefined;
   RequestId?: string | undefined;
 }
 export interface GetMetaTableRequest {
@@ -1469,6 +1496,7 @@ export interface ModifyJobRequest {
   WorkSpaceId?: string | undefined;
   Description?: string | undefined;
   ContinueAlarm?: number | undefined;
+  ScheduleEnabled?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1488,10 +1516,16 @@ export interface ModifyMetaTableRequest {
 export interface ModifyMetaTableResponse {
   RequestId?: string | undefined;
 }
+export interface DeletedTag {
+  TagKey?: string | undefined;
+}
+export type DeletedTagList = Array<DeletedTag>;
 export interface ModifyWorkSpaceRequest {
   WorkSpaceId: string;
   WorkSpaceName?: string | undefined;
   Description?: string | undefined;
+  ReplaceTags?: TagList | undefined;
+  DeleteTags?: DeletedTagList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1525,6 +1559,12 @@ export interface RenewOceanusClusterResponse {
   TaskExecResult?: string | undefined;
   RequestId?: string | undefined;
 }
+export interface RuntimeVar {
+  Key?: string | undefined;
+  Value?: string | undefined;
+  Type?: string | undefined;
+}
+export type RuntimeVarList = Array<RuntimeVar>;
 export interface RunJobDescription {
   JobId: string;
   RunType: number;
@@ -1535,6 +1575,7 @@ export interface RunJobDescription {
   UseOldSystemConnector?: boolean | undefined;
   CustomTimestamp?: number | undefined;
   KafkaScanMode?: string | undefined;
+  RuntimeVars?: RuntimeVarList | undefined;
 }
 export type RunJobDescriptionList = Array<RunJobDescription>;
 export interface RunJobsRequest {
@@ -1543,7 +1584,13 @@ export interface RunJobsRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
+export interface JobRunningOrder {
+  JobId?: string | undefined;
+  RunningOrderId?: number | undefined;
+}
+export type JobRunningOrderList = Array<JobRunningOrder>;
 export interface RunJobsResponse {
+  JobRunningOrders?: JobRunningOrderList | undefined;
   RequestId?: string | undefined;
 }
 export interface RunSqlGatewayStatementRequest {
@@ -1573,6 +1620,7 @@ export interface ScaleOceanusClusterResponse {
 export interface StopJobDescription {
   JobId: string;
   StopType: number;
+  JobInstanceSerialId?: string | undefined;
 }
 export type StopJobDescriptionList = Array<StopJobDescription>;
 export interface StopJobsRequest {
@@ -2082,7 +2130,7 @@ export const describeJobs: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<DescribeJobsRequest>,
-  output: __S(900, __c28, 4) as any as S.Schema<DescribeJobsResponse>,
+  output: __S(902, __c28, 6) as any as S.Schema<DescribeJobsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2387,7 +2435,7 @@ export const modifyWorkSpace: API.OperationMethod<
   ModifyWorkSpaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<ModifyWorkSpaceRequest>,
+  input: __S(1634, __c51, 2) as any as S.Schema<ModifyWorkSpaceRequest>,
   output: __S(992, __c31, 0) as any as S.Schema<ModifyWorkSpaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2438,8 +2486,8 @@ export const runJobs: API.OperationMethod<
   RunJobsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1730, __c54, 2) as any as S.Schema<RunJobsRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<RunJobsResponse>,
+  input: __S(1732, __c54, 4) as any as S.Schema<RunJobsRequest>,
+  output: __S(1735, __c54, 7) as any as S.Schema<RunJobsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2655,6 +2703,7 @@ function __c6(j: number): any {
         S.Struct({
           WorkSpaceName: S.String,
           Description: S.optional(S.String),
+          Tags: S.optional(__S(1793, __c56, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "oceanus", version: "2019-04-22", action: "CreateWorkSpace" })),
       ).annotate({ identifier: "CreateWorkSpaceRequest" });
@@ -3396,6 +3445,7 @@ function __c25(j: number): any {
           Path: S.optional(S.String),
           JobSerialId: S.optional(S.String),
           Method: S.optional(S.String),
+          JobInstanceSerialId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "oceanus", version: "2019-04-22", action: "DescribeJobDetail" }),
@@ -3463,6 +3513,7 @@ function __c27(j: number): any {
           JobId: S.String,
           WorkSpaceId: S.String,
           IncludeInfo: __S(256, __c8, 0),
+          JobInstanceSerialId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "oceanus", version: "2019-04-22", action: "DescribeJobRuntimeInfo" }),
@@ -3508,6 +3559,17 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "JobEventInfo" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          JobInstanceId: S.optional(S.Number),
+          Status: S.optional(S.Number),
+          StartTime: S.optional(S.String),
+          StopTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RecentInstance" });
+    case 3:
+      return S.Array(__S(898, __c28, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           JobId: S.optional(S.NullOr(S.String)),
@@ -3564,15 +3626,25 @@ function __c28(j: number): any {
           StartupPoint: S.optional(S.String),
           IsEvent: S.optional(S.Boolean),
           IsAlarm: S.optional(S.Boolean),
+          SessionName: S.optional(S.NullOr(S.String)),
+          SessionClusterSerialId: S.optional(S.NullOr(S.String)),
+          RunningMode: S.optional(S.Number),
+          RecentStatuses: S.optional(__S(320, __c10, 0)),
+          JobInstanceCount: S.optional(S.Number),
+          ScheduleInterval: S.optional(S.Number),
+          NextRunTime: S.optional(S.String),
+          ScheduleEnabled: S.optional(S.Number),
+          RecentInstances: S.optional(__S(899, __c28, 3)),
+          SessionClusterStatus: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "JobV1" });
-    case 3:
-      return S.Array(__S(898, __c28, 2));
-    case 4:
+    case 5:
+      return S.Array(__S(900, __c28, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          JobSet: S.optional(__S(899, __c28, 3)),
+          JobSet: S.optional(__S(901, __c28, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeJobsResponse" });
@@ -4138,6 +4210,7 @@ function __c41(j: number): any {
           RoleAuthCount: S.optional(S.Number),
           WorkSpaceId: S.optional(S.String),
           JobsCount: S.optional(S.NullOr(S.Number)),
+          Tags: S.optional(S.NullOr(__S(1793, __c56, 1))),
         }),
       ).annotate({ identifier: "WorkSpaceSetItem" });
     case 4:
@@ -4226,6 +4299,7 @@ function __c45(j: number): any {
           SessionId: S.optional(S.String),
           OperationHandleId: S.optional(S.String),
           ResultUri: S.optional(S.String),
+          FlinkVersion: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -4279,6 +4353,7 @@ function __c45(j: number): any {
           ResultKind: S.optional(S.NullOr(S.String)),
           Results: S.optional(S.NullOr(__S(1446, __c45, 6))),
           NextResultUri: S.optional(S.NullOr(S.String)),
+          JobID: S.optional(S.NullOr(S.String)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "FetchSqlGatewayStatementResultResponse" });
@@ -4354,6 +4429,7 @@ function __c49(j: number): any {
           WorkSpaceId: S.optional(S.String),
           Description: S.optional(S.String),
           ContinueAlarm: S.optional(S.Number),
+          ScheduleEnabled: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "oceanus", version: "2019-04-22", action: "ModifyJob" })),
       ).annotate({ identifier: "ModifyJobRequest" });
@@ -4380,9 +4456,19 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          TagKey: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeletedTag" });
+    case 1:
+      return S.Array(__S(1632, __c51, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           WorkSpaceId: S.String,
           WorkSpaceName: S.optional(S.String),
           Description: S.optional(S.String),
+          ReplaceTags: S.optional(__S(1793, __c56, 1)),
+          DeleteTags: S.optional(__S(1633, __c51, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "oceanus", version: "2019-04-22", action: "ModifyWorkSpace" })),
       ).annotate({ identifier: "ModifyWorkSpaceRequest" });
@@ -4437,6 +4523,16 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Key: S.optional(S.String),
+          Value: S.optional(S.String),
+          Type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RuntimeVar" });
+    case 1:
+      return S.Array(__S(1728, __c54, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           JobId: S.String,
           RunType: S.Number,
           StartMode: S.optional(S.String),
@@ -4446,18 +4542,35 @@ function __c54(j: number): any {
           UseOldSystemConnector: S.optional(S.Boolean),
           CustomTimestamp: S.optional(S.Number),
           KafkaScanMode: S.optional(S.String),
+          RuntimeVars: S.optional(__S(1729, __c54, 1)),
         }),
       ).annotate({ identifier: "RunJobDescription" });
-    case 1:
-      return S.Array(__S(1728, __c54, 0));
-    case 2:
+    case 3:
+      return S.Array(__S(1730, __c54, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          RunJobDescriptions: __S(1729, __c54, 1),
+          RunJobDescriptions: __S(1731, __c54, 3),
           WorkSpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "oceanus", version: "2019-04-22", action: "RunJobs" })),
       ).annotate({ identifier: "RunJobsRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          JobId: S.optional(S.String),
+          RunningOrderId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "JobRunningOrder" });
+    case 6:
+      return S.Array(__S(1733, __c54, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          JobRunningOrders: S.optional(__S(1734, __c54, 6)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RunJobsResponse" });
   }
 }
 function __c55(j: number): any {
@@ -4479,6 +4592,8 @@ function __c55(j: number): any {
           OpenJobDefaultAlarm: S.optional(S.Number),
           Uid: S.optional(S.Number),
           JdkVersion: S.optional(S.String),
+          RunningMode: S.optional(S.Number),
+          ScheduleEnabled: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "oceanus", version: "2019-04-22", action: "CreateJob" })),
       ).annotate({ identifier: "CreateJobRequest" });
@@ -4550,6 +4665,7 @@ function __c59(j: number): any {
         S.Struct({
           JobId: S.String,
           StopType: S.Number,
+          JobInstanceSerialId: S.optional(S.String),
         }),
       ).annotate({ identifier: "StopJobDescription" });
     case 1:
@@ -4636,6 +4752,8 @@ function __c61(j: number): any {
           OperatorName: S.optional(S.String),
           ConfigScope: S.optional(S.Number),
           StateCOSBucket: S.optional(S.String),
+          SessionClusterSerialId: S.optional(S.String),
+          ScheduleInterval: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "oceanus", version: "2019-04-22", action: "CreateJobConfig" })),
       ).annotate({ identifier: "CreateJobConfigRequest" });

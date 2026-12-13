@@ -84,9 +84,13 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "platform-efs-attestation-2026-11-05"
   | "user-profiles-billing-2026-10-01";
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
 export type AnthropicBeta = string | AnthropicBetaCase1;
@@ -497,11 +501,15 @@ export type BetaRequestToolResultBlockContentCase1Item =
 export type BetaRequestToolResultBlockContentCase1List =
   Array<BetaRequestToolResultBlockContentCase1Item>;
 export type BetaRequestToolResultBlockContent = string | BetaRequestToolResultBlockContentCase1List;
+/** The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise. */
+export type BetaRequestToolResultBlockStatus = "running" | "completed" | "failed";
 export interface BetaRequestToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   content?: BetaRequestToolResultBlockContent | undefined;
   is_error?: boolean | undefined;
+  /** The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise. */
+  status?: BetaRequestToolResultBlockStatus | (string & {}) | undefined;
   tool_use_id: string;
   /** For a toolset member tool_result, the toolset family of the paired tool_use. */
   toolset_name?: string | null | undefined;
@@ -1626,6 +1634,16 @@ export interface BetaMCPToolset {
   tools?: BetaMCPToolsetToolsList | null | undefined;
   type: string;
 }
+/** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
+export interface BetaWaitTool20261101 {
+  /** Create a cache control breakpoint at this content block. */
+  cache_control?: BetaCacheControlEphemeral | null | undefined;
+  /** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. */
+  max_wait_seconds?: number | undefined;
+  /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+  name: string;
+  type: string;
+}
 export type BetaToolUnion =
   | BetaTool
   | BetaBashTool20241022
@@ -1654,7 +1672,8 @@ export type BetaToolUnion =
   | BetaAdvisorTool20260301
   | BetaToolSearchToolBM2520251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset;
+  | BetaMCPToolset
+  | BetaWaitTool20261101;
 /** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta. */
 export interface BetaToolChangeToolDefinition {
   definition: BetaToolUnion;
@@ -1899,7 +1918,8 @@ export type CountMessageTokensRequestToolsItem =
   | BetaAdvisorTool20260301
   | BetaToolSearchToolBM2520251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset;
+  | BetaMCPToolset
+  | BetaWaitTool20261101;
 /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
 export type CountMessageTokensRequestToolsList = Array<CountMessageTokensRequestToolsItem>;
 export interface CountMessageTokensRequest {
@@ -1926,7 +1946,7 @@ export interface CountMessageTokensRequest {
   model: Model;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig | undefined;
-  /** Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) A schema to specify Claude's output format in responses. This parameter will be removed in a future release. */
+  /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models. */
   speed?: BetaSpeed | (string & {}) | null | undefined;
@@ -2063,7 +2083,7 @@ export interface CreateMessageRequest {
   fallbacks?: CreateMessageRequestFallbacks | null | undefined;
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null | undefined;
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
   max_tokens: number;
   /** MCP servers to be utilized in this request */
   mcp_servers?: CreateMessageRequestMcpServersList | undefined;
@@ -2071,7 +2091,7 @@ export interface CreateMessageRequest {
   metadata?: BetaMetadata | undefined;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig | undefined;
-  /** Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) A schema to specify Claude's output format in responses. This parameter will be removed in a future release. */
+  /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
   service_tier?: CreateMessageRequestServiceTier | (string & {}) | undefined;
@@ -2468,7 +2488,8 @@ export type BetaResponseToolUnion =
   | BetaAdvisorTool20260301
   | BetaToolSearchToolBM2520251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset;
+  | BetaMCPToolset
+  | BetaWaitTool20261101;
 /** A tool defined by value, as a `compaction` block's `tool_changes` entry reports it: `definition` is the tool's definition as it was sent, in the form of a `tools` entry, without `cache_control`. Send it back unchanged with the block. */
 export interface BetaResponseToolChangeToolDefinition {
   definition: BetaResponseToolUnion;
@@ -2914,7 +2935,7 @@ export interface BetaCreateMessageParams {
   fallbacks?: BetaCreateMessageParamsFallbacks | null | undefined;
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null | undefined;
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
   max_tokens: number;
   /** MCP servers to be utilized in this request */
   mcp_servers?: BetaCreateMessageParamsMcpServersList | undefined;
@@ -2922,7 +2943,7 @@ export interface BetaCreateMessageParams {
   metadata?: BetaMetadata | undefined;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig | undefined;
-  /** Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) A schema to specify Claude's output format in responses. This parameter will be removed in a future release. */
+  /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
   service_tier?: BetaCreateMessageParamsServiceTier | (string & {}) | undefined;

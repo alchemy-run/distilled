@@ -1,5 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * OpenSearch credentials -- hand-written.
  *
@@ -25,6 +23,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  *   - `none`: no `Authorization` header (a local cluster without the
  *     security plugin).
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

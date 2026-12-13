@@ -1937,8 +1937,8 @@ export const bulkPushMessages: API.OperationMethod<
   BulkPushMessagesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c2, 2) as any as S.Schema<BulkPushMessagesRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BulkPushMessagesResponse>,
+  input: __S(36, __c2, 4) as any as S.Schema<BulkPushMessagesRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<BulkPushMessagesResponse>,
   errors: [InvalidMessageBody, InvalidQueueId, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1962,8 +1962,8 @@ export const createConsumer: API.OperationMethod<
   CreateConsumerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c5, 1) as any as S.Schema<CreateConsumerRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<CreateConsumerResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<CreateConsumerRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<CreateConsumerResponse>,
   errors: [
     InvalidRequestBody,
     QueueNotFound,
@@ -1991,8 +1991,8 @@ export const createQueue: API.OperationMethod<
   CreateQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c6, 1) as any as S.Schema<CreateQueueRequest>,
-  output: __S(54, __c6, 6) as any as S.Schema<CreateQueueResponse>,
+  input: __S(145, __c9, 1) as any as S.Schema<CreateQueueRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<CreateQueueResponse>,
   errors: [QueueAlreadyExists, InvalidQueueName, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2013,8 +2013,8 @@ export const createSubscription: API.OperationMethod<
   CreateSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(65, __c8, 1) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<CreateSubscriptionResponse>,
+  input: __S(200, __c12, 8) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<CreateSubscriptionResponse>,
   errors: [UnrecognizedEventType, SubscriptionAlreadyExists, QueueNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2036,8 +2036,8 @@ export const deleteConsumer: API.OperationMethod<
   DeleteConsumerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DeleteConsumerRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<DeleteConsumerResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteConsumerRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteConsumerResponse>,
   errors: [InvalidRequestBody, QueueNotFound, ConsumerNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2059,8 +2059,8 @@ export const deleteQueue: API.OperationMethod<
   DeleteQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<DeleteQueueRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<DeleteQueueResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteQueueRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteQueueResponse>,
   errors: [QueueNotFound, QueueInUseByEventNotification, InvalidRoute, QueueInUseByWorkerBinding],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2080,8 +2080,8 @@ export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteSubscriptionRequest>,
-  output: __S(106, __c13, 2) as any as S.Schema<DeleteSubscriptionResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteSubscriptionRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<DeleteSubscriptionResponse>,
   errors: [UnrecognizedEventType, SubscriptionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2103,8 +2103,8 @@ export const getConsumer: API.OperationMethod<
   GetConsumerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetConsumerRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<GetConsumerResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetConsumerRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<GetConsumerResponse>,
   errors: [InvalidRequestBody, QueueNotFound, ConsumerNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2121,8 +2121,8 @@ export const getMetricsQueue: API.OperationMethod<
   GetMetricsQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetMetricsQueueRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<GetMetricsQueueResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetMetricsQueueRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<GetMetricsQueueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2139,8 +2139,8 @@ export const getQueue: API.OperationMethod<
   GetQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetQueueRequest>,
-  output: __S(133, __c16, 5) as any as S.Schema<GetQueueResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetQueueRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<GetQueueResponse>,
   errors: [QueueNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2161,8 +2161,8 @@ export const getSubscription: API.OperationMethod<
   GetSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetSubscriptionRequest>,
-  output: __S(138, __c17, 2) as any as S.Schema<GetSubscriptionResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetSubscriptionRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<GetSubscriptionResponse>,
   errors: [UnrecognizedEventType, SubscriptionNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2185,8 +2185,8 @@ export const listConsumers: API.PaginatedOperationMethod<
   ConsumersListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c18, 0) as any as S.Schema<ListConsumersRequest>,
-    output: __S(147, __c18, 3) as any as S.Schema<ListConsumersResponse>,
+    input: __S(384, __c24, 0) as any as S.Schema<ListConsumersRequest>,
+    output: __S(386, __c24, 2) as any as S.Schema<ListConsumersResponse>,
     errors: [InvalidRequestBody, QueueNotFound, InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2208,8 +2208,8 @@ export const listQueues: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(152, __c19, 0) as any as S.Schema<ListQueuesRequest>,
-    output: __S(159, __c19, 7) as any as S.Schema<ListQueuesResponse>,
+    input: __S(400, __c25, 0) as any as S.Schema<ListQueuesRequest>,
+    output: __S(403, __c25, 3) as any as S.Schema<ListQueuesResponse>,
     errors: [InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2237,8 +2237,8 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   SubscriptionsListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c20, 0) as any as S.Schema<ListSubscriptionsRequest>,
-    output: __S(164, __c20, 4) as any as S.Schema<ListSubscriptionsResponse>,
+    input: __S(416, __c26, 0) as any as S.Schema<ListSubscriptionsRequest>,
+    output: __S(419, __c26, 3) as any as S.Schema<ListSubscriptionsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2264,8 +2264,8 @@ export const messagesPeek: API.OperationMethod<
   MessagesPeekError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<MessagesPeekRequest>,
-  output: __S(171, __c21, 3) as any as S.Schema<MessagesPeekResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<MessagesPeekRequest>,
+  output: __S(435, __c27, 3) as any as S.Schema<MessagesPeekResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2282,8 +2282,8 @@ export const patchQueue: API.OperationMethod<
   PatchQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<PatchQueueRequest>,
-  output: __S(181, __c22, 5) as any as S.Schema<PatchQueueResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<PatchQueueRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<PatchQueueResponse>,
   errors: [QueueNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2304,8 +2304,8 @@ export const patchSubscription: API.OperationMethod<
   PatchSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<PatchSubscriptionRequest>,
-  output: __S(194, __c24, 2) as any as S.Schema<PatchSubscriptionResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<PatchSubscriptionRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<PatchSubscriptionResponse>,
   errors: [UnrecognizedEventType, SubscriptionNotFound, QueueNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2328,8 +2328,8 @@ export const pullMessage: API.OperationMethod<
   PullMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<PullMessageRequest>,
-  output: __S(203, __c25, 3) as any as S.Schema<PullMessageResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<PullMessageRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<PullMessageResponse>,
   errors: [
     InvalidRequestBody,
     InvalidQueueId,
@@ -2352,8 +2352,8 @@ export const purgeMessage: API.OperationMethod<
   PurgeMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c26, 2) as any as S.Schema<PurgeMessageRequest>,
-  output: __S(213, __c26, 5) as any as S.Schema<PurgeMessageResponse>,
+  input: __S(514, __c32, 2) as any as S.Schema<PurgeMessageRequest>,
+  output: __S(517, __c32, 5) as any as S.Schema<PurgeMessageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2370,8 +2370,8 @@ export const purgeStatus: API.OperationMethod<
   PurgeStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<PurgeStatusRequest>,
-  output: __S(217, __c27, 1) as any as S.Schema<PurgeStatusResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<PurgeStatusRequest>,
+  output: __S(529, __c33, 1) as any as S.Schema<PurgeStatusResponse>,
   errors: [InvalidQueueId, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2392,8 +2392,8 @@ export const pushMessage: API.OperationMethod<
   PushMessageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<PushMessageRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<PushMessageResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<PushMessageRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<PushMessageResponse>,
   errors: [InvalidMessageBody, InvalidQueueId, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2410,8 +2410,8 @@ export const startPurge: API.OperationMethod<
   StartPurgeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<StartPurgeRequest>,
-  output: __S(237, __c29, 5) as any as S.Schema<StartPurgeResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<StartPurgeRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<StartPurgeResponse>,
   errors: [InvalidQueueId, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2435,8 +2435,8 @@ export const updateConsumer: API.OperationMethod<
   UpdateConsumerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(241, __c30, 1) as any as S.Schema<UpdateConsumerRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<UpdateConsumerResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<UpdateConsumerRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<UpdateConsumerResponse>,
   errors: [
     InvalidRequestBody,
     QueueNotFound,
@@ -2460,8 +2460,8 @@ export const updateQueue: API.OperationMethod<
   UpdateQueueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<UpdateQueueRequest>,
-  output: __S(253, __c31, 5) as any as S.Schema<UpdateQueueResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<UpdateQueueRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<UpdateQueueResponse>,
   errors: [InvalidQueueName, QueueNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2512,7 +2512,7 @@ function __c0(j: number): any {
         S.Struct({
           ackCount: S.optional(S.NullOr(S.Number)),
           retryCount: S.optional(S.NullOr(S.Number)),
-          warnings: S.optional(S.NullOr(__S(8, __c1, 0))),
+          warnings: S.optional(S.NullOr(__S(16, __c1, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AckMessageResponse" });
   }
@@ -2526,24 +2526,32 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["body", "contentType", "delaySeconds"],
-            ["body", "contentType", "delaySeconds"],
-          ],
-          { key: "contentType", values: ["text", "json"] },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(S.String),
+          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
+          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
+        }),
+      ).annotate({ identifier: "MessagesBulkPushRequestMessagesItemMqQueueMessageText" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(S.Unknown),
+          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
+          delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
+        }),
+      ).annotate({ identifier: "MessagesBulkPushRequestMessagesItemMqQueueMessageJson" });
     case 2:
+      return S.Union([__S(32, __c2, 0), __S(33, __c2, 1)]);
+    case 3:
+      return S.Array(__S(34, __c2, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueId: S.String.pipe(T.Label("queue_id")),
           delaySeconds: S.optional(S.Number.pipe(T.Body("delay_seconds"))),
-          messages: S.optional(__S(17, __c2, 1)),
+          messages: S.optional(__S(35, __c2, 3)),
         })
           .pipe(
             T.Http({
@@ -2569,7 +2577,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metrics: S.optional(S.NullOr(__S(24, __c3, 0))),
+          metrics: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "MessagesBulkPushResponseMetadata" });
   }
@@ -2579,7 +2587,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(S.NullOr(__S(25, __c3, 1))),
+          metadata: S.optional(S.NullOr(__S(49, __c3, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkPushMessagesResponse" });
   }
@@ -2587,13 +2595,6 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["batchSize", "maxConcurrency", "maxRetries", "maxWaitTimeMs", "retryDelay"],
-          ["batchSize", "maxRetries", "retryDelay", "visibilityTimeoutMs"],
-        ]),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -2601,7 +2602,7 @@ function __c5(j: number): any {
           scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
           type: S.String,
           deadLetterQueue: S.optional(S.String.pipe(T.Body("dead_letter_queue"))),
-          settings: S.optional(__S(40, __c5, 0)),
+          settings: S.optional(__S(130, __c8, 2)),
         })
           .pipe(
             T.Http({
@@ -2612,31 +2613,90 @@ function __c5(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateConsumerRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 3:
-      return S.suspend(() =>
-        __S(42, __c5, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateConsumerResponse" });
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          batchSize: S.optional(S.NullOr(S.Number).pipe(T.Body("batch_size"))),
+          maxConcurrency: S.optional(S.NullOr(S.Number).pipe(T.Body("max_concurrency"))),
+          maxRetries: S.optional(S.NullOr(S.Number).pipe(T.Body("max_retries"))),
+          maxWaitTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("max_wait_time_ms"))),
+          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
+        }),
+      ).annotate({ identifier: "ConsumersCreateResultWorkerSettings" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          batchSize: S.optional(S.NullOr(S.Number).pipe(T.Body("batch_size"))),
+          maxRetries: S.optional(S.NullOr(S.Number).pipe(T.Body("max_retries"))),
+          retryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("retry_delay"))),
+          visibilityTimeoutMs: S.optional(S.NullOr(S.Number).pipe(T.Body("visibility_timeout_ms"))),
+        }),
+      ).annotate({ identifier: "ConsumersCreateResultHTTPPullSettings" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          consumerId: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_id"))),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          deadLetterQueue: S.optional(S.NullOr(S.String).pipe(T.Body("dead_letter_queue"))),
+          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
+          settings: S.optional(S.NullOr(__S(97, __c6, 1))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ConsumersCreateResultHTTPPull" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          consumerId: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_id"))),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          deadLetterQueue: S.optional(S.NullOr(S.String).pipe(T.Body("dead_letter_queue"))),
+          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
+          settings: S.optional(S.NullOr(__S(96, __c6, 0))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ConsumersCreateResultWorker" });
+    case 1:
+      return S.Union([__S(112, __c7, 0), __S(98, __c6, 2)]);
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          batchSize: S.optional(S.Number.pipe(T.Body("batch_size"))),
+          maxConcurrency: S.optional(S.Number.pipe(T.Body("max_concurrency"))),
+          maxRetries: S.optional(S.Number.pipe(T.Body("max_retries"))),
+          maxWaitTimeMs: S.optional(S.Number.pipe(T.Body("max_wait_time_ms"))),
+          retryDelay: S.optional(S.Number.pipe(T.Body("retry_delay"))),
+        }),
+      ).annotate({ identifier: "ConsumersCreateRequestSettingsWorker" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          batchSize: S.optional(S.Number.pipe(T.Body("batch_size"))),
+          maxRetries: S.optional(S.Number.pipe(T.Body("max_retries"))),
+          retryDelay: S.optional(S.Number.pipe(T.Body("retry_delay"))),
+          visibilityTimeoutMs: S.optional(S.Number.pipe(T.Body("visibility_timeout_ms"))),
+        }),
+      ).annotate({ identifier: "ConsumersCreateRequestSettingsHTTPPull" });
+    case 2:
+      return S.Union([__S(128, __c8, 0), __S(129, __c8, 1)]);
+    case 3:
+      return S.suspend(() =>
+        __S(113, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateConsumerResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2651,63 +2711,36 @@ function __c6(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           queueName: S.String.pipe(T.Body("queue_name")),
           jurisdiction: S.optional(S.String),
-          settings: S.optional(__S(48, __c6, 0)),
+          settings: S.optional(__S(144, __c9, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/queues", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateQueueRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 3:
-      return S.Array(__S(50, __c6, 2));
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "scriptName"],
-            ["bucketName", "type"],
-          ],
-          { key: "type", values: ["worker", "r2_bucket"] },
-        ),
-      );
-    case 5:
-      return S.Array(__S(52, __c6, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          consumers: S.optional(S.NullOr(__S(51, __c6, 3))),
-          consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(53, __c6, 5))),
-          producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
-          queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
-          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(56, __c7, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQueueResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(113, __c7, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
+        }),
+      ).annotate({ identifier: "CreateResponseProducersItemMqWorkerProducer" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bucketName: S.optional(S.NullOr(S.String).pipe(T.Body("bucket_name"))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateResponseProducersItemMqR2Producer" });
+    case 3:
+      return S.Union([__S(161, __c10, 1), __S(162, __c10, 2)]);
+    case 4:
+      return S.Array(__S(163, __c10, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           deliveryDelay: S.optional(S.NullOr(S.Number).pipe(T.Body("delivery_delay"))),
@@ -2719,53 +2752,103 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateResponseSettings" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["modelName", "type"],
-            ["type", "workerName"],
-            ["scriptTag", "type"],
-            ["type", "workflowName"],
-            ["type"],
-            ["type", "namespace", "repoName"],
-            ["domain", "type", "zoneId"],
-          ],
-          {
-            key: "type",
-            values: [
-              "images",
-              "kv",
-              "r2",
-              "superSlurper",
-              "vectorize",
-              "workersAi.model",
-              "workersBuilds.worker",
-              "workers.script",
-              "workflows.workflow",
-              "artifacts",
-              "artifacts.repo",
-              "email.sending",
-            ],
-          },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          consumers: S.optional(S.NullOr(__S(160, __c10, 0))),
+          consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          producers: S.optional(S.NullOr(__S(164, __c10, 4))),
+          producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
+          queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
+          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
+          settings: S.optional(S.NullOr(__S(165, __c10, 5))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQueueResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceImages" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          modelName: S.optional(S.String.pipe(T.Body("model_name"))),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceWorkersAIModel" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          workerName: S.optional(S.String.pipe(T.Body("worker_name"))),
+        }),
+      ).annotate({
+        identifier: "SubscriptionsCreateRequestSourceMqEventSourceWorkersBuildsWorker",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          scriptTag: S.optional(S.String.pipe(T.Body("script_tag"))),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceWorkersScript" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          workflowName: S.optional(S.String.pipe(T.Body("workflow_name"))),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceWorkflowsWorkflow" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          namespace: S.String,
+          repoName: S.String.pipe(T.Body("repo_name")),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceArtifactsRepo" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          type: S.optional(S.String),
+          zoneId: S.optional(S.String.pipe(T.Body("zone_id"))),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateRequestSourceMqEventSourceEmailSending" });
+    case 7:
+      return S.Union([
+        __S(192, __c12, 0),
+        __S(192, __c12, 0),
+        __S(192, __c12, 0),
+        __S(192, __c12, 0),
+        __S(192, __c12, 0),
+        __S(193, __c12, 1),
+        __S(194, __c12, 2),
+        __S(195, __c12, 3),
+        __S(196, __c12, 4),
+        __S(192, __c12, 0),
+        __S(197, __c12, 5),
+        __S(198, __c12, 6),
+      ]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          destination: S.optional(__S(72, __c9, 0)),
+          destination: S.optional(__S(208, __c13, 0)),
           enabled: S.optional(S.Boolean),
-          events: S.optional(__S(73, __c9, 1)),
+          events: S.optional(__S(209, __c13, 1)),
           name: S.optional(S.String),
-          source: S.optional(__S(64, __c8, 0)),
+          source: S.optional(__S(199, __c12, 7)),
         })
           .pipe(
             T.Http({
@@ -2776,58 +2859,9 @@ function __c8(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubscriptionRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["modelName", "type"],
-            ["type", "workerName"],
-            ["scriptTag", "type"],
-            ["type", "workflowName"],
-            ["type"],
-            ["type", "namespace", "repoName"],
-            ["domain", "type", "zoneId"],
-          ],
-          {
-            key: "type",
-            values: [
-              "images",
-              "kv",
-              "r2",
-              "superSlurper",
-              "vectorize",
-              "workersAi.model",
-              "workersBuilds.worker",
-              "workers.script",
-              "workflows.workflow",
-              "artifacts",
-              "artifacts.repo",
-              "email.sending",
-            ],
-          },
-        ),
-      );
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          destination: __S(72, __c9, 0),
-          enabled: S.Boolean,
-          events: __S(73, __c9, 1),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          source: __S(66, __c8, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSubscriptionResponse" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2838,9 +2872,93 @@ function __c9(j: number): any {
       ).annotate({ identifier: "SubscriptionsCreateRequestDestination" });
     case 1:
       return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceImages" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          modelName: S.optional(S.NullOr(S.String).pipe(T.Body("model_name"))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceWorkersAIModel" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          workerName: S.optional(S.NullOr(S.String).pipe(T.Body("worker_name"))),
+        }),
+      ).annotate({
+        identifier: "SubscriptionsCreateResponseSourceMqEventSourceWorkersBuildsWorker",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          scriptTag: S.optional(S.NullOr(S.String).pipe(T.Body("script_tag"))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceWorkersScript" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          workflowName: S.optional(S.NullOr(S.String).pipe(T.Body("workflow_name"))),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceWorkflowsWorkflow" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          namespace: S.String,
+          repoName: S.String.pipe(T.Body("repo_name")),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceArtifactsRepo" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateResponseSourceMqEventSourceEmailSending" });
+    case 9:
+      return S.Union([
+        __S(210, __c13, 2),
+        __S(210, __c13, 2),
+        __S(210, __c13, 2),
+        __S(210, __c13, 2),
+        __S(210, __c13, 2),
+        __S(211, __c13, 3),
+        __S(212, __c13, 4),
+        __S(213, __c13, 5),
+        __S(214, __c13, 6),
+        __S(210, __c13, 2),
+        __S(215, __c13, 7),
+        __S(216, __c13, 8),
+      ]);
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          destination: __S(208, __c13, 0),
+          enabled: S.Boolean,
+          events: __S(209, __c13, 1),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          source: __S(217, __c13, 9),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSubscriptionResponse" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2860,7 +2978,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteConsumerRequest" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -2868,7 +2986,7 @@ function __c11(j: number): any {
       });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2887,7 +3005,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteQueueRequest" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2904,58 +3022,9 @@ function __c13(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSubscriptionRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["modelName", "type"],
-            ["type", "workerName"],
-            ["scriptTag", "type"],
-            ["type", "workflowName"],
-            ["type"],
-            ["type", "namespace", "repoName"],
-            ["domain", "type", "zoneId"],
-          ],
-          {
-            key: "type",
-            values: [
-              "images",
-              "kv",
-              "r2",
-              "superSlurper",
-              "vectorize",
-              "workersAi.model",
-              "workersBuilds.worker",
-              "workers.script",
-              "workflows.workflow",
-              "artifacts",
-              "artifacts.repo",
-              "email.sending",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          destination: __S(72, __c9, 0),
-          enabled: S.Boolean,
-          events: __S(73, __c9, 1),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          source: __S(105, __c13, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSubscriptionResponse" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2974,30 +3043,30 @@ function __c14(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetConsumerRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 2:
       return S.suspend(() =>
-        __S(113, __c14, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(321, __c20, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetConsumerResponse" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          consumerId: S.optional(S.NullOr(S.String).pipe(T.Body("consumer_id"))),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          deadLetterQueue: S.optional(S.NullOr(S.String).pipe(T.Body("dead_letter_queue"))),
+          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script"))),
+          settings: S.optional(S.NullOr(__S(96, __c6, 0))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ConsumersGetResultWorker" });
+    case 1:
+      return S.Union([__S(320, __c20, 0), __S(98, __c6, 2)]);
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3024,7 +3093,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetMetricsQueueResponse" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3037,56 +3106,9 @@ function __c16(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetQueueRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(129, __c16, 1));
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "scriptName"],
-            ["bucketName", "type"],
-          ],
-          { key: "type", values: ["worker", "r2_bucket"] },
-        ),
-      );
-    case 4:
-      return S.Array(__S(131, __c16, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          consumers: S.optional(S.NullOr(__S(130, __c16, 2))),
-          consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(132, __c16, 4))),
-          producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
-          queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
-          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(56, __c7, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetQueueResponse" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3103,58 +3125,9 @@ function __c17(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSubscriptionRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["modelName", "type"],
-            ["type", "workerName"],
-            ["scriptTag", "type"],
-            ["type", "workflowName"],
-            ["type"],
-            ["type", "namespace", "repoName"],
-            ["domain", "type", "zoneId"],
-          ],
-          {
-            key: "type",
-            values: [
-              "images",
-              "kv",
-              "r2",
-              "superSlurper",
-              "vectorize",
-              "workersAi.model",
-              "workersBuilds.worker",
-              "workers.script",
-              "workflows.workflow",
-              "artifacts",
-              "artifacts.repo",
-              "email.sending",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          destination: __S(72, __c9, 0),
-          enabled: S.Boolean,
-          events: __S(73, __c9, 1),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          source: __S(137, __c17, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSubscriptionResponse" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3172,35 +3145,17 @@ function __c18(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConsumersRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
+      return S.Array(__S(321, __c20, 1));
     case 2:
-      return S.Array(__S(145, __c18, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(146, __c18, 2).pipe(T.EnvelopePayload()),
+          result: __S(385, __c24, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConsumersResponse" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3213,64 +3168,32 @@ function __c19(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListQueuesRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(153, __c19, 1));
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "scriptName"],
-            ["bucketName", "type"],
-          ],
-          { key: "type", values: ["worker", "r2_bucket"] },
-        ),
-      );
-    case 4:
-      return S.Array(__S(155, __c19, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          consumers: S.optional(S.NullOr(__S(154, __c19, 2))),
+          consumers: S.optional(S.NullOr(__S(160, __c10, 0))),
           consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(156, __c19, 4))),
+          producers: S.optional(S.NullOr(__S(164, __c10, 4))),
           producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
           queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
           queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(56, __c7, 0))),
+          settings: S.optional(S.NullOr(__S(165, __c10, 5))),
         }),
       ).annotate({ identifier: "ListResultItem" });
-    case 6:
-      return S.Array(__S(157, __c19, 5));
-    case 7:
+    case 2:
+      return S.Array(__S(401, __c25, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(158, __c19, 6).pipe(T.EnvelopePayload()),
+          result: __S(402, __c25, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListQueuesResponse" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3292,66 +3215,30 @@ function __c20(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSubscriptionsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["modelName", "type"],
-            ["type", "workerName"],
-            ["scriptTag", "type"],
-            ["type", "workflowName"],
-            ["type"],
-            ["type", "namespace", "repoName"],
-            ["domain", "type", "zoneId"],
-          ],
-          {
-            key: "type",
-            values: [
-              "images",
-              "kv",
-              "r2",
-              "superSlurper",
-              "vectorize",
-              "workersAi.model",
-              "workersBuilds.worker",
-              "workers.script",
-              "workflows.workflow",
-              "artifacts",
-              "artifacts.repo",
-              "email.sending",
-            ],
-          },
-        ),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          destination: __S(72, __c9, 0),
+          destination: __S(208, __c13, 0),
           enabled: S.Boolean,
-          events: __S(73, __c9, 1),
+          events: __S(209, __c13, 1),
           modifiedAt: S.String.pipe(T.Body("modified_at")),
           name: S.String,
-          source: __S(161, __c20, 1),
+          source: __S(217, __c13, 9),
         }),
       ).annotate({ identifier: "SubscriptionsListResultItem" });
+    case 2:
+      return S.Array(__S(417, __c26, 1));
     case 3:
-      return S.Array(__S(162, __c20, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(163, __c20, 3).pipe(T.EnvelopePayload()),
+          result: __S(418, __c26, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSubscriptionsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3381,16 +3268,16 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "MessagesPeekResponseMessagesItem" });
     case 2:
-      return S.Array(__S(169, __c21, 1));
+      return S.Array(__S(433, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(S.NullOr(__S(170, __c21, 2))),
+          messages: S.optional(S.NullOr(__S(434, __c27, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "MessagesPeekResponse" });
   }
 }
-function __c22(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3399,63 +3286,16 @@ function __c22(j: number): any {
           queueId: S.String.pipe(T.Label("queue_id")),
           jurisdiction: S.optional(S.String),
           queueName: S.optional(S.String.pipe(T.Body("queue_name"))),
-          settings: S.optional(__S(184, __c23, 0)),
+          settings: S.optional(__S(464, __c29, 0)),
         })
           .pipe(
             T.Http({ method: "PATCH", uri: "/accounts/{account_id}/queues/{queue_id}", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchQueueRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(177, __c22, 1));
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "scriptName"],
-            ["bucketName", "type"],
-          ],
-          { key: "type", values: ["worker", "r2_bucket"] },
-        ),
-      );
-    case 4:
-      return S.Array(__S(179, __c22, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          consumers: S.optional(S.NullOr(__S(178, __c22, 2))),
-          consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(180, __c22, 4))),
-          producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
-          queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
-          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(56, __c7, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchQueueResponse" });
   }
 }
-function __c23(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3467,16 +3307,16 @@ function __c23(j: number): any {
       ).annotate({ identifier: "EditRequestSettings" });
   }
 }
-function __c24(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           subscriptionId: S.String.pipe(T.Label("subscription_id")),
-          destination: S.optional(__S(72, __c9, 0)),
+          destination: S.optional(__S(208, __c13, 0)),
           enabled: S.optional(S.Boolean),
-          events: S.optional(__S(73, __c9, 1)),
+          events: S.optional(__S(209, __c13, 1)),
           name: S.optional(S.String),
         })
           .pipe(
@@ -3488,58 +3328,9 @@ function __c24(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchSubscriptionRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["type"],
-            ["modelName", "type"],
-            ["type", "workerName"],
-            ["scriptTag", "type"],
-            ["type", "workflowName"],
-            ["type"],
-            ["type", "namespace", "repoName"],
-            ["domain", "type", "zoneId"],
-          ],
-          {
-            key: "type",
-            values: [
-              "images",
-              "kv",
-              "r2",
-              "superSlurper",
-              "vectorize",
-              "workersAi.model",
-              "workersBuilds.worker",
-              "workers.script",
-              "workflows.workflow",
-              "artifacts",
-              "artifacts.repo",
-              "email.sending",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          destination: __S(72, __c9, 0),
-          enabled: S.Boolean,
-          events: __S(73, __c9, 1),
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          source: __S(193, __c24, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSubscriptionResponse" });
   }
 }
-function __c25(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3570,18 +3361,18 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "MessagesPullResponseMessagesItem" });
     case 2:
-      return S.Array(__S(201, __c25, 1));
+      return S.Array(__S(497, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           messageBacklogCount: S.optional(S.NullOr(S.Number).pipe(T.Body("message_backlog_count"))),
-          messages: S.optional(S.NullOr(__S(202, __c25, 2))),
-          metadata: S.optional(S.NullOr(__S(25, __c3, 1))),
+          messages: S.optional(S.NullOr(__S(498, __c31, 2))),
+          metadata: S.optional(S.NullOr(__S(49, __c3, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PullMessageResponse" });
   }
 }
-function __c26(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3590,13 +3381,13 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "PurgeMessageRequestRefsItem" });
     case 1:
-      return S.Array(__S(208, __c26, 0));
+      return S.Array(__S(512, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queueId: S.String.pipe(T.Label("queue_id")),
-          refs: __S(209, __c26, 1),
+          refs: __S(513, __c32, 1),
         })
           .pipe(
             T.Http({
@@ -3614,17 +3405,17 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "PurgeMessageResponseErrorsItem" });
     case 4:
-      return S.Array(__S(211, __c26, 3));
+      return S.Array(__S(515, __c32, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(212, __c26, 4))),
-          warnings: S.optional(S.NullOr(__S(8, __c1, 0))),
+          errors: S.optional(S.NullOr(__S(516, __c32, 4))),
+          warnings: S.optional(S.NullOr(__S(16, __c1, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PurgeMessageResponse" });
   }
 }
-function __c27(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3650,7 +3441,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "PurgeStatusResponse" });
   }
 }
-function __c28(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3672,7 +3463,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "PushMessageRequest" });
   }
 }
-function __c29(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3692,65 +3483,11 @@ function __c29(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "StartPurgeRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(233, __c29, 1));
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "scriptName"],
-            ["bucketName", "type"],
-          ],
-          { key: "type", values: ["worker", "r2_bucket"] },
-        ),
-      );
-    case 4:
-      return S.Array(__S(235, __c29, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          consumers: S.optional(S.NullOr(__S(234, __c29, 2))),
-          consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(236, __c29, 4))),
-          producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
-          queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
-          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(56, __c7, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "StartPurgeResponse" });
   }
 }
-function __c30(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["batchSize", "maxConcurrency", "maxRetries", "maxWaitTimeMs", "retryDelay"],
-          ["batchSize", "maxRetries", "retryDelay", "visibilityTimeoutMs"],
-        ]),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -3759,7 +3496,7 @@ function __c30(j: number): any {
           scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
           type: S.String,
           deadLetterQueue: S.optional(S.String.pipe(T.Body("dead_letter_queue"))),
-          settings: S.optional(__S(240, __c30, 0)),
+          settings: S.optional(__S(130, __c8, 2)),
         })
           .pipe(
             T.Http({
@@ -3770,31 +3507,9 @@ function __c30(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateConsumerRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 3:
-      return S.suspend(() =>
-        __S(242, __c30, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateConsumerResponse" });
   }
 }
-function __c31(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3803,60 +3518,13 @@ function __c31(j: number): any {
           queueId: S.String.pipe(T.Label("queue_id")),
           jurisdiction: S.optional(S.String),
           queueName: S.optional(S.String.pipe(T.Body("queue_name"))),
-          settings: S.optional(__S(184, __c23, 0)),
+          settings: S.optional(__S(464, __c29, 0)),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/accounts/{account_id}/queues/{queue_id}", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateQueueRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            [
-              "consumerId",
-              "createdOn",
-              "deadLetterQueue",
-              "queueName",
-              "scriptName",
-              "settings",
-              "type",
-            ],
-            ["consumerId", "createdOn", "deadLetterQueue", "queueName", "settings", "type"],
-          ],
-          { key: "type", values: ["worker", "http_pull"] },
-        ),
-      );
-    case 2:
-      return S.Array(__S(249, __c31, 1));
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["type", "scriptName"],
-            ["bucketName", "type"],
-          ],
-          { key: "type", values: ["worker", "r2_bucket"] },
-        ),
-      );
-    case 4:
-      return S.Array(__S(251, __c31, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          consumers: S.optional(S.NullOr(__S(250, __c31, 2))),
-          consumersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("consumers_total_count"))),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          producers: S.optional(S.NullOr(__S(252, __c31, 4))),
-          producersTotalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("producers_total_count"))),
-          queueId: S.optional(S.NullOr(S.String).pipe(T.Body("queue_id"))),
-          queueName: S.optional(S.NullOr(S.String).pipe(T.Body("queue_name"))),
-          settings: S.optional(S.NullOr(__S(56, __c7, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateQueueResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

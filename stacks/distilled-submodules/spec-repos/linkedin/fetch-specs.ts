@@ -32,6 +32,7 @@
  *
  * `../specs/_manifest.json` lists every page, sorted, with the version.
  */
+
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 

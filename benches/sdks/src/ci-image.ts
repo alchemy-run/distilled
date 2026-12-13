@@ -8,6 +8,7 @@
  * Rendered with a local headless Chrome, like the website's social cards:
  * one `--dump-dom` pass reads the page height, a second takes the shot.
  */
+
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

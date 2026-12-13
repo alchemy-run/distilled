@@ -5713,6 +5713,74 @@ export interface SearchMediaBySemanticsAsync {
   QueryText?: string | undefined;
   SearchResults?: SemanticsSearchResultList | null | undefined;
 }
+export type CloneViralInputFileInfo = AigcAudioReferenceVideoInfo;
+export type CloneViralInputFileInfoList = Array<AigcAudioReferenceVideoInfo>;
+export interface CloneViralProduct {
+  Description?: string | undefined;
+  Images?: CloneViralInputFileInfoList | undefined;
+}
+export interface CloneViralContent {
+  UserPrompt?: string | undefined;
+  Language?: string | undefined;
+  Market?: string | undefined;
+  FissionLevel?: string | undefined;
+}
+export interface CloneViralPersona {
+  Gender?: string | undefined;
+  Age?: string | undefined;
+  Ethnicity?: string | undefined;
+  BodyType?: string | undefined;
+  Images?: CloneViralInputFileInfoList | undefined;
+}
+export interface CloneViralReference {
+  Outfits?: CloneViralInputFileInfoList | undefined;
+  Backgrounds?: CloneViralInputFileInfoList | undefined;
+}
+export interface CloneViralOutputConfig {
+  StorageMode?: string | undefined;
+  MediaName?: string | undefined;
+  ClassId?: number | undefined;
+  ExpireTime?: string | undefined;
+  Duration?: number | undefined;
+  Resolution?: string | undefined;
+  AspectRatio?: string | undefined;
+  ModelTier?: string | undefined;
+}
+export interface CloneViralTaskInput {
+  FileInfos?: CloneViralInputFileInfoList | undefined;
+  Mode?: string | undefined;
+  Product?: CloneViralProduct | undefined;
+  Content?: CloneViralContent | undefined;
+  Persona?: CloneViralPersona | undefined;
+  Reference?: CloneViralReference | undefined;
+  OutputConfig?: CloneViralOutputConfig | undefined;
+}
+export interface CloneViralTaskOutputFileInfo {
+  StorageMode?: string | undefined;
+  MediaName?: string | undefined;
+  ClassId?: number | undefined;
+  ExpireTime?: string | undefined;
+  FileType?: string | undefined;
+  FileId?: string | undefined;
+  FileUrl?: string | undefined;
+  MetaData?: MediaMetaData | undefined;
+}
+export type CloneViralTaskOutputFileInfoList = Array<CloneViralTaskOutputFileInfo>;
+export interface CloneViralTaskOutput {
+  FileInfos?: CloneViralTaskOutputFileInfoList | undefined;
+}
+export interface CloneViralTask {
+  TaskId?: string | undefined;
+  Status?: string | undefined;
+  ErrCode?: number | undefined;
+  ErrCodeExt?: string | undefined;
+  Message?: string | undefined;
+  Progress?: number | undefined;
+  Input?: CloneViralTaskInput | undefined;
+  Output?: CloneViralTaskOutput | undefined;
+  SessionContext?: string | undefined;
+  SessionId?: string | undefined;
+}
 export interface DescribeTaskDetailResponse {
   TaskType?: string | undefined;
   Status?: string | undefined;
@@ -5764,6 +5832,7 @@ export interface DescribeTaskDetailResponse {
   VideoDepthEstimationTask?: VideoDepthEstimationTask | undefined;
   DNATask?: DNATask | undefined;
   SearchMediaBySemanticsAsync?: SearchMediaBySemanticsAsync | undefined;
+  CloneViralTask?: CloneViralTask | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTasksRequest {
@@ -7306,6 +7375,7 @@ export interface EventContent {
   CreateAigcCustomVoiceCompleteEvent?: CreateAigcCustomVoiceTask | undefined;
   DescribeAigcFaceInfoAsyncCompleteEvent?: DescribeAigcFaceInfoAsyncTask | undefined;
   AigcHunyuan3DCompleteEvent?: AigcHunyuan3DTask | undefined;
+  CloneViralCompleteEvent?: CloneViralTask | undefined;
 }
 export type EventContentList = Array<EventContent>;
 export interface PullEventsResponse {
@@ -7328,6 +7398,7 @@ export interface PullUploadRequest {
   ExtInfo?: string | undefined;
   SourceContext?: string | undefined;
   MediaStoragePath?: string | undefined;
+  Tags?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -15009,6 +15080,7 @@ function __c82(j: number): any {
           VideoDepthEstimationTask: S.optional(__S(2627, __c82, 3)),
           DNATask: S.optional(__S(2630, __c82, 6)),
           SearchMediaBySemanticsAsync: S.optional(__S(2631, __c82, 7)),
+          CloneViralTask: S.optional(__S(3031, __c94, 23)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTaskDetailResponse" });
@@ -16989,6 +17061,100 @@ function __c94(j: number): any {
           SessionContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcHunyuan3DTask" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          Description: S.optional(S.String),
+          Images: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "CloneViralProduct" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          UserPrompt: S.optional(S.String),
+          Language: S.optional(S.String),
+          Market: S.optional(S.String),
+          FissionLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloneViralContent" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          Gender: S.optional(S.String),
+          Age: S.optional(S.String),
+          Ethnicity: S.optional(S.String),
+          BodyType: S.optional(S.String),
+          Images: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "CloneViralPersona" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          Outfits: S.optional(__S(1120, __c35, 0)),
+          Backgrounds: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "CloneViralReference" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          StorageMode: S.optional(S.String),
+          MediaName: S.optional(S.String),
+          ClassId: S.optional(S.Number),
+          ExpireTime: S.optional(S.String),
+          Duration: S.optional(S.Number),
+          Resolution: S.optional(S.String),
+          AspectRatio: S.optional(S.String),
+          ModelTier: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloneViralOutputConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          FileInfos: S.optional(__S(1120, __c35, 0)),
+          Mode: S.optional(S.String),
+          Product: S.optional(__S(3022, __c94, 14)),
+          Content: S.optional(__S(3023, __c94, 15)),
+          Persona: S.optional(__S(3024, __c94, 16)),
+          Reference: S.optional(__S(3025, __c94, 17)),
+          OutputConfig: S.optional(__S(3026, __c94, 18)),
+        }),
+      ).annotate({ identifier: "CloneViralTaskInput" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          StorageMode: S.optional(S.String),
+          MediaName: S.optional(S.String),
+          ClassId: S.optional(S.Number),
+          ExpireTime: S.optional(S.String),
+          FileType: S.optional(S.String),
+          FileId: S.optional(S.String),
+          FileUrl: S.optional(S.String),
+          MetaData: S.optional(__S(1669, __c52, 5)),
+        }),
+      ).annotate({ identifier: "CloneViralTaskOutputFileInfo" });
+    case 21:
+      return S.Array(__S(3028, __c94, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          FileInfos: S.optional(__S(3029, __c94, 21)),
+        }),
+      ).annotate({ identifier: "CloneViralTaskOutput" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrCode: S.optional(S.Number),
+          ErrCodeExt: S.optional(S.String),
+          Message: S.optional(S.String),
+          Progress: S.optional(S.Number),
+          Input: S.optional(__S(3027, __c94, 19)),
+          Output: S.optional(__S(3030, __c94, 22)),
+          SessionContext: S.optional(S.String),
+          SessionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloneViralTask" });
   }
 }
 function __c95(j: number): any {
@@ -19554,6 +19720,7 @@ function __c182(j: number): any {
           CreateAigcCustomVoiceCompleteEvent: S.optional(__S(3013, __c94, 5)),
           DescribeAigcFaceInfoAsyncCompleteEvent: S.optional(__S(3016, __c94, 8)),
           AigcHunyuan3DCompleteEvent: S.optional(__S(3021, __c94, 13)),
+          CloneViralCompleteEvent: S.optional(__S(3031, __c94, 23)),
         }),
       ).annotate({ identifier: "EventContent" });
     case 9:
@@ -19587,6 +19754,7 @@ function __c183(j: number): any {
           ExtInfo: S.optional(S.String),
           SourceContext: S.optional(S.String),
           MediaStoragePath: S.optional(S.String),
+          Tags: S.optional(__S(96, __c3, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "PullUpload" })),
       ).annotate({ identifier: "PullUploadRequest" });

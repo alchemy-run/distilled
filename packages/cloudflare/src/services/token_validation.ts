@@ -1367,8 +1367,8 @@ export const bulkCreateRules: API.PaginatedOperationMethod<
   RulesBulkCreateResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(66, __c8, 2) as any as S.Schema<BulkCreateRulesRequest>,
-    output: __S(74, __c9, 2) as any as S.Schema<BulkCreateRulesResponse>,
+    input: __S(74, __c9, 2) as any as S.Schema<BulkCreateRulesRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<BulkCreateRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1390,8 +1390,8 @@ export const bulkPatchRules: API.PaginatedOperationMethod<
   RulesBulkEditResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(107, __c13, 3) as any as S.Schema<BulkPatchRulesRequest>,
-    output: __S(74, __c9, 2) as any as S.Schema<BulkPatchRulesResponse>,
+    input: __S(114, __c14, 2) as any as S.Schema<BulkPatchRulesRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<BulkPatchRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1411,8 +1411,8 @@ export const createConfiguration: API.OperationMethod<
   CreateConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(115, __c14, 3) as any as S.Schema<CreateConfigurationRequest>,
-  output: __S(119, __c14, 7) as any as S.Schema<CreateConfigurationResponse>,
+  input: __S(129, __c16, 1) as any as S.Schema<CreateConfigurationRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<CreateConfigurationResponse>,
   errors: [TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1429,8 +1429,8 @@ export const createRule: API.OperationMethod<
   CreateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreateRuleRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CreateRuleResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreateRuleRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<CreateRuleResponse>,
   errors: [TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1451,8 +1451,8 @@ export const deleteConfiguration: API.OperationMethod<
   DeleteConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DeleteConfigurationRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<DeleteConfigurationResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteConfigurationRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<DeleteConfigurationResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1473,8 +1473,8 @@ export const deleteRule: API.OperationMethod<
   DeleteRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteRuleRequest>,
+  output: __S(193, __c24, 1) as any as S.Schema<DeleteRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1491,8 +1491,8 @@ export const editConfigurationCredentials: API.OperationMethod<
   EditConfigurationCredentialsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c0, 2) as any as S.Schema<EditConfigurationCredentialsRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<EditConfigurationCredentialsResponse>,
+  input: __S(3, __c0, 3) as any as S.Schema<EditConfigurationCredentialsRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<EditConfigurationCredentialsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1513,8 +1513,8 @@ export const getConfiguration: API.OperationMethod<
   GetConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetConfigurationRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<GetConfigurationResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetConfigurationRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<GetConfigurationResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1535,8 +1535,8 @@ export const getRule: API.OperationMethod<
   GetRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetRuleRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<GetRuleResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetRuleRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<GetRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1555,8 +1555,8 @@ export const listConfigurations: API.PaginatedOperationMethod<
   ConfigurationListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<ListConfigurationsRequest>,
-    output: __S(30, __c3, 6) as any as S.Schema<ListConfigurationsResponse>,
+    input: __S(32, __c4, 0) as any as S.Schema<ListConfigurationsRequest>,
+    output: __S(35, __c4, 3) as any as S.Schema<ListConfigurationsResponse>,
     errors: [TokenValidationNotEntitled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1584,8 +1584,8 @@ export const listRules: API.PaginatedOperationMethod<
   RulesListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c4, 0) as any as S.Schema<ListRulesRequest>,
-    output: __S(74, __c9, 2) as any as S.Schema<ListRulesResponse>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListRulesRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<ListRulesResponse>,
     errors: [TokenValidationNotEntitled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1615,8 +1615,8 @@ export const patchConfiguration: API.OperationMethod<
   PatchConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<PatchConfigurationRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<PatchConfigurationResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<PatchConfigurationRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<PatchConfigurationResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1637,8 +1637,8 @@ export const patchRule: API.OperationMethod<
   PatchRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c6, 1) as any as S.Schema<PatchRuleRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<PatchRuleResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<PatchRuleRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<PatchRuleResponse>,
   errors: [TokenValidationRuleNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1659,8 +1659,8 @@ export const putConfigurationCredential: API.OperationMethod<
   PutConfigurationCredentialError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c7, 2) as any as S.Schema<PutConfigurationCredentialRequest>,
-  output: __S(61, __c7, 5) as any as S.Schema<PutConfigurationCredentialResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<PutConfigurationCredentialRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<PutConfigurationCredentialResponse>,
   errors: [TokenConfigurationNotFound, TokenValidationNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1673,22 +1673,27 @@ export const putConfigurationCredential: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["alg", "e", "kid", "kty", "n"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "kid", "kty", "k"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          alg: S.String,
+          kid: S.String,
+          kty: S.String,
+          k: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "EditConfigurationCredentialsRequestKeysItemAPIShieldCredentialsJWTKeyOctPatchRequest",
+      });
     case 1:
-      return S.Array(__S(0, __c0, 0));
+      return S.Union([__S(136, __c17, 0), __S(137, __c17, 1), __S(137, __c17, 1), __S(0, __c0, 0)]);
     case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           configId: S.String.pipe(T.Label("config_id")),
-          keys: __S(1, __c0, 1),
+          keys: __S(2, __c0, 2),
         })
           .pipe(
             T.Http({
@@ -1699,26 +1704,19 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditConfigurationCredentialsRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["alg", "e", "kid", "kty", "n"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "kid", "kty"],
-        ]),
-      );
-    case 4:
-      return S.Array(__S(3, __c0, 3));
-    case 5:
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(4, __c0, 4),
+          keys: __S(140, __c17, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditConfigurationCredentialsResponse" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1735,39 +1733,9 @@ function __c1(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetConfigurationRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["alg", "e", "kid", "kty", "n"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "kid", "kty"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(9, __c1, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          keys: __S(10, __c1, 2),
-        }),
-      ).annotate({ identifier: "ConfigurationGetResponseCredentials" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          credentials: __S(11, __c1, 3),
-          description: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          title: S.String,
-          tokenSources: __S(80, __c10, 0).pipe(T.Body("token_sources")),
-          tokenType: S.String.pipe(T.Body("token_type")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetConfigurationResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1786,7 +1754,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetRuleRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1801,47 +1769,30 @@ function __c3(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConfigurationsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["alg", "e", "kid", "kty", "n"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "kid", "kty"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(25, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          keys: __S(26, __c3, 2),
-        }),
-      ).annotate({ identifier: "ConfigurationListResultItemCredentials" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          credentials: __S(27, __c3, 3),
+          credentials: __S(152, __c19, 0),
           description: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           title: S.String,
-          tokenSources: __S(80, __c10, 0).pipe(T.Body("token_sources")),
+          tokenSources: __S(88, __c11, 0).pipe(T.Body("token_sources")),
           tokenType: S.String.pipe(T.Body("token_type")),
         }),
       ).annotate({ identifier: "ConfigurationListResultItem" });
-    case 5:
-      return S.Array(__S(28, __c3, 4));
-    case 6:
+    case 2:
+      return S.Array(__S(33, __c4, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(29, __c3, 5).pipe(T.EnvelopePayload()),
+          result: __S(34, __c4, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListConfigurationsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1855,7 +1806,7 @@ function __c4(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           ruleId: S.optional(S.String.pipe(T.Query("rule_id"))),
-          tokenConfiguration: S.optional(__S(80, __c10, 0).pipe(T.Query("token_configuration"))),
+          tokenConfiguration: S.optional(__S(88, __c11, 0).pipe(T.Query("token_configuration"))),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/zones/{zone_id}/token_validation/rules", code: 200 }),
@@ -1864,7 +1815,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ListRulesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1873,7 +1824,7 @@ function __c5(j: number): any {
           configId: S.String.pipe(T.Label("config_id")),
           description: S.optional(S.String),
           title: S.optional(S.String),
-          tokenSources: S.optional(__S(80, __c10, 0).pipe(T.Body("token_sources"))),
+          tokenSources: S.optional(__S(88, __c11, 0).pipe(T.Body("token_sources"))),
         })
           .pipe(
             T.Http({
@@ -1890,16 +1841,14 @@ function __c5(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           title: S.optional(S.NullOr(S.String)),
-          tokenSources: S.optional(S.NullOr(__S(80, __c10, 0)).pipe(T.Body("token_sources"))),
+          tokenSources: S.optional(S.NullOr(__S(88, __c11, 0)).pipe(T.Body("token_sources"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchConfigurationResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["index"], ["before"], ["after"]]));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
@@ -1908,8 +1857,8 @@ function __c6(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           expression: S.optional(S.String),
-          position: S.optional(__S(48, __c6, 0)),
-          selector: S.optional(__S(100, __c12, 4)),
+          position: S.optional(__S(123, __c15, 3)),
+          selector: S.optional(__S(108, __c13, 4)),
           title: S.optional(S.String),
         })
           .pipe(
@@ -1923,25 +1872,14 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PatchRuleRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["alg", "e", "kid", "kty", "n"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "k", "kid", "kty"],
-        ]),
-      );
-    case 1:
-      return S.Array(__S(56, __c7, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           configId: S.String.pipe(T.Label("config_id")),
-          keys: __S(57, __c7, 1),
+          keys: __S(162, __c20, 2),
         })
           .pipe(
             T.Http({
@@ -1952,26 +1890,9 @@ function __c7(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutConfigurationCredentialRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["alg", "e", "kid", "kty", "n"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "kid", "kty"],
-        ]),
-      );
-    case 4:
-      return S.Array(__S(59, __c7, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          keys: __S(60, __c7, 4),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutConfigurationCredentialResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1980,17 +1901,17 @@ function __c8(j: number): any {
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
-          selector: __S(100, __c12, 4),
+          selector: __S(108, __c13, 4),
           title: S.String,
         }),
       ).annotate({ identifier: "RulesBulkCreateRequestBodyItem" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(65, __c8, 1).pipe(T.HttpBody()),
+          body: __S(73, __c9, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2003,7 +1924,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "BulkCreateRulesRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2012,7 +1933,7 @@ function __c9(j: number): any {
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
-          selector: __S(92, __c11, 4),
+          selector: __S(100, __c12, 4),
           title: S.String,
           id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
@@ -2020,47 +1941,20 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "RulesBulkCreateResultItem" });
     case 1:
-      return S.Array(__S(72, __c9, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(73, __c9, 1).pipe(T.EnvelopePayload()),
+          result: __S(81, __c10, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkCreateRulesResponse" });
   }
 }
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          operationIds: S.optional(S.NullOr(__S(80, __c10, 0)).pipe(T.Body("operation_ids"))),
-        }),
-      ).annotate({ identifier: "RulesBulkCreateResultItemSelectorExcludeItem" });
-    case 1:
-      return S.Array(__S(88, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(S.NullOr(__S(80, __c10, 0))),
-        }),
-      ).annotate({ identifier: "RulesBulkCreateResultItemSelectorIncludeItem" });
-    case 3:
-      return S.Array(__S(90, __c11, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          exclude: S.optional(S.NullOr(__S(89, __c11, 1))),
-          include: S.optional(S.NullOr(__S(91, __c11, 3))),
-        }),
-      ).annotate({ identifier: "RulesBulkCreateResultItemSelector" });
+      return S.Array(S.String);
   }
 }
 function __c12(j: number): any {
@@ -2068,33 +1962,58 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operationIds: S.optional(__S(80, __c10, 0).pipe(T.Body("operation_ids"))),
+          operationIds: S.optional(S.NullOr(__S(88, __c11, 0)).pipe(T.Body("operation_ids"))),
         }),
-      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelectorExcludeItem" });
+      ).annotate({ identifier: "RulesBulkCreateResultItemSelectorExcludeItem" });
     case 1:
       return S.Array(__S(96, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(__S(80, __c10, 0)),
+          host: S.optional(S.NullOr(__S(88, __c11, 0))),
         }),
-      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelectorIncludeItem" });
+      ).annotate({ identifier: "RulesBulkCreateResultItemSelectorIncludeItem" });
     case 3:
       return S.Array(__S(98, __c12, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          exclude: S.optional(__S(97, __c12, 1)),
-          include: S.optional(__S(99, __c12, 3)),
+          exclude: S.optional(S.NullOr(__S(97, __c12, 1))),
+          include: S.optional(S.NullOr(__S(99, __c12, 3))),
         }),
-      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelector" });
+      ).annotate({ identifier: "RulesBulkCreateResultItemSelector" });
   }
 }
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["index"], ["before"], ["after"]]));
+      return S.suspend(() =>
+        S.Struct({
+          operationIds: S.optional(__S(88, __c11, 0).pipe(T.Body("operation_ids"))),
+        }),
+      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelectorExcludeItem" });
     case 1:
+      return S.Array(__S(104, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(__S(88, __c11, 0)),
+        }),
+      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelectorIncludeItem" });
+    case 3:
+      return S.Array(__S(106, __c13, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          exclude: S.optional(__S(105, __c13, 1)),
+          include: S.optional(__S(107, __c13, 3)),
+        }),
+      ).annotate({ identifier: "RulesBulkCreateRequestBodyItemSelector" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -2102,18 +2021,18 @@ function __c13(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           expression: S.optional(S.String),
-          position: S.optional(__S(104, __c13, 0)),
-          selector: S.optional(__S(100, __c12, 4)),
+          position: S.optional(__S(123, __c15, 3)),
+          selector: S.optional(__S(108, __c13, 4)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "RulesBulkEditRequestBodyItem" });
+    case 1:
+      return S.Array(__S(112, __c14, 0));
     case 2:
-      return S.Array(__S(105, __c13, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(106, __c13, 2).pipe(T.HttpBody()),
+          body: __S(113, __c14, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2126,33 +2045,46 @@ function __c13(j: number): any {
       ).annotate({ identifier: "BulkPatchRulesRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["alg", "e", "kid", "kty", "n"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "k", "kid", "kty"],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          index: S.Number,
+        }),
+      ).annotate({ identifier: "RulesBulkEditRequestBodyItemPositionAPIShieldIndex" });
     case 1:
-      return S.Array(__S(112, __c14, 0));
+      return S.suspend(() =>
+        S.Struct({
+          before: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesBulkEditRequestBodyItemPositionAPIShieldBefore" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(113, __c14, 1),
+          after: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulesBulkEditRequestBodyItemPositionAPIShieldAfter" });
+    case 3:
+      return S.Union([__S(120, __c15, 0), __S(121, __c15, 1), __S(122, __c15, 2)]);
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          keys: __S(162, __c20, 2),
         }),
       ).annotate({ identifier: "ConfigurationCreateRequestCredentials" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          credentials: __S(114, __c14, 2),
+          credentials: __S(128, __c16, 0),
           description: S.String,
           title: S.String,
-          tokenSources: __S(80, __c10, 0).pipe(T.Body("token_sources")),
+          tokenSources: __S(88, __c11, 0).pipe(T.Body("token_sources")),
           tokenType: S.String.pipe(T.Body("token_type")),
         })
           .pipe(
@@ -2160,39 +2092,111 @@ function __c14(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateConfigurationRequest" });
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          ["alg", "e", "kid", "kty", "n"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "crv", "kid", "kty", "x", "y"],
-          ["alg", "kid", "kty"],
-        ]),
-      );
-    case 5:
-      return S.Array(__S(116, __c14, 4));
-    case 6:
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(117, __c14, 5),
+          alg: S.String,
+          e: S.String,
+          kid: S.String,
+          kty: S.String,
+          n: S.String,
         }),
-      ).annotate({ identifier: "ConfigurationCreateResponseCredentials" });
-    case 7:
+      ).annotate({
+        identifier: "ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyRSA",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          alg: S.String,
+          crv: S.String,
+          kid: S.String,
+          kty: S.String,
+          x: S.String,
+          y: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyEcEs256",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          alg: S.String,
+          kid: S.String,
+          kty: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "ConfigurationCreateResponseCredentialsKeysItemAPIShieldCredentialsJWTKeyOctResponse",
+      });
+    case 3:
+      return S.Union([
+        __S(136, __c17, 0),
+        __S(137, __c17, 1),
+        __S(137, __c17, 1),
+        __S(138, __c17, 2),
+      ]);
+    case 4:
+      return S.Array(__S(139, __c17, 3));
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           createdAt: S.String.pipe(T.Body("created_at")),
-          credentials: __S(118, __c14, 6),
+          credentials: __S(152, __c19, 0),
           description: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
           title: S.String,
-          tokenSources: __S(80, __c10, 0).pipe(T.Body("token_sources")),
+          tokenSources: __S(88, __c11, 0).pipe(T.Body("token_sources")),
           tokenType: S.String.pipe(T.Body("token_type")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateConfigurationResponse" });
   }
 }
-function __c15(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          keys: __S(140, __c17, 4),
+        }),
+      ).annotate({ identifier: "ConfigurationCreateResponseCredentials" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          alg: S.String,
+          k: S.String,
+          kid: S.String,
+          kty: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "ConfigurationCreateRequestCredentialsKeysItemAPIShieldCredentialsJWTKeyOctRequest",
+      });
+    case 1:
+      return S.Union([
+        __S(136, __c17, 0),
+        __S(137, __c17, 1),
+        __S(137, __c17, 1),
+        __S(160, __c20, 0),
+      ]);
+    case 2:
+      return S.Array(__S(161, __c20, 1));
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2202,7 +2206,7 @@ function __c15(j: number): any {
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
-          selector: __S(100, __c12, 4),
+          selector: __S(108, __c13, 4),
           title: S.String,
         })
           .pipe(
@@ -2212,7 +2216,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateRuleRequest" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2221,7 +2225,7 @@ function __c16(j: number): any {
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
-          selector: __S(92, __c11, 4),
+          selector: __S(100, __c12, 4),
           title: S.String,
           id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
@@ -2230,7 +2234,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateRuleResponse" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2255,7 +2259,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteConfigurationResponse" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

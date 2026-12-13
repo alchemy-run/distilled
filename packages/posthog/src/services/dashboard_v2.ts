@@ -76,6 +76,10 @@ export interface CreateDashboardV2BoardRequest {
   project_id: string;
   /** The board document, at most 1000000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Tiles are not checked, so a broken tile shows as an error tile, and unknown fields are kept. */
   spec: CreateDashboardV2BoardRequestSpecMap;
+  /** The id of a classic dashboard whose access rules the new board gets, written as rules on the board. You must be able to manage access to that dashboard. The board is created only if every rule is copied. */
+  copy_access_from_dashboard?: number | undefined;
+  /** The `uid` of a board whose own access rules the new board gets, as when duplicating it, so a copy is never more open than its source. You must be able to view that board. */
+  copy_access_from_board?: string | undefined;
 }
 /** The document's `tags` when it was last saved. */
 export type BoardDetailTagsList = Array<string>;
@@ -84,7 +88,7 @@ export type BoardManagedByEnum = "native" | "builtin" | "iac";
 /** The whole board document, upgraded to the current schema version. */
 export type BoardDetailSpecMap = { [key: string]: unknown | undefined };
 export interface BoardDetail {
-  /** The board's row id. Object access rules on the `dashboard` resource use it. */
+  /** The board's row id. Object access rules on the `board` resource use it. */
   id: string;
   /** Identifier of the board in URLs. Unique among the project's live boards. */
   uid: string;
@@ -92,8 +96,6 @@ export interface BoardDetail {
   title: string;
   /** The document's `tags` when it was last saved. */
   tags: BoardDetailTagsList;
-  /** The document's `folder`: folder titles separated by `/`. Empty for the top level. */
-  folder: string;
   /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
   version: number;
   /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
@@ -110,6 +112,8 @@ export interface BoardDetail {
   last_modified_at: string;
   /** ID of the user who last saved the board. */
   last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
   /** The whole board document, upgraded to the current schema version. */
   spec: BoardDetailSpecMap;
 }
@@ -139,7 +143,7 @@ export interface QueryBatchTime {
   /** Start of the range: `now-7d`, `now-30m`, or ISO 8601. */
   from: string;
 }
-/** Dashboard variables by name, as `{name: {values: [...], all?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value, and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
+/** Dashboard variables by name, as `{name: {values: [...], all?: true, isNull?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value (`isNull` binds NULL), and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
 export type QueryBatchQueryVariablesMap = { [key: string]: unknown | undefined };
 /** * `event` - Event * `person` - Person * `cohort` - Cohort */
 export type QueryBatchPropertyTypeEnum = "event" | "person" | "cohort";
@@ -162,7 +166,7 @@ export interface QueryBatchQuery {
   target: QueryBatchTarget;
   /** The panel's time range. Relative expressions keep the cache key the same across reloads. Left out, a query node runs over its own saved range, SQL has no date filter, and PromQL or LogQL covers the last hour. */
   time?: QueryBatchTime | null | undefined;
-  /** Dashboard variables by name, as `{name: {values: [...], all?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value, and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
+  /** Dashboard variables by name, as `{name: {values: [...], all?: true, isNull?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value (`isNull` binds NULL), and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
   variables?: QueryBatchQueryVariablesMap | null | undefined;
   /** For insight targets that have an interval: minute, hour, day, week, month, quarter or year. For promql and logql targets, the smallest step, as a duration such as 1m or 5m. */
   interval?: string | undefined;
@@ -221,13 +225,28 @@ export interface GetDashboardV2BoardRequest {
   /** The `uid` of the board. */
   uid: string;
 }
+export type ListDashboardV2BoardsRequestOrder =
+  | "-last_modified_at"
+  | "last_modified_at"
+  | "-last_viewed_at"
+  | "last_viewed_at"
+  | "title"
+  | "-title";
 export interface ListDashboardV2BoardsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** Only boards created by these users: comma-separated user UUIDs. */
+  created_by?: string | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
+  /** How to order the boards. A leading `-` puts the latest first. * `-last_modified_at` - Last saved, newest first * `last_modified_at` - Last saved, oldest first * `-last_viewed_at` - Last viewed by me, newest first * `last_viewed_at` - Last viewed by me, oldest first * `title` - Name, A to Z * `-title` - Name, Z to A */
+  order?: ListDashboardV2BoardsRequestOrder | (string & {}) | undefined;
+  /** Only boards whose title contains this text. */
+  search?: string | undefined;
+  /** Only boards with at least one of these tags: comma-separated tag names. */
+  tags?: string | undefined;
 }
 /** The document's `tags` when it was last saved. */
 export type BoardListItemTagsList = Array<string>;
@@ -261,7 +280,7 @@ export interface UserBasic {
   role_at_organization?: UserBasicRoleAtOrganization | null | undefined;
 }
 export interface BoardListItem {
-  /** The board's row id. Object access rules on the `dashboard` resource use it. */
+  /** The board's row id. Object access rules on the `board` resource use it. */
   id: string;
   /** Identifier of the board in URLs. Unique among the project's live boards. */
   uid: string;
@@ -269,8 +288,6 @@ export interface BoardListItem {
   title: string;
   /** The document's `tags` when it was last saved. */
   tags: BoardListItemTagsList;
-  /** The document's `folder`: folder titles separated by `/`. Empty for the top level. */
-  folder: string;
   /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
   version: number;
   /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
@@ -287,6 +304,8 @@ export interface BoardListItem {
   last_modified_at: string;
   /** ID of the user who last saved the board. */
   last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
   /** The user who created the board, or null. */
   created_by: UserBasic | null;
   /** When the requesting user last opened the board, or null if never. */
@@ -340,7 +359,7 @@ export interface UpdateDashboardV2BoardRequest {
   /** The `version` this save is based on. When the board is at another version, nothing is saved and the response is a 409. Leave it out to save over any version. */
   base_version?: number | undefined;
 }
-export type CreateDashboardV2BoardError = BadRequest | NotFound | PosthogOpError;
+export type CreateDashboardV2BoardError = BadRequest | Forbidden | NotFound | PosthogOpError;
 /** Save a document as a new board at version 1. */
 export const createDashboardV2Board: API.OperationMethod<
   CreateDashboardV2BoardRequest,
@@ -350,7 +369,7 @@ export const createDashboardV2Board: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
@@ -394,7 +413,12 @@ export const dashboardV2BoardsDestroy: API.OperationMethod<
   span: "DashboardV2BoardsDestroy",
 }));
 
-export type DashboardV2BoardsRestoreCreateError = Forbidden | NotFound | Conflict | PosthogOpError;
+export type DashboardV2BoardsRestoreCreateError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
 /** Save an earlier version's document as the board's next version. History is never rewritten. */
 export const dashboardV2BoardsRestoreCreate: API.OperationMethod<
   DashboardV2BoardsRestoreCreateRequest,
@@ -404,7 +428,7 @@ export const dashboardV2BoardsRestoreCreate: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
-  errors: [Forbidden, NotFound, Conflict],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
@@ -449,7 +473,7 @@ export const getDashboardV2Board: API.OperationMethod<
 }));
 
 export type ListDashboardV2BoardsError = NotFound | PosthogOpError;
-/** List the project's boards, the most recently saved first. Rows leave out the document. */
+/** List the project's boards, filtered and ordered as asked, the ones you viewed most recently first by default. Rows leave out the document. */
 export const listDashboardV2Boards: API.OperationMethod<
   ListDashboardV2BoardsRequest,
   PaginatedBoardListItemList,
@@ -514,8 +538,12 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          created_by: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -546,7 +574,6 @@ function __c0(j: number): any {
           uid: S.String,
           title: S.String,
           tags: __S(33, __c4, 1),
-          folder: S.String,
           version: S.Number,
           managed_by: S.String,
           template_id: S.NullOr(S.String),
@@ -555,6 +582,7 @@ function __c0(j: number): any {
           created_by_id: S.NullOr(S.Number),
           last_modified_at: S.String,
           last_modified_by_id: S.NullOr(S.Number),
+          user_access_level: S.NullOr(S.String),
           created_by: S.NullOr(__S(1, __c0, 1)),
           last_viewed_at: S.NullOr(S.String),
         }),
@@ -638,6 +666,8 @@ function __c3(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           spec: __S(32, __c4, 0),
+          copy_access_from_dashboard: S.optional(S.Number),
+          copy_access_from_board: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -665,7 +695,6 @@ function __c5(j: number): any {
           uid: S.String,
           title: S.String,
           tags: __S(33, __c4, 1),
-          folder: S.String,
           version: S.Number,
           managed_by: S.String,
           template_id: S.NullOr(S.String),
@@ -674,6 +703,7 @@ function __c5(j: number): any {
           created_by_id: S.NullOr(S.Number),
           last_modified_at: S.String,
           last_modified_by_id: S.NullOr(S.Number),
+          user_access_level: S.NullOr(S.String),
           spec: __S(32, __c4, 0),
         }),
       ).annotate({ identifier: "BoardDetail" });

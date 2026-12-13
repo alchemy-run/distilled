@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Grafana credentials -- hand-written.
  *
@@ -14,6 +13,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * relative to that prefix, so the protocol appends `/api` to the instance
  * origin (`apiBaseUrl`).
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

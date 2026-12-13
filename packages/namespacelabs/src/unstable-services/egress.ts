@@ -169,6 +169,12 @@ export interface CreateEgressPolicyResponse {
   /** The revision of the created policy. */
   revision: string;
 }
+export interface DeleteEgressPolicyRequest {
+  tag?: string | undefined;
+  /** If set, only delete if the policy revision matches. Obtain the current value from GetEgressPolicy. */
+  matchRevision?: string | undefined;
+}
+export interface DeleteEgressPolicyResponse {}
 export interface GetEgressPolicyRequest {
   tag?: string | undefined;
 }
@@ -213,8 +219,8 @@ export const createEgressPolicy: API.OperationMethod<
   CreateEgressPolicyError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<CreateEgressPolicyRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<CreateEgressPolicyResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateEgressPolicyRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<CreateEgressPolicyResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -229,6 +235,40 @@ export const createEgressPolicy: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateEgressPolicy",
+}));
+
+export type DeleteEgressPolicyError =
+  | InvalidArgument
+  | FailedPrecondition
+  | Unauthenticated
+  | PermissionDenied
+  | NotFound
+  | AlreadyExists
+  | ResourceExhausted
+  | NamespaceLabsOpError;
+/** Deletes an egress policy by tag. */
+export const deleteEgressPolicy: API.OperationMethod<
+  DeleteEgressPolicyRequest,
+  DeleteEgressPolicyResponse,
+  DeleteEgressPolicyError,
+  NamespaceLabsOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<DeleteEgressPolicyRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DeleteEgressPolicyResponse>,
+  errors: [
+    InvalidArgument,
+    FailedPrecondition,
+    Unauthenticated,
+    PermissionDenied,
+    NotFound,
+    AlreadyExists,
+    ResourceExhausted,
+  ],
+  serviceErrors: NamespaceLabsServiceErrors,
+  protocol: NamespaceLabsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteEgressPolicy",
 }));
 
 export type GetEgressPolicyError =
@@ -247,8 +287,8 @@ export const getEgressPolicy: API.OperationMethod<
   GetEgressPolicyError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetEgressPolicyRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<GetEgressPolicyResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetEgressPolicyRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<GetEgressPolicyResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -281,8 +321,8 @@ export const listEgressPolicies: API.OperationMethod<
   ListEgressPoliciesError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListEgressPoliciesRequest>,
-  output: __S(98, __c6, 2) as any as S.Schema<ListEgressPoliciesResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<ListEgressPoliciesRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<ListEgressPoliciesResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -315,8 +355,8 @@ export const updateEgressPolicy: API.OperationMethod<
   UpdateEgressPolicyError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<UpdateEgressPolicyRequest>,
-  output: __S(32, __c2, 0) as any as S.Schema<UpdateEgressPolicyResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<UpdateEgressPolicyRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<UpdateEgressPolicyResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -338,8 +378,30 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/namespace.cloud.network.v1beta.EgressPolicyService/ListEgressPolicies",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListEgressPoliciesRequest" });
+    case 1:
+      return S.Array(__S(128, __c8, 0));
+    case 2:
+      return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(60, __c3, 12)),
+          policies: __S(1, __c0, 1),
+        }),
+      ).annotate({ identifier: "ListEgressPoliciesResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policy: S.optional(__S(91, __c5, 11)),
           matchRevision: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -351,12 +413,12 @@ function __c0(j: number): any {
       ).annotate({ identifier: "UpdateEgressPolicyRequest" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(60, __c3, 12)),
+          policy: S.optional(__S(91, __c5, 11)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -367,7 +429,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "CreateEgressPolicyRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -377,91 +439,112 @@ function __c2(j: number): any {
       ).annotate({ identifier: "CreateEgressPolicyResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "EgressPolicySpecAllowOpts" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          matchDomains: S.optional(__S(48, __c3, 0)),
+          matchDomains: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "EgressPolicySpecMatcher" });
     case 2:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "EgressPolicySpecAllowOpts" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           viaDomain: S.optional(S.String),
         }),
       ).annotate({ identifier: "EgressPolicySpecProxyOpts" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           static: S.optional(S.String),
           fromSecretId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResolvableValue" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           value: S.optional(S.String),
-          valueFrom: S.optional(__S(52, __c3, 4)),
+          valueFrom: S.optional(__S(83, __c5, 3)),
         }),
       ).annotate({ identifier: "HttpHeader" });
+    case 5:
+      return S.Array(__S(84, __c5, 4));
     case 6:
-      return S.Array(__S(53, __c3, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          headers: S.optional(__S(54, __c3, 6)),
+          headers: S.optional(__S(85, __c5, 5)),
         }),
       ).annotate({ identifier: "EgressPolicySpecInjectOptsFromEndpoint" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           headerName: S.optional(S.String),
           fromSecretId: S.optional(S.String),
           value: S.optional(S.String),
-          fromEndpoint: S.optional(__S(55, __c3, 7)),
+          fromEndpoint: S.optional(__S(86, __c5, 6)),
           resolutionPolicy: S.optional(S.String),
         }),
       ).annotate({ identifier: "EgressPolicySpecInjectOpts" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           op: S.optional(S.String),
-          matcher: S.optional(__S(49, __c3, 1)),
-          allow: S.optional(__S(50, __c3, 2)),
-          proxy: S.optional(__S(51, __c3, 3)),
-          inject: S.optional(__S(56, __c3, 8)),
+          matcher: S.optional(__S(81, __c5, 1)),
+          allow: S.optional(__S(64, __c4, 0)),
+          proxy: S.optional(__S(82, __c5, 2)),
+          inject: S.optional(__S(87, __c5, 7)),
         }),
       ).annotate({ identifier: "EgressPolicySpecRule" });
+    case 9:
+      return S.Array(__S(88, __c5, 8));
     case 10:
-      return S.Array(__S(57, __c3, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
           deepPacketInspection: S.optional(S.Boolean),
-          rules: S.optional(__S(58, __c3, 10)),
-          additionalRulesets: S.optional(__S(48, __c3, 0)),
-          allowedEgressDomains: S.optional(__S(48, __c3, 0)),
+          rules: S.optional(__S(89, __c5, 9)),
+          additionalRulesets: S.optional(__S(80, __c5, 0)),
+          allowedEgressDomains: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "EgressPolicySpec" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           tag: S.optional(S.String),
           description: S.optional(S.String),
-          spec: S.optional(__S(59, __c3, 11)),
+          spec: S.optional(__S(90, __c5, 10)),
         }),
       ).annotate({ identifier: "EgressPolicy" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tag: S.optional(S.String),
+          matchRevision: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/namespace.cloud.network.v1beta.EgressPolicyService/DeleteEgressPolicy",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteEgressPolicyRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -477,37 +560,15 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetEgressPolicyRequest" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(60, __c3, 12)),
+          policy: S.optional(__S(91, __c5, 11)),
           revision: S.String,
         }),
       ).annotate({ identifier: "GetEgressPolicyResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/namespace.cloud.network.v1beta.EgressPolicyService/ListEgressPolicies",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListEgressPoliciesRequest" });
-    case 1:
-      return S.Array(__S(80, __c5, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          policies: __S(97, __c6, 1),
-        }),
-      ).annotate({ identifier: "ListEgressPoliciesResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

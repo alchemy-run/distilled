@@ -674,8 +674,8 @@ export const createSuppression: API.OperationMethod<
   CreateSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c10, 1) as any as S.Schema<CreateSuppressionRequest>,
-  output: __S(83, __c10, 3) as any as S.Schema<CreateSuppressionResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateSuppressionRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<CreateSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -692,8 +692,8 @@ export const deleteSubdomain: API.OperationMethod<
   DeleteSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DeleteSubdomainRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<DeleteSubdomainResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<DeleteSubdomainRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<DeleteSubdomainResponse>,
   errors: [Forbidden, SendingSubdomainNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -710,8 +710,8 @@ export const deleteSuppression: API.OperationMethod<
   DeleteSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<DeleteSuppressionRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<DeleteSuppressionResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<DeleteSuppressionRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<DeleteSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -728,7 +728,7 @@ export const editSubdomain: API.OperationMethod<
   EditSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<EditSubdomainRequest>,
+  input: __S(120, __c15, 0) as any as S.Schema<EditSubdomainRequest>,
   output: __S(72, __c9, 0) as any as S.Schema<EditSubdomainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -746,8 +746,8 @@ export const editSuppression: API.OperationMethod<
   EditSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<EditSuppressionRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<EditSuppressionResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<EditSuppressionRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<EditSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -764,7 +764,7 @@ export const getSubdomain: API.OperationMethod<
   GetSubdomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetSubdomainRequest>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetSubdomainRequest>,
   output: __S(72, __c9, 0) as any as S.Schema<GetSubdomainResponse>,
   errors: [Forbidden, SendingSubdomainNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -806,7 +806,7 @@ export const getSuppression: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<GetSuppressionRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<GetSuppressionResponse>,
+  output: __S(136, __c17, 0) as any as S.Schema<GetSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -823,8 +823,8 @@ export const importSuppression: API.OperationMethod<
   ImportSuppressionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(19, __c2, 3) as any as S.Schema<ImportSuppressionRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<ImportSuppressionResponse>,
+  input: __S(18, __c2, 2) as any as S.Schema<ImportSuppressionRequest>,
+  output: __S(21, __c2, 5) as any as S.Schema<ImportSuppressionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -865,7 +865,7 @@ export const listSuppressions: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<ListSuppressionsRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<ListSuppressionsResponse>,
+  output: __S(35, __c4, 3) as any as S.Schema<ListSuppressionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -882,7 +882,7 @@ export const sendEmailSending: API.OperationMethod<
   SendEmailSendingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(45, __c5, 5) as any as S.Schema<SendEmailSendingRequest>,
+  input: __S(47, __c5, 7) as any as S.Schema<SendEmailSendingRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<SendEmailSendingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -966,53 +966,26 @@ function __c1(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSuppressionRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "value"]], {
-          key: "type",
-          values: ["account", "sending_domain"],
-        }),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          email: S.String,
-          expiresAt: S.String.pipe(T.Body("expires_at")),
-          readOnly: S.Boolean.pipe(T.Body("read_only")),
-          reason: S.String,
-          note: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(9, __c1, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSuppressionResponse" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "value"]], {
-          key: "type",
-          values: ["account", "sending_domain"],
-        }),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
           expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
           note: S.optional(S.String),
-          scope: S.optional(__S(16, __c2, 0)),
+          scope: S.optional(__S(98, __c12, 2)),
         }),
       ).annotate({ identifier: "ImportSuppressionRequestItemsItem" });
+    case 1:
+      return S.Array(__S(16, __c2, 0));
     case 2:
-      return S.Array(__S(17, __c2, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          items: __S(18, __c2, 2),
+          items: __S(17, __c2, 1),
         })
           .pipe(
             T.Http({
@@ -1023,14 +996,7 @@ function __c2(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ImportSuppressionRequest" });
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "value"]], {
-          key: "type",
-          values: ["account", "sending_domain"],
-        }),
-      );
-    case 5:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           index: S.Number,
@@ -1038,18 +1004,18 @@ function __c2(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           email: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(20, __c2, 4))),
+          scope: S.optional(S.NullOr(__S(98, __c12, 2))),
         }),
       ).annotate({ identifier: "ImportSuppressionResponseItemsItem" });
-    case 6:
-      return S.Array(__S(21, __c2, 5));
-    case 7:
+    case 4:
+      return S.Array(__S(19, __c2, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           deduplicated: S.Number,
           errors: S.Number,
           invalid: S.Number,
-          items: __S(22, __c2, 6),
+          items: __S(20, __c2, 4),
           processed: S.Number,
           skipped: S.Number,
           total: S.Number,
@@ -1120,13 +1086,6 @@ function __c4(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSuppressionsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "value"]], {
-          key: "type",
-          values: ["account", "sending_domain"],
-        }),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1136,26 +1095,35 @@ function __c4(j: number): any {
           readOnly: S.Boolean.pipe(T.Body("read_only")),
           reason: S.String,
           note: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(33, __c4, 1))),
+          scope: S.optional(S.NullOr(__S(98, __c12, 2))),
         }),
       ).annotate({ identifier: "ListSuppressionsResultItem" });
+    case 2:
+      return S.Array(__S(33, __c4, 1));
     case 3:
-      return S.Array(__S(34, __c4, 2));
-    case 4:
       return S.suspend(() =>
-        __S(35, __c4, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(34, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSuppressionsResponse" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["address", "name"]]));
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SendEmailSendingAddress" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], ["address", "name"], []]));
+      return S.Union([S.String, __S(40, __c5, 0)]);
     case 2:
-      return S.Record(S.String, S.String);
+      return S.Array(__S(41, __c5, 1));
     case 3:
+      return S.Union([S.String, __S(40, __c5, 0), __S(42, __c5, 2)]);
+    case 4:
+      return S.Record(S.String, S.String);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           content: S.String,
@@ -1165,22 +1133,22 @@ function __c5(j: number): any {
           contentId: S.optional(S.String.pipe(T.Body("content_id"))),
         }),
       ).annotate({ identifier: "SendEmailSendingAttachment" });
-    case 4:
-      return S.Array(__S(43, __c5, 3));
-    case 5:
+    case 6:
+      return S.Array(__S(45, __c5, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          from: __S(40, __c5, 0),
+          from: __S(41, __c5, 1),
           subject: S.String,
-          to: S.optional(__S(41, __c5, 1)),
-          cc: S.optional(__S(41, __c5, 1)),
-          bcc: S.optional(__S(41, __c5, 1)),
-          replyTo: S.optional(__S(40, __c5, 0).pipe(T.Body("reply_to"))),
+          to: S.optional(__S(43, __c5, 3)),
+          cc: S.optional(__S(43, __c5, 3)),
+          bcc: S.optional(__S(43, __c5, 3)),
+          replyTo: S.optional(__S(41, __c5, 1).pipe(T.Body("reply_to"))),
           text: S.optional(S.String),
           html: S.optional(S.String),
-          headers: S.optional(__S(42, __c5, 2)),
-          attachments: S.optional(__S(44, __c5, 4)),
+          headers: S.optional(__S(44, __c5, 4)),
+          attachments: S.optional(__S(46, __c5, 6)),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/email/sending/send", code: 200 }),
@@ -1264,20 +1232,13 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "value"]], {
-          key: "type",
-          values: ["account", "sending_domain"],
-        }),
-      );
-    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           email: S.String,
           expiresAt: S.optional(S.String.pipe(T.Body("expires_at"))),
           note: S.optional(S.String),
-          scope: S.optional(__S(80, __c10, 0)),
+          scope: S.optional(__S(98, __c12, 2)),
         })
           .pipe(
             T.Http({
@@ -1288,23 +1249,39 @@ function __c10(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSuppressionRequest" });
-    case 2:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "value"]], {
-          key: "type",
-          values: ["account", "sending_domain"],
-        }),
-      );
-    case 3:
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          scope: S.optional(S.NullOr(__S(82, __c10, 2))),
+          scope: S.optional(S.NullOr(__S(98, __c12, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSuppressionResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateSuppressionRequestScopeType" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CreateSuppressionRequestScopeCase1" });
+    case 2:
+      return S.Union([__S(96, __c12, 0), __S(97, __c12, 1)]);
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1327,7 +1304,7 @@ function __c11(j: number): any {
       });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1344,23 +1321,9 @@ function __c12(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSuppressionRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "value"]], {
-          key: "type",
-          values: ["account", "sending_domain"],
-        }),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          scope: S.optional(S.NullOr(__S(97, __c12, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSuppressionResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1383,7 +1346,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "EditSubdomainRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1403,14 +1366,11 @@ function __c14(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditSuppressionRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([["type"], ["type", "value"]], {
-          key: "type",
-          values: ["account", "sending_domain"],
-        }),
-      );
-    case 2:
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1420,12 +1380,12 @@ function __c14(j: number): any {
           readOnly: S.Boolean.pipe(T.Body("read_only")),
           reason: S.String,
           note: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(113, __c14, 1))),
+          scope: S.optional(S.NullOr(__S(98, __c12, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditSuppressionResponse" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

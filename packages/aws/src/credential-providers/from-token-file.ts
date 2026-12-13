@@ -2,6 +2,7 @@
  * Credentials from a web identity token file, as on EKS with IAM roles for
  * service accounts.
  */
+
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { createLazyProvider } from "../credentials-service.ts";

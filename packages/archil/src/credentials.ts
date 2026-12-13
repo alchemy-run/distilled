@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Archil credentials -- hand-written.
  *
@@ -14,6 +13,8 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * Archil runs one control plane per region, each with its own S3-compatible
  * data plane; disks, sandboxes and images live in exactly one region.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

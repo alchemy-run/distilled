@@ -11,6 +11,7 @@
  * live in `@distilled.cloud/core/trait` because any REST protocol reuses
  * them. Anything tied to Cloudflare's response envelope lives here.
  */
+
 import { makeAnnotation } from "@distilled.cloud/core/trait";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import type * as Stream from "effect/Stream";

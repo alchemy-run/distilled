@@ -1,0 +1,110 @@
+{
+  "description": "Type the Actions errors a provider handles. A missing action answers 404 with no errorCode: `Tenant does not exist.` for an id that never existed (the nil UUID) and `That action does not exist.` for a deleted one. Observed live on the test tenant, 2026-12-11: GET/PATCH/DELETE /actions/actions/{id} and POST /actions/actions/{id}/deploy on 00000000-0000-0000-0000-000000000000 -> 404 'Tenant does not exist.', and GET /actions/actions/{id}/versions -> 404 'Tenant does not exist.' (a deleted id lists 200 with no versions); the same GET/PATCH/DELETE/deploy on a just-deleted action -> 404 'That action does not exist.'; PATCH /actions/triggers/credentials-exchange/bindings naming a missing action_id -> 404 'That action does not exist.'. POST /actions/actions with a name already taken -> 409 'That action name has already been taken.', no errorCode; the spec lists no 409 on PostAction.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ActionNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "The action does not exist: 404 with no `errorCode`, message \"That action does not exist.\" (an id that never existed answers \"Tenant does not exist.\").",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": "That action does not exist."
+            },
+            {
+              "status": 404,
+              "message": "Tenant does not exist."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#ActionNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "errorCode": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "Another action already has this name: 409 with no `errorCode`, message \"That action name has already been taken.\".",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": "That action name has already been taken."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetAction/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchAction/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#DeleteAction/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostDeployAction/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#GetActionVersions/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PatchBindings/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.auth0.api#PostAction/errors/-",
+      "value": {
+        "target": "com.auth0.api#ActionNameTaken"
+      }
+    }
+  ]
+}

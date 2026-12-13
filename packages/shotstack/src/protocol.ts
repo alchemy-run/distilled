@@ -17,6 +17,7 @@
  *   - Ingest / Serve APIs:  `{ errors: [{ status, title, detail }] }`
  *   - Edit API:             `{ success: false, message: string, response?: string | { error?: ... } }`
  */
+
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,

@@ -1,4 +1,3 @@
-import { getPath, type PaginationStrategy } from "@distilled.cloud/core/pagination";
 /**
  * Scaleway pagination -- hand-written.
  *
@@ -17,6 +16,8 @@ import { getPath, type PaginationStrategy } from "@distilled.cloud/core/paginati
  * The few lists that page by cursor (`page_token` in, `next_page_token`
  * out -- Audit Trail, Cockpit, Key Manager, ...) use core's `paginateToken`.
  */
+
+import { getPath, type PaginationStrategy } from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

@@ -21,6 +21,7 @@
  * `Socket.WebSocketConstructor` (`Socket.layerWebSocketConstructorGlobal` on
  * any runtime with a global `WebSocket`).
  */
+
 import * as Category from "@distilled.cloud/core/category";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";

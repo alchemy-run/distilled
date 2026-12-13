@@ -5,6 +5,7 @@
  * per request; the protocol sends them as `x-modal-token-id` /
  * `x-modal-token-secret` (the same headers the official JS/Go clients use).
  */
+
 import { isThrottling, isTransientError, retryableKey } from "@distilled.cloud/core/category";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";

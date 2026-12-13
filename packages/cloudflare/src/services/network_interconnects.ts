@@ -451,7 +451,7 @@ export const createCni: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateCniRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<CreateCniResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<CreateCniResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -468,8 +468,8 @@ export const createInterconnect: API.OperationMethod<
   CreateInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<CreateInterconnectRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<CreateInterconnectResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateInterconnectRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<CreateInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -486,8 +486,8 @@ export const deleteCni: API.OperationMethod<
   DeleteCniError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<DeleteCniRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<DeleteCniResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<DeleteCniRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteCniResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -504,8 +504,8 @@ export const deleteInterconnect: API.OperationMethod<
   DeleteInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<DeleteInterconnectRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<DeleteInterconnectResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<DeleteInterconnectRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -522,8 +522,8 @@ export const getCni: API.OperationMethod<
   GetCniError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetCniRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<GetCniResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetCniRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<GetCniResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -540,8 +540,8 @@ export const getInterconnect: API.OperationMethod<
   GetInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetInterconnectRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<GetInterconnectResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetInterconnectRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<GetInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -558,8 +558,8 @@ export const getSetting: API.OperationMethod<
   GetSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetSettingRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<GetSettingResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetSettingRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<GetSettingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -576,8 +576,8 @@ export const getSlot: API.OperationMethod<
   GetSlotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetSlotRequest>,
-  output: __S(81, __c20, 1) as any as S.Schema<GetSlotResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetSlotRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<GetSlotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -594,8 +594,8 @@ export const interconnectsLoaDefaultName: API.OperationMethod<
   InterconnectsLoaDefaultNameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<InterconnectsLoaDefaultNameRequest>,
-  output: __S(89, __c22, 1) as any as S.Schema<InterconnectsLoaDefaultNameResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<InterconnectsLoaDefaultNameRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<InterconnectsLoaDefaultNameResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -612,8 +612,8 @@ export const listCnis: API.OperationMethod<
   ListCnisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<ListCnisRequest>,
-  output: __S(23, __c5, 3) as any as S.Schema<ListCnisResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<ListCnisRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<ListCnisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -630,8 +630,8 @@ export const listInterconnects: API.OperationMethod<
   ListInterconnectsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ListInterconnectsRequest>,
-  output: __S(27, __c6, 3) as any as S.Schema<ListInterconnectsResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<ListInterconnectsRequest>,
+  output: __S(53, __c6, 5) as any as S.Schema<ListInterconnectsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -648,8 +648,8 @@ export const listSlots: API.OperationMethod<
   ListSlotsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<ListSlotsRequest>,
-  output: __S(31, __c7, 3) as any as S.Schema<ListSlotsResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListSlotsRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<ListSlotsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -666,8 +666,8 @@ export const loaInterconnect: API.OperationMethod<
   LoaInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<LoaInterconnectRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<LoaInterconnectResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<LoaInterconnectRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<LoaInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -684,8 +684,8 @@ export const putSetting: API.OperationMethod<
   PutSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<PutSettingRequest>,
-  output: __S(76, __c19, 0) as any as S.Schema<PutSettingResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<PutSettingRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<PutSettingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -702,8 +702,8 @@ export const statusInterconnect: API.OperationMethod<
   StatusInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<StatusInterconnectRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<StatusInterconnectResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<StatusInterconnectRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<StatusInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -720,8 +720,8 @@ export const updateCni: API.OperationMethod<
   UpdateCniError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<UpdateCniRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<UpdateCniResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<UpdateCniRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<UpdateCniResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -739,8 +739,8 @@ function __c0(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           account: S.String,
           interconnect: S.String,
-          magic: __S(8, __c2, 0),
-          bgp: S.optional(__S(4, __c1, 0)),
+          magic: __S(16, __c2, 0),
+          bgp: S.optional(__S(8, __c1, 0)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/cni/cnis", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -753,7 +753,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerAsn: S.Number.pipe(T.Body("customer_asn")),
-          extraPrefixes: __S(16, __c4, 0).pipe(T.Body("extra_prefixes")),
+          extraPrefixes: __S(32, __c4, 0).pipe(T.Body("extra_prefixes")),
           md5Key: S.optional(S.String.pipe(T.Body("md5_key"))),
         }),
       ).annotate({ identifier: "CnisCreateRequestBgp" });
@@ -773,7 +773,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerAsn: S.Number.pipe(T.Body("customer_asn")),
-          extraPrefixes: __S(16, __c4, 0).pipe(T.Body("extra_prefixes")),
+          extraPrefixes: __S(32, __c4, 0).pipe(T.Body("extra_prefixes")),
           md5Key: S.optional(S.NullOr(S.String).pipe(T.Body("md5_key"))),
         }),
       ).annotate({ identifier: "CnisCreateResponseBgp" });
@@ -788,9 +788,9 @@ function __c3(j: number): any {
           account: S.String,
           custIp: S.String.pipe(T.Body("cust_ip")),
           interconnect: S.String,
-          magic: __S(8, __c2, 0),
+          magic: __S(16, __c2, 0),
           p2pIp: S.String.pipe(T.Body("p2p_ip")),
-          bgp: S.optional(S.NullOr(__S(9, __c2, 1))),
+          bgp: S.optional(S.NullOr(__S(17, __c2, 1))),
           bgpMode: S.optional(S.NullOr(S.String).pipe(T.Body("bgp_mode"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCniResponse" });
@@ -823,18 +823,18 @@ function __c5(j: number): any {
           account: S.String,
           custIp: S.String.pipe(T.Body("cust_ip")),
           interconnect: S.String,
-          magic: __S(8, __c2, 0),
+          magic: __S(16, __c2, 0),
           p2pIp: S.String.pipe(T.Body("p2p_ip")),
-          bgp: S.optional(S.NullOr(__S(9, __c2, 1))),
+          bgp: S.optional(S.NullOr(__S(17, __c2, 1))),
           bgpMode: S.optional(S.NullOr(S.String).pipe(T.Body("bgp_mode"))),
         }),
       ).annotate({ identifier: "CnisListResponseItemsItem" });
     case 2:
-      return S.Array(__S(21, __c5, 1));
+      return S.Array(__S(41, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(22, __c5, 2),
+          items: __S(42, __c5, 2),
           next: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCnisResponse" });
@@ -857,27 +857,36 @@ function __c6(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInterconnectsRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "facility",
-            "name",
-            "site",
-            "slotId",
-            "speed",
-            "type",
-            "virtualPortReservationId",
-            "ccrDeviceName",
-          ],
-          ["name", "region", "type", "virtualPortReservationId", "speed"],
-        ]),
-      );
-    case 2:
-      return S.Array(__S(25, __c6, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(26, __c6, 2),
+          facility: __S(168, __c21, 0),
+          name: S.String,
+          site: S.String,
+          slotId: S.String.pipe(T.Body("slot_id")),
+          speed: S.String,
+          type: S.String,
+          virtualPortReservationId: S.String.pipe(T.Body("virtual_port_reservation_id")),
+          ccrDeviceName: S.optional(S.NullOr(S.String).pipe(T.Body("ccr_device_name"))),
+        }),
+      ).annotate({ identifier: "InterconnectsListResponseItemsItemNscInterconnectPhysicalBody" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          region: S.String,
+          type: S.String,
+          virtualPortReservationId: S.String.pipe(T.Body("virtual_port_reservation_id")),
+          speed: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "InterconnectsListResponseItemsItemNscInterconnectGcpPartnerBody" });
+    case 3:
+      return S.Union([__S(49, __c6, 1), __S(50, __c6, 2)]);
+    case 4:
+      return S.Array(__S(51, __c6, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(52, __c6, 4),
           next: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInterconnectsResponse" });
@@ -903,7 +912,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          facility: __S(84, __c21, 0),
+          facility: __S(168, __c21, 0),
           occupied: S.Boolean,
           site: S.String,
           speed: S.String,
@@ -912,11 +921,11 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "SlotsListResponseItemsItem" });
     case 2:
-      return S.Array(__S(29, __c7, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(30, __c7, 2),
+          items: __S(58, __c7, 2),
           next: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSlotsResponse" });
@@ -985,9 +994,9 @@ function __c11(j: number): any {
           account: S.String,
           custIp: S.String.pipe(T.Body("cust_ip")),
           interconnect: S.String,
-          magic: __S(8, __c2, 0),
+          magic: __S(16, __c2, 0),
           p2pIp: S.String.pipe(T.Body("p2p_ip")),
-          bgp: S.optional(__S(4, __c1, 0)),
+          bgp: S.optional(__S(8, __c1, 0)),
           bgpMode: S.optional(S.String.pipe(T.Body("bgp_mode"))),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/cni/cnis/{cni}", code: 200 }))
@@ -1128,7 +1137,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          facility: __S(84, __c21, 0),
+          facility: __S(168, __c21, 0),
           occupied: S.Boolean,
           site: S.String,
           speed: S.String,
@@ -1143,7 +1152,7 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: __S(16, __c4, 0),
+          address: __S(32, __c4, 0),
           name: S.String,
         }),
       ).annotate({ identifier: "SlotsGetResponseFacility" });

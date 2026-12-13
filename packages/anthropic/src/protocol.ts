@@ -1,11 +1,3 @@
-import { ServiceUnavailable } from "@distilled.cloud/core/errors";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { responseErrorFields } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocol,
-  unknownErrorProps,
-  type RestErrorInfo,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * AnthropicProtocol -- the shared REST protocol instantiated for the Claude
  * Platform (Anthropic) API.
@@ -21,6 +13,15 @@ import {
  * and anything unmapped reports `error.type` as the code of an
  * `UnknownAnthropicError`.
  */
+
+import { ServiceUnavailable } from "@distilled.cloud/core/errors";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { responseErrorFields } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocol,
+  unknownErrorProps,
+  type RestErrorInfo,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

@@ -15,6 +15,7 @@
  * R2.getBucket({ accountId, bucketName, jurisdiction: "eu" });
  * ```
  */
+
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 

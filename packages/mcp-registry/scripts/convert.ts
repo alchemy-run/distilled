@@ -9,6 +9,7 @@
  * paths with version suffixes in their operationIds (`-v0.1` / `-v0`).
  * `operationNames` maps `/v0.1/*` to clean verbNoun names and `/v0/*` to `*V0`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

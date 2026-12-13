@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into an Effect
  * SDK.
@@ -16,6 +15,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * verbatim (snake_case, v0 parity) and emits NO pagination — its DRF
  * offset/limit lists stay plain operations, exactly like distilled v0.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";

@@ -132,6 +132,22 @@ export interface CreateSecurityFirewallConfigByConfigVersionActivateRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type CreateSecurityFirewallConfigByConfigVersionActivateResponseBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface CreateSecurityFirewallConfigByConfigVersionActivateResponseBotIdRoutesItem {
+  id: string;
+  method: CreateSecurityFirewallConfigByConfigVersionActivateResponseBotIdRoutesItemMethod;
+  path: string;
+}
+export type CreateSecurityFirewallConfigByConfigVersionActivateResponseBotIdRoutesList =
+  Array<CreateSecurityFirewallConfigByConfigVersionActivateResponseBotIdRoutesItem>;
 export type CreateSecurityFirewallConfigByConfigVersionActivateResponseChangesItemCreatorType =
   | "app"
   | "integration"
@@ -921,6 +937,9 @@ export type CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesets 
   | CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesetsCase1Map;
 export interface CreateSecurityFirewallConfigByConfigVersionActivateResponse {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?:
+    | CreateSecurityFirewallConfigByConfigVersionActivateResponseBotIdRoutesList
+    | undefined;
   changes: CreateSecurityFirewallConfigByConfigVersionActivateResponseChangesList;
   conditions?:
     | CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsList
@@ -1120,6 +1139,22 @@ export interface GetFirewallConfigRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type GetFirewallConfigResponseBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface GetFirewallConfigResponseBotIdRoutesItem {
+  id: string;
+  method: GetFirewallConfigResponseBotIdRoutesItemMethod;
+  path: string;
+}
+export type GetFirewallConfigResponseBotIdRoutesList =
+  Array<GetFirewallConfigResponseBotIdRoutesItem>;
 export type GetFirewallConfigResponseChangesItemCreatorType =
   | "app"
   | "integration"
@@ -1820,6 +1855,7 @@ export type GetFirewallConfigResponseRulesets =
   | GetFirewallConfigResponseRulesetsCase1Map;
 export interface GetFirewallConfigResponse {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: GetFirewallConfigResponseBotIdRoutesList | undefined;
   changes: GetFirewallConfigResponseChangesList;
   conditions?: GetFirewallConfigResponseConditionsList | undefined;
   /** Custom Ruleset */
@@ -1837,6 +1873,22 @@ export interface GetFirewallConfigResponse {
   version: number;
 }
 export interface GetSecurityFirewallConfigRequest {}
+export type GetSecurityFirewallConfigResponseActiveBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface GetSecurityFirewallConfigResponseActiveBotIdRoutesItem {
+  id: string;
+  method: GetSecurityFirewallConfigResponseActiveBotIdRoutesItemMethod;
+  path: string;
+}
+export type GetSecurityFirewallConfigResponseActiveBotIdRoutesList =
+  Array<GetSecurityFirewallConfigResponseActiveBotIdRoutesItem>;
 export type GetSecurityFirewallConfigResponseActiveChangesItemCreatorType =
   | "app"
   | "integration"
@@ -2571,6 +2623,7 @@ export type GetSecurityFirewallConfigResponseActiveRulesets =
   | GetSecurityFirewallConfigResponseActiveRulesetsCase1Map;
 export interface GetSecurityFirewallConfigResponseActive {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: GetSecurityFirewallConfigResponseActiveBotIdRoutesList | undefined;
   changes: GetSecurityFirewallConfigResponseActiveChangesList;
   conditions?: GetSecurityFirewallConfigResponseActiveConditionsList | undefined;
   crs?: GetSecurityFirewallConfigResponseActiveCrs | undefined;
@@ -2586,6 +2639,22 @@ export interface GetSecurityFirewallConfigResponseActive {
   updatedAt: string;
   version: number;
 }
+export type GetSecurityFirewallConfigResponseDraftBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface GetSecurityFirewallConfigResponseDraftBotIdRoutesItem {
+  id: string;
+  method: GetSecurityFirewallConfigResponseDraftBotIdRoutesItemMethod;
+  path: string;
+}
+export type GetSecurityFirewallConfigResponseDraftBotIdRoutesList =
+  Array<GetSecurityFirewallConfigResponseDraftBotIdRoutesItem>;
 export type GetSecurityFirewallConfigResponseDraftChangesItemCreatorType =
   | "app"
   | "integration"
@@ -3318,6 +3387,7 @@ export type GetSecurityFirewallConfigResponseDraftRulesets =
   | GetSecurityFirewallConfigResponseDraftRulesetsCase1Map;
 export interface GetSecurityFirewallConfigResponseDraft {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: GetSecurityFirewallConfigResponseDraftBotIdRoutesList | undefined;
   changes: GetSecurityFirewallConfigResponseDraftChangesList;
   conditions?: GetSecurityFirewallConfigResponseDraftConditionsList | undefined;
   crs?: GetSecurityFirewallConfigResponseDraftCrs | undefined;
@@ -3333,6 +3403,22 @@ export interface GetSecurityFirewallConfigResponseDraft {
   updatedAt: string;
   version: number;
 }
+export type GetSecurityFirewallConfigResponseVersionsItemBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface GetSecurityFirewallConfigResponseVersionsItemBotIdRoutesItem {
+  id: string;
+  method: GetSecurityFirewallConfigResponseVersionsItemBotIdRoutesItemMethod;
+  path: string;
+}
+export type GetSecurityFirewallConfigResponseVersionsItemBotIdRoutesList =
+  Array<GetSecurityFirewallConfigResponseVersionsItemBotIdRoutesItem>;
 export type GetSecurityFirewallConfigResponseVersionsItemChangesItemCreatorType =
   | "app"
   | "integration"
@@ -4082,6 +4168,7 @@ export type GetSecurityFirewallConfigResponseVersionsItemRulesets =
   | GetSecurityFirewallConfigResponseVersionsItemRulesetsCase1Map;
 export interface GetSecurityFirewallConfigResponseVersionsItem {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: GetSecurityFirewallConfigResponseVersionsItemBotIdRoutesList | undefined;
   changes: GetSecurityFirewallConfigResponseVersionsItemChangesList;
   conditions?: GetSecurityFirewallConfigResponseVersionsItemConditionsList | undefined;
   crs?: GetSecurityFirewallConfigResponseVersionsItemCrs | undefined;
@@ -4583,6 +4670,22 @@ export interface PutFirewallConfigRequest {
   botIdEnabled?: boolean | undefined;
   logHeaders?: PutFirewallConfigRequestLogHeaders | undefined;
 }
+export type PutFirewallConfigResponseActiveBotIdRoutesItemMethod =
+  | "*"
+  | "DELETE"
+  | "GET"
+  | "HEAD"
+  | "OPTIONS"
+  | "PATCH"
+  | "POST"
+  | "PUT";
+export interface PutFirewallConfigResponseActiveBotIdRoutesItem {
+  id: string;
+  method: PutFirewallConfigResponseActiveBotIdRoutesItemMethod;
+  path: string;
+}
+export type PutFirewallConfigResponseActiveBotIdRoutesList =
+  Array<PutFirewallConfigResponseActiveBotIdRoutesItem>;
 export type PutFirewallConfigResponseActiveChangesItemCreatorType =
   | "app"
   | "integration"
@@ -5314,6 +5417,7 @@ export type PutFirewallConfigResponseActiveRulesets =
   | PutFirewallConfigResponseActiveRulesetsCase1Map;
 export interface PutFirewallConfigResponseActive {
   botIdEnabled?: boolean | undefined;
+  botIdRoutes?: PutFirewallConfigResponseActiveBotIdRoutesList | undefined;
   changes: PutFirewallConfigResponseActiveChangesList;
   conditions?: PutFirewallConfigResponseActiveConditionsList | undefined;
   /** Custom Ruleset */
@@ -6232,15 +6336,55 @@ export interface UpdateFirewallConfigRequestBodyCase21 {
   id?: string | undefined;
   value: boolean;
 }
-export type UpdateFirewallConfigRequestBodyCase22ValueCase1List = Array<string>;
-export type UpdateFirewallConfigRequestBodyCase22Value =
-  | string
-  | UpdateFirewallConfigRequestBodyCase22ValueCase1List;
-/** Update log headers configuration */
+export type UpdateFirewallConfigRequestBodyCase22ValueMethod =
+  | "*"
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+export interface UpdateFirewallConfigRequestBodyCase22Value {
+  path: string;
+  method: UpdateFirewallConfigRequestBodyCase22ValueMethod | (string & {});
+}
+/** Add a Bot ID route */
 export interface UpdateFirewallConfigRequestBodyCase22 {
   action: string;
   id?: string | undefined;
   value: UpdateFirewallConfigRequestBodyCase22Value;
+}
+export type UpdateFirewallConfigRequestBodyCase23ValueMethod =
+  | "*"
+  | "GET"
+  | "HEAD"
+  | "POST"
+  | "PUT"
+  | "PATCH"
+  | "DELETE"
+  | "OPTIONS";
+export interface UpdateFirewallConfigRequestBodyCase23Value {
+  path: string;
+  method: UpdateFirewallConfigRequestBodyCase23ValueMethod | (string & {});
+}
+/** Update a Bot ID route */
+export interface UpdateFirewallConfigRequestBodyCase23 {
+  action: string;
+  id: string;
+  value: UpdateFirewallConfigRequestBodyCase23Value;
+}
+/** Remove a Bot ID route */
+export type UpdateFirewallConfigRequestBodyCase24 = UpdateFirewallConfigRequestBodyCase12;
+export type UpdateFirewallConfigRequestBodyCase25ValueCase1List = Array<string>;
+export type UpdateFirewallConfigRequestBodyCase25Value =
+  | string
+  | UpdateFirewallConfigRequestBodyCase25ValueCase1List;
+/** Update log headers configuration */
+export interface UpdateFirewallConfigRequestBodyCase25 {
+  action: string;
+  id?: string | undefined;
+  value: UpdateFirewallConfigRequestBodyCase25Value;
 }
 export type UpdateFirewallConfigRequestBody =
   | UpdateFirewallConfigRequestBodyCase0
@@ -6265,7 +6409,10 @@ export type UpdateFirewallConfigRequestBody =
   | UpdateFirewallConfigRequestBodyCase19
   | UpdateFirewallConfigRequestBodyCase20
   | UpdateFirewallConfigRequestBodyCase21
-  | UpdateFirewallConfigRequestBodyCase22;
+  | UpdateFirewallConfigRequestBodyCase22
+  | UpdateFirewallConfigRequestBodyCase23
+  | UpdateFirewallConfigRequestBodyCase12
+  | UpdateFirewallConfigRequestBodyCase25;
 export interface UpdateFirewallConfigRequest {
   projectId: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -6613,14 +6760,15 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           botIdEnabled: S.optional(S.Boolean),
-          changes: __S(354, __c11, 2),
+          botIdRoutes: S.optional(__S(353, __c11, 1)),
+          changes: __S(356, __c11, 4),
           conditions: S.optional(__S(6, __c0, 6)),
-          crs: S.optional(__S(356, __c11, 4)),
+          crs: S.optional(__S(358, __c11, 6)),
           firewallEnabled: S.Boolean,
           id: S.String,
-          ips: __S(358, __c11, 6),
+          ips: __S(360, __c11, 8),
           logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(360, __c11, 8)),
+          managedRules: S.optional(__S(362, __c11, 10)),
           ownerId: S.String,
           projectKey: S.String,
           rules: __S(7, __c0, 7),
@@ -6682,14 +6830,15 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           botIdEnabled: S.optional(S.Boolean),
-          changes: __S(354, __c11, 2),
+          botIdRoutes: S.optional(__S(353, __c11, 1)),
+          changes: __S(356, __c11, 4),
           conditions: S.optional(__S(38, __c1, 6)),
-          crs: S.optional(__S(356, __c11, 4)),
+          crs: S.optional(__S(358, __c11, 6)),
           firewallEnabled: S.Boolean,
           id: S.String,
-          ips: __S(358, __c11, 6),
+          ips: __S(360, __c11, 8),
           logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(360, __c11, 8)),
+          managedRules: S.optional(__S(362, __c11, 10)),
           ownerId: S.String,
           projectKey: S.String,
           rules: __S(39, __c1, 7),
@@ -6741,14 +6890,15 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           botIdEnabled: S.optional(S.Boolean),
-          changes: __S(354, __c11, 2),
+          botIdRoutes: S.optional(__S(353, __c11, 1)),
+          changes: __S(356, __c11, 4),
           conditions: S.optional(__S(46, __c1, 14)),
-          crs: S.optional(__S(356, __c11, 4)),
+          crs: S.optional(__S(358, __c11, 6)),
           firewallEnabled: S.Boolean,
           id: S.String,
-          ips: __S(358, __c11, 6),
+          ips: __S(360, __c11, 8),
           logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(360, __c11, 8)),
+          managedRules: S.optional(__S(362, __c11, 10)),
           ownerId: S.String,
           projectKey: S.String,
           rules: __S(47, __c1, 15),
@@ -6800,14 +6950,15 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           botIdEnabled: S.optional(S.Boolean),
-          changes: __S(354, __c11, 2),
+          botIdRoutes: S.optional(__S(353, __c11, 1)),
+          changes: __S(356, __c11, 4),
           conditions: S.optional(__S(54, __c1, 22)),
-          crs: S.optional(__S(356, __c11, 4)),
+          crs: S.optional(__S(358, __c11, 6)),
           firewallEnabled: S.Boolean,
           id: S.String,
-          ips: __S(358, __c11, 6),
+          ips: __S(360, __c11, 8),
           logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(360, __c11, 8)),
+          managedRules: S.optional(__S(362, __c11, 10)),
           ownerId: S.String,
           projectKey: S.String,
           rules: __S(55, __c1, 23),
@@ -7070,14 +7221,15 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           botIdEnabled: S.optional(S.Boolean),
-          changes: __S(354, __c11, 2),
+          botIdRoutes: S.optional(__S(353, __c11, 1)),
+          changes: __S(356, __c11, 4),
           conditions: S.optional(__S(178, __c5, 18)),
-          crs: S.optional(__S(356, __c11, 4)),
+          crs: S.optional(__S(358, __c11, 6)),
           firewallEnabled: S.Boolean,
           id: S.String,
-          ips: __S(358, __c11, 6),
+          ips: __S(360, __c11, 8),
           logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(360, __c11, 8)),
+          managedRules: S.optional(__S(362, __c11, 10)),
           ownerId: S.String,
           projectKey: S.String,
           rules: __S(179, __c5, 19),
@@ -7237,14 +7389,15 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           botIdEnabled: S.optional(S.Boolean),
-          changes: __S(354, __c11, 2),
+          botIdRoutes: S.optional(__S(353, __c11, 1)),
+          changes: __S(356, __c11, 4),
           conditions: S.optional(__S(326, __c10, 6)),
-          crs: S.optional(__S(356, __c11, 4)),
+          crs: S.optional(__S(358, __c11, 6)),
           firewallEnabled: S.Boolean,
           id: S.String,
-          ips: __S(358, __c11, 6),
+          ips: __S(360, __c11, 8),
           logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(360, __c11, 8)),
+          managedRules: S.optional(__S(362, __c11, 10)),
           ownerId: S.String,
           projectKey: S.String,
           rules: __S(327, __c10, 7),
@@ -7261,23 +7414,35 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          method: S.String,
+          path: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseBotIdRoutesItem",
+      });
+    case 1:
+      return S.Array(__S(352, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
           type: S.String,
           name: S.optional(S.String),
         }),
       ).annotate({
         identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseChangesItemCreator",
       });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          creator: S.optional(__S(352, __c11, 0)),
+          creator: S.optional(__S(354, __c11, 2)),
         }),
       ).annotate({
         identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseChangesItem",
       });
-    case 2:
-      return S.Array(__S(353, __c11, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(355, __c11, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
@@ -7286,23 +7451,23 @@ function __c11(j: number): any {
       ).annotate({
         identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsGen",
       });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          gen: __S(355, __c11, 3),
-          java: __S(355, __c11, 3),
-          lfi: __S(355, __c11, 3),
-          ma: __S(355, __c11, 3),
-          php: __S(355, __c11, 3),
-          rce: __S(355, __c11, 3),
-          rfi: __S(355, __c11, 3),
-          sd: __S(355, __c11, 3),
-          sf: __S(355, __c11, 3),
-          sqli: __S(355, __c11, 3),
-          xss: __S(355, __c11, 3),
+          gen: __S(357, __c11, 5),
+          java: __S(357, __c11, 5),
+          lfi: __S(357, __c11, 5),
+          ma: __S(357, __c11, 5),
+          php: __S(357, __c11, 5),
+          rce: __S(357, __c11, 5),
+          rfi: __S(357, __c11, 5),
+          sd: __S(357, __c11, 5),
+          sf: __S(357, __c11, 5),
+          sqli: __S(357, __c11, 5),
+          xss: __S(357, __c11, 5),
         }),
       ).annotate({ identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseCrs" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
@@ -7314,9 +7479,9 @@ function __c11(j: number): any {
       ).annotate({
         identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseIpsItem",
       });
-    case 6:
-      return S.Array(__S(357, __c11, 5));
-    case 7:
+    case 8:
+      return S.Array(__S(359, __c11, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
@@ -7328,14 +7493,14 @@ function __c11(j: number): any {
       ).annotate({
         identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRulesAiBots",
       });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          ai_bots: S.optional(__S(359, __c11, 7)),
-          bot_protection: S.optional(__S(359, __c11, 7)),
-          owasp: S.optional(__S(359, __c11, 7)),
-          traffic_sources: S.optional(__S(359, __c11, 7)),
-          vercel_ruleset: S.optional(__S(359, __c11, 7)),
+          ai_bots: S.optional(__S(361, __c11, 9)),
+          bot_protection: S.optional(__S(361, __c11, 9)),
+          owasp: S.optional(__S(361, __c11, 9)),
+          traffic_sources: S.optional(__S(361, __c11, 9)),
+          vercel_ruleset: S.optional(__S(361, __c11, 9)),
         }),
       ).annotate({
         identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseManagedRules",

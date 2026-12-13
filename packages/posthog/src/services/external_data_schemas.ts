@@ -285,6 +285,8 @@ export interface ExternalDataSchemaOutput {
   row_filters?: ExternalDataSchemaOutputRowFiltersList | null | undefined;
   /** Columns a row filter on this schema may use, with the operators each accepts. `null` means any column in `available_columns` with any operator, which is the case for SQL sources. A list means the source can filter on these columns only; an empty list means this schema accepts no row filter. */
   row_filter_columns: ExternalDataSchemaOutputRowFilterColumnsList | null;
+  /** How many days back a resync of this schema re-imports, or `null` when a resync restores all the history the source has. A resync deletes the table first, so rows older than this window are lost. */
+  resync_history_limit_days: number | null;
   /** Column metadata (name, data type, nullable) for this schema. For SQL sources this is the source-side schema discovered via `refresh_schemas`; for other sources (and once synced) it falls back to the synced table's columns. Empty only before the first successful sync/refresh. */
   available_columns?: ExternalDataSchemaOutputAvailableColumnsList | undefined;
   /** Whether exact source-side column metadata is available for safe source-query projection. */
@@ -876,6 +878,7 @@ function __c3(j: number): any {
           masked_columns: S.optional(S.NullOr(__S(32, __c2, 0))),
           row_filters: S.optional(S.NullOr(__S(50, __c3, 2))),
           row_filter_columns: S.NullOr(__S(52, __c3, 4)),
+          resync_history_limit_days: S.NullOr(S.Number),
           available_columns: S.optional(__S(54, __c3, 6)),
           source_column_metadata_available: S.optional(S.Boolean),
           history_table_name: S.NullOr(S.String),

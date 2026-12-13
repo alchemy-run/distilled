@@ -70,6 +70,12 @@
       "worker": "./src/services/*.ts",
       "distilled-lazy": "./lib/services.lazy/*.js",
       "default": "./lib/services/*.js"
+    },
+    "./Webhooks": {
+      "types": "./lib/webhooks.d.ts",
+      "bun": "./src/webhooks.ts",
+      "worker": "./src/webhooks.ts",
+      "default": "./lib/webhooks.js"
     }
   },
   "scripts": {

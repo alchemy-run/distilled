@@ -890,6 +890,8 @@ export interface EvaluationResultTrend {
   values: EvaluationResultTrendValuesList;
   /** Graded runs per bucket. */
   volume: EvaluationResultTrendVolumeList;
+  /** The value the change was computed against, on the trend's scale, null whenever `change` is null. */
+  previous: number | null;
 }
 export type ResultChangeUnitEnum = "pp" | "points";
 export interface ResultChange {
@@ -1902,6 +1904,7 @@ function __c8(j: number): any {
         S.Struct({
           values: __S(129, __c8, 1),
           volume: __S(130, __c8, 2),
+          previous: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "EvaluationResultTrend" });
     case 4:

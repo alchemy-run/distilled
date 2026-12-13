@@ -23,6 +23,7 @@
  * `apiBaseUrl` picks another of WeChat's API hosts (`api2.weixin.qq.com`, or
  * a regional one such as `sh.api.weixin.qq.com`).
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";

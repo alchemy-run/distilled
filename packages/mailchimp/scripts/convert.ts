@@ -15,6 +15,7 @@
  * `@distilled.cloud/dev/codegen/openapi`; this script is Mailchimp's pipeline
  * config. `scripts/generate.ts` compiles the model into src/services.
  */
+
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { SENSITIVE_FIELD_PATTERNS } from "@distilled.cloud/dev/codegen/openapi";

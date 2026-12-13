@@ -1,4 +1,5 @@
 /** GraphQL-native introspection compiler. No traversal limits or RPC projection. */
+
 import { readIntrospection, type TypeRef } from "./graphql.ts";
 import { isSensitiveMemberName } from "./openapi.ts";
 

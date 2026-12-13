@@ -1,12 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { getProps, hasPropAnn } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocolMethods,
-  unknownErrorProps,
-  unwrapRedactedDeep,
-} from "@distilled.cloud/core/protocol-rest";
-import { commaDelimitedSymbol, querySymbol } from "@distilled.cloud/core/trait";
 /**
  * MetaBusinessProtocol -- hand-written.
  *
@@ -28,6 +19,16 @@ import { commaDelimitedSymbol, querySymbol } from "@distilled.cloud/core/trait";
  * mapped by status; `code` becomes the error's `code` and `message` its
  * `message`.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { getProps, hasPropAnn } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocolMethods,
+  unknownErrorProps,
+  unwrapRedactedDeep,
+} from "@distilled.cloud/core/protocol-rest";
+import { commaDelimitedSymbol, querySymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";

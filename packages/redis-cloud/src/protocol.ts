@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * RedisCloudProtocol -- hand-written.
  *
@@ -16,6 +14,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             operation's typed error classes by status, then the shared
  *             HTTP-status classes, then {@link UnknownRedisCloudError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import { Credentials, formatHeaders } from "./credentials.ts";

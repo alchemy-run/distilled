@@ -344,6 +344,7 @@ export interface CreateAvatarEditingLiveRequest {
   ChannelId: string;
   ImageUrl: string;
   EditingType?: string | undefined;
+  PublishCdnUrl?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -351,6 +352,7 @@ export interface CreateAvatarEditingLiveResponse {
   LiveId?: string | undefined;
   Status?: string | undefined;
   ChannelId?: string | undefined;
+  RelayTaskId?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateAvatarRealtimeSessionRequest {
@@ -12833,6 +12835,7 @@ function __c114(j: number): any {
           ChannelId: S.String,
           ImageUrl: S.String,
           EditingType: S.optional(S.String),
+          PublishCdnUrl: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "live", version: "2018-08-01", action: "CreateAvatarEditingLive" }),
@@ -12844,6 +12847,7 @@ function __c114(j: number): any {
           LiveId: S.optional(S.String),
           Status: S.optional(S.String),
           ChannelId: S.optional(S.String),
+          RelayTaskId: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAvatarEditingLiveResponse" });

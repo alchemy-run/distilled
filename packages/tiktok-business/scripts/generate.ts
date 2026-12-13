@@ -14,6 +14,7 @@
  * No paginated variants: lists take `page` and `page_size` and answer a
  * `page_info` inside `data`, which the spec does not type.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {

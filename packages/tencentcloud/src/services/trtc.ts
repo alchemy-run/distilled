@@ -2084,6 +2084,7 @@ export interface TextToSpeechResponse {
   Audio?: string | undefined;
   Alignments?: AlignmentItemList | undefined;
   TotalDurationMs?: number | undefined;
+  ExtraInfo?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface TextToSpeechSSERequest {
@@ -7068,6 +7069,7 @@ function __c116(j: number): any {
           Audio: S.optional(S.String),
           Alignments: S.optional(__S(3716, __c116, 4)),
           TotalDurationMs: S.optional(S.Number),
+          ExtraInfo: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TextToSpeechResponse" });

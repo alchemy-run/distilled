@@ -11,6 +11,7 @@
  * Kept free of `traits.ts` imports: `sensitive.ts` and `errors.ts` use it,
  * and the protocols import those.
  */
+
 import {
   fromNode,
   Number as LiteNumber,

@@ -18,6 +18,7 @@
  * checked the same way; refinement `checks` run, but a real `Declaration`
  * with type parameters and `TemplateLiteral` contents are not checked.
  */
+
 import type * as AST from "effect/SchemaAST";
 import type { Node } from "./schema-lite-impl.ts";
 

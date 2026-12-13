@@ -12,6 +12,7 @@
  * HTTP status in the protocol (`statusToErrorClass: {}`): the documents
  * type error bodies only as a status list over a shared `{ error }` shape.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

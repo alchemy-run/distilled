@@ -1,3 +1,22 @@
+/**
+ * TiktokBusinessProtocol -- hand-written.
+ *
+ * JSON REST against the API for Business, the way TikTok's own SDKs call it
+ * (https://github.com/tiktok/tiktok-business-api-sdk). Every request goes to
+ * `<apiBaseUrl><path>` with the access token in the `Access-Token` header.
+ * POST bodies are JSON (multipart for the three file uploads); GET sends its
+ * params in the query string, and a param whose value is an object or a
+ * list goes there JSON-encoded (`advertiser_ids=["123"]`), as the SDKs'
+ * `parameters_to_tuples` does.
+ *
+ * Every response is the envelope `{ code, message, request_id, data }`, and
+ * its `code` decides the outcome even when the HTTP status is 200: `0` and
+ * `20001` (partially successful) are a success, and the whole envelope is
+ * the operation's output. Any other code fails the call; see ./errors.ts for
+ * which class each code becomes. A non-2xx status (a gateway in front of the
+ * API) is read by core's REST decoding.
+ */
+
 import type { Checked } from "@distilled.cloud/core/config";
 import {
   InternalServerError,
@@ -19,24 +38,6 @@ import {
   unwrapRedactedDeep,
 } from "@distilled.cloud/core/protocol-rest";
 import { querySymbol } from "@distilled.cloud/core/trait";
-/**
- * TiktokBusinessProtocol -- hand-written.
- *
- * JSON REST against the API for Business, the way TikTok's own SDKs call it
- * (https://github.com/tiktok/tiktok-business-api-sdk). Every request goes to
- * `<apiBaseUrl><path>` with the access token in the `Access-Token` header.
- * POST bodies are JSON (multipart for the three file uploads); GET sends its
- * params in the query string, and a param whose value is an object or a
- * list goes there JSON-encoded (`advertiser_ids=["123"]`), as the SDKs'
- * `parameters_to_tuples` does.
- *
- * Every response is the envelope `{ code, message, request_id, data }`, and
- * its `code` decides the outcome even when the HTTP status is 200: `0` and
- * `20001` (partially successful) are a success, and the whole envelope is
- * the operation's output. Any other code fails the call; see ./errors.ts for
- * which class each code becomes. A non-2xx status (a gateway in front of the
- * API) is read by core's REST decoding.
- */
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";

@@ -6362,7 +6362,7 @@ export const createEnvironment: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<CreateEnvironmentResponse>,
+  output: __S(35, __c1, 3) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6383,8 +6383,8 @@ export const createHold: API.OperationMethod<
   CreateHoldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateHoldRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<CreateHoldResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateHoldRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<CreateHoldResponse>,
   errors: [ZoneHoldsRequireEnterprise, InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6401,8 +6401,8 @@ export const createOhttpGateway: API.OperationMethod<
   CreateOhttpGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateOhttpGatewayRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<CreateOhttpGatewayResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<CreateOhttpGatewayRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<CreateOhttpGatewayResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6419,8 +6419,8 @@ export const createSubscription: API.OperationMethod<
   CreateSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c7, 2) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(61, __c7, 5) as any as S.Schema<CreateSubscriptionResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<CreateSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6444,8 +6444,8 @@ export const createZone: API.OperationMethod<
   CreateZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(73, __c9, 1) as any as S.Schema<CreateZoneRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<CreateZoneResponse>,
+  input: __S(353, __c11, 1) as any as S.Schema<CreateZoneRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<CreateZoneResponse>,
   errors: [
     ZoneAlreadyExists,
     ZoneCreationBlocked,
@@ -6469,8 +6469,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<DeleteEnvironmentResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(35, __c1, 3) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6487,8 +6487,8 @@ export const deleteHold: API.OperationMethod<
   DeleteHoldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteHoldRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<DeleteHoldResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteHoldRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<DeleteHoldResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6505,8 +6505,8 @@ export const deleteObservabilityTracingRule: API.OperationMethod<
   DeleteObservabilityTracingRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteObservabilityTracingRuleRequest>,
-  output: __S(123, __c15, 3) as any as S.Schema<DeleteObservabilityTracingRuleResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteObservabilityTracingRuleRequest>,
+  output: __S(547, __c17, 3) as any as S.Schema<DeleteObservabilityTracingRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6523,8 +6523,8 @@ export const deleteObservabilityTracingSettings: API.OperationMethod<
   DeleteObservabilityTracingSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteObservabilityTracingSettingsRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<DeleteObservabilityTracingSettingsResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteObservabilityTracingSettingsRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<DeleteObservabilityTracingSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6541,8 +6541,8 @@ export const deleteOhttpGateway: API.OperationMethod<
   DeleteOhttpGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteOhttpGatewayRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<DeleteOhttpGatewayResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteOhttpGatewayRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<DeleteOhttpGatewayResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6559,8 +6559,8 @@ export const deleteZone: API.OperationMethod<
   DeleteZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DeleteZoneRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<DeleteZoneResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteZoneRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<DeleteZoneResponse>,
   errors: [InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6577,8 +6577,8 @@ export const editNel: API.OperationMethod<
   EditNelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<EditNelRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<EditNelResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<EditNelRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<EditNelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6595,8 +6595,8 @@ export const editTransformationsAllowedOrigin: API.OperationMethod<
   EditTransformationsAllowedOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<EditTransformationsAllowedOriginRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<EditTransformationsAllowedOriginResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<EditTransformationsAllowedOriginRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<EditTransformationsAllowedOriginResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6613,8 +6613,8 @@ export const editTransformationsC2pa: API.OperationMethod<
   EditTransformationsC2paError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<EditTransformationsC2paRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<EditTransformationsC2paResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<EditTransformationsC2paRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<EditTransformationsC2paResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6631,8 +6631,8 @@ export const getCtAlerting: API.OperationMethod<
   GetCtAlertingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetCtAlertingRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<GetCtAlertingResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetCtAlertingRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<GetCtAlertingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6649,8 +6649,8 @@ export const getCustomNameserver: API.OperationMethod<
   GetCustomNameserverError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetCustomNameserverRequest>,
-  output: __S(217, __c27, 1) as any as S.Schema<GetCustomNameserverResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetCustomNameserverRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<GetCustomNameserverResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6667,8 +6667,8 @@ export const getHold: API.OperationMethod<
   GetHoldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetHoldRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<GetHoldResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetHoldRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<GetHoldResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6685,8 +6685,8 @@ export const getNel: API.OperationMethod<
   GetNelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetNelRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<GetNelResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetNelRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<GetNelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6703,8 +6703,8 @@ export const getObservabilityTracingRule: API.OperationMethod<
   GetObservabilityTracingRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetObservabilityTracingRuleRequest>,
-  output: __S(123, __c15, 3) as any as S.Schema<GetObservabilityTracingRuleResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetObservabilityTracingRuleRequest>,
+  output: __S(547, __c17, 3) as any as S.Schema<GetObservabilityTracingRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6721,8 +6721,8 @@ export const getObservabilityTracingSettings: API.OperationMethod<
   GetObservabilityTracingSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetObservabilityTracingSettingsRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<GetObservabilityTracingSettingsResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetObservabilityTracingSettingsRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<GetObservabilityTracingSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6739,8 +6739,8 @@ export const getOhttpGateway: API.OperationMethod<
   GetOhttpGatewayError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetOhttpGatewayRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<GetOhttpGatewayResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetOhttpGatewayRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<GetOhttpGatewayResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6757,8 +6757,8 @@ export const getPlan: API.OperationMethod<
   GetPlanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetPlanRequest>,
-  output: __S(265, __c33, 1) as any as S.Schema<GetPlanResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetPlanRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<GetPlanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6777,8 +6777,8 @@ export const getRatePlan: API.PaginatedOperationMethod<
   RatePlansGetResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c34, 0) as any as S.Schema<GetRatePlanRequest>,
-    output: __S(277, __c34, 5) as any as S.Schema<GetRatePlanResponse>,
+    input: __S(1152, __c36, 0) as any as S.Schema<GetRatePlanRequest>,
+    output: __S(1157, __c36, 5) as any as S.Schema<GetRatePlanResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6798,8 +6798,8 @@ export const getSetting: API.OperationMethod<
   GetSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetSettingRequest>,
-  output: __S(282, __c35, 2) as any as S.Schema<GetSettingResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetSettingRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<GetSettingResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6816,8 +6816,8 @@ export const getSubscription: API.OperationMethod<
   GetSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetSubscriptionRequest>,
-  output: __S(291, __c36, 3) as any as S.Schema<GetSubscriptionResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetSubscriptionRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<GetSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6834,8 +6834,8 @@ export const getTransformationsAllowedOrigin: API.OperationMethod<
   GetTransformationsAllowedOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetTransformationsAllowedOriginRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<GetTransformationsAllowedOriginResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetTransformationsAllowedOriginRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<GetTransformationsAllowedOriginResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6852,8 +6852,8 @@ export const getTransformationsC2pa: API.OperationMethod<
   GetTransformationsC2paError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<GetTransformationsC2paRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<GetTransformationsC2paResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetTransformationsC2paRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<GetTransformationsC2paResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6870,8 +6870,8 @@ export const getZone: API.OperationMethod<
   GetZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetZoneRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<GetZoneResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetZoneRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<GetZoneResponse>,
   errors: [InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6888,8 +6888,8 @@ export const listEntitlements: API.OperationMethod<
   ListEntitlementsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ListEntitlementsRequest>,
-  output: __S(326, __c40, 6) as any as S.Schema<ListEntitlementsResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ListEntitlementsRequest>,
+  output: __S(1416, __c44, 8) as any as S.Schema<ListEntitlementsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6906,8 +6906,8 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<ListEnvironmentsResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(35, __c1, 3) as any as S.Schema<ListEnvironmentsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6926,8 +6926,8 @@ export const listPlans: API.PaginatedOperationMethod<
   PlansListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c42, 0) as any as S.Schema<ListPlansRequest>,
-    output: __S(339, __c42, 3) as any as S.Schema<ListPlansResponse>,
+    input: __S(1472, __c46, 0) as any as S.Schema<ListPlansRequest>,
+    output: __S(1475, __c46, 3) as any as S.Schema<ListPlansResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6947,8 +6947,8 @@ export const listSettings: API.OperationMethod<
   ListSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<ListSettingsRequest>,
-  output: __S(347, __c43, 3) as any as S.Schema<ListSettingsResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListSettingsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<ListSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6967,8 +6967,8 @@ export const listZones: API.PaginatedOperationMethod<
   ListResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(354, __c44, 2) as any as S.Schema<ListZonesRequest>,
-    output: __S(357, __c44, 5) as any as S.Schema<ListZonesResponse>,
+    input: __S(1570, __c49, 2) as any as S.Schema<ListZonesRequest>,
+    output: __S(1573, __c49, 5) as any as S.Schema<ListZonesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6994,8 +6994,8 @@ export const patchCtAlerting: API.OperationMethod<
   PatchCtAlertingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<PatchCtAlertingRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<PatchCtAlertingResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<PatchCtAlertingRequest>,
+  output: __S(896, __c28, 0) as any as S.Schema<PatchCtAlertingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7012,8 +7012,8 @@ export const patchEnvironment: API.OperationMethod<
   PatchEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<PatchEnvironmentRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<PatchEnvironmentResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<PatchEnvironmentRequest>,
+  output: __S(35, __c1, 3) as any as S.Schema<PatchEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7035,8 +7035,8 @@ export const patchHold: API.OperationMethod<
   PatchHoldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<PatchHoldRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<PatchHoldResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<PatchHoldRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<PatchHoldResponse>,
   errors: [ZoneHoldNotFound, ZoneHoldsRequireEnterprise, InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7053,8 +7053,8 @@ export const patchSetting: API.OperationMethod<
   PatchSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<PatchSettingRequest>,
-  output: __S(386, __c48, 2) as any as S.Schema<PatchSettingResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<PatchSettingRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<PatchSettingResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7071,8 +7071,8 @@ export const patchZone: API.OperationMethod<
   PatchZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<PatchZoneRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<PatchZoneResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<PatchZoneRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<PatchZoneResponse>,
   errors: [InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7095,8 +7095,8 @@ export const putCustomNameserver: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(400, __c50, 0) as any as S.Schema<PutCustomNameserverRequest>,
-    output: __S(401, __c50, 1) as any as S.Schema<PutCustomNameserverResponse>,
+    input: __S(1760, __c55, 0) as any as S.Schema<PutCustomNameserverRequest>,
+    output: __S(1761, __c55, 1) as any as S.Schema<PutCustomNameserverResponse>,
     errors: [InvalidZoneIdentifier, CustomNameserverSetNotFound, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -7116,8 +7116,8 @@ export const rollbackEnvironment: API.OperationMethod<
   RollbackEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<RollbackEnvironmentRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<RollbackEnvironmentResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<RollbackEnvironmentRequest>,
+  output: __S(35, __c1, 3) as any as S.Schema<RollbackEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7134,8 +7134,8 @@ export const settingsBulkEdit: API.OperationMethod<
   SettingsBulkEditError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(418, __c52, 2) as any as S.Schema<SettingsBulkEditRequest>,
-  output: __S(421, __c52, 5) as any as S.Schema<SettingsBulkEditResponse>,
+  input: __S(1843, __c57, 19) as any as S.Schema<SettingsBulkEditRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<SettingsBulkEditResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7152,8 +7152,8 @@ export const triggerActivationCheck: API.OperationMethod<
   TriggerActivationCheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<TriggerActivationCheckRequest>,
-  output: __S(425, __c53, 1) as any as S.Schema<TriggerActivationCheckResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<TriggerActivationCheckRequest>,
+  output: __S(1857, __c58, 1) as any as S.Schema<TriggerActivationCheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7170,8 +7170,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<UpdateEnvironmentResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(35, __c1, 3) as any as S.Schema<UpdateEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7188,8 +7188,8 @@ export const updateObservabilityTracingRule: API.OperationMethod<
   UpdateObservabilityTracingRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<UpdateObservabilityTracingRuleRequest>,
-  output: __S(123, __c15, 3) as any as S.Schema<UpdateObservabilityTracingRuleResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UpdateObservabilityTracingRuleRequest>,
+  output: __S(547, __c17, 3) as any as S.Schema<UpdateObservabilityTracingRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7206,8 +7206,8 @@ export const updateObservabilityTracingSettings: API.OperationMethod<
   UpdateObservabilityTracingSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<UpdateObservabilityTracingSettingsRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<UpdateObservabilityTracingSettingsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<UpdateObservabilityTracingSettingsRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<UpdateObservabilityTracingSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7224,8 +7224,8 @@ export const updateSubscription: API.OperationMethod<
   UpdateSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(458, __c57, 2) as any as S.Schema<UpdateSubscriptionRequest>,
-  output: __S(461, __c57, 5) as any as S.Schema<UpdateSubscriptionResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<UpdateSubscriptionRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<UpdateSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -7241,7 +7241,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          environments: __S(18, __c2, 2),
+          environments: __S(66, __c2, 2),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/environments", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -7263,18 +7263,18 @@ function __c1(j: number): any {
           expression: S.String,
           lockedOnDeployment: S.Boolean.pipe(T.Body("locked_on_deployment")),
           name: S.String,
-          position: __S(8, __c1, 0),
+          position: __S(32, __c1, 0),
           ref: S.String,
           version: S.Number,
           httpApplicationId: S.optional(S.NullOr(S.String).pipe(T.Body("http_application_id"))),
         }),
       ).annotate({ identifier: "EnvironmentsCreateResponseEnvironmentsItem" });
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(33, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(10, __c1, 2),
+          environments: __S(34, __c1, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateEnvironmentResponse" });
   }
@@ -7294,14 +7294,14 @@ function __c2(j: number): any {
           expression: S.String,
           lockedOnDeployment: S.Boolean.pipe(T.Body("locked_on_deployment")),
           name: S.String,
-          position: __S(16, __c2, 0),
+          position: __S(64, __c2, 0),
           ref: S.String,
           version: S.Number,
           httpApplicationId: S.optional(S.String.pipe(T.Body("http_application_id"))),
         }),
       ).annotate({ identifier: "EnvironmentsCreateRequestEnvironmentsItem" });
     case 2:
-      return S.Array(__S(17, __c2, 1));
+      return S.Array(__S(65, __c2, 1));
   }
 }
 function __c3(j: number): any {
@@ -7354,56 +7354,15 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(__S(56, __c7, 0)),
-          currency: S.optional(S.String),
-          externallyManaged: S.optional(S.Boolean.pipe(T.Body("externally_managed"))),
-          isContract: S.optional(S.Boolean.pipe(T.Body("is_contract"))),
-          publicName: S.optional(S.String.pipe(T.Body("public_name"))),
-          scope: S.optional(S.String),
-          sets: S.optional(__S(64, __c8, 0)),
-        }),
-      ).annotate({ identifier: "SubscriptionsCreateRequestRatePlan" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(57, __c7, 1).pipe(T.Body("rate_plan"))),
+          ratePlan: S.optional(__S(320, __c10, 0).pipe(T.Body("rate_plan"))),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/subscription", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubscriptionRequest" });
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(__S(59, __c7, 3))),
-          currency: S.optional(S.NullOr(S.String)),
-          externallyManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("externally_managed"))),
-          isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
-          publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
-          scope: S.optional(S.NullOr(S.String)),
-          sets: S.optional(S.NullOr(__S(64, __c8, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionsCreateResponseRatePlan" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          currency: S.optional(S.NullOr(S.String)),
-          currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
-          currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
-          frequency: S.optional(S.NullOr(S.String)),
-          price: S.optional(S.NullOr(S.Number)),
-          ratePlan: S.optional(S.NullOr(__S(60, __c7, 4)).pipe(T.Body("rate_plan"))),
-          state: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSubscriptionResponse" });
   }
 }
 function __c8(j: number): any {
@@ -7415,6 +7374,53 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.String]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(__S(288, __c9, 0))),
+          currency: S.optional(S.NullOr(S.String)),
+          externallyManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("externally_managed"))),
+          isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
+          publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
+          scope: S.optional(S.NullOr(S.String)),
+          sets: S.optional(S.NullOr(__S(256, __c8, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateResponseRatePlan" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          currency: S.optional(S.NullOr(S.String)),
+          currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
+          currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
+          frequency: S.optional(S.NullOr(S.String)),
+          price: S.optional(S.NullOr(S.Number)),
+          ratePlan: S.optional(S.NullOr(__S(289, __c9, 1)).pipe(T.Body("rate_plan"))),
+          state: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSubscriptionResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(__S(288, __c9, 0)),
+          currency: S.optional(S.String),
+          externallyManaged: S.optional(S.Boolean.pipe(T.Body("externally_managed"))),
+          isContract: S.optional(S.Boolean.pipe(T.Body("is_contract"))),
+          publicName: S.optional(S.String.pipe(T.Body("public_name"))),
+          scope: S.optional(S.String),
+          sets: S.optional(__S(256, __c8, 0)),
+        }),
+      ).annotate({ identifier: "SubscriptionsCreateRequestRatePlan" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -7423,7 +7429,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          account: __S(72, __c9, 0),
+          account: __S(352, __c11, 0),
           name: S.String,
           type: S.optional(S.String),
         })
@@ -7432,7 +7438,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateZoneRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7486,41 +7492,41 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateResponseTenantUnit" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          account: __S(80, __c10, 0),
+          account: __S(384, __c12, 0),
           activatedOn: S.String.pipe(T.Body("activated_on")),
           createdOn: S.String.pipe(T.Body("created_on")),
           developmentMode: S.Number.pipe(T.Body("development_mode")),
-          meta: __S(81, __c10, 1),
+          meta: __S(385, __c12, 1),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          nameServers: __S(64, __c8, 0).pipe(T.Body("name_servers")),
+          nameServers: __S(256, __c8, 0).pipe(T.Body("name_servers")),
           originalDnshost: S.String.pipe(T.Body("original_dnshost")),
-          originalNameServers: __S(64, __c8, 0).pipe(T.Body("original_name_servers")),
+          originalNameServers: __S(256, __c8, 0).pipe(T.Body("original_name_servers")),
           originalRegistrar: S.String.pipe(T.Body("original_registrar")),
-          owner: __S(82, __c10, 2),
-          plan: __S(83, __c10, 3),
+          owner: __S(386, __c12, 2),
+          plan: __S(387, __c12, 3),
           cnameSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("cname_suffix"))),
           paused: S.optional(S.NullOr(S.Boolean)),
-          permissions: S.optional(S.NullOr(__S(64, __c8, 0))),
+          permissions: S.optional(S.NullOr(__S(256, __c8, 0))),
           status: S.optional(S.NullOr(S.String)),
-          tenant: S.optional(S.NullOr(__S(80, __c10, 0))),
-          tenantUnit: S.optional(S.NullOr(__S(84, __c10, 4)).pipe(T.Body("tenant_unit"))),
+          tenant: S.optional(S.NullOr(__S(384, __c12, 0))),
+          tenantUnit: S.optional(S.NullOr(__S(388, __c12, 4)).pipe(T.Body("tenant_unit"))),
           type: S.optional(S.NullOr(S.String)),
           vanityNameServers: S.optional(
-            S.NullOr(__S(64, __c8, 0)).pipe(T.Body("vanity_name_servers")),
+            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("vanity_name_servers")),
           ),
           verificationKey: S.optional(S.NullOr(S.String).pipe(T.Body("verification_key"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateZoneResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7539,7 +7545,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7552,7 +7558,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteHoldRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7570,7 +7576,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteObservabilityTracingRuleRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7582,23 +7588,23 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          actionParameters: __S(120, __c15, 0).pipe(T.Body("action_parameters")),
+          actionParameters: __S(544, __c17, 0).pipe(T.Body("action_parameters")),
           description: S.String,
           enabled: S.Boolean,
           expression: S.String,
         }),
       ).annotate({ identifier: "DeleteObservabilityTracingRuleResponseRulesItem" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(545, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(122, __c15, 2),
+          rules: __S(546, __c17, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteObservabilityTracingRuleResponse" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7616,12 +7622,12 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteObservabilityTracingSettingsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinations: __S(64, __c8, 0),
+          destinations: __S(256, __c8, 0),
           enabled: S.Boolean,
           forwardContext: S.Boolean.pipe(T.Body("forward_context")),
           persist: S.Boolean,
@@ -7631,7 +7637,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteObservabilityTracingSettingsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7645,7 +7651,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteOhttpGatewayRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7663,20 +7669,20 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteZoneResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          value: __S(168, __c21, 0),
+          value: __S(736, __c23, 0),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings/nel", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditNelRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7690,12 +7696,12 @@ function __c21(j: number): any {
           id: S.String,
           editable: S.Boolean,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
-          value: __S(168, __c21, 0),
+          value: __S(736, __c23, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditNelResponse" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7714,7 +7720,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "EditTransformationsAllowedOriginRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7727,7 +7733,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "EditTransformationsAllowedOriginResponse" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7746,7 +7752,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "EditTransformationsC2paRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7758,18 +7764,18 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetCtAlertingRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          emails: S.optional(S.NullOr(__S(64, __c8, 0))),
+          emails: S.optional(S.NullOr(__S(256, __c8, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCtAlertingResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7788,7 +7794,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetCustomNameserverResponse" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7800,7 +7806,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetHoldRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7812,7 +7818,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetNelRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7830,7 +7836,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetObservabilityTracingRuleRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7848,7 +7854,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetObservabilityTracingSettingsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7862,7 +7868,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetOhttpGatewayRequest" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7895,7 +7901,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetPlanResponse" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7914,12 +7920,12 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "RatePlansGetResultItemComponentsItem" });
     case 2:
-      return S.Array(__S(273, __c34, 1));
+      return S.Array(__S(1153, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
-          components: S.optional(S.NullOr(__S(274, __c34, 2))),
+          components: S.optional(S.NullOr(__S(1154, __c36, 2))),
           currency: S.optional(S.NullOr(S.String)),
           duration: S.optional(S.NullOr(S.Number)),
           frequency: S.optional(S.NullOr(S.String)),
@@ -7927,17 +7933,17 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "RatePlansGetResultItem" });
     case 4:
-      return S.Array(__S(275, __c34, 3));
+      return S.Array(__S(1155, __c36, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(276, __c34, 4).pipe(T.EnvelopePayload()),
+          result: __S(1156, __c36, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRatePlanResponse" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7948,161 +7954,247 @@ function __c35(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/settings/{setting_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZeroRTT" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn", "timeRemaining"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "enabled"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-          ],
-          {
-            key: "id",
-            values: [
-              "0rtt",
-              "advanced_ddos",
-              "aegis",
-              "always_online",
-              "always_use_https",
-              "automatic_https_rewrites",
-              "brotli",
-              "browser_cache_ttl",
-              "browser_check",
-              "cache_level",
-              "challenge_ttl",
-              "china_network_enabled",
-              "content_converter",
-              "ciphers",
-              "cname_flattening",
-              "development_mode",
-              "early_hints",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "h2_prioritization",
-              "hotlink_protection",
-              "http2",
-              "http3",
-              "image_resizing",
-              "ip_geolocation",
-              "ipv6",
-              "max_upload",
-              "min_tls_version",
-              "mirage",
-              "nel",
-              "opportunistic_encryption",
-              "opportunistic_onion",
-              "orange_to_orange",
-              "origin_error_page_pass_thru",
-              "origin_h2_max_streams",
-              "origin_max_http_version",
-              "polish",
-              "prefetch_preload",
-              "pre_render",
-              "privacy_pass",
-              "proxy_read_timeout",
-              "pseudo_ipv4",
-              "redirects_for_ai_training",
-              "replace_insecure_js",
-              "response_buffering",
-              "rocket_loader",
-              "automatic_platform_optimization",
-              "search_for_agents",
-              "security_header",
-              "security_level",
-              "server_side_exclude",
-              "sha1_support",
-              "sort_query_string_for_cache",
-              "ssl",
-              "ssl_recommender",
-              "tls_1_2_only",
-              "tls_1_3",
-              "tls_client_auth",
-              "transformations",
-              "transformations_allowed_origins",
-              "true_client_ip_header",
-              "waf",
-              "webmcp_enabled",
-              "webmcp_mcp_url",
-              "webmcp_packs",
-              "webp",
-              "avif",
-              "websockets",
-            ],
-          },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          poolId: S.optional(S.NullOr(S.String).pipe(T.Body("pool_id"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZonesCacheRulesAegisValue" });
     case 2:
       return S.suspend(() =>
-        __S(281, __c35, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.optional(S.NullOr(__S(1217, __c38, 1))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZonesCacheRulesAegis" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.Number,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZonesBrowserCacheTTL2" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.Number,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultChallengeTTL" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(256, __c8, 0),
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultCiphers" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          timeRemaining: S.optional(S.NullOr(S.Number).pipe(T.Body("time_remaining"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultDevelopmentMode" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "SettingsGetResultNELValue" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(1223, __c38, 7),
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultNEL" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZonesCacheRulesOriginH2MaxStreams" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZonesCacheRulesOriginMaxHTTPVersion" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          cacheByDeviceType: S.Boolean.pipe(T.Body("cache_by_device_type")),
+          cf: S.Boolean,
+          enabled: S.Boolean,
+          hostnames: __S(256, __c8, 0),
+          wordpress: S.Boolean,
+          wpPlugin: S.Boolean.pipe(T.Body("wp_plugin")),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZonesSchemasAutomaticPlatformOptimizationValue" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(1227, __c38, 11),
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZonesSchemasAutomaticPlatformOptimization" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          includeSubdomains: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_subdomains"))),
+          maxAge: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age"))),
+          nosniff: S.optional(S.NullOr(S.Boolean)),
+          preload: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "SettingsGetResultSecurityHeadersValueStrictTransportSecurity" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          strictTransportSecurity: S.optional(
+            S.NullOr(__S(1229, __c38, 13)).pipe(T.Body("strict_transport_security")),
+          ),
+        }),
+      ).annotate({ identifier: "SettingsGetResultSecurityHeadersValue" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(1230, __c38, 14),
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultSecurityHeaders" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "SettingsGetResultSSLRecommender" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsGetResultZonesTransformationsAllowedOrigins" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1218, __c38, 2),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1219, __c38, 3),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1220, __c38, 4),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1221, __c38, 5),
+        __S(1216, __c38, 0),
+        __S(1222, __c38, 6),
+        __S(1216, __c38, 0),
+        __S(1220, __c38, 4),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1220, __c38, 4),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1224, __c38, 8),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1225, __c38, 9),
+        __S(1226, __c38, 10),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1219, __c38, 3),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1228, __c38, 12),
+        __S(1216, __c38, 0),
+        __S(1231, __c38, 15),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1232, __c38, 16),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1233, __c38, 17),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1233, __c38, 17),
+        __S(1233, __c38, 17),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+      ]);
+    case 1:
+      return S.suspend(() =>
+        __S(1248, __c39, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSettingResponse" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8112,36 +8204,9 @@ function __c36(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/subscription", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSubscriptionRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(__S(289, __c36, 1))),
-          currency: S.optional(S.NullOr(S.String)),
-          externallyManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("externally_managed"))),
-          isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
-          publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
-          scope: S.optional(S.NullOr(S.String)),
-          sets: S.optional(S.NullOr(__S(64, __c8, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionsGetResponseRatePlan" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          currency: S.optional(S.NullOr(S.String)),
-          currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
-          currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
-          frequency: S.optional(S.NullOr(S.String)),
-          price: S.optional(S.NullOr(S.Number)),
-          ratePlan: S.optional(S.NullOr(__S(290, __c36, 2)).pipe(T.Body("rate_plan"))),
-          state: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSubscriptionResponse" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8159,7 +8224,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetTransformationsAllowedOriginRequest" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8177,7 +8242,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetTransformationsC2paRequest" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8189,7 +8254,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetZoneRequest" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8200,15 +8265,24 @@ function __c40(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEntitlementsRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], [], [], ["max", "min"]]));
+      return S.Array(S.Number);
     case 2:
       return S.suspend(() =>
         S.Struct({
+          max: S.Number,
+          min: S.Number,
+        }),
+      ).annotate({ identifier: "ListEntitlementsResultItemAllocationValueCase4" });
+    case 3:
+      return S.Union([S.String, S.Number, S.Boolean, __S(1409, __c44, 1), __S(1410, __c44, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
-          value: __S(321, __c40, 1),
+          value: __S(1411, __c44, 3),
         }),
       ).annotate({ identifier: "ListEntitlementsResultItemAllocation" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
@@ -8217,26 +8291,26 @@ function __c40(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "ListEntitlementsResultItemFeature" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          allocation: __S(322, __c40, 2),
+          allocation: __S(1412, __c44, 4),
           createdDate: S.String.pipe(T.Body("created_date")),
           deletedDate: S.String.pipe(T.Body("deleted_date")),
           editedDate: S.String.pipe(T.Body("edited_date")),
-          feature: __S(323, __c40, 3),
+          feature: __S(1413, __c44, 5),
         }),
       ).annotate({ identifier: "ListEntitlementsResultItem" });
-    case 5:
-      return S.Array(__S(324, __c40, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(1414, __c44, 6));
+    case 8:
       return S.suspend(() =>
-        __S(325, __c40, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1415, __c44, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEntitlementsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8248,7 +8322,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ListEnvironmentsRequest" });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8273,17 +8347,17 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "PlansListResultItem" });
     case 2:
-      return S.Array(__S(337, __c42, 1));
+      return S.Array(__S(1473, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(338, __c42, 2).pipe(T.EnvelopePayload()),
+          result: __S(1474, __c46, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPlansResponse" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8293,161 +8367,89 @@ function __c43(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1218, __c38, 2),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1219, __c38, 3),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1220, __c38, 4),
+        __S(1221, __c38, 5),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1222, __c38, 6),
+        __S(1216, __c38, 0),
+        __S(1220, __c38, 4),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1220, __c38, 4),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1224, __c38, 8),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1225, __c38, 9),
+        __S(1226, __c38, 10),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1219, __c38, 3),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1228, __c38, 12),
+        __S(1216, __c38, 0),
+        __S(1231, __c38, 15),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1232, __c38, 16),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1233, __c38, 17),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1233, __c38, 17),
+        __S(1233, __c38, 17),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+        __S(1216, __c38, 0),
+      ]);
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn", "timeRemaining"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "enabled"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-          ],
-          {
-            key: "id",
-            values: [
-              "0rtt",
-              "advanced_ddos",
-              "aegis",
-              "always_online",
-              "always_use_https",
-              "automatic_https_rewrites",
-              "brotli",
-              "browser_cache_ttl",
-              "browser_check",
-              "cache_level",
-              "challenge_ttl",
-              "ciphers",
-              "content_converter",
-              "cname_flattening",
-              "development_mode",
-              "early_hints",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "h2_prioritization",
-              "hotlink_protection",
-              "http2",
-              "http3",
-              "image_resizing",
-              "ip_geolocation",
-              "ipv6",
-              "max_upload",
-              "min_tls_version",
-              "mirage",
-              "nel",
-              "opportunistic_encryption",
-              "opportunistic_onion",
-              "orange_to_orange",
-              "origin_error_page_pass_thru",
-              "origin_h2_max_streams",
-              "origin_max_http_version",
-              "polish",
-              "prefetch_preload",
-              "pre_render",
-              "privacy_pass",
-              "proxy_read_timeout",
-              "pseudo_ipv4",
-              "redirects_for_ai_training",
-              "replace_insecure_js",
-              "response_buffering",
-              "rocket_loader",
-              "automatic_platform_optimization",
-              "search_for_agents",
-              "security_header",
-              "security_level",
-              "server_side_exclude",
-              "sha1_support",
-              "sort_query_string_for_cache",
-              "ssl",
-              "ssl_recommender",
-              "tls_1_2_only",
-              "tls_1_3",
-              "tls_client_auth",
-              "transformations",
-              "transformations_allowed_origins",
-              "true_client_ip_header",
-              "waf",
-              "webmcp_enabled",
-              "webmcp_mcp_url",
-              "webmcp_packs",
-              "webp",
-              "avif",
-              "websockets",
-            ],
-          },
-        ),
-      );
+      return S.Array(__S(1536, __c48, 0));
     case 2:
-      return S.Array(__S(345, __c43, 1));
-    case 3:
       return S.suspend(() =>
-        __S(346, __c43, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1537, __c48, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSettingsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8461,7 +8463,7 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          account: S.optional(__S(352, __c44, 0).pipe(T.DeepQuery("account"))),
+          account: S.optional(__S(1568, __c49, 0).pipe(T.DeepQuery("account"))),
           direction: S.optional(S.String.pipe(T.Query())),
           match: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
@@ -8469,7 +8471,7 @@ function __c44(j: number): any {
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           status: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(__S(353, __c44, 1).pipe(T.Query())),
+          type: S.optional(__S(1569, __c49, 1).pipe(T.Query())),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -8478,71 +8480,71 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          account: __S(80, __c10, 0),
+          account: __S(384, __c12, 0),
           activatedOn: S.String.pipe(T.Body("activated_on")),
           createdOn: S.String.pipe(T.Body("created_on")),
           developmentMode: S.Number.pipe(T.Body("development_mode")),
-          meta: __S(81, __c10, 1),
+          meta: __S(385, __c12, 1),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          nameServers: __S(64, __c8, 0).pipe(T.Body("name_servers")),
+          nameServers: __S(256, __c8, 0).pipe(T.Body("name_servers")),
           originalDnshost: S.String.pipe(T.Body("original_dnshost")),
-          originalNameServers: __S(64, __c8, 0).pipe(T.Body("original_name_servers")),
+          originalNameServers: __S(256, __c8, 0).pipe(T.Body("original_name_servers")),
           originalRegistrar: S.String.pipe(T.Body("original_registrar")),
-          owner: __S(82, __c10, 2),
-          plan: __S(83, __c10, 3),
+          owner: __S(386, __c12, 2),
+          plan: __S(387, __c12, 3),
           cnameSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("cname_suffix"))),
           paused: S.optional(S.NullOr(S.Boolean)),
-          permissions: S.optional(S.NullOr(__S(64, __c8, 0))),
+          permissions: S.optional(S.NullOr(__S(256, __c8, 0))),
           status: S.optional(S.NullOr(S.String)),
-          tenant: S.optional(S.NullOr(__S(80, __c10, 0))),
-          tenantUnit: S.optional(S.NullOr(__S(84, __c10, 4)).pipe(T.Body("tenant_unit"))),
+          tenant: S.optional(S.NullOr(__S(384, __c12, 0))),
+          tenantUnit: S.optional(S.NullOr(__S(388, __c12, 4)).pipe(T.Body("tenant_unit"))),
           type: S.optional(S.NullOr(S.String)),
           vanityNameServers: S.optional(
-            S.NullOr(__S(64, __c8, 0)).pipe(T.Body("vanity_name_servers")),
+            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("vanity_name_servers")),
           ),
           verificationKey: S.optional(S.NullOr(S.String).pipe(T.Body("verification_key"))),
         }),
       ).annotate({ identifier: "ListResultItem" });
     case 4:
-      return S.Array(__S(355, __c44, 3));
+      return S.Array(__S(1571, __c49, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(356, __c44, 4).pipe(T.EnvelopePayload()),
+          result: __S(1572, __c49, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZonesResponse" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           enabled: S.Boolean,
-          emails: S.optional(__S(64, __c8, 0)),
+          emails: S.optional(__S(256, __c8, 0)),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/ct/alerting", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchCtAlertingRequest" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          environments: __S(18, __c2, 2),
+          environments: __S(66, __c2, 2),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/environments", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchEnvironmentRequest" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8556,7 +8558,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "PatchHoldRequest" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8571,161 +8573,9 @@ function __c48(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchSettingRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn", "timeRemaining"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "enabled"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-          ],
-          {
-            key: "id",
-            values: [
-              "0rtt",
-              "advanced_ddos",
-              "aegis",
-              "always_online",
-              "always_use_https",
-              "automatic_https_rewrites",
-              "brotli",
-              "browser_cache_ttl",
-              "browser_check",
-              "cache_level",
-              "challenge_ttl",
-              "china_network_enabled",
-              "content_converter",
-              "ciphers",
-              "cname_flattening",
-              "development_mode",
-              "early_hints",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "h2_prioritization",
-              "hotlink_protection",
-              "http2",
-              "http3",
-              "image_resizing",
-              "ip_geolocation",
-              "ipv6",
-              "max_upload",
-              "min_tls_version",
-              "mirage",
-              "nel",
-              "opportunistic_encryption",
-              "opportunistic_onion",
-              "orange_to_orange",
-              "origin_error_page_pass_thru",
-              "origin_h2_max_streams",
-              "origin_max_http_version",
-              "polish",
-              "prefetch_preload",
-              "pre_render",
-              "privacy_pass",
-              "proxy_read_timeout",
-              "pseudo_ipv4",
-              "redirects_for_ai_training",
-              "replace_insecure_js",
-              "response_buffering",
-              "rocket_loader",
-              "automatic_platform_optimization",
-              "search_for_agents",
-              "security_header",
-              "security_level",
-              "server_side_exclude",
-              "sha1_support",
-              "sort_query_string_for_cache",
-              "ssl",
-              "ssl_recommender",
-              "tls_1_2_only",
-              "tls_1_3",
-              "tls_client_auth",
-              "transformations",
-              "transformations_allowed_origins",
-              "true_client_ip_header",
-              "waf",
-              "webmcp_enabled",
-              "webmcp_mcp_url",
-              "webmcp_packs",
-              "webp",
-              "avif",
-              "websockets",
-            ],
-          },
-        ),
-      );
-    case 2:
-      return S.suspend(() =>
-        __S(385, __c48, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSettingResponse" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8733,14 +8583,14 @@ function __c49(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           paused: S.optional(S.Boolean),
           type: S.optional(S.String),
-          vanityNameServers: S.optional(__S(64, __c8, 0).pipe(T.Body("vanity_name_servers"))),
+          vanityNameServers: S.optional(__S(256, __c8, 0).pipe(T.Body("vanity_name_servers"))),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PatchZoneRequest" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8755,13 +8605,13 @@ function __c50(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(64, __c8, 0).pipe(T.EnvelopePayload()),
+          result: __S(256, __c8, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PutCustomNameserverResponse" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8780,316 +8630,242 @@ function __c51(j: number): any {
       ).annotate({ identifier: "RollbackEnvironmentRequest" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn", "timeRemaining"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "enabled"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-          ],
-          {
-            key: "id",
-            values: [
-              "0rtt",
-              "advanced_ddos",
-              "aegis",
-              "always_online",
-              "always_use_https",
-              "automatic_https_rewrites",
-              "brotli",
-              "browser_cache_ttl",
-              "browser_check",
-              "cache_level",
-              "challenge_ttl",
-              "china_network_enabled",
-              "content_converter",
-              "ciphers",
-              "cname_flattening",
-              "development_mode",
-              "early_hints",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "h2_prioritization",
-              "hotlink_protection",
-              "http2",
-              "http3",
-              "ip_geolocation",
-              "ipv6",
-              "max_upload",
-              "min_tls_version",
-              "mirage",
-              "nel",
-              "opportunistic_encryption",
-              "opportunistic_onion",
-              "orange_to_orange",
-              "origin_error_page_pass_thru",
-              "origin_h2_max_streams",
-              "origin_max_http_version",
-              "polish",
-              "prefetch_preload",
-              "pre_render",
-              "privacy_pass",
-              "proxy_read_timeout",
-              "pseudo_ipv4",
-              "redirects_for_ai_training",
-              "replace_insecure_js",
-              "response_buffering",
-              "rocket_loader",
-              "automatic_platform_optimization",
-              "search_for_agents",
-              "security_header",
-              "security_level",
-              "server_side_exclude",
-              "sha1_support",
-              "sort_query_string_for_cache",
-              "ssl",
-              "ssl_recommender",
-              "tls_1_2_only",
-              "tls_1_3",
-              "tls_client_auth",
-              "true_client_ip_header",
-              "waf",
-              "webmcp_enabled",
-              "webmcp_mcp_url",
-              "webmcp_packs",
-              "webp",
-              "avif",
-              "websockets",
-            ],
-          },
-        ),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemZeroRTT" });
     case 1:
-      return S.Array(__S(416, __c52, 0));
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          poolId: S.optional(S.String.pipe(T.Body("pool_id"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemZonesCacheRulesAegisValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+          value: S.optional(__S(1825, __c57, 1)),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemZonesCacheRulesAegis" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.Number,
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemZonesBrowserCacheTTL2" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.Number,
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemChallengeTTL" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(256, __c8, 0),
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemCiphers" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+          timeRemaining: S.optional(S.Number.pipe(T.Body("time_remaining"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemDevelopmentMode" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemNELValue" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(1831, __c57, 7),
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemNEL" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+          value: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier: "SettingsBulkEditRequestBodyItemZonesCacheRulesOriginH2MaxStreams",
+      });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+          value: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "SettingsBulkEditRequestBodyItemZonesCacheRulesOriginMaxHTTPVersion",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(1227, __c38, 11),
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({
+        identifier: "SettingsBulkEditRequestBodyItemZonesSchemasAutomaticPlatformOptimization",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          includeSubdomains: S.optional(S.Boolean.pipe(T.Body("include_subdomains"))),
+          maxAge: S.optional(S.Number.pipe(T.Body("max_age"))),
+          nosniff: S.optional(S.Boolean),
+          preload: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier: "SettingsBulkEditRequestBodyItemSecurityHeadersValueStrictTransportSecurity",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          strictTransportSecurity: S.optional(
+            __S(1836, __c57, 12).pipe(T.Body("strict_transport_security")),
+          ),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemSecurityHeadersValue" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(1837, __c57, 13),
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemSecurityHeaders" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemSSLRecommender" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.Boolean),
+          modifiedOn: S.optional(S.String.pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SettingsBulkEditRequestBodyItemZonesWebmcpMcpURL" });
+    case 17:
+      return S.Union([
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1826, __c57, 2),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1827, __c57, 3),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1828, __c57, 4),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1829, __c57, 5),
+        __S(1824, __c57, 0),
+        __S(1830, __c57, 6),
+        __S(1824, __c57, 0),
+        __S(1828, __c57, 4),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1828, __c57, 4),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1832, __c57, 8),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1833, __c57, 9),
+        __S(1834, __c57, 10),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1827, __c57, 3),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1835, __c57, 11),
+        __S(1824, __c57, 0),
+        __S(1838, __c57, 14),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1839, __c57, 15),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1840, __c57, 16),
+        __S(1840, __c57, 16),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+        __S(1824, __c57, 0),
+      ]);
+    case 18:
+      return S.Array(__S(1841, __c57, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(417, __c52, 1).pipe(T.HttpBody()),
+          body: __S(1842, __c57, 18).pipe(T.HttpBody()),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SettingsBulkEditRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases(
-          [
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn", "timeRemaining"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "modifiedOn", "value"],
-            ["id", "modifiedOn", "value"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "enabled"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-            ["id", "value", "editable", "modifiedOn"],
-          ],
-          {
-            key: "id",
-            values: [
-              "0rtt",
-              "advanced_ddos",
-              "aegis",
-              "always_online",
-              "always_use_https",
-              "automatic_https_rewrites",
-              "brotli",
-              "browser_cache_ttl",
-              "browser_check",
-              "cache_level",
-              "challenge_ttl",
-              "ciphers",
-              "content_converter",
-              "cname_flattening",
-              "development_mode",
-              "early_hints",
-              "edge_cache_ttl",
-              "email_obfuscation",
-              "h2_prioritization",
-              "hotlink_protection",
-              "http2",
-              "http3",
-              "image_resizing",
-              "ip_geolocation",
-              "ipv6",
-              "max_upload",
-              "min_tls_version",
-              "mirage",
-              "nel",
-              "opportunistic_encryption",
-              "opportunistic_onion",
-              "orange_to_orange",
-              "origin_error_page_pass_thru",
-              "origin_h2_max_streams",
-              "origin_max_http_version",
-              "polish",
-              "prefetch_preload",
-              "pre_render",
-              "privacy_pass",
-              "proxy_read_timeout",
-              "pseudo_ipv4",
-              "redirects_for_ai_training",
-              "replace_insecure_js",
-              "response_buffering",
-              "rocket_loader",
-              "automatic_platform_optimization",
-              "search_for_agents",
-              "security_header",
-              "security_level",
-              "server_side_exclude",
-              "sha1_support",
-              "sort_query_string_for_cache",
-              "ssl",
-              "ssl_recommender",
-              "tls_1_2_only",
-              "tls_1_3",
-              "tls_client_auth",
-              "transformations",
-              "transformations_allowed_origins",
-              "true_client_ip_header",
-              "waf",
-              "webmcp_enabled",
-              "webmcp_mcp_url",
-              "webmcp_packs",
-              "webp",
-              "avif",
-              "websockets",
-            ],
-          },
-        ),
-      );
-    case 4:
-      return S.Array(__S(419, __c52, 3));
-    case 5:
-      return S.suspend(() =>
-        __S(420, __c52, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SettingsBulkEditResponse" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9107,26 +8883,26 @@ function __c53(j: number): any {
       ).annotate({ identifier: "TriggerActivationCheckResponse" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          environments: __S(18, __c2, 2),
+          environments: __S(66, __c2, 2),
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/environments", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          rules: __S(122, __c15, 2),
+          rules: __S(546, __c17, 2),
         })
           .pipe(
             T.Http({
@@ -9139,13 +8915,13 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateObservabilityTracingRuleRequest" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          destinations: S.optional(__S(64, __c8, 0)),
+          destinations: S.optional(__S(256, __c8, 0)),
           enabled: S.optional(S.Boolean),
           forwardContext: S.optional(S.Boolean.pipe(T.Body("forward_context"))),
           persist: S.optional(S.Boolean),
@@ -9163,59 +8939,18 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateObservabilityTracingSettingsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(__S(456, __c57, 0)),
-          currency: S.optional(S.String),
-          externallyManaged: S.optional(S.Boolean.pipe(T.Body("externally_managed"))),
-          isContract: S.optional(S.Boolean.pipe(T.Body("is_contract"))),
-          publicName: S.optional(S.String.pipe(T.Body("public_name"))),
-          scope: S.optional(S.String),
-          sets: S.optional(__S(64, __c8, 0)),
-        }),
-      ).annotate({ identifier: "SubscriptionsUpdateRequestRatePlan" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(457, __c57, 1).pipe(T.Body("rate_plan"))),
+          ratePlan: S.optional(__S(320, __c10, 0).pipe(T.Body("rate_plan"))),
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/subscription", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateSubscriptionRequest" });
-    case 3:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], []]));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(__S(459, __c57, 3))),
-          currency: S.optional(S.NullOr(S.String)),
-          externallyManaged: S.optional(S.NullOr(S.Boolean).pipe(T.Body("externally_managed"))),
-          isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
-          publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
-          scope: S.optional(S.NullOr(S.String)),
-          sets: S.optional(S.NullOr(__S(64, __c8, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionsUpdateResponseRatePlan" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          currency: S.optional(S.NullOr(S.String)),
-          currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
-          currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
-          frequency: S.optional(S.NullOr(S.String)),
-          price: S.optional(S.NullOr(S.Number)),
-          ratePlan: S.optional(S.NullOr(__S(460, __c57, 4)).pipe(T.Body("rate_plan"))),
-          state: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateSubscriptionResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

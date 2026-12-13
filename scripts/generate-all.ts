@@ -12,6 +12,7 @@
  * Usage: pnpm generate            # all packages
  *        pnpm generate neon aws   # just these packages
  */
+
 import { spawn, spawnSync } from "node:child_process";
 import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";

@@ -9334,8 +9334,8 @@ export const activeSessionMuteAllParticipants: API.OperationMethod<
   ActiveSessionMuteAllParticipantsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ActiveSessionMuteAllParticipantsRequest>,
-  output: __S(2082, __c65, 2) as any as S.Schema<ActiveSessionMuteAllParticipantsResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ActiveSessionMuteAllParticipantsRequest>,
+  output: __S(2114, __c66, 2) as any as S.Schema<ActiveSessionMuteAllParticipantsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9352,8 +9352,8 @@ export const activeSessionMuteParticipants: API.OperationMethod<
   ActiveSessionMuteParticipantsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ActiveSessionMuteParticipantsRequest>,
-  output: __S(2467, __c77, 3) as any as S.Schema<ActiveSessionMuteParticipantsResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ActiveSessionMuteParticipantsRequest>,
+  output: __S(2499, __c78, 3) as any as S.Schema<ActiveSessionMuteParticipantsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9370,8 +9370,8 @@ export const addParticipantMeeting: API.OperationMethod<
   AddParticipantMeetingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2849, __c89, 1) as any as S.Schema<AddParticipantMeetingRequest>,
-  output: __S(2881, __c90, 1) as any as S.Schema<AddParticipantMeetingResponse>,
+  input: __S(2881, __c90, 1) as any as S.Schema<AddParticipantMeetingRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<AddParticipantMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9388,8 +9388,8 @@ export const createIndependentLivestreamLivestream: API.OperationMethod<
   CreateIndependentLivestreamLivestreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<CreateIndependentLivestreamLivestreamRequest>,
-  output: __S(2914, __c91, 2) as any as S.Schema<CreateIndependentLivestreamLivestreamResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<CreateIndependentLivestreamLivestreamRequest>,
+  output: __S(2946, __c92, 2) as any as S.Schema<CreateIndependentLivestreamLivestreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9406,8 +9406,8 @@ export const createMeeting: API.OperationMethod<
   CreateMeetingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2946, __c92, 2) as any as S.Schema<CreateMeetingRequest>,
-  output: __S(2950, __c92, 6) as any as S.Schema<CreateMeetingResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<CreateMeetingRequest>,
+  output: __S(3108, __c97, 4) as any as S.Schema<CreateMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9533,7 +9533,7 @@ export const editParticipantMeeting: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<EditParticipantMeetingRequest>,
-  output: __S(2881, __c90, 1) as any as S.Schema<EditParticipantMeetingResponse>,
+  output: __S(2913, __c91, 1) as any as S.Schema<EditParticipantMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9827,7 +9827,7 @@ export const getMeeting: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<GetMeetingRequest>,
-  output: __S(1285, __c40, 5) as any as S.Schema<GetMeetingResponse>,
+  output: __S(1282, __c40, 2) as any as S.Schema<GetMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9844,8 +9844,8 @@ export const getMeetingActiveLivestreamsLivestream: API.OperationMethod<
   GetMeetingActiveLivestreamsLivestreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetMeetingActiveLivestreamsLivestreamRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<GetMeetingActiveLivestreamsLivestreamResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetMeetingActiveLivestreamsLivestreamRequest>,
+  output: __S(1345, __c42, 1) as any as S.Schema<GetMeetingActiveLivestreamsLivestreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9862,8 +9862,8 @@ export const getMeetingByIdMeeting: API.OperationMethod<
   GetMeetingByIdMeetingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetMeetingByIdMeetingRequest>,
-  output: __S(1348, __c42, 4) as any as S.Schema<GetMeetingByIdMeetingResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetMeetingByIdMeetingRequest>,
+  output: __S(3108, __c97, 4) as any as S.Schema<GetMeetingByIdMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9880,8 +9880,8 @@ export const getMeetingParticipantMeeting: API.OperationMethod<
   GetMeetingParticipantMeetingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetMeetingParticipantMeetingRequest>,
-  output: __S(1377, __c43, 1) as any as S.Schema<GetMeetingParticipantMeetingResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetMeetingParticipantMeetingRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<GetMeetingParticipantMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9898,8 +9898,8 @@ export const getMeetingParticipantsMeeting: API.OperationMethod<
   GetMeetingParticipantsMeetingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetMeetingParticipantsMeetingRequest>,
-  output: __S(1442, __c45, 2) as any as S.Schema<GetMeetingParticipantsMeetingResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetMeetingParticipantsMeetingRequest>,
+  output: __S(1474, __c46, 2) as any as S.Schema<GetMeetingParticipantsMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9916,8 +9916,8 @@ export const getOneRecordingRecording: API.OperationMethod<
   GetOneRecordingRecordingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetOneRecordingRecordingRequest>,
-  output: __S(1475, __c46, 3) as any as S.Schema<GetOneRecordingRecordingResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetOneRecordingRecordingRequest>,
+  output: __S(1539, __c48, 3) as any as S.Schema<GetOneRecordingRecordingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9934,8 +9934,8 @@ export const getOrgAnalyticsAnalytic: API.OperationMethod<
   GetOrgAnalyticsAnalyticError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetOrgAnalyticsAnalyticRequest>,
-  output: __S(1575, __c49, 7) as any as S.Schema<GetOrgAnalyticsAnalyticResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetOrgAnalyticsAnalyticRequest>,
+  output: __S(1607, __c50, 7) as any as S.Schema<GetOrgAnalyticsAnalyticResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9952,8 +9952,8 @@ export const getParticipantDataFromPeerIdSession: API.OperationMethod<
   GetParticipantDataFromPeerIdSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetParticipantDataFromPeerIdSessionRequest>,
-  output: __S(1644, __c51, 12) as any as S.Schema<GetParticipantDataFromPeerIdSessionResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetParticipantDataFromPeerIdSessionRequest>,
+  output: __S(1676, __c52, 12) as any as S.Schema<GetParticipantDataFromPeerIdSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9970,8 +9970,8 @@ export const getPreset: API.OperationMethod<
   GetPresetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetPresetRequest>,
-  output: __S(1699, __c53, 3) as any as S.Schema<GetPresetResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetPresetRequest>,
+  output: __S(1731, __c54, 3) as any as S.Schema<GetPresetResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -9988,8 +9988,8 @@ export const getPresetByIdPreset: API.OperationMethod<
   GetPresetByIdPresetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetPresetByIdPresetRequest>,
-  output: __S(1731, __c54, 3) as any as S.Schema<GetPresetByIdPresetResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetPresetByIdPresetRequest>,
+  output: __S(1763, __c55, 3) as any as S.Schema<GetPresetByIdPresetResponse>,
   errors: [RealtimeKitPresetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10006,8 +10006,8 @@ export const getRecordingsRecording: API.OperationMethod<
   GetRecordingsRecordingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetRecordingsRecordingRequest>,
-  output: __S(1767, __c55, 7) as any as S.Schema<GetRecordingsRecordingResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetRecordingsRecordingRequest>,
+  output: __S(1795, __c56, 3) as any as S.Schema<GetRecordingsRecordingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10024,8 +10024,8 @@ export const getSessionChatSession: API.OperationMethod<
   GetSessionChatSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetSessionChatSessionRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<GetSessionChatSessionResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetSessionChatSessionRequest>,
+  output: __S(1826, __c57, 2) as any as S.Schema<GetSessionChatSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10042,7 +10042,7 @@ export const getSessionDetailsSession: API.OperationMethod<
   GetSessionDetailsSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetSessionDetailsSessionRequest>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetSessionDetailsSessionRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GetSessionDetailsSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -10060,8 +10060,8 @@ export const getSessionParticipantDetailsSession: API.OperationMethod<
   GetSessionParticipantDetailsSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetSessionParticipantDetailsSessionRequest>,
-  output: __S(1858, __c58, 2) as any as S.Schema<GetSessionParticipantDetailsSessionResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetSessionParticipantDetailsSessionRequest>,
+  output: __S(1890, __c59, 2) as any as S.Schema<GetSessionParticipantDetailsSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10078,8 +10078,8 @@ export const getSessionParticipantsSession: API.OperationMethod<
   GetSessionParticipantsSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetSessionParticipantsSessionRequest>,
-  output: __S(1923, __c60, 3) as any as S.Schema<GetSessionParticipantsSessionResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetSessionParticipantsSessionRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<GetSessionParticipantsSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10096,8 +10096,8 @@ export const getSessionsSession: API.OperationMethod<
   GetSessionsSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetSessionsSessionRequest>,
-  output: __S(1955, __c61, 3) as any as S.Schema<GetSessionsSessionResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetSessionsSessionRequest>,
+  output: __S(1987, __c62, 3) as any as S.Schema<GetSessionsSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10114,8 +10114,8 @@ export const getSessionSummarySession: API.OperationMethod<
   GetSessionSummarySessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetSessionSummarySessionRequest>,
-  output: __S(1986, __c62, 2) as any as S.Schema<GetSessionSummarySessionResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetSessionSummarySessionRequest>,
+  output: __S(2018, __c63, 2) as any as S.Schema<GetSessionSummarySessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10132,8 +10132,8 @@ export const getSessionTranscriptsSession: API.OperationMethod<
   GetSessionTranscriptsSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetSessionTranscriptsSessionRequest>,
-  output: __S(2018, __c63, 2) as any as S.Schema<GetSessionTranscriptsSessionResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetSessionTranscriptsSessionRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<GetSessionTranscriptsSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10150,7 +10150,7 @@ export const getWebhookByIdWebhook: API.OperationMethod<
   GetWebhookByIdWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetWebhookByIdWebhookRequest>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetWebhookByIdWebhookRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<GetWebhookByIdWebhookResponse>,
   errors: [RealtimeKitWebhookNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -10168,8 +10168,8 @@ export const getWebhooksWebhook: API.OperationMethod<
   GetWebhooksWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetWebhooksWebhookRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<GetWebhooksWebhookResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetWebhooksWebhookRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<GetWebhooksWebhookResponse>,
   errors: [RealtimeKitWebhookNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10186,8 +10186,8 @@ export const kickAllParticipantsActiveSession: API.OperationMethod<
   KickAllParticipantsActiveSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<KickAllParticipantsActiveSessionRequest>,
-  output: __S(2146, __c67, 2) as any as S.Schema<KickAllParticipantsActiveSessionResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<KickAllParticipantsActiveSessionRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<KickAllParticipantsActiveSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10204,8 +10204,8 @@ export const kickParticipantsActiveSession: API.OperationMethod<
   KickParticipantsActiveSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<KickParticipantsActiveSessionRequest>,
-  output: __S(2467, __c77, 3) as any as S.Schema<KickParticipantsActiveSessionResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<KickParticipantsActiveSessionRequest>,
+  output: __S(2499, __c78, 3) as any as S.Schema<KickParticipantsActiveSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10222,8 +10222,8 @@ export const livestreamsGetOrgAnalytics: API.OperationMethod<
   LivestreamsGetOrgAnalyticsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<LivestreamsGetOrgAnalyticsRequest>,
-  output: __S(1575, __c49, 7) as any as S.Schema<LivestreamsGetOrgAnalyticsResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<LivestreamsGetOrgAnalyticsRequest>,
+  output: __S(1607, __c50, 7) as any as S.Schema<LivestreamsGetOrgAnalyticsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10240,8 +10240,8 @@ export const meetingsReplaceParticipant: API.OperationMethod<
   MeetingsReplaceParticipantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<MeetingsReplaceParticipantRequest>,
-  output: __S(2881, __c90, 1) as any as S.Schema<MeetingsReplaceParticipantResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<MeetingsReplaceParticipantRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<MeetingsReplaceParticipantResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10258,8 +10258,8 @@ export const meetingsRevokeParticipantToken: API.OperationMethod<
   MeetingsRevokeParticipantTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<MeetingsRevokeParticipantTokenRequest>,
-  output: __S(2274, __c71, 2) as any as S.Schema<MeetingsRevokeParticipantTokenResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<MeetingsRevokeParticipantTokenRequest>,
+  output: __S(2306, __c72, 2) as any as S.Schema<MeetingsRevokeParticipantTokenResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10276,7 +10276,7 @@ export const patchPreset: API.OperationMethod<
   PatchPresetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2323, __c72, 19) as any as S.Schema<PatchPresetRequest>,
+  input: __S(2355, __c73, 19) as any as S.Schema<PatchPresetRequest>,
   output: __S(129, __c4, 1) as any as S.Schema<PatchPresetResponse>,
   errors: [RealtimeKitPresetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -10294,8 +10294,8 @@ export const pauseResumeStopRecordingRecording: API.OperationMethod<
   PauseResumeStopRecordingRecordingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<PauseResumeStopRecordingRecordingRequest>,
-  output: __S(2339, __c73, 3) as any as S.Schema<PauseResumeStopRecordingRecordingResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<PauseResumeStopRecordingRecordingRequest>,
+  output: __S(1539, __c48, 3) as any as S.Schema<PauseResumeStopRecordingRecordingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10312,8 +10312,8 @@ export const postApp: API.OperationMethod<
   PostAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<PostAppRequest>,
-  output: __S(2370, __c74, 2) as any as S.Schema<PostAppResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<PostAppRequest>,
+  output: __S(2402, __c75, 2) as any as S.Schema<PostAppResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10330,8 +10330,8 @@ export const refreshParticipantTokenMeeting: API.OperationMethod<
   RefreshParticipantTokenMeetingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<RefreshParticipantTokenMeetingRequest>,
-  output: __S(2402, __c75, 2) as any as S.Schema<RefreshParticipantTokenMeetingResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<RefreshParticipantTokenMeetingRequest>,
+  output: __S(2434, __c76, 2) as any as S.Schema<RefreshParticipantTokenMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10348,8 +10348,8 @@ export const replaceMeetingByIdMeeting: API.OperationMethod<
   ReplaceMeetingByIdMeetingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2530, __c79, 2) as any as S.Schema<ReplaceMeetingByIdMeetingRequest>,
-  output: __S(2534, __c79, 6) as any as S.Schema<ReplaceMeetingByIdMeetingResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ReplaceMeetingByIdMeetingRequest>,
+  output: __S(3108, __c97, 4) as any as S.Schema<ReplaceMeetingByIdMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10366,8 +10366,8 @@ export const replacePresetById: API.OperationMethod<
   ReplacePresetByIdError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2564, __c80, 4) as any as S.Schema<ReplacePresetByIdRequest>,
-  output: __S(2570, __c80, 10) as any as S.Schema<ReplacePresetByIdResponse>,
+  input: __S(2596, __c81, 4) as any as S.Schema<ReplacePresetByIdRequest>,
+  output: __S(2602, __c81, 10) as any as S.Schema<ReplacePresetByIdResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10384,7 +10384,7 @@ export const replaceWebhookWebhook: API.OperationMethod<
   ReplaceWebhookWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<ReplaceWebhookWebhookRequest>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ReplaceWebhookWebhookRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<ReplaceWebhookWebhookResponse>,
   errors: [RealtimeKitWebhookNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -10402,8 +10402,8 @@ export const startLivestreamingAMeetingLivestream: API.OperationMethod<
   StartLivestreamingAMeetingLivestreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<StartLivestreamingAMeetingLivestreamRequest>,
-  output: __S(2626, __c82, 2) as any as S.Schema<StartLivestreamingAMeetingLivestreamResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<StartLivestreamingAMeetingLivestreamRequest>,
+  output: __S(2658, __c83, 2) as any as S.Schema<StartLivestreamingAMeetingLivestreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10420,8 +10420,8 @@ export const startRecordingsRecording: API.OperationMethod<
   StartRecordingsRecordingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2658, __c83, 2) as any as S.Schema<StartRecordingsRecordingRequest>,
-  output: __S(2661, __c83, 5) as any as S.Schema<StartRecordingsRecordingResponse>,
+  input: __S(2689, __c84, 1) as any as S.Schema<StartRecordingsRecordingRequest>,
+  output: __S(1539, __c48, 3) as any as S.Schema<StartRecordingsRecordingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10438,8 +10438,8 @@ export const startTrackRecordingRecording: API.OperationMethod<
   StartTrackRecordingRecordingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2690, __c84, 2) as any as S.Schema<StartTrackRecordingRecordingRequest>,
-  output: __S(2692, __c84, 4) as any as S.Schema<StartTrackRecordingRecordingResponse>,
+  input: __S(2722, __c85, 2) as any as S.Schema<StartTrackRecordingRecordingRequest>,
+  output: __S(2724, __c85, 4) as any as S.Schema<StartTrackRecordingRecordingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10456,8 +10456,8 @@ export const stopLivestreamingAMeetingLivestream: API.OperationMethod<
   StopLivestreamingAMeetingLivestreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<StopLivestreamingAMeetingLivestreamRequest>,
-  output: __S(2722, __c85, 2) as any as S.Schema<StopLivestreamingAMeetingLivestreamResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<StopLivestreamingAMeetingLivestreamRequest>,
+  output: __S(2754, __c86, 2) as any as S.Schema<StopLivestreamingAMeetingLivestreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10474,8 +10474,8 @@ export const updateAppById: API.OperationMethod<
   UpdateAppByIdError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<UpdateAppByIdRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<UpdateAppByIdResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateAppByIdRequest>,
+  output: __S(2785, __c87, 1) as any as S.Schema<UpdateAppByIdResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10492,8 +10492,8 @@ export const updateMeetingByIdMeeting: API.OperationMethod<
   UpdateMeetingByIdMeetingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2786, __c87, 2) as any as S.Schema<UpdateMeetingByIdMeetingRequest>,
-  output: __S(2790, __c87, 6) as any as S.Schema<UpdateMeetingByIdMeetingResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<UpdateMeetingByIdMeetingRequest>,
+  output: __S(3108, __c97, 4) as any as S.Schema<UpdateMeetingByIdMeetingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10510,8 +10510,8 @@ export const webhooksGetAllWebhooks: API.OperationMethod<
   WebhooksGetAllWebhooksError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<WebhooksGetAllWebhooksRequest>,
-  output: __S(2817, __c88, 1) as any as S.Schema<WebhooksGetAllWebhooksResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<WebhooksGetAllWebhooksRequest>,
+  output: __S(2849, __c89, 1) as any as S.Schema<WebhooksGetAllWebhooksResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -10535,7 +10535,7 @@ function __c0(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           meetingId: S.String.pipe(T.Label("meeting_id")),
-          options: __S(2496, __c78, 0),
+          options: __S(2528, __c79, 0),
           question: S.String,
           anonymous: S.optional(S.Boolean),
           hideVotes: S.optional(S.Boolean.pipe(T.Body("hide_votes"))),
@@ -10577,7 +10577,7 @@ function __c0(j: number): any {
           anonymous: S.optional(S.NullOr(S.Boolean)),
           createdBy: S.optional(S.NullOr(S.String).pipe(T.Body("created_by"))),
           hideVotes: S.optional(S.NullOr(S.Boolean).pipe(T.Body("hide_votes"))),
-          voted: S.optional(S.NullOr(__S(2496, __c78, 0))),
+          voted: S.optional(S.NullOr(__S(2528, __c79, 0))),
         }),
       ).annotate({ identifier: "ActiveSessionCreatePollResponseDataPoll" });
     case 6:
@@ -11713,117 +11713,19 @@ function __c40(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetMeetingRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
+      return S.Array(__S(1312, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          audioConfig: S.optional(S.NullOr(__S(3008, __c94, 0)).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            S.NullOr(__S(3009, __c94, 1)).pipe(T.Body("live_streaming_config")),
-          ),
-          maxSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            S.NullOr(__S(2976, __c93, 0)).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(S.NullOr(__S(1281, __c40, 1)).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(S.NullOr(__S(3012, __c94, 4)).pipe(T.Body("video_config"))),
-        }),
-      ).annotate({ identifier: "MeetingsGetResponseDataItemRecordingConfig" });
-    case 3:
+          data: __S(1281, __c40, 1),
+          paging: __S(864, __c27, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetMeetingResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -11833,30 +11735,21 @@ function __c40(j: number): any {
           persistChat: S.optional(S.NullOr(S.Boolean).pipe(T.Body("persist_chat"))),
           recordOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("record_on_start"))),
           recordingConfig: S.optional(
-            S.NullOr(__S(1282, __c40, 2)).pipe(T.Body("recording_config")),
+            S.NullOr(__S(3077, __c96, 5)).pipe(T.Body("recording_config")),
           ),
           sessionKeepAliveTimeInSecs: S.optional(
             S.NullOr(S.Number).pipe(T.Body("session_keep_alive_time_in_secs")),
           ),
-          sip: S.optional(S.NullOr(__S(3013, __c94, 5))),
+          sip: S.optional(S.NullOr(__S(3078, __c96, 6))),
           status: S.optional(S.NullOr(S.String)),
           summarizeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("summarize_on_end"))),
           title: S.optional(S.NullOr(S.String)),
           transcribeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("transcribe_on_end"))),
         }),
       ).annotate({ identifier: "MeetingsGetResponseDataItem" });
-    case 4:
-      return S.Array(__S(1283, __c40, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(1284, __c40, 4),
-          paging: __S(864, __c27, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMeetingResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11882,7 +11775,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetMeetingActiveLivestreamsLivestreamResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11901,149 +11794,9 @@ function __c42(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetMeetingByIdMeetingRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          audioConfig: S.optional(S.NullOr(__S(3008, __c94, 0)).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            S.NullOr(__S(3009, __c94, 1)).pipe(T.Body("live_streaming_config")),
-          ),
-          maxSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            S.NullOr(__S(2976, __c93, 0)).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(S.NullOr(__S(1345, __c42, 1)).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(S.NullOr(__S(3012, __c94, 4)).pipe(T.Body("video_config"))),
-        }),
-      ).annotate({ identifier: "MeetingsGetMeetingByIdResponseDataRecordingConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          aiConfig: S.optional(S.NullOr(__S(3042, __c95, 2)).pipe(T.Body("ai_config"))),
-          liveStreamOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("live_stream_on_start"))),
-          persistChat: S.optional(S.NullOr(S.Boolean).pipe(T.Body("persist_chat"))),
-          recordOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("record_on_start"))),
-          recordingConfig: S.optional(
-            S.NullOr(__S(1346, __c42, 2)).pipe(T.Body("recording_config")),
-          ),
-          sessionKeepAliveTimeInSecs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("session_keep_alive_time_in_secs")),
-          ),
-          sip: S.optional(S.NullOr(__S(3013, __c94, 5))),
-          status: S.optional(S.NullOr(S.String)),
-          summarizeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("summarize_on_end"))),
-          title: S.optional(S.NullOr(S.String)),
-          transcribeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("transcribe_on_end"))),
-        }),
-      ).annotate({ identifier: "MeetingsGetMeetingByIdResponseData" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(1347, __c42, 3))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMeetingByIdMeetingResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12065,12 +11818,12 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1408, __c44, 0),
+          data: __S(1440, __c45, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetMeetingParticipantMeetingResponse" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12086,7 +11839,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "MeetingsGetMeetingParticipantResponseData" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12107,17 +11860,17 @@ function __c45(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetMeetingParticipantsMeetingRequest" });
     case 1:
-      return S.Array(__S(1408, __c44, 0));
+      return S.Array(__S(1440, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1441, __c45, 1),
+          data: __S(1473, __c46, 1),
           paging: __S(864, __c27, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetMeetingParticipantsMeetingResponse" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12135,101 +11888,25 @@ function __c46(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOneRecordingRecordingRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          userId: S.optional(S.NullOr(S.String).pipe(T.Body("user_Id"))),
+        }),
+      ).annotate({ identifier: "RecordingsGetOneRecordingResponseDataStartReasonCaller" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          reason: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RecordingsGetOneRecordingResponseDataStartReason" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12245,39 +11922,20 @@ function __c46(j: number): any {
           status: S.String,
           stoppedTime: S.String.pipe(T.Body("stopped_time")),
           recordingDuration: S.optional(S.NullOr(S.Number).pipe(T.Body("recording_duration"))),
-          startReason: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("start_reason"))),
-          stopReason: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("stop_reason"))),
-          storageConfig: S.optional(S.NullOr(__S(1473, __c46, 1)).pipe(T.Body("storage_config"))),
+          startReason: S.optional(S.NullOr(__S(1537, __c48, 1)).pipe(T.Body("start_reason"))),
+          stopReason: S.optional(S.NullOr(__S(1537, __c48, 1)).pipe(T.Body("stop_reason"))),
+          storageConfig: S.optional(S.NullOr(__S(3014, __c94, 6)).pipe(T.Body("storage_config"))),
         }),
       ).annotate({ identifier: "RecordingsGetOneRecordingResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1474, __c46, 2))),
+          data: S.optional(S.NullOr(__S(1538, __c48, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOneRecordingRecordingResponse" });
   }
 }
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
-          userId: S.optional(S.NullOr(S.String).pipe(T.Body("user_Id"))),
-        }),
-      ).annotate({ identifier: "RecordingsGetOneRecordingResponseDataStartReasonCaller" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          caller: S.optional(S.NullOr(__S(1504, __c47, 0))),
-          reason: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RecordingsGetOneRecordingResponseDataStartReason" });
-  }
-}
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12298,7 +11956,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetOrgAnalyticsAnalyticRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12311,11 +11969,11 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsGetOrgAnalyticsResponseDataRecordingStatsDayStatsItem" });
     case 1:
-      return S.Array(__S(1568, __c49, 0));
+      return S.Array(__S(1600, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dayStats: S.optional(S.NullOr(__S(1569, __c49, 1)).pipe(T.Body("day_stats"))),
+          dayStats: S.optional(S.NullOr(__S(1601, __c50, 1)).pipe(T.Body("day_stats"))),
           recordingCount: S.optional(S.NullOr(S.Number).pipe(T.Body("recording_count"))),
           recordingMinutesConsumed: S.optional(
             S.NullOr(S.Number).pipe(T.Body("recording_minutes_consumed")),
@@ -12331,11 +11989,11 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "AnalyticsGetOrgAnalyticsResponseDataSessionStatsDayStatsItem" });
     case 4:
-      return S.Array(__S(1571, __c49, 3));
+      return S.Array(__S(1603, __c50, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dayStats: S.optional(S.NullOr(__S(1572, __c49, 4)).pipe(T.Body("day_stats"))),
+          dayStats: S.optional(S.NullOr(__S(1604, __c50, 4)).pipe(T.Body("day_stats"))),
           sessionsCount: S.optional(S.NullOr(S.Number).pipe(T.Body("sessions_count"))),
           sessionsMinutesConsumed: S.optional(
             S.NullOr(S.Number).pipe(T.Body("sessions_minutes_consumed")),
@@ -12345,19 +12003,19 @@ function __c49(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          recordingStats: S.optional(S.NullOr(__S(1570, __c49, 2)).pipe(T.Body("recording_stats"))),
-          sessionStats: S.optional(S.NullOr(__S(1573, __c49, 5)).pipe(T.Body("session_stats"))),
+          recordingStats: S.optional(S.NullOr(__S(1602, __c50, 2)).pipe(T.Body("recording_stats"))),
+          sessionStats: S.optional(S.NullOr(__S(1605, __c50, 5)).pipe(T.Body("session_stats"))),
         }),
       ).annotate({ identifier: "AnalyticsGetOrgAnalyticsResponseData" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1574, __c49, 6))),
+          data: S.optional(S.NullOr(__S(1606, __c50, 6))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetOrgAnalyticsAnalyticResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12389,12 +12047,12 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportMetadataAudioDevicesUpdatesItemAddedItem",
       });
     case 2:
-      return S.Array(__S(1601, __c50, 1));
+      return S.Array(__S(1633, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          added: S.optional(S.NullOr(__S(1602, __c50, 2))),
-          removed: S.optional(S.NullOr(__S(1602, __c50, 2))),
+          added: S.optional(S.NullOr(__S(1634, __c51, 2))),
+          removed: S.optional(S.NullOr(__S(1634, __c51, 2))),
           timestamp: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
@@ -12402,7 +12060,7 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportMetadataAudioDevicesUpdatesItem",
       });
     case 4:
-      return S.Array(__S(1603, __c50, 3));
+      return S.Array(__S(1635, __c51, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -12481,15 +12139,15 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportMetadataCandidatePairsConsumingTransportItem",
       });
     case 7:
-      return S.Array(__S(1606, __c50, 6));
+      return S.Array(__S(1638, __c51, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           consumingTransport: S.optional(
-            S.NullOr(__S(1607, __c50, 7)).pipe(T.Body("consuming_transport")),
+            S.NullOr(__S(1639, __c51, 7)).pipe(T.Body("consuming_transport")),
           ),
           producingTransport: S.optional(
-            S.NullOr(__S(1607, __c50, 7)).pipe(T.Body("producing_transport")),
+            S.NullOr(__S(1639, __c51, 7)).pipe(T.Body("producing_transport")),
           ),
         }),
       ).annotate({
@@ -12509,13 +12167,13 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportMetadataDeviceInfo",
       });
     case 10:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([[], [], []]));
+      return S.Union([S.String, S.Number, S.Boolean]);
     case 11:
-      return S.Record(S.String, __S(1610, __c50, 10));
+      return S.Record(S.String, __S(1642, __c51, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(S.NullOr(__S(1611, __c50, 11))),
+          metadata: S.optional(S.NullOr(__S(1643, __c51, 11))),
           name: S.optional(S.NullOr(S.String)),
           timestamp: S.optional(S.NullOr(S.String)),
         }),
@@ -12524,7 +12182,7 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportMetadataEventsItem",
       });
     case 13:
-      return S.Array(__S(1612, __c50, 12));
+      return S.Array(__S(1644, __c51, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -12541,7 +12199,7 @@ function __c50(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          asn: S.optional(S.NullOr(__S(1614, __c50, 14))),
+          asn: S.optional(S.NullOr(__S(1646, __c51, 14))),
           city: S.optional(S.NullOr(S.String)),
           country: S.optional(S.NullOr(S.String)),
           ipv4: S.optional(S.NullOr(S.String)),
@@ -12573,7 +12231,7 @@ function __c50(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("reflexive_connectivity")),
           ),
           relayConnectivity: S.optional(S.NullOr(S.Boolean).pipe(T.Body("relay_connectivity"))),
-          sdp: S.optional(S.NullOr(__S(2496, __c78, 0))),
+          sdp: S.optional(S.NullOr(__S(2528, __c79, 0))),
           timestamp: S.optional(S.NullOr(S.String)),
           turnConnectivity: S.optional(S.NullOr(S.Boolean).pipe(T.Body("turn_connectivity"))),
         }),
@@ -12582,11 +12240,11 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportMetadataPcMetadataItem",
       });
     case 18:
-      return S.Array(__S(1617, __c50, 17));
+      return S.Array(__S(1649, __c51, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          device: S.optional(S.NullOr(__S(1601, __c50, 1))),
+          device: S.optional(S.NullOr(__S(1633, __c51, 1))),
           timestamp: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
@@ -12594,36 +12252,36 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportMetadataSelectedDeviceUpdatesItem",
       });
     case 20:
-      return S.Array(__S(1619, __c50, 19));
+      return S.Array(__S(1651, __c51, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           audioDevicesUpdates: S.optional(
-            S.NullOr(__S(1604, __c50, 4)).pipe(T.Body("audio_devices_updates")),
+            S.NullOr(__S(1636, __c51, 4)).pipe(T.Body("audio_devices_updates")),
           ),
           browserMetadata: S.optional(
-            S.NullOr(__S(1605, __c50, 5)).pipe(T.Body("browser_metadata")),
+            S.NullOr(__S(1637, __c51, 5)).pipe(T.Body("browser_metadata")),
           ),
-          candidatePairs: S.optional(S.NullOr(__S(1608, __c50, 8)).pipe(T.Body("candidate_pairs"))),
-          deviceInfo: S.optional(S.NullOr(__S(1609, __c50, 9)).pipe(T.Body("device_info"))),
-          events: S.optional(S.NullOr(__S(1613, __c50, 13))),
-          ipInformation: S.optional(S.NullOr(__S(1615, __c50, 15)).pipe(T.Body("ip_information"))),
+          candidatePairs: S.optional(S.NullOr(__S(1640, __c51, 8)).pipe(T.Body("candidate_pairs"))),
+          deviceInfo: S.optional(S.NullOr(__S(1641, __c51, 9)).pipe(T.Body("device_info"))),
+          events: S.optional(S.NullOr(__S(1645, __c51, 13))),
+          ipInformation: S.optional(S.NullOr(__S(1647, __c51, 15)).pipe(T.Body("ip_information"))),
           nativeMetadata: S.optional(
-            S.NullOr(__S(1616, __c50, 16)).pipe(T.Body("native_metadata")),
+            S.NullOr(__S(1648, __c51, 16)).pipe(T.Body("native_metadata")),
           ),
-          pcMetadata: S.optional(S.NullOr(__S(1618, __c50, 18)).pipe(T.Body("pc_metadata"))),
+          pcMetadata: S.optional(S.NullOr(__S(1650, __c51, 18)).pipe(T.Body("pc_metadata"))),
           roomViewType: S.optional(S.NullOr(S.String).pipe(T.Body("room_view_type"))),
           sdkName: S.optional(S.NullOr(S.String).pipe(T.Body("sdk_name"))),
           sdkType: S.optional(S.NullOr(S.String).pipe(T.Body("sdk_type"))),
           sdkVersion: S.optional(S.NullOr(S.String).pipe(T.Body("sdk_version"))),
           selectedDeviceUpdates: S.optional(
-            S.NullOr(__S(1620, __c50, 20)).pipe(T.Body("selected_device_updates")),
+            S.NullOr(__S(1652, __c51, 20)).pipe(T.Body("selected_device_updates")),
           ),
           speakerDevicesUpdates: S.optional(
-            S.NullOr(__S(1604, __c50, 4)).pipe(T.Body("speaker_devices_updates")),
+            S.NullOr(__S(1636, __c51, 4)).pipe(T.Body("speaker_devices_updates")),
           ),
           videoDevicesUpdates: S.optional(
-            S.NullOr(__S(1604, __c50, 4)).pipe(T.Body("video_devices_updates")),
+            S.NullOr(__S(1636, __c51, 4)).pipe(T.Body("video_devices_updates")),
           ),
         }),
       ).annotate({
@@ -12654,7 +12312,7 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportQualityAudioConsumerItem",
       });
     case 23:
-      return S.Array(__S(1622, __c50, 22));
+      return S.Array(__S(1654, __c51, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
@@ -12710,10 +12368,10 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           jitterBufferDelay: S.optional(
-            S.NullOr(__S(1624, __c50, 24)).pipe(T.Body("jitter_buffer_delay")),
+            S.NullOr(__S(1656, __c51, 24)).pipe(T.Body("jitter_buffer_delay")),
           ),
-          packetLoss: S.optional(S.NullOr(__S(1625, __c50, 25)).pipe(T.Body("packet_loss"))),
-          qualityMos: S.optional(S.NullOr(__S(1626, __c50, 26)).pipe(T.Body("quality_mos"))),
+          packetLoss: S.optional(S.NullOr(__S(1657, __c51, 25)).pipe(T.Body("packet_loss"))),
+          qualityMos: S.optional(S.NullOr(__S(1658, __c51, 26)).pipe(T.Body("quality_mos"))),
         }),
       ).annotate({
         identifier:
@@ -12738,13 +12396,13 @@ function __c50(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportQualityAudioProducerItem",
       });
     case 29:
-      return S.Array(__S(1628, __c50, 28));
+      return S.Array(__S(1660, __c51, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          packetLoss: S.optional(S.NullOr(__S(1625, __c50, 25)).pipe(T.Body("packet_loss"))),
-          qualityMos: S.optional(S.NullOr(__S(1626, __c50, 26)).pipe(T.Body("quality_mos"))),
-          rtt: S.optional(S.NullOr(__S(1624, __c50, 24))),
+          packetLoss: S.optional(S.NullOr(__S(1657, __c51, 25)).pipe(T.Body("packet_loss"))),
+          qualityMos: S.optional(S.NullOr(__S(1658, __c51, 26)).pipe(T.Body("quality_mos"))),
+          rtt: S.optional(S.NullOr(__S(1656, __c51, 24))),
         }),
       ).annotate({
         identifier:
@@ -12782,10 +12440,10 @@ function __c50(j: number): any {
       });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1631, __c50, 31));
+      return S.Array(__S(1663, __c51, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -12803,18 +12461,18 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           framePerSecond: S.optional(
-            S.NullOr(__S(1626, __c50, 26)).pipe(T.Body("frame_per_second")),
+            S.NullOr(__S(1658, __c51, 26)).pipe(T.Body("frame_per_second")),
           ),
-          frameWidth: S.optional(S.NullOr(__S(1626, __c50, 26)).pipe(T.Body("frame_width"))),
-          issues: S.optional(S.NullOr(__S(1633, __c51, 1))),
+          frameWidth: S.optional(S.NullOr(__S(1658, __c51, 26)).pipe(T.Body("frame_width"))),
+          issues: S.optional(S.NullOr(__S(1665, __c52, 1))),
           jitterBufferDelay: S.optional(
-            S.NullOr(__S(1624, __c50, 24)).pipe(T.Body("jitter_buffer_delay")),
+            S.NullOr(__S(1656, __c51, 24)).pipe(T.Body("jitter_buffer_delay")),
           ),
           keyFramesDecodedFraction: S.optional(
             S.NullOr(S.Number).pipe(T.Body("key_frames_decoded_fraction")),
           ),
-          packetLoss: S.optional(S.NullOr(__S(1625, __c50, 25)).pipe(T.Body("packet_loss"))),
-          qualityMos: S.optional(S.NullOr(__S(1626, __c50, 26)).pipe(T.Body("quality_mos"))),
+          packetLoss: S.optional(S.NullOr(__S(1657, __c51, 25)).pipe(T.Body("packet_loss"))),
+          qualityMos: S.optional(S.NullOr(__S(1658, __c51, 26)).pipe(T.Body("quality_mos"))),
         }),
       ).annotate({
         identifier:
@@ -12850,7 +12508,7 @@ function __c51(j: number): any {
           pliCount: S.optional(S.NullOr(S.Number).pipe(T.Body("pli_count"))),
           producerId: S.optional(S.NullOr(S.String).pipe(T.Body("producer_id"))),
           qualityLimitationDurations: S.optional(
-            S.NullOr(__S(1635, __c51, 3)).pipe(T.Body("quality_limitation_durations")),
+            S.NullOr(__S(1667, __c52, 3)).pipe(T.Body("quality_limitation_durations")),
           ),
           qualityLimitationReason: S.optional(
             S.NullOr(S.String).pipe(T.Body("quality_limitation_reason")),
@@ -12867,7 +12525,7 @@ function __c51(j: number): any {
           "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReportQualityScreenshareVideoProducerItem",
       });
     case 5:
-      return S.Array(__S(1636, __c51, 4));
+      return S.Array(__S(1668, __c52, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -12893,19 +12551,19 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           framePerSecond: S.optional(
-            S.NullOr(__S(1626, __c50, 26)).pipe(T.Body("frame_per_second")),
+            S.NullOr(__S(1658, __c51, 26)).pipe(T.Body("frame_per_second")),
           ),
-          frameWidth: S.optional(S.NullOr(__S(1626, __c50, 26)).pipe(T.Body("frame_width"))),
+          frameWidth: S.optional(S.NullOr(__S(1658, __c51, 26)).pipe(T.Body("frame_width"))),
           highNegativeFeedbackFraction: S.optional(
             S.NullOr(S.Number).pipe(T.Body("high_negative_feedback_fraction")),
           ),
-          issues: S.optional(S.NullOr(__S(1638, __c51, 6))),
+          issues: S.optional(S.NullOr(__S(1670, __c52, 6))),
           keyFramesEncodedFraction: S.optional(
             S.NullOr(S.Number).pipe(T.Body("key_frames_encoded_fraction")),
           ),
-          packetLoss: S.optional(S.NullOr(__S(1625, __c50, 25)).pipe(T.Body("packet_loss"))),
-          qualityMos: S.optional(S.NullOr(__S(1626, __c50, 26)).pipe(T.Body("quality_mos"))),
-          rtt: S.optional(S.NullOr(__S(1624, __c50, 24))),
+          packetLoss: S.optional(S.NullOr(__S(1657, __c51, 25)).pipe(T.Body("packet_loss"))),
+          qualityMos: S.optional(S.NullOr(__S(1658, __c51, 26)).pipe(T.Body("quality_mos"))),
+          rtt: S.optional(S.NullOr(__S(1656, __c51, 24))),
         }),
       ).annotate({
         identifier:
@@ -12914,45 +12572,45 @@ function __c51(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          audioConsumer: S.optional(S.NullOr(__S(1623, __c50, 23)).pipe(T.Body("audio_consumer"))),
+          audioConsumer: S.optional(S.NullOr(__S(1655, __c51, 23)).pipe(T.Body("audio_consumer"))),
           audioConsumerCumulative: S.optional(
-            S.NullOr(__S(1627, __c50, 27)).pipe(T.Body("audio_consumer_cumulative")),
+            S.NullOr(__S(1659, __c51, 27)).pipe(T.Body("audio_consumer_cumulative")),
           ),
-          audioProducer: S.optional(S.NullOr(__S(1629, __c50, 29)).pipe(T.Body("audio_producer"))),
+          audioProducer: S.optional(S.NullOr(__S(1661, __c51, 29)).pipe(T.Body("audio_producer"))),
           audioProducerCumulative: S.optional(
-            S.NullOr(__S(1630, __c50, 30)).pipe(T.Body("audio_producer_cumulative")),
+            S.NullOr(__S(1662, __c51, 30)).pipe(T.Body("audio_producer_cumulative")),
           ),
           screenshareAudioConsumer: S.optional(
-            S.NullOr(__S(1623, __c50, 23)).pipe(T.Body("screenshare_audio_consumer")),
+            S.NullOr(__S(1655, __c51, 23)).pipe(T.Body("screenshare_audio_consumer")),
           ),
           screenshareAudioConsumerCumulative: S.optional(
-            S.NullOr(__S(1627, __c50, 27)).pipe(T.Body("screenshare_audio_consumer_cumulative")),
+            S.NullOr(__S(1659, __c51, 27)).pipe(T.Body("screenshare_audio_consumer_cumulative")),
           ),
           screenshareAudioProducer: S.optional(
-            S.NullOr(__S(1629, __c50, 29)).pipe(T.Body("screenshare_audio_producer")),
+            S.NullOr(__S(1661, __c51, 29)).pipe(T.Body("screenshare_audio_producer")),
           ),
           screenshareAudioProducerCumulative: S.optional(
-            S.NullOr(__S(1630, __c50, 30)).pipe(T.Body("screenshare_audio_producer_cumulative")),
+            S.NullOr(__S(1662, __c51, 30)).pipe(T.Body("screenshare_audio_producer_cumulative")),
           ),
           screenshareVideoConsumer: S.optional(
-            S.NullOr(__S(1632, __c51, 0)).pipe(T.Body("screenshare_video_consumer")),
+            S.NullOr(__S(1664, __c52, 0)).pipe(T.Body("screenshare_video_consumer")),
           ),
           screenshareVideoConsumerCumulative: S.optional(
-            S.NullOr(__S(1634, __c51, 2)).pipe(T.Body("screenshare_video_consumer_cumulative")),
+            S.NullOr(__S(1666, __c52, 2)).pipe(T.Body("screenshare_video_consumer_cumulative")),
           ),
           screenshareVideoProducer: S.optional(
-            S.NullOr(__S(1637, __c51, 5)).pipe(T.Body("screenshare_video_producer")),
+            S.NullOr(__S(1669, __c52, 5)).pipe(T.Body("screenshare_video_producer")),
           ),
           screenshareVideoProducerCumulative: S.optional(
-            S.NullOr(__S(1639, __c51, 7)).pipe(T.Body("screenshare_video_producer_cumulative")),
+            S.NullOr(__S(1671, __c52, 7)).pipe(T.Body("screenshare_video_producer_cumulative")),
           ),
-          videoConsumer: S.optional(S.NullOr(__S(1632, __c51, 0)).pipe(T.Body("video_consumer"))),
+          videoConsumer: S.optional(S.NullOr(__S(1664, __c52, 0)).pipe(T.Body("video_consumer"))),
           videoConsumerCumulative: S.optional(
-            S.NullOr(__S(1634, __c51, 2)).pipe(T.Body("video_consumer_cumulative")),
+            S.NullOr(__S(1666, __c52, 2)).pipe(T.Body("video_consumer_cumulative")),
           ),
-          videoProducer: S.optional(S.NullOr(__S(1637, __c51, 5)).pipe(T.Body("video_producer"))),
+          videoProducer: S.optional(S.NullOr(__S(1669, __c52, 5)).pipe(T.Body("video_producer"))),
           videoProducerCumulative: S.optional(
-            S.NullOr(__S(1639, __c51, 7)).pipe(T.Body("video_producer_cumulative")),
+            S.NullOr(__S(1671, __c52, 7)).pipe(T.Body("video_producer_cumulative")),
           ),
         }),
       ).annotate({
@@ -12961,8 +12619,8 @@ function __c51(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(S.NullOr(__S(1621, __c50, 21))),
-          quality: S.optional(S.NullOr(__S(1640, __c51, 8))),
+          metadata: S.optional(S.NullOr(__S(1653, __c51, 21))),
+          quality: S.optional(S.NullOr(__S(1672, __c52, 8))),
         }),
       ).annotate({
         identifier: "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerReport",
@@ -12977,8 +12635,8 @@ function __c51(j: number): any {
           duration: S.optional(S.NullOr(S.Number)),
           joinedAt: S.optional(S.NullOr(S.String).pipe(T.Body("joined_at"))),
           leftAt: S.optional(S.NullOr(S.String).pipe(T.Body("left_at"))),
-          peerEvents: S.optional(S.NullOr(__S(1665, __c52, 1)).pipe(T.Body("peer_events"))),
-          peerReport: S.optional(S.NullOr(__S(1641, __c51, 9)).pipe(T.Body("peer_report"))),
+          peerEvents: S.optional(S.NullOr(__S(1697, __c53, 1)).pipe(T.Body("peer_events"))),
+          peerReport: S.optional(S.NullOr(__S(1673, __c52, 9)).pipe(T.Body("peer_report"))),
           role: S.optional(S.NullOr(S.String)),
           sessionId: S.optional(S.NullOr(S.String).pipe(T.Body("session_id"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
@@ -12988,18 +12646,18 @@ function __c51(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          participant: S.optional(S.NullOr(__S(1642, __c51, 10))),
+          participant: S.optional(S.NullOr(__S(1674, __c52, 10))),
         }),
       ).annotate({ identifier: "SessionsGetParticipantDataFromPeerIdResponseData" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1643, __c51, 11))),
+          data: S.optional(S.NullOr(__S(1675, __c52, 11))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetParticipantDataFromPeerIdSessionResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13019,10 +12677,10 @@ function __c52(j: number): any {
         identifier: "SessionsGetParticipantDataFromPeerIdResponseDataParticipantPeerEventsItem",
       });
     case 1:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(1696, __c53, 0));
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13052,17 +12710,17 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "PresetsGetResponseDataItem" });
     case 2:
-      return S.Array(__S(1697, __c53, 1));
+      return S.Array(__S(1729, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1698, __c53, 2),
+          data: __S(1730, __c54, 2),
           paging: __S(864, __c27, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPresetResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13095,19 +12753,19 @@ function __c54(j: number): any {
           createdAt: S.String.pipe(T.Body("created_at")),
           name: S.String,
           permissions: __S(65, __c2, 1),
-          ui: __S(1729, __c54, 1),
+          ui: __S(1761, __c55, 1),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
       ).annotate({ identifier: "PresetsGetPresetByIdResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1730, __c54, 2),
+          data: __S(1762, __c55, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPresetByIdPresetResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13135,234 +12793,6 @@ function __c55(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRecordingsRecordingRequest" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          audioConfig: S.optional(S.NullOr(__S(3008, __c94, 0)).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            S.NullOr(__S(3009, __c94, 1)).pipe(T.Body("live_streaming_config")),
-          ),
-          maxSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            S.NullOr(__S(2976, __c93, 0)).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(S.NullOr(__S(1761, __c55, 1)).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(S.NullOr(__S(3012, __c94, 4)).pipe(T.Body("video_config"))),
-        }),
-      ).annotate({ identifier: "RecordingsGetRecordingsResponseDataItemMeetingRecordingConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          liveStreamOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("live_stream_on_start"))),
-          persistChat: S.optional(S.NullOr(S.Boolean).pipe(T.Body("persist_chat"))),
-          recordOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("record_on_start"))),
-          recordingConfig: S.optional(
-            S.NullOr(__S(1762, __c55, 2)).pipe(T.Body("recording_config")),
-          ),
-          sessionKeepAliveTimeInSecs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("session_keep_alive_time_in_secs")),
-          ),
-          sip: S.optional(S.NullOr(__S(3013, __c94, 5))),
-          status: S.optional(S.NullOr(S.String)),
-          summarizeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("summarize_on_end"))),
-          title: S.optional(S.NullOr(S.String)),
-          transcribeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("transcribe_on_end"))),
-        }),
-      ).annotate({ identifier: "RecordingsGetRecordingsResponseDataItemMeeting" });
-    case 4:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -13376,23 +12806,23 @@ function __c55(j: number): any {
           startedTime: S.String.pipe(T.Body("started_time")),
           status: S.String,
           stoppedTime: S.String.pipe(T.Body("stopped_time")),
-          meeting: S.optional(S.NullOr(__S(1763, __c55, 3))),
+          meeting: S.optional(S.NullOr(__S(1312, __c41, 0))),
           recordingDuration: S.optional(S.NullOr(S.Number).pipe(T.Body("recording_duration"))),
-          storageConfig: S.optional(S.NullOr(__S(1764, __c55, 4)).pipe(T.Body("storage_config"))),
+          storageConfig: S.optional(S.NullOr(__S(3014, __c94, 6)).pipe(T.Body("storage_config"))),
         }),
       ).annotate({ identifier: "RecordingsGetRecordingsResponseDataItem" });
-    case 6:
-      return S.Array(__S(1765, __c55, 5));
-    case 7:
+    case 2:
+      return S.Array(__S(1793, __c56, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1766, __c55, 6),
+          data: __S(1794, __c56, 2),
           paging: __S(864, __c27, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRecordingsRecordingResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13420,12 +12850,12 @@ function __c56(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1793, __c56, 1))),
+          data: S.optional(S.NullOr(__S(1825, __c57, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSessionChatSessionResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13446,7 +12876,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetSessionDetailsSessionRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13469,18 +12899,18 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          participant: S.optional(S.NullOr(__S(1888, __c59, 0))),
+          participant: S.optional(S.NullOr(__S(1920, __c60, 0))),
         }),
       ).annotate({ identifier: "SessionsGetSessionParticipantDetailsResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1857, __c58, 1))),
+          data: S.optional(S.NullOr(__S(1889, __c59, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSessionParticipantDetailsSessionResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13492,7 +12922,7 @@ function __c59(j: number): any {
           duration: S.optional(S.NullOr(S.Number)),
           joinedAt: S.optional(S.NullOr(S.String).pipe(T.Body("joined_at"))),
           leftAt: S.optional(S.NullOr(S.String).pipe(T.Body("left_at"))),
-          peerEvents: S.optional(S.NullOr(__S(1665, __c52, 1)).pipe(T.Body("peer_events"))),
+          peerEvents: S.optional(S.NullOr(__S(1697, __c53, 1)).pipe(T.Body("peer_events"))),
           presetName: S.optional(S.NullOr(S.String).pipe(T.Body("preset_name"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           userId: S.optional(S.NullOr(S.String).pipe(T.Body("user_id"))),
@@ -13500,7 +12930,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "SessionsGetSessionParticipantDetailsResponseDataParticipant" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13526,22 +12956,22 @@ function __c60(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSessionParticipantsSessionRequest" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(1920, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          participants: S.optional(S.NullOr(__S(1921, __c60, 1))),
+          participants: S.optional(S.NullOr(__S(1953, __c61, 1))),
         }),
       ).annotate({ identifier: "SessionsGetSessionParticipantsResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1922, __c60, 2))),
+          data: S.optional(S.NullOr(__S(1954, __c61, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSessionParticipantsSessionResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13573,19 +13003,19 @@ function __c61(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessions: S.optional(S.NullOr(__S(1953, __c61, 1))),
+          sessions: S.optional(S.NullOr(__S(1985, __c62, 1))),
         }),
       ).annotate({ identifier: "SessionsGetSessionsResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1954, __c61, 2))),
+          data: S.optional(S.NullOr(__S(1986, __c62, 2))),
           paging: S.optional(S.NullOr(__S(960, __c30, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSessionsSessionResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13614,12 +13044,12 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(1985, __c62, 1))),
+          data: S.optional(S.NullOr(__S(2017, __c63, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSessionSummarySessionResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13649,12 +13079,12 @@ function __c63(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2017, __c63, 1))),
+          data: S.optional(S.NullOr(__S(2049, __c64, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSessionTranscriptsSessionResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13674,7 +13104,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetWebhookByIdWebhookRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13705,12 +13135,12 @@ function __c65(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2081, __c65, 1))),
+          data: S.optional(S.NullOr(__S(2113, __c66, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ActiveSessionMuteAllParticipantsResponse" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13732,12 +13162,12 @@ function __c66(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2113, __c66, 1),
+          data: __S(2145, __c67, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetWebhooksWebhookResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13767,12 +13197,12 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2145, __c67, 1))),
+          data: S.optional(S.NullOr(__S(2177, __c68, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "KickAllParticipantsActiveSessionResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13780,7 +13210,7 @@ function __c68(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           meetingId: S.String.pipe(T.Label("meeting_id")),
-          participantIds: __S(2496, __c78, 0).pipe(T.Body("participant_ids")),
+          participantIds: __S(2528, __c79, 0).pipe(T.Body("participant_ids")),
         })
           .pipe(
             T.Http({
@@ -13793,7 +13223,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "KickParticipantsActiveSessionRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13814,7 +13244,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "LivestreamsGetOrgAnalyticsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13839,7 +13269,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "MeetingsReplaceParticipantRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13867,12 +13297,12 @@ function __c71(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2273, __c71, 1),
+          data: __S(2305, __c72, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "MeetingsRevokeParticipantTokenResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13900,8 +13330,8 @@ function __c72(j: number): any {
       return S.suspend(() =>
         S.Struct({
           audio: S.optional(__S(192, __c6, 0)),
-          screenshare: S.optional(__S(2305, __c72, 1)),
-          video: S.optional(__S(2306, __c72, 2)),
+          screenshare: S.optional(__S(2337, __c73, 1)),
+          video: S.optional(__S(2338, __c73, 2)),
         }),
       ).annotate({ identifier: "PresetsUpdateRequestConfigMedia" });
     case 4:
@@ -13911,8 +13341,8 @@ function __c72(j: number): any {
             __S(98, __c3, 2).pipe(T.Body("livestream_viewer_qualities")),
           ),
           maxScreenshareCount: S.optional(S.Number.pipe(T.Body("max_screenshare_count"))),
-          maxVideoStreams: S.optional(__S(2304, __c72, 0).pipe(T.Body("max_video_streams"))),
-          media: S.optional(__S(2307, __c72, 3)),
+          maxVideoStreams: S.optional(__S(2336, __c73, 0).pipe(T.Body("max_video_streams"))),
+          media: S.optional(__S(2339, __c73, 3)),
           viewType: S.optional(S.String.pipe(T.Body("view_type"))),
         }),
       ).annotate({ identifier: "PresetsUpdateRequestConfig" });
@@ -13936,8 +13366,8 @@ function __c72(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          private: S.optional(__S(2309, __c72, 5)),
-          public: S.optional(__S(2310, __c72, 6)),
+          private: S.optional(__S(2341, __c73, 5)),
+          public: S.optional(__S(2342, __c73, 6)),
         }),
       ).annotate({ identifier: "PresetsUpdateRequestPermissionsChat" });
     case 8:
@@ -13963,9 +13393,9 @@ function __c72(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          audio: S.optional(__S(2313, __c72, 9)),
-          screenshare: S.optional(__S(2313, __c72, 9)),
-          video: S.optional(__S(2313, __c72, 9)),
+          audio: S.optional(__S(2345, __c73, 9)),
+          screenshare: S.optional(__S(2345, __c73, 9)),
+          video: S.optional(__S(2345, __c73, 9)),
         }),
       ).annotate({ identifier: "PresetsUpdateRequestPermissionsMedia" });
     case 11:
@@ -14001,8 +13431,8 @@ function __c72(j: number): any {
           canLivestream: S.optional(S.Boolean.pipe(T.Body("can_livestream"))),
           canRecord: S.optional(S.Boolean.pipe(T.Body("can_record"))),
           canSpotlight: S.optional(S.Boolean.pipe(T.Body("can_spotlight"))),
-          chat: S.optional(__S(2311, __c72, 7)),
-          connectedMeetings: S.optional(__S(2312, __c72, 8).pipe(T.Body("connected_meetings"))),
+          chat: S.optional(__S(2343, __c73, 7)),
+          connectedMeetings: S.optional(__S(2344, __c73, 8).pipe(T.Body("connected_meetings"))),
           disableParticipantAudio: S.optional(S.Boolean.pipe(T.Body("disable_participant_audio"))),
           disableParticipantScreensharing: S.optional(
             S.Boolean.pipe(T.Body("disable_participant_screensharing")),
@@ -14011,10 +13441,10 @@ function __c72(j: number): any {
           hiddenParticipant: S.optional(S.Boolean.pipe(T.Body("hidden_participant"))),
           isRecorder: S.optional(S.Boolean.pipe(T.Body("is_recorder"))),
           kickParticipant: S.optional(S.Boolean.pipe(T.Body("kick_participant"))),
-          media: S.optional(__S(2314, __c72, 10)),
+          media: S.optional(__S(2346, __c73, 10)),
           pinParticipant: S.optional(S.Boolean.pipe(T.Body("pin_participant"))),
-          plugins: S.optional(__S(2315, __c72, 11)),
-          polls: S.optional(__S(2316, __c72, 12)),
+          plugins: S.optional(__S(2347, __c73, 11)),
+          polls: S.optional(__S(2348, __c73, 12)),
           recorderType: S.optional(S.String.pipe(T.Body("recorder_type"))),
           showParticipantList: S.optional(S.Boolean.pipe(T.Body("show_participant_list"))),
           stageAccess: S.optional(S.String.pipe(T.Body("stage_access"))),
@@ -14046,8 +13476,8 @@ function __c72(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          background: S.optional(__S(2318, __c72, 14)),
-          brand: S.optional(__S(2319, __c72, 15)),
+          background: S.optional(__S(2350, __c73, 14)),
+          brand: S.optional(__S(2351, __c73, 15)),
           danger: S.optional(S.String),
           success: S.optional(S.String),
           text: S.optional(S.String),
@@ -14061,7 +13491,7 @@ function __c72(j: number): any {
         S.Struct({
           borderRadius: S.optional(S.String.pipe(T.Body("border_radius"))),
           borderWidth: S.optional(S.String.pipe(T.Body("border_width"))),
-          colors: S.optional(__S(2320, __c72, 16)),
+          colors: S.optional(__S(2352, __c73, 16)),
           fontFamily: S.optional(S.String.pipe(T.Body("font_family"))),
           googleFont: S.optional(S.String.pipe(T.Body("google_font"))),
           logo: S.optional(S.String),
@@ -14072,7 +13502,7 @@ function __c72(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          designTokens: S.optional(__S(2321, __c72, 17).pipe(T.Body("design_tokens"))),
+          designTokens: S.optional(__S(2353, __c73, 17).pipe(T.Body("design_tokens"))),
         }),
       ).annotate({ identifier: "PresetsUpdateRequestUi" });
     case 19:
@@ -14081,10 +13511,10 @@ function __c72(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           presetId: S.String.pipe(T.Label("preset_id")),
-          config: S.optional(__S(2308, __c72, 4)),
+          config: S.optional(__S(2340, __c73, 4)),
           name: S.optional(S.String),
-          permissions: S.optional(__S(2317, __c72, 13)),
-          ui: S.optional(__S(2322, __c72, 18)),
+          permissions: S.optional(__S(2349, __c73, 13)),
+          ui: S.optional(__S(2354, __c73, 18)),
         })
           .pipe(
             T.Http({
@@ -14097,7 +13527,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "PatchPresetRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14116,130 +13546,9 @@ function __c73(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PauseResumeStopRecordingRecordingRequest" });
-    case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          audioDownloadUrl: S.String.pipe(T.Body("audio_download_url")),
-          downloadUrl: S.String.pipe(T.Body("download_url")),
-          downloadUrlExpiry: S.String.pipe(T.Body("download_url_expiry")),
-          fileSize: S.Number.pipe(T.Body("file_size")),
-          invokedTime: S.String.pipe(T.Body("invoked_time")),
-          outputFileName: S.String.pipe(T.Body("output_file_name")),
-          sessionId: S.String.pipe(T.Body("session_id")),
-          startedTime: S.String.pipe(T.Body("started_time")),
-          status: S.String,
-          stoppedTime: S.String.pipe(T.Body("stopped_time")),
-          recordingDuration: S.optional(S.NullOr(S.Number).pipe(T.Body("recording_duration"))),
-          startReason: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("start_reason"))),
-          stopReason: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("stop_reason"))),
-          storageConfig: S.optional(S.NullOr(__S(2337, __c73, 1)).pipe(T.Body("storage_config"))),
-        }),
-      ).annotate({ identifier: "RecordingsPauseResumeStopRecordingResponseData" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(2338, __c73, 2))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PauseResumeStopRecordingRecordingResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14261,12 +13570,12 @@ function __c74(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2369, __c74, 1))),
+          data: S.optional(S.NullOr(__S(2401, __c75, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "PostAppResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14298,12 +13607,12 @@ function __c75(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2401, __c75, 1),
+          data: __S(2433, __c76, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "RefreshParticipantTokenMeetingResponse" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14311,7 +13620,7 @@ function __c76(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           meetingId: S.String.pipe(T.Label("meeting_id")),
-          participantIds: __S(2496, __c78, 0).pipe(T.Body("participant_ids")),
+          participantIds: __S(2528, __c79, 0).pipe(T.Body("participant_ids")),
         })
           .pipe(
             T.Http({
@@ -14324,7 +13633,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ActiveSessionMuteParticipantsRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14333,153 +13642,42 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "ActiveSessionMuteParticipantsResponseDataParticipantsItem" });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(2496, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
-          participants: S.optional(S.NullOr(__S(2465, __c77, 1))),
+          participants: S.optional(S.NullOr(__S(2497, __c78, 1))),
         }),
       ).annotate({ identifier: "ActiveSessionMuteParticipantsResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2466, __c77, 2))),
+          data: S.optional(S.NullOr(__S(2498, __c78, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ActiveSessionMuteParticipantsResponse" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          audioConfig: S.optional(__S(3104, __c97, 0).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.String.pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            __S(3105, __c97, 1).pipe(T.Body("live_streaming_config")),
-          ),
-          maxSeconds: S.optional(S.Number.pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            __S(2976, __c93, 0).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(__S(2528, __c79, 0).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(__S(3107, __c97, 3).pipe(T.Body("video_config"))),
-        }),
-      ).annotate({ identifier: "MeetingsReplaceMeetingByIdRequestRecordingConfig" });
-    case 2:
+      return S.Array(S.String);
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           meetingId: S.String.pipe(T.Label("meeting_id")),
-          aiConfig: S.optional(__S(3138, __c98, 2).pipe(T.Body("ai_config"))),
+          aiConfig: S.optional(__S(3202, __c100, 2).pipe(T.Body("ai_config"))),
           enableSip: S.optional(S.Boolean.pipe(T.Body("enable_sip"))),
           liveStreamOnStart: S.optional(S.Boolean.pipe(T.Body("live_stream_on_start"))),
           persistChat: S.optional(S.Boolean.pipe(T.Body("persist_chat"))),
           recordOnStart: S.optional(S.Boolean.pipe(T.Body("record_on_start"))),
-          recordingConfig: S.optional(__S(2529, __c79, 1).pipe(T.Body("recording_config"))),
+          recordingConfig: S.optional(__S(3203, __c100, 3).pipe(T.Body("recording_config"))),
           sessionKeepAliveTimeInSecs: S.optional(
             S.Number.pipe(T.Body("session_keep_alive_time_in_secs")),
           ),
@@ -14496,149 +13694,9 @@ function __c79(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ReplaceMeetingByIdMeetingRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          audioConfig: S.optional(S.NullOr(__S(3008, __c94, 0)).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            S.NullOr(__S(3009, __c94, 1)).pipe(T.Body("live_streaming_config")),
-          ),
-          maxSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            S.NullOr(__S(2976, __c93, 0)).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(S.NullOr(__S(2531, __c79, 3)).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(S.NullOr(__S(3012, __c94, 4)).pipe(T.Body("video_config"))),
-        }),
-      ).annotate({ identifier: "MeetingsReplaceMeetingByIdResponseDataRecordingConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          aiConfig: S.optional(S.NullOr(__S(3042, __c95, 2)).pipe(T.Body("ai_config"))),
-          liveStreamOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("live_stream_on_start"))),
-          persistChat: S.optional(S.NullOr(S.Boolean).pipe(T.Body("persist_chat"))),
-          recordOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("record_on_start"))),
-          recordingConfig: S.optional(
-            S.NullOr(__S(2532, __c79, 4)).pipe(T.Body("recording_config")),
-          ),
-          sessionKeepAliveTimeInSecs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("session_keep_alive_time_in_secs")),
-          ),
-          sip: S.optional(S.NullOr(__S(3013, __c94, 5))),
-          status: S.optional(S.NullOr(S.String)),
-          summarizeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("summarize_on_end"))),
-          title: S.optional(S.NullOr(S.String)),
-          transcribeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("transcribe_on_end"))),
-        }),
-      ).annotate({ identifier: "MeetingsReplaceMeetingByIdResponseData" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(2533, __c79, 5))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ReplaceMeetingByIdMeetingResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14648,14 +13706,14 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "ReplacePresetByIdRequestPermissionsPluginsConfigValue" });
     case 1:
-      return S.Record(S.String, __S(2560, __c80, 0));
+      return S.Record(S.String, __S(2592, __c81, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           canClose: S.Boolean.pipe(T.Body("can_close")),
           canEditConfig: S.Boolean.pipe(T.Body("can_edit_config")),
           canStart: S.Boolean.pipe(T.Body("can_start")),
-          config: __S(2561, __c80, 1),
+          config: __S(2593, __c81, 1),
         }),
       ).annotate({ identifier: "ReplacePresetByIdRequestPermissionsPlugins" });
     case 3:
@@ -14681,7 +13739,7 @@ function __c80(j: number): any {
           kickParticipant: S.Boolean.pipe(T.Body("kick_participant")),
           media: __S(104, __c3, 8),
           pinParticipant: S.Boolean.pipe(T.Body("pin_participant")),
-          plugins: __S(2562, __c80, 2),
+          plugins: __S(2594, __c81, 2),
           polls: __S(105, __c3, 9),
           recorderType: S.String.pipe(T.Body("recorder_type")),
           showParticipantList: S.Boolean.pipe(T.Body("show_participant_list")),
@@ -14702,7 +13760,7 @@ function __c80(j: number): any {
           presetId: S.String.pipe(T.Label("preset_id")),
           config: __S(226, __c7, 2),
           name: S.String,
-          permissions: __S(2563, __c80, 3),
+          permissions: __S(2595, __c81, 3),
           ui: __S(228, __c7, 4),
         })
           .pipe(
@@ -14722,14 +13780,14 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "ReplacePresetByIdResponseDataPermissionsPluginsConfigValue" });
     case 6:
-      return S.Record(S.String, __S(2565, __c80, 5));
+      return S.Record(S.String, __S(2597, __c81, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           canClose: S.Boolean.pipe(T.Body("can_close")),
           canEditConfig: S.Boolean.pipe(T.Body("can_edit_config")),
           canStart: S.Boolean.pipe(T.Body("can_start")),
-          config: __S(2566, __c80, 6),
+          config: __S(2598, __c81, 6),
         }),
       ).annotate({ identifier: "ReplacePresetByIdResponseDataPermissionsPlugins" });
     case 8:
@@ -14755,7 +13813,7 @@ function __c80(j: number): any {
           kickParticipant: S.Boolean.pipe(T.Body("kick_participant")),
           media: __S(104, __c3, 8),
           pinParticipant: S.Boolean.pipe(T.Body("pin_participant")),
-          plugins: __S(2567, __c80, 7),
+          plugins: __S(2599, __c81, 7),
           polls: __S(105, __c3, 9),
           recorderType: S.String.pipe(T.Body("recorder_type")),
           showParticipantList: S.Boolean.pipe(T.Body("show_participant_list")),
@@ -14781,7 +13839,7 @@ function __c80(j: number): any {
           config: __S(112, __c3, 16),
           createdAt: S.String.pipe(T.Body("created_at")),
           name: S.String,
-          permissions: __S(2568, __c80, 8),
+          permissions: __S(2600, __c81, 8),
           ui: __S(160, __c5, 0),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
@@ -14789,12 +13847,12 @@ function __c80(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2569, __c80, 9),
+          data: __S(2601, __c81, 9),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ReplacePresetByIdResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14818,7 +13876,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "ReplaceWebhookWebhookRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14827,7 +13885,7 @@ function __c82(j: number): any {
           appId: S.String.pipe(T.Label("app_id")),
           meetingId: S.String.pipe(T.Label("meeting_id")),
           name: S.optional(S.String),
-          videoConfig: S.optional(__S(3072, __c96, 0).pipe(T.Body("video_config"))),
+          videoConfig: S.optional(__S(3136, __c98, 0).pipe(T.Body("video_config"))),
         })
           .pipe(
             T.Http({
@@ -14853,12 +13911,12 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2625, __c82, 1),
+          data: __S(2657, __c83, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "StartLivestreamingAMeetingLivestreamResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14867,118 +13925,23 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "RecordingsStartRecordingsRequestInteractiveConfig" });
     case 1:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           meetingId: S.String.pipe(T.Body("meeting_id")),
           allowMultipleRecordings: S.optional(S.Boolean.pipe(T.Body("allow_multiple_recordings"))),
-          audioConfig: S.optional(__S(3104, __c97, 0).pipe(T.Body("audio_config"))),
+          audioConfig: S.optional(__S(3168, __c99, 0).pipe(T.Body("audio_config"))),
           fileNamePrefix: S.optional(S.String.pipe(T.Body("file_name_prefix"))),
-          interactiveConfig: S.optional(__S(2656, __c83, 0).pipe(T.Body("interactive_config"))),
+          interactiveConfig: S.optional(__S(2688, __c84, 0).pipe(T.Body("interactive_config"))),
           maxSeconds: S.optional(S.Number.pipe(T.Body("max_seconds"))),
           realtimekitBucketConfig: S.optional(
-            __S(2976, __c93, 0).pipe(T.Body("realtimekit_bucket_config")),
+            __S(3040, __c95, 0).pipe(T.Body("realtimekit_bucket_config")),
           ),
-          rtmpOutConfig: S.optional(__S(3105, __c97, 1).pipe(T.Body("rtmp_out_config"))),
-          storageConfig: S.optional(__S(2657, __c83, 1).pipe(T.Body("storage_config"))),
+          rtmpOutConfig: S.optional(__S(3169, __c99, 1).pipe(T.Body("rtmp_out_config"))),
+          storageConfig: S.optional(__S(3176, __c99, 8).pipe(T.Body("storage_config"))),
           url: S.optional(S.String),
-          videoConfig: S.optional(__S(3107, __c97, 3).pipe(T.Body("video_config"))),
+          videoConfig: S.optional(__S(3178, __c99, 10).pipe(T.Body("video_config"))),
         })
           .pipe(
             T.Http({
@@ -14989,130 +13952,9 @@ function __c83(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "StartRecordingsRecordingRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          audioDownloadUrl: S.String.pipe(T.Body("audio_download_url")),
-          downloadUrl: S.String.pipe(T.Body("download_url")),
-          downloadUrlExpiry: S.String.pipe(T.Body("download_url_expiry")),
-          fileSize: S.Number.pipe(T.Body("file_size")),
-          invokedTime: S.String.pipe(T.Body("invoked_time")),
-          outputFileName: S.String.pipe(T.Body("output_file_name")),
-          sessionId: S.String.pipe(T.Body("session_id")),
-          startedTime: S.String.pipe(T.Body("started_time")),
-          status: S.String,
-          stoppedTime: S.String.pipe(T.Body("stopped_time")),
-          recordingDuration: S.optional(S.NullOr(S.Number).pipe(T.Body("recording_duration"))),
-          startReason: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("start_reason"))),
-          stopReason: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("stop_reason"))),
-          storageConfig: S.optional(S.NullOr(__S(2659, __c83, 3)).pipe(T.Body("storage_config"))),
-        }),
-      ).annotate({ identifier: "RecordingsStartRecordingsResponseData" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(2660, __c83, 4))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "StartRecordingsRecordingResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15122,15 +13964,15 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "RecordingsStartTrackRecordingRequestLayersValue" });
     case 1:
-      return S.Record(S.String, __S(2688, __c84, 0));
+      return S.Record(S.String, __S(2720, __c85, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           meetingId: S.String.pipe(T.Body("meeting_id")),
-          layers: S.optional(__S(2689, __c84, 1)),
-          userIds: S.optional(__S(2496, __c78, 0).pipe(T.Body("user_ids"))),
+          layers: S.optional(__S(2721, __c85, 1)),
+          userIds: S.optional(__S(2528, __c79, 0).pipe(T.Body("user_ids"))),
         })
           .pipe(
             T.Http({
@@ -15150,12 +13992,12 @@ function __c84(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          data: S.optional(S.NullOr(__S(2723, __c85, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "StartTrackRecordingRecordingResponse" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15182,12 +14024,12 @@ function __c85(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2721, __c85, 1))),
+          data: S.optional(S.NullOr(__S(2753, __c86, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "StopLivestreamingAMeetingLivestreamResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15213,131 +14055,20 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UpdateAppByIdResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          audioConfig: S.optional(__S(3104, __c97, 0).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.String.pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            __S(3105, __c97, 1).pipe(T.Body("live_streaming_config")),
-          ),
-          maxSeconds: S.optional(S.Number.pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            __S(2976, __c93, 0).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(__S(2784, __c87, 0).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(__S(3107, __c97, 3).pipe(T.Body("video_config"))),
-        }),
-      ).annotate({ identifier: "MeetingsUpdateMeetingByIdRequestRecordingConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
           meetingId: S.String.pipe(T.Label("meeting_id")),
-          aiConfig: S.optional(__S(3138, __c98, 2).pipe(T.Body("ai_config"))),
+          aiConfig: S.optional(__S(3202, __c100, 2).pipe(T.Body("ai_config"))),
           enableSip: S.optional(S.Boolean.pipe(T.Body("enable_sip"))),
           liveStreamOnStart: S.optional(S.Boolean.pipe(T.Body("live_stream_on_start"))),
           persistChat: S.optional(S.Boolean.pipe(T.Body("persist_chat"))),
           recordOnStart: S.optional(S.Boolean.pipe(T.Body("record_on_start"))),
-          recordingConfig: S.optional(__S(2785, __c87, 1).pipe(T.Body("recording_config"))),
+          recordingConfig: S.optional(__S(3203, __c100, 3).pipe(T.Body("recording_config"))),
           sessionKeepAliveTimeInSecs: S.optional(
             S.Number.pipe(T.Body("session_keep_alive_time_in_secs")),
           ),
@@ -15355,149 +14086,9 @@ function __c87(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateMeetingByIdMeetingRequest" });
-    case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          audioConfig: S.optional(S.NullOr(__S(3008, __c94, 0)).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            S.NullOr(__S(3009, __c94, 1)).pipe(T.Body("live_streaming_config")),
-          ),
-          maxSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            S.NullOr(__S(2976, __c93, 0)).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(S.NullOr(__S(2787, __c87, 3)).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(S.NullOr(__S(3012, __c94, 4)).pipe(T.Body("video_config"))),
-        }),
-      ).annotate({ identifier: "MeetingsUpdateMeetingByIdResponseDataRecordingConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          aiConfig: S.optional(S.NullOr(__S(3042, __c95, 2)).pipe(T.Body("ai_config"))),
-          liveStreamOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("live_stream_on_start"))),
-          persistChat: S.optional(S.NullOr(S.Boolean).pipe(T.Body("persist_chat"))),
-          recordOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("record_on_start"))),
-          recordingConfig: S.optional(
-            S.NullOr(__S(2788, __c87, 4)).pipe(T.Body("recording_config")),
-          ),
-          sessionKeepAliveTimeInSecs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("session_keep_alive_time_in_secs")),
-          ),
-          sip: S.optional(S.NullOr(__S(3013, __c94, 5))),
-          status: S.optional(S.NullOr(S.String)),
-          summarizeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("summarize_on_end"))),
-          title: S.optional(S.NullOr(S.String)),
-          transcribeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("transcribe_on_end"))),
-        }),
-      ).annotate({ identifier: "MeetingsUpdateMeetingByIdResponseData" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(2789, __c87, 5))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateMeetingByIdMeetingResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15522,7 +14113,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "WebhooksGetAllWebhooksResponse" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15539,7 +14130,7 @@ function __c89(j: number): any {
           meetingId: S.String.pipe(T.Label("meeting_id")),
           customParticipantId: S.String.pipe(T.Body("custom_participant_id")),
           presetName: S.String.pipe(T.Body("preset_name")),
-          token: S.optional(__S(2848, __c89, 0)),
+          token: S.optional(__S(2880, __c90, 0)),
           name: S.optional(S.String),
           picture: S.optional(S.String),
         })
@@ -15554,7 +14145,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "AddParticipantMeetingRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15574,12 +14165,12 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2880, __c90, 0))),
+          data: S.optional(S.NullOr(__S(2912, __c91, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "AddParticipantMeetingResponse" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15613,135 +14204,24 @@ function __c91(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(2913, __c91, 1))),
+          data: S.optional(S.NullOr(__S(2945, __c92, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateIndependentLivestreamLivestreamResponse" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          audioConfig: S.optional(__S(3104, __c97, 0).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.String.pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            __S(3105, __c97, 1).pipe(T.Body("live_streaming_config")),
-          ),
-          maxSeconds: S.optional(S.Number.pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            __S(2976, __c93, 0).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(__S(2944, __c92, 0).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(__S(3107, __c97, 3).pipe(T.Body("video_config"))),
-        }),
-      ).annotate({ identifier: "MeetingsCreateRequestRecordingConfig" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           appId: S.String.pipe(T.Label("app_id")),
-          aiConfig: S.optional(__S(3138, __c98, 2).pipe(T.Body("ai_config"))),
+          aiConfig: S.optional(__S(3202, __c100, 2).pipe(T.Body("ai_config"))),
           enableSip: S.optional(S.Boolean.pipe(T.Body("enable_sip"))),
           liveStreamOnStart: S.optional(S.Boolean.pipe(T.Body("live_stream_on_start"))),
           persistChat: S.optional(S.Boolean.pipe(T.Body("persist_chat"))),
           recordOnStart: S.optional(S.Boolean.pipe(T.Body("record_on_start"))),
-          recordingConfig: S.optional(__S(2945, __c92, 1).pipe(T.Body("recording_config"))),
+          recordingConfig: S.optional(__S(3203, __c100, 3).pipe(T.Body("recording_config"))),
           sessionKeepAliveTimeInSecs: S.optional(
             S.Number.pipe(T.Body("session_keep_alive_time_in_secs")),
           ),
@@ -15758,149 +14238,140 @@ function __c92(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateMeetingRequest" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessKey: S.optional(S.NullOr(S.String).pipe(T.Body("access_key"))),
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.NullOr(S.String)),
+          host: S.optional(S.NullOr(S.String)),
+          password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          path: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+          privateKey: S.optional(
+            S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
+          ),
+          region: S.optional(S.NullOr(S.String)),
+          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          type: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfigStorageConfigCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessKey: S.Unknown.pipe(T.Body("access_key")),
+          region: S.Unknown,
+          secret: S.Unknown.pipe(T.SensitiveValue({})),
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.NullOr(S.String)),
+          host: S.optional(S.NullOr(S.String)),
+          password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          path: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+          privateKey: S.optional(
+            S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
+          ),
+          type: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfigStorageConfigCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accessKey: S.Unknown.pipe(T.Body("access_key")),
+          region: S.Unknown,
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.NullOr(S.String)),
+          host: S.optional(S.NullOr(S.String)),
+          password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          path: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+          privateKey: S.optional(
+            S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
+          ),
+          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          type: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfigStorageConfigCase2" });
     case 3:
-      return S.Unknown.pipe(
-        /*@__PURE__*/ T.UnionCases([
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "secret",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "region",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "privateKey",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "password",
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-          [
-            "accessKey",
-            "accountId",
-            "authMethod",
-            "bucket",
-            "host",
-            "password",
-            "path",
-            "port",
-            "privateKey",
-            "region",
-            "secret",
-            "type",
-            "username",
-          ],
-        ]),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          privateKey: S.String.pipe(T.Body("private_key"), T.SensitiveValue({})),
+          accessKey: S.optional(S.NullOr(S.String).pipe(T.Body("access_key"))),
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.NullOr(S.String)),
+          host: S.optional(S.NullOr(S.String)),
+          password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          path: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+          region: S.optional(S.NullOr(S.String)),
+          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          type: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfigStorageConfigCase3" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          audioConfig: S.optional(S.NullOr(__S(3008, __c94, 0)).pipe(T.Body("audio_config"))),
-          fileNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("file_name_prefix"))),
-          liveStreamingConfig: S.optional(
-            S.NullOr(__S(3009, __c94, 1)).pipe(T.Body("live_streaming_config")),
+          password: S.String.pipe(T.SensitiveValue({})),
+          accessKey: S.optional(S.NullOr(S.String).pipe(T.Body("access_key"))),
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.NullOr(S.String)),
+          host: S.optional(S.NullOr(S.String)),
+          path: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+          privateKey: S.optional(
+            S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
           ),
-          maxSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("max_seconds"))),
-          realtimekitBucketConfig: S.optional(
-            S.NullOr(__S(2976, __c93, 0)).pipe(T.Body("realtimekit_bucket_config")),
-          ),
-          storageConfig: S.optional(S.NullOr(__S(2947, __c92, 3)).pipe(T.Body("storage_config"))),
-          videoConfig: S.optional(S.NullOr(__S(3012, __c94, 4)).pipe(T.Body("video_config"))),
+          region: S.optional(S.NullOr(S.String)),
+          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          type: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfig" });
+      ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfigStorageConfigCase4" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-          aiConfig: S.optional(S.NullOr(__S(3042, __c95, 2)).pipe(T.Body("ai_config"))),
-          liveStreamOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("live_stream_on_start"))),
-          persistChat: S.optional(S.NullOr(S.Boolean).pipe(T.Body("persist_chat"))),
-          recordOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("record_on_start"))),
-          recordingConfig: S.optional(
-            S.NullOr(__S(2948, __c92, 4)).pipe(T.Body("recording_config")),
+          accessKey: S.String.pipe(T.Body("access_key")),
+          accountId: S.String.pipe(T.Body("account_id")),
+          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.NullOr(S.String)),
+          host: S.optional(S.NullOr(S.String)),
+          password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          path: S.optional(S.NullOr(S.String)),
+          port: S.optional(S.NullOr(S.Number)),
+          privateKey: S.optional(
+            S.NullOr(S.String).pipe(T.Body("private_key"), T.SensitiveValue({})),
           ),
-          sessionKeepAliveTimeInSecs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("session_keep_alive_time_in_secs")),
-          ),
-          sip: S.optional(S.NullOr(__S(3013, __c94, 5))),
-          status: S.optional(S.NullOr(S.String)),
-          summarizeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("summarize_on_end"))),
-          title: S.optional(S.NullOr(S.String)),
-          transcribeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("transcribe_on_end"))),
+          region: S.optional(S.NullOr(S.String)),
+          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          type: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MeetingsCreateResponseData" });
+      ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfigStorageConfigCase5" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(2949, __c92, 5))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateMeetingResponse" });
+      return S.Union([
+        __S(3008, __c94, 0),
+        __S(3009, __c94, 1),
+        __S(3010, __c94, 2),
+        __S(3011, __c94, 3),
+        __S(3012, __c94, 4),
+        __S(3013, __c94, 5),
+      ]);
   }
 }
-function __c93(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15910,7 +14381,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigRealtimekitBucketConfig" });
   }
 }
-function __c94(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15939,7 +14410,7 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           position: S.optional(S.NullOr(S.String)),
-          size: S.optional(S.NullOr(__S(3010, __c94, 2))),
+          size: S.optional(S.NullOr(__S(3074, __c96, 2))),
           url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfigVideoConfigWatermark" });
@@ -15949,11 +14420,27 @@ function __c94(j: number): any {
           codec: S.optional(S.NullOr(S.String)),
           exportFile: S.optional(S.NullOr(S.Boolean).pipe(T.Body("export_file"))),
           height: S.optional(S.NullOr(S.Number)),
-          watermark: S.optional(S.NullOr(__S(3011, __c94, 3))),
+          watermark: S.optional(S.NullOr(__S(3075, __c96, 3))),
           width: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfigVideoConfig" });
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          audioConfig: S.optional(S.NullOr(__S(3072, __c96, 0)).pipe(T.Body("audio_config"))),
+          fileNamePrefix: S.optional(S.NullOr(S.String).pipe(T.Body("file_name_prefix"))),
+          liveStreamingConfig: S.optional(
+            S.NullOr(__S(3073, __c96, 1)).pipe(T.Body("live_streaming_config")),
+          ),
+          maxSeconds: S.optional(S.NullOr(S.Number).pipe(T.Body("max_seconds"))),
+          realtimekitBucketConfig: S.optional(
+            S.NullOr(__S(3040, __c95, 0)).pipe(T.Body("realtimekit_bucket_config")),
+          ),
+          storageConfig: S.optional(S.NullOr(__S(3014, __c94, 6)).pipe(T.Body("storage_config"))),
+          videoConfig: S.optional(S.NullOr(__S(3076, __c96, 4)).pipe(T.Body("video_config"))),
+        }),
+      ).annotate({ identifier: "MeetingsCreateResponseDataRecordingConfig" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           password: S.String.pipe(T.SensitiveValue({})),
@@ -15963,7 +14450,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "MeetingsCreateResponseDataSip" });
   }
 }
-function __c95(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15976,7 +14463,7 @@ function __c95(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keywords: S.optional(S.NullOr(__S(2496, __c78, 0))),
+          keywords: S.optional(S.NullOr(__S(2528, __c79, 0))),
           language: S.optional(S.NullOr(S.String)),
           profanityFilter: S.optional(S.NullOr(S.Boolean).pipe(T.Body("profanity_filter"))),
         }),
@@ -15984,13 +14471,42 @@ function __c95(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          summarization: S.optional(S.NullOr(__S(3040, __c95, 0))),
-          transcription: S.optional(S.NullOr(__S(3041, __c95, 1))),
+          summarization: S.optional(S.NullOr(__S(3104, __c97, 0))),
+          transcription: S.optional(S.NullOr(__S(3105, __c97, 1))),
         }),
       ).annotate({ identifier: "MeetingsCreateResponseDataAiConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+          aiConfig: S.optional(S.NullOr(__S(3106, __c97, 2)).pipe(T.Body("ai_config"))),
+          liveStreamOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("live_stream_on_start"))),
+          persistChat: S.optional(S.NullOr(S.Boolean).pipe(T.Body("persist_chat"))),
+          recordOnStart: S.optional(S.NullOr(S.Boolean).pipe(T.Body("record_on_start"))),
+          recordingConfig: S.optional(
+            S.NullOr(__S(3077, __c96, 5)).pipe(T.Body("recording_config")),
+          ),
+          sessionKeepAliveTimeInSecs: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("session_keep_alive_time_in_secs")),
+          ),
+          sip: S.optional(S.NullOr(__S(3078, __c96, 6))),
+          status: S.optional(S.NullOr(S.String)),
+          summarizeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("summarize_on_end"))),
+          title: S.optional(S.NullOr(S.String)),
+          transcribeOnEnd: S.optional(S.NullOr(S.Boolean).pipe(T.Body("transcribe_on_end"))),
+        }),
+      ).annotate({ identifier: "MeetingsCreateResponseData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(3107, __c97, 3))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateMeetingResponse" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16001,7 +14517,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigVideoConfigWatermarkSize" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16020,24 +14536,141 @@ function __c97(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          accessKey: S.optional(S.String.pipe(T.Body("access_key"))),
+          accountId: S.optional(S.String.pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.String),
+          host: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          path: S.optional(S.String),
+          port: S.optional(S.Number),
+          privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
+          region: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigStorageConfigCase0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accessKey: S.Unknown.pipe(T.Body("access_key")),
+          region: S.Unknown,
+          secret: S.Unknown.pipe(T.SensitiveValue({})),
+          accountId: S.optional(S.String.pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.String),
+          host: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          path: S.optional(S.String),
+          port: S.optional(S.Number),
+          privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
+          type: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigStorageConfigCase1" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accessKey: S.Unknown.pipe(T.Body("access_key")),
+          region: S.Unknown,
+          accountId: S.optional(S.String.pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.String),
+          host: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          path: S.optional(S.String),
+          port: S.optional(S.Number),
+          privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigStorageConfigCase2" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          privateKey: S.String.pipe(T.Body("private_key"), T.SensitiveValue({})),
+          accessKey: S.optional(S.String.pipe(T.Body("access_key"))),
+          accountId: S.optional(S.String.pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.String),
+          host: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          path: S.optional(S.String),
+          port: S.optional(S.Number),
+          region: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigStorageConfigCase3" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.String.pipe(T.SensitiveValue({})),
+          accessKey: S.optional(S.String.pipe(T.Body("access_key"))),
+          accountId: S.optional(S.String.pipe(T.Body("account_id"))),
+          authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.String),
+          host: S.optional(S.String),
+          path: S.optional(S.String),
+          port: S.optional(S.Number),
+          privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
+          region: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigStorageConfigCase4" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          accessKey: S.String.pipe(T.Body("access_key")),
+          accountId: S.String.pipe(T.Body("account_id")),
+          authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
+          bucket: S.optional(S.String),
+          host: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          path: S.optional(S.String),
+          port: S.optional(S.Number),
+          privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
+          region: S.optional(S.String),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigStorageConfigCase5" });
+    case 8:
+      return S.Union([
+        __S(3170, __c99, 2),
+        __S(3171, __c99, 3),
+        __S(3172, __c99, 4),
+        __S(3173, __c99, 5),
+        __S(3174, __c99, 6),
+        __S(3175, __c99, 7),
+      ]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           position: S.optional(S.String),
-          size: S.optional(__S(3072, __c96, 0)),
+          size: S.optional(__S(3136, __c98, 0)),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigVideoConfigWatermark" });
-    case 3:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           codec: S.optional(S.String),
           exportFile: S.optional(S.Boolean.pipe(T.Body("export_file"))),
           height: S.optional(S.Number),
-          watermark: S.optional(__S(3106, __c97, 2)),
+          watermark: S.optional(__S(3177, __c99, 9)),
           width: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MeetingsCreateRequestRecordingConfigVideoConfig" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16050,7 +14683,7 @@ function __c98(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keywords: S.optional(__S(2496, __c78, 0)),
+          keywords: S.optional(__S(2528, __c79, 0)),
           language: S.optional(S.String),
           profanityFilter: S.optional(S.Boolean.pipe(T.Body("profanity_filter"))),
         }),
@@ -16058,10 +14691,26 @@ function __c98(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          summarization: S.optional(__S(3136, __c98, 0)),
-          transcription: S.optional(__S(3137, __c98, 1)),
+          summarization: S.optional(__S(3200, __c100, 0)),
+          transcription: S.optional(__S(3201, __c100, 1)),
         }),
       ).annotate({ identifier: "MeetingsCreateRequestAiConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          audioConfig: S.optional(__S(3168, __c99, 0).pipe(T.Body("audio_config"))),
+          fileNamePrefix: S.optional(S.String.pipe(T.Body("file_name_prefix"))),
+          liveStreamingConfig: S.optional(
+            __S(3169, __c99, 1).pipe(T.Body("live_streaming_config")),
+          ),
+          maxSeconds: S.optional(S.Number.pipe(T.Body("max_seconds"))),
+          realtimekitBucketConfig: S.optional(
+            __S(3040, __c95, 0).pipe(T.Body("realtimekit_bucket_config")),
+          ),
+          storageConfig: S.optional(__S(3176, __c99, 8).pipe(T.Body("storage_config"))),
+          videoConfig: S.optional(__S(3178, __c99, 10).pipe(T.Body("video_config"))),
+        }),
+      ).annotate({ identifier: "MeetingsCreateRequestRecordingConfig" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

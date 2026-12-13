@@ -442,6 +442,11 @@ export interface DataCatalogMetricsRefreshFromInsightCreateRequest {
   project_id: string;
   name: string;
 }
+export interface DataCatalogMetricSuggestionsRefreshCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface DataCatalogMetricSuggestionsRefreshCreateResponse {}
 export interface DataCatalogRelationshipProposalsAcceptCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -514,7 +519,7 @@ export interface AdjustedRun {
   /** True when a scout (scheduled agent) ran the query. */
   is_scout: boolean;
 }
-/** Agent queries that re-derived the metric. is_scout marks the ones a scout ran. */
+/** Agent queries that re-derived the metric. is_scout marks the ones a scout ran. Empty for a reader without query access. */
 export type MetricUsageAdjustedRunsList = Array<AdjustedRun>;
 /** * `metric_runs` - Metric runs * `conversations` - Conversations * `adjusted_runs` - Adjusted runs * `topics` - Topics * `table_sources` - Table sources * `uncovered` - Uncovered */
 export type UsageSectionEnum =
@@ -545,7 +550,7 @@ export interface MetricUsage {
   computed_at: string | null;
   /** Run counts. Null when the metric had no runs. */
   runs: MetricRunCounts | null;
-  /** Agent queries that re-derived the metric. is_scout marks the ones a scout ran. */
+  /** Agent queries that re-derived the metric. is_scout marks the ones a scout ran. Empty for a reader without query access. */
   adjusted_runs: MetricUsageAdjustedRunsList;
   /** Failed sections that these numbers read, so a missing count is not a zero. */
   failed_sections: MetricUsageFailedSectionsList;
@@ -655,7 +660,7 @@ export interface UsageSnapshot {
   created_at: string;
   /** The scan result, one key per section. The suggested metrics and the usage of each metric have their own endpoints. */
   payload: UsageSnapshotPayload;
-  /** How many of the scan's topics the payload leaves out for this reader. A topic is left out when its sessions read a table or view the reader is denied, or read data the scan could not trace to tables. */
+  /** How many of the scan's topics the payload leaves out for this reader. A reader without query access gets no topics. For other readers, a topic is left out when its sessions read a table or view the reader is denied, or read data the scan could not trace to tables. */
   hidden_topics: number;
 }
 export interface GetDataCatalogUsageSuggestedMetricsRequest {
@@ -738,7 +743,7 @@ export interface SuggestedMetric {
   /** Rank score from complexity and the people who built or viewed the measures. A higher score ranks first. 0 on scans before the score existed. */
   priority: number;
 }
-/** The rows of this page, highest rank first. */
+/** The rows of this page, highest rank first. Empty for a reader without query access. */
 export type SuggestedMetricsPageResultsList = Array<SuggestedMetric>;
 export interface SuggestedMetricsPage {
   /** Start of the scanned window. */
@@ -749,7 +754,7 @@ export interface SuggestedMetricsPage {
   computed_at: string | null;
   /** Rows that the reader may see and that match the search, across all pages. At most 70. */
   count: number;
-  /** The rows of this page, highest rank first. */
+  /** The rows of this page, highest rank first. Empty for a reader without query access. */
   results: SuggestedMetricsPageResultsList;
   /** Why the scan step that builds the list failed, or null when it did not fail. */
   failure_reason: string | null;
@@ -793,6 +798,66 @@ export interface PaginatedDataCatalogMetricList {
   next?: string | null | undefined;
   previous?: string | null | undefined;
   results: PaginatedDataCatalogMetricListResultsList;
+}
+export interface ListDataCatalogMetricSuggestionsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+/** The saved charts with the most people. */
+export type ProposedMetricChartsList = Array<ChartSource>;
+/** Web app areas that ran it outside a saved chart. */
+export type ProposedMetricSurfacesList = Array<SurfaceSource>;
+export interface ProposedMetric {
+  /** Proposed metric name. */
+  name: string;
+  /** What the proposed metric counts. */
+  description: string;
+  /** Proposed HogQL definition. */
+  definition: string;
+  /** Recurring measures that this proposal merges. */
+  measures: number;
+  /** Distinct people across the measures, without scouts. */
+  people: number;
+  /** Runs of the measure that a person saw, in the web app or an agent session. At least the built count. */
+  views: number;
+  /** Times a person or an agent wrote the most-built measure in the proposal, plus one per chart, notebook query or canvas query. */
+  built: number;
+  /** The saved charts with the most people. */
+  charts: ProposedMetricChartsList;
+  /** Saved charts that are not listed in charts. */
+  other_charts: number;
+  /** Web app areas that ran it outside a saved chart. */
+  surfaces: ProposedMetricSurfacesList;
+  /** Agent use, or null when no agent ran it. */
+  agents: AgentSource | null;
+  /** How hard the query is to write by hand: 1 low, 2 medium, 3 high, 0 when it does not parse. */
+  complexity: number;
+  /** Rank score from complexity, the people who built or viewed the measures, and how many measures the proposal merges. A higher score ranks first. */
+  priority: number;
+}
+export interface MetricSuggestion {
+  /** ID of the suggestion. */
+  id: string;
+  /** The proposed metric and the places where people use it. */
+  proposal: ProposedMetric;
+}
+/** The proposals with this name, most used first. Each variant has its own definition. */
+export type MetricSuggestionEntryVariantsList = Array<MetricSuggestion>;
+export interface MetricSuggestionEntry {
+  /** Name of the proposed metric. It is the name of the first variant. The other variants have the same name, up to case and separators such as spaces and underscores. */
+  name: string;
+  /** The proposals with this name, most used first. Each variant has its own definition. */
+  variants: MetricSuggestionEntryVariantsList;
+}
+/** The project's proposed metrics from the latest run, one entry per name, best first. A proposal is left out when it may read a table or view you can't access. */
+export type MetricSuggestionListResultsList = Array<MetricSuggestionEntry>;
+export interface MetricSuggestionList {
+  /** Whether proposed metrics are on for you. When false, results is empty and the refresh endpoint returns 404. */
+  enabled: boolean;
+  /** Whether you may query this project. When false, results is empty and the refresh endpoint returns 403. False when enabled is false. */
+  query_access: boolean;
+  /** The project's proposed metrics from the latest run, one entry per name, best first. A proposal is left out when it may read a table or view you can't access. */
+  results: MetricSuggestionListResultsList;
 }
 export interface ListDataCatalogRelationshipProposalsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -924,8 +989,8 @@ export const createDataCatalogCertification: API.OperationMethod<
   CreateDataCatalogCertificationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<CreateDataCatalogCertificationRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<DataCatalogCertification>,
+  input: __S(512, __c32, 0) as any as S.Schema<CreateDataCatalogCertificationRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DataCatalogCertification>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -942,8 +1007,8 @@ export const createDataCatalogCertificationsCertify: API.OperationMethod<
   CreateDataCatalogCertificationsCertifyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<CreateDataCatalogCertificationsCertifyRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<DataCatalogCertification>,
+  input: __S(560, __c35, 0) as any as S.Schema<CreateDataCatalogCertificationsCertifyRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DataCatalogCertification>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -960,8 +1025,8 @@ export const createDataCatalogCertificationsDeprecate: API.OperationMethod<
   CreateDataCatalogCertificationsDeprecateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CreateDataCatalogCertificationsDeprecateRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<DataCatalogCertification>,
+  input: __S(576, __c36, 0) as any as S.Schema<CreateDataCatalogCertificationsDeprecateRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DataCatalogCertification>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -978,8 +1043,8 @@ export const createDataCatalogMetrics: API.OperationMethod<
   CreateDataCatalogMetricsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<CreateDataCatalogMetricsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DataCatalogMetric>,
+  input: __S(592, __c37, 0) as any as S.Schema<CreateDataCatalogMetricsRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<DataCatalogMetric>,
   errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -996,8 +1061,8 @@ export const createDataCatalogMetricsRun: API.OperationMethod<
   CreateDataCatalogMetricsRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CreateDataCatalogMetricsRunRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<DataCatalogMetricRun>,
+  input: __S(624, __c39, 0) as any as S.Schema<CreateDataCatalogMetricsRunRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<DataCatalogMetricRun>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1014,8 +1079,8 @@ export const createDataCatalogRelationshipProposal: API.OperationMethod<
   CreateDataCatalogRelationshipProposalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<CreateDataCatalogRelationshipProposalRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DataCatalogRelationshipProposal>,
+  input: __S(656, __c41, 0) as any as S.Schema<CreateDataCatalogRelationshipProposalRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<DataCatalogRelationshipProposal>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1069,7 +1134,7 @@ export const dataCatalogMetricsApproveCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<DataCatalogMetricsApproveCreateRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DataCatalogMetric>,
+  output: __S(608, __c38, 0) as any as S.Schema<DataCatalogMetric>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1159,13 +1224,35 @@ export const dataCatalogMetricsRefreshFromInsightCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<DataCatalogMetricsRefreshFromInsightCreateRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DataCatalogMetric>,
+  output: __S(608, __c38, 0) as any as S.Schema<DataCatalogMetric>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DataCatalogMetricsRefreshFromInsightCreate",
+}));
+
+export type DataCatalogMetricSuggestionsRefreshCreateError =
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Start a run of proposed metrics for this project now. The run passes the same checks as the weekly run. */
+export const dataCatalogMetricSuggestionsRefreshCreate: API.OperationMethod<
+  DataCatalogMetricSuggestionsRefreshCreateRequest,
+  DataCatalogMetricSuggestionsRefreshCreateResponse,
+  DataCatalogMetricSuggestionsRefreshCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<DataCatalogMetricSuggestionsRefreshCreateRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<DataCatalogMetricSuggestionsRefreshCreateResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DataCatalogMetricSuggestionsRefreshCreate",
 }));
 
 export type DataCatalogRelationshipProposalsAcceptCreateError = PosthogOpError;
@@ -1176,8 +1263,8 @@ export const dataCatalogRelationshipProposalsAcceptCreate: API.OperationMethod<
   DataCatalogRelationshipProposalsAcceptCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DataCatalogRelationshipProposalsAcceptCreateRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DataCatalogRelationshipProposal>,
+  input: __S(208, __c13, 0) as any as S.Schema<DataCatalogRelationshipProposalsAcceptCreateRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<DataCatalogRelationshipProposal>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1194,8 +1281,8 @@ export const dataCatalogRelationshipProposalsRejectCreate: API.OperationMethod<
   DataCatalogRelationshipProposalsRejectCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DataCatalogRelationshipProposalsRejectCreateRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DataCatalogRelationshipProposal>,
+  input: __S(224, __c14, 0) as any as S.Schema<DataCatalogRelationshipProposalsRejectCreateRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<DataCatalogRelationshipProposal>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1212,8 +1299,8 @@ export const getDataCatalogCertification: API.OperationMethod<
   GetDataCatalogCertificationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetDataCatalogCertificationRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<DataCatalogCertification>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetDataCatalogCertificationRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DataCatalogCertification>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1230,8 +1317,8 @@ export const getDataCatalogMetricAvailability: API.OperationMethod<
   GetDataCatalogMetricAvailabilityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetDataCatalogMetricAvailabilityRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<MetricAvailability>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetDataCatalogMetricAvailabilityRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<MetricAvailability>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1248,8 +1335,8 @@ export const getDataCatalogMetrics: API.OperationMethod<
   GetDataCatalogMetricsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetDataCatalogMetricsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DataCatalogMetric>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetDataCatalogMetricsRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<DataCatalogMetric>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1266,8 +1353,8 @@ export const getDataCatalogMetricsUsage: API.OperationMethod<
   GetDataCatalogMetricsUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetDataCatalogMetricsUsageRequest>,
-  output: __S(275, __c17, 3) as any as S.Schema<MetricUsage>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetDataCatalogMetricsUsageRequest>,
+  output: __S(291, __c18, 3) as any as S.Schema<MetricUsage>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1284,8 +1371,8 @@ export const getDataCatalogPendingReview: API.OperationMethod<
   GetDataCatalogPendingReviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetDataCatalogPendingReviewRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<PendingReviewCounts>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetDataCatalogPendingReviewRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<PendingReviewCounts>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1302,8 +1389,8 @@ export const getDataCatalogRelationshipProposal: API.OperationMethod<
   GetDataCatalogRelationshipProposalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetDataCatalogRelationshipProposalRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DataCatalogRelationshipProposal>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetDataCatalogRelationshipProposalRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<DataCatalogRelationshipProposal>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1320,8 +1407,8 @@ export const getDataCatalogUsageLatest: API.OperationMethod<
   GetDataCatalogUsageLatestError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetDataCatalogUsageLatestRequest>,
-  output: __S(345, __c21, 9) as any as S.Schema<UsageSnapshot>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetDataCatalogUsageLatestRequest>,
+  output: __S(361, __c22, 9) as any as S.Schema<UsageSnapshot>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1338,8 +1425,8 @@ export const getDataCatalogUsageSuggestedMetrics: API.OperationMethod<
   GetDataCatalogUsageSuggestedMetricsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetDataCatalogUsageSuggestedMetricsRequest>,
-  output: __S(360, __c22, 8) as any as S.Schema<SuggestedMetricsPage>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetDataCatalogUsageSuggestedMetricsRequest>,
+  output: __S(371, __c23, 3) as any as S.Schema<SuggestedMetricsPage>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1356,8 +1443,8 @@ export const listDataCatalogCertifications: API.OperationMethod<
   ListDataCatalogCertificationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ListDataCatalogCertificationsRequest>,
-  output: __S(370, __c23, 2) as any as S.Schema<PaginatedDataCatalogCertificationList>,
+  input: __S(400, __c25, 0) as any as S.Schema<ListDataCatalogCertificationsRequest>,
+  output: __S(402, __c25, 2) as any as S.Schema<PaginatedDataCatalogCertificationList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1374,14 +1461,32 @@ export const listDataCatalogMetrics: API.OperationMethod<
   ListDataCatalogMetricsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ListDataCatalogMetricsRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<PaginatedDataCatalogMetricList>,
+  input: __S(416, __c26, 0) as any as S.Schema<ListDataCatalogMetricsRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<PaginatedDataCatalogMetricList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDataCatalogMetrics",
+}));
+
+export type ListDataCatalogMetricSuggestionsError = PosthogOpError;
+/** The project's proposed metrics that you may see. enabled says whether proposed metrics are on for you. */
+export const listDataCatalogMetricSuggestions: API.OperationMethod<
+  ListDataCatalogMetricSuggestionsRequest,
+  MetricSuggestionList,
+  ListDataCatalogMetricSuggestionsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(432, __c27, 0) as any as S.Schema<ListDataCatalogMetricSuggestionsRequest>,
+  output: __S(438, __c27, 6) as any as S.Schema<MetricSuggestionList>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDataCatalogMetricSuggestions",
 }));
 
 export type ListDataCatalogRelationshipProposalsError = PosthogOpError;
@@ -1392,8 +1497,8 @@ export const listDataCatalogRelationshipProposals: API.OperationMethod<
   ListDataCatalogRelationshipProposalsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ListDataCatalogRelationshipProposalsRequest>,
-  output: __S(402, __c25, 2) as any as S.Schema<PaginatedDataCatalogRelationshipProposalList>,
+  input: __S(448, __c28, 0) as any as S.Schema<ListDataCatalogRelationshipProposalsRequest>,
+  output: __S(450, __c28, 2) as any as S.Schema<PaginatedDataCatalogRelationshipProposalList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1410,8 +1515,8 @@ export const listDataCatalogUsage: API.OperationMethod<
   ListDataCatalogUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<ListDataCatalogUsageRequest>,
-  output: __S(419, __c26, 3) as any as S.Schema<ListDataCatalogUsageResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<ListDataCatalogUsageRequest>,
+  output: __S(467, __c29, 3) as any as S.Schema<ListDataCatalogUsageResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1428,8 +1533,8 @@ export const updateDataCatalogMetrics: API.OperationMethod<
   UpdateDataCatalogMetricsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<UpdateDataCatalogMetricsRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DataCatalogMetric>,
+  input: __S(480, __c30, 0) as any as S.Schema<UpdateDataCatalogMetricsRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<DataCatalogMetric>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1446,8 +1551,8 @@ export const updateDataCatalogMetricsPartial: API.OperationMethod<
   UpdateDataCatalogMetricsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<UpdateDataCatalogMetricsPartialRequest>,
-  output: __S(560, __c35, 0) as any as S.Schema<DataCatalogMetric>,
+  input: __S(496, __c31, 0) as any as S.Schema<UpdateDataCatalogMetricsPartialRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<DataCatalogMetric>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1549,7 +1654,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          names: __S(592, __c37, 0),
+          names: __S(640, __c40, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1583,7 +1688,7 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(560, __c35, 0));
+      return S.Array(__S(608, __c38, 0));
   }
 }
 function __c8(j: number): any {
@@ -1592,7 +1697,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          names: __S(592, __c37, 0),
+          names: __S(640, __c40, 0),
           owner: S.NullOr(S.String),
         }).pipe(
           T.Http({
@@ -1617,7 +1722,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          names: __S(592, __c37, 0),
+          names: __S(640, __c40, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1629,7 +1734,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deleted: __S(592, __c37, 0),
+          deleted: __S(640, __c40, 0),
           skipped: __S(97, __c6, 1),
         }),
       ).annotate({ identifier: "DataCatalogMetricBulkDelete" });
@@ -1675,6 +1780,22 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/data_catalog/metric_suggestions/refresh/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DataCatalogMetricSuggestionsRefreshCreateRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1686,7 +1807,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DataCatalogRelationshipProposalsAcceptCreateRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1704,7 +1825,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DataCatalogRelationshipProposalsRejectCreateRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1721,7 +1842,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetDataCatalogCertificationRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1743,7 +1864,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "MetricAvailability" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1760,7 +1881,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetDataCatalogMetricsRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1790,7 +1911,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "AdjustedRun" });
     case 2:
-      return S.Array(__S(273, __c17, 1));
+      return S.Array(__S(289, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1799,14 +1920,14 @@ function __c17(j: number): any {
           window_start: S.String,
           window_end: S.String,
           computed_at: S.NullOr(S.String),
-          runs: S.NullOr(__S(289, __c18, 1)),
-          adjusted_runs: __S(274, __c17, 2),
-          failed_sections: __S(291, __c18, 3),
+          runs: S.NullOr(__S(305, __c19, 1)),
+          adjusted_runs: __S(290, __c18, 2),
+          failed_sections: __S(307, __c19, 3),
         }),
       ).annotate({ identifier: "MetricUsage" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
@@ -1814,7 +1935,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metric_id: S.String,
-          direct_runs: __S(288, __c18, 0),
+          direct_runs: __S(304, __c19, 0),
           direct_people: S.Number,
           scout_runs: S.Number,
         }),
@@ -1827,10 +1948,10 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "SectionFailure" });
     case 3:
-      return S.Array(__S(290, __c18, 2));
+      return S.Array(__S(306, __c19, 2));
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1854,7 +1975,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PendingReviewCounts" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1871,7 +1992,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetDataCatalogRelationshipProposalRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1886,7 +2007,7 @@ function __c21(j: number): any {
         ),
       ).annotate({ identifier: "GetDataCatalogUsageLatestRequest" });
     case 1:
-      return S.Array(__S(289, __c18, 1));
+      return S.Array(__S(305, __c19, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1902,11 +2023,11 @@ function __c21(j: number): any {
           description: S.String,
           session_count: S.Number,
           people: S.Number,
-          coverage: __S(338, __c21, 2),
+          coverage: __S(354, __c22, 2),
         }),
       ).annotate({ identifier: "TopicCluster" });
     case 4:
-      return S.Array(__S(339, __c21, 3));
+      return S.Array(__S(355, __c22, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1927,15 +2048,15 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "TableSource" });
     case 7:
-      return S.Array(__S(342, __c21, 6));
+      return S.Array(__S(358, __c22, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          metric_runs: S.NullOr(__S(337, __c21, 1)),
-          topics: S.NullOr(__S(340, __c21, 4)),
-          topic_sessions: S.NullOr(__S(341, __c21, 5)),
-          table_sources: S.NullOr(__S(343, __c21, 7)),
-          failed_sections: __S(291, __c18, 3),
+          metric_runs: S.NullOr(__S(353, __c22, 1)),
+          topics: S.NullOr(__S(356, __c22, 4)),
+          topic_sessions: S.NullOr(__S(357, __c22, 5)),
+          table_sources: S.NullOr(__S(359, __c22, 7)),
+          failed_sections: __S(307, __c19, 3),
         }),
       ).annotate({ identifier: "UsageSnapshotPayload" });
     case 9:
@@ -1949,13 +2070,13 @@ function __c21(j: number): any {
           judge_model: S.String,
           computed_at: S.NullOr(S.String),
           created_at: S.String,
-          payload: __S(344, __c21, 8),
+          payload: __S(360, __c22, 8),
           hidden_topics: S.Number,
         }),
       ).annotate({ identifier: "UsageSnapshot" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1975,36 +2096,6 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          insight_short_id: S.String,
-          insight_name: S.String,
-          dashboard_id: S.NullOr(S.Number),
-          dashboard_name: S.NullOr(S.String),
-          people: S.Number,
-        }),
-      ).annotate({ identifier: "ChartSource" });
-    case 2:
-      return S.Array(__S(353, __c22, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          product: S.String,
-          people: S.Number,
-          runs: S.Number,
-        }),
-      ).annotate({ identifier: "SurfaceSource" });
-    case 4:
-      return S.Array(__S(355, __c22, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          people: S.Number,
-          sessions: S.Number,
-          runs: S.Number,
-        }),
-      ).annotate({ identifier: "AgentSource" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           key: S.String,
           name: S.NullOr(S.String),
           measure: S.NullOr(S.String),
@@ -2016,30 +2107,64 @@ function __c22(j: number): any {
           people: S.Number,
           views: S.Number,
           built: S.Number,
-          charts: __S(354, __c22, 2),
+          charts: __S(385, __c24, 1),
           other_charts: S.Number,
-          surfaces: __S(356, __c22, 4),
-          agents: S.NullOr(__S(357, __c22, 5)),
+          surfaces: __S(387, __c24, 3),
+          agents: S.NullOr(__S(388, __c24, 4)),
           complexity: S.Number,
           priority: S.Number,
         }),
       ).annotate({ identifier: "SuggestedMetric" });
-    case 7:
-      return S.Array(__S(358, __c22, 6));
-    case 8:
+    case 2:
+      return S.Array(__S(369, __c23, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           window_start: S.String,
           window_end: S.String,
           computed_at: S.NullOr(S.String),
           count: S.Number,
-          results: __S(359, __c22, 7),
+          results: __S(370, __c23, 2),
           failure_reason: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "SuggestedMetricsPage" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          insight_short_id: S.String,
+          insight_name: S.String,
+          dashboard_id: S.NullOr(S.Number),
+          dashboard_name: S.NullOr(S.String),
+          people: S.Number,
+        }),
+      ).annotate({ identifier: "ChartSource" });
+    case 1:
+      return S.Array(__S(384, __c24, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          product: S.String,
+          people: S.Number,
+          runs: S.Number,
+        }),
+      ).annotate({ identifier: "SurfaceSource" });
+    case 3:
+      return S.Array(__S(386, __c24, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          people: S.Number,
+          sessions: S.Number,
+          runs: S.Number,
+        }),
+      ).annotate({ identifier: "AgentSource" });
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2058,19 +2183,19 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListDataCatalogCertificationsRequest" });
     case 1:
-      return S.Array(__S(480, __c30, 0));
+      return S.Array(__S(528, __c33, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(369, __c23, 1),
+          results: __S(401, __c25, 1),
         }),
       ).annotate({ identifier: "PaginatedDataCatalogCertificationList" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2100,7 +2225,67 @@ function __c24(j: number): any {
       ).annotate({ identifier: "PaginatedDataCatalogMetricList" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/data_catalog/metric_suggestions/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDataCatalogMetricSuggestionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.String,
+          definition: S.String,
+          measures: S.Number,
+          people: S.Number,
+          views: S.Number,
+          built: S.Number,
+          charts: __S(385, __c24, 1),
+          other_charts: S.Number,
+          surfaces: __S(387, __c24, 3),
+          agents: S.NullOr(__S(388, __c24, 4)),
+          complexity: S.Number,
+          priority: S.Number,
+        }),
+      ).annotate({ identifier: "ProposedMetric" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          proposal: __S(433, __c27, 1),
+        }),
+      ).annotate({ identifier: "MetricSuggestion" });
+    case 3:
+      return S.Array(__S(434, __c27, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          variants: __S(435, __c27, 3),
+        }),
+      ).annotate({ identifier: "MetricSuggestionEntry" });
+    case 5:
+      return S.Array(__S(436, __c27, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          query_access: S.Boolean,
+          results: __S(437, __c27, 5),
+        }),
+      ).annotate({ identifier: "MetricSuggestionList" });
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2120,19 +2305,19 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "ListDataCatalogRelationshipProposalsRequest" });
     case 1:
-      return S.Array(__S(624, __c39, 0));
+      return S.Array(__S(672, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(401, __c25, 1),
+          results: __S(449, __c28, 1),
         }),
       ).annotate({ identifier: "PaginatedDataCatalogRelationshipProposalList" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2160,14 +2345,14 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "UsageSnapshotSummary" });
     case 2:
-      return S.Array(__S(417, __c26, 1));
+      return S.Array(__S(465, __c29, 1));
     case 3:
-      return S.suspend(() => __S(418, __c26, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(466, __c29, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDataCatalogUsageResponse",
       });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2178,7 +2363,7 @@ function __c27(j: number): any {
           description: S.String,
           unit: S.optional(S.String),
           owner: S.optional(S.NullOr(S.String)),
-          definition: S.optional(S.NullOr(__S(496, __c31, 0))),
+          definition: S.optional(S.NullOr(__S(544, __c34, 0))),
           source_insight_short_id: S.optional(S.NullOr(S.String)),
           created_source: S.optional(S.String),
           ai_model: S.optional(S.String),
@@ -2193,7 +2378,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateDataCatalogMetricsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2204,7 +2389,7 @@ function __c28(j: number): any {
           description: S.optional(S.String),
           unit: S.optional(S.String),
           owner: S.optional(S.NullOr(S.String)),
-          definition: S.optional(S.NullOr(__S(496, __c31, 0))),
+          definition: S.optional(S.NullOr(__S(544, __c34, 0))),
           source_insight_short_id: S.optional(S.NullOr(S.String)),
           created_source: S.optional(S.String),
           ai_model: S.optional(S.String),
@@ -2219,7 +2404,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdateDataCatalogMetricsPartialRequest" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2241,7 +2426,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateDataCatalogCertificationRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2254,7 +2439,7 @@ function __c30(j: number): any {
           status: S.String,
           proposed_status: S.String,
           notes: S.optional(S.String),
-          certified_by: S.NullOr(__S(497, __c31, 1)),
+          certified_by: S.NullOr(__S(545, __c34, 1)),
           certified_at: S.NullOr(S.String),
           created_by: S.NullOr(S.Number),
           created_at: S.String,
@@ -2262,7 +2447,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DataCatalogCertification" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -2277,13 +2462,13 @@ function __c31(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(496, __c31, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(544, __c34, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2300,7 +2485,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "CreateDataCatalogCertificationsCertifyRequest" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2317,7 +2502,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateDataCatalogCertificationsDeprecateRequest" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2328,7 +2513,7 @@ function __c34(j: number): any {
           description: S.String,
           unit: S.optional(S.String),
           owner: S.optional(S.NullOr(S.String)),
-          definition: S.optional(S.NullOr(__S(496, __c31, 0))),
+          definition: S.optional(S.NullOr(__S(544, __c34, 0))),
           source_insight_short_id: S.optional(S.NullOr(S.String)),
           created_source: S.optional(S.String),
           ai_model: S.optional(S.String),
@@ -2344,7 +2529,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "CreateDataCatalogMetricsRequest" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2355,27 +2540,27 @@ function __c35(j: number): any {
           description: S.String,
           unit: S.optional(S.String),
           owner: S.optional(S.NullOr(S.String)),
-          definition: S.optional(S.NullOr(__S(496, __c31, 0))),
+          definition: S.optional(S.NullOr(__S(544, __c34, 0))),
           definition_kind: S.NullOr(S.String),
           referenced_table_names: S.Unknown,
           status: S.String,
           is_drifted: S.Boolean,
           match_reason: S.NullOr(S.String),
           approved_at: S.NullOr(S.String),
-          approved_by: S.NullOr(__S(497, __c31, 1)),
+          approved_by: S.NullOr(__S(545, __c34, 1)),
           source_insight_short_id: S.optional(S.NullOr(S.String)),
           last_run_at: S.NullOr(S.String),
           created_source: S.optional(S.String),
           ai_model: S.optional(S.String),
           reasoning: S.optional(S.String),
-          created_by: __S(497, __c31, 1),
+          created_by: __S(545, __c34, 1),
           created_at: S.String,
           updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DataCatalogMetric" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2404,7 +2589,7 @@ function __c36(j: number): any {
           unit: S.NullOr(S.String),
           kind: S.NullOr(S.String),
           results: S.Unknown,
-          columns: S.NullOr(__S(592, __c37, 0)),
+          columns: S.NullOr(__S(640, __c40, 0)),
           compiled_query: S.NullOr(S.String),
           query_status: S.Unknown,
           has_more: S.Boolean,
@@ -2417,13 +2602,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DataCatalogMetricRun" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2447,7 +2632,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreateDataCatalogRelationshipProposalRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2462,7 +2647,7 @@ function __c39(j: number): any {
           reasoning: S.optional(S.String),
           evidence: S.optional(S.Unknown),
           status: S.String,
-          reviewed_by: S.NullOr(__S(497, __c31, 1)),
+          reviewed_by: S.NullOr(__S(545, __c34, 1)),
           reviewed_at: S.NullOr(S.String),
           rejection_reason: S.String,
           created_join: S.NullOr(S.String),
