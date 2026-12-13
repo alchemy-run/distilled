@@ -107,6 +107,38 @@ export interface ServiceClickhouseSettingDeleteResponse {
   /** Warnings about how the reset takes effect, such as a ClickHouse server rollout restart. Omitted when the setting was not configured. */
   warnings?: ServiceClickhouseSettingDeleteResponseWarningsList | undefined;
 }
+export interface GetInstanceByocConnectionEndpointRequest {
+  /** ID of the requested organization. */
+  organizationId: string;
+  /** ID of the requested service. */
+  serviceId: string;
+}
+/** Endpoint protocol: 'https', 'nativesecure', 'mysql'. */
+export type ServiceEndpointProtocol = "https" | "nativesecure" | "mysql";
+export interface ServiceEndpoint {
+  /** Endpoint protocol: 'https', 'nativesecure', 'mysql'. */
+  protocol?: ServiceEndpointProtocol | undefined;
+  /** Service host name */
+  host?: string | undefined;
+  /** Numeric port */
+  port?: number | undefined;
+  /** Optional username for the endpoint */
+  username?: string | null | undefined;
+}
+/** Endpoints on the public load balancer. Present only when the public load balancer is enabled on the BYOC infrastructure. */
+export type ByocConnectionEndpointsPublicLbList = Array<ServiceEndpoint>;
+/** Endpoints on the private load balancer. Present only when the private load balancer is enabled on the BYOC infrastructure. */
+export type ByocConnectionEndpointsPrivateLbList = Array<ServiceEndpoint>;
+/** Endpoints reachable through PrivateLink. Present only when PrivateLink is enabled on the BYOC infrastructure. */
+export type ByocConnectionEndpointsPrivateLinkList = Array<ServiceEndpoint>;
+export interface ByocConnectionEndpoints {
+  /** Endpoints on the public load balancer. Present only when the public load balancer is enabled on the BYOC infrastructure. */
+  publicLb?: ByocConnectionEndpointsPublicLbList | undefined;
+  /** Endpoints on the private load balancer. Present only when the private load balancer is enabled on the BYOC infrastructure. */
+  privateLb?: ByocConnectionEndpointsPrivateLbList | undefined;
+  /** Endpoints reachable through PrivateLink. Present only when PrivateLink is enabled on the BYOC infrastructure. */
+  privateLink?: ByocConnectionEndpointsPrivateLinkList | undefined;
+}
 export interface GetJwtProviderRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -247,8 +279,8 @@ export const deleteJwtProvider: API.OperationMethod<
   DeleteJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteJwtProviderRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<DeleteJwtProviderResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteJwtProviderRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<DeleteJwtProviderResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -265,14 +297,32 @@ export const deleteServiceClickHouseSetting: API.OperationMethod<
   DeleteServiceClickHouseSettingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteServiceClickHouseSettingRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<ServiceClickhouseSettingDeleteResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteServiceClickHouseSettingRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<ServiceClickhouseSettingDeleteResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteServiceClickHouseSetting",
+}));
+
+export type GetInstanceByocConnectionEndpointError = ClickHouseCloudOpError;
+/** Get BYOC connection endpoints **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the hostnames and ports to connect to a BYOC service through each enabled path: the public load balancer, the private load balancer, and PrivateLink. Turn the paths on and off with the BYOC infrastructure update endpoint. Returns 400 for a service that does not run on BYOC infrastructure. */
+export const getInstanceByocConnectionEndpoint: API.OperationMethod<
+  GetInstanceByocConnectionEndpointRequest,
+  ByocConnectionEndpoints,
+  GetInstanceByocConnectionEndpointError,
+  ClickHouseCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<GetInstanceByocConnectionEndpointRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<ByocConnectionEndpoints>,
+  errors: [],
+  serviceErrors: ClickHouseCloudServiceErrors,
+  protocol: ClickHouseCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceByocConnectionEndpoint",
 }));
 
 export type GetJwtProviderError = FeatureUnavailable | ClickHouseCloudOpError;
@@ -283,7 +333,7 @@ export const getJwtProvider: API.OperationMethod<
   GetJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetJwtProviderRequest>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetJwtProviderRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<JwtProvider>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
@@ -301,8 +351,8 @@ export const getServiceClickHouseSetting: API.OperationMethod<
   GetServiceClickHouseSettingError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetServiceClickHouseSettingRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<ServiceClickhouseSetting>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetServiceClickHouseSettingRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<ServiceClickhouseSetting>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -319,8 +369,8 @@ export const getServiceClickHouseSettingsSchema: API.OperationMethod<
   GetServiceClickHouseSettingsSchemaError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetServiceClickHouseSettingsSchemaRequest>,
-  output: __S(84, __c10, 4) as any as S.Schema<ServiceClickhouseSettingsSchema>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetServiceClickHouseSettingsSchemaRequest>,
+  output: __S(100, __c12, 4) as any as S.Schema<ServiceClickhouseSettingsSchema>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -337,8 +387,8 @@ export const listJwtProviders: API.OperationMethod<
   ListJwtProvidersError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListJwtProvidersRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<ListJwtProvidersResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListJwtProvidersRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<ListJwtProvidersResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -355,8 +405,8 @@ export const listServiceClickHouseSettings: API.OperationMethod<
   ListServiceClickHouseSettingsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<ListServiceClickHouseSettingsRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<ServiceClickhouseSettingsList>,
+  input: __S(112, __c14, 0) as any as S.Schema<ListServiceClickHouseSettingsRequest>,
+  output: __S(114, __c14, 2) as any as S.Schema<ServiceClickhouseSettingsList>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -373,7 +423,7 @@ export const updateJwtProvider: API.OperationMethod<
   UpdateJwtProviderError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<UpdateJwtProviderRequest>,
+  input: __S(16, __c2, 0) as any as S.Schema<UpdateJwtProviderRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<JwtProvider>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
@@ -391,8 +441,8 @@ export const updateServiceClickHouseSettings: API.OperationMethod<
   UpdateServiceClickHouseSettingsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c2, 2) as any as S.Schema<UpdateServiceClickHouseSettingsRequest>,
-  output: __S(19, __c2, 3) as any as S.Schema<ServiceClickhouseSettingsPatchResponse>,
+  input: __S(26, __c3, 2) as any as S.Schema<UpdateServiceClickHouseSettingsRequest>,
+  output: __S(27, __c3, 3) as any as S.Schema<ServiceClickhouseSettingsPatchResponse>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -441,7 +491,29 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(72, __c9, 0));
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+          jwtProviderName: S.String.pipe(T.Label()),
+          issuer: S.String,
+          audience: S.String,
+          jwksUrl: S.String,
+          rolesClaim: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders/{jwtProviderName}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateJwtProviderRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(88, __c11, 0));
     case 1:
       return S.Array(S.String);
     case 2:
@@ -449,8 +521,8 @@ function __c2(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           serviceId: S.String.pipe(T.Label()),
-          settings: S.optional(__S(16, __c2, 0)),
-          resetSettings: S.optional(__S(17, __c2, 1)),
+          settings: S.optional(__S(24, __c3, 0)),
+          resetSettings: S.optional(__S(25, __c3, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -462,13 +534,13 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(16, __c2, 0)),
-          warnings: S.optional(__S(41, __c5, 1)),
+          settings: S.optional(__S(24, __c3, 0)),
+          warnings: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingsPatchResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -493,7 +565,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteJwtProviderResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -512,12 +584,12 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          warnings: S.optional(__S(41, __c5, 1)),
+          warnings: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingDeleteResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -527,10 +599,46 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingWarning" });
     case 1:
-      return S.Array(__S(40, __c5, 0));
+      return S.Array(__S(48, __c6, 0));
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          serviceId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/organizations/{organizationId}/services/{serviceId}/byocConnectionEndpoints",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetInstanceByocConnectionEndpointRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          protocol: S.optional(S.String),
+          host: S.optional(S.String),
+          port: S.optional(S.Number),
+          username: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ServiceEndpoint" });
+    case 2:
+      return S.Array(__S(57, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          publicLb: S.optional(__S(58, __c7, 2)),
+          privateLb: S.optional(__S(58, __c7, 2)),
+          privateLink: S.optional(__S(58, __c7, 2)),
+        }),
+      ).annotate({ identifier: "ByocConnectionEndpoints" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -548,7 +656,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetJwtProviderRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -566,24 +674,24 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetServiceClickHouseSettingRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          value: S.optional(__S(72, __c9, 0)),
+          value: S.optional(__S(88, __c11, 0)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSetting" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.String, S.Number]);
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -606,23 +714,23 @@ function __c10(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           description: S.optional(S.String),
-          enum: S.optional(__S(81, __c10, 1)),
+          enum: S.optional(__S(97, __c12, 1)),
           warning: S.optional(S.String),
           deprecationNotice: S.optional(S.String),
           example: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingSchemaEntry" });
     case 3:
-      return S.Array(__S(82, __c10, 2));
+      return S.Array(__S(98, __c12, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(83, __c10, 3)),
+          settings: S.optional(__S(99, __c12, 3)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingsSchema" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -640,12 +748,12 @@ function __c11(j: number): any {
     case 1:
       return S.Array(__S(8, __c1, 0));
     case 2:
-      return S.suspend(() => __S(89, __c11, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(105, __c13, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListJwtProvidersResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -661,35 +769,13 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListServiceClickHouseSettingsRequest" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          settings: S.optional(__S(97, __c12, 1)),
+          settings: S.optional(__S(113, __c14, 1)),
         }),
       ).annotate({ identifier: "ServiceClickhouseSettingsList" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organizationId: S.String.pipe(T.Label()),
-          serviceId: S.String.pipe(T.Label()),
-          jwtProviderName: S.String.pipe(T.Label()),
-          issuer: S.String,
-          audience: S.String,
-          jwksUrl: S.String,
-          rolesClaim: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders/{jwtProviderName}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateJwtProviderRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
