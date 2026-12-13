@@ -117,42 +117,6 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** An object encapsulating different ways of representing an image. Currently supported representations: * An image fetched from a URI. Additional representations might be supported in the future. */
-export interface ElementsImage {
-  /** Required. The URI of the image. Must be a publicly accessible URI so that Chat can fetch and display it. */
-  imageUri?: string | undefined;
-}
-/** A snippet object representing an excerpt from a larger corpus. */
-export interface Snippet {
-  /** Optional. A short plaintext excerpt directly from the corpus that is rendered in the citation hover card or source preview. When footer sources are automatically populated from inline `citations` (because `Elements.cited_sources` is not set), snippets are omitted from the deduplicated footer sources. Does not support markdown format, and must not exceed 1,000 characters. */
-  text?: string | undefined;
-  /** Optional. Image preview of the snippet provided as an input when creating the citation. */
-  imagePreview?: ElementsImage | undefined;
-}
-/** A footer for a source, used for attribution. */
-export interface Footer {
-  /** Optional. The plaintext to display in the footer. Does not support markdown format. */
-  text?: string | undefined;
-}
-/** A reference to a source of information. */
-export interface CitedSource {
-  /** Optional. Snippet containing information directly from the source. */
-  snippet?: Snippet | undefined;
-  /** Optional. Additional information to show alongside the snippet in the form of a footer. */
-  footer?: Footer | undefined;
-  /** Required. The plaintext title of the `CitedSource`. Does not support markdown format. */
-  title?: string | undefined;
-  /** Required. The URI pointing to the resource referenced by this `CitedSource`. */
-  uri?: string | undefined;
-}
-export type CitedSourceList = Array<CitedSource>;
-/** Citations are inline references that can provide users more detailed information about the inline reference. Corresponding inline citations should be present in the message text in a markup format of `{text}`. Citations are only supported when the message's `markup_syntax` is set to `MARKDOWN`. Unreferenced citations in `Elements.citations` (those without a matching `` tag in the message text) are ignored and do not cause the message to be rejected. */
-export interface Citation {
-  /** Required. The ID of the citation. This ID is defined by the app creating the citation and must match the `data-id` attribute of the `` tag in the message text. Must contain only ASCII letters and numbers, and less than 63 characters. */
-  id?: string | undefined;
-  /** Optional. A list of sources that are relevant to the citation. Sources are displayed in the citation hover card. */
-  citedSources?: CitedSourceList | undefined;
-}
 /** An individual step entry performed by a Chat app while generating a message. */
 export interface Step {
   /** Optional. Plain-text description of the step. */
@@ -160,50 +124,40 @@ export interface Step {
   /** Required. Plain-text title of the step. */
   title?: string | undefined;
 }
-/** A [Google Material Icon](https://fonts.google.com/icons), which includes over 2500+ options. For example, to display a [checkbox icon](https://fonts.google.com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048) with customized weight and grade, write the following: ``` { "name": "check_box", "fill": true, "weight": 300, "grade": -25 } ``` [Google Chat apps](https://developers.google.com/workspace/chat): */
-export interface GoogleAppsCardV1MaterialIcon {
-  /** Weight and grade affect a symbol's thickness. Adjustments to grade are more granular than adjustments to weight and have a small impact on the size of the symbol. Choose from {-25, 0, 200}. If absent, default value is 0. If any other value is specified, the default value is used. To preview different icon settings, go to [Google Font Icons](https://fonts.google.com/icons) and adjust the settings under **Customize**. */
-  grade?: number | undefined;
-  /** The stroke weight of the icon. Choose from {100, 200, 300, 400, 500, 600, 700}. If absent, default value is 400. If any other value is specified, the default value is used. To preview different icon settings, go to [Google Font Icons](https://fonts.google.com/icons) and adjust the settings under **Customize**. */
-  weight?: number | undefined;
-  /** The icon name defined in the [Google Material Icon](https://fonts.google.com/icons), for example, `check_box`. Any invalid names are abandoned and replaced with empty string and results in the icon failing to render. */
+export type UserTypeEnum = "TYPE_UNSPECIFIED" | "HUMAN" | "BOT";
+/** If your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), the output for a `User` resource (such as in the Messages and Memberships APIs) only populates the `name` and `type` fields for both internal and external users, unless they are members of the space or have prior affinity with the calling user. */
+export interface User {
+  /** Output only. The user's email address. When calling the Messages and Memberships APIs with [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), this field is populated for both internal and external users for the `sender` of a message, users within `annotations` (such as user mentions), and within `Membership` resources, provided the user is a member of the space or has prior affinity with the calling user. */
+  email?: string | undefined;
+  /** Output only. The user's display name. Populated for both app authentication and user authentication. This field is always populated for requests made with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). When calling the Messages and Memberships APIs with [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), this field is populated for both internal and external users for the `sender` of a message, users within `annotations` (such as user mentions), and within `Membership` resources, provided the user is a member of the space or has prior affinity with the calling user. */
+  displayName?: string | undefined;
+  /** Output only. When `true`, the user is deleted or their profile is not visible, such as when a user is mentioned in a space without being a member and without prior affinity with the calling user. */
+  isAnonymous?: boolean | undefined;
+  /** Resource name for a Google Chat user. Format: `users/{user}`. `users/app` can be used as an alias for the calling app bot user. For human users, `{user}` is the same user identifier as: - the `id` for the [Person](https://developers.google.com/people/api/rest/v1/people) in the People API. For example, `users/123456789` in Chat API represents the same person as the `123456789` Person profile ID in People API. - the `id` for a [user](https://developers.google.com/admin-sdk/directory/reference/rest/v1/users) in the Admin SDK Directory API. - the user's email address can be used as an alias for `{user}` in API requests. For example, if the People API Person profile ID for `user@example.com` is `123456789`, you can use `users/user@example.com` as an alias to reference `users/123456789`. Only the canonical resource name (for example `users/123456789`) will be returned from the API. */
   name?: string | undefined;
-  /** Whether the icon renders as filled. Default value is false. To preview different icon settings, go to [Google Font Icons](https://fonts.google.com/icons) and adjust the settings under **Customize**. */
-  fill?: boolean | undefined;
+  /** User type. */
+  type?: UserTypeEnum | (string & {}) | undefined;
+  /** Unique identifier of the user's Google Workspace domain. */
+  domainId?: string | undefined;
+  /** Output only. The user's avatar image URL. When calling the Messages and Memberships APIs with [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), this field is populated for both internal and external users for the `sender` of a message, users within `annotations` (such as user mentions), and within `Membership` resources, provided the user is a member of the space or has prior affinity with the calling user. */
+  avatarUrl?: string | undefined;
 }
-export type GoogleAppsCardV1IconImageTypeEnum = "SQUARE" | "CIRCLE";
-/** An icon displayed in a widget on a card. For an example in Google Chat apps, see [Add an icon](https://developers.google.com/workspace/chat/add-text-image-card-dialog#add_an_icon). Supports [built-in](https://developers.google.com/workspace/chat/format-messages#builtinicons) and [custom](https://developers.google.com/workspace/chat/format-messages#customicons) icons. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1Icon {
-  /** Display one of the [Google Material Icons](https://fonts.google.com/icons). For example, to display a [checkbox icon](https://fonts.google.com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048), use ``` "materialIcon": { "name": "check_box" } ``` [Google Chat apps](https://developers.google.com/workspace/chat): */
-  materialIcon?: GoogleAppsCardV1MaterialIcon | undefined;
-  /** The crop style applied to the image. In some cases, applying a `CIRCLE` crop causes the image to be drawn larger than a built-in icon. */
-  imageType?: GoogleAppsCardV1IconImageTypeEnum | (string & {}) | undefined;
-  /** Display a custom icon hosted at an HTTPS URL. For example: ``` "iconUrl": "https://developers.google.com/workspace/chat/images/quickstart-app-avatar.png" ``` Supported file types include `.png` and `.jpg`. */
-  iconUrl?: string | undefined;
-  /** Optional. A description of the icon used for accessibility. If unspecified, the default value `Button` is provided. As a best practice, you should set a helpful description for what the icon displays, and if applicable, what it does. For example, `A user's account portrait`, or `Opens a new browser tab and navigates to the Google Chat developer documentation at https://developers.google.com/workspace/chat`. If the icon is set in a `Button`, the `altText` appears as helper text when the user hovers over the button. However, if the button also sets `text`, the icon's `altText` is ignored. */
-  altText?: string | undefined;
-  /** Display one of the built-in icons provided by Google Workspace. For example, to display an airplane icon, specify `AIRPLANE`. For a bus, specify `BUS`. For a full list of supported icons, see [built-in icons](https://developers.google.com/workspace/chat/format-messages#builtinicons). */
-  knownIcon?: string | undefined;
+export type GoogleAppsCardV1CardHeaderImageTypeEnum = "SQUARE" | "CIRCLE";
+/** Represents a card header. For an example in Google Chat apps, see [Add a header](https://developers.google.com/workspace/chat/design-components-card-dialog#add_a_header). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1CardHeader {
+  /** The shape used to crop the image. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+  imageType?: GoogleAppsCardV1CardHeaderImageTypeEnum | (string & {}) | undefined;
+  /** Required. The title of the card header. The header has a fixed height: if both a title and subtitle are specified, each takes up one line. If only the title is specified, it takes up both lines. */
+  title?: string | undefined;
+  /** The alternative text of this image that's used for accessibility. */
+  imageAltText?: string | undefined;
+  /** The subtitle of the card header. If specified, appears on its own line below the `title`. */
+  subtitle?: string | undefined;
+  /** The HTTPS URL of the image in the card header. */
+  imageUrl?: string | undefined;
 }
-/** An option that users can invoke in an overflow menu. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1OverflowMenuItem {
-  /** The icon displayed in front of the text. */
-  startIcon?: GoogleAppsCardV1Icon | undefined;
-  /** Whether the menu option is disabled. Defaults to false. */
-  disabled?: boolean | undefined;
-  /** Required. The text that identifies or describes the item to users. */
-  text?: string | undefined;
-  /** Required. The action invoked when a menu option is selected. This `OnClick` cannot contain an `OverflowMenu`, any specified `OverflowMenu` is dropped and the menu item disabled. */
-  onClick?: GoogleAppsCardV1OnClick | undefined;
-}
-export type GoogleAppsCardV1OverflowMenuItemList = Array<GoogleAppsCardV1OverflowMenuItem>;
-/** A widget that presents a pop-up menu with one or more actions that users can invoke. For example, showing non-primary actions in a card. You can use this widget when actions don't fit in the available space. To use, specify this widget in the `OnClick` action of widgets that support it. For example, in a `Button`. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1OverflowMenu {
-  /** Required. The list of menu options. */
-  items?: GoogleAppsCardV1OverflowMenuItemList | undefined;
-}
+export type GoogleAppsCardV1CardDisplayStyleEnum = "DISPLAY_STYLE_UNSPECIFIED" | "PEEK" | "REPLACE";
 export type StringList = Array<string>;
-export type GoogleAppsCardV1ActionLoadIndicatorEnum = "SPINNER" | "NONE";
 export type GoogleAppsCardV1ActionInteractionEnum = "INTERACTION_UNSPECIFIED" | "OPEN_DIALOG";
 /** List of string parameters to supply when the action method is invoked. For example, consider three snooze buttons: snooze now, snooze one day, or snooze next week. You might use `action method = snooze()`, passing the snooze type and snooze time in the list of string parameters. To learn more, see [`CommonEventObject`](https://developers.google.com/workspace/chat/api/reference/rest/v1/Event#commoneventobject). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
 export interface GoogleAppsCardV1ActionParameter {
@@ -213,23 +167,572 @@ export interface GoogleAppsCardV1ActionParameter {
   value?: string | undefined;
 }
 export type GoogleAppsCardV1ActionParameterList = Array<GoogleAppsCardV1ActionParameter>;
+export type GoogleAppsCardV1ActionLoadIndicatorEnum = "SPINNER" | "NONE";
 /** An action that describes the behavior when the form is submitted. For example, you can invoke an Apps Script script to handle the form. If the action is triggered, the form values are sent to the server. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
 export interface GoogleAppsCardV1Action {
-  /** A custom function to invoke when the containing element is clicked or otherwise activated. For example usage, see [Read form data](https://developers.google.com/workspace/chat/read-form-data). */
-  function?: string | undefined;
-  /** Optional. Fill this list with the names of widgets that this Action needs for a valid submission. If the widgets listed here don't have a value when this Action is invoked, the form submission is aborted. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-  requiredWidgets?: StringList | undefined;
   /** Optional. If this is true, then all widgets are considered required by this action. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
   allWidgetsAreRequired?: boolean | undefined;
-  /** Specifies the loading indicator that the action displays while making the call to the action. */
-  loadIndicator?: GoogleAppsCardV1ActionLoadIndicatorEnum | (string & {}) | undefined;
+  /** Optional. Fill this list with the names of widgets that this Action needs for a valid submission. If the widgets listed here don't have a value when this Action is invoked, the form submission is aborted. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+  requiredWidgets?: StringList | undefined;
+  /** A custom function to invoke when the containing element is clicked or otherwise activated. For example usage, see [Read form data](https://developers.google.com/workspace/chat/read-form-data). */
+  function?: string | undefined;
   /** Optional. Required when opening a [dialog](https://developers.google.com/workspace/chat/dialogs). What to do in response to an interaction with a user, such as a user clicking a button in a card message. If unspecified, the app responds by executing an `action`--like opening a link or running a function--as normal. By specifying an `interaction`, the app can respond in special interactive ways. For example, by setting `interaction` to `OPEN_DIALOG`, the app can open a [dialog](https://developers.google.com/workspace/chat/dialogs). When specified, a loading indicator isn't shown. If specified for an add-on, the entire card is stripped and nothing is shown in the client. [Google Chat apps](https://developers.google.com/workspace/chat): */
   interaction?: GoogleAppsCardV1ActionInteractionEnum | (string & {}) | undefined;
   /** List of action parameters. */
   parameters?: GoogleAppsCardV1ActionParameterList | undefined;
+  /** Specifies the loading indicator that the action displays while making the call to the action. */
+  loadIndicator?: GoogleAppsCardV1ActionLoadIndicatorEnum | (string & {}) | undefined;
   /** Indicates whether form values persist after the action. The default value is `false`. If `true`, form values remain after the action is triggered. To let the user make changes while the action is being processed, set [`LoadIndicator`](https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1#loadindicator) to `NONE`. For [card messages](https://developers.google.com/workspace/chat/api/guides/v1/messages/create#create) in Chat apps, you must also set the action's [`ResponseType`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages#responsetype) to `UPDATE_MESSAGE` and use the same [`card_id`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages#CardWithId) from the card that contained the action. If `false`, the form values are cleared when the action is triggered. To prevent the user from making changes while the action is being processed, set [`LoadIndicator`](https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1#loadindicator) to `SPINNER`. */
   persistValues?: boolean | undefined;
 }
+export type GoogleAppsCardV1OpenLinkOnCloseEnum = "NOTHING" | "RELOAD";
+export type GoogleAppsCardV1OpenLinkOpenAsEnum = "FULL_SIZE" | "OVERLAY";
+/** Represents an `onClick` event that opens a hyperlink. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1OpenLink {
+  /** Whether the client forgets about a link after opening it, or observes it until the window closes. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+  onClose?: GoogleAppsCardV1OpenLinkOnCloseEnum | (string & {}) | undefined;
+  /** The URL to open. HTTP URLs are converted to HTTPS. */
+  url?: string | undefined;
+  /** How to open a link. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+  openAs?: GoogleAppsCardV1OpenLinkOpenAsEnum | (string & {}) | undefined;
+}
+export type GoogleAppsCardV1IconImageTypeEnum = "SQUARE" | "CIRCLE";
+/** A [Google Material Icon](https://fonts.google.com/icons), which includes over 2500+ options. For example, to display a [checkbox icon](https://fonts.google.com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048) with customized weight and grade, write the following: ``` { "name": "check_box", "fill": true, "weight": 300, "grade": -25 } ``` [Google Chat apps](https://developers.google.com/workspace/chat): */
+export interface GoogleAppsCardV1MaterialIcon {
+  /** The stroke weight of the icon. Choose from {100, 200, 300, 400, 500, 600, 700}. If absent, default value is 400. If any other value is specified, the default value is used. To preview different icon settings, go to [Google Font Icons](https://fonts.google.com/icons) and adjust the settings under **Customize**. */
+  weight?: number | undefined;
+  /** Weight and grade affect a symbol's thickness. Adjustments to grade are more granular than adjustments to weight and have a small impact on the size of the symbol. Choose from {-25, 0, 200}. If absent, default value is 0. If any other value is specified, the default value is used. To preview different icon settings, go to [Google Font Icons](https://fonts.google.com/icons) and adjust the settings under **Customize**. */
+  grade?: number | undefined;
+  /** Whether the icon renders as filled. Default value is false. To preview different icon settings, go to [Google Font Icons](https://fonts.google.com/icons) and adjust the settings under **Customize**. */
+  fill?: boolean | undefined;
+  /** The icon name defined in the [Google Material Icon](https://fonts.google.com/icons), for example, `check_box`. Any invalid names are abandoned and replaced with empty string and results in the icon failing to render. */
+  name?: string | undefined;
+}
+/** An icon displayed in a widget on a card. For an example in Google Chat apps, see [Add an icon](https://developers.google.com/workspace/chat/add-text-image-card-dialog#add_an_icon). Supports [built-in](https://developers.google.com/workspace/chat/format-messages#builtinicons) and [custom](https://developers.google.com/workspace/chat/format-messages#customicons) icons. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1Icon {
+  /** The crop style applied to the image. In some cases, applying a `CIRCLE` crop causes the image to be drawn larger than a built-in icon. */
+  imageType?: GoogleAppsCardV1IconImageTypeEnum | (string & {}) | undefined;
+  /** Display one of the [Google Material Icons](https://fonts.google.com/icons). For example, to display a [checkbox icon](https://fonts.google.com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048), use ``` "materialIcon": { "name": "check_box" } ``` [Google Chat apps](https://developers.google.com/workspace/chat): */
+  materialIcon?: GoogleAppsCardV1MaterialIcon | undefined;
+  /** Display one of the built-in icons provided by Google Workspace. For example, to display an airplane icon, specify `AIRPLANE`. For a bus, specify `BUS`. For a full list of supported icons, see [built-in icons](https://developers.google.com/workspace/chat/format-messages#builtinicons). */
+  knownIcon?: string | undefined;
+  /** Display a custom icon hosted at an HTTPS URL. For example: ``` "iconUrl": "https://developers.google.com/workspace/chat/images/quickstart-app-avatar.png" ``` Supported file types include `.png` and `.jpg`. */
+  iconUrl?: string | undefined;
+  /** Optional. A description of the icon used for accessibility. If unspecified, the default value `Button` is provided. As a best practice, you should set a helpful description for what the icon displays, and if applicable, what it does. For example, `A user's account portrait`, or `Opens a new browser tab and navigates to the Google Chat developer documentation at https://developers.google.com/workspace/chat`. If the icon is set in a `Button`, the `altText` appears as helper text when the user hovers over the button. However, if the button also sets `text`, the icon's `altText` is ignored. */
+  altText?: string | undefined;
+}
+/** An option that users can invoke in an overflow menu. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1OverflowMenuItem {
+  /** Required. The action invoked when a menu option is selected. This `OnClick` cannot contain an `OverflowMenu`, any specified `OverflowMenu` is dropped and the menu item disabled. */
+  onClick?: GoogleAppsCardV1OnClick | undefined;
+  /** The icon displayed in front of the text. */
+  startIcon?: GoogleAppsCardV1Icon | undefined;
+  /** Whether the menu option is disabled. Defaults to false. */
+  disabled?: boolean | undefined;
+  /** Required. The text that identifies or describes the item to users. */
+  text?: string | undefined;
+}
+export type GoogleAppsCardV1OverflowMenuItemList = Array<GoogleAppsCardV1OverflowMenuItem>;
+/** A widget that presents a pop-up menu with one or more actions that users can invoke. For example, showing non-primary actions in a card. You can use this widget when actions don't fit in the available space. To use, specify this widget in the `OnClick` action of widgets that support it. For example, in a `Button`. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1OverflowMenu {
+  /** Required. The list of menu options. */
+  items?: GoogleAppsCardV1OverflowMenuItemList | undefined;
+}
+/** Represents how to respond when users click an interactive element on a card, such as a button. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1OnClick {
+  /** If specified, an action is triggered by this `onClick`. */
+  action?: GoogleAppsCardV1Action | undefined;
+  /** If specified, this `onClick` triggers an open link action. */
+  openLink?: GoogleAppsCardV1OpenLink | undefined;
+  /** An add-on triggers this action when the action needs to open a link. This differs from the `open_link` above in that this needs to talk to server to get the link. Thus some preparation work is required for web client to do before the open link action response comes back. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+  openDynamicLinkAction?: GoogleAppsCardV1Action | undefined;
+  /** If specified, this `onClick` opens an overflow menu. */
+  overflowMenu?: GoogleAppsCardV1OverflowMenu | undefined;
+  /** A new card is pushed to the card stack after clicking if specified. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+  card?: GoogleAppsCardV1Card | undefined;
+}
+/** A card action is the action associated with the card. For example, an invoice card might include actions such as delete invoice, email invoice, or open the invoice in a browser. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+export interface GoogleAppsCardV1CardAction {
+  /** The `onClick` action for this action item. */
+  onClick?: GoogleAppsCardV1OnClick | undefined;
+  /** The label that displays as the action menu item. */
+  actionLabel?: string | undefined;
+}
+export type GoogleAppsCardV1CardActionList = Array<GoogleAppsCardV1CardAction>;
+export type GoogleAppsCardV1ButtonTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "OUTLINED"
+  | "FILLED"
+  | "FILLED_TONAL"
+  | "BORDERLESS";
+/** Represents a color in the RGBA color space. This representation is designed for simplicity of conversion to and from color representations in various languages over compactness. For example, the fields of this representation can be trivially provided to the constructor of `java.awt.Color` in Java; it can also be trivially provided to UIColor's `+colorWithRed:green:blue:alpha` method in iOS; and, with just a little work, it can be easily formatted into a CSS `rgba()` string in JavaScript. This reference page doesn't have information about the absolute color space that should be used to interpret the RGB value--for example, sRGB, Adobe RGB, DCI-P3, and BT.2020. By default, applications should assume the sRGB color space. When color equality needs to be decided, implementations, unless documented otherwise, treat two colors as equal if all their red, green, blue, and alpha values each differ by at most `1e-5`. Example (Java): import com.google.type.Color; // ... public static java.awt.Color fromProto(Color protocolor) { float alpha = protocolor.hasAlpha() ? protocolor.getAlpha().getValue() : 1.0; return new java.awt.Color( protocolor.getRed(), protocolor.getGreen(), protocolor.getBlue(), alpha); } public static Color toProto(java.awt.Color color) { float red = (float) color.getRed(); float green = (float) color.getGreen(); float blue = (float) color.getBlue(); float denominator = 255.0; Color.Builder resultBuilder = Color .newBuilder() .setRed(red / denominator) .setGreen(green / denominator) .setBlue(blue / denominator); int alpha = color.getAlpha(); if (alpha != 255) { result.setAlpha( FloatValue .newBuilder() .setValue(((float) alpha) / denominator) .build()); } return resultBuilder.build(); } // ... Example (iOS / Obj-C): // ... static UIColor* fromProto(Color* protocolor) { float red = [protocolor red]; float green = [protocolor green]; float blue = [protocolor blue]; FloatValue* alpha_wrapper = [protocolor alpha]; float alpha = 1.0; if (alpha_wrapper != nil) { alpha = [alpha_wrapper value]; } return [UIColor colorWithRed:red green:green blue:blue alpha:alpha]; } static Color* toProto(UIColor* color) { CGFloat red, green, blue, alpha; if (![color getRed:&red green:&green blue:&blue alpha:&alpha]) { return nil; } Color* result = [[Color alloc] init]; [result setRed:red]; [result setGreen:green]; [result setBlue:blue]; if (alpha <= 0.9999) { [result setAlpha:floatWrapperWithValue(alpha)]; } [result autorelease]; return result; } // ... Example (JavaScript): // ... var protoToCssColor = function(rgb_color) { var redFrac = rgb_color.red || 0.0; var greenFrac = rgb_color.green || 0.0; var blueFrac = rgb_color.blue || 0.0; var red = Math.floor(redFrac * 255); var green = Math.floor(greenFrac * 255); var blue = Math.floor(blueFrac * 255); if (!('alpha' in rgb_color)) { return rgbToCssColor(red, green, blue); } var alphaFrac = rgb_color.alpha.value || 0.0; var rgbParams = [red, green, blue].join(','); return ['rgba(', rgbParams, ',', alphaFrac, ')'].join(''); }; var rgbToCssColor = function(red, green, blue) { var rgbNumber = new Number((red << 16) | (green << 8) | blue); var hexString = rgbNumber.toString(16); var missingZeros = 6 - hexString.length; var resultBuilder = ['#']; for (var i = 0; i < missingZeros; i++) { resultBuilder.push('0'); } resultBuilder.push(hexString); return resultBuilder.join(''); }; // ... */
+export interface Color {
+  /** The fraction of this color that should be applied to the pixel. That is, the final pixel color is defined by the equation: `pixel color = alpha * (this color) + (1.0 - alpha) * (background color)` This means that a value of 1.0 corresponds to a solid color, whereas a value of 0.0 corresponds to a completely transparent color. This uses a wrapper message rather than a simple float scalar so that it is possible to distinguish between a default value and the value being unset. If omitted, this color object is rendered as a solid color (as if the alpha value had been explicitly given a value of 1.0). */
+  alpha?: number | undefined;
+  /** The amount of red in the color as a value in the interval [0, 1]. */
+  red?: number | undefined;
+  /** The amount of blue in the color as a value in the interval [0, 1]. */
+  blue?: number | undefined;
+  /** The amount of green in the color as a value in the interval [0, 1]. */
+  green?: number | undefined;
+}
+/** A text, icon, or text and icon button that users can click. For an example in Google Chat apps, see [Add a button](https://developers.google.com/workspace/chat/design-interactive-card-dialog#add_a_button). To make an image a clickable button, specify an `Image` (not an `ImageComponent`) and set an `onClick` action. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1Button {
+  /** An icon displayed inside the button. If both `icon` and `text` are set, then the icon appears before the text. */
+  icon?: GoogleAppsCardV1Icon | undefined;
+  /** If `true`, the button is displayed in an inactive state and doesn't respond to user actions. */
+  disabled?: boolean | undefined;
+  /** The alternative text that's used for accessibility. Set descriptive text that lets users know what the button does. For example, if a button opens a hyperlink, you might write: "Opens a new browser tab and navigates to the Google Chat developer documentation at https://developers.google.com/workspace/chat". */
+  altText?: string | undefined;
+  /** Required. The action to perform when a user clicks the button, such as opening a hyperlink or running a custom function. */
+  onClick?: GoogleAppsCardV1OnClick | undefined;
+  /** Optional. The type of a button. If unset, button type defaults to `OUTLINED`. If the `color` field is set, the button type is forced to `FILLED` and any value set for this field is ignored. */
+  type?: GoogleAppsCardV1ButtonTypeEnum | (string & {}) | undefined;
+  /** The text displayed inside the button. */
+  text?: string | undefined;
+  /** Optional. The color of the button. If set, the button `type` is set to `FILLED` and the color of `text` and `icon` fields are set to a contrasting color for readability. For example, if the button color is set to blue, any text or icons in the button are set to white. To set the button color, specify a value for the `red`, `green`, and `blue` fields. The value must be a float number between 0 and 1 based on the RGB color value, where `0` (0/255) represents the absence of color and `1` (255/255) represents the maximum intensity of the color. For example, the following sets the color to red at its maximum intensity: ``` "color": { "red": 1, "green": 0, "blue": 0 } ``` The `alpha` field is unavailable for button color. If specified, this field is ignored. */
+  color?: Color | undefined;
+}
+export type GoogleAppsCardV1CollapseControlHorizontalAlignmentEnum =
+  | "HORIZONTAL_ALIGNMENT_UNSPECIFIED"
+  | "START"
+  | "CENTER"
+  | "END";
+/** Represent an expand and collapse control. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1CollapseControl {
+  /** Optional. Define a customizable button to expand the section. Both expand_button and collapse_button field must be set. Only one field set will not take into effect. If this field isn't set, the default button is used. */
+  expandButton?: GoogleAppsCardV1Button | undefined;
+  /** The horizontal alignment of the expand and collapse button. */
+  horizontalAlignment?:
+    | GoogleAppsCardV1CollapseControlHorizontalAlignmentEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Define a customizable button to collapse the section. Both expand_button and collapse_button field must be set. Only one field set will not take into effect. If this field isn't set, the default button is used. */
+  collapseButton?: GoogleAppsCardV1Button | undefined;
+}
+export type GoogleAppsCardV1DateTimePickerTypeEnum = "DATE_AND_TIME" | "DATE_ONLY" | "TIME_ONLY";
+/** A data source that populates Google Chat spaces as selection items for a multiselect menu. Only populates spaces that the user is a member of. [Google Chat apps](https://developers.google.com/workspace/chat): */
+export interface SpaceDataSource {
+  /** If set to `true`, the multiselect menu selects the current Google Chat space as an item by default. */
+  defaultToCurrentSpace?: boolean | undefined;
+}
+/** For a `SelectionInput` widget that uses a multiselect menu, a data source from Google Chat. The data source populates selection items for the multiselect menu. For example, a user can select Google Chat spaces that they're a member of. [Google Chat apps](https://developers.google.com/workspace/chat): */
+export interface ChatClientDataSourceMarkup {
+  /** Google Chat spaces that the user is a member of. */
+  spaceDataSource?: SpaceDataSource | undefined;
+}
+export type WorkflowDataSourceMarkupTypeEnum = "UNKNOWN" | "USER" | "SPACE" | "USER_WITH_FREE_FORM";
+/** * Only supported by Google Workspace Workflow, but not Google Chat apps or Google Workspace add-ons. In a `TextInput` or `SelectionInput` widget with MULTI_SELECT type or a `DateTimePicker`, provide data source from Google. */
+export interface WorkflowDataSourceMarkup {
+  /** Whether to include variables from the previous step in the data source. */
+  includeVariables?: boolean | undefined;
+  /** The type of data source. */
+  type?: WorkflowDataSourceMarkupTypeEnum | (string & {}) | undefined;
+}
+/** A data source from a Google Workspace application. The data source populates available items for a widget. */
+export interface HostAppDataSourceMarkup {
+  /** A data source from Google Chat. */
+  chatDataSource?: ChatClientDataSourceMarkup | undefined;
+  /** A data source from Google Workflow. */
+  workflowDataSource?: WorkflowDataSourceMarkup | undefined;
+}
+/** Lets users input a date, a time, or both a date and a time. Supports form submission validation. When `Action.all_widgets_are_required` is set to `true` or this widget is specified in `Action.required_widgets`, the submission action is blocked unless a value is selected. For an example in Google Chat apps, see [Let a user pick a date and time](https://developers.google.com/workspace/chat/design-interactive-card-dialog#let_a_user_pick_a_date_and_time). Users can input text or use the picker to select dates and times. If users input an invalid date or time, the picker shows an error that prompts users to input the information correctly. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1DateTimePicker {
+  /** The text that prompts users to input a date, a time, or a date and time. For example, if users are scheduling an appointment, use a label such as `Appointment date` or `Appointment date and time`. */
+  label?: string | undefined;
+  /** The default value displayed in the widget, in milliseconds since [Unix epoch time](https://en.wikipedia.org/wiki/Unix_time). Specify the value based on the type of picker (`DateTimePickerType`): * `DATE_AND_TIME`: a calendar date and time in UTC. For example, to represent January 1, 2023 at 12:00 PM UTC, use `1672574400000`. * `DATE_ONLY`: a calendar date at 00:00:00 UTC. For example, to represent January 1, 2023, use `1672531200000`. * `TIME_ONLY`: a time in UTC. For example, to represent 12:00 PM, use `43200000` (or `12 * 60 * 60 * 1000`). */
+  valueMsEpoch?: string | undefined;
+  /** The name by which the `DateTimePicker` is identified in a form input event. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
+  name?: string | undefined;
+  /** Triggered when the user clicks **Save** or **Clear** from the `DateTimePicker` interface. */
+  onChangeAction?: GoogleAppsCardV1Action | undefined;
+  /** Whether the widget supports inputting a date, a time, or the date and time. */
+  type?: GoogleAppsCardV1DateTimePickerTypeEnum | (string & {}) | undefined;
+  /** A data source that's unique to a Google Workspace host application, such as Gmail emails, Google Calendar events, or Google Chat messages. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+  hostAppDataSource?: HostAppDataSourceMarkup | undefined;
+  /** The number representing the time zone offset from UTC, in minutes. If set, the `value_ms_epoch` is displayed in the specified time zone. If unset, the value defaults to the user's time zone setting. Note: This field is in minutes, whereas user interaction event payloads typically provide time zone offsets in milliseconds (divide by `60000` to convert). */
+  timezoneOffsetDate?: number | undefined;
+}
+export type GoogleAppsCardV1TextParagraphTextSyntaxEnum =
+  | "TEXT_SYNTAX_UNSPECIFIED"
+  | "HTML"
+  | "MARKDOWN";
+/** A paragraph of text that supports formatting. For an example in Google Chat apps, see [Add a paragraph of formatted text](https://developers.google.com/workspace/chat/add-text-image-card-dialog#add_a_paragraph_of_formatted_text). For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1TextParagraph {
+  /** The text that's shown in the widget. */
+  text?: string | undefined;
+  /** The syntax of the text. If not set, the text is rendered as HTML. [Google Chat apps](https://developers.google.com/workspace/chat): */
+  textSyntax?: GoogleAppsCardV1TextParagraphTextSyntaxEnum | (string & {}) | undefined;
+  /** The maximum number of lines of text that are displayed in the widget. If the text exceeds the specified maximum number of lines, the excess content is concealed behind a **show more** button. If the text is equal or shorter than the specified maximum number of lines, a **show more** button isn't displayed. The default value is 0, in which case all context is displayed. Negative values are ignored. */
+  maxLines?: number | undefined;
+}
+export type GoogleAppsCardV1SwitchControlControlTypeEnum = "SWITCH" | "CHECKBOX" | "CHECK_BOX";
+/** Either a toggle-style switch or a checkbox inside a `decoratedText` widget. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): Only supported in the `decoratedText` widget. */
+export interface GoogleAppsCardV1SwitchControl {
+  /** When `true`, the switch is selected, and its `value` is included in `CommonEventObject.form_inputs[name].string_inputs.value`. */
+  selected?: boolean | undefined;
+  /** How the switch appears in the user interface. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+  controlType?: GoogleAppsCardV1SwitchControlControlTypeEnum | (string & {}) | undefined;
+  /** The action to perform when the switch state is changed, such as what function to run. */
+  onChangeAction?: GoogleAppsCardV1Action | undefined;
+  /** The value returned in `CommonEventObject.form_inputs[name].string_inputs` when the switch is selected (`selected` is `true`). If `selected` is `true` and `value` is unset, an empty string (`""`) is returned in `string_inputs.value`. When `selected` is `false`, this value is omitted from `string_inputs.value`. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
+  value?: string | undefined;
+  /** The name by which the switch widget is identified in a form input event (as the key in `CommonEventObject.form_inputs`). For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
+  name?: string | undefined;
+}
+export type GoogleAppsCardV1DecoratedTextStartIconVerticalAlignmentEnum =
+  | "VERTICAL_ALIGNMENT_UNSPECIFIED"
+  | "TOP"
+  | "MIDDLE"
+  | "BOTTOM";
+/** A widget that displays text with optional decorations such as a label above or below the text, an icon in front of the text, a selection widget, or a button after the text. For an example in Google Chat apps, see [Display text with decorative text](https://developers.google.com/workspace/chat/add-text-image-card-dialog#display_text_with_decorative_elements). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1DecoratedText {
+  /** The wrap text setting. If `true`, the text wraps and displays on multiple lines. Otherwise, the text is truncated. Only applies to `text`, not `topLabel` and `bottomLabel`. */
+  wrapText?: boolean | undefined;
+  /** Deprecated in favor of `startIcon`. */
+  icon?: GoogleAppsCardV1Icon | undefined;
+  /** The text that appears below `text`. Always wraps. */
+  bottomLabel?: string | undefined;
+  /** Required. The primary text. Supports simple formatting. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
+  text?: string | undefined;
+  /** The icon displayed in front of the text. */
+  startIcon?: GoogleAppsCardV1Icon | undefined;
+  /** A switch widget that a user can click to change its state and trigger an action. */
+  switchControl?: GoogleAppsCardV1SwitchControl | undefined;
+  /** `TextParagraph` equivalent of `top_label`. Always truncates. Allows for more complex formatting than `top_label`. [Google Chat apps](https://developers.google.com/workspace/chat): */
+  topLabelText?: GoogleAppsCardV1TextParagraph | undefined;
+  /** The text that appears above `text`. Always truncates. */
+  topLabel?: string | undefined;
+  /** `TextParagraph` equivalent of `text`. Allows for more complex formatting than `text`. [Google Chat apps](https://developers.google.com/workspace/chat): */
+  contentText?: GoogleAppsCardV1TextParagraph | undefined;
+  /** A button that a user can click to trigger an action. */
+  button?: GoogleAppsCardV1Button | undefined;
+  /** An icon displayed after the text. Supports [built-in](https://developers.google.com/workspace/chat/format-messages#builtinicons) and [custom](https://developers.google.com/workspace/chat/format-messages#customicons) icons. */
+  endIcon?: GoogleAppsCardV1Icon | undefined;
+  /** Optional. Vertical alignment of the start icon. If not set, the icon will be vertically centered. [Google Chat apps](https://developers.google.com/workspace/chat): */
+  startIconVerticalAlignment?:
+    | GoogleAppsCardV1DecoratedTextStartIconVerticalAlignmentEnum
+    | (string & {})
+    | undefined;
+  /** This action is triggered when users click anywhere on the `DecoratedText` widget (including `text`, `top_label`, `bottom_label`, and icons), except when clicking a separate interactive control (`button` or `switch_control`). */
+  onClick?: GoogleAppsCardV1OnClick | undefined;
+  /** `TextParagraph` equivalent of `bottom_label`. Always wraps. Allows for more complex formatting than `bottom_label`. [Google Chat apps](https://developers.google.com/workspace/chat): */
+  bottomLabelText?: GoogleAppsCardV1TextParagraph | undefined;
+}
+/** An image that is specified by a URL and can have an `onClick` action. For an example, see [Add an image](https://developers.google.com/workspace/chat/add-text-image-card-dialog#add_an_image). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1Image {
+  /** When a user clicks the image, the click triggers this action. */
+  onClick?: GoogleAppsCardV1OnClick | undefined;
+  /** The HTTPS URL that hosts the image. For example: ``` https://developers.google.com/workspace/chat/images/quickstart-app-avatar.png ``` */
+  imageUrl?: string | undefined;
+  /** The alternative text of this image that's used for accessibility. */
+  altText?: string | undefined;
+}
+export type GoogleAppsCardV1ButtonList_ = Array<GoogleAppsCardV1Button>;
+/** A list of buttons layed out horizontally. For an example in Google Chat apps, see [Add a button](https://developers.google.com/workspace/chat/design-interactive-card-dialog#add_a_button). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1ButtonList {
+  /** An array of buttons. */
+  buttons?: GoogleAppsCardV1ButtonList_ | undefined;
+}
+/** A list of widgets that can be displayed in a containing layout, such as a `CarouselCard`. [Google Chat apps](https://developers.google.com/workspace/chat): */
+export interface GoogleAppsCardV1NestedWidget {
+  /** A text paragraph widget. */
+  textParagraph?: GoogleAppsCardV1TextParagraph | undefined;
+  /** An image widget. */
+  image?: GoogleAppsCardV1Image | undefined;
+  /** A button list widget. */
+  buttonList?: GoogleAppsCardV1ButtonList | undefined;
+}
+export type GoogleAppsCardV1NestedWidgetList = Array<GoogleAppsCardV1NestedWidget>;
+/** A card that can be displayed as a carousel item. [Google Chat apps](https://developers.google.com/workspace/chat): */
+export interface GoogleAppsCardV1CarouselCard {
+  /** A list of widgets displayed at the bottom of the carousel card. The widgets are displayed in the order that they are specified. */
+  footerWidgets?: GoogleAppsCardV1NestedWidgetList | undefined;
+  /** A list of widgets displayed in the carousel card. The widgets are displayed in the order that they are specified. */
+  widgets?: GoogleAppsCardV1NestedWidgetList | undefined;
+}
+export type GoogleAppsCardV1CarouselCardList = Array<GoogleAppsCardV1CarouselCard>;
+/** Rotates and displays a list of carousel cards in a slideshow format, with buttons navigating to the previous or next card. For example, this is a JSON representation of a carousel that contains three text paragraph widgets. ``` { "carouselCards": [ { "widgets": [ { "textParagraph": { "text": "First text paragraph in carousel" } } ] }, { "widgets": [ { "textParagraph": { "text": "Second text paragraph in carousel" } } ] }, { "widgets": [ { "textParagraph": { "text": "Third text paragraph in carousel" } } ] } ] } ``` [Google Chat apps](https://developers.google.com/workspace/chat): */
+export interface GoogleAppsCardV1Carousel {
+  /** A list of cards included in the carousel. */
+  carouselCards?: GoogleAppsCardV1CarouselCardList | undefined;
+}
+/** Displays a divider between widgets as a horizontal line. For an example in Google Chat apps, see [Add a horizontal divider between widgets](https://developers.google.com/workspace/chat/format-structure-card-dialog#add_a_horizontal_divider_between_widgets). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): For example, the following JSON creates a divider: ``` "divider": {} ``` */
+export interface GoogleAppsCardV1Divider {}
+export type GoogleAppsCardV1WidgetVisibilityEnum = "VISIBILITY_UNSPECIFIED" | "VISIBLE" | "HIDDEN";
+export type GoogleAppsCardV1ImageCropStyleTypeEnum =
+  | "IMAGE_CROP_TYPE_UNSPECIFIED"
+  | "SQUARE"
+  | "CIRCLE"
+  | "RECTANGLE_CUSTOM"
+  | "RECTANGLE_4_3";
+/** Represents the crop style applied to an image. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): For example, here's how to apply a 16:9 aspect ratio: ``` cropStyle { "type": "RECTANGLE_CUSTOM", "aspectRatio": 16/9 } ``` */
+export interface GoogleAppsCardV1ImageCropStyle {
+  /** The crop type. */
+  type?: GoogleAppsCardV1ImageCropStyleTypeEnum | (string & {}) | undefined;
+  /** The aspect ratio to use if the crop type is `RECTANGLE_CUSTOM`. For example, here's how to apply a 16:9 aspect ratio: ``` cropStyle { "type": "RECTANGLE_CUSTOM", "aspectRatio": 16/9 } ``` */
+  aspectRatio?: number | undefined;
+}
+export type GoogleAppsCardV1BorderStyleTypeEnum =
+  | "BORDER_TYPE_UNSPECIFIED"
+  | "NO_BORDER"
+  | "STROKE";
+/** The style options for the border of a card or widget, including the border type and color. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1BorderStyle {
+  /** The colors to use when the type is `BORDER_TYPE_STROKE`. To set the stroke color, specify a value for the `red`, `green`, and `blue` fields. The value must be a float number between 0 and 1 based on the RGB color value, where `0` (0/255) represents the absence of color and `1` (255/255) represents the maximum intensity of the color. For example, the following sets the color to red at its maximum intensity: ``` "color": { "red": 1, "green": 0, "blue": 0 } ``` The `alpha` field is unavailable for stroke color. If specified, this field is ignored. */
+  strokeColor?: Color | undefined;
+  /** The corner radius for the border. */
+  cornerRadius?: number | undefined;
+  /** The border type. */
+  type?: GoogleAppsCardV1BorderStyleTypeEnum | (string & {}) | undefined;
+}
+/** Represents an image. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1ImageComponent {
+  /** The accessibility label for the image. */
+  altText?: string | undefined;
+  /** The image URL. */
+  imageUri?: string | undefined;
+  /** The crop style to apply to the image. */
+  cropStyle?: GoogleAppsCardV1ImageCropStyle | undefined;
+  /** The border style to apply to the image. */
+  borderStyle?: GoogleAppsCardV1BorderStyle | undefined;
+}
+export type GoogleAppsCardV1GridItemLayoutEnum =
+  | "GRID_ITEM_LAYOUT_UNSPECIFIED"
+  | "TEXT_BELOW"
+  | "TEXT_ABOVE";
+/** Represents an item in a grid layout. Items can contain text, an image, or both text and an image. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1GridItem {
+  /** The image that displays in the grid item. */
+  image?: GoogleAppsCardV1ImageComponent | undefined;
+  /** The grid item's title. */
+  title?: string | undefined;
+  /** The layout to use for the grid item. */
+  layout?: GoogleAppsCardV1GridItemLayoutEnum | (string & {}) | undefined;
+  /** The grid item's subtitle. */
+  subtitle?: string | undefined;
+  /** A user-specified identifier for this grid item. This identifier is returned in the parent grid's `onClick` callback parameters under the key `"grid_item_identifier"` (`CommonEventObject.parameters["grid_item_identifier"]`). */
+  id?: string | undefined;
+}
+export type GoogleAppsCardV1GridItemList = Array<GoogleAppsCardV1GridItem>;
+/** Displays a grid with a collection of items. Items can only include text or images. For responsive columns, or to include more than text or images, use `Columns`. For an example in Google Chat apps, see [Display a Grid with a collection of items](https://developers.google.com/workspace/chat/format-structure-card-dialog#display_a_grid_with_a_collection_of_items). A grid supports any number of columns and items. The number of rows is determined by items divided by columns. A grid with 10 items and 2 columns has 5 rows. A grid with 11 items and 2 columns has 6 rows. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): For example, the following JSON creates a 2 column grid with a single item: ``` "grid": { "title": "A fine collection of items", "columnCount": 2, "borderStyle": { "type": "STROKE", "cornerRadius": 4 }, "items": [ { "image": { "imageUri": "https://www.example.com/image.png", "cropStyle": { "type": "SQUARE" }, "borderStyle": { "type": "STROKE" } }, "title": "An item" } ], "onClick": { "openLink": { "url": "https://www.example.com" } } } ``` */
+export interface GoogleAppsCardV1Grid {
+  /** This callback is reused by each individual grid item, but with the item's identifier added to the callback's parameters (under the key `"grid_item_identifier"`). */
+  onClick?: GoogleAppsCardV1OnClick | undefined;
+  /** The number of columns to display in the grid. A default value is used if this field isn't specified, and that default value is different depending on where the grid is shown (dialog versus companion). */
+  columnCount?: number | undefined;
+  /** The text that displays in the grid header. */
+  title?: string | undefined;
+  /** The items to display in the grid. */
+  items?: GoogleAppsCardV1GridItemList | undefined;
+  /** The border style to apply to each grid item. */
+  borderStyle?: GoogleAppsCardV1BorderStyle | undefined;
+}
+export type GoogleAppsCardV1PlatformDataSourceCommonDataSourceEnum = "UNKNOWN" | "USER";
+/** For a `SelectionInput` widget that uses a multiselect menu, a data source from Google Workspace. Used to populate items in a multiselect menu. [Google Chat apps](https://developers.google.com/workspace/chat): */
+export interface GoogleAppsCardV1PlatformDataSource {
+  /** A data source that's unique to a Google Workspace host application, such spaces in Google Chat. This field supports the Google API Client Libraries but isn't available in the Cloud Client Libraries. To learn more, see [Install the client libraries](https://developers.google.com/workspace/chat/libraries). */
+  hostAppDataSource?: HostAppDataSourceMarkup | undefined;
+  /** A data source shared by all Google Workspace applications, such as users in a Google Workspace organization. */
+  commonDataSource?:
+    | GoogleAppsCardV1PlatformDataSourceCommonDataSourceEnum
+    | (string & {})
+    | undefined;
+}
+export type GoogleAppsCardV1SelectionInputTypeEnum =
+  | "CHECK_BOX"
+  | "RADIO_BUTTON"
+  | "SWITCH"
+  | "DROPDOWN"
+  | "MULTI_SELECT";
+/** A configuration object that helps configure the data sources for a widget. Available for Google Chat apps and Google Workspace add-ons that extend Google Workspace Studio. */
+export interface GoogleAppsCardV1DataSourceConfig {
+  /** The minimum number of characters the user must enter before this data provider is triggered (i.e., before it starts returning results). */
+  minCharactersTrigger?: number | undefined;
+  /** The data is from a Google Workspace application. */
+  platformDataSource?: GoogleAppsCardV1PlatformDataSource | undefined;
+  /** The data is from a remote data provider. */
+  remoteDataSource?: GoogleAppsCardV1Action | undefined;
+}
+export type GoogleAppsCardV1DataSourceConfigList = Array<GoogleAppsCardV1DataSourceConfig>;
+/** An item that users can select in a selection input, such as a checkbox or switch. Supports up to 100 items. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1SelectionItem {
+  /** The text that identifies or describes the item to users. */
+  text?: string | undefined;
+  /** The value associated with this item. The client should use this as a form input value. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
+  value?: string | undefined;
+  startIconUri?: string | undefined;
+  /** For multiselect menus, a text description or label that's displayed below the item's `text` field. */
+  bottomText?: string | undefined;
+  /** Whether the item is selected by default. If the selection input only accepts one value (such as for radio buttons or a dropdown menu), only set this field for one item. */
+  selected?: boolean | undefined;
+}
+export type GoogleAppsCardV1SelectionItemList = Array<GoogleAppsCardV1SelectionItem>;
+/** A widget that creates one or more UI items that users can select. Supports form submission validation for `dropdown` and `multiselect` menus only. When `Action.all_widgets_are_required` is set to `true` or this widget is specified in `Action.required_widgets`, the submission action is blocked unless a value is selected. For example, a dropdown menu or checkboxes. You can use this widget to collect data that can be predicted or enumerated. For an example in Google Chat apps, see [Add selectable UI elements](/workspace/chat/design-interactive-card-dialog#add_selectable_ui_elements). Chat apps can process the value of items that users select or input. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). To collect undefined or abstract data from users, use the TextInput widget. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1SelectionInput {
+  /** The text that appears above the selection input field in the user interface. Specify text that helps the user enter the information your app needs. For example, if users are selecting the urgency of a work ticket from a drop-down menu, the label might be "Urgency" or "Select urgency". */
+  label?: string | undefined;
+  /** A data source from Google Workspace. */
+  platformDataSource?: GoogleAppsCardV1PlatformDataSource | undefined;
+  /** The type of items that are displayed to users in a `SelectionInput` widget. Selection types support different types of interactions. For example, users can select one or more checkboxes, but they can only select one value from a dropdown menu. */
+  type?: GoogleAppsCardV1SelectionInputTypeEnum | (string & {}) | undefined;
+  /** For multiselect menus, the maximum number of items that a user can select. Minimum value is 1 item. If unspecified, defaults to 3 items. */
+  multiSelectMaxSelectedItems?: number | undefined;
+  /** Optional. The data source configs for the selection control. This field provides more fine-grained control over the data source. If specified, the `multi_select_max_selected_items` field, `multi_select_min_query_length` field, `external_data_source` field and `platform_data_source` field are ignored. Available for Google Workspace add-ons that extend Google Workspace Studio. Available for the `Dropdown widget` in Google Chat apps. For the `Dropdown` widget in Google Chat apps, only one `DataSourceConfig` is supported. If multiple `DataSourceConfig`s are set, only the first one is used. */
+  dataSourceConfigs?: GoogleAppsCardV1DataSourceConfigList | undefined;
+  /** Required. The name that identifies the selection input in a form input event. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
+  name?: string | undefined;
+  /** If specified, the form is submitted when the selection changes. If not specified, you must specify a separate button that submits the form. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
+  onChangeAction?: GoogleAppsCardV1Action | undefined;
+  /** For multiselect menus, the number of text characters that a user inputs before the menu returns suggested selection items. If unset, the multiselect menu uses the following default values: * If the menu uses a static array of `SelectionInput` items, defaults to 0 characters and immediately populates items from the array. * If the menu uses a dynamic data source (`multi_select_data_source`), defaults to 3 characters before querying the data source to return suggested items. */
+  multiSelectMinQueryLength?: number | undefined;
+  /** An array of selectable items. For example, an array of radio buttons or checkboxes. Supports up to 100 items. */
+  items?: GoogleAppsCardV1SelectionItemList | undefined;
+  /** An external data source, such as a relational database. When users type in the widget, the query string is passed to this action in `CommonEventObject.parameters["autocomplete_widget_query"]`. */
+  externalDataSource?: GoogleAppsCardV1Action | undefined;
+  /** Optional. Text that appears below the selection input field meant to assist users by prompting them to enter a certain value. This text is always visible. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+  hintText?: string | undefined;
+}
+export type GoogleAppsCardV1WidgetHorizontalAlignmentEnum =
+  | "HORIZONTAL_ALIGNMENT_UNSPECIFIED"
+  | "START"
+  | "CENTER"
+  | "END";
+/** A text, icon, or text and icon chip that users can click. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1Chip {
+  /** Deprecated: Use `disabled` instead. Whether the chip is in an active state and responds to user actions. */
+  enabled?: boolean | undefined;
+  /** The alternative text that's used for accessibility. Set descriptive text that lets users know what the chip does. For example, if a chip opens a hyperlink, write: "Opens a new browser tab and navigates to the Google Chat developer documentation at https://developers.google.com/workspace/chat". */
+  altText?: string | undefined;
+  /** Optional. The action to perform when a user clicks the chip, such as opening a hyperlink or running a custom function. */
+  onClick?: GoogleAppsCardV1OnClick | undefined;
+  /** The icon image. If both `icon` and `label` are set, then the icon appears before the label. */
+  icon?: GoogleAppsCardV1Icon | undefined;
+  /** Whether the chip is in an inactive state and ignores user actions. Defaults to `false`. */
+  disabled?: boolean | undefined;
+  /** The text displayed inside the chip. */
+  label?: string | undefined;
+}
+export type GoogleAppsCardV1ChipList_ = Array<GoogleAppsCardV1Chip>;
+export type GoogleAppsCardV1ChipListLayoutEnum =
+  | "LAYOUT_UNSPECIFIED"
+  | "WRAPPED"
+  | "HORIZONTAL_SCROLLABLE";
+/** A list of chips layed out horizontally, which can either scroll horizontally or wrap to the next line. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1ChipList {
+  /** An array of chips. */
+  chips?: GoogleAppsCardV1ChipList_ | undefined;
+  /** Specified chip list layout. */
+  layout?: GoogleAppsCardV1ChipListLayoutEnum | (string & {}) | undefined;
+}
+export type GoogleAppsCardV1ColumnVerticalAlignmentEnum =
+  | "VERTICAL_ALIGNMENT_UNSPECIFIED"
+  | "CENTER"
+  | "TOP"
+  | "BOTTOM";
+/** One suggested value that users can enter in a text input field. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1SuggestionItem {
+  /** The value of a suggested input to a text input field. This is equivalent to what users enter themselves. */
+  text?: string | undefined;
+}
+export type GoogleAppsCardV1SuggestionItemList = Array<GoogleAppsCardV1SuggestionItem>;
+/** Suggested values that users can enter. These values appear when users click inside the text input field. As users type, the suggested values dynamically filter to match what the users have typed. For example, a text input field for programming language might suggest Java, JavaScript, Python, and C++. When users start typing `Jav`, the list of suggestions filters to show `Java` and `JavaScript`. Suggested values help guide users to enter values that your app can make sense of. When referring to JavaScript, some users might enter `javascript` and others `java script`. Suggesting `JavaScript` can standardize how users interact with your app. When specified, `TextInput.type` is always `SINGLE_LINE`, even if it's set to `MULTIPLE_LINE`. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1Suggestions {
+  /** A list of suggestions used for autocomplete recommendations in text input fields. */
+  items?: GoogleAppsCardV1SuggestionItemList | undefined;
+}
+export type GoogleAppsCardV1TextInputTypeEnum = "SINGLE_LINE" | "MULTIPLE_LINE";
+export type GoogleAppsCardV1ValidationInputTypeEnum =
+  | "INPUT_TYPE_UNSPECIFIED"
+  | "TEXT"
+  | "INTEGER"
+  | "FLOAT"
+  | "EMAIL"
+  | "EMOJI_PICKER";
+/** Represents the necessary data for validating the widget it's attached to. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1Validation {
+  /** Specify the character limit for text input widgets. Note that this is only used for text input and is ignored for other widgets. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+  characterLimit?: number | undefined;
+  /** Specify the type of the input widgets. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+  inputType?: GoogleAppsCardV1ValidationInputTypeEnum | (string & {}) | undefined;
+}
+/** A field in which users can enter text. Supports suggestions and on-change actions. Supports form submission validation. When `Action.all_widgets_are_required` is set to `true` or this widget is specified in `Action.required_widgets`, the submission action is blocked unless a value is entered. For an example in Google Chat apps, see [Add a field in which a user can enter text](https://developers.google.com/workspace/chat/design-interactive-card-dialog#add_a_field_in_which_a_user_can_enter_text). Chat apps receive and can process the value of entered text during form input events. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). When you need to collect undefined or abstract data from users, use a text input. To collect defined or enumerated data from users, use the SelectionInput widget. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1TextInput {
+  /** Suggested values that users can enter. These values appear when users click inside the text input field. As users type, the suggested values dynamically filter to match what the users have typed. For example, a text input field for programming language might suggest Java, JavaScript, Python, and C++. When users start typing `Jav`, the list of suggestions filters to show just `Java` and `JavaScript`. Suggested values help guide users to enter values that your app can make sense of. When referring to JavaScript, some users might enter `javascript` and others `java script`. Suggesting `JavaScript` can standardize how users interact with your app. When specified, `TextInput.type` is always `SINGLE_LINE`, even if it's set to `MULTIPLE_LINE`. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+  initialSuggestions?: GoogleAppsCardV1Suggestions | undefined;
+  /** How a text input field appears in the user interface. For example, whether the field is single or multi-line. */
+  type?: GoogleAppsCardV1TextInputTypeEnum | (string & {}) | undefined;
+  /** The value entered by a user, returned as part of a form input event. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
+  value?: string | undefined;
+  /** Optional. Specify what action to take when the text input field provides suggestions to users who interact with it. If unspecified, the suggestions are set by `initialSuggestions` and are processed by the client. If specified, the app takes the action specified here, such as running a custom function. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+  autoCompleteAction?: GoogleAppsCardV1Action | undefined;
+  /** Text that appears below the text input field meant to assist users by prompting them to enter a certain value. This text is always visible. Required if `label` is unspecified. Otherwise, optional. */
+  hintText?: string | undefined;
+  /** Specify the input format validation necessary for this text field. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+  validation?: GoogleAppsCardV1Validation | undefined;
+  /** A data source that's unique to a Google Workspace host application, such as Gmail emails, Google Calendar events, or Google Chat messages. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+  hostAppDataSource?: HostAppDataSourceMarkup | undefined;
+  /** What to do when a change occurs in the text input field. For example, a user adding to the field or deleting text. Examples of actions to take include running a custom function or opening a [dialog](https://developers.google.com/workspace/chat/dialogs) in Google Chat. */
+  onChangeAction?: GoogleAppsCardV1Action | undefined;
+  /** The text that appears above the text input field in the user interface. Specify text that helps the user enter the information your app needs. For example, if you are asking someone's name, but specifically need their surname, write `surname` instead of `name`. Required if `hintText` is unspecified. Otherwise, optional. */
+  label?: string | undefined;
+  /** The name by which the text input is identified in a form input event. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
+  name?: string | undefined;
+  /** Text that appears in the text input field when the field is empty. Use this text to prompt users to enter a value. For example, `Enter a number from 0 to 100`. [Google Chat apps](https://developers.google.com/workspace/chat): */
+  placeholderText?: string | undefined;
+}
+/** The supported widgets that you can include in a column. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend) */
+export interface GoogleAppsCardV1Widgets {
+  /** TextParagraph widget. */
+  textParagraph?: GoogleAppsCardV1TextParagraph | undefined;
+  /** DecoratedText widget. */
+  decoratedText?: GoogleAppsCardV1DecoratedText | undefined;
+  /** ButtonList widget. */
+  buttonList?: GoogleAppsCardV1ButtonList | undefined;
+  /** Image widget. */
+  image?: GoogleAppsCardV1Image | undefined;
+  /** TextInput widget. */
+  textInput?: GoogleAppsCardV1TextInput | undefined;
+  /** ChipList widget. */
+  chipList?: GoogleAppsCardV1ChipList | undefined;
+  /** SelectionInput widget. */
+  selectionInput?: GoogleAppsCardV1SelectionInput | undefined;
+  /** DateTimePicker widget. */
+  dateTimePicker?: GoogleAppsCardV1DateTimePicker | undefined;
+}
+export type GoogleAppsCardV1WidgetsList = Array<GoogleAppsCardV1Widgets>;
+export type GoogleAppsCardV1ColumnHorizontalSizeStyleEnum =
+  | "HORIZONTAL_SIZE_STYLE_UNSPECIFIED"
+  | "FILL_AVAILABLE_SPACE"
+  | "FILL_MINIMUM_SPACE";
+export type GoogleAppsCardV1ColumnHorizontalAlignmentEnum =
+  | "HORIZONTAL_ALIGNMENT_UNSPECIFIED"
+  | "START"
+  | "CENTER"
+  | "END";
+/** A column. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend) */
+export interface GoogleAppsCardV1Column {
+  /** Specifies whether widgets align to the top, bottom, or center of a column. */
+  verticalAlignment?: GoogleAppsCardV1ColumnVerticalAlignmentEnum | (string & {}) | undefined;
+  /** An array of widgets included in a column. Widgets appear in the order that they are specified. */
+  widgets?: GoogleAppsCardV1WidgetsList | undefined;
+  /** Specifies how a column fills the width of the card. */
+  horizontalSizeStyle?: GoogleAppsCardV1ColumnHorizontalSizeStyleEnum | (string & {}) | undefined;
+  /** Specifies whether widgets align to the left, right, or center of a column. */
+  horizontalAlignment?: GoogleAppsCardV1ColumnHorizontalAlignmentEnum | (string & {}) | undefined;
+}
+export type GoogleAppsCardV1ColumnList = Array<GoogleAppsCardV1Column>;
+/** The `Columns` widget displays up to 2 columns in a card or dialog. You can add widgets to each column; the widgets appear in the order that they are specified. For an example in Google Chat apps, see [Display cards and dialogs in columns](https://developers.google.com/workspace/chat/format-structure-card-dialog#display_cards_and_dialogs_in_columns). The height of each column is determined by the taller column. For example, if the first column is taller than the second column, both columns have the height of the first column. Because each column can contain a different number of widgets, you can't define rows or align widgets between the columns. Columns are displayed side-by-side. You can customize the width of each column using the `HorizontalSizeStyle` field. If the user's screen width is too narrow, the second column wraps below the first: * On web, the second column wraps if the screen width is less than or equal to 480 pixels. * On iOS devices, the second column wraps if the screen width is less than or equal to 300 pt. * On Android devices, the second column wraps if the screen width is less than or equal to 320 dp. To include more than two columns, or to use rows, use the `Grid` widget. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): The add-on UIs that support columns include: * The dialog displayed when users open the add-on from an email draft. * The dialog displayed when users open the add-on from the **Add attachment** menu in a Google Calendar event. */
+export interface GoogleAppsCardV1Columns {
+  /** An array of columns. You can include up to 2 columns in a card or dialog. */
+  columnItems?: GoogleAppsCardV1ColumnList | undefined;
+}
+/** Represents a trigger. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+export interface GoogleAppsCardV1Trigger {
+  /** The unique identifier of the ActionRule. */
+  actionRuleId?: string | undefined;
+}
+export type GoogleAppsCardV1TriggerList = Array<GoogleAppsCardV1Trigger>;
 export type GoogleAppsCardV1UpdateVisibilityActionVisibilityEnum =
   | "VISIBILITY_UNSPECIFIED"
   | "VISIBLE"
@@ -244,22 +747,72 @@ export interface GoogleAppsCardV1CommonWidgetAction {
   /** The action to update the visibility of a widget. */
   updateVisibilityAction?: GoogleAppsCardV1UpdateVisibilityAction | undefined;
 }
-/** Represents a trigger. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-export interface GoogleAppsCardV1Trigger {
-  /** The unique identifier of the ActionRule. */
-  actionRuleId?: string | undefined;
-}
-export type GoogleAppsCardV1TriggerList = Array<GoogleAppsCardV1Trigger>;
 /** Represents an actionthat can be performed on an ui element. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
 export interface GoogleAppsCardV1EventAction {
-  /** Common widget action. */
-  commonWidgetAction?: GoogleAppsCardV1CommonWidgetAction | undefined;
-  /** The list of triggers that will be triggered after the EventAction is executed. */
-  postEventTriggers?: GoogleAppsCardV1TriggerList | undefined;
   /** The unique identifier of the ActionRule. */
   actionRuleId?: string | undefined;
+  /** The list of triggers that will be triggered after the EventAction is executed. */
+  postEventTriggers?: GoogleAppsCardV1TriggerList | undefined;
+  /** Common widget action. */
+  commonWidgetAction?: GoogleAppsCardV1CommonWidgetAction | undefined;
 }
 export type GoogleAppsCardV1EventActionList = Array<GoogleAppsCardV1EventAction>;
+/** Each card is made up of widgets. A widget is a composite object that can represent one of text, images, buttons, and other object types. */
+export interface GoogleAppsCardV1Widget {
+  /** Displays a widget that lets users input a date, time, or date and time. For example, the following JSON creates a date time picker to schedule an appointment: ``` "dateTimePicker": { "name": "appointment_time", "label": "Book your appointment at:", "type": "DATE_AND_TIME", "valueMsEpoch": 796435200000 } ``` */
+  dateTimePicker?: GoogleAppsCardV1DateTimePicker | undefined;
+  /** Displays a text paragraph. Supports simple HTML formatted text. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). For example, the following JSON creates a bolded text: ``` "textParagraph": { "text": " *bold text*" } ``` */
+  textParagraph?: GoogleAppsCardV1TextParagraph | undefined;
+  /** Displays a decorated text item. For example, the following JSON creates a decorated text widget showing email address: ``` "decoratedText": { "startIcon": { "knownIcon": "EMAIL" }, "topLabel": "Email Address", "text": "sasha@example.com", "bottomLabel": "This is a new Email address!", "switchControl": { "name": "has_send_welcome_email_to_sasha", "selected": false, "controlType": "CHECK_BOX" } } ``` */
+  decoratedText?: GoogleAppsCardV1DecoratedText | undefined;
+  /** Contains a collection of `CarouselCard` items, each of which contains nested widgets. For example, this is a JSON representation of a carousel that contains two carousel cards, each with a text paragraph: ``` { "carouselCards": [ { "widgets": [ { "textParagraph": { "text": "First text paragraph in the carousel." } } ] }, { "widgets": [ { "textParagraph": { "text": "Second text paragraph in the carousel." } } ] } ] } ``` */
+  carousel?: GoogleAppsCardV1Carousel | undefined;
+  /** Displays an image. For example, the following JSON creates an image with alternative text: ``` "image": { "imageUrl": "https://developers.google.com/workspace/chat/images/quickstart-app-avatar.png", "altText": "Chat app avatar" } ``` */
+  image?: GoogleAppsCardV1Image | undefined;
+  /** Displays a horizontal line divider between widgets. For example, the following JSON creates a divider: ``` "divider": { } ``` */
+  divider?: GoogleAppsCardV1Divider | undefined;
+  /** Specifies whether the widget is visible or hidden. The default value is `VISIBLE`. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+  visibility?: GoogleAppsCardV1WidgetVisibilityEnum | (string & {}) | undefined;
+  /** A list of buttons. For example, the following JSON creates two buttons. The first is a blue text button and the second is an image button that opens a link: ``` "buttonList": { "buttons": [ { "text": "Edit", "color": { "red": 0, "green": 0, "blue": 1 }, "disabled": true }, { "icon": { "knownIcon": "INVITE", "altText": "check calendar" }, "onClick": { "openLink": { "url": "https://example.com/calendar" } } } ] } ``` */
+  buttonList?: GoogleAppsCardV1ButtonList | undefined;
+  /** Displays a grid with a collection of items. A grid supports any number of columns and items. The number of rows is determined by the upper bounds of the number items divided by the number of columns. A grid with 10 items and 2 columns has 5 rows. A grid with 11 items and 2 columns has 6 rows. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): For example, the following JSON creates a 2 column grid with a single item: ``` "grid": { "title": "A fine collection of items", "columnCount": 2, "borderStyle": { "type": "STROKE", "cornerRadius": 4 }, "items": [ { "image": { "imageUri": "https://www.example.com/image.png", "cropStyle": { "type": "SQUARE" }, "borderStyle": { "type": "STROKE" } }, "title": "An item" } ], "onClick": { "openLink": { "url": "https://www.example.com" } } } ``` */
+  grid?: GoogleAppsCardV1Grid | undefined;
+  /** Displays a selection control that lets users select items. Selection controls can be checkboxes, radio buttons, switches, or dropdown menus. For example, the following JSON creates a dropdown menu that lets users choose a size: ``` "selectionInput": { "name": "size", "label": "Size", "type": "DROPDOWN", "items": [ { "text": "S", "value": "small", "selected": false }, { "text": "M", "value": "medium", "selected": true }, { "text": "L", "value": "large", "selected": false }, { "text": "XL", "value": "extra_large", "selected": false } ] } ``` */
+  selectionInput?: GoogleAppsCardV1SelectionInput | undefined;
+  /** Specifies whether widgets align to the left, right, or center of a column. */
+  horizontalAlignment?: GoogleAppsCardV1WidgetHorizontalAlignmentEnum | (string & {}) | undefined;
+  /** A unique ID assigned to the widget that's used to identify the widget to be mutated. The ID has a character limit of 64 characters and should be in the format of `[a-zA-Z0-9-]+`. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+  id?: string | undefined;
+  /** A list of chips. For example, the following JSON creates two chips. The first is a text chip and the second is an icon chip that opens a link: ``` "chipList": { "chips": [ { "label": "Edit", "disabled": true }, { "icon": { "knownIcon": "INVITE", "altText": "check calendar" }, "onClick": { "openLink": { "url": "https://example.com/calendar" } } } ] } ``` */
+  chipList?: GoogleAppsCardV1ChipList | undefined;
+  /** Displays up to 2 columns. To include more than 2 columns, or to use rows, use the `Grid` widget. For example, the following JSON creates 2 columns that each contain text paragraphs: ``` "columns": { "columnItems": [ { "horizontalSizeStyle": "FILL_AVAILABLE_SPACE", "horizontalAlignment": "CENTER", "verticalAlignment": "CENTER", "widgets": [ { "textParagraph": { "text": "First column text paragraph" } } ] }, { "horizontalSizeStyle": "FILL_AVAILABLE_SPACE", "horizontalAlignment": "CENTER", "verticalAlignment": "CENTER", "widgets": [ { "textParagraph": { "text": "Second column text paragraph" } } ] } ] } ``` */
+  columns?: GoogleAppsCardV1Columns | undefined;
+  /** Specifies the event actions that can be performed on the widget. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+  eventActions?: GoogleAppsCardV1EventActionList | undefined;
+  /** Displays a text box that users can type into. For example, the following JSON creates a text input for an email address: ``` "textInput": { "name": "mailing_address", "label": "Mailing Address" } ``` As another example, the following JSON creates a text input for a programming language with static suggestions: ``` "textInput": { "name": "preferred_programing_language", "label": "Preferred Language", "initialSuggestions": { "items": [ { "text": "C++" }, { "text": "Java" }, { "text": "JavaScript" }, { "text": "Python" } ] } } ``` */
+  textInput?: GoogleAppsCardV1TextInput | undefined;
+}
+export type GoogleAppsCardV1WidgetList = Array<GoogleAppsCardV1Widget>;
+/** A section contains a collection of widgets that are rendered vertically in the order that they're specified. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+export interface GoogleAppsCardV1Section {
+  /** Indicates whether this section is collapsible. Collapsible sections hide some or all widgets, but users can expand the section to reveal the hidden widgets by clicking **Show more**. Users can hide the widgets again by clicking **Show less**. To determine which widgets are hidden, specify `uncollapsibleWidgetsCount`. */
+  collapsible?: boolean | undefined;
+  /** A unique ID assigned to the section that's used to identify the section to be mutated. The ID has a character limit of 64 characters and should be in the format of `[a-zA-Z0-9-]+`. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+  id?: string | undefined;
+  /** Optional. Define the expand and collapse button of the section. This button will be shown only if the section is collapsible. If this field isn't set, the default button is used. */
+  collapseControl?: GoogleAppsCardV1CollapseControl | undefined;
+  /** Text that appears at the top of a section. Supports simple HTML formatted text. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
+  header?: string | undefined;
+  /** The number of uncollapsible widgets which remain visible even when a section is collapsed. For example, when a section contains five widgets and the `uncollapsibleWidgetsCount` is set to `2`, the first two widgets are always shown and the last three are collapsed by default. The `uncollapsibleWidgetsCount` is taken into account only when `collapsible` is `true`. */
+  uncollapsibleWidgetsCount?: number | undefined;
+  /** All the widgets in the section. Must contain at least one widget. A card supports up to 100 widgets across all sections. */
+  widgets?: GoogleAppsCardV1WidgetList | undefined;
+}
+export type GoogleAppsCardV1SectionList = Array<GoogleAppsCardV1Section>;
+export type GoogleAppsCardV1CardSectionDividerStyleEnum =
+  | "DIVIDER_STYLE_UNSPECIFIED"
+  | "SOLID_DIVIDER"
+  | "NO_DIVIDER";
 export type GoogleAppsCardV1ExpressionDataConditionConditionTypeEnum =
   | "CONDITION_TYPE_UNSPECIFIED"
   | "EXPRESSION_EVALUATION_SUCCESS"
@@ -282,29 +835,16 @@ export interface GoogleAppsCardV1Condition {
 export type GoogleAppsCardV1ConditionList = Array<GoogleAppsCardV1Condition>;
 /** Represents the data that is used to evaluate an expression. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
 export interface GoogleAppsCardV1ExpressionData {
-  /** The unique identifier of the ExpressionData. */
-  id?: string | undefined;
   /** The uncompiled expression. */
   expression?: string | undefined;
-  /** The list of actions that the ExpressionData can be used. */
-  eventActions?: GoogleAppsCardV1EventActionList | undefined;
   /** The list of conditions that are determined by the expression evaluation result. */
   conditions?: GoogleAppsCardV1ConditionList | undefined;
+  /** The unique identifier of the ExpressionData. */
+  id?: string | undefined;
+  /** The list of actions that the ExpressionData can be used. */
+  eventActions?: GoogleAppsCardV1EventActionList | undefined;
 }
 export type GoogleAppsCardV1ExpressionDataList = Array<GoogleAppsCardV1ExpressionData>;
-export type GoogleAppsCardV1CardSectionDividerStyleEnum =
-  | "DIVIDER_STYLE_UNSPECIFIED"
-  | "SOLID_DIVIDER"
-  | "NO_DIVIDER";
-export type GoogleAppsCardV1CardDisplayStyleEnum = "DISPLAY_STYLE_UNSPECIFIED" | "PEEK" | "REPLACE";
-/** A card action is the action associated with the card. For example, an invoice card might include actions such as delete invoice, email invoice, or open the invoice in a browser. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
-export interface GoogleAppsCardV1CardAction {
-  /** The `onClick` action for this action item. */
-  onClick?: GoogleAppsCardV1OnClick | undefined;
-  /** The label that displays as the action menu item. */
-  actionLabel?: string | undefined;
-}
-export type GoogleAppsCardV1CardActionList = Array<GoogleAppsCardV1CardAction>;
 /** A persistent (sticky) footer that that appears at the bottom of the card. Setting `fixedFooter` without specifying a `primaryButton` or a `secondaryButton` causes an error. For Chat apps, you can use fixed footers in [dialogs](https://developers.google.com/workspace/chat/dialogs), but not [card messages](https://developers.google.com/workspace/chat/create-messages#create). For an example in Google Chat apps, see [Add a persistent footer](https://developers.google.com/workspace/chat/design-components-card-dialog#add_a_persistent_footer). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
 export interface GoogleAppsCardV1CardFixedFooter {
   /** The secondary button of the fixed footer. The button must be a text button with text and color set. If `secondaryButton` is set, you must also set `primaryButton`. */
@@ -312,641 +852,101 @@ export interface GoogleAppsCardV1CardFixedFooter {
   /** The primary button of the fixed footer. The button must be a text button with text and color set. */
   primaryButton?: GoogleAppsCardV1Button | undefined;
 }
-export type GoogleAppsCardV1ValidationInputTypeEnum =
-  | "INPUT_TYPE_UNSPECIFIED"
-  | "TEXT"
-  | "INTEGER"
-  | "FLOAT"
-  | "EMAIL"
-  | "EMOJI_PICKER";
-/** Represents the necessary data for validating the widget it's attached to. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1Validation {
-  /** Specify the type of the input widgets. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-  inputType?: GoogleAppsCardV1ValidationInputTypeEnum | (string & {}) | undefined;
-  /** Specify the character limit for text input widgets. Note that this is only used for text input and is ignored for other widgets. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-  characterLimit?: number | undefined;
-}
-/** A data source that populates Google Chat spaces as selection items for a multiselect menu. Only populates spaces that the user is a member of. [Google Chat apps](https://developers.google.com/workspace/chat): */
-export interface SpaceDataSource {
-  /** If set to `true`, the multiselect menu selects the current Google Chat space as an item by default. */
-  defaultToCurrentSpace?: boolean | undefined;
-}
-/** For a `SelectionInput` widget that uses a multiselect menu, a data source from Google Chat. The data source populates selection items for the multiselect menu. For example, a user can select Google Chat spaces that they're a member of. [Google Chat apps](https://developers.google.com/workspace/chat): */
-export interface ChatClientDataSourceMarkup {
-  /** Google Chat spaces that the user is a member of. */
-  spaceDataSource?: SpaceDataSource | undefined;
-}
-export type WorkflowDataSourceMarkupTypeEnum = "UNKNOWN" | "USER" | "SPACE" | "USER_WITH_FREE_FORM";
-/** * Only supported by Google Workspace Workflow, but not Google Chat apps or Google Workspace add-ons. In a `TextInput` or `SelectionInput` widget with MULTI_SELECT type or a `DateTimePicker`, provide data source from Google. */
-export interface WorkflowDataSourceMarkup {
-  /** The type of data source. */
-  type?: WorkflowDataSourceMarkupTypeEnum | (string & {}) | undefined;
-  /** Whether to include variables from the previous step in the data source. */
-  includeVariables?: boolean | undefined;
-}
-/** A data source from a Google Workspace application. The data source populates available items for a widget. */
-export interface HostAppDataSourceMarkup {
-  /** A data source from Google Chat. */
-  chatDataSource?: ChatClientDataSourceMarkup | undefined;
-  /** A data source from Google Workflow. */
-  workflowDataSource?: WorkflowDataSourceMarkup | undefined;
-}
-export type GoogleAppsCardV1TextInputTypeEnum = "SINGLE_LINE" | "MULTIPLE_LINE";
-/** One suggested value that users can enter in a text input field. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1SuggestionItem {
-  /** The value of a suggested input to a text input field. This is equivalent to what users enter themselves. */
-  text?: string | undefined;
-}
-export type GoogleAppsCardV1SuggestionItemList = Array<GoogleAppsCardV1SuggestionItem>;
-/** Suggested values that users can enter. These values appear when users click inside the text input field. As users type, the suggested values dynamically filter to match what the users have typed. For example, a text input field for programming language might suggest Java, JavaScript, Python, and C++. When users start typing `Jav`, the list of suggestions filters to show `Java` and `JavaScript`. Suggested values help guide users to enter values that your app can make sense of. When referring to JavaScript, some users might enter `javascript` and others `java script`. Suggesting `JavaScript` can standardize how users interact with your app. When specified, `TextInput.type` is always `SINGLE_LINE`, even if it's set to `MULTIPLE_LINE`. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1Suggestions {
-  /** A list of suggestions used for autocomplete recommendations in text input fields. */
-  items?: GoogleAppsCardV1SuggestionItemList | undefined;
-}
-/** A field in which users can enter text. Supports suggestions and on-change actions. Supports form submission validation. When `Action.all_widgets_are_required` is set to `true` or this widget is specified in `Action.required_widgets`, the submission action is blocked unless a value is entered. For an example in Google Chat apps, see [Add a field in which a user can enter text](https://developers.google.com/workspace/chat/design-interactive-card-dialog#add_a_field_in_which_a_user_can_enter_text). Chat apps receive and can process the value of entered text during form input events. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). When you need to collect undefined or abstract data from users, use a text input. To collect defined or enumerated data from users, use the SelectionInput widget. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1TextInput {
-  /** Specify the input format validation necessary for this text field. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-  validation?: GoogleAppsCardV1Validation | undefined;
-  /** A data source that's unique to a Google Workspace host application, such as Gmail emails, Google Calendar events, or Google Chat messages. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-  hostAppDataSource?: HostAppDataSourceMarkup | undefined;
-  /** What to do when a change occurs in the text input field. For example, a user adding to the field or deleting text. Examples of actions to take include running a custom function or opening a [dialog](https://developers.google.com/workspace/chat/dialogs) in Google Chat. */
-  onChangeAction?: GoogleAppsCardV1Action | undefined;
-  /** The value entered by a user, returned as part of a form input event. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
-  value?: string | undefined;
-  /** The text that appears above the text input field in the user interface. Specify text that helps the user enter the information your app needs. For example, if you are asking someone's name, but specifically need their surname, write `surname` instead of `name`. Required if `hintText` is unspecified. Otherwise, optional. */
-  label?: string | undefined;
-  /** Text that appears in the text input field when the field is empty. Use this text to prompt users to enter a value. For example, `Enter a number from 0 to 100`. [Google Chat apps](https://developers.google.com/workspace/chat): */
-  placeholderText?: string | undefined;
-  /** How a text input field appears in the user interface. For example, whether the field is single or multi-line. */
-  type?: GoogleAppsCardV1TextInputTypeEnum | (string & {}) | undefined;
-  /** Text that appears below the text input field meant to assist users by prompting them to enter a certain value. This text is always visible. Required if `label` is unspecified. Otherwise, optional. */
-  hintText?: string | undefined;
-  /** The name by which the text input is identified in a form input event. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
-  name?: string | undefined;
-  /** Suggested values that users can enter. These values appear when users click inside the text input field. As users type, the suggested values dynamically filter to match what the users have typed. For example, a text input field for programming language might suggest Java, JavaScript, Python, and C++. When users start typing `Jav`, the list of suggestions filters to show just `Java` and `JavaScript`. Suggested values help guide users to enter values that your app can make sense of. When referring to JavaScript, some users might enter `javascript` and others `java script`. Suggesting `JavaScript` can standardize how users interact with your app. When specified, `TextInput.type` is always `SINGLE_LINE`, even if it's set to `MULTIPLE_LINE`. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-  initialSuggestions?: GoogleAppsCardV1Suggestions | undefined;
-  /** Optional. Specify what action to take when the text input field provides suggestions to users who interact with it. If unspecified, the suggestions are set by `initialSuggestions` and are processed by the client. If specified, the app takes the action specified here, such as running a custom function. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
-  autoCompleteAction?: GoogleAppsCardV1Action | undefined;
-}
-export type GoogleAppsCardV1WidgetHorizontalAlignmentEnum =
-  | "HORIZONTAL_ALIGNMENT_UNSPECIFIED"
-  | "START"
-  | "CENTER"
-  | "END";
-export type GoogleAppsCardV1WidgetVisibilityEnum = "VISIBILITY_UNSPECIFIED" | "VISIBLE" | "HIDDEN";
-/** An image that is specified by a URL and can have an `onClick` action. For an example, see [Add an image](https://developers.google.com/workspace/chat/add-text-image-card-dialog#add_an_image). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1Image {
-  /** The HTTPS URL that hosts the image. For example: ``` https://developers.google.com/workspace/chat/images/quickstart-app-avatar.png ``` */
-  imageUrl?: string | undefined;
-  /** When a user clicks the image, the click triggers this action. */
-  onClick?: GoogleAppsCardV1OnClick | undefined;
-  /** The alternative text of this image that's used for accessibility. */
-  altText?: string | undefined;
-}
-export type GoogleAppsCardV1PlatformDataSourceCommonDataSourceEnum = "UNKNOWN" | "USER";
-/** For a `SelectionInput` widget that uses a multiselect menu, a data source from Google Workspace. Used to populate items in a multiselect menu. [Google Chat apps](https://developers.google.com/workspace/chat): */
-export interface GoogleAppsCardV1PlatformDataSource {
-  /** A data source that's unique to a Google Workspace host application, such spaces in Google Chat. This field supports the Google API Client Libraries but isn't available in the Cloud Client Libraries. To learn more, see [Install the client libraries](https://developers.google.com/workspace/chat/libraries). */
-  hostAppDataSource?: HostAppDataSourceMarkup | undefined;
-  /** A data source shared by all Google Workspace applications, such as users in a Google Workspace organization. */
-  commonDataSource?:
-    | GoogleAppsCardV1PlatformDataSourceCommonDataSourceEnum
-    | (string & {})
-    | undefined;
-}
-/** A configuration object that helps configure the data sources for a widget. Available for Google Chat apps and Google Workspace add-ons that extend Google Workspace Studio. */
-export interface GoogleAppsCardV1DataSourceConfig {
-  /** The data is from a remote data provider. */
-  remoteDataSource?: GoogleAppsCardV1Action | undefined;
-  /** The data is from a Google Workspace application. */
-  platformDataSource?: GoogleAppsCardV1PlatformDataSource | undefined;
-  /** The minimum number of characters the user must enter before this data provider is triggered (i.e., before it starts returning results). */
-  minCharactersTrigger?: number | undefined;
-}
-export type GoogleAppsCardV1DataSourceConfigList = Array<GoogleAppsCardV1DataSourceConfig>;
-export type GoogleAppsCardV1SelectionInputTypeEnum =
-  | "CHECK_BOX"
-  | "RADIO_BUTTON"
-  | "SWITCH"
-  | "DROPDOWN"
-  | "MULTI_SELECT";
-/** An item that users can select in a selection input, such as a checkbox or switch. Supports up to 100 items. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1SelectionItem {
-  /** Whether the item is selected by default. If the selection input only accepts one value (such as for radio buttons or a dropdown menu), only set this field for one item. */
-  selected?: boolean | undefined;
-  /** For multiselect menus, a text description or label that's displayed below the item's `text` field. */
-  bottomText?: string | undefined;
-  startIconUri?: string | undefined;
-  /** The value associated with this item. The client should use this as a form input value. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
-  value?: string | undefined;
-  /** The text that identifies or describes the item to users. */
-  text?: string | undefined;
-}
-export type GoogleAppsCardV1SelectionItemList = Array<GoogleAppsCardV1SelectionItem>;
-/** A widget that creates one or more UI items that users can select. Supports form submission validation for `dropdown` and `multiselect` menus only. When `Action.all_widgets_are_required` is set to `true` or this widget is specified in `Action.required_widgets`, the submission action is blocked unless a value is selected. For example, a dropdown menu or checkboxes. You can use this widget to collect data that can be predicted or enumerated. For an example in Google Chat apps, see [Add selectable UI elements](/workspace/chat/design-interactive-card-dialog#add_selectable_ui_elements). Chat apps can process the value of items that users select or input. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). To collect undefined or abstract data from users, use the TextInput widget. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1SelectionInput {
-  /** An external data source, such as a relational database. When users type in the widget, the query string is passed to this action in `CommonEventObject.parameters["autocomplete_widget_query"]`. */
-  externalDataSource?: GoogleAppsCardV1Action | undefined;
-  /** A data source from Google Workspace. */
-  platformDataSource?: GoogleAppsCardV1PlatformDataSource | undefined;
-  /** Optional. The data source configs for the selection control. This field provides more fine-grained control over the data source. If specified, the `multi_select_max_selected_items` field, `multi_select_min_query_length` field, `external_data_source` field and `platform_data_source` field are ignored. Available for Google Workspace add-ons that extend Google Workspace Studio. Available for the `Dropdown widget` in Google Chat apps. For the `Dropdown` widget in Google Chat apps, only one `DataSourceConfig` is supported. If multiple `DataSourceConfig`s are set, only the first one is used. */
-  dataSourceConfigs?: GoogleAppsCardV1DataSourceConfigList | undefined;
-  /** The text that appears above the selection input field in the user interface. Specify text that helps the user enter the information your app needs. For example, if users are selecting the urgency of a work ticket from a drop-down menu, the label might be "Urgency" or "Select urgency". */
-  label?: string | undefined;
-  /** The type of items that are displayed to users in a `SelectionInput` widget. Selection types support different types of interactions. For example, users can select one or more checkboxes, but they can only select one value from a dropdown menu. */
-  type?: GoogleAppsCardV1SelectionInputTypeEnum | (string & {}) | undefined;
-  /** For multiselect menus, the number of text characters that a user inputs before the menu returns suggested selection items. If unset, the multiselect menu uses the following default values: * If the menu uses a static array of `SelectionInput` items, defaults to 0 characters and immediately populates items from the array. * If the menu uses a dynamic data source (`multi_select_data_source`), defaults to 3 characters before querying the data source to return suggested items. */
-  multiSelectMinQueryLength?: number | undefined;
-  /** For multiselect menus, the maximum number of items that a user can select. Minimum value is 1 item. If unspecified, defaults to 3 items. */
-  multiSelectMaxSelectedItems?: number | undefined;
-  /** An array of selectable items. For example, an array of radio buttons or checkboxes. Supports up to 100 items. */
-  items?: GoogleAppsCardV1SelectionItemList | undefined;
-  /** Required. The name that identifies the selection input in a form input event. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
-  name?: string | undefined;
-  /** Optional. Text that appears below the selection input field meant to assist users by prompting them to enter a certain value. This text is always visible. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-  hintText?: string | undefined;
-  /** If specified, the form is submitted when the selection changes. If not specified, you must specify a separate button that submits the form. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
-  onChangeAction?: GoogleAppsCardV1Action | undefined;
-}
-export type GoogleAppsCardV1BorderStyleTypeEnum =
-  | "BORDER_TYPE_UNSPECIFIED"
-  | "NO_BORDER"
-  | "STROKE";
-/** Represents a color in the RGBA color space. This representation is designed for simplicity of conversion to and from color representations in various languages over compactness. For example, the fields of this representation can be trivially provided to the constructor of `java.awt.Color` in Java; it can also be trivially provided to UIColor's `+colorWithRed:green:blue:alpha` method in iOS; and, with just a little work, it can be easily formatted into a CSS `rgba()` string in JavaScript. This reference page doesn't have information about the absolute color space that should be used to interpret the RGB value--for example, sRGB, Adobe RGB, DCI-P3, and BT.2020. By default, applications should assume the sRGB color space. When color equality needs to be decided, implementations, unless documented otherwise, treat two colors as equal if all their red, green, blue, and alpha values each differ by at most `1e-5`. Example (Java): import com.google.type.Color; // ... public static java.awt.Color fromProto(Color protocolor) { float alpha = protocolor.hasAlpha() ? protocolor.getAlpha().getValue() : 1.0; return new java.awt.Color( protocolor.getRed(), protocolor.getGreen(), protocolor.getBlue(), alpha); } public static Color toProto(java.awt.Color color) { float red = (float) color.getRed(); float green = (float) color.getGreen(); float blue = (float) color.getBlue(); float denominator = 255.0; Color.Builder resultBuilder = Color .newBuilder() .setRed(red / denominator) .setGreen(green / denominator) .setBlue(blue / denominator); int alpha = color.getAlpha(); if (alpha != 255) { result.setAlpha( FloatValue .newBuilder() .setValue(((float) alpha) / denominator) .build()); } return resultBuilder.build(); } // ... Example (iOS / Obj-C): // ... static UIColor* fromProto(Color* protocolor) { float red = [protocolor red]; float green = [protocolor green]; float blue = [protocolor blue]; FloatValue* alpha_wrapper = [protocolor alpha]; float alpha = 1.0; if (alpha_wrapper != nil) { alpha = [alpha_wrapper value]; } return [UIColor colorWithRed:red green:green blue:blue alpha:alpha]; } static Color* toProto(UIColor* color) { CGFloat red, green, blue, alpha; if (![color getRed:&red green:&green blue:&blue alpha:&alpha]) { return nil; } Color* result = [[Color alloc] init]; [result setRed:red]; [result setGreen:green]; [result setBlue:blue]; if (alpha <= 0.9999) { [result setAlpha:floatWrapperWithValue(alpha)]; } [result autorelease]; return result; } // ... Example (JavaScript): // ... var protoToCssColor = function(rgb_color) { var redFrac = rgb_color.red || 0.0; var greenFrac = rgb_color.green || 0.0; var blueFrac = rgb_color.blue || 0.0; var red = Math.floor(redFrac * 255); var green = Math.floor(greenFrac * 255); var blue = Math.floor(blueFrac * 255); if (!('alpha' in rgb_color)) { return rgbToCssColor(red, green, blue); } var alphaFrac = rgb_color.alpha.value || 0.0; var rgbParams = [red, green, blue].join(','); return ['rgba(', rgbParams, ',', alphaFrac, ')'].join(''); }; var rgbToCssColor = function(red, green, blue) { var rgbNumber = new Number((red << 16) | (green << 8) | blue); var hexString = rgbNumber.toString(16); var missingZeros = 6 - hexString.length; var resultBuilder = ['#']; for (var i = 0; i < missingZeros; i++) { resultBuilder.push('0'); } resultBuilder.push(hexString); return resultBuilder.join(''); }; // ... */
-export interface Color {
-  /** The amount of blue in the color as a value in the interval [0, 1]. */
-  blue?: number | undefined;
-  /** The amount of red in the color as a value in the interval [0, 1]. */
-  red?: number | undefined;
-  /** The fraction of this color that should be applied to the pixel. That is, the final pixel color is defined by the equation: `pixel color = alpha * (this color) + (1.0 - alpha) * (background color)` This means that a value of 1.0 corresponds to a solid color, whereas a value of 0.0 corresponds to a completely transparent color. This uses a wrapper message rather than a simple float scalar so that it is possible to distinguish between a default value and the value being unset. If omitted, this color object is rendered as a solid color (as if the alpha value had been explicitly given a value of 1.0). */
-  alpha?: number | undefined;
-  /** The amount of green in the color as a value in the interval [0, 1]. */
-  green?: number | undefined;
-}
-/** The style options for the border of a card or widget, including the border type and color. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1BorderStyle {
-  /** The border type. */
-  type?: GoogleAppsCardV1BorderStyleTypeEnum | (string & {}) | undefined;
-  /** The corner radius for the border. */
-  cornerRadius?: number | undefined;
-  /** The colors to use when the type is `BORDER_TYPE_STROKE`. To set the stroke color, specify a value for the `red`, `green`, and `blue` fields. The value must be a float number between 0 and 1 based on the RGB color value, where `0` (0/255) represents the absence of color and `1` (255/255) represents the maximum intensity of the color. For example, the following sets the color to red at its maximum intensity: ``` "color": { "red": 1, "green": 0, "blue": 0 } ``` The `alpha` field is unavailable for stroke color. If specified, this field is ignored. */
-  strokeColor?: Color | undefined;
-}
-export type GoogleAppsCardV1GridItemLayoutEnum =
-  | "GRID_ITEM_LAYOUT_UNSPECIFIED"
-  | "TEXT_BELOW"
-  | "TEXT_ABOVE";
-export type GoogleAppsCardV1ImageCropStyleTypeEnum =
-  | "IMAGE_CROP_TYPE_UNSPECIFIED"
-  | "SQUARE"
-  | "CIRCLE"
-  | "RECTANGLE_CUSTOM"
-  | "RECTANGLE_4_3";
-/** Represents the crop style applied to an image. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): For example, here's how to apply a 16:9 aspect ratio: ``` cropStyle { "type": "RECTANGLE_CUSTOM", "aspectRatio": 16/9 } ``` */
-export interface GoogleAppsCardV1ImageCropStyle {
-  /** The crop type. */
-  type?: GoogleAppsCardV1ImageCropStyleTypeEnum | (string & {}) | undefined;
-  /** The aspect ratio to use if the crop type is `RECTANGLE_CUSTOM`. For example, here's how to apply a 16:9 aspect ratio: ``` cropStyle { "type": "RECTANGLE_CUSTOM", "aspectRatio": 16/9 } ``` */
-  aspectRatio?: number | undefined;
-}
-/** Represents an image. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1ImageComponent {
-  /** The crop style to apply to the image. */
-  cropStyle?: GoogleAppsCardV1ImageCropStyle | undefined;
-  /** The image URL. */
-  imageUri?: string | undefined;
-  /** The border style to apply to the image. */
-  borderStyle?: GoogleAppsCardV1BorderStyle | undefined;
-  /** The accessibility label for the image. */
-  altText?: string | undefined;
-}
-/** Represents an item in a grid layout. Items can contain text, an image, or both text and an image. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1GridItem {
-  /** The layout to use for the grid item. */
-  layout?: GoogleAppsCardV1GridItemLayoutEnum | (string & {}) | undefined;
-  /** A user-specified identifier for this grid item. This identifier is returned in the parent grid's `onClick` callback parameters under the key `"grid_item_identifier"` (`CommonEventObject.parameters["grid_item_identifier"]`). */
-  id?: string | undefined;
-  /** The image that displays in the grid item. */
-  image?: GoogleAppsCardV1ImageComponent | undefined;
-  /** The grid item's subtitle. */
-  subtitle?: string | undefined;
-  /** The grid item's title. */
-  title?: string | undefined;
-}
-export type GoogleAppsCardV1GridItemList = Array<GoogleAppsCardV1GridItem>;
-/** Displays a grid with a collection of items. Items can only include text or images. For responsive columns, or to include more than text or images, use `Columns`. For an example in Google Chat apps, see [Display a Grid with a collection of items](https://developers.google.com/workspace/chat/format-structure-card-dialog#display_a_grid_with_a_collection_of_items). A grid supports any number of columns and items. The number of rows is determined by items divided by columns. A grid with 10 items and 2 columns has 5 rows. A grid with 11 items and 2 columns has 6 rows. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): For example, the following JSON creates a 2 column grid with a single item: ``` "grid": { "title": "A fine collection of items", "columnCount": 2, "borderStyle": { "type": "STROKE", "cornerRadius": 4 }, "items": [ { "image": { "imageUri": "https://www.example.com/image.png", "cropStyle": { "type": "SQUARE" }, "borderStyle": { "type": "STROKE" } }, "title": "An item" } ], "onClick": { "openLink": { "url": "https://www.example.com" } } } ``` */
-export interface GoogleAppsCardV1Grid {
-  /** The text that displays in the grid header. */
-  title?: string | undefined;
-  /** The border style to apply to each grid item. */
-  borderStyle?: GoogleAppsCardV1BorderStyle | undefined;
-  /** The number of columns to display in the grid. A default value is used if this field isn't specified, and that default value is different depending on where the grid is shown (dialog versus companion). */
-  columnCount?: number | undefined;
-  /** This callback is reused by each individual grid item, but with the item's identifier added to the callback's parameters (under the key `"grid_item_identifier"`). */
-  onClick?: GoogleAppsCardV1OnClick | undefined;
-  /** The items to display in the grid. */
-  items?: GoogleAppsCardV1GridItemList | undefined;
-}
-export type GoogleAppsCardV1ChipListLayoutEnum =
-  | "LAYOUT_UNSPECIFIED"
-  | "WRAPPED"
-  | "HORIZONTAL_SCROLLABLE";
-/** A text, icon, or text and icon chip that users can click. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1Chip {
-  /** The text displayed inside the chip. */
-  label?: string | undefined;
-  /** Deprecated: Use `disabled` instead. Whether the chip is in an active state and responds to user actions. */
-  enabled?: boolean | undefined;
-  /** Whether the chip is in an inactive state and ignores user actions. Defaults to `false`. */
-  disabled?: boolean | undefined;
-  /** The icon image. If both `icon` and `label` are set, then the icon appears before the label. */
-  icon?: GoogleAppsCardV1Icon | undefined;
-  /** Optional. The action to perform when a user clicks the chip, such as opening a hyperlink or running a custom function. */
-  onClick?: GoogleAppsCardV1OnClick | undefined;
-  /** The alternative text that's used for accessibility. Set descriptive text that lets users know what the chip does. For example, if a chip opens a hyperlink, write: "Opens a new browser tab and navigates to the Google Chat developer documentation at https://developers.google.com/workspace/chat". */
-  altText?: string | undefined;
-}
-export type GoogleAppsCardV1ChipList_ = Array<GoogleAppsCardV1Chip>;
-/** A list of chips layed out horizontally, which can either scroll horizontally or wrap to the next line. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1ChipList {
-  /** Specified chip list layout. */
-  layout?: GoogleAppsCardV1ChipListLayoutEnum | (string & {}) | undefined;
-  /** An array of chips. */
-  chips?: GoogleAppsCardV1ChipList_ | undefined;
-}
-export type GoogleAppsCardV1TextParagraphTextSyntaxEnum =
-  | "TEXT_SYNTAX_UNSPECIFIED"
-  | "HTML"
-  | "MARKDOWN";
-/** A paragraph of text that supports formatting. For an example in Google Chat apps, see [Add a paragraph of formatted text](https://developers.google.com/workspace/chat/add-text-image-card-dialog#add_a_paragraph_of_formatted_text). For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1TextParagraph {
-  /** The text that's shown in the widget. */
-  text?: string | undefined;
-  /** The maximum number of lines of text that are displayed in the widget. If the text exceeds the specified maximum number of lines, the excess content is concealed behind a **show more** button. If the text is equal or shorter than the specified maximum number of lines, a **show more** button isn't displayed. The default value is 0, in which case all context is displayed. Negative values are ignored. */
-  maxLines?: number | undefined;
-  /** The syntax of the text. If not set, the text is rendered as HTML. [Google Chat apps](https://developers.google.com/workspace/chat): */
-  textSyntax?: GoogleAppsCardV1TextParagraphTextSyntaxEnum | (string & {}) | undefined;
-}
-export type GoogleAppsCardV1DecoratedTextStartIconVerticalAlignmentEnum =
-  | "VERTICAL_ALIGNMENT_UNSPECIFIED"
-  | "TOP"
-  | "MIDDLE"
-  | "BOTTOM";
-export type GoogleAppsCardV1SwitchControlControlTypeEnum = "SWITCH" | "CHECKBOX" | "CHECK_BOX";
-/** Either a toggle-style switch or a checkbox inside a `decoratedText` widget. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): Only supported in the `decoratedText` widget. */
-export interface GoogleAppsCardV1SwitchControl {
-  /** When `true`, the switch is selected, and its `value` is included in `CommonEventObject.form_inputs[name].string_inputs.value`. */
-  selected?: boolean | undefined;
-  /** The value returned in `CommonEventObject.form_inputs[name].string_inputs` when the switch is selected (`selected` is `true`). If `selected` is `true` and `value` is unset, an empty string (`""`) is returned in `string_inputs.value`. When `selected` is `false`, this value is omitted from `string_inputs.value`. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
-  value?: string | undefined;
-  /** The action to perform when the switch state is changed, such as what function to run. */
-  onChangeAction?: GoogleAppsCardV1Action | undefined;
-  /** The name by which the switch widget is identified in a form input event (as the key in `CommonEventObject.form_inputs`). For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
-  name?: string | undefined;
-  /** How the switch appears in the user interface. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-  controlType?: GoogleAppsCardV1SwitchControlControlTypeEnum | (string & {}) | undefined;
-}
-/** A widget that displays text with optional decorations such as a label above or below the text, an icon in front of the text, a selection widget, or a button after the text. For an example in Google Chat apps, see [Display text with decorative text](https://developers.google.com/workspace/chat/add-text-image-card-dialog#display_text_with_decorative_elements). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1DecoratedText {
-  /** This action is triggered when users click anywhere on the `DecoratedText` widget (including `text`, `top_label`, `bottom_label`, and icons), except when clicking a separate interactive control (`button` or `switch_control`). */
-  onClick?: GoogleAppsCardV1OnClick | undefined;
-  /** An icon displayed after the text. Supports [built-in](https://developers.google.com/workspace/chat/format-messages#builtinicons) and [custom](https://developers.google.com/workspace/chat/format-messages#customicons) icons. */
-  endIcon?: GoogleAppsCardV1Icon | undefined;
-  /** `TextParagraph` equivalent of `top_label`. Always truncates. Allows for more complex formatting than `top_label`. [Google Chat apps](https://developers.google.com/workspace/chat): */
-  topLabelText?: GoogleAppsCardV1TextParagraph | undefined;
-  /** Deprecated in favor of `startIcon`. */
-  icon?: GoogleAppsCardV1Icon | undefined;
-  /** `TextParagraph` equivalent of `bottom_label`. Always wraps. Allows for more complex formatting than `bottom_label`. [Google Chat apps](https://developers.google.com/workspace/chat): */
-  bottomLabelText?: GoogleAppsCardV1TextParagraph | undefined;
-  /** Optional. Vertical alignment of the start icon. If not set, the icon will be vertically centered. [Google Chat apps](https://developers.google.com/workspace/chat): */
-  startIconVerticalAlignment?:
-    | GoogleAppsCardV1DecoratedTextStartIconVerticalAlignmentEnum
-    | (string & {})
-    | undefined;
-  /** The text that appears below `text`. Always wraps. */
-  bottomLabel?: string | undefined;
-  /** The wrap text setting. If `true`, the text wraps and displays on multiple lines. Otherwise, the text is truncated. Only applies to `text`, not `topLabel` and `bottomLabel`. */
-  wrapText?: boolean | undefined;
-  /** Required. The primary text. Supports simple formatting. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
-  text?: string | undefined;
-  /** The icon displayed in front of the text. */
-  startIcon?: GoogleAppsCardV1Icon | undefined;
-  /** A switch widget that a user can click to change its state and trigger an action. */
-  switchControl?: GoogleAppsCardV1SwitchControl | undefined;
-  /** `TextParagraph` equivalent of `text`. Allows for more complex formatting than `text`. [Google Chat apps](https://developers.google.com/workspace/chat): */
-  contentText?: GoogleAppsCardV1TextParagraph | undefined;
-  /** The text that appears above `text`. Always truncates. */
-  topLabel?: string | undefined;
-  /** A button that a user can click to trigger an action. */
-  button?: GoogleAppsCardV1Button | undefined;
-}
-export type GoogleAppsCardV1DateTimePickerTypeEnum = "DATE_AND_TIME" | "DATE_ONLY" | "TIME_ONLY";
-/** Lets users input a date, a time, or both a date and a time. Supports form submission validation. When `Action.all_widgets_are_required` is set to `true` or this widget is specified in `Action.required_widgets`, the submission action is blocked unless a value is selected. For an example in Google Chat apps, see [Let a user pick a date and time](https://developers.google.com/workspace/chat/design-interactive-card-dialog#let_a_user_pick_a_date_and_time). Users can input text or use the picker to select dates and times. If users input an invalid date or time, the picker shows an error that prompts users to input the information correctly. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1DateTimePicker {
-  /** The text that prompts users to input a date, a time, or a date and time. For example, if users are scheduling an appointment, use a label such as `Appointment date` or `Appointment date and time`. */
-  label?: string | undefined;
-  /** The number representing the time zone offset from UTC, in minutes. If set, the `value_ms_epoch` is displayed in the specified time zone. If unset, the value defaults to the user's time zone setting. Note: This field is in minutes, whereas user interaction event payloads typically provide time zone offsets in milliseconds (divide by `60000` to convert). */
-  timezoneOffsetDate?: number | undefined;
-  /** The default value displayed in the widget, in milliseconds since [Unix epoch time](https://en.wikipedia.org/wiki/Unix_time). Specify the value based on the type of picker (`DateTimePickerType`): * `DATE_AND_TIME`: a calendar date and time in UTC. For example, to represent January 1, 2023 at 12:00 PM UTC, use `1672574400000`. * `DATE_ONLY`: a calendar date at 00:00:00 UTC. For example, to represent January 1, 2023, use `1672531200000`. * `TIME_ONLY`: a time in UTC. For example, to represent 12:00 PM, use `43200000` (or `12 * 60 * 60 * 1000`). */
-  valueMsEpoch?: string | undefined;
-  /** A data source that's unique to a Google Workspace host application, such as Gmail emails, Google Calendar events, or Google Chat messages. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-  hostAppDataSource?: HostAppDataSourceMarkup | undefined;
-  /** Whether the widget supports inputting a date, a time, or the date and time. */
-  type?: GoogleAppsCardV1DateTimePickerTypeEnum | (string & {}) | undefined;
-  /** The name by which the `DateTimePicker` is identified in a form input event. For details about working with form inputs, see [Receive form data](https://developers.google.com/workspace/chat/read-form-data). */
-  name?: string | undefined;
-  /** Triggered when the user clicks **Save** or **Clear** from the `DateTimePicker` interface. */
-  onChangeAction?: GoogleAppsCardV1Action | undefined;
-}
-/** The supported widgets that you can include in a column. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend) */
-export interface GoogleAppsCardV1Widgets {
-  /** TextInput widget. */
-  textInput?: GoogleAppsCardV1TextInput | undefined;
-  /** Image widget. */
-  image?: GoogleAppsCardV1Image | undefined;
-  /** ButtonList widget. */
-  buttonList?: GoogleAppsCardV1ButtonList | undefined;
-  /** ChipList widget. */
-  chipList?: GoogleAppsCardV1ChipList | undefined;
-  /** TextParagraph widget. */
-  textParagraph?: GoogleAppsCardV1TextParagraph | undefined;
-  /** DecoratedText widget. */
-  decoratedText?: GoogleAppsCardV1DecoratedText | undefined;
-  /** SelectionInput widget. */
-  selectionInput?: GoogleAppsCardV1SelectionInput | undefined;
-  /** DateTimePicker widget. */
-  dateTimePicker?: GoogleAppsCardV1DateTimePicker | undefined;
-}
-export type GoogleAppsCardV1WidgetsList = Array<GoogleAppsCardV1Widgets>;
-export type GoogleAppsCardV1ColumnHorizontalAlignmentEnum =
-  | "HORIZONTAL_ALIGNMENT_UNSPECIFIED"
-  | "START"
-  | "CENTER"
-  | "END";
-export type GoogleAppsCardV1ColumnHorizontalSizeStyleEnum =
-  | "HORIZONTAL_SIZE_STYLE_UNSPECIFIED"
-  | "FILL_AVAILABLE_SPACE"
-  | "FILL_MINIMUM_SPACE";
-export type GoogleAppsCardV1ColumnVerticalAlignmentEnum =
-  | "VERTICAL_ALIGNMENT_UNSPECIFIED"
-  | "CENTER"
-  | "TOP"
-  | "BOTTOM";
-/** A column. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend) */
-export interface GoogleAppsCardV1Column {
-  /** An array of widgets included in a column. Widgets appear in the order that they are specified. */
-  widgets?: GoogleAppsCardV1WidgetsList | undefined;
-  /** Specifies whether widgets align to the left, right, or center of a column. */
-  horizontalAlignment?: GoogleAppsCardV1ColumnHorizontalAlignmentEnum | (string & {}) | undefined;
-  /** Specifies how a column fills the width of the card. */
-  horizontalSizeStyle?: GoogleAppsCardV1ColumnHorizontalSizeStyleEnum | (string & {}) | undefined;
-  /** Specifies whether widgets align to the top, bottom, or center of a column. */
-  verticalAlignment?: GoogleAppsCardV1ColumnVerticalAlignmentEnum | (string & {}) | undefined;
-}
-export type GoogleAppsCardV1ColumnList = Array<GoogleAppsCardV1Column>;
-/** The `Columns` widget displays up to 2 columns in a card or dialog. You can add widgets to each column; the widgets appear in the order that they are specified. For an example in Google Chat apps, see [Display cards and dialogs in columns](https://developers.google.com/workspace/chat/format-structure-card-dialog#display_cards_and_dialogs_in_columns). The height of each column is determined by the taller column. For example, if the first column is taller than the second column, both columns have the height of the first column. Because each column can contain a different number of widgets, you can't define rows or align widgets between the columns. Columns are displayed side-by-side. You can customize the width of each column using the `HorizontalSizeStyle` field. If the user's screen width is too narrow, the second column wraps below the first: * On web, the second column wraps if the screen width is less than or equal to 480 pixels. * On iOS devices, the second column wraps if the screen width is less than or equal to 300 pt. * On Android devices, the second column wraps if the screen width is less than or equal to 320 dp. To include more than two columns, or to use rows, use the `Grid` widget. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): The add-on UIs that support columns include: * The dialog displayed when users open the add-on from an email draft. * The dialog displayed when users open the add-on from the **Add attachment** menu in a Google Calendar event. */
-export interface GoogleAppsCardV1Columns {
-  /** An array of columns. You can include up to 2 columns in a card or dialog. */
-  columnItems?: GoogleAppsCardV1ColumnList | undefined;
-}
-/** A list of widgets that can be displayed in a containing layout, such as a `CarouselCard`. [Google Chat apps](https://developers.google.com/workspace/chat): */
-export interface GoogleAppsCardV1NestedWidget {
-  /** An image widget. */
-  image?: GoogleAppsCardV1Image | undefined;
-  /** A button list widget. */
-  buttonList?: GoogleAppsCardV1ButtonList | undefined;
-  /** A text paragraph widget. */
-  textParagraph?: GoogleAppsCardV1TextParagraph | undefined;
-}
-export type GoogleAppsCardV1NestedWidgetList = Array<GoogleAppsCardV1NestedWidget>;
-/** A card that can be displayed as a carousel item. [Google Chat apps](https://developers.google.com/workspace/chat): */
-export interface GoogleAppsCardV1CarouselCard {
-  /** A list of widgets displayed at the bottom of the carousel card. The widgets are displayed in the order that they are specified. */
-  footerWidgets?: GoogleAppsCardV1NestedWidgetList | undefined;
-  /** A list of widgets displayed in the carousel card. The widgets are displayed in the order that they are specified. */
-  widgets?: GoogleAppsCardV1NestedWidgetList | undefined;
-}
-export type GoogleAppsCardV1CarouselCardList = Array<GoogleAppsCardV1CarouselCard>;
-/** Rotates and displays a list of carousel cards in a slideshow format, with buttons navigating to the previous or next card. For example, this is a JSON representation of a carousel that contains three text paragraph widgets. ``` { "carouselCards": [ { "widgets": [ { "textParagraph": { "text": "First text paragraph in carousel" } } ] }, { "widgets": [ { "textParagraph": { "text": "Second text paragraph in carousel" } } ] }, { "widgets": [ { "textParagraph": { "text": "Third text paragraph in carousel" } } ] } ] } ``` [Google Chat apps](https://developers.google.com/workspace/chat): */
-export interface GoogleAppsCardV1Carousel {
-  /** A list of cards included in the carousel. */
-  carouselCards?: GoogleAppsCardV1CarouselCardList | undefined;
-}
-/** Displays a divider between widgets as a horizontal line. For an example in Google Chat apps, see [Add a horizontal divider between widgets](https://developers.google.com/workspace/chat/format-structure-card-dialog#add_a_horizontal_divider_between_widgets). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): For example, the following JSON creates a divider: ``` "divider": {} ``` */
-export interface GoogleAppsCardV1Divider {}
-/** Each card is made up of widgets. A widget is a composite object that can represent one of text, images, buttons, and other object types. */
-export interface GoogleAppsCardV1Widget {
-  /** A list of buttons. For example, the following JSON creates two buttons. The first is a blue text button and the second is an image button that opens a link: ``` "buttonList": { "buttons": [ { "text": "Edit", "color": { "red": 0, "green": 0, "blue": 1 }, "disabled": true }, { "icon": { "knownIcon": "INVITE", "altText": "check calendar" }, "onClick": { "openLink": { "url": "https://example.com/calendar" } } } ] } ``` */
-  buttonList?: GoogleAppsCardV1ButtonList | undefined;
-  /** Displays a text box that users can type into. For example, the following JSON creates a text input for an email address: ``` "textInput": { "name": "mailing_address", "label": "Mailing Address" } ``` As another example, the following JSON creates a text input for a programming language with static suggestions: ``` "textInput": { "name": "preferred_programing_language", "label": "Preferred Language", "initialSuggestions": { "items": [ { "text": "C++" }, { "text": "Java" }, { "text": "JavaScript" }, { "text": "Python" } ] } } ``` */
-  textInput?: GoogleAppsCardV1TextInput | undefined;
-  /** Specifies whether widgets align to the left, right, or center of a column. */
-  horizontalAlignment?: GoogleAppsCardV1WidgetHorizontalAlignmentEnum | (string & {}) | undefined;
-  /** Specifies whether the widget is visible or hidden. The default value is `VISIBLE`. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-  visibility?: GoogleAppsCardV1WidgetVisibilityEnum | (string & {}) | undefined;
-  /** Displays an image. For example, the following JSON creates an image with alternative text: ``` "image": { "imageUrl": "https://developers.google.com/workspace/chat/images/quickstart-app-avatar.png", "altText": "Chat app avatar" } ``` */
-  image?: GoogleAppsCardV1Image | undefined;
-  /** Displays a selection control that lets users select items. Selection controls can be checkboxes, radio buttons, switches, or dropdown menus. For example, the following JSON creates a dropdown menu that lets users choose a size: ``` "selectionInput": { "name": "size", "label": "Size", "type": "DROPDOWN", "items": [ { "text": "S", "value": "small", "selected": false }, { "text": "M", "value": "medium", "selected": true }, { "text": "L", "value": "large", "selected": false }, { "text": "XL", "value": "extra_large", "selected": false } ] } ``` */
-  selectionInput?: GoogleAppsCardV1SelectionInput | undefined;
-  /** Displays a grid with a collection of items. A grid supports any number of columns and items. The number of rows is determined by the upper bounds of the number items divided by the number of columns. A grid with 10 items and 2 columns has 5 rows. A grid with 11 items and 2 columns has 6 rows. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): For example, the following JSON creates a 2 column grid with a single item: ``` "grid": { "title": "A fine collection of items", "columnCount": 2, "borderStyle": { "type": "STROKE", "cornerRadius": 4 }, "items": [ { "image": { "imageUri": "https://www.example.com/image.png", "cropStyle": { "type": "SQUARE" }, "borderStyle": { "type": "STROKE" } }, "title": "An item" } ], "onClick": { "openLink": { "url": "https://www.example.com" } } } ``` */
-  grid?: GoogleAppsCardV1Grid | undefined;
-  /** Displays up to 2 columns. To include more than 2 columns, or to use rows, use the `Grid` widget. For example, the following JSON creates 2 columns that each contain text paragraphs: ``` "columns": { "columnItems": [ { "horizontalSizeStyle": "FILL_AVAILABLE_SPACE", "horizontalAlignment": "CENTER", "verticalAlignment": "CENTER", "widgets": [ { "textParagraph": { "text": "First column text paragraph" } } ] }, { "horizontalSizeStyle": "FILL_AVAILABLE_SPACE", "horizontalAlignment": "CENTER", "verticalAlignment": "CENTER", "widgets": [ { "textParagraph": { "text": "Second column text paragraph" } } ] } ] } ``` */
-  columns?: GoogleAppsCardV1Columns | undefined;
-  /** Contains a collection of `CarouselCard` items, each of which contains nested widgets. For example, this is a JSON representation of a carousel that contains two carousel cards, each with a text paragraph: ``` { "carouselCards": [ { "widgets": [ { "textParagraph": { "text": "First text paragraph in the carousel." } } ] }, { "widgets": [ { "textParagraph": { "text": "Second text paragraph in the carousel." } } ] } ] } ``` */
-  carousel?: GoogleAppsCardV1Carousel | undefined;
-  /** A list of chips. For example, the following JSON creates two chips. The first is a text chip and the second is an icon chip that opens a link: ``` "chipList": { "chips": [ { "label": "Edit", "disabled": true }, { "icon": { "knownIcon": "INVITE", "altText": "check calendar" }, "onClick": { "openLink": { "url": "https://example.com/calendar" } } } ] } ``` */
-  chipList?: GoogleAppsCardV1ChipList | undefined;
-  /** Displays a decorated text item. For example, the following JSON creates a decorated text widget showing email address: ``` "decoratedText": { "startIcon": { "knownIcon": "EMAIL" }, "topLabel": "Email Address", "text": "sasha@example.com", "bottomLabel": "This is a new Email address!", "switchControl": { "name": "has_send_welcome_email_to_sasha", "selected": false, "controlType": "CHECK_BOX" } } ``` */
-  decoratedText?: GoogleAppsCardV1DecoratedText | undefined;
-  /** Displays a text paragraph. Supports simple HTML formatted text. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). For example, the following JSON creates a bolded text: ``` "textParagraph": { "text": " *bold text*" } ``` */
-  textParagraph?: GoogleAppsCardV1TextParagraph | undefined;
-  /** Displays a widget that lets users input a date, time, or date and time. For example, the following JSON creates a date time picker to schedule an appointment: ``` "dateTimePicker": { "name": "appointment_time", "label": "Book your appointment at:", "type": "DATE_AND_TIME", "valueMsEpoch": 796435200000 } ``` */
-  dateTimePicker?: GoogleAppsCardV1DateTimePicker | undefined;
-  /** Specifies the event actions that can be performed on the widget. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-  eventActions?: GoogleAppsCardV1EventActionList | undefined;
-  /** A unique ID assigned to the widget that's used to identify the widget to be mutated. The ID has a character limit of 64 characters and should be in the format of `[a-zA-Z0-9-]+`. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-  id?: string | undefined;
-  /** Displays a horizontal line divider between widgets. For example, the following JSON creates a divider: ``` "divider": { } ``` */
-  divider?: GoogleAppsCardV1Divider | undefined;
-}
-export type GoogleAppsCardV1WidgetList = Array<GoogleAppsCardV1Widget>;
-export type GoogleAppsCardV1CollapseControlHorizontalAlignmentEnum =
-  | "HORIZONTAL_ALIGNMENT_UNSPECIFIED"
-  | "START"
-  | "CENTER"
-  | "END";
-/** Represent an expand and collapse control. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1CollapseControl {
-  /** Optional. Define a customizable button to expand the section. Both expand_button and collapse_button field must be set. Only one field set will not take into effect. If this field isn't set, the default button is used. */
-  expandButton?: GoogleAppsCardV1Button | undefined;
-  /** The horizontal alignment of the expand and collapse button. */
-  horizontalAlignment?:
-    | GoogleAppsCardV1CollapseControlHorizontalAlignmentEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Define a customizable button to collapse the section. Both expand_button and collapse_button field must be set. Only one field set will not take into effect. If this field isn't set, the default button is used. */
-  collapseButton?: GoogleAppsCardV1Button | undefined;
-}
-/** A section contains a collection of widgets that are rendered vertically in the order that they're specified. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1Section {
-  /** The number of uncollapsible widgets which remain visible even when a section is collapsed. For example, when a section contains five widgets and the `uncollapsibleWidgetsCount` is set to `2`, the first two widgets are always shown and the last three are collapsed by default. The `uncollapsibleWidgetsCount` is taken into account only when `collapsible` is `true`. */
-  uncollapsibleWidgetsCount?: number | undefined;
-  /** Text that appears at the top of a section. Supports simple HTML formatted text. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
-  header?: string | undefined;
-  /** A unique ID assigned to the section that's used to identify the section to be mutated. The ID has a character limit of 64 characters and should be in the format of `[a-zA-Z0-9-]+`. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-  id?: string | undefined;
-  /** All the widgets in the section. Must contain at least one widget. A card supports up to 100 widgets across all sections. */
-  widgets?: GoogleAppsCardV1WidgetList | undefined;
-  /** Indicates whether this section is collapsible. Collapsible sections hide some or all widgets, but users can expand the section to reveal the hidden widgets by clicking **Show more**. Users can hide the widgets again by clicking **Show less**. To determine which widgets are hidden, specify `uncollapsibleWidgetsCount`. */
-  collapsible?: boolean | undefined;
-  /** Optional. Define the expand and collapse button of the section. This button will be shown only if the section is collapsible. If this field isn't set, the default button is used. */
-  collapseControl?: GoogleAppsCardV1CollapseControl | undefined;
-}
-export type GoogleAppsCardV1SectionList = Array<GoogleAppsCardV1Section>;
-export type GoogleAppsCardV1CardHeaderImageTypeEnum = "SQUARE" | "CIRCLE";
-/** Represents a card header. For an example in Google Chat apps, see [Add a header](https://developers.google.com/workspace/chat/design-components-card-dialog#add_a_header). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1CardHeader {
-  /** The shape used to crop the image. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-  imageType?: GoogleAppsCardV1CardHeaderImageTypeEnum | (string & {}) | undefined;
-  /** The subtitle of the card header. If specified, appears on its own line below the `title`. */
-  subtitle?: string | undefined;
-  /** Required. The title of the card header. The header has a fixed height: if both a title and subtitle are specified, each takes up one line. If only the title is specified, it takes up both lines. */
-  title?: string | undefined;
-  /** The HTTPS URL of the image in the card header. */
-  imageUrl?: string | undefined;
-  /** The alternative text of this image that's used for accessibility. */
-  imageAltText?: string | undefined;
-}
 /** A card interface displayed in a Google Chat message or Google Workspace add-on. Cards support a defined layout, interactive UI elements like buttons, and rich media like images. Use cards to present detailed information, gather information from users, and guide users to take a next step. [Card builder](https://addons.gsuite.google.com/uikit/builder) To learn how to build cards, see the following documentation: * For Google Chat apps, see [Design the components of a card or dialog](https://developers.google.com/workspace/chat/design-components-card-dialog). * For Google Workspace add-ons, see [Card-based interfaces](https://developers.google.com/apps-script/add-ons/concepts/cards). Note: You can add up to 100 widgets per card. If a section's widgets push the total count above 100, that entire section and all following sections are ignored. This limit applies to both card messages and dialogs in Google Chat apps, and to cards in Google Workspace add-ons. **Example: Card message for a Google Chat app** ![Example contact card](https://developers.google.com/workspace/chat/images/card_api_reference.png) To create the sample card message in Google Chat, use the following JSON: ``` { "cardsV2": [ { "cardId": "unique-card-id", "card": { "header": { "title": "Sasha", "subtitle": "Software Engineer", "imageUrl": "https://developers.google.com/workspace/chat/images/quickstart-app-avatar.png", "imageType": "CIRCLE", "imageAltText": "Avatar for Sasha" }, "sections": [ { "header": "Contact Info", "collapsible": true, "uncollapsibleWidgetsCount": 1, "widgets": [ { "decoratedText": { "startIcon": { "knownIcon": "EMAIL" }, "text": "sasha@example.com" } }, { "decoratedText": { "startIcon": { "knownIcon": "PERSON" }, "text": "Online" } }, { "decoratedText": { "startIcon": { "knownIcon": "PHONE" }, "text": "+1 (555) 555-1234" } }, { "buttonList": { "buttons": [ { "text": "Share", "onClick": { "openLink": { "url": "https://example.com/share" } } }, { "text": "Edit", "onClick": { "action": { "function": "goToView", "parameters": [ { "key": "viewType", "value": "EDIT" } ] } } } ] } } ] } ] } } ] } ``` */
 export interface GoogleAppsCardV1Card {
-  /** The expression data for the card. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
-  expressionData?: GoogleAppsCardV1ExpressionDataList | undefined;
-  /** The divider style between the header, sections and footer. */
-  sectionDividerStyle?: GoogleAppsCardV1CardSectionDividerStyleEnum | (string & {}) | undefined;
-  /** Name of the card. Used as a card identifier in card navigation. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
-  name?: string | undefined;
+  /** The header of the card. A header usually contains a leading image and a title. Headers always appear at the top of a card. */
+  header?: GoogleAppsCardV1CardHeader | undefined;
+  /** When displaying contextual content, the peek card header acts as a placeholder so that the user can navigate forward between the homepage cards and the contextual cards. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+  peekCardHeader?: GoogleAppsCardV1CardHeader | undefined;
   /** In Google Workspace add-ons, sets the display properties of the `peekCardHeader`. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
   displayStyle?: GoogleAppsCardV1CardDisplayStyleEnum | (string & {}) | undefined;
   /** The card's actions. Actions are added to the card's toolbar menu. Supports up to 10 `CardAction` items. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): For example, the following JSON constructs a card action menu with `Settings` and `Send Feedback` options: ``` "cardActions": [ { "actionLabel": "Settings", "onClick": { "action": { "function": "goToView", "parameters": [ { "key": "viewType", "value": "SETTING" } ], "loadIndicator": "SPINNER" } } }, { "actionLabel": "Send Feedback", "onClick": { "openLink": { "url": "https://example.com/feedback" } } } ] ``` */
   cardActions?: GoogleAppsCardV1CardActionList | undefined;
-  /** The fixed footer shown at the bottom of this card. Setting `fixedFooter` without specifying a `primaryButton` or a `secondaryButton` causes an error. For Chat apps, you can use fixed footers in [dialogs](https://developers.google.com/workspace/chat/dialogs), but not [card messages](https://developers.google.com/workspace/chat/create-messages#create). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-  fixedFooter?: GoogleAppsCardV1CardFixedFooter | undefined;
   /** Contains a collection of widgets. Each section has its own, optional header. Sections are visually separated by a line divider. For an example in Google Chat apps, see [Define a section of a card](https://developers.google.com/workspace/chat/design-components-card-dialog#define_a_section_of_a_card). */
   sections?: GoogleAppsCardV1SectionList | undefined;
-  /** When displaying contextual content, the peek card header acts as a placeholder so that the user can navigate forward between the homepage cards and the contextual cards. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
-  peekCardHeader?: GoogleAppsCardV1CardHeader | undefined;
-  /** The header of the card. A header usually contains a leading image and a title. Headers always appear at the top of a card. */
-  header?: GoogleAppsCardV1CardHeader | undefined;
+  /** The divider style between the header, sections and footer. */
+  sectionDividerStyle?: GoogleAppsCardV1CardSectionDividerStyleEnum | (string & {}) | undefined;
+  /** The expression data for the card. Available for Google Workspace add-ons that extend Google Workspace Studio. Unavailable for Google Chat apps. */
+  expressionData?: GoogleAppsCardV1ExpressionDataList | undefined;
+  /** Name of the card. Used as a card identifier in card navigation. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+  name?: string | undefined;
+  /** The fixed footer shown at the bottom of this card. Setting `fixedFooter` without specifying a `primaryButton` or a `secondaryButton` causes an error. For Chat apps, you can use fixed footers in [dialogs](https://developers.google.com/workspace/chat/dialogs), but not [card messages](https://developers.google.com/workspace/chat/create-messages#create). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
+  fixedFooter?: GoogleAppsCardV1CardFixedFooter | undefined;
 }
-export type GoogleAppsCardV1OpenLinkOnCloseEnum = "NOTHING" | "RELOAD";
-export type GoogleAppsCardV1OpenLinkOpenAsEnum = "FULL_SIZE" | "OVERLAY";
-/** Represents an `onClick` event that opens a hyperlink. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1OpenLink {
-  /** The URL to open. HTTP URLs are converted to HTTPS. */
-  url?: string | undefined;
-  /** Whether the client forgets about a link after opening it, or observes it until the window closes. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
-  onClose?: GoogleAppsCardV1OpenLinkOnCloseEnum | (string & {}) | undefined;
-  /** How to open a link. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
-  openAs?: GoogleAppsCardV1OpenLinkOpenAsEnum | (string & {}) | undefined;
-}
-/** Represents how to respond when users click an interactive element on a card, such as a button. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1OnClick {
-  /** If specified, this `onClick` opens an overflow menu. */
-  overflowMenu?: GoogleAppsCardV1OverflowMenu | undefined;
-  /** An add-on triggers this action when the action needs to open a link. This differs from the `open_link` above in that this needs to talk to server to get the link. Thus some preparation work is required for web client to do before the open link action response comes back. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
-  openDynamicLinkAction?: GoogleAppsCardV1Action | undefined;
-  /** If specified, an action is triggered by this `onClick`. */
-  action?: GoogleAppsCardV1Action | undefined;
-  /** A new card is pushed to the card stack after clicking if specified. [Google Workspace add-ons](https://developers.google.com/workspace/add-ons): */
+/** A [card](https://developers.google.com/workspace/chat/api/reference/rest/v1/cards) in a Google Chat message. Chat apps can create cards with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). As part of the [Developer Preview Program](https://developers.google.com/workspace/preview), if your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), it can create card messages. If your Chat app is not part of Developer Preview Program, it can't create cards with user authentication. To learn how to create a message that contains cards, see [Send a message](https://developers.google.com/workspace/chat/create-messages). [Card builder](https://addons.gsuite.google.com/uikit/builder) */
+export interface CardWithId {
+  /** Required if the message contains multiple cards. A unique identifier for a card in a message. */
+  cardId?: string | undefined;
+  /** Output only. The app that owns the card. */
+  ownerUser?: User | undefined;
+  /** A card. Maximum size is 32 KB. */
   card?: GoogleAppsCardV1Card | undefined;
-  /** If specified, this `onClick` triggers an open link action. */
-  openLink?: GoogleAppsCardV1OpenLink | undefined;
-}
-export type GoogleAppsCardV1ButtonTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "OUTLINED"
-  | "FILLED"
-  | "FILLED_TONAL"
-  | "BORDERLESS";
-/** A text, icon, or text and icon button that users can click. For an example in Google Chat apps, see [Add a button](https://developers.google.com/workspace/chat/design-interactive-card-dialog#add_a_button). To make an image a clickable button, specify an `Image` (not an `ImageComponent`) and set an `onClick` action. [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1Button {
-  /** If `true`, the button is displayed in an inactive state and doesn't respond to user actions. */
-  disabled?: boolean | undefined;
-  /** Required. The action to perform when a user clicks the button, such as opening a hyperlink or running a custom function. */
-  onClick?: GoogleAppsCardV1OnClick | undefined;
-  /** The alternative text that's used for accessibility. Set descriptive text that lets users know what the button does. For example, if a button opens a hyperlink, you might write: "Opens a new browser tab and navigates to the Google Chat developer documentation at https://developers.google.com/workspace/chat". */
-  altText?: string | undefined;
-  /** Optional. The color of the button. If set, the button `type` is set to `FILLED` and the color of `text` and `icon` fields are set to a contrasting color for readability. For example, if the button color is set to blue, any text or icons in the button are set to white. To set the button color, specify a value for the `red`, `green`, and `blue` fields. The value must be a float number between 0 and 1 based on the RGB color value, where `0` (0/255) represents the absence of color and `1` (255/255) represents the maximum intensity of the color. For example, the following sets the color to red at its maximum intensity: ``` "color": { "red": 1, "green": 0, "blue": 0 } ``` The `alpha` field is unavailable for button color. If specified, this field is ignored. */
-  color?: Color | undefined;
-  /** An icon displayed inside the button. If both `icon` and `text` are set, then the icon appears before the text. */
-  icon?: GoogleAppsCardV1Icon | undefined;
-  /** Optional. The type of a button. If unset, button type defaults to `OUTLINED`. If the `color` field is set, the button type is forced to `FILLED` and any value set for this field is ignored. */
-  type?: GoogleAppsCardV1ButtonTypeEnum | (string & {}) | undefined;
-  /** The text displayed inside the button. */
-  text?: string | undefined;
-}
-export type GoogleAppsCardV1ButtonList_ = Array<GoogleAppsCardV1Button>;
-/** A list of buttons layed out horizontally. For an example in Google Chat apps, see [Add a button](https://developers.google.com/workspace/chat/design-interactive-card-dialog#add_a_button). [Google Workspace add-ons and Chat apps](https://developers.google.com/workspace/extend): */
-export interface GoogleAppsCardV1ButtonList {
-  /** An array of buttons. */
-  buttons?: GoogleAppsCardV1ButtonList_ | undefined;
 }
 /** One or more interactive widgets that appear at the bottom of a message. For details, see [Add interactive widgets at the bottom of a message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets). */
 export interface AccessoryWidget {
   /** A list of buttons. */
   buttonList?: GoogleAppsCardV1ButtonList | undefined;
 }
-export type UserTypeEnum = "TYPE_UNSPECIFIED" | "HUMAN" | "BOT";
-/** If your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), the output for a `User` resource (such as in the Messages and Memberships APIs) only populates the `name` and `type` fields for both internal and external users, unless they are members of the space or have prior affinity with the calling user. */
-export interface User {
-  /** Output only. The user's email address. When calling the Messages and Memberships APIs with [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), this field is populated for both internal and external users for the `sender` of a message, users within `annotations` (such as user mentions), and within `Membership` resources, provided the user is a member of the space or has prior affinity with the calling user. */
-  email?: string | undefined;
-  /** Unique identifier of the user's Google Workspace domain. */
-  domainId?: string | undefined;
-  /** Output only. The user's avatar image URL. When calling the Messages and Memberships APIs with [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), this field is populated for both internal and external users for the `sender` of a message, users within `annotations` (such as user mentions), and within `Membership` resources, provided the user is a member of the space or has prior affinity with the calling user. */
-  avatarUrl?: string | undefined;
-  /** User type. */
-  type?: UserTypeEnum | (string & {}) | undefined;
-  /** Output only. The user's display name. Populated for both app authentication and user authentication. This field is always populated for requests made with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). When calling the Messages and Memberships APIs with [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), this field is populated for both internal and external users for the `sender` of a message, users within `annotations` (such as user mentions), and within `Membership` resources, provided the user is a member of the space or has prior affinity with the calling user. */
-  displayName?: string | undefined;
-  /** Resource name for a Google Chat user. Format: `users/{user}`. `users/app` can be used as an alias for the calling app bot user. For human users, `{user}` is the same user identifier as: - the `id` for the [Person](https://developers.google.com/people/api/rest/v1/people) in the People API. For example, `users/123456789` in Chat API represents the same person as the `123456789` Person profile ID in People API. - the `id` for a [user](https://developers.google.com/admin-sdk/directory/reference/rest/v1/users) in the Admin SDK Directory API. - the user's email address can be used as an alias for `{user}` in API requests. For example, if the People API Person profile ID for `user@example.com` is `123456789`, you can use `users/user@example.com` as an alias to reference `users/123456789`. Only the canonical resource name (for example `users/123456789`) will be returned from the API. */
-  name?: string | undefined;
-  /** Output only. When `true`, the user is deleted or their profile is not visible, such as when a user is mentioned in a space without being a member and without prior affinity with the calling user. */
-  isAnonymous?: boolean | undefined;
+/** A footer for a source, used for attribution. */
+export interface Footer {
+  /** Optional. The plaintext to display in the footer. Does not support markdown format. */
+  text?: string | undefined;
 }
-/** A [card](https://developers.google.com/workspace/chat/api/reference/rest/v1/cards) in a Google Chat message. Chat apps can create cards with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). As part of the [Developer Preview Program](https://developers.google.com/workspace/preview), if your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), it can create card messages. If your Chat app is not part of Developer Preview Program, it can't create cards with user authentication. To learn how to create a message that contains cards, see [Send a message](https://developers.google.com/workspace/chat/create-messages). [Card builder](https://addons.gsuite.google.com/uikit/builder) */
-export interface CardWithId {
-  /** Required if the message contains multiple cards. A unique identifier for a card in a message. */
-  cardId?: string | undefined;
-  /** A card. Maximum size is 32 KB. */
-  card?: GoogleAppsCardV1Card | undefined;
-  /** Output only. The app that owns the card. */
-  ownerUser?: User | undefined;
+/** An object encapsulating different ways of representing an image. Currently supported representations: * An image fetched from a URI. Additional representations might be supported in the future. */
+export interface ElementsImage {
+  /** Required. The URI of the image. Must be a publicly accessible URI so that Chat can fetch and display it. */
+  imageUri?: string | undefined;
+}
+/** A snippet object representing an excerpt from a larger corpus. */
+export interface Snippet {
+  /** Optional. A short plaintext excerpt directly from the corpus that is rendered in the citation hover card or source preview. When footer sources are automatically populated from inline `citations` (because `Elements.cited_sources` is not set), snippets are omitted from the deduplicated footer sources. Does not support markdown format, and must not exceed 1,000 characters. */
+  text?: string | undefined;
+  /** Optional. Image preview of the snippet provided as an input when creating the citation. */
+  imagePreview?: ElementsImage | undefined;
+}
+/** A reference to a source of information. */
+export interface CitedSource {
+  /** Required. The URI pointing to the resource referenced by this `CitedSource`. */
+  uri?: string | undefined;
+  /** Required. The plaintext title of the `CitedSource`. Does not support markdown format. */
+  title?: string | undefined;
+  /** Optional. Additional information to show alongside the snippet in the form of a footer. */
+  footer?: Footer | undefined;
+  /** Optional. Snippet containing information directly from the source. */
+  snippet?: Snippet | undefined;
+}
+export type CitedSourceList = Array<CitedSource>;
+/** Citations are inline references that can provide users more detailed information about the inline reference. Corresponding inline citations should be present in the message text in a markup format of `{text}`. Citations are only supported when the message's `markup_syntax` is set to `MARKDOWN`. Unreferenced citations in `Elements.citations` (those without a matching `` tag in the message text) are ignored and do not cause the message to be rejected. */
+export interface Citation {
+  /** Optional. A list of sources that are relevant to the citation. Sources are displayed in the citation hover card. */
+  citedSources?: CitedSourceList | undefined;
+  /** Required. The ID of the citation. This ID is defined by the app creating the citation and must match the `data-id` attribute of the `` tag in the message text. Must contain only ASCII letters and numbers, and less than 63 characters. */
+  id?: string | undefined;
 }
 /** A chunk of content within a stream message. */
 export interface StreamContentChunk {
-  /** Optional. An inline citation referenced within the message text (via `` tags) that renders as an interactive hover card. Only supported when the stream message's `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`. If a citation with a duplicate `id` is provided, it overwrites the existing citation with the same `id`. */
-  citation?: Citation | undefined;
-  /** Optional. A source to be displayed under the message as a footer link. Only supported when committing a stream message. */
-  citedSource?: CitedSource | undefined;
   /** Optional. A step that the Chat app performed while generating the response, such as a reasoning step or tool call. */
   step?: Step | undefined;
-  /** Optional. An interactive widget that appears at the bottom of a message. Only supported when committing a stream message. For details, see [Add interactive widgets at the bottom of a message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets). */
-  accessoryWidget?: AccessoryWidget | undefined;
-  /** Optional. Text content of the stream message. Concatenated across append requests and replaced when `stream_content_chunks` is included in an update request. Supports Markdown formatting when `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`. */
-  text?: string | undefined;
   /** Optional. A [card](https://developers.google.com/workspace/chat/api/reference/rest/v1/cards). Only supported when committing a stream message. To learn how to create a message that contains cards, see [Send a message](https://developers.google.com/workspace/chat/create-messages). [Card builder](https://addons.gsuite.google.com/uikit/builder) */
   card?: CardWithId | undefined;
+  /** Optional. An interactive widget that appears at the bottom of a message. Only supported when committing a stream message. For details, see [Add interactive widgets at the bottom of a message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets). */
+  accessoryWidget?: AccessoryWidget | undefined;
+  /** Optional. A source to be displayed under the message as a footer link. Only supported when committing a stream message. */
+  citedSource?: CitedSource | undefined;
+  /** Optional. An inline citation referenced within the message text (via `` tags) that renders as an interactive hover card. Only supported when the stream message's `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`. If a citation with a duplicate `id` is provided, it overwrites the existing citation with the same `id`. */
+  citation?: Citation | undefined;
+  /** Optional. Text content of the stream message. Concatenated across append requests and replaced when `stream_content_chunks` is included in an update request. Supports Markdown formatting when `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`. */
+  text?: string | undefined;
 }
 export type StreamContentChunkList = Array<StreamContentChunk>;
 /** Request message for appending content to a stream message. */
 export interface AppendStreamMessageContentRequest {
   /** Required. Token for appending the next chunk of content, obtained from the `next_chunk_token` field of the previous stream response. */
   chunkToken?: string | Redacted.Redacted<string> | undefined;
-  /** Required. A list of chunks to append to the message. */
-  streamContentChunks?: StreamContentChunkList | undefined;
   /** Optional. Updated plain-text progress status for the stream message. Maximum length is 250 characters. If omitted or empty, the existing `progress_text` is preserved. */
   progressText?: string | undefined;
+  /** Required. A list of chunks to append to the message. */
+  streamContentChunks?: StreamContentChunkList | undefined;
 }
 export interface AppendStreamMessageContentSpacesStreamMessagesRequest extends AppendStreamMessageContentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -960,6 +960,10 @@ export type StreamMessageMarkupSyntaxEnum =
   | "MARKUP_SYNTAX_MARKDOWN";
 /** A streaming message in a Google Chat space. Stream messages let Chat apps display incremental progress updates, steps, citations, and text chunks before committing a finalized message. */
 export interface StreamMessage {
+  /** Optional. Specifies how the server interprets the stream content chunks. */
+  markupSyntax?: StreamMessageMarkupSyntaxEnum | (string & {}) | undefined;
+  /** Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}` */
+  name?: string | undefined;
   /** Optional. Token returned by the server for sequencing subsequent stream requests. Pass this token as `chunk_token` when appending or committing content, or populate `next_chunk_token` when updating the stream message. */
   nextChunkToken?: string | Redacted.Redacted<string> | undefined;
   /** Resource name of the message that the stream message is referencing, such as the user message that invoked the Chat app. Must belong to the same space and be accessible to the Chat app. The space must have threading enabled. Format: `spaces/{space}/messages/{message}` */
@@ -968,17 +972,13 @@ export interface StreamMessage {
   streamContentChunks?: StreamContentChunkList | undefined;
   /** Required. Plain-text progress status displayed for the active stream message. Maximum length is 250 characters. Must be non-empty when creating a stream message or when included in `update_mask` during an update. */
   progressText?: string | undefined;
-  /** Optional. Specifies how the server interprets the stream content chunks. */
-  markupSyntax?: StreamMessageMarkupSyntaxEnum | (string & {}) | undefined;
-  /** Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}` */
-  name?: string | undefined;
 }
 /** Request message for committing a stream message. */
 export interface CommitStreamMessageRequest {
-  /** Required. Token for committing the stream message, obtained from the `next_chunk_token` field of the previous stream response. */
-  chunkToken?: string | Redacted.Redacted<string> | undefined;
   /** Optional. Any final chunks to append before finalizing the message. */
   streamContentChunks?: StreamContentChunkList | undefined;
+  /** Required. Token for committing the stream message, obtained from the `next_chunk_token` field of the previous stream response. */
+  chunkToken?: string | Redacted.Redacted<string> | undefined;
 }
 export interface CommitSpacesStreamMessagesRequest extends CommitStreamMessageRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -986,324 +986,29 @@ export interface CommitSpacesStreamMessagesRequest extends CommitStreamMessageRe
   /** Required. The resource name of the stream message to commit. Format: `spaces/{space}/streamMessages/{stream_message}` */
   name: string;
 }
-/** Metadata about a [slash command](https://developers.google.com/workspace/chat/commands) in Google Chat. */
-export interface SlashCommand {
-  /** The ID of the slash command. */
-  commandId?: string | undefined;
-}
-export type MessageMarkupSyntaxEnum =
-  | "MARKUP_SYNTAX_UNSPECIFIED"
-  | "MARKUP_SYNTAX_CHAT"
-  | "MARKUP_SYNTAX_MARKDOWN";
-/** A GIF image that's specified by a URL. */
-export interface AttachedGif {
-  /** Output only. The URL that hosts the GIF image. */
-  uri?: string | undefined;
-}
-export type AttachedGifList = Array<AttachedGif>;
+export type CardWithIdList = Array<CardWithId>;
 export type AccessoryWidgetList = Array<AccessoryWidget>;
-export type ActionStatusStatusCodeEnum =
-  | "OK"
-  | "CANCELLED"
-  | "UNKNOWN"
-  | "INVALID_ARGUMENT"
-  | "DEADLINE_EXCEEDED"
-  | "NOT_FOUND"
-  | "ALREADY_EXISTS"
-  | "PERMISSION_DENIED"
-  | "UNAUTHENTICATED"
-  | "RESOURCE_EXHAUSTED"
-  | "FAILED_PRECONDITION"
-  | "ABORTED"
-  | "OUT_OF_RANGE"
-  | "UNIMPLEMENTED"
-  | "INTERNAL"
-  | "UNAVAILABLE"
-  | "DATA_LOSS";
-/** Represents the status for a request to either invoke or submit a [dialog](https://developers.google.com/workspace/chat/dialogs). */
-export interface ActionStatus {
-  /** The message to send users about the status of their request. If unset, a generic message based on the `status_code` is sent. */
-  userFacingMessage?: string | undefined;
-  /** The status code. */
-  statusCode?: ActionStatusStatusCodeEnum | (string & {}) | undefined;
-}
-/** Wrapper around the card body of the dialog. */
-export interface Dialog {
-  /** Input only. Body of the dialog, which is rendered in a modal. */
-  body?: GoogleAppsCardV1Card | undefined;
-}
-/** Contains a [dialog](https://developers.google.com/workspace/chat/dialogs) and request status code. */
-export interface DialogAction {
-  /** Input only. Status for a request to either invoke or submit a [dialog](https://developers.google.com/workspace/chat/dialogs). Displays a status and message to users, if necessary. For example, in case of an error or success. */
-  actionStatus?: ActionStatus | undefined;
-  /** Input only. [Dialog](https://developers.google.com/workspace/chat/dialogs) for the request. */
-  dialog?: Dialog | undefined;
-}
-/** List of widget autocomplete results. */
-export interface SelectionItems {
-  /** An array of the SelectionItem objects. */
-  items?: GoogleAppsCardV1SelectionItemList | undefined;
-}
-/** For `selectionInput` widgets, returns autocomplete suggestions for a multiselect menu. */
-export interface UpdatedWidget {
-  /** The ID of the updated widget. The ID must match the one for the widget that triggered the update request. */
-  widget?: string | undefined;
-  /** List of widget autocomplete results */
-  suggestions?: SelectionItems | undefined;
-}
-export type ActionResponseTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "NEW_MESSAGE"
-  | "UPDATE_MESSAGE"
-  | "UPDATE_USER_MESSAGE_CARDS"
-  | "REQUEST_CONFIG"
-  | "DIALOG"
-  | "UPDATE_WIDGET";
-/** Parameters that a Chat app can use to configure how its response is posted. */
-export interface ActionResponse {
-  /** Input only. A response to an interaction event related to a [dialog](https://developers.google.com/workspace/chat/dialogs). Must be accompanied by `ResponseType.Dialog`. */
-  dialogAction?: DialogAction | undefined;
-  /** Input only. URL for users to authenticate or configure. (Only for `REQUEST_CONFIG` response types.) */
-  url?: string | undefined;
-  /** Input only. The response of the updated widget. */
-  updatedWidget?: UpdatedWidget | undefined;
-  /** Input only. The type of Chat app response. */
-  type?: ActionResponseTypeEnum | (string & {}) | undefined;
-}
 /** A matched URL in a Chat message. Chat apps can preview matched URLs. For more information, see [Preview links](https://developers.google.com/chat/how-tos/preview-links). */
 export interface MatchedUrl {
   /** Output only. The URL that was matched. */
   url?: string | undefined;
 }
-export type CitationList = Array<Citation>;
-export type StepList = Array<Step>;
-/** The set of items associated with a Chat message that identify how the message was generated. A Chat app can use steps to display reasoning, tool calls, or progress associated with generating a message. */
-export interface Steps {
-  /** Required. The list of steps. A message can contain up to 1,000 steps. The combined length of the `title` and `description` of all steps can't exceed 16,000 characters. If the steps exceed this limit, Chat keeps only the most recent steps that fit within the limit and drops the older steps. */
-  steps?: StepList | undefined;
+export type CardHeaderImageStyleEnum = "IMAGE_STYLE_UNSPECIFIED" | "IMAGE" | "AVATAR";
+export interface CardHeader {
+  /** The title must be specified. The header has a fixed height: if both a title and subtitle is specified, each takes up one line. If only the title is specified, it takes up both lines. */
+  title?: string | undefined;
+  /** The image's type (for example, square border or circular border). */
+  imageStyle?: CardHeaderImageStyleEnum | (string & {}) | undefined;
+  /** The subtitle of the card header. */
+  subtitle?: string | undefined;
+  /** The URL of the image in the card header. */
+  imageUrl?: string | undefined;
 }
-/** Elements are additional message components, including inline `citations` (where each citation is associated with a specific portion of the message text) and `cited_sources` (which are general references used to generate the response and are not directly linked to specific segments of the text). Both `citations` and `cited_sources` can be provided as input when creating or updating a message and are populated on output when reading a message. */
-export interface Elements {
-  /** Optional. A list of inline citations referenced within the message text (via `` tags) that render as interactive hover cards. */
-  citations?: CitationList | undefined;
-  /** Optional. A component that displays the steps taken by a Chat app to generate the message. */
-  steps?: Steps | undefined;
-  /** Optional. A list of sources to be displayed under the message as footer links. These are not referenced inline. For inline references, use `citations`. */
-  citedSources?: CitedSourceList | undefined;
+/** A link that opens a new window. */
+export interface OpenLink {
+  /** The URL to open. */
+  url?: string | undefined;
 }
-/** Metadata about the source space from which a message was forwarded. */
-export interface ForwardedMetadata {
-  /** Output only. The resource name of the source space. Format: spaces/{space} */
-  space?: string | undefined;
-  /** Output only. The display name of the source space or DM at the time of forwarding. For `SPACE`, this is the space name. For `DIRECT_MESSAGE`, this is the other participant's name (e.g., "User A"). For `GROUP_CHAT`, this is a generated name based on members' first names, limited to 5 including the creator (e.g., "User A, User B"). */
-  spaceDisplayName?: string | undefined;
-}
-export type UserMentionMetadataTypeEnum = "TYPE_UNSPECIFIED" | "ADD" | "MENTION";
-/** Annotation metadata for user mentions (@). */
-export interface UserMentionMetadata {
-  /** The user mentioned. */
-  user?: User | undefined;
-  /** The type of user mention. */
-  type?: UserMentionMetadataTypeEnum | (string & {}) | undefined;
-}
-/** Payload data for the custom emoji. */
-export interface CustomEmojiPayload {
-  /** Required. Input only. The image file name. Supported file extensions: `.png`, `.jpg`, `.gif`. */
-  filename?: string | undefined;
-  /** Required. Input only. The image used for the custom emoji. The payload must be under 256 KB and the dimension of the image must be square and between 64 and 500 pixels. The restrictions are subject to change. */
-  fileContent?: string | undefined;
-}
-/** Represents a [custom emoji](https://support.google.com/chat/answer/12800149). */
-export interface CustomEmoji {
-  /** Optional. Input only. Payload data. Required when the custom emoji is created. */
-  payload?: CustomEmojiPayload | undefined;
-  /** Output only. A temporary image URL for the custom emoji, valid for at least 10 minutes. Note that this is not populated in the response when the custom emoji is created. */
-  temporaryImageUri?: string | undefined;
-  /** Output only. Unique key for the custom emoji resource. */
-  uid?: string | undefined;
-  /** Optional. Immutable. User-provided name for the custom emoji, which is unique within the organization. Required when the custom emoji is created, output only otherwise. Emoji names must start and end with colons, must be lowercase and can only contain alphanumeric characters, hyphens, and underscores. Hyphens and underscores should be used to separate words and cannot be used consecutively. Example: `:valid-emoji-name:` */
-  emojiName?: string | undefined;
-  /** Identifier. The resource name of the custom emoji, assigned by the server. Format: `customEmojis/{customEmoji}` */
-  name?: string | undefined;
-}
-/** Annotation metadata for custom emoji. */
-export interface CustomEmojiMetadata {
-  /** The custom emoji. */
-  customEmoji?: CustomEmoji | undefined;
-}
-export type MeetSpaceLinkDataTypeEnum = "TYPE_UNSPECIFIED" | "MEETING" | "HUDDLE";
-export type MeetSpaceLinkDataHuddleStatusEnum =
-  | "HUDDLE_STATUS_UNSPECIFIED"
-  | "STARTED"
-  | "ENDED"
-  | "MISSED";
-/** Data for Meet space links. */
-export interface MeetSpaceLinkData {
-  /** Indicates the type of the Meet space. */
-  type?: MeetSpaceLinkDataTypeEnum | (string & {}) | undefined;
-  /** Optional. Output only. If the Meet is a Huddle, indicates the status of the huddle. Otherwise, this is unset. */
-  huddleStatus?: MeetSpaceLinkDataHuddleStatusEnum | (string & {}) | undefined;
-  /** Meeting code of the linked Meet space. */
-  meetingCode?: string | undefined;
-}
-/** Data for Calendar event links. */
-export interface CalendarEventLinkData {
-  /** The [Event identifier](https://developers.google.com/workspace/calendar/api/v3/reference/events) of the linked Calendar event. */
-  eventId?: string | undefined;
-  /** The [Calendar identifier](https://developers.google.com/workspace/calendar/api/v3/reference/calendars) of the linked Calendar. */
-  calendarId?: string | undefined;
-}
-export type RichLinkMetadataRichLinkTypeEnum =
-  | "RICH_LINK_TYPE_UNSPECIFIED"
-  | "DRIVE_FILE"
-  | "CHAT_SPACE"
-  | "GMAIL_MESSAGE"
-  | "MEET_SPACE"
-  | "CALENDAR_EVENT";
-/** Data for Chat space links. */
-export interface ChatSpaceLinkData {
-  /** The space of the linked Chat space resource. Format: `spaces/{space}` */
-  space?: string | undefined;
-  /** The message of the linked Chat space resource. Format: `spaces/{space}/messages/{message}` */
-  message?: string | undefined;
-  /** The thread of the linked Chat space resource. Format: `spaces/{space}/threads/{thread}` */
-  thread?: string | undefined;
-}
-/** A reference to the data of a drive attachment. */
-export interface DriveDataRef {
-  /** The ID for the drive file. Use with the Drive API. */
-  driveFileId?: string | undefined;
-}
-/** Data for Google Drive links. */
-export interface DriveLinkData {
-  /** A [DriveDataRef](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages.attachments#drivedataref) which references a Google Drive file. */
-  driveDataRef?: DriveDataRef | undefined;
-  /** The mime type of the linked Google Drive resource. */
-  mimeType?: string | undefined;
-}
-/** A rich link to a resource. Rich links can be associated with the plain-text body of the message or represent chips that link to Google Workspace resources like Google Docs or Sheets with `start_index` and `length` of 0. */
-export interface RichLinkMetadata {
-  /** Data for a Meet space link. */
-  meetSpaceLinkData?: MeetSpaceLinkData | undefined;
-  /** Data for a Calendar event link. */
-  calendarEventLinkData?: CalendarEventLinkData | undefined;
-  /** The rich link type. */
-  richLinkType?: RichLinkMetadataRichLinkTypeEnum | (string & {}) | undefined;
-  /** Data for a chat space link. */
-  chatSpaceLinkData?: ChatSpaceLinkData | undefined;
-  /** The URI of this link. */
-  uri?: string | undefined;
-  /** Data for a drive link. */
-  driveLinkData?: DriveLinkData | undefined;
-}
-export type AnnotationTypeEnum =
-  | "ANNOTATION_TYPE_UNSPECIFIED"
-  | "USER_MENTION"
-  | "SLASH_COMMAND"
-  | "RICH_LINK"
-  | "CUSTOM_EMOJI";
-export type SlashCommandMetadataTypeEnum = "TYPE_UNSPECIFIED" | "ADD" | "INVOKE";
-/** Annotation metadata for slash commands (/). */
-export interface SlashCommandMetadata {
-  /** The Chat app whose command was invoked. */
-  bot?: User | undefined;
-  /** Indicates whether the slash command is for a dialog. */
-  triggersDialog?: boolean | undefined;
-  /** The command ID of the invoked slash command. */
-  commandId?: string | undefined;
-  /** The type of slash command. */
-  type?: SlashCommandMetadataTypeEnum | (string & {}) | undefined;
-  /** The name of the invoked slash command. */
-  commandName?: string | undefined;
-}
-/** Annotations can be associated with the plain-text body of the message or with chips that link to Google Workspace resources like Google Docs or Sheets with `start_index` and `length` of 0. To add basic formatting to a text message, see [Format text messages](https://developers.google.com/workspace/chat/format-messages). Example plain-text message body: ``` Hello @FooBot how are you!" ``` The corresponding annotations metadata: ``` "annotations":[{ "type":"USER_MENTION", "startIndex":6, "length":7, "userMention": { "user": { "name":"users/{user}", "displayName":"FooBot", "avatarUrl":"https://goo.gl/aeDtrS", "type":"BOT" }, "type":"MENTION" } }] ``` */
-export interface Annotation {
-  /** The metadata of user mention. */
-  userMention?: UserMentionMetadata | undefined;
-  /** The metadata for a custom emoji. */
-  customEmojiMetadata?: CustomEmojiMetadata | undefined;
-  /** Length of the substring in the plain-text message body this annotation corresponds to. If not present, indicates a length of 0. */
-  length?: number | undefined;
-  /** The metadata for a rich link. */
-  richLinkMetadata?: RichLinkMetadata | undefined;
-  /** Start index (0-based, inclusive) in the plain-text message body this annotation corresponds to. */
-  startIndex?: number | undefined;
-  /** The type of this annotation. */
-  type?: AnnotationTypeEnum | (string & {}) | undefined;
-  /** The metadata for a slash command. */
-  slashCommand?: SlashCommandMetadata | undefined;
-}
-export type AnnotationList = Array<Annotation>;
-/** A reference to the attachment data. */
-export interface AttachmentDataRef {
-  /** Optional. The resource name of the attachment data. This field is used with the media API to download the attachment data. */
-  resourceName?: string | undefined;
-  /** Optional. Opaque token containing a reference to an uploaded attachment. Treated by clients as an opaque string and used to create or update Chat messages with attachments. */
-  attachmentUploadToken?: string | Redacted.Redacted<string> | undefined;
-}
-export type AttachmentSourceEnum = "SOURCE_UNSPECIFIED" | "DRIVE_FILE" | "UPLOADED_CONTENT";
-/** An attachment in Google Chat. */
-export interface Attachment {
-  /** Output only. The content type (MIME type) of the file. */
-  contentType?: string | undefined;
-  /** Optional. A reference to the attachment data. This field is used to create or update messages with attachments, or with the media API to download the attachment data. */
-  attachmentDataRef?: AttachmentDataRef | undefined;
-  /** Output only. The source of the attachment. */
-  source?: AttachmentSourceEnum | (string & {}) | undefined;
-  /** Output only. The original file name for the content, not the full path. */
-  contentName?: string | undefined;
-  /** Identifier. Resource name of the attachment. Format: `spaces/{space}/messages/{message}/attachments/{attachment}`. */
-  name?: string | undefined;
-  /** Output only. A reference to the Google Drive attachment. This field is used with the Google Drive API. */
-  driveDataRef?: DriveDataRef | undefined;
-  /** Output only. The thumbnail URL which should be used to preview the attachment to a human user. Chat apps shouldn't use this URL to download attachment content. */
-  thumbnailUri?: string | undefined;
-  /** Output only. The download URL which should be used to allow a human user to download the attachment. Chat apps shouldn't use this URL to download attachment content. */
-  downloadUri?: string | undefined;
-}
-export type AttachmentList = Array<Attachment>;
-/** Provides a snapshot of the content of the quoted message at the time of quoting or forwarding */
-export interface QuotedMessageSnapshot {
-  /** Output only. Annotations parsed from the text body of the quoted message. Populated only for FORWARD quote type. */
-  annotations?: AnnotationList | undefined;
-  /** Output only. Snapshot of the quoted message's text content. */
-  text?: string | undefined;
-  /** Output only. Attachments that were part of the quoted message. These are copies of the quoted message's attachment metadata. Populated only for FORWARD quote type. */
-  attachments?: AttachmentList | undefined;
-  /** Output only. The quoted message's author name. Populated for both REPLY & FORWARD quote types. */
-  sender?: string | undefined;
-  /** Output only. Contains the quoted message `text` with markups added to support rich formatting like hyperlinks,custom emojis, markup, etc. Populated only for FORWARD quote type. */
-  formattedText?: string | undefined;
-}
-export type QuotedMessageMetadataQuoteTypeEnum = "QUOTE_TYPE_UNSPECIFIED" | "REPLY" | "FORWARD";
-/** Information about a message that another message quotes. When you update a message, you can't add or replace the `quotedMessageMetadata` field, but you can remove it. For example usage, see [Quote another message](https://developers.google.com/workspace/chat/create-messages#quote-a-message). */
-export interface QuotedMessageMetadata {
-  /** Required. Resource name of the message that is quoted. Format: `spaces/{space}/messages/{message}` */
-  name?: string | undefined;
-  /** Output only. Metadata about the source space of the quoted message. Populated only for FORWARD quote type. */
-  forwardedMetadata?: ForwardedMetadata | undefined;
-  /** Output only. A snapshot of the quoted message's content. */
-  quotedMessageSnapshot?: QuotedMessageSnapshot | undefined;
-  /** Required. The timestamp when the quoted message was created or when the quoted message was last updated. If the message was edited, use this field, `last_update_time`. If the message was never edited, use `create_time`. If `last_update_time` doesn't match the latest version of the quoted message, the request fails. */
-  lastUpdateTime?: string | undefined;
-  /** Optional. Specifies the quote type. If not set, defaults to REPLY in the message read/write path for backward compatibility. */
-  quoteType?: QuotedMessageMetadataQuoteTypeEnum | (string & {}) | undefined;
-}
-/** An emoji that is used as a reaction to a message. */
-export interface Emoji {
-  /** Optional. A basic emoji represented by a unicode string. */
-  unicode?: string | undefined;
-  /** A custom emoji. */
-  customEmoji?: CustomEmoji | undefined;
-}
-/** The number of users and Chat apps that reacted to a message with a specific emoji. */
-export interface EmojiReactionSummary {
-  /** Output only. The total number of reactions using the associated emoji. */
-  reactionCount?: number | undefined;
-  /** Output only. Emoji associated with the reactions. */
-  emoji?: Emoji | undefined;
-}
-export type EmojiReactionSummaryList = Array<EmojiReactionSummary>;
 /** List of string parameters to supply when the action method is invoked. For example, consider three snooze buttons: snooze now, snooze one day, snooze next week. You might use `action method = snooze()`, passing the snooze type and snooze time in the list of string parameters. */
 export interface ActionParameter {
   /** The value of the parameter. */
@@ -1314,23 +1019,26 @@ export interface ActionParameter {
 export type ActionParameterList = Array<ActionParameter>;
 /** A form action describes the behavior when the form is submitted. For example, you can invoke Apps Script to handle the form. */
 export interface FormAction {
-  /** List of action parameters. */
-  parameters?: ActionParameterList | undefined;
   /** The method name is used to identify which part of the form triggered the form submission. This information is echoed back to the Chat app as part of the card click event. You can use the same method name for several elements that trigger a common behavior. */
   actionMethodName?: string | undefined;
-}
-/** A link that opens a new window. */
-export interface OpenLink {
-  /** The URL to open. */
-  url?: string | undefined;
+  /** List of action parameters. */
+  parameters?: ActionParameterList | undefined;
 }
 /** An `onclick` action (for example, open a link). */
 export interface OnClick {
-  /** A form action is triggered by this `onclick` action if specified. */
-  action?: FormAction | undefined;
   /** This `onclick` action triggers an open link action if specified. */
   openLink?: OpenLink | undefined;
+  /** A form action is triggered by this `onclick` action if specified. */
+  action?: FormAction | undefined;
 }
+/** A card action is the action associated with the card. For an invoice card, a typical action would be: delete invoice, email invoice or open the invoice in browser. Not supported by Google Chat apps. */
+export interface CardAction {
+  /** The label used to be displayed in the action menu item. */
+  actionLabel?: string | undefined;
+  /** The onclick action for this action item. */
+  onClick?: OnClick | undefined;
+}
+export type CardActionList = Array<CardAction>;
 /** An image that's specified by a URL and can have an `onclick` action. */
 export interface Image {
   /** The URL of the image. */
@@ -1344,38 +1052,13 @@ export interface Image {
 export interface TextParagraph {
   text?: string | undefined;
 }
-export type KeyValueIconEnum =
-  | "ICON_UNSPECIFIED"
-  | "AIRPLANE"
-  | "BOOKMARK"
-  | "BUS"
-  | "CAR"
-  | "CLOCK"
-  | "CONFIRMATION_NUMBER_ICON"
-  | "DOLLAR"
-  | "DESCRIPTION"
-  | "EMAIL"
-  | "EVENT_PERFORMER"
-  | "EVENT_SEAT"
-  | "FLIGHT_ARRIVAL"
-  | "FLIGHT_DEPARTURE"
-  | "HOTEL"
-  | "HOTEL_ROOM_TYPE"
-  | "INVITE"
-  | "MAP_PIN"
-  | "MEMBERSHIP"
-  | "MULTIPLE_PEOPLE"
-  | "OFFER"
-  | "PERSON"
-  | "PHONE"
-  | "RESTAURANT_ICON"
-  | "SHOPPING_CART"
-  | "STAR"
-  | "STORE"
-  | "TICKET"
-  | "TRAIN"
-  | "VIDEO_CAMERA"
-  | "VIDEO_PLAY";
+/** A button with text and `onclick` action. */
+export interface TextButton {
+  /** The `onclick` action of the button. */
+  onClick?: OnClick | undefined;
+  /** The text of the button. */
+  text?: string | undefined;
+}
 export type ImageButtonIconEnum =
   | "ICON_UNSPECIFIED"
   | "AIRPLANE"
@@ -1419,38 +1102,63 @@ export interface ImageButton {
   /** The `onclick` action. */
   onClick?: OnClick | undefined;
 }
-/** A button with text and `onclick` action. */
-export interface TextButton {
-  /** The text of the button. */
-  text?: string | undefined;
-  /** The `onclick` action of the button. */
-  onClick?: OnClick | undefined;
-}
 /** A button. Can be a text button or an image button. */
 export interface Button {
-  /** A button with image and `onclick` action. */
-  imageButton?: ImageButton | undefined;
   /** A button with text and `onclick` action. */
   textButton?: TextButton | undefined;
+  /** A button with image and `onclick` action. */
+  imageButton?: ImageButton | undefined;
 }
+export type KeyValueIconEnum =
+  | "ICON_UNSPECIFIED"
+  | "AIRPLANE"
+  | "BOOKMARK"
+  | "BUS"
+  | "CAR"
+  | "CLOCK"
+  | "CONFIRMATION_NUMBER_ICON"
+  | "DOLLAR"
+  | "DESCRIPTION"
+  | "EMAIL"
+  | "EVENT_PERFORMER"
+  | "EVENT_SEAT"
+  | "FLIGHT_ARRIVAL"
+  | "FLIGHT_DEPARTURE"
+  | "HOTEL"
+  | "HOTEL_ROOM_TYPE"
+  | "INVITE"
+  | "MAP_PIN"
+  | "MEMBERSHIP"
+  | "MULTIPLE_PEOPLE"
+  | "OFFER"
+  | "PERSON"
+  | "PHONE"
+  | "RESTAURANT_ICON"
+  | "SHOPPING_CART"
+  | "STAR"
+  | "STORE"
+  | "TICKET"
+  | "TRAIN"
+  | "VIDEO_CAMERA"
+  | "VIDEO_PLAY";
 /** A UI element contains a key (label) and a value (content). This element can also contain some actions such as `onclick` button. */
 export interface KeyValue {
-  /** The icon specified by a URL. */
-  iconUrl?: string | undefined;
-  /** If the content should be multiline. */
-  contentMultiline?: boolean | undefined;
-  /** The text of the top label. Formatted text supported. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace Add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
-  topLabel?: string | undefined;
-  /** An enum value that's replaced by the Chat API with the corresponding icon image. */
-  icon?: KeyValueIconEnum | (string & {}) | undefined;
-  /** The text of the bottom label. Formatted text supported. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace Add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
-  bottomLabel?: string | undefined;
   /** A button that can be clicked to trigger an action. */
   button?: Button | undefined;
-  /** The `onclick` action. Only the top label, bottom label, and content region are clickable. */
-  onClick?: OnClick | undefined;
+  /** An enum value that's replaced by the Chat API with the corresponding icon image. */
+  icon?: KeyValueIconEnum | (string & {}) | undefined;
+  /** If the content should be multiline. */
+  contentMultiline?: boolean | undefined;
+  /** The text of the bottom label. Formatted text supported. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace Add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
+  bottomLabel?: string | undefined;
+  /** The text of the top label. Formatted text supported. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace Add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
+  topLabel?: string | undefined;
+  /** The icon specified by a URL. */
+  iconUrl?: string | undefined;
   /** The text of the content. Formatted text supported and always required. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace Add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
   content?: string | undefined;
+  /** The `onclick` action. Only the top label, bottom label, and content region are clickable. */
+  onClick?: OnClick | undefined;
 }
 export type ButtonList = Array<Button>;
 /** A widget is a UI element that presents text and images. */
@@ -1467,100 +1175,59 @@ export interface WidgetMarkup {
 export type WidgetMarkupList = Array<WidgetMarkup>;
 /** A section contains a collection of widgets that are rendered (vertically) in the order that they are specified. Across all platforms, cards have a narrow fixed width, so there's currently no need for layout properties (for example, float). */
 export interface Section {
-  /** The header of the section. Formatted text is supported. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace Add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
-  header?: string | undefined;
   /** A section must contain at least one widget. */
   widgets?: WidgetMarkupList | undefined;
+  /** The header of the section. Formatted text is supported. For more information about formatting text, see [Formatting text in Google Chat apps](https://developers.google.com/workspace/chat/format-messages#card-formatting) and [Formatting text in Google Workspace Add-ons](https://developers.google.com/apps-script/add-ons/concepts/widgets#text_formatting). */
+  header?: string | undefined;
 }
 export type SectionList = Array<Section>;
-export type CardHeaderImageStyleEnum = "IMAGE_STYLE_UNSPECIFIED" | "IMAGE" | "AVATAR";
-export interface CardHeader {
-  /** The subtitle of the card header. */
-  subtitle?: string | undefined;
-  /** The image's type (for example, square border or circular border). */
-  imageStyle?: CardHeaderImageStyleEnum | (string & {}) | undefined;
-  /** The title must be specified. The header has a fixed height: if both a title and subtitle is specified, each takes up one line. If only the title is specified, it takes up both lines. */
-  title?: string | undefined;
-  /** The URL of the image in the card header. */
-  imageUrl?: string | undefined;
-}
-/** A card action is the action associated with the card. For an invoice card, a typical action would be: delete invoice, email invoice or open the invoice in browser. Not supported by Google Chat apps. */
-export interface CardAction {
-  /** The onclick action for this action item. */
-  onClick?: OnClick | undefined;
-  /** The label used to be displayed in the action menu item. */
-  actionLabel?: string | undefined;
-}
-export type CardActionList = Array<CardAction>;
 /** A card is a UI element that can contain UI widgets such as text and images. */
 export interface Card {
-  /** Sections are separated by a line divider. */
-  sections?: SectionList | undefined;
   /** The header of the card. A header usually contains a title and an image. */
   header?: CardHeader | undefined;
   /** Name of the card. */
   name?: string | undefined;
   /** The actions of this card. */
   cardActions?: CardActionList | undefined;
+  /** Sections are separated by a line divider. */
+  sections?: SectionList | undefined;
 }
 export type CardList = Array<Card>;
-/** An icon displayed in a prompt or thread. */
-export interface GoogleChatV1Icon {
-  /** Optional. The alternative text of this icon that's used for accessibility. */
-  altText?: string | undefined;
-  /** Displays one of the [Google Material Icons](https://fonts.google.com/icons). For example, to display a [checkbox icon](https://fonts.google.com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048), use ``` "material_icon": { "name": "check_box" } ``` */
-  materialIcon?: GoogleAppsCardV1MaterialIcon | undefined;
+/** Represents a space permission setting. */
+export interface PermissionSetting {
+  /** Optional. Whether space managers `ROLE_ASSISTANT_MANAGER`) have this permission. */
+  assistantManagersAllowed?: boolean | undefined;
+  /** Optional. Whether space owners (`ROLE_MANAGER`) have this permission. */
+  managersAllowed?: boolean | undefined;
+  /** Optional. Whether basic space members (`ROLE_MEMBER`) have this permission. */
+  membersAllowed?: boolean | undefined;
 }
-/** Thread metadata used to render and manage a session in Google Chat. Only applicable to agentic features enabled apps. */
-export interface ThreadMetadata {
-  /** Optional. Icon of the thread. An icon displayed next to the session title. Only material icons are supported. If not specified, it defaults to the [Notes](https://fonts.google.com/icons?selected=Material+Symbols+Outlined:notes) Material Icon. */
-  icon?: GoogleChatV1Icon | undefined;
-  /** Optional. Title of the thread. A title describing the session's topic. The maximum length is 1024 characters. If not specified, it defaults to the first message in the session. */
-  title?: string | undefined;
+/** [Permission settings](https://support.google.com/chat/answer/13340792) that you can specify when updating an existing named space. To set permission settings when creating a space, specify the `PredefinedPermissionSettings` field in your request. */
+export interface PermissionSettings {
+  /** Optional. Setting for updating space name, avatar, description and guidelines. */
+  modifySpaceDetails?: PermissionSetting | undefined;
+  /** Output only. Setting for posting messages in a space. */
+  postMessages?: PermissionSetting | undefined;
+  /** Optional. Setting for replying to messages in a space. */
+  replyMessages?: PermissionSetting | undefined;
+  /** Optional. Setting for toggling space history on and off. */
+  toggleHistory?: PermissionSetting | undefined;
+  /** Optional. Setting for viewing space membership. Must be specified together with `AccessPermissionSettings.view_space_membership_setting` in the update mask and request body when updating who can view space membership. When restricting view access to specific roles (for example, space managers or assistant managers only), specify the desired role permissions here and provide an empty `AccessPermissionSettings.view_space_membership_setting` in the same request. If a target audience is configured in `AccessPermissionSettings.view_space_membership_setting`, this setting must be granted to all members. */
+  viewSpaceMembership?: PermissionSetting | undefined;
+  /** Optional. Setting for managing members and groups in a space. */
+  manageMembersAndGroups?: PermissionSetting | undefined;
+  /** Optional. Setting for managing apps in a space. */
+  manageApps?: PermissionSetting | undefined;
+  /** Optional. Setting for managing webhooks in a space. */
+  manageWebhooks?: PermissionSetting | undefined;
+  /** Optional. Setting for using @all in a space. */
+  useAtMentionAll?: PermissionSetting | undefined;
 }
-/** A thread in a Google Chat space. For example usage, see [Start or reply to a message thread](https://developers.google.com/workspace/chat/create-messages#create-message-thread). If you specify a thread when creating a message, you can set the [`messageReplyOption`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/create#messagereplyoption) field to determine what happens if no matching thread is found. */
-export interface Thread {
-  /** Optional. Thread metadata for rendering and managing this thread as a session. For details, see [Organize conversations into sessions](https://developers.google.com/workspace/chat/sessions). */
-  threadMetadata?: ThreadMetadata | undefined;
-  /** Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}` */
-  name?: string | undefined;
-  /** Optional. Input for creating or updating a thread. Otherwise, output only. ID for the thread. Supports up to 4000 characters. This ID is unique to the Chat app that sets it. For example, if multiple Chat apps create a message using the same thread key, the messages are posted in different threads. To reply in a thread created by a person or another Chat app, specify the thread `name` field instead. */
-  threadKey?: string | undefined;
-}
-export type DeletionMetadataDeletionTypeEnum =
-  | "DELETION_TYPE_UNSPECIFIED"
-  | "CREATOR"
-  | "SPACE_OWNER"
-  | "ADMIN"
-  | "APP_MESSAGE_EXPIRY"
-  | "CREATOR_VIA_APP"
-  | "SPACE_OWNER_VIA_APP"
-  | "SPACE_MEMBER";
-/** Information about a deleted message. A message is deleted when `delete_time` is set. */
-export interface DeletionMetadata {
-  /** Indicates who deleted the message. */
-  deletionType?: DeletionMetadataDeletionTypeEnum | (string & {}) | undefined;
-}
-export type CardWithIdList = Array<CardWithId>;
-/** Details about the space including description and rules. */
-export interface SpaceDetails {
-  /** Optional. The space's rules, expectations, and etiquette. Supports up to 5,000 characters. */
-  guidelines?: string | undefined;
-  /** Optional. A description of the space. For example, describe the space's discussion topic, functional purpose, or participants. Supports up to 4,096 characters. */
-  description?: string | undefined;
-}
-export type SpaceTypeEnum = "TYPE_UNSPECIFIED" | "ROOM" | "DM";
-export type SpaceSpaceThreadingStateEnum =
-  | "SPACE_THREADING_STATE_UNSPECIFIED"
-  | "THREADED_MESSAGES"
-  | "GROUPED_MESSAGES"
-  | "UNTHREADED_MESSAGES";
 export type SpaceSpaceTypeEnum =
   | "SPACE_TYPE_UNSPECIFIED"
   | "SPACE"
   | "GROUP_CHAT"
   | "DIRECT_MESSAGE";
-export type SpaceSessionStateEnum = "SPACE_SESSION_STATE_UNSPECIFIED" | "NOT_SUPPORTED" | "THREAD";
 /** Represents the count of memberships of a space, grouped into categories. */
 export interface MembershipCount {
   /** Output only. Count of human users that have directly joined the space, not counting users joined by having membership in a joined group. */
@@ -1568,40 +1235,8 @@ export interface MembershipCount {
   /** Output only. Count of all groups that have directly joined the space. */
   joinedGroupCount?: number | undefined;
 }
-/** Represents a space permission setting. */
-export interface PermissionSetting {
-  /** Optional. Whether basic space members (`ROLE_MEMBER`) have this permission. */
-  membersAllowed?: boolean | undefined;
-  /** Optional. Whether space managers `ROLE_ASSISTANT_MANAGER`) have this permission. */
-  assistantManagersAllowed?: boolean | undefined;
-  /** Optional. Whether space owners (`ROLE_MANAGER`) have this permission. */
-  managersAllowed?: boolean | undefined;
-}
-/** [Permission settings](https://support.google.com/chat/answer/13340792) that you can specify when updating an existing named space. To set permission settings when creating a space, specify the `PredefinedPermissionSettings` field in your request. */
-export interface PermissionSettings {
-  /** Optional. Setting for using @all in a space. */
-  useAtMentionAll?: PermissionSetting | undefined;
-  /** Optional. Setting for updating space name, avatar, description and guidelines. */
-  modifySpaceDetails?: PermissionSetting | undefined;
-  /** Optional. Setting for managing webhooks in a space. */
-  manageWebhooks?: PermissionSetting | undefined;
-  /** Optional. Setting for toggling space history on and off. */
-  toggleHistory?: PermissionSetting | undefined;
-  /** Optional. Setting for managing apps in a space. */
-  manageApps?: PermissionSetting | undefined;
-  /** Optional. Setting for viewing space membership. Must be specified together with `AccessPermissionSettings.view_space_membership_setting` in the update mask and request body when updating who can view space membership. When restricting view access to specific roles (for example, space managers or assistant managers only), specify the desired role permissions here and provide an empty `AccessPermissionSettings.view_space_membership_setting` in the same request. If a target audience is configured in `AccessPermissionSettings.view_space_membership_setting`, this setting must be granted to all members. */
-  viewSpaceMembership?: PermissionSetting | undefined;
-  /** Optional. Setting for managing members and groups in a space. */
-  manageMembersAndGroups?: PermissionSetting | undefined;
-  /** Optional. Setting for replying to messages in a space. */
-  replyMessages?: PermissionSetting | undefined;
-  /** Output only. Setting for posting messages in a space. */
-  postMessages?: PermissionSetting | undefined;
-}
-export type SpacePredefinedPermissionSettingsEnum =
-  | "PREDEFINED_PERMISSION_SETTINGS_UNSPECIFIED"
-  | "COLLABORATION_SPACE"
-  | "ANNOUNCEMENT_SPACE";
+export type SpaceTypeEnum = "TYPE_UNSPECIFIED" | "ROOM" | "DM";
+export type SpaceSpaceHistoryStateEnum = "HISTORY_STATE_UNSPECIFIED" | "HISTORY_OFF" | "HISTORY_ON";
 /** A target audience in Google Chat. A target audience represents a group of users within a Google Workspace organization, defined by an administrator. Target audiences are used to configure access and visibility settings for resources, such as making a space discoverable to a specific group of users. For more details, see [Target audiences](https://support.google.com/a/answer/9934697) and [Make a space discoverable to a target audience](https://developers.google.com/workspace/chat/space-target-audience). */
 export interface Audience {
   /** The resource name of the [target audience](https://support.google.com/a/answer/9934697) who can discover or join the space. For details, see [Make a space discoverable to a target audience](https://developers.google.com/workspace/chat/space-target-audience). Format: `audiences/{audience}` To use the default target audience for the Google Workspace organization, set to `audiences/default`. */
@@ -1622,131 +1257,496 @@ export interface AccessPermissionSetting {
 export interface AccessPermissionSettings {
   /** Optional. Access permission setting for joining the space. */
   joinSpaceSetting?: AccessPermissionSetting | undefined;
-  /** Optional. Access permission setting for discovering the space. */
-  discoverSpaceSetting?: AccessPermissionSetting | undefined;
   /** Optional. Access permission setting for viewing space membership. Must be specified together with `PermissionSettings.view_space_membership` in the update mask and request body when updating who can view space membership. When granting view access to a target audience, you must also grant `PermissionSettings.view_space_membership` to all members in the same request. To remove an existing target audience (for example, to restrict view access to space managers or assistant managers only), specify an empty `AccessPermissionSetting` (with no `principals`). */
   viewSpaceMembershipSetting?: AccessPermissionSetting | undefined;
+  /** Optional. Access permission setting for discovering the space. */
+  discoverSpaceSetting?: AccessPermissionSetting | undefined;
 }
 export type AccessSettingsAccessStateEnum = "ACCESS_STATE_UNSPECIFIED" | "PRIVATE" | "DISCOVERABLE";
 /** Represents the [access setting](https://support.google.com/chat/answer/11971020) of the space. */
 export interface AccessSettings {
+  /** Optional. The resource name of the [target audience](https://support.google.com/a/answer/9934697) who can discover the space, join the space, and preview the messages in the space. If unset, only users or Google Groups who have been individually invited or added to the space can access it. For details, see [Make a space discoverable to a target audience](https://developers.google.com/workspace/chat/space-target-audience). Format: `audiences/{audience}` To use the default target audience for the Google Workspace organization, set to `audiences/default`. Reading the target audience supports: - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with [administrator approval](https://support.google.com/a?p=chat-app-auth) with the `chat.app.spaces` scope. This field is not populated when using the `chat.bot` scope with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). Setting the target audience requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user). */
+  audience?: string | undefined;
   /** Optional. Access permission settings for the space. To set the target audience when creating a space, specify the `accessSettings.audience` field in your request. */
   accessPermissionSettings?: AccessPermissionSettings | undefined;
   /** Output only. Indicates the access state of the space. */
   accessState?: AccessSettingsAccessStateEnum | (string & {}) | undefined;
-  /** Optional. The resource name of the [target audience](https://support.google.com/a/answer/9934697) who can discover the space, join the space, and preview the messages in the space. If unset, only users or Google Groups who have been individually invited or added to the space can access it. For details, see [Make a space discoverable to a target audience](https://developers.google.com/workspace/chat/space-target-audience). Format: `audiences/{audience}` To use the default target audience for the Google Workspace organization, set to `audiences/default`. Reading the target audience supports: - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with [administrator approval](https://support.google.com/a?p=chat-app-auth) with the `chat.app.spaces` scope. This field is not populated when using the `chat.bot` scope with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). Setting the target audience requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user). */
-  audience?: string | undefined;
 }
-export type SpaceSpaceHistoryStateEnum = "HISTORY_STATE_UNSPECIFIED" | "HISTORY_OFF" | "HISTORY_ON";
+export type SpaceSpaceThreadingStateEnum =
+  | "SPACE_THREADING_STATE_UNSPECIFIED"
+  | "THREADED_MESSAGES"
+  | "GROUPED_MESSAGES"
+  | "UNTHREADED_MESSAGES";
+export type SpacePredefinedPermissionSettingsEnum =
+  | "PREDEFINED_PERMISSION_SETTINGS_UNSPECIFIED"
+  | "COLLABORATION_SPACE"
+  | "ANNOUNCEMENT_SPACE";
+export type SpaceSessionStateEnum = "SPACE_SESSION_STATE_UNSPECIFIED" | "NOT_SUPPORTED" | "THREAD";
+/** Details about the space including description and rules. */
+export interface SpaceDetails {
+  /** Optional. A description of the space. For example, describe the space's discussion topic, functional purpose, or participants. Supports up to 4,096 characters. */
+  description?: string | undefined;
+  /** Optional. The space's rules, expectations, and etiquette. Supports up to 5,000 characters. */
+  guidelines?: string | undefined;
+}
 /** A space in Google Chat. Spaces are conversations between two or more users or 1:1 messages between a user and a Chat app. */
 export interface Space {
-  /** Optional. Immutable. Whether this space permits any Google Chat user as a member. Input when creating a space in a Google Workspace organization. Omit this field when creating spaces in the following conditions: * The authenticated user uses a consumer account (unmanaged user account). By default, a space created by a consumer account permits any Google Chat user. For existing spaces, this field is output only. */
-  externalUserAllowed?: boolean | undefined;
-  /** Output only. For direct message (DM) spaces with a Chat app, whether the space was created by a Google Workspace administrator. Administrators can install and set up a direct message with a Chat app on behalf of users in their organization. To support admin install, your Chat app must feature direct messaging. */
-  adminInstalled?: boolean | undefined;
-  /** Optional. Details about the space including description and rules. */
-  spaceDetails?: SpaceDetails | undefined;
-  /** Output only. Timestamp at which the space's session support status becomes supported. Unset if the space does not have session support enabled. */
-  sessionEnableTime?: string | undefined;
-  /** Optional. Whether this space is created in `Import Mode` as part of a data migration into Google Workspace. While spaces are being imported, they aren't visible to users until the import is complete. Creating a space in `Import Mode`requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user). */
-  importMode?: boolean | undefined;
-  /** Identifier. Resource name of the space. Format: `spaces/{space}` Where `{space}` represents the system-assigned ID for the space. You can obtain the space ID by calling the [`spaces.list()`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/list) method or from the space URL. For example, if the space URL is `https://mail.google.com/mail/u/0/#chat/space/AAAAAAAAA`, the space ID is `AAAAAAAAA`. */
-  name?: string | undefined;
-  /** Output only. Deprecated: Use `space_type` instead. The type of a space. */
-  type?: SpaceTypeEnum | (string & {}) | undefined;
-  /** Output only. Deprecated: Use `spaceThreadingState` instead. Whether messages are threaded in this space. */
-  threaded?: boolean | undefined;
-  /** Optional. The space's display name. Required when [creating a space](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/create) with a `spaceType` of `SPACE`. If you receive the error message `ALREADY_EXISTS` when creating a space or updating the `displayName`, try a different `displayName`. An existing space within the Google Workspace organization might already use this display name. For direct messages, this field might be empty. Supports up to 128 characters. */
-  displayName?: string | undefined;
-  /** Optional. Immutable. The customer id of the domain of the space. Required only when creating a space with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) and `SpaceType` is `SPACE`, otherwise should not be set. In the format `customers/{customer}`, where `customer` is the `id` from the [Admin SDK customer resource](https://developers.google.com/admin-sdk/directory/reference/rest/v1/customers). Private apps can also use the `customers/my_customer` alias to create the space in the same Google Workspace organization as the app. This field isn't populated for direct messages (DMs) or when the space is created by non-Google Workspace users. */
-  customer?: string | undefined;
-  /** Output only. The time when the space will be automatically deleted by the system if it remains in import mode. Each space created in import mode must exit this mode before this expire time using `spaces.completeImport`. This field is only populated for spaces that were created with import mode. */
-  importModeExpireTime?: string | undefined;
-  /** Output only. The threading state in the Chat space. */
-  spaceThreadingState?: SpaceSpaceThreadingStateEnum | (string & {}) | undefined;
-  /** Optional. The type of space. Required when creating a space or updating the space type of a space. Output only for other usage. */
-  spaceType?: SpaceSpaceTypeEnum | (string & {}) | undefined;
-  /** Output only. Session state of the space. */
-  sessionState?: SpaceSessionStateEnum | (string & {}) | undefined;
-  /** Optional. Whether the space is a DM between a Chat app and a single human. */
-  singleUserBotDm?: boolean | undefined;
-  /** Output only. The count of joined memberships grouped by member type. Populated when the `space_type` is `SPACE`, `DIRECT_MESSAGE` or `GROUP_CHAT`. */
-  membershipCount?: MembershipCount | undefined;
   /** Optional. Space permission settings for existing spaces. Input for updating exact space permission settings, where existing permission settings are replaced. Output lists current permission settings. Reading and updating permission settings supports: - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with [administrator approval](https://support.google.com/a?p=chat-app-auth) with the `chat.app.spaces` scope. Only populated and settable when the Chat app created the space. - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) */
   permissionSettings?: PermissionSettings | undefined;
-  /** Output only. The URI for a user to access the space. */
-  spaceUri?: string | undefined;
-  /** Output only. Timestamp of the last message in the space. */
-  lastActiveTime?: string | undefined;
-  /** Optional. Input only. Predefined space permission settings, input only when creating a space. If the field is not set, a collaboration space is created. After you create the space, settings are populated in the `PermissionSettings` field. Setting predefined permission settings supports: - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with [administrator approval](https://support.google.com/a?p=chat-app-auth) with the `chat.app.spaces` or `chat.app.spaces.create` scopes. - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) */
-  predefinedPermissionSettings?: SpacePredefinedPermissionSettingsEnum | (string & {}) | undefined;
-  /** Optional. Specifies the [access setting](https://support.google.com/chat/answer/11971020) of the space. Only populated when the `space_type` is `SPACE`. */
-  accessSettings?: AccessSettings | undefined;
+  /** Optional. Whether this space is created in `Import Mode` as part of a data migration into Google Workspace. While spaces are being imported, they aren't visible to users until the import is complete. Creating a space in `Import Mode`requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user). */
+  importMode?: boolean | undefined;
   /** Optional. Immutable. For spaces created in Chat, the time the space was created. This field is output only, except when used in import mode spaces. For import mode spaces, set this field to the historical timestamp at which the space was created in the source in order to preserve the original creation time. Only populated in the output when `spaceType` is `GROUP_CHAT` or `SPACE`. */
   createTime?: string | undefined;
+  /** Output only. Timestamp of the last message in the space. */
+  lastActiveTime?: string | undefined;
+  /** Identifier. Resource name of the space. Format: `spaces/{space}` Where `{space}` represents the system-assigned ID for the space. You can obtain the space ID by calling the [`spaces.list()`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/list) method or from the space URL. For example, if the space URL is `https://mail.google.com/mail/u/0/#chat/space/AAAAAAAAA`, the space ID is `AAAAAAAAA`. */
+  name?: string | undefined;
+  /** Optional. The type of space. Required when creating a space or updating the space type of a space. Output only for other usage. */
+  spaceType?: SpaceSpaceTypeEnum | (string & {}) | undefined;
+  /** Output only. The count of joined memberships grouped by member type. Populated when the `space_type` is `SPACE`, `DIRECT_MESSAGE` or `GROUP_CHAT`. */
+  membershipCount?: MembershipCount | undefined;
+  /** Optional. The space's display name. Required when [creating a space](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/create) with a `spaceType` of `SPACE`. If you receive the error message `ALREADY_EXISTS` when creating a space or updating the `displayName`, try a different `displayName`. An existing space within the Google Workspace organization might already use this display name. For direct messages, this field might be empty. Supports up to 128 characters. */
+  displayName?: string | undefined;
+  /** Output only. Deprecated: Use `space_type` instead. The type of a space. */
+  type?: SpaceTypeEnum | (string & {}) | undefined;
   /** Optional. The message history state for messages and threads in this space. */
   spaceHistoryState?: SpaceSpaceHistoryStateEnum | (string & {}) | undefined;
+  /** Output only. Timestamp at which the space's session support status becomes supported. Unset if the space does not have session support enabled. */
+  sessionEnableTime?: string | undefined;
+  /** Output only. Deprecated: Use `spaceThreadingState` instead. Whether messages are threaded in this space. */
+  threaded?: boolean | undefined;
+  /** Output only. For direct message (DM) spaces with a Chat app, whether the space was created by a Google Workspace administrator. Administrators can install and set up a direct message with a Chat app on behalf of users in their organization. To support admin install, your Chat app must feature direct messaging. */
+  adminInstalled?: boolean | undefined;
+  /** Output only. The URI for a user to access the space. */
+  spaceUri?: string | undefined;
+  /** Optional. Specifies the [access setting](https://support.google.com/chat/answer/11971020) of the space. Only populated when the `space_type` is `SPACE`. */
+  accessSettings?: AccessSettings | undefined;
+  /** Optional. Whether the space is a DM between a Chat app and a single human. */
+  singleUserBotDm?: boolean | undefined;
+  /** Output only. The threading state in the Chat space. */
+  spaceThreadingState?: SpaceSpaceThreadingStateEnum | (string & {}) | undefined;
+  /** Optional. Input only. Predefined space permission settings, input only when creating a space. If the field is not set, a collaboration space is created. After you create the space, settings are populated in the `PermissionSettings` field. Setting predefined permission settings supports: - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with [administrator approval](https://support.google.com/a?p=chat-app-auth) with the `chat.app.spaces` or `chat.app.spaces.create` scopes. - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) */
+  predefinedPermissionSettings?: SpacePredefinedPermissionSettingsEnum | (string & {}) | undefined;
+  /** Optional. Immutable. Whether this space permits any Google Chat user as a member. Input when creating a space in a Google Workspace organization. Omit this field when creating spaces in the following conditions: * The authenticated user uses a consumer account (unmanaged user account). By default, a space created by a consumer account permits any Google Chat user. For existing spaces, this field is output only. */
+  externalUserAllowed?: boolean | undefined;
+  /** Output only. The time when the space will be automatically deleted by the system if it remains in import mode. Each space created in import mode must exit this mode before this expire time using `spaces.completeImport`. This field is only populated for spaces that were created with import mode. */
+  importModeExpireTime?: string | undefined;
+  /** Output only. Session state of the space. */
+  sessionState?: SpaceSessionStateEnum | (string & {}) | undefined;
+  /** Optional. Immutable. The customer id of the domain of the space. Required only when creating a space with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) and `SpaceType` is `SPACE`, otherwise should not be set. In the format `customers/{customer}`, where `customer` is the `id` from the [Admin SDK customer resource](https://developers.google.com/admin-sdk/directory/reference/rest/v1/customers). Private apps can also use the `customers/my_customer` alias to create the space in the same Google Workspace organization as the app. This field isn't populated for direct messages (DMs) or when the space is created by non-Google Workspace users. */
+  customer?: string | undefined;
+  /** Optional. Details about the space including description and rules. */
+  spaceDetails?: SpaceDetails | undefined;
+}
+export type DeletionMetadataDeletionTypeEnum =
+  | "DELETION_TYPE_UNSPECIFIED"
+  | "CREATOR"
+  | "SPACE_OWNER"
+  | "ADMIN"
+  | "APP_MESSAGE_EXPIRY"
+  | "CREATOR_VIA_APP"
+  | "SPACE_OWNER_VIA_APP"
+  | "SPACE_MEMBER";
+/** Information about a deleted message. A message is deleted when `delete_time` is set. */
+export interface DeletionMetadata {
+  /** Indicates who deleted the message. */
+  deletionType?: DeletionMetadataDeletionTypeEnum | (string & {}) | undefined;
+}
+/** Metadata about the source space from which a message was forwarded. */
+export interface ForwardedMetadata {
+  /** Output only. The resource name of the source space. Format: spaces/{space} */
+  space?: string | undefined;
+  /** Output only. The display name of the source space or DM at the time of forwarding. For `SPACE`, this is the space name. For `DIRECT_MESSAGE`, this is the other participant's name (e.g., "User A"). For `GROUP_CHAT`, this is a generated name based on members' first names, limited to 5 including the creator (e.g., "User A, User B"). */
+  spaceDisplayName?: string | undefined;
+}
+export type QuotedMessageMetadataQuoteTypeEnum = "QUOTE_TYPE_UNSPECIFIED" | "REPLY" | "FORWARD";
+/** A reference to the attachment data. */
+export interface AttachmentDataRef {
+  /** Optional. The resource name of the attachment data. This field is used with the media API to download the attachment data. */
+  resourceName?: string | undefined;
+  /** Optional. Opaque token containing a reference to an uploaded attachment. Treated by clients as an opaque string and used to create or update Chat messages with attachments. */
+  attachmentUploadToken?: string | Redacted.Redacted<string> | undefined;
+}
+export type AttachmentSourceEnum = "SOURCE_UNSPECIFIED" | "DRIVE_FILE" | "UPLOADED_CONTENT";
+/** A reference to the data of a drive attachment. */
+export interface DriveDataRef {
+  /** The ID for the drive file. Use with the Drive API. */
+  driveFileId?: string | undefined;
+}
+/** An attachment in Google Chat. */
+export interface Attachment {
+  /** Output only. The content type (MIME type) of the file. */
+  contentType?: string | undefined;
+  /** Output only. The download URL which should be used to allow a human user to download the attachment. Chat apps shouldn't use this URL to download attachment content. */
+  downloadUri?: string | undefined;
+  /** Identifier. Resource name of the attachment. Format: `spaces/{space}/messages/{message}/attachments/{attachment}`. */
+  name?: string | undefined;
+  /** Output only. The original file name for the content, not the full path. */
+  contentName?: string | undefined;
+  /** Optional. A reference to the attachment data. This field is used to create or update messages with attachments, or with the media API to download the attachment data. */
+  attachmentDataRef?: AttachmentDataRef | undefined;
+  /** Output only. The thumbnail URL which should be used to preview the attachment to a human user. Chat apps shouldn't use this URL to download attachment content. */
+  thumbnailUri?: string | undefined;
+  /** Output only. The source of the attachment. */
+  source?: AttachmentSourceEnum | (string & {}) | undefined;
+  /** Output only. A reference to the Google Drive attachment. This field is used with the Google Drive API. */
+  driveDataRef?: DriveDataRef | undefined;
+}
+export type AttachmentList = Array<Attachment>;
+/** Data for Chat space links. */
+export interface ChatSpaceLinkData {
+  /** The space of the linked Chat space resource. Format: `spaces/{space}` */
+  space?: string | undefined;
+  /** The message of the linked Chat space resource. Format: `spaces/{space}/messages/{message}` */
+  message?: string | undefined;
+  /** The thread of the linked Chat space resource. Format: `spaces/{space}/threads/{thread}` */
+  thread?: string | undefined;
+}
+export type MeetSpaceLinkDataTypeEnum = "TYPE_UNSPECIFIED" | "MEETING" | "HUDDLE";
+export type MeetSpaceLinkDataHuddleStatusEnum =
+  | "HUDDLE_STATUS_UNSPECIFIED"
+  | "STARTED"
+  | "ENDED"
+  | "MISSED";
+/** Data for Meet space links. */
+export interface MeetSpaceLinkData {
+  /** Indicates the type of the Meet space. */
+  type?: MeetSpaceLinkDataTypeEnum | (string & {}) | undefined;
+  /** Meeting code of the linked Meet space. */
+  meetingCode?: string | undefined;
+  /** Optional. Output only. If the Meet is a Huddle, indicates the status of the huddle. Otherwise, this is unset. */
+  huddleStatus?: MeetSpaceLinkDataHuddleStatusEnum | (string & {}) | undefined;
+}
+/** Data for Calendar event links. */
+export interface CalendarEventLinkData {
+  /** The [Event identifier](https://developers.google.com/workspace/calendar/api/v3/reference/events) of the linked Calendar event. */
+  eventId?: string | undefined;
+  /** The [Calendar identifier](https://developers.google.com/workspace/calendar/api/v3/reference/calendars) of the linked Calendar. */
+  calendarId?: string | undefined;
+}
+/** Data for Google Drive links. */
+export interface DriveLinkData {
+  /** The mime type of the linked Google Drive resource. */
+  mimeType?: string | undefined;
+  /** A [DriveDataRef](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages.attachments#drivedataref) which references a Google Drive file. */
+  driveDataRef?: DriveDataRef | undefined;
+}
+export type RichLinkMetadataRichLinkTypeEnum =
+  | "RICH_LINK_TYPE_UNSPECIFIED"
+  | "DRIVE_FILE"
+  | "CHAT_SPACE"
+  | "GMAIL_MESSAGE"
+  | "MEET_SPACE"
+  | "CALENDAR_EVENT";
+/** A rich link to a resource. Rich links can be associated with the plain-text body of the message or represent chips that link to Google Workspace resources like Google Docs or Sheets with `start_index` and `length` of 0. */
+export interface RichLinkMetadata {
+  /** The URI of this link. */
+  uri?: string | undefined;
+  /** Data for a chat space link. */
+  chatSpaceLinkData?: ChatSpaceLinkData | undefined;
+  /** Data for a Meet space link. */
+  meetSpaceLinkData?: MeetSpaceLinkData | undefined;
+  /** Data for a Calendar event link. */
+  calendarEventLinkData?: CalendarEventLinkData | undefined;
+  /** Data for a drive link. */
+  driveLinkData?: DriveLinkData | undefined;
+  /** The rich link type. */
+  richLinkType?: RichLinkMetadataRichLinkTypeEnum | (string & {}) | undefined;
+}
+export type UserMentionMetadataTypeEnum = "TYPE_UNSPECIFIED" | "ADD" | "MENTION";
+/** Annotation metadata for user mentions (@). */
+export interface UserMentionMetadata {
+  /** The user mentioned. */
+  user?: User | undefined;
+  /** The type of user mention. */
+  type?: UserMentionMetadataTypeEnum | (string & {}) | undefined;
+}
+/** Payload data for the custom emoji. */
+export interface CustomEmojiPayload {
+  /** Required. Input only. The image used for the custom emoji. The payload must be under 256 KB and the dimension of the image must be square and between 64 and 500 pixels. The restrictions are subject to change. */
+  fileContent?: string | undefined;
+  /** Required. Input only. The image file name. Supported file extensions: `.png`, `.jpg`, `.gif`. */
+  filename?: string | undefined;
+}
+/** Represents a [custom emoji](https://support.google.com/chat/answer/12800149). */
+export interface CustomEmoji {
+  /** Output only. Unique key for the custom emoji resource. */
+  uid?: string | undefined;
+  /** Output only. A temporary image URL for the custom emoji, valid for at least 10 minutes. Note that this is not populated in the response when the custom emoji is created. */
+  temporaryImageUri?: string | undefined;
+  /** Optional. Immutable. User-provided name for the custom emoji, which is unique within the organization. Required when the custom emoji is created, output only otherwise. Emoji names must start and end with colons, must be lowercase and can only contain alphanumeric characters, hyphens, and underscores. Hyphens and underscores should be used to separate words and cannot be used consecutively. Example: `:valid-emoji-name:` */
+  emojiName?: string | undefined;
+  /** Optional. Input only. Payload data. Required when the custom emoji is created. */
+  payload?: CustomEmojiPayload | undefined;
+  /** Identifier. The resource name of the custom emoji, assigned by the server. Format: `customEmojis/{customEmoji}` */
+  name?: string | undefined;
+}
+/** Annotation metadata for custom emoji. */
+export interface CustomEmojiMetadata {
+  /** The custom emoji. */
+  customEmoji?: CustomEmoji | undefined;
+}
+export type SlashCommandMetadataTypeEnum = "TYPE_UNSPECIFIED" | "ADD" | "INVOKE";
+/** Annotation metadata for slash commands (/). */
+export interface SlashCommandMetadata {
+  /** The Chat app whose command was invoked. */
+  bot?: User | undefined;
+  /** The name of the invoked slash command. */
+  commandName?: string | undefined;
+  /** The command ID of the invoked slash command. */
+  commandId?: string | undefined;
+  /** Indicates whether the slash command is for a dialog. */
+  triggersDialog?: boolean | undefined;
+  /** The type of slash command. */
+  type?: SlashCommandMetadataTypeEnum | (string & {}) | undefined;
+}
+export type AnnotationTypeEnum =
+  | "ANNOTATION_TYPE_UNSPECIFIED"
+  | "USER_MENTION"
+  | "SLASH_COMMAND"
+  | "RICH_LINK"
+  | "CUSTOM_EMOJI";
+/** Annotations can be associated with the plain-text body of the message or with chips that link to Google Workspace resources like Google Docs or Sheets with `start_index` and `length` of 0. To add basic formatting to a text message, see [Format text messages](https://developers.google.com/workspace/chat/format-messages). Example plain-text message body: ``` Hello @FooBot how are you!" ``` The corresponding annotations metadata: ``` "annotations":[{ "type":"USER_MENTION", "startIndex":6, "length":7, "userMention": { "user": { "name":"users/{user}", "displayName":"FooBot", "avatarUrl":"https://goo.gl/aeDtrS", "type":"BOT" }, "type":"MENTION" } }] ``` */
+export interface Annotation {
+  /** The metadata for a rich link. */
+  richLinkMetadata?: RichLinkMetadata | undefined;
+  /** Length of the substring in the plain-text message body this annotation corresponds to. If not present, indicates a length of 0. */
+  length?: number | undefined;
+  /** The metadata of user mention. */
+  userMention?: UserMentionMetadata | undefined;
+  /** Start index (0-based, inclusive) in the plain-text message body this annotation corresponds to. */
+  startIndex?: number | undefined;
+  /** The metadata for a custom emoji. */
+  customEmojiMetadata?: CustomEmojiMetadata | undefined;
+  /** The metadata for a slash command. */
+  slashCommand?: SlashCommandMetadata | undefined;
+  /** The type of this annotation. */
+  type?: AnnotationTypeEnum | (string & {}) | undefined;
+}
+export type AnnotationList = Array<Annotation>;
+/** Provides a snapshot of the content of the quoted message at the time of quoting or forwarding */
+export interface QuotedMessageSnapshot {
+  /** Output only. The quoted message's author name. Populated for both REPLY & FORWARD quote types. */
+  sender?: string | undefined;
+  /** Output only. Attachments that were part of the quoted message. These are copies of the quoted message's attachment metadata. Populated only for FORWARD quote type. */
+  attachments?: AttachmentList | undefined;
+  /** Output only. Contains the quoted message `text` with markups added to support rich formatting like hyperlinks,custom emojis, markup, etc. Populated only for FORWARD quote type. */
+  formattedText?: string | undefined;
+  /** Output only. Snapshot of the quoted message's text content. */
+  text?: string | undefined;
+  /** Output only. Annotations parsed from the text body of the quoted message. Populated only for FORWARD quote type. */
+  annotations?: AnnotationList | undefined;
+}
+/** Information about a message that another message quotes. When you update a message, you can't add or replace the `quotedMessageMetadata` field, but you can remove it. For example usage, see [Quote another message](https://developers.google.com/workspace/chat/create-messages#quote-a-message). */
+export interface QuotedMessageMetadata {
+  /** Output only. Metadata about the source space of the quoted message. Populated only for FORWARD quote type. */
+  forwardedMetadata?: ForwardedMetadata | undefined;
+  /** Optional. Specifies the quote type. If not set, defaults to REPLY in the message read/write path for backward compatibility. */
+  quoteType?: QuotedMessageMetadataQuoteTypeEnum | (string & {}) | undefined;
+  /** Output only. A snapshot of the quoted message's content. */
+  quotedMessageSnapshot?: QuotedMessageSnapshot | undefined;
+  /** Required. Resource name of the message that is quoted. Format: `spaces/{space}/messages/{message}` */
+  name?: string | undefined;
+  /** Required. The timestamp when the quoted message was created or when the quoted message was last updated. If the message was edited, use this field, `last_update_time`. If the message was never edited, use `create_time`. If `last_update_time` doesn't match the latest version of the quoted message, the request fails. */
+  lastUpdateTime?: string | undefined;
+}
+/** An icon displayed in a prompt or thread. */
+export interface GoogleChatV1Icon {
+  /** Displays one of the [Google Material Icons](https://fonts.google.com/icons). For example, to display a [checkbox icon](https://fonts.google.com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048), use ``` "material_icon": { "name": "check_box" } ``` */
+  materialIcon?: GoogleAppsCardV1MaterialIcon | undefined;
+  /** Optional. The alternative text of this icon that's used for accessibility. */
+  altText?: string | undefined;
+}
+/** Thread metadata used to render and manage a session in Google Chat. Only applicable to agentic features enabled apps. */
+export interface ThreadMetadata {
+  /** Optional. Icon of the thread. An icon displayed next to the session title. Only material icons are supported. If not specified, it defaults to the [Notes](https://fonts.google.com/icons?selected=Material+Symbols+Outlined:notes) Material Icon. */
+  icon?: GoogleChatV1Icon | undefined;
+  /** Optional. Title of the thread. A title describing the session's topic. The maximum length is 1024 characters. If not specified, it defaults to the first message in the session. */
+  title?: string | undefined;
+}
+/** A thread in a Google Chat space. For example usage, see [Start or reply to a message thread](https://developers.google.com/workspace/chat/create-messages#create-message-thread). If you specify a thread when creating a message, you can set the [`messageReplyOption`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/create#messagereplyoption) field to determine what happens if no matching thread is found. */
+export interface Thread {
+  /** Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}` */
+  name?: string | undefined;
+  /** Optional. Input for creating or updating a thread. Otherwise, output only. ID for the thread. Supports up to 4000 characters. This ID is unique to the Chat app that sets it. For example, if multiple Chat apps create a message using the same thread key, the messages are posted in different threads. To reply in a thread created by a person or another Chat app, specify the thread `name` field instead. */
+  threadKey?: string | undefined;
+  /** Optional. Thread metadata for rendering and managing this thread as a session. For details, see [Organize conversations into sessions](https://developers.google.com/workspace/chat/sessions). */
+  threadMetadata?: ThreadMetadata | undefined;
+}
+/** A GIF image that's specified by a URL. */
+export interface AttachedGif {
+  /** Output only. The URL that hosts the GIF image. */
+  uri?: string | undefined;
+}
+export type AttachedGifList = Array<AttachedGif>;
+export type CitationList = Array<Citation>;
+export type StepList = Array<Step>;
+/** The set of items associated with a Chat message that identify how the message was generated. A Chat app can use steps to display reasoning, tool calls, or progress associated with generating a message. */
+export interface Steps {
+  /** Required. The list of steps. A message can contain up to 1,000 steps. The combined length of the `title` and `description` of all steps can't exceed 16,000 characters. If the steps exceed this limit, Chat keeps only the most recent steps that fit within the limit and drops the older steps. */
+  steps?: StepList | undefined;
+}
+/** Elements are additional message components, including inline `citations` (where each citation is associated with a specific portion of the message text) and `cited_sources` (which are general references used to generate the response and are not directly linked to specific segments of the text). Both `citations` and `cited_sources` can be provided as input when creating or updating a message and are populated on output when reading a message. */
+export interface Elements {
+  /** Optional. A list of inline citations referenced within the message text (via `` tags) that render as interactive hover cards. */
+  citations?: CitationList | undefined;
+  /** Optional. A list of sources to be displayed under the message as footer links. These are not referenced inline. For inline references, use `citations`. */
+  citedSources?: CitedSourceList | undefined;
+  /** Optional. A component that displays the steps taken by a Chat app to generate the message. */
+  steps?: Steps | undefined;
+}
+/** An emoji that is used as a reaction to a message. */
+export interface Emoji {
+  /** Optional. A basic emoji represented by a unicode string. */
+  unicode?: string | undefined;
+  /** A custom emoji. */
+  customEmoji?: CustomEmoji | undefined;
+}
+/** The number of users and Chat apps that reacted to a message with a specific emoji. */
+export interface EmojiReactionSummary {
+  /** Output only. Emoji associated with the reactions. */
+  emoji?: Emoji | undefined;
+  /** Output only. The total number of reactions using the associated emoji. */
+  reactionCount?: number | undefined;
+}
+export type EmojiReactionSummaryList = Array<EmojiReactionSummary>;
+/** Metadata about a [slash command](https://developers.google.com/workspace/chat/commands) in Google Chat. */
+export interface SlashCommand {
+  /** The ID of the slash command. */
+  commandId?: string | undefined;
+}
+export type MessageMarkupSyntaxEnum =
+  | "MARKUP_SYNTAX_UNSPECIFIED"
+  | "MARKUP_SYNTAX_CHAT"
+  | "MARKUP_SYNTAX_MARKDOWN";
+export type ActionResponseTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "NEW_MESSAGE"
+  | "UPDATE_MESSAGE"
+  | "UPDATE_USER_MESSAGE_CARDS"
+  | "REQUEST_CONFIG"
+  | "DIALOG"
+  | "UPDATE_WIDGET";
+/** List of widget autocomplete results. */
+export interface SelectionItems {
+  /** An array of the SelectionItem objects. */
+  items?: GoogleAppsCardV1SelectionItemList | undefined;
+}
+/** For `selectionInput` widgets, returns autocomplete suggestions for a multiselect menu. */
+export interface UpdatedWidget {
+  /** The ID of the updated widget. The ID must match the one for the widget that triggered the update request. */
+  widget?: string | undefined;
+  /** List of widget autocomplete results */
+  suggestions?: SelectionItems | undefined;
+}
+/** Wrapper around the card body of the dialog. */
+export interface Dialog {
+  /** Input only. Body of the dialog, which is rendered in a modal. */
+  body?: GoogleAppsCardV1Card | undefined;
+}
+export type ActionStatusStatusCodeEnum =
+  | "OK"
+  | "CANCELLED"
+  | "UNKNOWN"
+  | "INVALID_ARGUMENT"
+  | "DEADLINE_EXCEEDED"
+  | "NOT_FOUND"
+  | "ALREADY_EXISTS"
+  | "PERMISSION_DENIED"
+  | "UNAUTHENTICATED"
+  | "RESOURCE_EXHAUSTED"
+  | "FAILED_PRECONDITION"
+  | "ABORTED"
+  | "OUT_OF_RANGE"
+  | "UNIMPLEMENTED"
+  | "INTERNAL"
+  | "UNAVAILABLE"
+  | "DATA_LOSS";
+/** Represents the status for a request to either invoke or submit a [dialog](https://developers.google.com/workspace/chat/dialogs). */
+export interface ActionStatus {
+  /** The status code. */
+  statusCode?: ActionStatusStatusCodeEnum | (string & {}) | undefined;
+  /** The message to send users about the status of their request. If unset, a generic message based on the `status_code` is sent. */
+  userFacingMessage?: string | undefined;
+}
+/** Contains a [dialog](https://developers.google.com/workspace/chat/dialogs) and request status code. */
+export interface DialogAction {
+  /** Input only. [Dialog](https://developers.google.com/workspace/chat/dialogs) for the request. */
+  dialog?: Dialog | undefined;
+  /** Input only. Status for a request to either invoke or submit a [dialog](https://developers.google.com/workspace/chat/dialogs). Displays a status and message to users, if necessary. For example, in case of an error or success. */
+  actionStatus?: ActionStatus | undefined;
+}
+/** Parameters that a Chat app can use to configure how its response is posted. */
+export interface ActionResponse {
+  /** Input only. The type of Chat app response. */
+  type?: ActionResponseTypeEnum | (string & {}) | undefined;
+  /** Input only. The response of the updated widget. */
+  updatedWidget?: UpdatedWidget | undefined;
+  /** Input only. A response to an interaction event related to a [dialog](https://developers.google.com/workspace/chat/dialogs). Must be accompanied by `ResponseType.Dialog`. */
+  dialogAction?: DialogAction | undefined;
+  /** Input only. URL for users to authenticate or configure. (Only for `REQUEST_CONFIG` response types.) */
+  url?: string | undefined;
 }
 /** A message in a Google Chat space. */
 export interface Message {
-  /** Optional. Immutable. For spaces created in Chat, the time at which the message was created. This field is output only, except when used in import mode spaces. For import mode spaces, set this field to the historical timestamp at which the message was created in the source in order to preserve the original creation time. */
-  createTime?: string | undefined;
-  /** Output only. Slash command information, if applicable. */
-  slashCommand?: SlashCommand | undefined;
-  /** Output only. The time at which the message was last edited by a user. If the message has never been edited, this field is empty. */
-  lastUpdateTime?: string | undefined;
-  /** Output only. The time at which the message was deleted in Google Chat. If the message is never deleted, this field is empty. */
-  deleteTime?: string | undefined;
-  /** Optional. A custom ID for the message. You can use field to identify a message, or to get, delete, or update a message. To set a custom ID, specify the [`messageId`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/create#body.QUERY_PARAMETERS.message_id) field when you create the message. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
-  clientAssignedMessageId?: string | undefined;
-  /** Output only. When `true`, the message is a response in a reply thread. When `false`, the message is visible in the space's top-level conversation as either the first message of a thread or a message with no threaded replies. If the space doesn't support reply in threads, this field is always `false`. */
-  threadReply?: boolean | undefined;
-  /** Optional. Specifies how the server interprets the message `text` field content when creating a message or updating the `text` field of a message. When calling `UpdateMessage`, set `markup_syntax` and `text` on the `Message` resource and include `text` (not `markup_syntax`) in `update_mask`. */
-  markupSyntax?: MessageMarkupSyntaxEnum | (string & {}) | undefined;
-  /** Output only. GIF images that are attached to the message. */
-  attachedGifs?: AttachedGifList | undefined;
-  /** Optional. One or more interactive widgets that appear at the bottom of a message. You can add accessory widgets to messages that contain text, cards, or both text and cards. Not supported for messages that contain dialogs. For details, see [Add interactive widgets at the bottom of a message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets). Creating a message with accessory widgets requires [app authentication] (https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). */
-  accessoryWidgets?: AccessoryWidgetList | undefined;
-  /** Output only. The user who created the message. If your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), the output only populates the [user](https://developers.google.com/workspace/chat/api/reference/rest/v1/User) `name` and `type` fields for both internal and external users, unless they are members of the space or have a prior affinity, like a direct message (DM) conversation, with the calling user. */
-  sender?: User | undefined;
-  /** Input only. Parameters that a Chat app can use to configure how its response is posted. */
-  actionResponse?: ActionResponse | undefined;
-  /** Output only. A URL in the Chat message `text` field that matches a link preview pattern. For more information, see [Preview links](https://developers.google.com/workspace/chat/preview-links). */
-  matchedUrl?: MatchedUrl | undefined;
-  /** Optional. Additional message components, including inline `citations` (where each citation is associated with a specific portion of the message text) and `cited_sources` (which are general references used to generate the response and are not directly linked to specific segments of the text). On input, provide `elements` when creating or updating a message. On output, both `citations` and `cited_sources` are populated when reading a message that contains them. Callers can read structured citation metadata from `elements`, while `formatted_text` also includes inline citation tags or source links depending on `markup_syntax`. These differ from `annotations`, which are output-only and offer supplementary information tied to message fragments or the entire message text. */
-  elements?: Elements | undefined;
-  /** Optional. Information about a message that another message quotes. When you create a message, you can quote messages within the same thread, or quote a root message to create a new root message. However, you can't quote a message reply from a different thread. When you update a message, you can't add or replace the `quotedMessageMetadata` field, but you can remove it. For example usage, see [Quote another message](https://developers.google.com/workspace/chat/create-messages#quote-a-message). */
-  quotedMessageMetadata?: QuotedMessageMetadata | undefined;
-  /** Output only. Annotations can be associated with the plain-text body of the message or with chips that link to Google Workspace resources like Google Docs or Sheets with `start_index` and `length` of 0. */
-  annotations?: AnnotationList | undefined;
-  /** Output only. The list of emoji reaction summaries on the message. */
-  emojiReactionSummaries?: EmojiReactionSummaryList | undefined;
-  /** Deprecated: Use `cards_v2` instead. Rich, formatted, and interactive cards that you can use to display UI elements such as: formatted texts, buttons, and clickable images. Cards are normally displayed below the plain-text body of the message. `cards` and `cards_v2` can have a maximum size of 32 KB. */
-  cards?: CardList | undefined;
   /** Optional. A plain-text description of the message's cards, used when the actual cards can't be displayed--for example, mobile notifications. */
   fallbackText?: string | undefined;
-  /** Output only. Plain-text body of the message with all Chat app mentions stripped out. */
-  argumentText?: string | undefined;
-  /** Optional. User-uploaded attachment. */
-  attachment?: AttachmentList | undefined;
-  /** Optional. Plain-text body of the message. The first link to an image, video, or web page generates a [preview chip](https://developers.google.com/workspace/chat/preview-links). You can also [@mention a Google Chat user](https://developers.google.com/workspace/chat/format-messages#messages-@mention), or everyone in the space. To learn about creating text messages, see [Send a message](https://developers.google.com/workspace/chat/create-messages). */
-  text?: string | undefined;
-  /** Identifier. Resource name of the message. Format: `spaces/{space}/messages/{message}` Where `{space}` is the ID of the space where the message is posted and `{message}` is a system-assigned ID for the message. For example, `spaces/AAAAAAAAAAA/messages/BBBBBBBBBBB.BBBBBBBBBBB`. If you set a custom ID when you create a message, you can use this ID to specify the message in a request by replacing `{message}` with the value from the `clientAssignedMessageId` field. For example, `spaces/AAAAAAAAAAA/messages/client-custom-name`. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
-  name?: string | undefined;
-  /** The thread the message belongs to. For example usage, see [Start or reply to a message thread](https://developers.google.com/workspace/chat/create-messages#create-message-thread). */
-  thread?: Thread | undefined;
-  /** Optional. Immutable. Input for creating a message, otherwise output only. The user that can view the message. When set, the message is private and only visible to the specified user and the Chat app. To include this field in your request, you must call the Chat API using [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) and omit the following: * [Attachments](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages.attachments) For details, see [Send a message privately](https://developers.google.com/workspace/chat/create-messages#private). */
-  privateMessageViewer?: User | undefined;
-  /** Output only. Information about a deleted message. A message is deleted when `delete_time` is set. */
-  deletionMetadata?: DeletionMetadata | undefined;
+  /** Output only. The time at which the message was deleted in Google Chat. If the message is never deleted, this field is empty. */
+  deleteTime?: string | undefined;
+  /** Output only. When `true`, the message is a response in a reply thread. When `false`, the message is visible in the space's top-level conversation as either the first message of a thread or a message with no threaded replies. If the space doesn't support reply in threads, this field is always `false`. */
+  threadReply?: boolean | undefined;
   /** Output only. Whether this is a silent message. Silent messages are messages where Chat suppresses push notifications for recipients. */
   silent?: boolean | undefined;
+  /** Optional. Immutable. Input for creating a message, otherwise output only. The user that can view the message. When set, the message is private and only visible to the specified user and the Chat app. To include this field in your request, you must call the Chat API using [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) and omit the following: * [Attachments](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages.attachments) For details, see [Send a message privately](https://developers.google.com/workspace/chat/create-messages#private). */
+  privateMessageViewer?: User | undefined;
+  /** Output only. Plain-text body of the message with all Chat app mentions stripped out. */
+  argumentText?: string | undefined;
   /** Optional. An array of [cards](https://developers.google.com/workspace/chat/api/reference/rest/v1/cards). Chat apps can create cards with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). As part of the [Developer Preview Program](https://developers.google.com/workspace/preview), if your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), it can create card messages. If your Chat app is not part of Developer Preview Program, it can't create cards with user authentication. To learn how to create a message that contains cards, see [Send a message](https://developers.google.com/workspace/chat/create-messages). [Card builder](https://addons.gsuite.google.com/uikit/builder) */
   cardsV2?: CardWithIdList | undefined;
+  /** Optional. One or more interactive widgets that appear at the bottom of a message. You can add accessory widgets to messages that contain text, cards, or both text and cards. Not supported for messages that contain dialogs. For details, see [Add interactive widgets at the bottom of a message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets). Creating a message with accessory widgets requires [app authentication] (https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). */
+  accessoryWidgets?: AccessoryWidgetList | undefined;
+  /** Output only. A URL in the Chat message `text` field that matches a link preview pattern. For more information, see [Preview links](https://developers.google.com/workspace/chat/preview-links). */
+  matchedUrl?: MatchedUrl | undefined;
+  /** Deprecated: Use `cards_v2` instead. Rich, formatted, and interactive cards that you can use to display UI elements such as: formatted texts, buttons, and clickable images. Cards are normally displayed below the plain-text body of the message. `cards` and `cards_v2` can have a maximum size of 32 KB. */
+  cards?: CardList | undefined;
   /** Output only. If your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), the output only populates the [space](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces) `name`. */
   space?: Space | undefined;
+  /** Output only. The user who created the message. If your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), the output only populates the [user](https://developers.google.com/workspace/chat/api/reference/rest/v1/User) `name` and `type` fields for both internal and external users, unless they are members of the space or have a prior affinity, like a direct message (DM) conversation, with the calling user. */
+  sender?: User | undefined;
+  /** Output only. Information about a deleted message. A message is deleted when `delete_time` is set. */
+  deletionMetadata?: DeletionMetadata | undefined;
+  /** Optional. A custom ID for the message. You can use field to identify a message, or to get, delete, or update a message. To set a custom ID, specify the [`messageId`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/create#body.QUERY_PARAMETERS.message_id) field when you create the message. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
+  clientAssignedMessageId?: string | undefined;
+  /** Optional. Information about a message that another message quotes. When you create a message, you can quote messages within the same thread, or quote a root message to create a new root message. However, you can't quote a message reply from a different thread. When you update a message, you can't add or replace the `quotedMessageMetadata` field, but you can remove it. For example usage, see [Quote another message](https://developers.google.com/workspace/chat/create-messages#quote-a-message). */
+  quotedMessageMetadata?: QuotedMessageMetadata | undefined;
+  /** The thread the message belongs to. For example usage, see [Start or reply to a message thread](https://developers.google.com/workspace/chat/create-messages#create-message-thread). */
+  thread?: Thread | undefined;
+  /** Output only. GIF images that are attached to the message. */
+  attachedGifs?: AttachedGifList | undefined;
+  /** Optional. User-uploaded attachment. */
+  attachment?: AttachmentList | undefined;
+  /** Optional. Additional message components, including inline `citations` (where each citation is associated with a specific portion of the message text) and `cited_sources` (which are general references used to generate the response and are not directly linked to specific segments of the text). On input, provide `elements` when creating or updating a message. On output, both `citations` and `cited_sources` are populated when reading a message that contains them. Callers can read structured citation metadata from `elements`, while `formatted_text` also includes inline citation tags or source links depending on `markup_syntax`. These differ from `annotations`, which are output-only and offer supplementary information tied to message fragments or the entire message text. */
+  elements?: Elements | undefined;
+  /** Output only. Annotations can be associated with the plain-text body of the message or with chips that link to Google Workspace resources like Google Docs or Sheets with `start_index` and `length` of 0. */
+  annotations?: AnnotationList | undefined;
+  /** Output only. The time at which the message was last edited by a user. If the message has never been edited, this field is empty. */
+  lastUpdateTime?: string | undefined;
+  /** Optional. Immutable. For spaces created in Chat, the time at which the message was created. This field is output only, except when used in import mode spaces. For import mode spaces, set this field to the historical timestamp at which the message was created in the source in order to preserve the original creation time. */
+  createTime?: string | undefined;
+  /** Output only. The list of emoji reaction summaries on the message. */
+  emojiReactionSummaries?: EmojiReactionSummaryList | undefined;
   /** Output only. Contains the message `text` with markups added to communicate formatting. This field might not capture all formatting visible in the UI, but includes the following: * [Markup syntax](https://developers.google.com/workspace/chat/format-messages) for bold, italic, strikethrough, monospace, monospace block, bulleted list, and block quote. * [User mentions](https://developers.google.com/workspace/chat/format-messages#messages-@mention) using the format ``. * Custom hyperlinks using the format `<{url}|{rendered_text}>` where the first string is the URL and the second is the rendered text--for example, ``. * Custom emoji using the format `:{emoji_name}:`--for example, `:smile:`. This doesn't apply to Unicode emoji, such as `U+1F600` for a grinning face emoji. * Bullet list items using asterisks (`*`)--for example, `* item`. For more information, see [View text formatting sent in a message](https://developers.google.com/workspace/chat/format-messages#view_text_formatting_sent_in_a_message) */
   formattedText?: string | undefined;
+  /** Output only. Slash command information, if applicable. */
+  slashCommand?: SlashCommand | undefined;
+  /** Optional. Specifies how the server interprets the message `text` field content when creating a message or updating the `text` field of a message. When calling `UpdateMessage`, set `markup_syntax` and `text` on the `Message` resource and include `text` (not `markup_syntax`) in `update_mask`. */
+  markupSyntax?: MessageMarkupSyntaxEnum | (string & {}) | undefined;
+  /** Optional. Plain-text body of the message. The first link to an image, video, or web page generates a [preview chip](https://developers.google.com/workspace/chat/preview-links). You can also [@mention a Google Chat user](https://developers.google.com/workspace/chat/format-messages#messages-@mention), or everyone in the space. To learn about creating text messages, see [Send a message](https://developers.google.com/workspace/chat/create-messages). */
+  text?: string | undefined;
+  /** Input only. Parameters that a Chat app can use to configure how its response is posted. */
+  actionResponse?: ActionResponse | undefined;
+  /** Identifier. Resource name of the message. Format: `spaces/{space}/messages/{message}` Where `{space}` is the ID of the space where the message is posted and `{message}` is a system-assigned ID for the message. For example, `spaces/AAAAAAAAAAA/messages/BBBBBBBBBBB.BBBBBBBBBBB`. If you set a custom ID when you create a message, you can use this ID to specify the message in a request by replacing `{message}` with the value from the `clientAssignedMessageId` field. For example, `spaces/AAAAAAAAAAA/messages/client-custom-name`. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
+  name?: string | undefined;
 }
 /** Response message for committing a stream message. */
 export interface CommitStreamMessageResponse {
@@ -1778,44 +1778,44 @@ export interface CreateSpacesRequest extends Space {
   /** Optional. A unique ID for this request. A random UUID is recommended. Specifying a request ID makes the request idempotent, which ensures that multiple identical requests with the same request ID result in only a single space being created. Subsequent requests with the same request ID return the existing space and do not update the space, even if the requested details differ from the current state. To use this field effectively: - Ensure that subsequent requests are identical and use the same authentication credentials as the original request. - If a space was already created with the provided request ID, the request returns that space. Note that the returned space might not be fully populated; the API echoes the space in your request with the system-assigned resource name populated. To retrieve the latest metadata for the space, call `GetSpace`. - Reusing an existing request ID with a different authenticated user results in an error. */
   requestId?: string | undefined;
 }
-export type MembershipAffiliationEnum =
-  | "AFFILIATION_UNSPECIFIED"
-  | "INTERNAL"
-  | "EXTERNAL"
-  | "MANAGED_EXTERNAL";
 export type MembershipRoleEnum =
   | "MEMBERSHIP_ROLE_UNSPECIFIED"
   | "ROLE_MEMBER"
   | "ROLE_MANAGER"
   | "ROLE_ASSISTANT_MANAGER";
-export type MembershipStateEnum =
-  | "MEMBERSHIP_STATE_UNSPECIFIED"
-  | "JOINED"
-  | "INVITED"
-  | "NOT_A_MEMBER";
 /** A Google Group in Google Chat. */
 export interface Group {
   /** Resource name for a Google Group. Represents a [group](https://cloud.google.com/identity/docs/reference/rest/v1/groups) in Cloud Identity Groups API. Format: groups/{group} */
   name?: string | undefined;
 }
+export type MembershipAffiliationEnum =
+  | "AFFILIATION_UNSPECIFIED"
+  | "INTERNAL"
+  | "EXTERNAL"
+  | "MANAGED_EXTERNAL";
+export type MembershipStateEnum =
+  | "MEMBERSHIP_STATE_UNSPECIFIED"
+  | "JOINED"
+  | "INVITED"
+  | "NOT_A_MEMBER";
 /** Represents a membership relation in Google Chat, such as whether a user or Chat app is invited to, part of, or absent from a space. */
 export interface Membership {
-  /** Output only. A user's relationship to the Workspace organization that owns the space. In spaces owned by consumer accounts, the affiliation of all members is `EXTERNAL`. */
-  affiliation?: MembershipAffiliationEnum | (string & {}) | undefined;
   /** Optional. User's role within a Chat space, which determines their permitted actions in the space. This field can only be used as input in `UpdateMembership`. */
   role?: MembershipRoleEnum | (string & {}) | undefined;
-  /** Optional. The Google Chat user or app the membership corresponds to. If your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), the output only populates the [user](https://developers.google.com/workspace/chat/api/reference/rest/v1/User) `name` and `type` fields for both internal and external users, unless they are members of the space or have a prior affinity, like a direct message (DM) conversation, with the calling user. */
-  member?: User | undefined;
+  /** Optional. The Google Group the membership corresponds to. Reading or mutating memberships for Google Groups requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user). */
+  groupMember?: Group | undefined;
+  /** Output only. A user's relationship to the Workspace organization that owns the space. In spaces owned by consumer accounts, the affiliation of all members is `EXTERNAL`. */
+  affiliation?: MembershipAffiliationEnum | (string & {}) | undefined;
   /** Optional. Immutable. The creation time of the membership, such as when a member joined or was invited to join a space. This field is output only, except when used to import historical memberships in import mode spaces. */
   createTime?: string | undefined;
+  /** Optional. Immutable. The deletion time of the membership, such as when a member left or was removed from a space. This field is output only, except when used to import historical memberships in import mode spaces. */
+  deleteTime?: string | undefined;
+  /** Optional. The Google Chat user or app the membership corresponds to. If your Chat app [authenticates as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), the output only populates the [user](https://developers.google.com/workspace/chat/api/reference/rest/v1/User) `name` and `type` fields for both internal and external users, unless they are members of the space or have a prior affinity, like a direct message (DM) conversation, with the calling user. */
+  member?: User | undefined;
   /** Output only. State of the membership. */
   state?: MembershipStateEnum | (string & {}) | undefined;
   /** Identifier. Resource name of the membership, assigned by the server. Format: `spaces/{space}/members/{member}` */
   name?: string | undefined;
-  /** Optional. Immutable. The deletion time of the membership, such as when a member left or was removed from a space. This field is output only, except when used to import historical memberships in import mode spaces. */
-  deleteTime?: string | undefined;
-  /** Optional. The Google Group the membership corresponds to. Reading or mutating memberships for Google Groups requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user). */
-  groupMember?: Group | undefined;
 }
 export interface CreateSpacesMembersRequest extends Membership {
   /** Selector specifying which fields to include in a partial response. */
@@ -1827,10 +1827,10 @@ export interface CreateSpacesMembersRequest extends Membership {
 }
 /** A pin on a Chat message. For more information see [Pin a message](https://support.google.com/chat?p=chat-board-hc). */
 export interface MessagePin {
-  /** Identifier. The resource name of the message pin. Format: `spaces/{space}/messagePins/{message_pin}` The resource ID component matches the resource ID component of the message. For example, a message with `spaces/AAA/messages/bbb.ccc` corresponds to the message pin with the resource name `spaces/AAA/messagePins/bbb.ccc`. */
-  name?: string | undefined;
   /** Required. Immutable. The resource name of the message that is pinned. Format: `spaces/{space}/messages/{message}` */
   message?: string | undefined;
+  /** Identifier. The resource name of the message pin. Format: `spaces/{space}/messagePins/{message_pin}` The resource ID component matches the resource ID component of the message. For example, a message with `spaces/AAA/messages/bbb.ccc` corresponds to the message pin with the resource name `spaces/AAA/messagePins/bbb.ccc`. */
+  name?: string | undefined;
 }
 export interface CreateSpacesMessagePinsRequest extends MessagePin {
   /** Selector specifying which fields to include in a partial response. */
@@ -1851,28 +1851,28 @@ export interface CreateSpacesMessagesRequest extends Message {
   fields?: string | undefined;
   /** Optional. Deprecated: Use thread.thread_key instead. ID for the thread. Supports up to 4000 characters. To start or add to a thread, create a message and specify a `threadKey` or the thread.name. For example usage, see [Start or reply to a message thread](https://developers.google.com/workspace/chat/create-messages#create-message-thread). */
   threadKey?: string | undefined;
+  /** Optional. A unique ID for this request. A random UUID is recommended. Specifying a request ID makes the request idempotent, which ensures that multiple identical requests with the same request ID result in only a single message being created. Subsequent requests with the same request ID return the existing message and do not update the message, even if the requested details differ from the current state. To use this field effectively: - Ensure that subsequent requests are identical and use the same authentication credentials as the original request. - If a message was already created with the provided request ID, the request returns that message. Note that the returned message might not be fully populated; the API echoes the message in your request with the system-assigned resource names populated. To retrieve the latest metadata for the message, call `GetMessage`. - Reusing an existing request ID with a different authenticated user results in an error. */
+  requestId?: string | undefined;
+  /** Required. The resource name of the space in which to create a message. Format: `spaces/{space}` */
+  parent: string;
   /** The notification type for the message. */
   "createMessageNotificationOptions.notificationType"?:
     | CreateSpacesMessagesCreateMessageNotificationOptions_notificationTypeEnum
     | (string & {})
     | undefined;
-  /** Required. The resource name of the space in which to create a message. Format: `spaces/{space}` */
-  parent: string;
-  /** Optional. Specifies whether a message starts a thread or replies to one. Only supported in named spaces. When [responding to user interactions](https://developers.google.com/workspace/chat/receive-respond-interactions), this field is ignored. For interactions within a thread, the reply is created in the same thread. Otherwise, the reply is created as a new thread. */
-  messageReplyOption?: CreateSpacesMessagesMessageReplyOptionEnum | (string & {}) | undefined;
-  /** Optional. A unique ID for this request. A random UUID is recommended. Specifying a request ID makes the request idempotent, which ensures that multiple identical requests with the same request ID result in only a single message being created. Subsequent requests with the same request ID return the existing message and do not update the message, even if the requested details differ from the current state. To use this field effectively: - Ensure that subsequent requests are identical and use the same authentication credentials as the original request. - If a message was already created with the provided request ID, the request returns that message. Note that the returned message might not be fully populated; the API echoes the message in your request with the system-assigned resource names populated. To retrieve the latest metadata for the message, call `GetMessage`. - Reusing an existing request ID with a different authenticated user results in an error. */
-  requestId?: string | undefined;
   /** Optional. A custom ID for a message. Lets Chat apps get, update, or delete a message without needing to store the system-assigned ID in the message's resource name (represented in the message `name` field). The value for this field must meet the following requirements: * Begins with `client-`. For example, `client-custom-name` is a valid custom ID, but `custom-name` is not. * Contains up to 63 characters and only lowercase letters, numbers, and hyphens. * Is unique within a space. A Chat app can't use the same custom ID for different messages. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
   messageId?: string | undefined;
+  /** Optional. Specifies whether a message starts a thread or replies to one. Only supported in named spaces. When [responding to user interactions](https://developers.google.com/workspace/chat/receive-respond-interactions), this field is ignored. For interactions within a thread, the reply is created in the same thread. Otherwise, the reply is created as a new thread. */
+  messageReplyOption?: CreateSpacesMessagesMessageReplyOptionEnum | (string & {}) | undefined;
 }
 /** A reaction to a message. */
 export interface Reaction {
   /** Identifier. The resource name of the reaction. Format: `spaces/{space}/messages/{message}/reactions/{reaction}` */
   name?: string | undefined;
-  /** Required. The emoji used in the reaction. */
-  emoji?: Emoji | undefined;
   /** Output only. The user who created the reaction. When a Chat app creates a reaction with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app), the user `type` is `BOT`. */
   user?: User | undefined;
+  /** Required. The emoji used in the reaction. */
+  emoji?: Emoji | undefined;
 }
 export interface CreateSpacesMessagesReactionsRequest extends Reaction {
   /** Selector specifying which fields to include in a partial response. */
@@ -1894,14 +1894,14 @@ export type GoogleChatV1SectionTypeEnum =
   | "DEFAULT_APPS";
 /** Represents a [section](https://support.google.com/chat/answer/16059854) in Google Chat. Sections help users organize their spaces. There are two types of sections: 1. **System Sections:** These are predefined sections managed by Google Chat. Their resource names are fixed, and they cannot be created, deleted, or have their `display_name` modified. Examples include: * `users/{user}/sections/default-direct-messages` * `users/{user}/sections/default-spaces` * `users/{user}/sections/default-apps` 2. **Custom Sections:** These are sections created and managed by the user. Creating a custom section using `CreateSection` **requires** a `display_name`. Custom sections can be updated using `UpdateSection` and deleted using `DeleteSection`. */
 export interface GoogleChatV1Section {
+  /** Required. The type of the section. */
+  type?: GoogleChatV1SectionTypeEnum | (string & {}) | undefined;
+  /** Optional. The section's display name. Only populated for sections of type `CUSTOM_SECTION`. Supports up to 80 characters. Required when creating a `CUSTOM_SECTION`. */
+  displayName?: string | undefined;
   /** Identifier. Resource name of the section. For system sections, the section ID is a constant string: - DEFAULT_DIRECT_MESSAGES: `users/{user}/sections/default-direct-messages` - DEFAULT_SPACES: `users/{user}/sections/default-spaces` - DEFAULT_APPS: `users/{user}/sections/default-apps` Format: `users/{user}/sections/{section}` */
   name?: string | undefined;
   /** Output only. The order of the section in relation to other sections. Sections with a lower `sort_order` value appear before sections with a higher value. */
   sortOrder?: number | undefined;
-  /** Optional. The section's display name. Only populated for sections of type `CUSTOM_SECTION`. Supports up to 80 characters. Required when creating a `CUSTOM_SECTION`. */
-  displayName?: string | undefined;
-  /** Required. The type of the section. */
-  type?: GoogleChatV1SectionTypeEnum | (string & {}) | undefined;
 }
 export interface CreateUsersSectionsRequest extends GoogleChatV1Section {
   /** Selector specifying which fields to include in a partial response. */
@@ -1920,18 +1920,18 @@ export interface Empty {}
 export interface DeleteSpacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Resource name of the space to delete. Format: `spaces/{space}` */
-  name: string;
   /** Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires the `chat.admin.delete` [OAuth 2.0 scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). */
   useAdminAccess?: boolean | undefined;
+  /** Required. Resource name of the space to delete. Format: `spaces/{space}` */
+  name: string;
 }
 export interface DeleteSpacesMembersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Resource name of the membership to delete. Chat apps can delete human users' or their own memberships. Chat apps can't delete other apps' memberships. When deleting a human membership, requires the `chat.memberships` scope with [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) or the `chat.memberships.app` scope with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) and the `spaces/{space}/members/{member}` format. You can use the email as an alias for `{member}`. For example, `spaces/{space}/members/example@gmail.com` where `example@gmail.com` is the email of the Google Chat user. When deleting an app membership, requires the `chat.memberships.app` scope and `spaces/{space}/members/app` format. Format: `spaces/{space}/members/{member}` or `spaces/{space}/members/app`. */
-  name: string;
   /** Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires the `chat.admin.memberships` [OAuth 2.0 scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). Deleting app memberships in a space isn't supported using admin access. */
   useAdminAccess?: boolean | undefined;
+  /** Required. Resource name of the membership to delete. Chat apps can delete human users' or their own memberships. Chat apps can't delete other apps' memberships. When deleting a human membership, requires the `chat.memberships` scope with [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) or the `chat.memberships.app` scope with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) and the `spaces/{space}/members/{member}` format. You can use the email as an alias for `{member}`. For example, `spaces/{space}/members/example@gmail.com` where `example@gmail.com` is the email of the Google Chat user. When deleting an app membership, requires the `chat.memberships.app` scope and `spaces/{space}/members/app` format. Format: `spaces/{space}/members/{member}` or `spaces/{space}/members/app`. */
+  name: string;
 }
 export interface DeleteSpacesMessagePinsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1942,10 +1942,10 @@ export interface DeleteSpacesMessagePinsRequest {
 export interface DeleteSpacesMessagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Resource name of the message. Format: `spaces/{space}/messages/{message}` If you've set a custom ID for your message, you can use the value from the `clientAssignedMessageId` field for `{message}`. For details, see [Name a message] (https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
-  name: string;
   /** Optional. When `true`, deleting a message also deletes its threaded replies. When `false`, if a message has threaded replies, deletion fails. Only applies when [authenticating as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user). Has no effect when [authenticating as a Chat app] (https://developers.google.com/workspace/chat/authenticate-authorize-chat-app). */
   force?: boolean | undefined;
+  /** Required. Resource name of the message. Format: `spaces/{space}/messages/{message}` If you've set a custom ID for your message, you can use the value from the `clientAssignedMessageId` field for `{message}`. For details, see [Name a message] (https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
+  name: string;
 }
 export interface DeleteSpacesMessagesReactionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1991,12 +1991,12 @@ export interface FindGroupChatsSpacesRequest {
   fields?: string | undefined;
   /** Optional. The maximum number of spaces to return. The service might return fewer than this value. If unspecified, at most 10 spaces are returned. The maximum value is 30. If you use a value more than 30, it's automatically changed to 30. Negative values return an `INVALID_ARGUMENT` error. */
   pageSize?: number | undefined;
-  /** Requested space view type. If unset, defaults to `SPACE_VIEW_RESOURCE_NAME_ONLY`. Requests that specify `SPACE_VIEW_EXPANDED` must include scopes that allow reading space data, for example, https://www.googleapis.com/auth/chat.spaces or https://www.googleapis.com/auth/chat.spaces.readonly. */
-  spaceView?: FindGroupChatsSpacesSpaceViewEnum | (string & {}) | undefined;
-  /** Optional. A page token, received from a previous call to find group chats. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the token. Passing different values may lead to unexpected results. */
-  pageToken?: string | undefined;
   /** Optional. Resource names of all human users in group chat with the calling user. Chat apps can't be included in the request. The maximum number of users that can be specified in a single request is `49`. Format: `users/{user}`, where `{user}` is either the `id` for the [person](https://developers.google.com/people/api/rest/v1/people) from the People API, or the `id` for the [user](https://developers.google.com/admin-sdk/directory/reference/rest/v1/users) in the Directory API. For example, to find all group chats with the calling user and two other users, with People API profile IDs `123456789` and `987654321`, you can use `users/123456789` and `users/987654321`. You can also use the email as an alias for `{user}`. For example, `users/example@gmail.com` where `example@gmail.com` is the email of the Google Chat user. */
   users?: StringList | undefined;
+  /** Optional. A page token, received from a previous call to find group chats. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the token. Passing different values may lead to unexpected results. */
+  pageToken?: string | undefined;
+  /** Requested space view type. If unset, defaults to `SPACE_VIEW_RESOURCE_NAME_ONLY`. Requests that specify `SPACE_VIEW_EXPANDED` must include scopes that allow reading space data, for example, https://www.googleapis.com/auth/chat.spaces or https://www.googleapis.com/auth/chat.spaces.readonly. */
+  spaceView?: FindGroupChatsSpacesSpaceViewEnum | (string & {}) | undefined;
 }
 export type SpaceList = Array<Space>;
 /** A response containing group chat spaces with exactly the calling user and the requested users. */
@@ -2036,10 +2036,10 @@ export interface GetSpacesRequest {
 export interface GetSpacesMembersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires the `chat.admin.memberships` or `chat.admin.memberships.readonly` [OAuth 2.0 scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). Getting app memberships in a space isn't supported when using admin access. */
-  useAdminAccess?: boolean | undefined;
   /** Required. Resource name of the membership to retrieve. To get the app's own membership [by using user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user), you can optionally use `spaces/{space}/members/app`. Format: `spaces/{space}/members/{member}` or `spaces/{space}/members/app` You can use the user's email as an alias for `{member}`. For example, `spaces/{space}/members/example@gmail.com` where `example@gmail.com` is the email of the Google Chat user. */
   name: string;
+  /** Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires the `chat.admin.memberships` or `chat.admin.memberships.readonly` [OAuth 2.0 scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). Getting app memberships in a space isn't supported when using admin access. */
+  useAdminAccess?: boolean | undefined;
 }
 export type GetSpacesMessagesMarkupSyntaxEnum =
   | "MARKUP_SYNTAX_UNSPECIFIED"
@@ -2048,10 +2048,10 @@ export type GetSpacesMessagesMarkupSyntaxEnum =
 export interface GetSpacesMessagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. */
-  markupSyntax?: GetSpacesMessagesMarkupSyntaxEnum | (string & {}) | undefined;
   /** Required. Resource name of the message. Format: `spaces/{space}/messages/{message}` If you've set a custom ID for your message, you can use the value from the `clientAssignedMessageId` field for `{message}`. For details, see [Name a message] (https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
   name: string;
+  /** Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. */
+  markupSyntax?: GetSpacesMessagesMarkupSyntaxEnum | (string & {}) | undefined;
 }
 export interface GetSpacesMessagesAttachmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2065,28 +2065,6 @@ export interface GetSpacesSpaceEventsRequest {
   /** Required. The resource name of the space event. Format: `spaces/{space}/spaceEvents/{spaceEvent}` */
   name: string;
 }
-/** Event payload for an updated space. Event type: `google.workspace.chat.space.v1.updated` */
-export interface SpaceUpdatedEventData {
-  /** The updated space. */
-  space?: Space | undefined;
-}
-export type SpaceUpdatedEventDataList = Array<SpaceUpdatedEventData>;
-/** Event payload for multiple updates to a space. Event type: `google.workspace.chat.space.v1.batchUpdated` */
-export interface SpaceBatchUpdatedEventData {
-  /** A list of updated spaces. */
-  spaces?: SpaceUpdatedEventDataList | undefined;
-}
-/** Event payload for a new reaction. Event type: `google.workspace.chat.reaction.v1.created` */
-export interface ReactionCreatedEventData {
-  /** The new reaction. */
-  reaction?: Reaction | undefined;
-}
-export type ReactionCreatedEventDataList = Array<ReactionCreatedEventData>;
-/** Event payload for multiple new reactions. Event type: `google.workspace.chat.reaction.v1.batchCreated` */
-export interface ReactionBatchCreatedEventData {
-  /** A list of new reactions. */
-  reactions?: ReactionCreatedEventDataList | undefined;
-}
 /** Event payload for a new membership. Event type: `google.workspace.chat.membership.v1.created`. */
 export interface MembershipCreatedEventData {
   /** The new membership. */
@@ -2097,6 +2075,22 @@ export type MembershipCreatedEventDataList = Array<MembershipCreatedEventData>;
 export interface MembershipBatchCreatedEventData {
   /** A list of new memberships. */
   memberships?: MembershipCreatedEventDataList | undefined;
+}
+/** Event payload for a deleted reaction. Type: `google.workspace.chat.reaction.v1.deleted` */
+export interface ReactionDeletedEventData {
+  /** The deleted reaction. */
+  reaction?: Reaction | undefined;
+}
+/** Event payload for a new message. Event type: `google.workspace.chat.message.v1.created` */
+export interface MessageCreatedEventData {
+  /** The new message. */
+  message?: Message | undefined;
+}
+export type MessageCreatedEventDataList = Array<MessageCreatedEventData>;
+/** Event payload for multiple new messages. Event type: `google.workspace.chat.message.v1.batchCreated` */
+export interface MessageBatchCreatedEventData {
+  /** A list of new messages. */
+  messages?: MessageCreatedEventDataList | undefined;
 }
 /** Event payload for an updated message. Event type: `google.workspace.chat.message.v1.updated` */
 export interface MessageUpdatedEventData {
@@ -2109,15 +2103,55 @@ export interface MessageBatchUpdatedEventData {
   /** A list of updated messages. */
   messages?: MessageUpdatedEventDataList | undefined;
 }
+/** Event payload for a deleted message. Event type: `google.workspace.chat.message.v1.deleted` */
+export interface MessageDeletedEventData {
+  /** The deleted message. Only the `name`, `createTime`, and `deletionMetadata` fields are populated. */
+  message?: Message | undefined;
+}
+export type MessageDeletedEventDataList = Array<MessageDeletedEventData>;
+/** Event payload for multiple deleted messages. Event type: `google.workspace.chat.message.v1.batchDeleted` */
+export interface MessageBatchDeletedEventData {
+  /** A list of deleted messages. */
+  messages?: MessageDeletedEventDataList | undefined;
+}
 /** Event payload for a deleted membership. Event type: `google.workspace.chat.membership.v1.deleted` */
 export interface MembershipDeletedEventData {
   /** The deleted membership. Only the `name` and `state` fields are populated. */
   membership?: Membership | undefined;
 }
-/** Event payload for a new message. Event type: `google.workspace.chat.message.v1.created` */
-export interface MessageCreatedEventData {
-  /** The new message. */
-  message?: Message | undefined;
+/** Event payload for an updated space. Event type: `google.workspace.chat.space.v1.updated` */
+export interface SpaceUpdatedEventData {
+  /** The updated space. */
+  space?: Space | undefined;
+}
+export type SpaceUpdatedEventDataList = Array<SpaceUpdatedEventData>;
+/** Event payload for multiple updates to a space. Event type: `google.workspace.chat.space.v1.batchUpdated` */
+export interface SpaceBatchUpdatedEventData {
+  /** A list of updated spaces. */
+  spaces?: SpaceUpdatedEventDataList | undefined;
+}
+export type ReactionDeletedEventDataList = Array<ReactionDeletedEventData>;
+/** Event payload for multiple deleted reactions. Event type: `google.workspace.chat.reaction.v1.batchDeleted` */
+export interface ReactionBatchDeletedEventData {
+  /** A list of deleted reactions. */
+  reactions?: ReactionDeletedEventDataList | undefined;
+}
+/** Event payload for a new reaction. Event type: `google.workspace.chat.reaction.v1.created` */
+export interface ReactionCreatedEventData {
+  /** The new reaction. */
+  reaction?: Reaction | undefined;
+}
+export type ReactionCreatedEventDataList = Array<ReactionCreatedEventData>;
+/** Event payload for multiple new reactions. Event type: `google.workspace.chat.reaction.v1.batchCreated` */
+export interface ReactionBatchCreatedEventData {
+  /** A list of new reactions. */
+  reactions?: ReactionCreatedEventDataList | undefined;
+}
+export type MembershipDeletedEventDataList = Array<MembershipDeletedEventData>;
+/** Event payload for multiple deleted memberships. Event type: `google.workspace.chat.membership.v1.batchDeleted` */
+export interface MembershipBatchDeletedEventData {
+  /** A list of deleted memberships. */
+  memberships?: MembershipDeletedEventDataList | undefined;
 }
 /** Event payload for an updated membership. Event type: `google.workspace.chat.membership.v1.updated` */
 export interface MembershipUpdatedEventData {
@@ -2130,84 +2164,50 @@ export interface MembershipBatchUpdatedEventData {
   /** A list of updated memberships. */
   memberships?: MembershipUpdatedEventDataList | undefined;
 }
-/** Event payload for a deleted message. Event type: `google.workspace.chat.message.v1.deleted` */
-export interface MessageDeletedEventData {
-  /** The deleted message. Only the `name`, `createTime`, and `deletionMetadata` fields are populated. */
-  message?: Message | undefined;
-}
-export type MessageDeletedEventDataList = Array<MessageDeletedEventData>;
-/** Event payload for multiple deleted messages. Event type: `google.workspace.chat.message.v1.batchDeleted` */
-export interface MessageBatchDeletedEventData {
-  /** A list of deleted messages. */
-  messages?: MessageDeletedEventDataList | undefined;
-}
-export type MessageCreatedEventDataList = Array<MessageCreatedEventData>;
-/** Event payload for multiple new messages. Event type: `google.workspace.chat.message.v1.batchCreated` */
-export interface MessageBatchCreatedEventData {
-  /** A list of new messages. */
-  messages?: MessageCreatedEventDataList | undefined;
-}
-/** Event payload for a deleted reaction. Type: `google.workspace.chat.reaction.v1.deleted` */
-export interface ReactionDeletedEventData {
-  /** The deleted reaction. */
-  reaction?: Reaction | undefined;
-}
-export type ReactionDeletedEventDataList = Array<ReactionDeletedEventData>;
-/** Event payload for multiple deleted reactions. Event type: `google.workspace.chat.reaction.v1.batchDeleted` */
-export interface ReactionBatchDeletedEventData {
-  /** A list of deleted reactions. */
-  reactions?: ReactionDeletedEventDataList | undefined;
-}
-export type MembershipDeletedEventDataList = Array<MembershipDeletedEventData>;
-/** Event payload for multiple deleted memberships. Event type: `google.workspace.chat.membership.v1.batchDeleted` */
-export interface MembershipBatchDeletedEventData {
-  /** A list of deleted memberships. */
-  memberships?: MembershipDeletedEventDataList | undefined;
-}
 /** An event that represents a change or activity in a Google Chat space. To learn more, see [Work with events from Google Chat](https://developers.google.com/workspace/chat/events-overview). */
 export interface SpaceEvent {
-  /** Event payload for multiple updates to a space. Event type: `google.workspace.chat.space.v1.batchUpdated` */
-  spaceBatchUpdatedEventData?: SpaceBatchUpdatedEventData | undefined;
-  /** Event payload for multiple new reactions. Event type: `google.workspace.chat.reaction.v1.batchCreated` */
-  reactionBatchCreatedEventData?: ReactionBatchCreatedEventData | undefined;
   /** Event payload for multiple new memberships. Event type: `google.workspace.chat.membership.v1.batchCreated` */
   membershipBatchCreatedEventData?: MembershipBatchCreatedEventData | undefined;
+  /** Event payload for a deleted reaction. Event type: `google.workspace.chat.reaction.v1.deleted` */
+  reactionDeletedEventData?: ReactionDeletedEventData | undefined;
+  /** Event payload for multiple new messages. Event type: `google.workspace.chat.message.v1.batchCreated` */
+  messageBatchCreatedEventData?: MessageBatchCreatedEventData | undefined;
   /** Event payload for multiple updated messages. Event type: `google.workspace.chat.message.v1.batchUpdated` */
   messageBatchUpdatedEventData?: MessageBatchUpdatedEventData | undefined;
-  /** Resource name of the space event. Format: `spaces/{space}/spaceEvents/{spaceEvent}` */
-  name?: string | undefined;
+  /** Event payload for multiple deleted messages. Event type: `google.workspace.chat.message.v1.batchDeleted` */
+  messageBatchDeletedEventData?: MessageBatchDeletedEventData | undefined;
   /** Event payload for a deleted membership. Event type: `google.workspace.chat.membership.v1.deleted` */
   membershipDeletedEventData?: MembershipDeletedEventData | undefined;
+  /** Event payload for an updated message. Event type: `google.workspace.chat.message.v1.updated` */
+  messageUpdatedEventData?: MessageUpdatedEventData | undefined;
+  /** Event payload for multiple updates to a space. Event type: `google.workspace.chat.space.v1.batchUpdated` */
+  spaceBatchUpdatedEventData?: SpaceBatchUpdatedEventData | undefined;
+  /** Event payload for multiple deleted reactions. Event type: `google.workspace.chat.reaction.v1.batchDeleted` */
+  reactionBatchDeletedEventData?: ReactionBatchDeletedEventData | undefined;
+  /** Event payload for a deleted message. Event type: `google.workspace.chat.message.v1.deleted` */
+  messageDeletedEventData?: MessageDeletedEventData | undefined;
   /** Event payload for a space update. Event type: `google.workspace.chat.space.v1.updated` */
   spaceUpdatedEventData?: SpaceUpdatedEventData | undefined;
   /** Type of space event. Each event type has a batch version, which represents multiple instances of the event type that occur in a short period of time. For `spaceEvents.list()` requests, omit batch event types in your query filter. By default, the server returns both event type and its batch version. Supported event types for [messages](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages): * New message: `google.workspace.chat.message.v1.created` * Updated message: `google.workspace.chat.message.v1.updated` * Deleted message: `google.workspace.chat.message.v1.deleted` * Multiple new messages: `google.workspace.chat.message.v1.batchCreated` * Multiple updated messages: `google.workspace.chat.message.v1.batchUpdated` * Multiple deleted messages: `google.workspace.chat.message.v1.batchDeleted` Supported event types for [memberships](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.members): * New membership: `google.workspace.chat.membership.v1.created` * Updated membership: `google.workspace.chat.membership.v1.updated` * Deleted membership: `google.workspace.chat.membership.v1.deleted` * Multiple new memberships: `google.workspace.chat.membership.v1.batchCreated` * Multiple updated memberships: `google.workspace.chat.membership.v1.batchUpdated` * Multiple deleted memberships: `google.workspace.chat.membership.v1.batchDeleted` Supported event types for [reactions](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages.reactions): * New reaction: `google.workspace.chat.reaction.v1.created` * Deleted reaction: `google.workspace.chat.reaction.v1.deleted` * Multiple new reactions: `google.workspace.chat.reaction.v1.batchCreated` * Multiple deleted reactions: `google.workspace.chat.reaction.v1.batchDeleted` Supported event types about the [space](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces): * Updated space: `google.workspace.chat.space.v1.updated` * Multiple space updates: `google.workspace.chat.space.v1.batchUpdated` */
   eventType?: string | undefined;
-  /** Event payload for a new message. Event type: `google.workspace.chat.message.v1.created` */
-  messageCreatedEventData?: MessageCreatedEventData | undefined;
-  /** Event payload for multiple updated memberships. Event type: `google.workspace.chat.membership.v1.batchUpdated` */
-  membershipBatchUpdatedEventData?: MembershipBatchUpdatedEventData | undefined;
-  /** Event payload for a deleted message. Event type: `google.workspace.chat.message.v1.deleted` */
-  messageDeletedEventData?: MessageDeletedEventData | undefined;
   /** Event payload for a new membership. Event type: `google.workspace.chat.membership.v1.created` */
   membershipCreatedEventData?: MembershipCreatedEventData | undefined;
-  /** Event payload for multiple deleted messages. Event type: `google.workspace.chat.message.v1.batchDeleted` */
-  messageBatchDeletedEventData?: MessageBatchDeletedEventData | undefined;
-  /** Event payload for multiple new messages. Event type: `google.workspace.chat.message.v1.batchCreated` */
-  messageBatchCreatedEventData?: MessageBatchCreatedEventData | undefined;
-  /** Time when the event occurred. */
-  eventTime?: string | undefined;
-  /** Event payload for multiple deleted reactions. Event type: `google.workspace.chat.reaction.v1.batchDeleted` */
-  reactionBatchDeletedEventData?: ReactionBatchDeletedEventData | undefined;
-  /** Event payload for an updated membership. Event type: `google.workspace.chat.membership.v1.updated` */
-  membershipUpdatedEventData?: MembershipUpdatedEventData | undefined;
-  /** Event payload for multiple deleted memberships. Event type: `google.workspace.chat.membership.v1.batchDeleted` */
-  membershipBatchDeletedEventData?: MembershipBatchDeletedEventData | undefined;
-  /** Event payload for an updated message. Event type: `google.workspace.chat.message.v1.updated` */
-  messageUpdatedEventData?: MessageUpdatedEventData | undefined;
+  /** Resource name of the space event. Format: `spaces/{space}/spaceEvents/{spaceEvent}` */
+  name?: string | undefined;
+  /** Event payload for multiple new reactions. Event type: `google.workspace.chat.reaction.v1.batchCreated` */
+  reactionBatchCreatedEventData?: ReactionBatchCreatedEventData | undefined;
   /** Event payload for a new reaction. Event type: `google.workspace.chat.reaction.v1.created` */
   reactionCreatedEventData?: ReactionCreatedEventData | undefined;
-  /** Event payload for a deleted reaction. Event type: `google.workspace.chat.reaction.v1.deleted` */
-  reactionDeletedEventData?: ReactionDeletedEventData | undefined;
+  /** Event payload for multiple deleted memberships. Event type: `google.workspace.chat.membership.v1.batchDeleted` */
+  membershipBatchDeletedEventData?: MembershipBatchDeletedEventData | undefined;
+  /** Event payload for multiple updated memberships. Event type: `google.workspace.chat.membership.v1.batchUpdated` */
+  membershipBatchUpdatedEventData?: MembershipBatchUpdatedEventData | undefined;
+  /** Event payload for a new message. Event type: `google.workspace.chat.message.v1.created` */
+  messageCreatedEventData?: MessageCreatedEventData | undefined;
+  /** Event payload for an updated membership. Event type: `google.workspace.chat.membership.v1.updated` */
+  membershipUpdatedEventData?: MembershipUpdatedEventData | undefined;
+  /** Time when the event occurred. */
+  eventTime?: string | undefined;
 }
 export interface GetSpacesThreadsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2234,6 +2234,11 @@ export interface GetUsersAvailabilityRequest {
   /** Required. The resource name of the availability to retrieve. Format: users/{user}/availability `{user}` is the id for the Person in the People API or Admin SDK directory API. For example, `users/123456789`. The user's email address or `me` can also be used as an alias to refer to the caller. For example, `users/user@example.com` or `users/me`. */
   name: string;
 }
+/** Metadata associated with the `DO_NOT_DISTURB` availability state, specifying when the state is set to expire. */
+export interface DoNotDisturbMetadata {
+  /** Output only. Timestamp until which the user should be marked as DO_NOT_DISTURB. This can be maximum of 1 year in the future. */
+  expirationTime?: string | undefined;
+}
 export type AvailabilityStateEnum =
   | "STATE_UNSPECIFIED"
   | "ACTIVE"
@@ -2242,30 +2247,25 @@ export type AvailabilityStateEnum =
   | "DO_NOT_DISTURB";
 /** Represents a user's custom status in Google Chat. This includes a short text message with an optional emoji that a user sets to give more context about their availability. */
 export interface CustomStatus {
-  /** Required. The text of the custom status. This will be a string with maximum length of 64. */
-  text?: string | undefined;
   /** Required. The emoji of the custom status. Only Unicode emojis are supported; custom emojis are not supported. */
   emoji?: Emoji | undefined;
+  /** Required. The text of the custom status. This will be a string with maximum length of 64. */
+  text?: string | undefined;
   /** The timestamp when the custom status expires. */
   expireTime?: string | undefined;
   /** Input only. The time-to-live duration after which the custom status expires. */
   ttl?: string | undefined;
 }
-/** Metadata associated with the `DO_NOT_DISTURB` availability state, specifying when the state is set to expire. */
-export interface DoNotDisturbMetadata {
-  /** Output only. Timestamp until which the user should be marked as DO_NOT_DISTURB. This can be maximum of 1 year in the future. */
-  expirationTime?: string | undefined;
-}
 /** Represents a user's current availability information in Google Chat, including their state (for example, Active, Away, Do Not Disturb) and any custom status. */
 export interface Availability {
-  /** Output only. The user's current availability state. */
-  state?: AvailabilityStateEnum | (string & {}) | undefined;
   /** Identifier. Resource name of the user's availability. Format: `users/{user}/availability` `{user}` is the id for the Person in the People API or Admin SDK directory API. For example, `users/123456789`. The user's email address or `me` can also be used as an alias to refer to the caller. For example, `users/user@example.com` or `users/me`. */
   name?: string | undefined;
-  /** Optional. The user's custom status. */
-  customStatus?: CustomStatus | undefined;
   /** Output only. Metadata if the user state is set to DO_NOT_DISTURB. */
   doNotDisturbMetadata?: DoNotDisturbMetadata | undefined;
+  /** Output only. The user's current availability state. */
+  state?: AvailabilityStateEnum | (string & {}) | undefined;
+  /** Optional. The user's custom status. */
+  customStatus?: CustomStatus | undefined;
 }
 export interface GetUsersSpacesSpaceNotificationSettingRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2273,34 +2273,34 @@ export interface GetUsersSpacesSpaceNotificationSettingRequest {
   /** Required. Format: users/{user}/spaces/{space}/spaceNotificationSetting - `users/me/spaces/{space}/spaceNotificationSetting`, OR - `users/user@example.com/spaces/{space}/spaceNotificationSetting`, OR - `users/123456789/spaces/{space}/spaceNotificationSetting`. Note: Only the caller's user id or email is allowed in the path. */
   name: string;
 }
-export type SpaceNotificationSettingMuteSettingEnum =
-  | "MUTE_SETTING_UNSPECIFIED"
-  | "UNMUTED"
-  | "MUTED";
 export type SpaceNotificationSettingNotificationSettingEnum =
   | "NOTIFICATION_SETTING_UNSPECIFIED"
   | "ALL"
   | "MAIN_CONVERSATIONS"
   | "FOR_YOU"
   | "OFF";
+export type SpaceNotificationSettingMuteSettingEnum =
+  | "MUTE_SETTING_UNSPECIFIED"
+  | "UNMUTED"
+  | "MUTED";
 /** The notification setting of a user in a space. */
 export interface SpaceNotificationSetting {
+  /** The notification setting. */
+  notificationSetting?: SpaceNotificationSettingNotificationSettingEnum | (string & {}) | undefined;
   /** The space notification mute setting. */
   muteSetting?: SpaceNotificationSettingMuteSettingEnum | (string & {}) | undefined;
   /** Identifier. The resource name of the space notification setting. Format: `users/{user}/spaces/{space}/spaceNotificationSetting`. */
   name?: string | undefined;
-  /** The notification setting. */
-  notificationSetting?: SpaceNotificationSettingNotificationSettingEnum | (string & {}) | undefined;
 }
 export interface ListCustomEmojisRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A query filter. Supports filtering by creator. To filter by creator, you must specify a valid value. Currently only `creator("users/me")` and `NOT creator("users/me")` are accepted to filter custom emojis by whether they were created by the calling user or not. For example, the following query returns custom emojis created by the caller: ``` creator("users/me") ``` Invalid queries are rejected with an `INVALID_ARGUMENT` error. */
-  filter?: string | undefined;
-  /** Optional. (If resuming from a previous query.) A page token received from a previous list custom emoji call. Provide this to retrieve the subsequent page. When paginating, the filter value should match the call that provided the page token. Passing a different value might lead to unexpected results. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of custom emojis returned. The service can return fewer custom emojis than this value. If unspecified, the default value is 25. The maximum value is 200; values above 200 are changed to 200. */
   pageSize?: number | undefined;
+  /** Optional. (If resuming from a previous query.) A page token received from a previous list custom emoji call. Provide this to retrieve the subsequent page. When paginating, the filter value should match the call that provided the page token. Passing a different value might lead to unexpected results. */
+  pageToken?: string | undefined;
+  /** Optional. A query filter. Supports filtering by creator. To filter by creator, you must specify a valid value. Currently only `creator("users/me")` and `NOT creator("users/me")` are accepted to filter custom emojis by whether they were created by the calling user or not. For example, the following query returns custom emojis created by the caller: ``` creator("users/me") ``` Invalid queries are rejected with an `INVALID_ARGUMENT` error. */
+  filter?: string | undefined;
 }
 export type CustomEmojiList = Array<CustomEmoji>;
 /** A response to list custom emojis. */
@@ -2313,63 +2313,63 @@ export interface ListCustomEmojisResponse {
 export interface ListSpacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous list spaces call. Provide this parameter to retrieve the subsequent page. When paginating, the filter value should match the call that provided the page token. Passing a different value may lead to unexpected results. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of spaces to return. The service might return fewer than this value. If unspecified, at most 100 spaces are returned. The maximum value is 1000. If you use a value more than 1000, it's automatically changed to 1000. Negative values return an `INVALID_ARGUMENT` error. */
-  pageSize?: number | undefined;
   /** Optional. A query filter. You can filter spaces by the space type ([`space_type`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces#spacetype)). To filter by space type, you must specify valid enum value, such as `SPACE` or `GROUP_CHAT` (the `space_type` can't be `SPACE_TYPE_UNSPECIFIED`). To query for multiple space types, use the `OR` operator. For example, the following queries are valid: ``` space_type = "SPACE" spaceType = "GROUP_CHAT" OR spaceType = "DIRECT_MESSAGE" ``` Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error. */
   filter?: string | undefined;
+  /** Optional. The maximum number of spaces to return. The service might return fewer than this value. If unspecified, at most 100 spaces are returned. The maximum value is 1000. If you use a value more than 1000, it's automatically changed to 1000. Negative values return an `INVALID_ARGUMENT` error. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous list spaces call. Provide this parameter to retrieve the subsequent page. When paginating, the filter value should match the call that provided the page token. Passing a different value may lead to unexpected results. */
+  pageToken?: string | undefined;
 }
 /** The response for a list spaces request. */
 export interface ListSpacesResponse {
-  /** You can send a token as `pageToken` to retrieve the next page of results. If empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** List of spaces in the requested (or first) page. Note: The `permissionSettings` field is not returned in the Space object for list requests. */
   spaces?: SpaceList | undefined;
+  /** You can send a token as `pageToken` to retrieve the next page of results. If empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListSpacesMembersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. A query filter. You can filter memberships by a member's role ([`role`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.members#membershiprole)) and type ([`member.type`](https://developers.google.com/workspace/chat/api/reference/rest/v1/User#type)). To filter by role, set `role` to `ROLE_MEMBER` or `ROLE_MANAGER`. To filter by type, set `member.type` to `HUMAN` or `BOT`. You can also filter for `member.type` using the `!=` operator. To filter by both role and type, use the `AND` operator. To filter by either role or type, use the `OR` operator. Either `member.type = "HUMAN"` or `member.type != "BOT"` is required when `use_admin_access` is set to true. Other member type filters will be rejected. For example, the following queries are valid: ``` role = "ROLE_MANAGER" OR role = "ROLE_MEMBER" member.type = "HUMAN" AND role = "ROLE_MANAGER" member.type != "BOT" ``` The following queries are invalid: ``` member.type = "HUMAN" AND member.type = "BOT" role = "ROLE_MANAGER" AND role = "ROLE_MEMBER" ``` Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error. */
+  filter?: string | undefined;
   /** Optional. When `true`, also returns memberships associated with invited members, in addition to other types of memberships. If a filter is set, invited memberships that don't match the filter criteria aren't returned. Currently requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user). */
   showInvited?: boolean | undefined;
   /** Optional. The maximum number of memberships to return. The service might return fewer than this value. If unspecified, at most 100 memberships are returned. The maximum value is 1000. If you use a value more than 1000, it's automatically changed to 1000. Negative values return an `INVALID_ARGUMENT` error. */
   pageSize?: number | undefined;
+  /** Optional. When `true`, also returns memberships associated with a Google Group, in addition to other types of memberships. If a filter is set, Google Group memberships that don't match the filter criteria aren't returned. */
+  showGroups?: boolean | undefined;
   /** Optional. A page token, received from a previous call to list memberships. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
   pageToken?: string | undefined;
   /** Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires either the `chat.admin.memberships.readonly` or `chat.admin.memberships` [OAuth 2.0 scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). Listing app memberships in a space isn't supported when using admin access. */
   useAdminAccess?: boolean | undefined;
-  /** Optional. A query filter. You can filter memberships by a member's role ([`role`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.members#membershiprole)) and type ([`member.type`](https://developers.google.com/workspace/chat/api/reference/rest/v1/User#type)). To filter by role, set `role` to `ROLE_MEMBER` or `ROLE_MANAGER`. To filter by type, set `member.type` to `HUMAN` or `BOT`. You can also filter for `member.type` using the `!=` operator. To filter by both role and type, use the `AND` operator. To filter by either role or type, use the `OR` operator. Either `member.type = "HUMAN"` or `member.type != "BOT"` is required when `use_admin_access` is set to true. Other member type filters will be rejected. For example, the following queries are valid: ``` role = "ROLE_MANAGER" OR role = "ROLE_MEMBER" member.type = "HUMAN" AND role = "ROLE_MANAGER" member.type != "BOT" ``` The following queries are invalid: ``` member.type = "HUMAN" AND member.type = "BOT" role = "ROLE_MANAGER" AND role = "ROLE_MEMBER" ``` Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error. */
-  filter?: string | undefined;
   /** Required. The resource name of the space for which to fetch a membership list. Format: spaces/{space} */
   parent: string;
-  /** Optional. When `true`, also returns memberships associated with a Google Group, in addition to other types of memberships. If a filter is set, Google Group memberships that don't match the filter criteria aren't returned. */
-  showGroups?: boolean | undefined;
 }
 export type MembershipList = Array<Membership>;
 /** Response to list memberships of the space. */
 export interface ListMembershipsResponse {
-  /** A token that you can send as `pageToken` to retrieve the next page of results. If empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Unordered list. List of memberships in the requested (or first) page. */
   memberships?: MembershipList | undefined;
+  /** A token that you can send as `pageToken` to retrieve the next page of results. If empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListSpacesMessagePinsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token received from a previous list message pins call. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
-  pageToken?: string | undefined;
   /** Required. The parent space which owns the collection of pinned items Format: `spaces/{space}` */
   parent: string;
+  /** Optional. A page token received from a previous list message pins call. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of message pins returned. The service might return fewer messages than this value. The maximum value is 100. If you use a value more than 100, it's automatically changed to 100. If unspecified, at most 100 message pins will be returned. Negative values return an `INVALID_ARGUMENT` error. */
   pageSize?: number | undefined;
 }
 export type MessagePinList = Array<MessagePin>;
 /** Response message for listing message pins. */
 export interface ListMessagePinsResponse {
-  /** You can send a token as `pageToken` to retrieve the next page of results. If empty, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The pinned messages from the specified space. */
   messagePins?: MessagePinList | undefined;
+  /** You can send a token as `pageToken` to retrieve the next page of results. If empty, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export type ListSpacesMessagesMarkupSyntaxEnum =
   | "MARKUP_SYNTAX_UNSPECIFIED"
@@ -2378,18 +2378,18 @@ export type ListSpacesMessagesMarkupSyntaxEnum =
 export interface ListSpacesMessagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of messages returned. The service might return fewer messages than this value. If unspecified, at most 25 are returned. The maximum value is 1000. If you use a value more than 1000, it's automatically changed to 1000. Negative values return an `INVALID_ARGUMENT` error. */
-  pageSize?: number | undefined;
-  /** Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. */
-  markupSyntax?: ListSpacesMessagesMarkupSyntaxEnum | (string & {}) | undefined;
-  /** Optional. A page token received from a previous list messages call. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
-  pageToken?: string | undefined;
-  /** Optional. How the list of messages is ordered. Specify a value to order by an ordering operation. Valid ordering operation values are as follows: - `ASC` for ascending. - `DESC` for descending. The default ordering is `create_time ASC`. */
-  orderBy?: string | undefined;
   /** Optional. A query filter. You can filter messages by date (`create_time`) and thread (`thread.name`). To filter messages by the date they were created, specify the `create_time` with a timestamp in [RFC-3339](https://www.rfc-editor.org/rfc/rfc3339) format and double quotation marks. For example, `"2023-04-21T11:30:00-04:00"`. You can use the greater than operator `>` to list messages that were created after a timestamp, or the less than operator `<` to list messages that were created before a timestamp. To filter messages within a time interval, use the `AND` operator between two timestamps. To filter by thread, specify the `thread.name`, formatted as `spaces/{space}/threads/{thread}`. You can only specify one `thread.name` per query. To filter by both thread and date, use the `AND` operator in your query. For example, the following queries are valid: ``` create_time > "2012-04-21T11:30:00-04:00" create_time > "2012-04-21T11:30:00-04:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123 create_time > "2012-04-21T11:30:00+00:00" AND create_time < "2013-01-01T00:00:00+00:00" AND thread.name = spaces/AAAAAAAAAAA/threads/123 thread.name = spaces/AAAAAAAAAAA/threads/123 ``` Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error. */
   filter?: string | undefined;
+  /** Optional. The maximum number of messages returned. The service might return fewer messages than this value. If unspecified, at most 25 are returned. The maximum value is 1000. If you use a value more than 1000, it's automatically changed to 1000. Negative values return an `INVALID_ARGUMENT` error. */
+  pageSize?: number | undefined;
+  /** Optional. A page token received from a previous list messages call. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
+  pageToken?: string | undefined;
+  /** Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. */
+  markupSyntax?: ListSpacesMessagesMarkupSyntaxEnum | (string & {}) | undefined;
   /** Required. The resource name of the space to list messages from. Format: `spaces/{space}` */
   parent: string;
+  /** Optional. How the list of messages is ordered. Specify a value to order by an ordering operation. Valid ordering operation values are as follows: - `ASC` for ascending. - `DESC` for descending. The default ordering is `create_time ASC`. */
+  orderBy?: string | undefined;
   /** Optional. Whether to include deleted messages. Deleted messages include deleted time and metadata about their deletion, but message content is unavailable. */
   showDeleted?: boolean | undefined;
 }
@@ -2404,34 +2404,34 @@ export interface ListMessagesResponse {
 export interface ListSpacesMessagesReactionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}` */
-  parent: string;
-  /** Optional. The maximum number of reactions returned. The service can return fewer reactions than this value. If unspecified, the default value is 25. The maximum value is 200; values above 200 are changed to 200. */
-  pageSize?: number | undefined;
   /** Optional. A query filter. You can filter reactions by [emoji](https://developers.google.com/workspace/chat/api/reference/rest/v1/Emoji) (either `emoji.unicode` or `emoji.custom_emoji.uid`) and [user](https://developers.google.com/workspace/chat/api/reference/rest/v1/User) (`user.name`). To filter reactions for multiple emojis or users, join similar fields with the `OR` operator, such as `emoji.unicode = "U+1F642" OR emoji.unicode = "U+1F44D"` and `user.name = "users/AAAAAA" OR user.name = "users/BBBBBB"`. To filter reactions by emoji and user, use the `AND` operator, such as `emoji.unicode = "U+1F642" AND user.name = "users/AAAAAA"`. If your query uses both `AND` and `OR`, group them with parentheses. For example, the following queries are valid: ``` user.name = "users/{user}" emoji.unicode = "U+1F642" emoji.custom_emoji.uid = "{uid}" emoji.unicode = "U+1F642" OR emoji.unicode = "U+1F44D" emoji.unicode = "U+1F642" OR emoji.custom_emoji.uid = "{uid}" emoji.unicode = "U+1F642" AND user.name = "users/{user}" (emoji.unicode = "U+1F642" OR emoji.custom_emoji.uid = "{uid}") AND user.name = "users/{user}" ``` The following queries are invalid: ``` emoji.unicode = "U+1F642" AND emoji.unicode = "U+1F44D" emoji.unicode = "U+1F642" AND emoji.custom_emoji.uid = "{uid}" emoji.unicode = "U+1F642" OR user.name = "users/{user}" emoji.unicode = "U+1F642" OR emoji.custom_emoji.uid = "{uid}" OR user.name = "users/{user}" emoji.unicode = "U+1F642" OR emoji.custom_emoji.uid = "{uid}" AND user.name = "users/{user}" ``` Invalid queries are rejected with an `INVALID_ARGUMENT` error. */
   filter?: string | undefined;
+  /** Optional. The maximum number of reactions returned. The service can return fewer reactions than this value. If unspecified, the default value is 25. The maximum value is 200; values above 200 are changed to 200. */
+  pageSize?: number | undefined;
+  /** Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}` */
+  parent: string;
   /** Optional. (If resuming from a previous query.) A page token received from a previous list reactions call. Provide this to retrieve the subsequent page. When paginating, the filter value should match the call that provided the page token. Passing a different value might lead to unexpected results. */
   pageToken?: string | undefined;
 }
 export type ReactionList = Array<Reaction>;
 /** Response to a list reactions request. */
 export interface ListReactionsResponse {
-  /** List of reactions in the requested (or first) page. */
-  reactions?: ReactionList | undefined;
   /** Continuation token to retrieve the next page of results. It's empty for the last page of results. */
   nextPageToken?: string | undefined;
+  /** List of reactions in the requested (or first) page. */
+  reactions?: ReactionList | undefined;
 }
 export interface ListSpacesSpaceEventsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. The maximum number of space events returned. The service might return fewer than this value. Negative values return an `INVALID_ARGUMENT` error. */
   pageSize?: number | undefined;
-  /** Required. Resource name of the [Google Chat space](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces) where the events occurred. Format: `spaces/{space}`. */
-  parent: string;
-  /** Optional. A page token, received from a previous list space events call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to list space events must match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
-  pageToken?: string | undefined;
   /** Required. A query filter. You must specify at least one event type (`event_type`) using the has `:` operator. To filter by multiple event types, use the `OR` operator. Omit batch event types in your filter. The request automatically returns any related batch events. For example, if you filter by new reactions (`google.workspace.chat.reaction.v1.created`), the server also returns batch new reactions events (`google.workspace.chat.reaction.v1.batchCreated`). For a list of supported event types, see the [`SpaceEvents` reference documentation](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents#SpaceEvent.FIELDS.event_type). Optionally, you can also filter by start time (`start_time`) and end time (`end_time`): * `start_time`: Exclusive timestamp from which to start listing space events. You can list events that occurred up to 28 days ago. If unspecified, lists space events from the past 28 days. * `end_time`: Inclusive timestamp until which space events are listed. If unspecified, lists events up to the time of the request. To specify a start or end time, use the equals `=` operator and format in [RFC-3339](https://www.rfc-editor.org/rfc/rfc3339). To filter by both `start_time` and `end_time`, use the `AND` operator. For example, the following queries are valid: ``` start_time="2023-08-23T19:20:33+00:00" AND end_time="2023-08-23T19:21:54+00:00" ``` ``` start_time="2023-08-23T19:20:33+00:00" AND (event_types:"google.workspace.chat.space.v1.updated" OR event_types:"google.workspace.chat.message.v1.created") ``` The following queries are invalid: ``` start_time="2023-08-23T19:20:33+00:00" OR end_time="2023-08-23T19:21:54+00:00" ``` ``` event_types:"google.workspace.chat.space.v1.updated" AND event_types:"google.workspace.chat.message.v1.created" ``` Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error. */
   filter?: string | undefined;
+  /** Optional. A page token, received from a previous list space events call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to list space events must match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
+  pageToken?: string | undefined;
+  /** Required. Resource name of the [Google Chat space](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces) where the events occurred. Format: `spaces/{space}`. */
+  parent: string;
 }
 export type SpaceEventList = Array<SpaceEvent>;
 /** Response message for listing space events. */
@@ -2444,28 +2444,28 @@ export interface ListSpaceEventsResponse {
 export interface ListSpacesThreadsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token received from a previous `ListThreads` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Required. The resource name of the space to list threads from. Format: `spaces/{space}` */
   parent: string;
+  /** Optional. A page token received from a previous `ListThreads` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
   /** Optional. The maximum number of threads to return. The service may return fewer than this value. If unspecified, at most 50 threads will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
 }
 export type ThreadList = Array<Thread>;
 /** Response message for ListThreads. */
 export interface ListThreadsResponse {
-  /** List of threads. Ordered in reverse chronological order based on the thread creation timestamp. */
-  threads?: ThreadList | undefined;
   /** A token that can be sent as `pageToken` to retrieve the next page of results. If empty, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of threads. Ordered in reverse chronological order based on the thread creation timestamp. */
+  threads?: ThreadList | undefined;
 }
 export interface ListUsersSectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of sections to return. The service may return fewer than this value. If unspecified, at most 10 sections will be returned. The maximum value is 100. If you use a value more than 100, it's automatically changed to 100. Negative values return an `INVALID_ARGUMENT` error. */
-  pageSize?: number | undefined;
   /** Required. The parent, which is the user resource name that owns this collection of sections. Only supports listing sections for the calling user. To refer to the calling user, set one of the following: - The `me` alias. For example, `users/me`. - Their Workspace email address. For example, `users/user@example.com`. - Their user id. For example, `users/123456789`. Format: `users/{user}` */
   parent: string;
+  /** Optional. The maximum number of sections to return. The service may return fewer than this value. If unspecified, at most 10 sections will be returned. The maximum value is 100. If you use a value more than 100, it's automatically changed to 100. Negative values return an `INVALID_ARGUMENT` error. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous list sections call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
   pageToken?: string | undefined;
 }
@@ -2482,19 +2482,19 @@ export interface ListUsersSectionsItemsRequest {
   fields?: string | undefined;
   /** Optional. The maximum number of section items to return. The service may return fewer than this value. If unspecified, at most 10 section items will be returned. The maximum value is 100. If you use a value more than 100, it's automatically changed to 100. Negative values return an `INVALID_ARGUMENT` error. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous list section items call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
+  pageToken?: string | undefined;
   /** Required. The parent, which is the section resource name that owns this collection of section items. Only supports listing section items for the calling user. When you're filtering by space, use the wildcard `-` to search across all sections. For example, `users/{user}/sections/-`. Format: `users/{user}/sections/{section}` */
   parent: string;
   /** Optional. A query filter. Currently only supports filtering by space. For example, `space = spaces/{space}`. Invalid queries are rejected with an `INVALID_ARGUMENT` error. */
   filter?: string | undefined;
-  /** Optional. A page token, received from a previous list section items call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
-  pageToken?: string | undefined;
 }
 /** A user's defined section item. This is used to represent section items, such as spaces, grouped under a section. */
 export interface SectionItem {
-  /** Identifier. The resource name of the section item. Format: `users/{user}/sections/{section}/items/{item}` */
-  name?: string | undefined;
   /** Optional. The space resource name. Format: `spaces/{space}` */
   space?: string | undefined;
+  /** Identifier. The resource name of the section item. Format: `users/{user}/sections/{section}/items/{item}` */
+  name?: string | undefined;
 }
 export type SectionItemList = Array<SectionItem>;
 /** Response message for listing section items. */
@@ -2506,10 +2506,10 @@ export interface ListSectionItemsResponse {
 }
 /** Request message for the `MarkAsActive` method. */
 export interface MarkAsActiveRequest {
-  /** The duration from the current time until the ACTIVE state expires. Using a short TTL can effectively reset the user's state to be based on activity after this brief duration. */
-  ttl?: string | undefined;
   /** The absolute timestamp when the ACTIVE state expires. */
   expireTime?: string | undefined;
+  /** The duration from the current time until the ACTIVE state expires. Using a short TTL can effectively reset the user's state to be based on activity after this brief duration. */
+  ttl?: string | undefined;
 }
 export interface MarkAsActiveUsersAvailabilityRequest extends MarkAsActiveRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2559,40 +2559,40 @@ export interface MoveSectionItemResponse {
 export interface PatchSpacesRequest extends Omit<Space, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name of the space. Format: `spaces/{space}` Where `{space}` represents the system-assigned ID for the space. You can obtain the space ID by calling the [`spaces.list()`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/list) method or from the space URL. For example, if the space URL is `https://mail.google.com/mail/u/0/#chat/space/AAAAAAAAA`, the space ID is `AAAAAAAAA`. */
-  name: string;
-  /** Required. The updated field paths, comma separated if there are multiple. You can update the following fields for a space: `space_details`: Updates the space's description and guidelines. You must pass description and guidelines in the update request as `SpaceDetails`. If you only want to update one of the fields, pass the existing value for the other field. `display_name`: Only supports updating the display name for spaces where `spaceType` field is `SPACE`. If you receive the error message `ALREADY_EXISTS`, try a different value. An existing space within the Google Workspace organization might already use this display name. `space_type`: Only supports changing a `GROUP_CHAT` space type to `SPACE`. Include `display_name` together with `space_type` in the update mask and ensure that the specified space has a non-empty display name and the `SPACE` space type. Including the `space_type` mask and the `SPACE` type in the specified space when updating the display name is optional if the existing space already has the `SPACE` type. Trying to update the space type in other ways results in an invalid argument error. `space_type` is not supported with `useAdminAccess`. `space_history_state`: Updates [space history settings](https://support.google.com/chat/answer/7664687) by turning history on or off for the space. Only supported if history settings are enabled for the Google Workspace organization. To update the space history state, you must omit all other field masks in your request. `space_history_state` is not supported with `useAdminAccess`. `access_settings.audience`: Updates the [access setting](https://support.google.com/chat/answer/11971020) of who can discover the space, join the space, and preview the messages in named space where `spaceType` field is `SPACE`. If the existing space has a target audience, you can remove the audience and restrict space access by omitting a value for this field mask. To update access settings for a space, the authenticating user must be a space manager and omit all other field masks in your request. You can't update this field if the space is in [import mode](https://developers.google.com/workspace/chat/import-data-overview). To learn more, see [Make a space discoverable to specific users](https://developers.google.com/workspace/chat/space-target-audience). `access_settings.audience` is not supported with `useAdminAccess`. `access_settings.access_permission_settings`: Updates the [access permission settings](https://support.google.com/chat/answer/11971020) of who can discover and join the space where `spaceType` field is `SPACE`. Principals allowed to join the space must also be allowed to discover it. To update access permission settings for a space, the authenticating user must be a space manager or assistant manager and omit all other field masks in the request. You can't update this field if the space is in [import mode](https://developers.google.com/workspace/chat/import-data-overview). To learn more, see [Make a space discoverable to specific users](https://developers.google.com/workspace/chat/space-target-audience). `access_settings.access_permission_settings` is not supported with `useAdminAccess`. The supported field masks include: - `access_settings.access_permission_settings.discoverSpaceSetting` - `access_settings.access_permission_settings.joinSpaceSetting` - `access_settings.access_permission_settings.viewSpaceMembershipSetting` `permission_settings`: Supports changing the [permission settings](https://support.google.com/chat/answer/13340792) of a space. When updating permission settings, you can only specify `permissionSettings` field masks; you cannot update other field masks at the same time. The supported field masks include: - `permission_settings.manageMembersAndGroups` - `permission_settings.modifySpaceDetails` - `permission_settings.toggleHistory` - `permission_settings.useAtMentionAll` - `permission_settings.manageApps` - `permission_settings.manageWebhooks` - `permission_settings.replyMessages` - `permission_settings.viewSpaceMembership` */
-  updateMask?: string | undefined;
   /** Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires the `chat.admin.spaces` [OAuth 2.0 scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). Some `FieldMask` values are not supported using admin access. For details, see the description of `update_mask`. */
   useAdminAccess?: boolean | undefined;
+  /** Required. The updated field paths, comma separated if there are multiple. You can update the following fields for a space: `space_details`: Updates the space's description and guidelines. You must pass description and guidelines in the update request as `SpaceDetails`. If you only want to update one of the fields, pass the existing value for the other field. `display_name`: Only supports updating the display name for spaces where `spaceType` field is `SPACE`. If you receive the error message `ALREADY_EXISTS`, try a different value. An existing space within the Google Workspace organization might already use this display name. `space_type`: Only supports changing a `GROUP_CHAT` space type to `SPACE`. Include `display_name` together with `space_type` in the update mask and ensure that the specified space has a non-empty display name and the `SPACE` space type. Including the `space_type` mask and the `SPACE` type in the specified space when updating the display name is optional if the existing space already has the `SPACE` type. Trying to update the space type in other ways results in an invalid argument error. `space_type` is not supported with `useAdminAccess`. `space_history_state`: Updates [space history settings](https://support.google.com/chat/answer/7664687) by turning history on or off for the space. Only supported if history settings are enabled for the Google Workspace organization. To update the space history state, you must omit all other field masks in your request. `space_history_state` is not supported with `useAdminAccess`. `access_settings.audience`: Updates the [access setting](https://support.google.com/chat/answer/11971020) of who can discover the space, join the space, and preview the messages in named space where `spaceType` field is `SPACE`. If the existing space has a target audience, you can remove the audience and restrict space access by omitting a value for this field mask. To update access settings for a space, the authenticating user must be a space manager and omit all other field masks in your request. You can't update this field if the space is in [import mode](https://developers.google.com/workspace/chat/import-data-overview). To learn more, see [Make a space discoverable to specific users](https://developers.google.com/workspace/chat/space-target-audience). `access_settings.audience` is not supported with `useAdminAccess`. `access_settings.access_permission_settings`: Updates the [access permission settings](https://support.google.com/chat/answer/11971020) of who can discover and join the space where `spaceType` field is `SPACE`. Principals allowed to join the space must also be allowed to discover it. To update access permission settings for a space, the authenticating user must be a space manager or assistant manager and omit all other field masks in the request. You can't update this field if the space is in [import mode](https://developers.google.com/workspace/chat/import-data-overview). To learn more, see [Make a space discoverable to specific users](https://developers.google.com/workspace/chat/space-target-audience). `access_settings.access_permission_settings` is not supported with `useAdminAccess`. The supported field masks include: - `access_settings.access_permission_settings.discoverSpaceSetting` - `access_settings.access_permission_settings.joinSpaceSetting` - `access_settings.access_permission_settings.viewSpaceMembershipSetting` `permission_settings`: Supports changing the [permission settings](https://support.google.com/chat/answer/13340792) of a space. When updating permission settings, you can only specify `permissionSettings` field masks; you cannot update other field masks at the same time. The supported field masks include: - `permission_settings.manageMembersAndGroups` - `permission_settings.modifySpaceDetails` - `permission_settings.toggleHistory` - `permission_settings.useAtMentionAll` - `permission_settings.manageApps` - `permission_settings.manageWebhooks` - `permission_settings.replyMessages` - `permission_settings.viewSpaceMembership` */
+  updateMask?: string | undefined;
+  /** Identifier. Resource name of the space. Format: `spaces/{space}` Where `{space}` represents the system-assigned ID for the space. You can obtain the space ID by calling the [`spaces.list()`](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces/list) method or from the space URL. For example, if the space URL is `https://mail.google.com/mail/u/0/#chat/space/AAAAAAAAA`, the space ID is `AAAAAAAAA`. */
+  name: string;
 }
 export interface PatchSpacesMembersRequest extends Omit<Membership, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The field paths to update. Separate multiple values with commas or use `*` to update all field paths. Currently supported field paths: - `role` */
+  updateMask?: string | undefined;
   /** Identifier. Resource name of the membership, assigned by the server. Format: `spaces/{space}/members/{member}` */
   name: string;
   /** Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires the `chat.admin.memberships` [OAuth 2.0 scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). */
   useAdminAccess?: boolean | undefined;
-  /** Required. The field paths to update. Separate multiple values with commas or use `*` to update all field paths. Currently supported field paths: - `role` */
-  updateMask?: string | undefined;
 }
 export interface PatchSpacesMessagesRequest extends Omit<Message, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The field paths to update. Separate multiple values with commas or use `*` to update all field paths. Currently supported field paths: - `text` - `attachment` - `cards` (Requires [app authentication](/chat/api/guides/auth/service-accounts).) - `cards_v2` (Requires [app authentication](/chat/api/guides/auth/service-accounts).) - `accessory_widgets` (Requires [app authentication](/chat/api/guides/auth/service-accounts).) - `quoted_message_metadata` (Only allows removal of the quoted message.) */
   updateMask?: string | undefined;
-  /** Identifier. Resource name of the message. Format: `spaces/{space}/messages/{message}` Where `{space}` is the ID of the space where the message is posted and `{message}` is a system-assigned ID for the message. For example, `spaces/AAAAAAAAAAA/messages/BBBBBBBBBBB.BBBBBBBBBBB`. If you set a custom ID when you create a message, you can use this ID to specify the message in a request by replacing `{message}` with the value from the `clientAssignedMessageId` field. For example, `spaces/AAAAAAAAAAA/messages/client-custom-name`. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
-  name: string;
   /** Optional. If `true` and the message isn't found, a new message is created and `updateMask` is ignored. The specified message ID must be [client-assigned](https://developers.google.com/workspace/chat/create-messages#name_a_created_message) or the request fails. */
   allowMissing?: boolean | undefined;
+  /** Identifier. Resource name of the message. Format: `spaces/{space}/messages/{message}` Where `{space}` is the ID of the space where the message is posted and `{message}` is a system-assigned ID for the message. For example, `spaces/AAAAAAAAAAA/messages/BBBBBBBBBBB.BBBBBBBBBBB`. If you set a custom ID when you create a message, you can use this ID to specify the message in a request by replacing `{message}` with the value from the `clientAssignedMessageId` field. For example, `spaces/AAAAAAAAAAA/messages/client-custom-name`. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
+  name: string;
 }
 export interface PatchSpacesStreamMessagesRequest extends Omit<StreamMessage, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}` */
-  name: string;
   /** Required. The field paths to update. Separate multiple values with commas. Currently supported field paths: - `progress_text` - `stream_content_chunks` */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}` */
+  name: string;
 }
 export interface PatchSpacesThreadsRequest extends Omit<Thread, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -2605,18 +2605,18 @@ export interface PatchSpacesThreadsRequest extends Omit<Thread, "name"> {
 export interface PatchUsersAvailabilityRequest extends Omit<Availability, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The list of fields to update. The only field that can be updated is `custom_status`. */
-  updateMask?: string | undefined;
   /** Identifier. Resource name of the user's availability. Format: `users/{user}/availability` `{user}` is the id for the Person in the People API or Admin SDK directory API. For example, `users/123456789`. The user's email address or `me` can also be used as an alias to refer to the caller. For example, `users/user@example.com` or `users/me`. */
   name: string;
+  /** Required. The list of fields to update. The only field that can be updated is `custom_status`. */
+  updateMask?: string | undefined;
 }
 export interface PatchUsersSectionsRequest extends Omit<GoogleChatV1Section, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name of the section. For system sections, the section ID is a constant string: - DEFAULT_DIRECT_MESSAGES: `users/{user}/sections/default-direct-messages` - DEFAULT_SPACES: `users/{user}/sections/default-spaces` - DEFAULT_APPS: `users/{user}/sections/default-apps` Format: `users/{user}/sections/{section}` */
-  name: string;
   /** Required. The mask to specify which fields to update. Currently supported field paths: - `display_name` */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the section. For system sections, the section ID is a constant string: - DEFAULT_DIRECT_MESSAGES: `users/{user}/sections/default-direct-messages` - DEFAULT_SPACES: `users/{user}/sections/default-spaces` - DEFAULT_APPS: `users/{user}/sections/default-apps` Format: `users/{user}/sections/{section}` */
+  name: string;
 }
 export interface PatchUsersSpacesSpaceNotificationSettingRequest extends Omit<
   SpaceNotificationSetting,
@@ -2632,10 +2632,10 @@ export interface PatchUsersSpacesSpaceNotificationSettingRequest extends Omit<
 export type PositionSectionRequestRelativePositionEnum = "POSITION_UNSPECIFIED" | "START" | "END";
 /** Request message for positioning a section. */
 export interface PositionSectionRequest {
-  /** Optional. The absolute position of the section in the list of sections. The position must be greater than 0. If the position is greater than the number of sections, the section will be appended to the end of the list. This operation inserts the section at the given position and shifts the original section at that position, and those below it, to the next position. */
-  sortOrder?: number | undefined;
   /** Optional. The relative position of the section in the list of sections. */
   relativePosition?: PositionSectionRequestRelativePositionEnum | (string & {}) | undefined;
+  /** Optional. The absolute position of the section in the list of sections. The position must be greater than 0. If the position is greater than the number of sections, the section will be appended to the end of the list. This operation inserts the section at the given position and shifts the original section at that position, and those below it, to the next position. */
+  sortOrder?: number | undefined;
 }
 export interface PositionUsersSectionsRequest extends PositionSectionRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2664,16 +2664,16 @@ export interface ReplaceMessageCardsResponse {}
 export interface SearchSpacesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A token, received from the previous search spaces call. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
-  pageToken?: string | undefined;
-  /** When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires either the `chat.admin.spaces.readonly` or `chat.admin.spaces` [OAuth 2.0 scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). */
-  useAdminAccess?: boolean | undefined;
   /** Required. A search query. You can search by using the following parameters when `useAdminAccess` is set to `true`: - `create_time` - `customer` - `display_name` - `external_user_allowed` - `last_active_time` - `space_history_state` - `space_type` When `useAdminAccess` is set to `false`: - `display_name` - `external_user_allowed` - `space_type` `create_time` and `last_active_time` accept a timestamp in [RFC-3339](https://www.rfc-editor.org/rfc/rfc3339) format and the supported comparison operators are: `=`, `<`, `>`, `<=`, `>=`. `customer` is required when `useAdminAccess` is set to `true`, and is used to indicate which customer to fetch spaces from. `customers/my_customer` is the only supported value. `display_name` only accepts the `HAS` (`:`) operator. The text to match is first tokenized into tokens and each token is prefix-matched case-insensitively and independently as a substring anywhere in the space's `display_name`. For example, `Fun Eve` matches `Fun event` or `The evening was fun`, but not `notFun event` or `even`. When `useAdminAccess` is set to `false`, `display_name` is required to retrieve meaningful results. Otherwise, the default behavior is to return an empty response. `external_user_allowed` accepts either `true` or `false`. `space_history_state` only accepts values from the [`historyState`] (https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces#Space.HistoryState) field of a `space` resource. `space_type` is required and the only valid value is `SPACE`. Across different fields, only `AND` operators are supported. A valid example is `space_type = "SPACE" AND display_name:"Hello"` and an invalid example is `space_type = "SPACE" OR display_name:"Hello"`. Among the same field, `space_type` doesn't support `AND` or `OR` operators. `display_name`, 'space_history_state', and 'external_user_allowed' only support `OR` operators. `last_active_time` and `create_time` support both `AND` and `OR` operators. `AND` can only be used to represent an interval, such as `last_active_time < "2022-01-01T00:00:00+00:00" AND last_active_time > "2023-01-01T00:00:00+00:00"`. The following example queries are valid when `useAdminAccess` is set to `true`: ``` customer = "customers/my_customer" AND space_type = "SPACE" customer = "customers/my_customer" AND space_type = "SPACE" AND display_name:"Hello World" customer = "customers/my_customer" AND space_type = "SPACE" AND (last_active_time < "2020-01-01T00:00:00+00:00" OR last_active_time > "2022-01-01T00:00:00+00:00") customer = "customers/my_customer" AND space_type = "SPACE" AND (display_name:"Hello World" OR display_name:"Fun event") AND (last_active_time > "2020-01-01T00:00:00+00:00" AND last_active_time < "2022-01-01T00:00:00+00:00") customer = "customers/my_customer" AND space_type = "SPACE" AND (create_time > "2019-01-01T00:00:00+00:00" AND create_time < "2020-01-01T00:00:00+00:00") AND (external_user_allowed = "true") AND (space_history_state = "HISTORY_ON" OR space_history_state = "HISTORY_OFF") ``` The following example queries are valid when `useAdminAccess` is set to `false`: ``` display_name:"Hello World" AND space_type = "SPACE" (display_name:"Hello" OR display_name:"Fun") AND space_type = "SPACE" (external_user_allowed = "true" AND space_type = "SPACE") // Returns an empty response. (external_user_allowed = "true" AND display_name:"Hello" AND space_type = "SPACE") ``` The maximum query length is 1,000 characters. Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error. */
   query?: string | undefined;
-  /** Optional. How the list of spaces is ordered. Supported attributes to order by are: - `membership_count.joined_direct_human_user_count` -- Denotes the count of human users that have directly joined a space. - `last_active_time` -- Denotes the time when last eligible item is added to any topic of this space. - `create_time` -- Denotes the time of the space creation. When `useAdminAccess` is `false`, only `create_time` and `relevance` are supported for ordering. Only `DESC` is supported for these fields in non-admin searches. Valid ordering operation values are: - `ASC` for ascending. Default value. - `DESC` for descending. The supported syntax are when `useAdminAccess` is set to `true`: - `membership_count.joined_direct_human_user_count DESC` - `membership_count.joined_direct_human_user_count ASC` - `last_active_time DESC` - `last_active_time ASC` - `create_time DESC` - `create_time ASC` When `useAdminAccess` is set to `false`: - `create_time DESC` - `relevance DESC` [Developer Preview](https://developers.google.com/workspace/preview). */
-  orderBy?: string | undefined;
   /** The maximum number of spaces to return. The service may return fewer than this value. If unspecified, at most 100 spaces are returned. The maximum value is 1000 when `useAdminAccess` is set to `true`. Otherwise, the maximum value is 100. If you use a value more than the maximum value, it's automatically changed to the maximum value. */
   pageSize?: number | undefined;
+  /** When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the [manage chat and spaces conversations privilege](https://support.google.com/a/answer/13369245). Requires either the `chat.admin.spaces.readonly` or `chat.admin.spaces` [OAuth 2.0 scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes). */
+  useAdminAccess?: boolean | undefined;
+  /** A token, received from the previous search spaces call. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
+  pageToken?: string | undefined;
+  /** Optional. How the list of spaces is ordered. Supported attributes to order by are: - `membership_count.joined_direct_human_user_count` -- Denotes the count of human users that have directly joined a space. - `last_active_time` -- Denotes the time when last eligible item is added to any topic of this space. - `create_time` -- Denotes the time of the space creation. When `useAdminAccess` is `false`, only `create_time` and `relevance` are supported for ordering. Only `DESC` is supported for these fields in non-admin searches. Valid ordering operation values are: - `ASC` for ascending. Default value. - `DESC` for descending. The supported syntax are when `useAdminAccess` is set to `true`: - `membership_count.joined_direct_human_user_count DESC` - `membership_count.joined_direct_human_user_count ASC` - `last_active_time DESC` - `last_active_time ASC` - `create_time DESC` - `create_time ASC` When `useAdminAccess` is set to `false`: - `create_time DESC` - `relevance DESC` [Developer Preview](https://developers.google.com/workspace/preview). */
+  orderBy?: string | undefined;
 }
 /** A single result item from a space search. */
 export interface SearchSpaceResult {
@@ -2683,33 +2683,33 @@ export interface SearchSpaceResult {
 export type SearchSpaceResultList = Array<SearchSpaceResult>;
 /** Response with a list of spaces corresponding to the search spaces request. */
 export interface SearchSpacesResponse {
-  /** Output only. The list of search results that matched the query. */
-  results?: SearchSpaceResultList | undefined;
-  /** A token that can be used to retrieve the next page. If this field is empty, there are no subsequent pages. Only populated when `useAdminAccess` is set to `true`. */
-  nextPageToken?: string | undefined;
   /** The total number of spaces that match the query, across all pages. If the result is over 10,000 spaces, this value is an estimate. Only populated when `useAdminAccess` is set to `true`. */
   totalSize?: number | undefined;
+  /** Output only. The list of search results that matched the query. */
+  results?: SearchSpaceResultList | undefined;
   /** Deprecated: Please use the new `results` field instead. A page of the requested spaces. This field will be populated only when `useAdminAccess` is set to `true` and deprecated in favor of the new `results` field. */
   spaces?: SpaceList | undefined;
+  /** A token that can be used to retrieve the next page. If this field is empty, there are no subsequent pages. Only populated when `useAdminAccess` is set to `true`. */
+  nextPageToken?: string | undefined;
 }
-export type SearchMessagesRequestViewEnum =
-  | "SEARCH_MESSAGES_VIEW_UNSPECIFIED"
-  | "SEARCH_MESSAGES_VIEW_BASIC"
-  | "SEARCH_MESSAGES_VIEW_FULL";
 export type SearchMessagesRequestMarkupSyntaxEnum =
   | "MARKUP_SYNTAX_UNSPECIFIED"
   | "MARKUP_SYNTAX_CHAT"
   | "MARKUP_SYNTAX_MARKDOWN";
+export type SearchMessagesRequestViewEnum =
+  | "SEARCH_MESSAGES_VIEW_UNSPECIFIED"
+  | "SEARCH_MESSAGES_VIEW_BASIC"
+  | "SEARCH_MESSAGES_VIEW_FULL";
 /** Request message for searching messages. */
 export interface SearchMessagesRequest {
   /** Optional. The maximum number of results to return. The service may return fewer than this value. If unspecified, at most 25 are returned. The maximum value is 100. If you use a value more than 100, it's automatically changed to 100. */
   pageSize?: number | undefined;
+  /** Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. */
+  markupSyntax?: SearchMessagesRequestMarkupSyntaxEnum | (string & {}) | undefined;
   /** Optional. How the results list is ordered. Supported attributes to order by are: - `create_time`: Sorts the results by the time of the message creation. Default value. - `relevance`: Sorts the results by relevance. [Developer Preview](https://developers.google.com/workspace/preview). The default ordering is `create_time desc`. Only a single order per query (`create_time` or `relevance`) is supported. Only descending order (`desc`) is supported, and it must be specified after the order attribute. */
   orderBy?: string | undefined;
   /** Optional. Specifies what kind of search results view to return. The default is `SEARCH_MESSAGES_VIEW_BASIC`. */
   view?: SearchMessagesRequestViewEnum | (string & {}) | undefined;
-  /** Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. */
-  markupSyntax?: SearchMessagesRequestMarkupSyntaxEnum | (string & {}) | undefined;
   /** Required. A search query. The query can specify one or more search keywords, which are used to filter the results, You can also filter the results using the following message fields: - `create_time`: Accepts a timestamp in [RFC-3339](https://www.rfc-editor.org/rfc/rfc3339) format and the supported comparison operators are: `<` and `>=`. - `sender.name`: The resource name of the sender (`users/{user}`). Only supports `=`. You can use the e-mail as an alias for `{user}`. For example, `users/example@gmail.com`, where `example@gmail.com` is the e-mail of the Google Chat user. - `space.name`: The resource name of the space where the message is posted. (`spaces/{space}`). Only supports `=`. If this filter is not set, the search is performed across all direct messages and spaces the user has access to as a space member. - `space.display_name`: Supports the operator `:` (has) and filters spaces based on a partial match of their display name. Results are limited to the top five space matches. For example, `space.display_name:Project` searches for messages in the top five spaces that contain the word "Project" in their display names. - `space.space_type`: The type of the space. Only supports `=`. For example, `space.space_type="DIRECT_MESSAGE"` returns only messages from direct messages. The possible values are `DIRECT_MESSAGE`, `GROUP_CHAT`, and `SPACE`. - `attachment`: Supports the operator `:*` (has any) to check for the presence of attachments. If `attachment:*` is specified, only messages that have at least one attachment are returned. - `annotations.user_mentions.user.name`: The resource name of the mentioned user (`users/{user}`). Only supports `:` (has). For example: `annotations.user_mentions.user.name:"users/1234567890"` returns only messages that contain a mention to the specified user. Alternatively, the alias `me` can be used to filter for messages that mention the caller user, for example: `annotations.user_mentions.user.name:users/me`. You can also use the e-mail as an alias for `{user}`, for example, `users/example@gmail.com`. For advanced filtering, the following functions are also available: - `has_link()`: Returns only messages that have at least one hyperlink in the message text. - `is_unread()`: Filters out messages that have been read by the calling user. Using the `space.display_name` or the `space.space_type` filters requires that the calling credentials include one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.spaces.readonly` - `https://www.googleapis.com/auth/chat.spaces` Using the `is_unread()` filter requires that the calling credentials include one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.users.readstate.readonly` - `https://www.googleapis.com/auth/chat.users.readstate` Across different fields, only `AND` operators are supported. A valid example is `sender.name = "users/1234567890" AND is_unread()`. The word `AND` is optional and is implied if omitted. For example, `sender.name = "users/1234567890" is_unread()` is valid and is equivalent to the previous example. An invalid example is `sender.name = "users/1234567890" OR is_unread()` because `OR` is not supported between different fields. Among the same field: - `create_time` supports only `AND`, and can only be used to represent an interval, such as `create_time >= "2022-01-01T00:00:00+00:00" AND create_time < "2023-01-01T00:00:00+00:00"`. - `sender.name` supports only the `OR` operator, for example: `sender.name = "users/1234567890" OR sender.name = "users/0987654321"`. - `space.name` supports only the `OR` operator, for example: `space.name = "spaces/ABCDEFGH" OR space.name = "spaces/QWERTYUI"`. - `space.display_name` supports the operators `AND` and `OR`, but not a mix of both. For example: `space.display_name:Project AND space.display_name:Tasks` returns messages that are in spaces with display names containing both `Project` and `Tasks`, whereas `space.display_name:Project OR space.display_name:Tasks` returns messages that are in spaces with display names containing either `Project` or `Tasks` or both. - `space.space_type` supports only the `OR` operator, for example: `space.space_type = "DIRECT_MESSAGE" OR space.space_type = "GROUP_CHAT"`. - `annotations.user_mentions.user.name` supports the operators `AND` and `OR`, but not a mix of both. For example: `annotations.user_mentions.user.name:"users/1234567890" AND annotations.user_mentions.user.name:"users/0987654321"` returns only messages that mentions both users, whereas `annotations.user_mentions.user.name:"users/1234567890" OR annotations.user_mentions.user.name:"users/0987654321"` returns messages that mention either user or both. Parentheses are required to disambiguate operator precedence when combining `AND` and `OR` operators in the same query. For example: `(sender.name="users/me" OR sender.name="users/123456") AND is_unread()`. Otherwise, parentheses are optional. The following example queries are valid: ``` "Pending reports" AND create_time >= "2023-01-01T00:00:00Z" sender.name = "users/example@gmail.com" annotations.user_mentions.user.name:"users/0987654321" attachment:* AND space.name = "spaces/ABCDEFGH" tasks AND is_unread() AND sender.name = "users/1234567890" "things to do" "urgent" (sender.name = "users/1234567890") AND (create_time < "2023-05-01T00:00:00Z") tasks AND space.name = "spaces/ABCDEFGH" AND has_link() "project one" is_unread() space.display_name:Project tasks ``` The maximum query length is 1,000 characters. Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error. */
   filter?: string | undefined;
   /** Optional. A token, received from the previous search messages call. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page token. Passing different values to the other parameters might lead to unexpected results. */
@@ -2727,10 +2727,10 @@ export type SearchMessageResultSpaceMuteSettingEnum =
   | "MUTED";
 /** A single result item from a message search. */
 export interface SearchMessageResult {
-  /** The mute setting of the calling user for the space where the message is posted. The caller app can use this information to decide how to process the message depending on whether the space is muted for the user or not. Only returned if the request view is `SEARCH_MESSAGES_VIEW_FULL` and the calling credentials include the following [authorization scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.users.spacesettings` */
-  spaceMuteSetting?: SearchMessageResultSpaceMuteSettingEnum | undefined;
   /** Indicates if the matched message is read by the calling user. Only returned if the request view is `SEARCH_MESSAGES_VIEW_FULL` and the calling credentials include one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.users.readstate.readonly` - `https://www.googleapis.com/auth/chat.users.readstate` */
   read?: boolean | undefined;
+  /** The mute setting of the calling user for the space where the message is posted. The caller app can use this information to decide how to process the message depending on whether the space is muted for the user or not. Only returned if the request view is `SEARCH_MESSAGES_VIEW_FULL` and the calling credentials include the following [authorization scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.users.spacesettings` */
+  spaceMuteSetting?: SearchMessageResultSpaceMuteSettingEnum | undefined;
   /** The matched message. */
   message?: Message | undefined;
 }
@@ -2744,10 +2744,10 @@ export interface SearchMessagesResponse {
 }
 /** Request to create a space and add specified users to it. */
 export interface SetUpSpaceRequest {
-  /** Required. The `Space.spaceType` field is required. To create a space, set `Space.spaceType` to `SPACE` and set `Space.displayName`. If you receive the error message `ALREADY_EXISTS` when setting up a space, try a different `displayName`. An existing space within the Google Workspace organization might already use this display name. To create a group chat, set `Space.spaceType` to `GROUP_CHAT`. Don't set `Space.displayName`. To create a 1:1 conversation between humans, set `Space.spaceType` to `DIRECT_MESSAGE` and set `Space.singleUserBotDm` to `false`. Don't set `Space.displayName` or `Space.spaceDetails`. To create an 1:1 conversation between a human and the calling Chat app, set `Space.spaceType` to `DIRECT_MESSAGE` and `Space.singleUserBotDm` to `true`. Don't set `Space.displayName` or `Space.spaceDetails`. If a `DIRECT_MESSAGE` space already exists, that space is returned instead of creating a new space. */
-  space?: Space | undefined;
   /** Optional. The Google Chat users or groups to invite to join the space. Omit the calling user, as they are added automatically. The set currently allows up to 49 memberships (in addition to the caller). For human membership, the `Membership.member` field must contain a `user` with `name` populated (format: `users/{user}`) and `type` set to `User.Type.HUMAN`. You can only add human users when setting up a space (adding Chat apps is only supported for direct message setup with the calling app). You can also add members using the user's email as an alias for {user}. For example, the `user.name` can be `users/example@gmail.com`. To invite Gmail users or users from external Google Workspace domains, user's email must be used for `{user}`. For Google group membership, the `Membership.group_member` field must contain a `group` with `name` populated (format `groups/{group}`). You can only add Google groups when setting `Space.spaceType` to `SPACE`. Optional when setting `Space.spaceType` to `SPACE`. Required when setting `Space.spaceType` to `GROUP_CHAT`, along with at least two memberships. Required when setting `Space.spaceType` to `DIRECT_MESSAGE` with a human user, along with exactly one membership. Must be empty when creating a 1:1 conversation between a human and the calling Chat app (when setting `Space.spaceType` to `DIRECT_MESSAGE` and `Space.singleUserBotDm` to `true`). */
   memberships?: MembershipList | undefined;
+  /** Required. The `Space.spaceType` field is required. To create a space, set `Space.spaceType` to `SPACE` and set `Space.displayName`. If you receive the error message `ALREADY_EXISTS` when setting up a space, try a different `displayName`. An existing space within the Google Workspace organization might already use this display name. To create a group chat, set `Space.spaceType` to `GROUP_CHAT`. Don't set `Space.displayName`. To create a 1:1 conversation between humans, set `Space.spaceType` to `DIRECT_MESSAGE` and set `Space.singleUserBotDm` to `false`. Don't set `Space.displayName` or `Space.spaceDetails`. To create an 1:1 conversation between a human and the calling Chat app, set `Space.spaceType` to `DIRECT_MESSAGE` and `Space.singleUserBotDm` to `true`. Don't set `Space.displayName` or `Space.spaceDetails`. If a `DIRECT_MESSAGE` space already exists, that space is returned instead of creating a new space. */
+  space?: Space | undefined;
   /** Optional. A unique ID for this request. A random UUID is recommended. Specifying a request ID makes the request idempotent, which ensures that multiple identical requests with the same request ID result in only a single space being created. Subsequent requests with the same request ID return the existing space and do not update the space, even if the requested details differ from the current state. To use this field effectively: - Ensure that subsequent requests are identical and use the same authentication credentials as the original request. - If a space was already created with the provided request ID, the request returns that space. Note that the returned space might not be fully populated; the API echoes the space in your request with the system-assigned resource name populated. To retrieve the latest metadata for the space, call `GetSpace`. - Reusing an existing request ID with a different authenticated user results in an error. */
   requestId?: string | undefined;
 }
@@ -2758,20 +2758,20 @@ export interface SetupSpacesRequest extends SetUpSpaceRequest {
 export interface UpdateSpaceReadStateUsersSpacesRequest extends Omit<SpaceReadState, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The field paths to update. Currently supported field paths: - `last_read_time` When the `last_read_time` is before the latest message create time, the space appears as unread in the UI. To mark the space as read, set `last_read_time` to any value later (larger) than the latest message create time. The `last_read_time` is coerced to match the latest message create time. Note that the space read state only affects the read state of messages that are visible in the space's top-level conversation. Replies in threads are unaffected by this timestamp, and instead rely on the thread read state. */
-  updateMask?: string | undefined;
   /** Resource name of the space read state. Format: `users/{user}/spaces/{space}/spaceReadState` */
   name: string;
+  /** Required. The field paths to update. Currently supported field paths: - `last_read_time` When the `last_read_time` is before the latest message create time, the space appears as unread in the UI. To mark the space as read, set `last_read_time` to any value later (larger) than the latest message create time. The `last_read_time` is coerced to match the latest message create time. Note that the space read state only affects the read state of messages that are visible in the space's top-level conversation. Replies in threads are unaffected by this timestamp, and instead rely on the thread read state. */
+  updateMask?: string | undefined;
 }
 export interface UpdateSpacesMessagesRequest extends Omit<Message, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. If `true` and the message isn't found, a new message is created and `updateMask` is ignored. The specified message ID must be [client-assigned](https://developers.google.com/workspace/chat/create-messages#name_a_created_message) or the request fails. */
-  allowMissing?: boolean | undefined;
-  /** Identifier. Resource name of the message. Format: `spaces/{space}/messages/{message}` Where `{space}` is the ID of the space where the message is posted and `{message}` is a system-assigned ID for the message. For example, `spaces/AAAAAAAAAAA/messages/BBBBBBBBBBB.BBBBBBBBBBB`. If you set a custom ID when you create a message, you can use this ID to specify the message in a request by replacing `{message}` with the value from the `clientAssignedMessageId` field. For example, `spaces/AAAAAAAAAAA/messages/client-custom-name`. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
-  name: string;
   /** Required. The field paths to update. Separate multiple values with commas or use `*` to update all field paths. Currently supported field paths: - `text` - `attachment` - `cards` (Requires [app authentication](/chat/api/guides/auth/service-accounts).) - `cards_v2` (Requires [app authentication](/chat/api/guides/auth/service-accounts).) - `accessory_widgets` (Requires [app authentication](/chat/api/guides/auth/service-accounts).) - `quoted_message_metadata` (Only allows removal of the quoted message.) */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the message. Format: `spaces/{space}/messages/{message}` Where `{space}` is the ID of the space where the message is posted and `{message}` is a system-assigned ID for the message. For example, `spaces/AAAAAAAAAAA/messages/BBBBBBBBBBB.BBBBBBBBBBB`. If you set a custom ID when you create a message, you can use this ID to specify the message in a request by replacing `{message}` with the value from the `clientAssignedMessageId` field. For example, `spaces/AAAAAAAAAAA/messages/client-custom-name`. For details, see [Name a message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message). */
+  name: string;
+  /** Optional. If `true` and the message isn't found, a new message is created and `updateMask` is ignored. The specified message ID must be [client-assigned](https://developers.google.com/workspace/chat/create-messages#name_a_created_message) or the request fails. */
+  allowMissing?: boolean | undefined;
 }
 export interface UpdateThreadReadStateUsersSpacesThreadsRequest extends Omit<
   ThreadReadState,
@@ -2818,11 +2818,11 @@ export const appendStreamMessageContentSpacesStreamMessages: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1313,
-    __c41,
+    1281,
+    __c40,
     1,
   ) as any as S.Schema<AppendStreamMessageContentSpacesStreamMessagesRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<StreamMessage>,
+  output: __S(1312, __c41, 0) as any as S.Schema<StreamMessage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2844,8 +2844,8 @@ export const commitSpacesStreamMessages: API.OperationMethod<
   CommitSpacesStreamMessagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2049, __c64, 1) as any as S.Schema<CommitSpacesStreamMessagesRequest>,
-  output: __S(2304, __c72, 0) as any as S.Schema<CommitStreamMessageResponse>,
+  input: __S(1985, __c62, 1) as any as S.Schema<CommitSpacesStreamMessagesRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<CommitStreamMessageResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2862,8 +2862,8 @@ export const completeImportSpaces: API.OperationMethod<
   CompleteImportSpacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<CompleteImportSpacesRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<CompleteImportSpaceResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<CompleteImportSpacesRequest>,
+  output: __S(2720, __c85, 0) as any as S.Schema<CompleteImportSpaceResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2880,8 +2880,8 @@ export const createCustomEmojis: API.OperationMethod<
   CreateCustomEmojisError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<CreateCustomEmojisRequest>,
-  output: __S(2401, __c75, 1) as any as S.Schema<CustomEmoji>,
+  input: __S(3008, __c94, 0) as any as S.Schema<CreateCustomEmojisRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<CustomEmoji>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2898,8 +2898,8 @@ export const createSpaces: API.OperationMethod<
   CreateSpacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<CreateSpacesRequest>,
-  output: __S(2345, __c73, 9) as any as S.Schema<Space>,
+  input: __S(3040, __c95, 0) as any as S.Schema<CreateSpacesRequest>,
+  output: __S(2281, __c71, 9) as any as S.Schema<Space>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2916,8 +2916,8 @@ export const createSpacesMembers: API.OperationMethod<
   CreateSpacesMembersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<CreateSpacesMembersRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<Membership>,
+  input: __S(3072, __c96, 0) as any as S.Schema<CreateSpacesMembersRequest>,
+  output: __S(3104, __c97, 0) as any as S.Schema<Membership>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2958,7 +2958,7 @@ export const createSpacesMessages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<CreateSpacesMessagesRequest>,
-  output: __S(2291, __c71, 19) as any as S.Schema<Message>,
+  output: __S(2227, __c69, 19) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3004,7 +3004,7 @@ export const createSpacesStreamMessages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<CreateSpacesStreamMessagesRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<StreamMessage>,
+  output: __S(1312, __c41, 0) as any as S.Schema<StreamMessage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3040,7 +3040,7 @@ export const deleteCustomEmojis: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DeleteCustomEmojisRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Empty>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3058,7 +3058,7 @@ export const deleteSpaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeleteSpacesRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Empty>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3076,7 +3076,7 @@ export const deleteSpacesMembers: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<DeleteSpacesMembersRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<Membership>,
+  output: __S(3104, __c97, 0) as any as S.Schema<Membership>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3099,7 +3099,7 @@ export const deleteSpacesMessagePins: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<DeleteSpacesMessagePinsRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Empty>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3117,7 +3117,7 @@ export const deleteSpacesMessages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<DeleteSpacesMessagesRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Empty>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3140,7 +3140,7 @@ export const deleteSpacesMessagesReactions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteSpacesMessagesReactionsRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Empty>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3163,7 +3163,7 @@ export const deleteSpacesStreamMessages: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<DeleteSpacesStreamMessagesRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Empty>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3181,7 +3181,7 @@ export const deleteUsersSections: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeleteUsersSectionsRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Empty>,
+  output: __S(1568, __c49, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3217,7 +3217,7 @@ export const findDirectMessageSpaces: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<FindDirectMessageSpacesRequest>,
-  output: __S(2345, __c73, 9) as any as S.Schema<Space>,
+  output: __S(2281, __c71, 9) as any as S.Schema<Space>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3236,7 +3236,7 @@ export const findGroupChatsSpaces: API.PaginatedOperationMethod<
   FindGroupChatsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<FindGroupChatsSpacesRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<FindGroupChatsResponse>,
+  output: __S(577, __c18, 1) as any as S.Schema<FindGroupChatsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3254,8 +3254,8 @@ export const getCustomEmojis: API.OperationMethod<
   GetCustomEmojisError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetCustomEmojisRequest>,
-  output: __S(2401, __c75, 1) as any as S.Schema<CustomEmoji>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetCustomEmojisRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<CustomEmoji>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3272,8 +3272,8 @@ export const getSpaceReadStateUsersSpaces: API.OperationMethod<
   GetSpaceReadStateUsersSpacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetSpaceReadStateUsersSpacesRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<SpaceReadState>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetSpaceReadStateUsersSpacesRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<SpaceReadState>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3286,8 +3286,8 @@ export type GetSpacesError = NotFound | Forbidden | GcpOpError;
 /** Returns details about a space. For an example, see [Get details about a space](https://developers.google.com/workspace/chat/get-spaces). Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.bot` - `https://www.googleapis.com/auth/chat.app.spaces` with [administrator approval](https://support.google.com/a?p=chat-app-auth) - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.spaces.readonly` - `https://www.googleapis.com/auth/chat.spaces` - User authentication grants administrator privileges when an administrator account authenticates, `use_admin_access` is `true`, and one of the following authorization scopes is used: - `https://www.googleapis.com/auth/chat.admin.spaces.readonly` - `https://www.googleapis.com/auth/chat.admin.spaces` App authentication has the following limitations: - `space.access_settings` is only populated when using the `chat.app.spaces` scope. - `space.predefind_permission_settings` and `space.permission_settings` are only populated when using the `chat.app.spaces` scope, and only for spaces the app created. */
 export const getSpaces: API.OperationMethod<GetSpacesRequest, Space, GetSpacesError, GcpOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(768, __c24, 0) as any as S.Schema<GetSpacesRequest>,
-    output: __S(2345, __c73, 9) as any as S.Schema<Space>,
+    input: __S(736, __c23, 0) as any as S.Schema<GetSpacesRequest>,
+    output: __S(2281, __c71, 9) as any as S.Schema<Space>,
     errors: [NotFound, Forbidden],
     serviceErrors: GcpServiceErrors,
     protocol: GcpProtocol,
@@ -3304,8 +3304,8 @@ export const getSpacesMembers: API.OperationMethod<
   GetSpacesMembersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetSpacesMembersRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<Membership>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetSpacesMembersRequest>,
+  output: __S(3104, __c97, 0) as any as S.Schema<Membership>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3322,8 +3322,8 @@ export const getSpacesMessages: API.OperationMethod<
   GetSpacesMessagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetSpacesMessagesRequest>,
-  output: __S(2291, __c71, 19) as any as S.Schema<Message>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetSpacesMessagesRequest>,
+  output: __S(2227, __c69, 19) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3340,8 +3340,8 @@ export const getSpacesMessagesAttachments: API.OperationMethod<
   GetSpacesMessagesAttachmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetSpacesMessagesAttachmentsRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<Attachment>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetSpacesMessagesAttachmentsRequest>,
+  output: __S(2049, __c64, 1) as any as S.Schema<Attachment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3358,8 +3358,8 @@ export const getSpacesSpaceEvents: API.OperationMethod<
   GetSpacesSpaceEventsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetSpacesSpaceEventsRequest>,
-  output: __S(937, __c29, 9) as any as S.Schema<SpaceEvent>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetSpacesSpaceEventsRequest>,
+  output: __S(905, __c28, 9) as any as S.Schema<SpaceEvent>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3376,8 +3376,8 @@ export const getSpacesThreads: API.OperationMethod<
   GetSpacesThreadsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetSpacesThreadsRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<Thread>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetSpacesThreadsRequest>,
+  output: __S(2114, __c66, 2) as any as S.Schema<Thread>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3394,8 +3394,8 @@ export const getThreadReadStateUsersSpacesThreads: API.OperationMethod<
   GetThreadReadStateUsersSpacesThreadsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetThreadReadStateUsersSpacesThreadsRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<ThreadReadState>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetThreadReadStateUsersSpacesThreadsRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<ThreadReadState>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3412,8 +3412,8 @@ export const getUsersAvailability: API.OperationMethod<
   GetUsersAvailabilityError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetUsersAvailabilityRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<Availability>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetUsersAvailabilityRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<Availability>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3430,8 +3430,8 @@ export const getUsersSpacesSpaceNotificationSetting: API.OperationMethod<
   GetUsersSpacesSpaceNotificationSettingError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetUsersSpacesSpaceNotificationSettingRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<SpaceNotificationSetting>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetUsersSpacesSpaceNotificationSettingRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<SpaceNotificationSetting>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3449,8 +3449,8 @@ export const listCustomEmojis: API.PaginatedOperationMethod<
   GcpOpContext,
   ListCustomEmojisResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<ListCustomEmojisRequest>,
-  output: __S(1186, __c37, 2) as any as S.Schema<ListCustomEmojisResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<ListCustomEmojisRequest>,
+  output: __S(1154, __c36, 2) as any as S.Schema<ListCustomEmojisResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3469,8 +3469,8 @@ export const listSpaces: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSpacesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<ListSpacesRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<ListSpacesResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<ListSpacesRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<ListSpacesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3489,8 +3489,8 @@ export const listSpacesMembers: API.PaginatedOperationMethod<
   GcpOpContext,
   ListMembershipsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<ListSpacesMembersRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<ListMembershipsResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListSpacesMembersRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<ListMembershipsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3509,8 +3509,8 @@ export const listSpacesMessagePins: API.PaginatedOperationMethod<
   GcpOpContext,
   ListMessagePinsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<ListSpacesMessagePinsRequest>,
-  output: __S(1666, __c52, 2) as any as S.Schema<ListMessagePinsResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<ListSpacesMessagePinsRequest>,
+  output: __S(1634, __c51, 2) as any as S.Schema<ListMessagePinsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3529,8 +3529,8 @@ export const listSpacesMessages: API.PaginatedOperationMethod<
   GcpOpContext,
   ListMessagesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ListSpacesMessagesRequest>,
-  output: __S(1698, __c53, 2) as any as S.Schema<ListMessagesResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ListSpacesMessagesRequest>,
+  output: __S(1666, __c52, 2) as any as S.Schema<ListMessagesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3549,8 +3549,8 @@ export const listSpacesMessagesReactions: API.PaginatedOperationMethod<
   GcpOpContext,
   ListReactionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<ListSpacesMessagesReactionsRequest>,
-  output: __S(1730, __c54, 2) as any as S.Schema<ListReactionsResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<ListSpacesMessagesReactionsRequest>,
+  output: __S(1698, __c53, 2) as any as S.Schema<ListReactionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3569,8 +3569,8 @@ export const listSpacesSpaceEvents: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSpaceEventsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ListSpacesSpaceEventsRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<ListSpaceEventsResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<ListSpacesSpaceEventsRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<ListSpaceEventsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3589,8 +3589,8 @@ export const listSpacesThreads: API.PaginatedOperationMethod<
   GcpOpContext,
   ListThreadsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListSpacesThreadsRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<ListThreadsResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<ListSpacesThreadsRequest>,
+  output: __S(1762, __c55, 2) as any as S.Schema<ListThreadsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3609,8 +3609,8 @@ export const listUsersSections: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSectionsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListUsersSectionsRequest>,
-  output: __S(1826, __c57, 2) as any as S.Schema<ListSectionsResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<ListUsersSectionsRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<ListSectionsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3629,8 +3629,8 @@ export const listUsersSectionsItems: API.PaginatedOperationMethod<
   GcpOpContext,
   ListSectionItemsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListUsersSectionsItemsRequest>,
-  output: __S(1858, __c58, 2) as any as S.Schema<ListSectionItemsResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<ListUsersSectionsItemsRequest>,
+  output: __S(1826, __c57, 2) as any as S.Schema<ListSectionItemsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3653,8 +3653,8 @@ export const markAsActiveUsersAvailability: API.OperationMethod<
   MarkAsActiveUsersAvailabilityError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<MarkAsActiveUsersAvailabilityRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<Availability>,
+  input: __S(1889, __c59, 1) as any as S.Schema<MarkAsActiveUsersAvailabilityRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<Availability>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3676,8 +3676,8 @@ export const markAsAwayUsersAvailability: API.OperationMethod<
   MarkAsAwayUsersAvailabilityError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<MarkAsAwayUsersAvailabilityRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<Availability>,
+  input: __S(1920, __c60, 0) as any as S.Schema<MarkAsAwayUsersAvailabilityRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<Availability>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3699,8 +3699,8 @@ export const markAsDoNotDisturbUsersAvailability: API.OperationMethod<
   MarkAsDoNotDisturbUsersAvailabilityError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<MarkAsDoNotDisturbUsersAvailabilityRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<Availability>,
+  input: __S(1953, __c61, 1) as any as S.Schema<MarkAsDoNotDisturbUsersAvailabilityRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<Availability>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3717,8 +3717,8 @@ export const moveUsersSectionsItems: API.OperationMethod<
   MoveUsersSectionsItemsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2433, __c76, 1) as any as S.Schema<MoveUsersSectionsItemsRequest>,
-  output: __S(2434, __c76, 2) as any as S.Schema<MoveSectionItemResponse>,
+  input: __S(2369, __c74, 1) as any as S.Schema<MoveUsersSectionsItemsRequest>,
+  output: __S(2370, __c74, 2) as any as S.Schema<MoveSectionItemResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3735,8 +3735,8 @@ export const patchSpaces: API.OperationMethod<
   PatchSpacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<PatchSpacesRequest>,
-  output: __S(2345, __c73, 9) as any as S.Schema<Space>,
+  input: __S(2400, __c75, 0) as any as S.Schema<PatchSpacesRequest>,
+  output: __S(2281, __c71, 9) as any as S.Schema<Space>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3753,8 +3753,8 @@ export const patchSpacesMembers: API.OperationMethod<
   PatchSpacesMembersError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<PatchSpacesMembersRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<Membership>,
+  input: __S(2432, __c76, 0) as any as S.Schema<PatchSpacesMembersRequest>,
+  output: __S(3104, __c97, 0) as any as S.Schema<Membership>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3771,8 +3771,8 @@ export const patchSpacesMessages: API.OperationMethod<
   PatchSpacesMessagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<PatchSpacesMessagesRequest>,
-  output: __S(2291, __c71, 19) as any as S.Schema<Message>,
+  input: __S(2464, __c77, 0) as any as S.Schema<PatchSpacesMessagesRequest>,
+  output: __S(2227, __c69, 19) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3794,8 +3794,8 @@ export const patchSpacesStreamMessages: API.OperationMethod<
   PatchSpacesStreamMessagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<PatchSpacesStreamMessagesRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<StreamMessage>,
+  input: __S(2496, __c78, 0) as any as S.Schema<PatchSpacesStreamMessagesRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<StreamMessage>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3812,8 +3812,8 @@ export const patchSpacesThreads: API.OperationMethod<
   PatchSpacesThreadsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<PatchSpacesThreadsRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<Thread>,
+  input: __S(2528, __c79, 0) as any as S.Schema<PatchSpacesThreadsRequest>,
+  output: __S(2114, __c66, 2) as any as S.Schema<Thread>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3830,8 +3830,8 @@ export const patchUsersAvailability: API.OperationMethod<
   PatchUsersAvailabilityError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<PatchUsersAvailabilityRequest>,
-  output: __S(1090, __c34, 2) as any as S.Schema<Availability>,
+  input: __S(2560, __c80, 0) as any as S.Schema<PatchUsersAvailabilityRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<Availability>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3848,7 +3848,7 @@ export const patchUsersSections: API.OperationMethod<
   PatchUsersSectionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<PatchUsersSectionsRequest>,
+  input: __S(2592, __c81, 0) as any as S.Schema<PatchUsersSectionsRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<GoogleChatV1Section>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -3871,8 +3871,8 @@ export const patchUsersSpacesSpaceNotificationSetting: API.OperationMethod<
   PatchUsersSpacesSpaceNotificationSettingError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<PatchUsersSpacesSpaceNotificationSettingRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<SpaceNotificationSetting>,
+  input: __S(2624, __c82, 0) as any as S.Schema<PatchUsersSpacesSpaceNotificationSettingRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<SpaceNotificationSetting>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3889,8 +3889,8 @@ export const positionUsersSections: API.OperationMethod<
   PositionUsersSectionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2721, __c85, 1) as any as S.Schema<PositionUsersSectionsRequest>,
-  output: __S(2722, __c85, 2) as any as S.Schema<PositionSectionResponse>,
+  input: __S(2657, __c83, 1) as any as S.Schema<PositionUsersSectionsRequest>,
+  output: __S(2658, __c83, 2) as any as S.Schema<PositionSectionResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3912,8 +3912,8 @@ export const replaceCardsSpacesMessages: API.OperationMethod<
   ReplaceCardsSpacesMessagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2817, __c88, 1) as any as S.Schema<ReplaceCardsSpacesMessagesRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<ReplaceMessageCardsResponse>,
+  input: __S(2753, __c86, 1) as any as S.Schema<ReplaceCardsSpacesMessagesRequest>,
+  output: __S(1568, __c49, 0) as any as S.Schema<ReplaceMessageCardsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3931,8 +3931,8 @@ export const searchSpaces: API.PaginatedOperationMethod<
   GcpOpContext,
   SearchSpacesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<SearchSpacesRequest>,
-  output: __S(2849, __c89, 1) as any as S.Schema<SearchSpacesResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<SearchSpacesRequest>,
+  output: __S(2785, __c87, 1) as any as S.Schema<SearchSpacesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3950,8 +3950,8 @@ export const searchSpacesMessages: API.OperationMethod<
   SearchSpacesMessagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2881, __c90, 1) as any as S.Schema<SearchSpacesMessagesRequest>,
-  output: __S(2884, __c90, 4) as any as S.Schema<SearchMessagesResponse>,
+  input: __S(2817, __c88, 1) as any as S.Schema<SearchSpacesMessagesRequest>,
+  output: __S(2820, __c88, 4) as any as S.Schema<SearchMessagesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3968,8 +3968,8 @@ export const setupSpaces: API.OperationMethod<
   SetupSpacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2913, __c91, 1) as any as S.Schema<SetupSpacesRequest>,
-  output: __S(2345, __c73, 9) as any as S.Schema<Space>,
+  input: __S(2849, __c89, 1) as any as S.Schema<SetupSpacesRequest>,
+  output: __S(2281, __c71, 9) as any as S.Schema<Space>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3991,8 +3991,8 @@ export const updateSpaceReadStateUsersSpaces: API.OperationMethod<
   UpdateSpaceReadStateUsersSpacesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<UpdateSpaceReadStateUsersSpacesRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<SpaceReadState>,
+  input: __S(2880, __c90, 0) as any as S.Schema<UpdateSpaceReadStateUsersSpacesRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<SpaceReadState>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4009,8 +4009,8 @@ export const updateSpacesMessages: API.OperationMethod<
   UpdateSpacesMessagesError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UpdateSpacesMessagesRequest>,
-  output: __S(2291, __c71, 19) as any as S.Schema<Message>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UpdateSpacesMessagesRequest>,
+  output: __S(2227, __c69, 19) as any as S.Schema<Message>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4032,8 +4032,8 @@ export const updateThreadReadStateUsersSpacesThreads: API.OperationMethod<
   UpdateThreadReadStateUsersSpacesThreadsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<UpdateThreadReadStateUsersSpacesThreadsRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<ThreadReadState>,
+  input: __S(2944, __c92, 0) as any as S.Schema<UpdateThreadReadStateUsersSpacesThreadsRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<ThreadReadState>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4050,8 +4050,8 @@ export const uploadMedia: API.OperationMethod<
   UploadMediaError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3041, __c95, 1) as any as S.Schema<UploadMediaRequest>,
-  output: __S(3042, __c95, 2) as any as S.Schema<UploadAttachmentResponse>,
+  input: __S(2977, __c93, 1) as any as S.Schema<UploadMediaRequest>,
+  output: __S(2978, __c93, 2) as any as S.Schema<UploadAttachmentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4086,8 +4086,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           message: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "MessagePin" });
   }
@@ -4097,17 +4097,17 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2291, __c71, 19),
+          __S(2227, __c69, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             threadKey: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             "createMessageNotificationOptions.notificationType": S.optional(
               S.String.pipe(T.Query()),
             ),
-            parent: S.String.pipe(T.Label()),
-            messageReplyOption: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             messageId: S.optional(S.String.pipe(T.Query())),
+            messageReplyOption: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4145,8 +4145,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          emoji: S.optional(__S(2080, __c65, 0)),
-          user: S.optional(__S(1632, __c51, 0)),
+          user: S.optional(__S(1600, __c50, 0)),
+          emoji: S.optional(__S(2016, __c63, 0)),
         }),
       ).annotate({ identifier: "Reaction" });
   }
@@ -4156,7 +4156,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1344, __c42, 0),
+          __S(1312, __c41, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -4196,10 +4196,10 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
+          displayName: S.optional(S.String),
           name: S.optional(S.String),
           sortOrder: S.optional(S.Number),
-          displayName: S.optional(S.String),
-          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleChatV1Section" });
   }
@@ -4223,8 +4223,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
         ),
@@ -4237,8 +4237,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
         ),
@@ -4264,8 +4264,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "DELETE", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
         ),
@@ -4358,9 +4358,9 @@ function __c18(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          spaceView: S.optional(S.String.pipe(T.Query())),
+          users: S.optional(__S(1344, __c42, 0).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          users: S.optional(__S(1376, __c43, 0).pipe(T.Query())),
+          spaceView: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4369,26 +4369,22 @@ function __c18(j: number): any {
           }),
         ),
       ).annotate({ identifier: "FindGroupChatsSpacesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nextPageToken: S.optional(S.String),
+          spaces: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "FindGroupChatsResponse" });
   }
 }
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          nextPageToken: S.optional(S.String),
-          spaces: S.optional(__S(640, __c20, 0)),
-        }),
-      ).annotate({ identifier: "FindGroupChatsResponse" });
+      return S.Array(__S(2281, __c71, 9));
   }
 }
 function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2345, __c73, 9));
-  }
-}
-function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4401,7 +4397,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetCustomEmojisRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4414,7 +4410,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetSpaceReadStateUsersSpacesRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4425,7 +4421,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "SpaceReadState" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4439,35 +4435,35 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetSpacesRequest" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
         ),
       ).annotate({ identifier: "GetSpacesMembersRequest" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          markupSyntax: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          markupSyntax: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
         ),
       ).annotate({ identifier: "GetSpacesMessagesRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4480,7 +4476,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetSpacesMessagesAttachmentsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4493,85 +4489,85 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetSpacesSpaceEventsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          spaces: S.optional(__S(960, __c30, 0)),
+          membership: S.optional(__S(3104, __c97, 0)),
         }),
-      ).annotate({ identifier: "SpaceBatchUpdatedEventData" });
+      ).annotate({ identifier: "MembershipCreatedEventData" });
     case 1:
+      return S.Array(__S(896, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          memberships: S.optional(__S(897, __c28, 1)),
+        }),
+      ).annotate({ identifier: "MembershipBatchCreatedEventData" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           reaction: S.optional(__S(128, __c4, 0)),
         }),
-      ).annotate({ identifier: "ReactionCreatedEventData" });
-    case 2:
-      return S.Array(__S(929, __c29, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          reactions: S.optional(__S(930, __c29, 2)),
-        }),
-      ).annotate({ identifier: "ReactionBatchCreatedEventData" });
+      ).annotate({ identifier: "ReactionDeletedEventData" });
     case 4:
+      return S.Array(__S(2240, __c70, 0));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          membership: S.optional(__S(3168, __c99, 0)),
+          messages: S.optional(__S(900, __c28, 4)),
         }),
-      ).annotate({ identifier: "MembershipCreatedEventData" });
-    case 5:
-      return S.Array(__S(932, __c29, 4));
+      ).annotate({ identifier: "MessageBatchCreatedEventData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          memberships: S.optional(__S(933, __c29, 5)),
+          spaces: S.optional(__S(928, __c29, 0)),
         }),
-      ).annotate({ identifier: "MembershipBatchCreatedEventData" });
+      ).annotate({ identifier: "SpaceBatchUpdatedEventData" });
     case 7:
-      return S.Array(__S(2304, __c72, 0));
+      return S.Array(__S(899, __c28, 3));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(935, __c29, 7)),
+          reactions: S.optional(__S(903, __c28, 7)),
         }),
-      ).annotate({ identifier: "MessageBatchUpdatedEventData" });
+      ).annotate({ identifier: "ReactionBatchDeletedEventData" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          spaceBatchUpdatedEventData: S.optional(__S(928, __c29, 0)),
-          reactionBatchCreatedEventData: S.optional(__S(931, __c29, 3)),
-          membershipBatchCreatedEventData: S.optional(__S(934, __c29, 6)),
-          messageBatchUpdatedEventData: S.optional(__S(936, __c29, 8)),
-          name: S.optional(S.String),
-          membershipDeletedEventData: S.optional(__S(932, __c29, 4)),
-          spaceUpdatedEventData: S.optional(__S(2784, __c87, 0)),
+          membershipBatchCreatedEventData: S.optional(__S(898, __c28, 2)),
+          reactionDeletedEventData: S.optional(__S(899, __c28, 3)),
+          messageBatchCreatedEventData: S.optional(__S(901, __c28, 5)),
+          messageBatchUpdatedEventData: S.optional(__S(901, __c28, 5)),
+          messageBatchDeletedEventData: S.optional(__S(901, __c28, 5)),
+          membershipDeletedEventData: S.optional(__S(896, __c28, 0)),
+          messageUpdatedEventData: S.optional(__S(2240, __c70, 0)),
+          spaceBatchUpdatedEventData: S.optional(__S(902, __c28, 6)),
+          reactionBatchDeletedEventData: S.optional(__S(904, __c28, 8)),
+          messageDeletedEventData: S.optional(__S(2240, __c70, 0)),
+          spaceUpdatedEventData: S.optional(__S(2720, __c85, 0)),
           eventType: S.optional(S.String),
-          messageCreatedEventData: S.optional(__S(2304, __c72, 0)),
-          membershipBatchUpdatedEventData: S.optional(__S(934, __c29, 6)),
-          messageDeletedEventData: S.optional(__S(2304, __c72, 0)),
-          membershipCreatedEventData: S.optional(__S(932, __c29, 4)),
-          messageBatchDeletedEventData: S.optional(__S(936, __c29, 8)),
-          messageBatchCreatedEventData: S.optional(__S(936, __c29, 8)),
+          membershipCreatedEventData: S.optional(__S(896, __c28, 0)),
+          name: S.optional(S.String),
+          reactionBatchCreatedEventData: S.optional(__S(904, __c28, 8)),
+          reactionCreatedEventData: S.optional(__S(899, __c28, 3)),
+          membershipBatchDeletedEventData: S.optional(__S(898, __c28, 2)),
+          membershipBatchUpdatedEventData: S.optional(__S(898, __c28, 2)),
+          messageCreatedEventData: S.optional(__S(2240, __c70, 0)),
+          membershipUpdatedEventData: S.optional(__S(896, __c28, 0)),
           eventTime: S.optional(S.String),
-          reactionBatchDeletedEventData: S.optional(__S(931, __c29, 3)),
-          membershipUpdatedEventData: S.optional(__S(932, __c29, 4)),
-          membershipBatchDeletedEventData: S.optional(__S(934, __c29, 6)),
-          messageUpdatedEventData: S.optional(__S(2304, __c72, 0)),
-          reactionCreatedEventData: S.optional(__S(929, __c29, 1)),
-          reactionDeletedEventData: S.optional(__S(929, __c29, 1)),
         }),
       ).annotate({ identifier: "SpaceEvent" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(2720, __c85, 0));
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4584,7 +4580,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetSpacesThreadsRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4597,7 +4593,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetThreadReadStateUsersSpacesThreadsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4610,35 +4606,35 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetUsersAvailabilityRequest" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.optional(S.String),
-          emoji: S.optional(__S(2080, __c65, 0)),
-          expireTime: S.optional(S.String),
-          ttl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CustomStatus" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           expirationTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DoNotDisturbMetadata" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          emoji: S.optional(__S(2016, __c63, 0)),
+          text: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          ttl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CustomStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
           name: S.optional(S.String),
-          customStatus: S.optional(__S(1088, __c34, 0)),
-          doNotDisturbMetadata: S.optional(__S(1089, __c34, 1)),
+          doNotDisturbMetadata: S.optional(__S(1056, __c33, 0)),
+          state: S.optional(S.String),
+          customStatus: S.optional(__S(1057, __c33, 1)),
         }),
       ).annotate({ identifier: "Availability" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4651,27 +4647,27 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetUsersSpacesSpaceNotificationSettingRequest" });
   }
 }
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          notificationSetting: S.optional(S.String),
+          muteSetting: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SpaceNotificationSetting" });
+  }
+}
 function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          muteSetting: S.optional(S.String),
-          name: S.optional(S.String),
-          notificationSetting: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SpaceNotificationSetting" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4681,14 +4677,36 @@ function __c37(j: number): any {
         ),
       ).annotate({ identifier: "ListCustomEmojisRequest" });
     case 1:
-      return S.Array(__S(2401, __c75, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customEmojis: S.optional(__S(1185, __c37, 1)),
+          customEmojis: S.optional(__S(1153, __c36, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListCustomEmojisResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "v1/spaces", baseUrl: "https://chat.googleapis.com/" }),
+        ),
+      ).annotate({ identifier: "ListSpacesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          spaces: S.optional(__S(608, __c19, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListSpacesResponse" });
   }
 }
 function __c38(j: number): any {
@@ -4697,28 +4715,13 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "v1/spaces", baseUrl: "https://chat.googleapis.com/" }),
-        ),
-      ).annotate({ identifier: "ListSpacesRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.optional(S.String.pipe(T.Query())),
           showInvited: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          showGroups: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          showGroups: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4730,32 +4733,32 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          memberships: S.optional(__S(1248, __c39, 0)),
           nextPageToken: S.optional(S.String),
-          memberships: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "ListMembershipsResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(3104, __c97, 0));
   }
 }
 function __c40(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3168, __c99, 0));
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           chunkToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          streamContentChunks: S.optional(__S(1569, __c49, 1)),
           progressText: S.optional(S.String),
+          streamContentChunks: S.optional(__S(1537, __c48, 1)),
         }),
       ).annotate({ identifier: "AppendStreamMessageContentRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1312, __c41, 0),
+          __S(1280, __c40, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -4770,25 +4773,38 @@ function __c41(j: number): any {
       ).annotate({ identifier: "AppendStreamMessageContentSpacesStreamMessagesRequest" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextChunkToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          referencedMessage: S.optional(S.String),
-          streamContentChunks: S.optional(__S(1569, __c49, 1)),
-          progressText: S.optional(S.String),
           markupSyntax: S.optional(S.String),
           name: S.optional(S.String),
+          nextChunkToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          referencedMessage: S.optional(S.String),
+          streamContentChunks: S.optional(__S(1537, __c48, 1)),
+          progressText: S.optional(S.String),
         }),
       ).annotate({ identifier: "StreamMessage" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c43(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          weight: S.optional(S.Number),
+          grade: S.optional(S.Number),
+          fill: S.optional(S.Boolean),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1MaterialIcon" });
   }
 }
 function __c44(j: number): any {
@@ -4796,12 +4812,240 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          grade: S.optional(S.Number),
-          weight: S.optional(S.Number),
-          name: S.optional(S.String),
-          fill: S.optional(S.Boolean),
+          imageType: S.optional(S.String),
+          title: S.optional(S.String),
+          imageAltText: S.optional(S.String),
+          subtitle: S.optional(S.String),
+          imageUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1MaterialIcon" });
+      ).annotate({ identifier: "GoogleAppsCardV1CardHeader" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1ActionParameter" });
+    case 2:
+      return S.Array(__S(1409, __c44, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          allWidgetsAreRequired: S.optional(S.Boolean),
+          requiredWidgets: S.optional(__S(1344, __c42, 0)),
+          function: S.optional(S.String),
+          interaction: S.optional(S.String),
+          parameters: S.optional(__S(1410, __c44, 2)),
+          loadIndicator: S.optional(S.String),
+          persistValues: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1Action" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          onClose: S.optional(S.String),
+          url: S.optional(S.String),
+          openAs: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1OpenLink" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          imageType: S.optional(S.String),
+          materialIcon: S.optional(__S(1376, __c43, 0)),
+          knownIcon: S.optional(S.String),
+          iconUrl: S.optional(S.String),
+          altText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1Icon" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          onClick: S.optional(S.suspend(() => __S(1417, __c44, 9))),
+          startIcon: S.optional(__S(1413, __c44, 5)),
+          disabled: S.optional(S.Boolean),
+          text: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1OverflowMenuItem" });
+    case 7:
+      return S.Array(__S(1414, __c44, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          items: S.optional(__S(1415, __c44, 7)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1OverflowMenu" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(__S(1411, __c44, 3)),
+          openLink: S.optional(__S(1412, __c44, 4)),
+          openDynamicLinkAction: S.optional(__S(1411, __c44, 3)),
+          overflowMenu: S.optional(__S(1416, __c44, 8)),
+          card: S.optional(S.suspend(() => __S(1480, __c46, 8))),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1OnClick" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          onClick: S.optional(__S(1417, __c44, 9)),
+          actionLabel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1CardAction" });
+    case 11:
+      return S.Array(__S(1418, __c44, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          alpha: S.optional(S.Number),
+          red: S.optional(S.Number),
+          blue: S.optional(S.Number),
+          green: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Color" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          icon: S.optional(__S(1413, __c44, 5)),
+          disabled: S.optional(S.Boolean),
+          altText: S.optional(S.String),
+          onClick: S.optional(__S(1417, __c44, 9)),
+          type: S.optional(S.String),
+          text: S.optional(S.String),
+          color: S.optional(__S(1420, __c44, 12)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1Button" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          expandButton: S.optional(__S(1421, __c44, 13)),
+          horizontalAlignment: S.optional(S.String),
+          collapseButton: S.optional(__S(1421, __c44, 13)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1CollapseControl" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          defaultToCurrentSpace: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SpaceDataSource" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          spaceDataSource: S.optional(__S(1423, __c44, 15)),
+        }),
+      ).annotate({ identifier: "ChatClientDataSourceMarkup" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          includeVariables: S.optional(S.Boolean),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkflowDataSourceMarkup" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          chatDataSource: S.optional(__S(1424, __c44, 16)),
+          workflowDataSource: S.optional(__S(1425, __c44, 17)),
+        }),
+      ).annotate({ identifier: "HostAppDataSourceMarkup" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          valueMsEpoch: S.optional(S.String),
+          name: S.optional(S.String),
+          onChangeAction: S.optional(__S(1411, __c44, 3)),
+          type: S.optional(S.String),
+          hostAppDataSource: S.optional(__S(1426, __c44, 18)),
+          timezoneOffsetDate: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1DateTimePicker" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          textSyntax: S.optional(S.String),
+          maxLines: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1TextParagraph" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          selected: S.optional(S.Boolean),
+          controlType: S.optional(S.String),
+          onChangeAction: S.optional(__S(1411, __c44, 3)),
+          value: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1SwitchControl" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          wrapText: S.optional(S.Boolean),
+          icon: S.optional(__S(1413, __c44, 5)),
+          bottomLabel: S.optional(S.String),
+          text: S.optional(S.String),
+          startIcon: S.optional(__S(1413, __c44, 5)),
+          switchControl: S.optional(__S(1429, __c44, 21)),
+          topLabelText: S.optional(__S(1428, __c44, 20)),
+          topLabel: S.optional(S.String),
+          contentText: S.optional(__S(1428, __c44, 20)),
+          button: S.optional(__S(1421, __c44, 13)),
+          endIcon: S.optional(__S(1413, __c44, 5)),
+          startIconVerticalAlignment: S.optional(S.String),
+          onClick: S.optional(__S(1417, __c44, 9)),
+          bottomLabelText: S.optional(__S(1428, __c44, 20)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1DecoratedText" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          onClick: S.optional(__S(1417, __c44, 9)),
+          imageUrl: S.optional(S.String),
+          altText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1Image" });
+    case 24:
+      return S.Array(__S(1421, __c44, 13));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          buttons: S.optional(__S(1432, __c44, 24)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1ButtonList" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          textParagraph: S.optional(__S(1428, __c44, 20)),
+          image: S.optional(__S(1431, __c44, 23)),
+          buttonList: S.optional(__S(1433, __c44, 25)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1NestedWidget" });
+    case 27:
+      return S.Array(__S(1434, __c44, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          footerWidgets: S.optional(__S(1435, __c44, 27)),
+          widgets: S.optional(__S(1435, __c44, 27)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1CarouselCard" });
+    case 29:
+      return S.Array(__S(1436, __c44, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          carouselCards: S.optional(__S(1437, __c44, 29)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1Carousel" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          aspectRatio: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1ImageCropStyle" });
   }
 }
 function __c45(j: number): any {
@@ -4809,201 +5053,229 @@ function __c45(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
+          strokeColor: S.optional(__S(1420, __c44, 12)),
+          cornerRadius: S.optional(S.Number),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Footer" });
+      ).annotate({ identifier: "GoogleAppsCardV1BorderStyle" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          materialIcon: S.optional(__S(1408, __c44, 0)),
-          imageType: S.optional(S.String),
-          iconUrl: S.optional(S.String),
           altText: S.optional(S.String),
-          knownIcon: S.optional(S.String),
+          imageUri: S.optional(S.String),
+          cropStyle: S.optional(__S(1439, __c44, 31)),
+          borderStyle: S.optional(__S(1440, __c45, 0)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Icon" });
+      ).annotate({ identifier: "GoogleAppsCardV1ImageComponent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          startIcon: S.optional(__S(1441, __c45, 1)),
-          disabled: S.optional(S.Boolean),
-          text: S.optional(S.String),
-          onClick: S.optional(S.suspend(() => __S(1509, __c47, 5))),
+          image: S.optional(__S(1441, __c45, 1)),
+          title: S.optional(S.String),
+          layout: S.optional(S.String),
+          subtitle: S.optional(S.String),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1OverflowMenuItem" });
+      ).annotate({ identifier: "GoogleAppsCardV1GridItem" });
     case 3:
       return S.Array(__S(1442, __c45, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          onClick: S.optional(__S(1417, __c44, 9)),
+          columnCount: S.optional(S.Number),
+          title: S.optional(S.String),
           items: S.optional(__S(1443, __c45, 3)),
+          borderStyle: S.optional(__S(1440, __c45, 0)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1OverflowMenu" });
+      ).annotate({ identifier: "GoogleAppsCardV1Grid" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          value: S.optional(S.String),
+          hostAppDataSource: S.optional(__S(1426, __c44, 18)),
+          commonDataSource: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1ActionParameter" });
+      ).annotate({ identifier: "GoogleAppsCardV1PlatformDataSource" });
     case 6:
-      return S.Array(__S(1445, __c45, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          function: S.optional(S.String),
-          requiredWidgets: S.optional(__S(1376, __c43, 0)),
-          allWidgetsAreRequired: S.optional(S.Boolean),
-          loadIndicator: S.optional(S.String),
-          interaction: S.optional(S.String),
-          parameters: S.optional(__S(1446, __c45, 6)),
-          persistValues: S.optional(S.Boolean),
+          minCharactersTrigger: S.optional(S.Number),
+          platformDataSource: S.optional(__S(1445, __c45, 5)),
+          remoteDataSource: S.optional(__S(1411, __c44, 3)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Action" });
+      ).annotate({ identifier: "GoogleAppsCardV1DataSourceConfig" });
+    case 7:
+      return S.Array(__S(1446, __c45, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          visibility: S.optional(S.String),
+          text: S.optional(S.String),
+          value: S.optional(S.String),
+          startIconUri: S.optional(S.String),
+          bottomText: S.optional(S.String),
+          selected: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1UpdateVisibilityAction" });
+      ).annotate({ identifier: "GoogleAppsCardV1SelectionItem" });
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          updateVisibilityAction: S.optional(__S(1448, __c45, 8)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1CommonWidgetAction" });
+      return S.Array(__S(1448, __c45, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          actionRuleId: S.optional(S.String),
+          label: S.optional(S.String),
+          platformDataSource: S.optional(__S(1445, __c45, 5)),
+          type: S.optional(S.String),
+          multiSelectMaxSelectedItems: S.optional(S.Number),
+          dataSourceConfigs: S.optional(__S(1447, __c45, 7)),
+          name: S.optional(S.String),
+          onChangeAction: S.optional(__S(1411, __c44, 3)),
+          multiSelectMinQueryLength: S.optional(S.Number),
+          items: S.optional(__S(1449, __c45, 9)),
+          externalDataSource: S.optional(__S(1411, __c44, 3)),
+          hintText: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Trigger" });
+      ).annotate({ identifier: "GoogleAppsCardV1SelectionInput" });
     case 11:
-      return S.Array(__S(1450, __c45, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          commonWidgetAction: S.optional(__S(1449, __c45, 9)),
-          postEventTriggers: S.optional(__S(1451, __c45, 11)),
-          actionRuleId: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          altText: S.optional(S.String),
+          onClick: S.optional(__S(1417, __c44, 9)),
+          icon: S.optional(__S(1413, __c44, 5)),
+          disabled: S.optional(S.Boolean),
+          label: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1EventAction" });
+      ).annotate({ identifier: "GoogleAppsCardV1Chip" });
+    case 12:
+      return S.Array(__S(1451, __c45, 11));
     case 13:
-      return S.Array(__S(1452, __c45, 12));
+      return S.suspend(() =>
+        S.Struct({
+          chips: S.optional(__S(1452, __c45, 12)),
+          layout: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1ChipList" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          conditionType: S.optional(S.String),
+          text: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1ExpressionDataCondition" });
+      ).annotate({ identifier: "GoogleAppsCardV1SuggestionItem" });
     case 15:
+      return S.Array(__S(1454, __c45, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          expressionDataCondition: S.optional(__S(1454, __c45, 14)),
-          actionRuleId: S.optional(S.String),
+          items: S.optional(__S(1455, __c45, 15)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Condition" });
-    case 16:
-      return S.Array(__S(1455, __c45, 15));
+      ).annotate({ identifier: "GoogleAppsCardV1Suggestions" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          expression: S.optional(S.String),
-          eventActions: S.optional(__S(1453, __c45, 13)),
-          conditions: S.optional(__S(1456, __c45, 16)),
+          characterLimit: S.optional(S.Number),
+          inputType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1ExpressionData" });
+      ).annotate({ identifier: "GoogleAppsCardV1Validation" });
     case 18:
-      return S.Array(__S(1457, __c45, 17));
+      return S.suspend(() =>
+        S.Struct({
+          initialSuggestions: S.optional(__S(1456, __c45, 16)),
+          type: S.optional(S.String),
+          value: S.optional(S.String),
+          autoCompleteAction: S.optional(__S(1411, __c44, 3)),
+          hintText: S.optional(S.String),
+          validation: S.optional(__S(1457, __c45, 17)),
+          hostAppDataSource: S.optional(__S(1426, __c44, 18)),
+          onChangeAction: S.optional(__S(1411, __c44, 3)),
+          label: S.optional(S.String),
+          name: S.optional(S.String),
+          placeholderText: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1TextInput" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          onClick: S.optional(S.suspend(() => __S(1509, __c47, 5))),
-          actionLabel: S.optional(S.String),
+          textParagraph: S.optional(__S(1428, __c44, 20)),
+          decoratedText: S.optional(__S(1430, __c44, 22)),
+          buttonList: S.optional(__S(1433, __c44, 25)),
+          image: S.optional(__S(1431, __c44, 23)),
+          textInput: S.optional(__S(1458, __c45, 18)),
+          chipList: S.optional(__S(1453, __c45, 13)),
+          selectionInput: S.optional(__S(1450, __c45, 10)),
+          dateTimePicker: S.optional(__S(1427, __c44, 19)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1CardAction" });
+      ).annotate({ identifier: "GoogleAppsCardV1Widgets" });
     case 20:
       return S.Array(__S(1459, __c45, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          secondaryButton: S.optional(S.suspend(() => __S(1510, __c47, 6))),
-          primaryButton: S.optional(S.suspend(() => __S(1510, __c47, 6))),
+          verticalAlignment: S.optional(S.String),
+          widgets: S.optional(__S(1460, __c45, 20)),
+          horizontalSizeStyle: S.optional(S.String),
+          horizontalAlignment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1CardFixedFooter" });
+      ).annotate({ identifier: "GoogleAppsCardV1Column" });
     case 22:
-      return S.suspend(() =>
-        S.Struct({
-          inputType: S.optional(S.String),
-          characterLimit: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1Validation" });
+      return S.Array(__S(1461, __c45, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          defaultToCurrentSpace: S.optional(S.Boolean),
+          columnItems: S.optional(__S(1462, __c45, 22)),
         }),
-      ).annotate({ identifier: "SpaceDataSource" });
+      ).annotate({ identifier: "GoogleAppsCardV1Columns" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          spaceDataSource: S.optional(__S(1463, __c45, 23)),
+          actionRuleId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ChatClientDataSourceMarkup" });
+      ).annotate({ identifier: "GoogleAppsCardV1Trigger" });
     case 25:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          includeVariables: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "WorkflowDataSourceMarkup" });
+      return S.Array(__S(1464, __c45, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          chatDataSource: S.optional(__S(1464, __c45, 24)),
-          workflowDataSource: S.optional(__S(1465, __c45, 25)),
+          visibility: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HostAppDataSourceMarkup" });
+      ).annotate({ identifier: "GoogleAppsCardV1UpdateVisibilityAction" });
     case 27:
-      return S.Array(__S(1440, __c45, 0));
+      return S.suspend(() =>
+        S.Struct({
+          updateVisibilityAction: S.optional(__S(1466, __c45, 26)),
+        }),
+      ).annotate({ identifier: "GoogleAppsCardV1CommonWidgetAction" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(1467, __c45, 27)),
+          actionRuleId: S.optional(S.String),
+          postEventTriggers: S.optional(__S(1465, __c45, 25)),
+          commonWidgetAction: S.optional(__S(1467, __c45, 27)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Suggestions" });
+      ).annotate({ identifier: "GoogleAppsCardV1EventAction" });
     case 29:
-      return S.suspend(() =>
-        S.Struct({
-          validation: S.optional(__S(1462, __c45, 22)),
-          hostAppDataSource: S.optional(__S(1466, __c45, 26)),
-          onChangeAction: S.optional(__S(1447, __c45, 7)),
-          value: S.optional(S.String),
-          label: S.optional(S.String),
-          placeholderText: S.optional(S.String),
-          type: S.optional(S.String),
-          hintText: S.optional(S.String),
-          name: S.optional(S.String),
-          initialSuggestions: S.optional(__S(1468, __c45, 28)),
-          autoCompleteAction: S.optional(__S(1447, __c45, 7)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1TextInput" });
+      return S.Array(__S(1468, __c45, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
-          imageUrl: S.optional(S.String),
-          onClick: S.optional(S.suspend(() => __S(1509, __c47, 5))),
-          altText: S.optional(S.String),
+          dateTimePicker: S.optional(__S(1427, __c44, 19)),
+          textParagraph: S.optional(__S(1428, __c44, 20)),
+          decoratedText: S.optional(__S(1430, __c44, 22)),
+          carousel: S.optional(__S(1438, __c44, 30)),
+          image: S.optional(__S(1431, __c44, 23)),
+          divider: S.optional(__S(1568, __c49, 0)),
+          visibility: S.optional(S.String),
+          buttonList: S.optional(__S(1433, __c44, 25)),
+          grid: S.optional(__S(1444, __c45, 4)),
+          selectionInput: S.optional(__S(1450, __c45, 10)),
+          horizontalAlignment: S.optional(S.String),
+          id: S.optional(S.String),
+          chipList: S.optional(__S(1453, __c45, 13)),
+          columns: S.optional(__S(1463, __c45, 23)),
+          eventActions: S.optional(__S(1469, __c45, 29)),
+          textInput: S.optional(__S(1458, __c45, 18)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Image" });
+      ).annotate({ identifier: "GoogleAppsCardV1Widget" });
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          hostAppDataSource: S.optional(__S(1466, __c45, 26)),
-          commonDataSource: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1PlatformDataSource" });
+      return S.Array(__S(1470, __c45, 30));
   }
 }
 function __c46(j: number): any {
@@ -5011,253 +5283,71 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          remoteDataSource: S.optional(__S(1447, __c45, 7)),
-          platformDataSource: S.optional(__S(1471, __c45, 31)),
-          minCharactersTrigger: S.optional(S.Number),
+          collapsible: S.optional(S.Boolean),
+          id: S.optional(S.String),
+          collapseControl: S.optional(__S(1422, __c44, 14)),
+          header: S.optional(S.String),
+          uncollapsibleWidgetsCount: S.optional(S.Number),
+          widgets: S.optional(__S(1471, __c45, 31)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1DataSourceConfig" });
+      ).annotate({ identifier: "GoogleAppsCardV1Section" });
     case 1:
       return S.Array(__S(1472, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          selected: S.optional(S.Boolean),
-          bottomText: S.optional(S.String),
-          startIconUri: S.optional(S.String),
-          value: S.optional(S.String),
-          text: S.optional(S.String),
+          conditionType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1SelectionItem" });
+      ).annotate({ identifier: "GoogleAppsCardV1ExpressionDataCondition" });
     case 3:
-      return S.Array(__S(1474, __c46, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          externalDataSource: S.optional(__S(1447, __c45, 7)),
-          platformDataSource: S.optional(__S(1471, __c45, 31)),
-          dataSourceConfigs: S.optional(__S(1473, __c46, 1)),
-          label: S.optional(S.String),
-          type: S.optional(S.String),
-          multiSelectMinQueryLength: S.optional(S.Number),
-          multiSelectMaxSelectedItems: S.optional(S.Number),
-          items: S.optional(__S(1475, __c46, 3)),
-          name: S.optional(S.String),
-          hintText: S.optional(S.String),
-          onChangeAction: S.optional(__S(1447, __c45, 7)),
+          expressionDataCondition: S.optional(__S(1474, __c46, 2)),
+          actionRuleId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1SelectionInput" });
+      ).annotate({ identifier: "GoogleAppsCardV1Condition" });
+    case 4:
+      return S.Array(__S(1475, __c46, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          blue: S.optional(S.Number),
-          red: S.optional(S.Number),
-          alpha: S.optional(S.Number),
-          green: S.optional(S.Number),
+          expression: S.optional(S.String),
+          conditions: S.optional(__S(1476, __c46, 4)),
+          id: S.optional(S.String),
+          eventActions: S.optional(__S(1469, __c45, 29)),
         }),
-      ).annotate({ identifier: "Color" });
+      ).annotate({ identifier: "GoogleAppsCardV1ExpressionData" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          cornerRadius: S.optional(S.Number),
-          strokeColor: S.optional(__S(1477, __c46, 5)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1BorderStyle" });
+      return S.Array(__S(1477, __c46, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          aspectRatio: S.optional(S.Number),
+          secondaryButton: S.optional(__S(1421, __c44, 13)),
+          primaryButton: S.optional(__S(1421, __c44, 13)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1ImageCropStyle" });
+      ).annotate({ identifier: "GoogleAppsCardV1CardFixedFooter" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          cropStyle: S.optional(__S(1479, __c46, 7)),
-          imageUri: S.optional(S.String),
-          borderStyle: S.optional(__S(1478, __c46, 6)),
-          altText: S.optional(S.String),
+          header: S.optional(__S(1408, __c44, 0)),
+          peekCardHeader: S.optional(__S(1408, __c44, 0)),
+          displayStyle: S.optional(S.String),
+          cardActions: S.optional(__S(1419, __c44, 11)),
+          sections: S.optional(__S(1473, __c46, 1)),
+          sectionDividerStyle: S.optional(S.String),
+          expressionData: S.optional(__S(1478, __c46, 6)),
+          name: S.optional(S.String),
+          fixedFooter: S.optional(__S(1479, __c46, 7)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1ImageComponent" });
+      ).annotate({ identifier: "GoogleAppsCardV1Card" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          layout: S.optional(S.String),
-          id: S.optional(S.String),
-          image: S.optional(__S(1480, __c46, 8)),
-          subtitle: S.optional(S.String),
-          title: S.optional(S.String),
+          cardId: S.optional(S.String),
+          ownerUser: S.optional(__S(1600, __c50, 0)),
+          card: S.optional(__S(1480, __c46, 8)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1GridItem" });
-    case 10:
-      return S.Array(__S(1481, __c46, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.optional(S.String),
-          borderStyle: S.optional(__S(1478, __c46, 6)),
-          columnCount: S.optional(S.Number),
-          onClick: S.optional(S.suspend(() => __S(1509, __c47, 5))),
-          items: S.optional(__S(1482, __c46, 10)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1Grid" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          disabled: S.optional(S.Boolean),
-          icon: S.optional(__S(1441, __c45, 1)),
-          onClick: S.optional(S.suspend(() => __S(1509, __c47, 5))),
-          altText: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1Chip" });
-    case 13:
-      return S.Array(__S(1484, __c46, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          layout: S.optional(S.String),
-          chips: S.optional(__S(1485, __c46, 13)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1ChipList" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.optional(S.String),
-          maxLines: S.optional(S.Number),
-          textSyntax: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1TextParagraph" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          selected: S.optional(S.Boolean),
-          value: S.optional(S.String),
-          onChangeAction: S.optional(__S(1447, __c45, 7)),
-          name: S.optional(S.String),
-          controlType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1SwitchControl" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          onClick: S.optional(S.suspend(() => __S(1509, __c47, 5))),
-          endIcon: S.optional(__S(1441, __c45, 1)),
-          topLabelText: S.optional(__S(1487, __c46, 15)),
-          icon: S.optional(__S(1441, __c45, 1)),
-          bottomLabelText: S.optional(__S(1487, __c46, 15)),
-          startIconVerticalAlignment: S.optional(S.String),
-          bottomLabel: S.optional(S.String),
-          wrapText: S.optional(S.Boolean),
-          text: S.optional(S.String),
-          startIcon: S.optional(__S(1441, __c45, 1)),
-          switchControl: S.optional(__S(1488, __c46, 16)),
-          contentText: S.optional(__S(1487, __c46, 15)),
-          topLabel: S.optional(S.String),
-          button: S.optional(S.suspend(() => __S(1510, __c47, 6))),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1DecoratedText" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          label: S.optional(S.String),
-          timezoneOffsetDate: S.optional(S.Number),
-          valueMsEpoch: S.optional(S.String),
-          hostAppDataSource: S.optional(__S(1466, __c45, 26)),
-          type: S.optional(S.String),
-          name: S.optional(S.String),
-          onChangeAction: S.optional(__S(1447, __c45, 7)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1DateTimePicker" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          textInput: S.optional(__S(1469, __c45, 29)),
-          image: S.optional(__S(1470, __c45, 30)),
-          buttonList: S.optional(S.suspend(() => __S(1512, __c47, 8))),
-          chipList: S.optional(__S(1486, __c46, 14)),
-          textParagraph: S.optional(__S(1487, __c46, 15)),
-          decoratedText: S.optional(__S(1489, __c46, 17)),
-          selectionInput: S.optional(__S(1476, __c46, 4)),
-          dateTimePicker: S.optional(__S(1490, __c46, 18)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1Widgets" });
-    case 20:
-      return S.Array(__S(1491, __c46, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          widgets: S.optional(__S(1492, __c46, 20)),
-          horizontalAlignment: S.optional(S.String),
-          horizontalSizeStyle: S.optional(S.String),
-          verticalAlignment: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1Column" });
-    case 22:
-      return S.Array(__S(1493, __c46, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          columnItems: S.optional(__S(1494, __c46, 22)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1Columns" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          image: S.optional(__S(1470, __c45, 30)),
-          buttonList: S.optional(S.suspend(() => __S(1512, __c47, 8))),
-          textParagraph: S.optional(__S(1487, __c46, 15)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1NestedWidget" });
-    case 25:
-      return S.Array(__S(1496, __c46, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          footerWidgets: S.optional(__S(1497, __c46, 25)),
-          widgets: S.optional(__S(1497, __c46, 25)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1CarouselCard" });
-    case 27:
-      return S.Array(__S(1498, __c46, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          carouselCards: S.optional(__S(1499, __c46, 27)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1Carousel" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          buttonList: S.optional(S.suspend(() => __S(1512, __c47, 8))),
-          textInput: S.optional(__S(1469, __c45, 29)),
-          horizontalAlignment: S.optional(S.String),
-          visibility: S.optional(S.String),
-          image: S.optional(__S(1470, __c45, 30)),
-          selectionInput: S.optional(__S(1476, __c46, 4)),
-          grid: S.optional(__S(1483, __c46, 11)),
-          columns: S.optional(__S(1495, __c46, 23)),
-          carousel: S.optional(__S(1500, __c46, 28)),
-          chipList: S.optional(__S(1486, __c46, 14)),
-          decoratedText: S.optional(__S(1489, __c46, 17)),
-          textParagraph: S.optional(__S(1487, __c46, 15)),
-          dateTimePicker: S.optional(__S(1490, __c46, 18)),
-          eventActions: S.optional(__S(1453, __c45, 13)),
-          id: S.optional(S.String),
-          divider: S.optional(__S(1600, __c50, 0)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1Widget" });
-    case 30:
-      return S.Array(__S(1501, __c46, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          expandButton: S.optional(S.suspend(() => __S(1510, __c47, 6))),
-          horizontalAlignment: S.optional(S.String),
-          collapseButton: S.optional(S.suspend(() => __S(1510, __c47, 6))),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1CollapseControl" });
+      ).annotate({ identifier: "CardWithId" });
   }
 }
 function __c47(j: number): any {
@@ -5265,86 +5355,47 @@ function __c47(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uncollapsibleWidgetsCount: S.optional(S.Number),
-          header: S.optional(S.String),
-          id: S.optional(S.String),
-          widgets: S.optional(__S(1502, __c46, 30)),
-          collapsible: S.optional(S.Boolean),
-          collapseControl: S.optional(__S(1503, __c46, 31)),
+          description: S.optional(S.String),
+          title: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Section" });
+      ).annotate({ identifier: "Step" });
     case 1:
-      return S.Array(__S(1504, __c47, 0));
+      return S.suspend(() =>
+        S.Struct({
+          buttonList: S.optional(__S(1433, __c44, 25)),
+        }),
+      ).annotate({ identifier: "AccessoryWidget" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          imageType: S.optional(S.String),
-          subtitle: S.optional(S.String),
-          title: S.optional(S.String),
-          imageUrl: S.optional(S.String),
-          imageAltText: S.optional(S.String),
+          imageUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1CardHeader" });
+      ).annotate({ identifier: "ElementsImage" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          expressionData: S.optional(__S(1458, __c45, 18)),
-          sectionDividerStyle: S.optional(S.String),
-          name: S.optional(S.String),
-          displayStyle: S.optional(S.String),
-          cardActions: S.optional(__S(1460, __c45, 20)),
-          fixedFooter: S.optional(__S(1461, __c45, 21)),
-          sections: S.optional(__S(1505, __c47, 1)),
-          peekCardHeader: S.optional(__S(1506, __c47, 2)),
-          header: S.optional(__S(1506, __c47, 2)),
+          text: S.optional(S.String),
+          imagePreview: S.optional(__S(1506, __c47, 2)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Card" });
+      ).annotate({ identifier: "Snippet" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          onClose: S.optional(S.String),
-          openAs: S.optional(S.String),
+          uri: S.optional(S.String),
+          title: S.optional(S.String),
+          footer: S.optional(__S(1454, __c45, 14)),
+          snippet: S.optional(__S(1507, __c47, 3)),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1OpenLink" });
+      ).annotate({ identifier: "CitedSource" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          overflowMenu: S.optional(__S(1444, __c45, 4)),
-          openDynamicLinkAction: S.optional(__S(1447, __c45, 7)),
-          action: S.optional(__S(1447, __c45, 7)),
-          card: S.optional(__S(1507, __c47, 3)),
-          openLink: S.optional(__S(1508, __c47, 4)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1OnClick" });
+      return S.Array(__S(1508, __c47, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
-          onClick: S.optional(__S(1509, __c47, 5)),
-          altText: S.optional(S.String),
-          color: S.optional(__S(1477, __c46, 5)),
-          icon: S.optional(__S(1441, __c45, 1)),
-          type: S.optional(S.String),
-          text: S.optional(S.String),
+          citedSources: S.optional(__S(1509, __c47, 5)),
+          id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleAppsCardV1Button" });
-    case 7:
-      return S.Array(__S(1510, __c47, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          buttons: S.optional(__S(1511, __c47, 7)),
-        }),
-      ).annotate({ identifier: "GoogleAppsCardV1ButtonList" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          cardId: S.optional(S.String),
-          card: S.optional(__S(1507, __c47, 3)),
-          ownerUser: S.optional(__S(1632, __c51, 0)),
-        }),
-      ).annotate({ identifier: "CardWithId" });
+      ).annotate({ identifier: "Citation" });
   }
 }
 function __c48(j: number): any {
@@ -5352,70 +5403,38 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imageUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ElementsImage" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
+          step: S.optional(__S(1504, __c47, 0)),
+          card: S.optional(__S(1481, __c46, 9)),
+          accessoryWidget: S.optional(__S(1505, __c47, 1)),
+          citedSource: S.optional(__S(1508, __c47, 4)),
+          citation: S.optional(__S(1510, __c47, 6)),
           text: S.optional(S.String),
-          imagePreview: S.optional(__S(1536, __c48, 0)),
         }),
-      ).annotate({ identifier: "Snippet" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          snippet: S.optional(__S(1537, __c48, 1)),
-          footer: S.optional(__S(1440, __c45, 0)),
-          title: S.optional(S.String),
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CitedSource" });
-    case 3:
-      return S.Array(__S(1538, __c48, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          citedSources: S.optional(__S(1539, __c48, 3)),
-        }),
-      ).annotate({ identifier: "Citation" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Step" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          buttonList: S.optional(__S(1512, __c47, 8)),
-        }),
-      ).annotate({ identifier: "AccessoryWidget" });
+      ).annotate({ identifier: "StreamContentChunk" });
+    case 1:
+      return S.Array(__S(1536, __c48, 0));
   }
 }
 function __c49(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          citation: S.optional(__S(1540, __c48, 4)),
-          citedSource: S.optional(__S(1538, __c48, 2)),
-          step: S.optional(__S(1541, __c48, 5)),
-          accessoryWidget: S.optional(__S(1542, __c48, 6)),
-          text: S.optional(S.String),
-          card: S.optional(__S(1513, __c47, 9)),
-        }),
-      ).annotate({ identifier: "StreamContentChunk" });
-    case 1:
-      return S.Array(__S(1568, __c49, 0));
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "GoogleAppsCardV1Divider" });
   }
 }
 function __c50(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "GoogleAppsCardV1Divider" });
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+          displayName: S.optional(S.String),
+          isAnonymous: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          domainId: S.optional(S.String),
+          avatarUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "User" });
   }
 }
 function __c51(j: number): any {
@@ -5423,25 +5442,9 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
-          domainId: S.optional(S.String),
-          avatarUrl: S.optional(S.String),
-          type: S.optional(S.String),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          isAnonymous: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "User" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5456,24 +5459,24 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          messagePins: S.optional(__S(1633, __c51, 1)),
           nextPageToken: S.optional(S.String),
-          messagePins: S.optional(__S(1665, __c52, 1)),
         }),
       ).annotate({ identifier: "ListMessagePinsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          markupSyntax: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          markupSyntax: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           showDeleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5484,25 +5487,25 @@ function __c53(j: number): any {
         ),
       ).annotate({ identifier: "ListSpacesMessagesRequest" });
     case 1:
-      return S.Array(__S(2291, __c71, 19));
+      return S.Array(__S(2227, __c69, 19));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          messages: S.optional(__S(1697, __c53, 1)),
+          messages: S.optional(__S(1665, __c52, 1)),
         }),
       ).annotate({ identifier: "ListMessagesResponse" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5517,22 +5520,22 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reactions: S.optional(__S(1729, __c54, 1)),
           nextPageToken: S.optional(S.String),
+          reactions: S.optional(__S(1697, __c53, 1)),
         }),
       ).annotate({ identifier: "ListReactionsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5542,24 +5545,24 @@ function __c55(j: number): any {
         ),
       ).annotate({ identifier: "ListSpacesSpaceEventsRequest" });
     case 1:
-      return S.Array(__S(937, __c29, 9));
+      return S.Array(__S(905, __c28, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          spaceEvents: S.optional(__S(1761, __c55, 1)),
+          spaceEvents: S.optional(__S(1729, __c54, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSpaceEventsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5570,24 +5573,24 @@ function __c56(j: number): any {
         ),
       ).annotate({ identifier: "ListSpacesThreadsRequest" });
     case 1:
-      return S.Array(__S(2178, __c68, 2));
+      return S.Array(__S(2114, __c66, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          threads: S.optional(__S(1793, __c56, 1)),
           nextPageToken: S.optional(S.String),
+          threads: S.optional(__S(1761, __c55, 1)),
         }),
       ).annotate({ identifier: "ListThreadsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5603,21 +5606,21 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          sections: S.optional(__S(1825, __c57, 1)),
+          sections: S.optional(__S(1793, __c56, 1)),
         }),
       ).annotate({ identifier: "ListSectionsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5627,14 +5630,25 @@ function __c58(j: number): any {
         ),
       ).annotate({ identifier: "ListUsersSectionsItemsRequest" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(1856, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sectionItems: S.optional(__S(1857, __c58, 1)),
+          sectionItems: S.optional(__S(1825, __c57, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSectionItemsResponse" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          space: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SectionItem" });
   }
 }
 function __c59(j: number): any {
@@ -5642,18 +5656,14 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          space: S.optional(S.String),
+          expireTime: S.optional(S.String),
+          ttl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SectionItem" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "MarkAsActiveRequest" });
+    case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(1952, __c61, 0),
+          __S(1888, __c59, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5668,25 +5678,14 @@ function __c60(j: number): any {
       ).annotate({ identifier: "MarkAsActiveUsersAvailabilityRequest" });
   }
 }
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ttl: S.optional(S.String),
-          expireTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MarkAsActiveRequest" });
-  }
-}
-function __c62(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(1600, __c50, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1568, __c49, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5697,9 +5696,16 @@ function __c62(j: number): any {
       ).annotate({ identifier: "MarkAsAwayUsersAvailabilityRequest" });
   }
 }
-function __c63(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ttl: S.optional(S.String),
+          expireTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MarkAsDoNotDisturbRequest" });
+    case 1:
       return S.suspend(() =>
         S.Extend(
           __S(1952, __c61, 0),
@@ -5717,19 +5723,19 @@ function __c63(j: number): any {
       ).annotate({ identifier: "MarkAsDoNotDisturbUsersAvailabilityRequest" });
   }
 }
-function __c64(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          streamContentChunks: S.optional(__S(1537, __c48, 1)),
           chunkToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          streamContentChunks: S.optional(__S(1569, __c49, 1)),
         }),
       ).annotate({ identifier: "CommitStreamMessageRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2048, __c64, 0),
+          __S(1984, __c62, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -5744,18 +5750,18 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CommitSpacesStreamMessagesRequest" });
   }
 }
-function __c65(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           unicode: S.optional(S.String),
-          customEmoji: S.optional(__S(2401, __c75, 1)),
+          customEmoji: S.optional(__S(2337, __c73, 1)),
         }),
       ).annotate({ identifier: "Emoji" });
   }
 }
-function __c66(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5767,18 +5773,18 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contentType: S.optional(S.String),
-          attachmentDataRef: S.optional(__S(2144, __c67, 0)),
-          source: S.optional(S.String),
-          contentName: S.optional(S.String),
-          name: S.optional(S.String),
-          driveDataRef: S.optional(__S(2112, __c66, 0)),
-          thumbnailUri: S.optional(S.String),
           downloadUri: S.optional(S.String),
+          name: S.optional(S.String),
+          contentName: S.optional(S.String),
+          attachmentDataRef: S.optional(__S(2080, __c65, 0)),
+          thumbnailUri: S.optional(S.String),
+          source: S.optional(S.String),
+          driveDataRef: S.optional(__S(2048, __c64, 0)),
         }),
       ).annotate({ identifier: "Attachment" });
   }
 }
-function __c67(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5789,158 +5795,182 @@ function __c67(j: number): any {
       ).annotate({ identifier: "AttachmentDataRef" });
   }
 }
-function __c68(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          materialIcon: S.optional(__S(1376, __c43, 0)),
           altText: S.optional(S.String),
-          materialIcon: S.optional(__S(1408, __c44, 0)),
         }),
       ).annotate({ identifier: "GoogleChatV1Icon" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          icon: S.optional(__S(2176, __c68, 0)),
+          icon: S.optional(__S(2112, __c66, 0)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "ThreadMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          threadMetadata: S.optional(__S(2177, __c68, 1)),
           name: S.optional(S.String),
           threadKey: S.optional(S.String),
+          threadMetadata: S.optional(__S(2113, __c66, 1)),
         }),
       ).annotate({ identifier: "Thread" });
   }
 }
-function __c69(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1513, __c47, 9));
+      return S.Array(__S(1481, __c46, 9));
   }
 }
-function __c70(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          commandId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SlashCommand" });
+      return S.Array(__S(1505, __c47, 1));
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AttachedGif" });
-    case 2:
-      return S.Array(__S(2241, __c70, 1));
-    case 3:
-      return S.Array(__S(1542, __c48, 6));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          userFacingMessage: S.optional(S.String),
-          statusCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionStatus" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.optional(__S(1507, __c47, 3)),
-        }),
-      ).annotate({ identifier: "Dialog" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          actionStatus: S.optional(__S(2244, __c70, 4)),
-          dialog: S.optional(__S(2245, __c70, 5)),
-        }),
-      ).annotate({ identifier: "DialogAction" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          items: S.optional(__S(1475, __c46, 3)),
-        }),
-      ).annotate({ identifier: "SelectionItems" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          widget: S.optional(S.String),
-          suggestions: S.optional(__S(2247, __c70, 7)),
-        }),
-      ).annotate({ identifier: "UpdatedWidget" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          dialogAction: S.optional(__S(2246, __c70, 6)),
-          url: S.optional(S.String),
-          updatedWidget: S.optional(__S(2248, __c70, 8)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActionResponse" });
-    case 10:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "MatchedUrl" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          imageStyle: S.optional(S.String),
+          subtitle: S.optional(S.String),
+          imageUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CardHeader" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionParameter" });
+    case 4:
+      return S.Array(__S(2179, __c68, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          actionMethodName: S.optional(S.String),
+          parameters: S.optional(__S(2180, __c68, 4)),
+        }),
+      ).annotate({ identifier: "FormAction" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          openLink: S.optional(__S(2177, __c68, 1)),
+          action: S.optional(__S(2181, __c68, 5)),
+        }),
+      ).annotate({ identifier: "OnClick" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          actionLabel: S.optional(S.String),
+          onClick: S.optional(__S(2182, __c68, 6)),
+        }),
+      ).annotate({ identifier: "CardAction" });
+    case 8:
+      return S.Array(__S(2183, __c68, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          imageUrl: S.optional(S.String),
+          onClick: S.optional(__S(2182, __c68, 6)),
+          aspectRatio: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Image" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          onClick: S.optional(__S(2182, __c68, 6)),
+          text: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TextButton" });
     case 11:
-      return S.Array(__S(1540, __c48, 4));
+      return S.suspend(() =>
+        S.Struct({
+          iconUrl: S.optional(S.String),
+          icon: S.optional(S.String),
+          name: S.optional(S.String),
+          onClick: S.optional(__S(2182, __c68, 6)),
+        }),
+      ).annotate({ identifier: "ImageButton" });
     case 12:
-      return S.Array(__S(1541, __c48, 5));
+      return S.suspend(() =>
+        S.Struct({
+          textButton: S.optional(__S(2186, __c68, 10)),
+          imageButton: S.optional(__S(2187, __c68, 11)),
+        }),
+      ).annotate({ identifier: "Button" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          steps: S.optional(__S(2252, __c70, 12)),
+          button: S.optional(__S(2188, __c68, 12)),
+          icon: S.optional(S.String),
+          contentMultiline: S.optional(S.Boolean),
+          bottomLabel: S.optional(S.String),
+          topLabel: S.optional(S.String),
+          iconUrl: S.optional(S.String),
+          content: S.optional(S.String),
+          onClick: S.optional(__S(2182, __c68, 6)),
         }),
-      ).annotate({ identifier: "Steps" });
+      ).annotate({ identifier: "KeyValue" });
     case 14:
+      return S.Array(__S(2188, __c68, 12));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          citations: S.optional(__S(2251, __c70, 11)),
-          steps: S.optional(__S(2253, __c70, 13)),
-          citedSources: S.optional(__S(1539, __c48, 3)),
+          image: S.optional(__S(2185, __c68, 9)),
+          textParagraph: S.optional(__S(1454, __c45, 14)),
+          keyValue: S.optional(__S(2189, __c68, 13)),
+          buttons: S.optional(__S(2190, __c68, 14)),
         }),
-      ).annotate({ identifier: "Elements" });
-    case 15:
+      ).annotate({ identifier: "WidgetMarkup" });
+    case 16:
+      return S.Array(__S(2191, __c68, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          widgets: S.optional(__S(2192, __c68, 16)),
+          header: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Section" });
+    case 18:
+      return S.Array(__S(2193, __c68, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          header: S.optional(__S(2178, __c68, 2)),
+          name: S.optional(S.String),
+          cardActions: S.optional(__S(2184, __c68, 8)),
+          sections: S.optional(__S(2194, __c68, 18)),
+        }),
+      ).annotate({ identifier: "Card" });
+    case 20:
+      return S.Array(__S(2195, __c68, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          deletionType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeletionMetadata" });
+    case 22:
       return S.suspend(() =>
         S.Struct({
           space: S.optional(S.String),
           spaceDisplayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ForwardedMetadata" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          user: S.optional(__S(1632, __c51, 0)),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserMentionMetadata" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          customEmoji: S.optional(__S(2401, __c75, 1)),
-        }),
-      ).annotate({ identifier: "CustomEmojiMetadata" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          huddleStatus: S.optional(S.String),
-          meetingCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MeetSpaceLinkData" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          eventId: S.optional(S.String),
-          calendarId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CalendarEventLinkData" });
-    case 20:
+    case 23:
+      return S.Array(__S(2049, __c64, 1));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           space: S.optional(S.String),
@@ -5948,352 +5978,328 @@ function __c70(j: number): any {
           thread: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChatSpaceLinkData" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          driveDataRef: S.optional(__S(2112, __c66, 0)),
-          mimeType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DriveLinkData" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          meetSpaceLinkData: S.optional(__S(2258, __c70, 18)),
-          calendarEventLinkData: S.optional(__S(2259, __c70, 19)),
-          richLinkType: S.optional(S.String),
-          chatSpaceLinkData: S.optional(__S(2260, __c70, 20)),
-          uri: S.optional(S.String),
-          driveLinkData: S.optional(__S(2261, __c70, 21)),
-        }),
-      ).annotate({ identifier: "RichLinkMetadata" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          bot: S.optional(__S(1632, __c51, 0)),
-          triggersDialog: S.optional(S.Boolean),
-          commandId: S.optional(S.String),
-          type: S.optional(S.String),
-          commandName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SlashCommandMetadata" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          userMention: S.optional(__S(2256, __c70, 16)),
-          customEmojiMetadata: S.optional(__S(2257, __c70, 17)),
-          length: S.optional(S.Number),
-          richLinkMetadata: S.optional(__S(2262, __c70, 22)),
-          startIndex: S.optional(S.Number),
-          type: S.optional(S.String),
-          slashCommand: S.optional(__S(2263, __c70, 23)),
-        }),
-      ).annotate({ identifier: "Annotation" });
     case 25:
-      return S.Array(__S(2264, __c70, 24));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          meetingCode: S.optional(S.String),
+          huddleStatus: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MeetSpaceLinkData" });
     case 26:
-      return S.Array(__S(2113, __c66, 1));
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.optional(S.String),
+          calendarId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CalendarEventLinkData" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(2265, __c70, 25)),
-          text: S.optional(S.String),
-          attachments: S.optional(__S(2266, __c70, 26)),
-          sender: S.optional(S.String),
-          formattedText: S.optional(S.String),
+          mimeType: S.optional(S.String),
+          driveDataRef: S.optional(__S(2048, __c64, 0)),
         }),
-      ).annotate({ identifier: "QuotedMessageSnapshot" });
+      ).annotate({ identifier: "DriveLinkData" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          forwardedMetadata: S.optional(__S(2255, __c70, 15)),
-          quotedMessageSnapshot: S.optional(__S(2267, __c70, 27)),
-          lastUpdateTime: S.optional(S.String),
-          quoteType: S.optional(S.String),
+          uri: S.optional(S.String),
+          chatSpaceLinkData: S.optional(__S(2200, __c68, 24)),
+          meetSpaceLinkData: S.optional(__S(2201, __c68, 25)),
+          calendarEventLinkData: S.optional(__S(2202, __c68, 26)),
+          driveLinkData: S.optional(__S(2203, __c68, 27)),
+          richLinkType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "QuotedMessageMetadata" });
+      ).annotate({ identifier: "RichLinkMetadata" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          reactionCount: S.optional(S.Number),
-          emoji: S.optional(__S(2080, __c65, 0)),
+          user: S.optional(__S(1600, __c50, 0)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EmojiReactionSummary" });
+      ).annotate({ identifier: "UserMentionMetadata" });
     case 30:
-      return S.Array(__S(2269, __c70, 29));
+      return S.suspend(() =>
+        S.Struct({
+          customEmoji: S.optional(__S(2337, __c73, 1)),
+        }),
+      ).annotate({ identifier: "CustomEmojiMetadata" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          key: S.optional(S.String),
+          bot: S.optional(__S(1600, __c50, 0)),
+          commandName: S.optional(S.String),
+          commandId: S.optional(S.String),
+          triggersDialog: S.optional(S.Boolean),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ActionParameter" });
+      ).annotate({ identifier: "SlashCommandMetadata" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          richLinkMetadata: S.optional(__S(2204, __c68, 28)),
+          length: S.optional(S.Number),
+          userMention: S.optional(__S(2205, __c68, 29)),
+          startIndex: S.optional(S.Number),
+          customEmojiMetadata: S.optional(__S(2206, __c68, 30)),
+          slashCommand: S.optional(__S(2207, __c68, 31)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Annotation" });
+    case 1:
+      return S.Array(__S(2208, __c69, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sender: S.optional(S.String),
+          attachments: S.optional(__S(2199, __c68, 23)),
+          formattedText: S.optional(S.String),
+          text: S.optional(S.String),
+          annotations: S.optional(__S(2209, __c69, 1)),
+        }),
+      ).annotate({ identifier: "QuotedMessageSnapshot" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          forwardedMetadata: S.optional(__S(2198, __c68, 22)),
+          quoteType: S.optional(S.String),
+          quotedMessageSnapshot: S.optional(__S(2210, __c69, 2)),
+          name: S.optional(S.String),
+          lastUpdateTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QuotedMessageMetadata" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AttachedGif" });
+    case 5:
+      return S.Array(__S(2212, __c69, 4));
+    case 6:
+      return S.Array(__S(1510, __c47, 6));
+    case 7:
+      return S.Array(__S(1504, __c47, 0));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          steps: S.optional(__S(2215, __c69, 7)),
+        }),
+      ).annotate({ identifier: "Steps" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          citations: S.optional(__S(2214, __c69, 6)),
+          citedSources: S.optional(__S(1509, __c47, 5)),
+          steps: S.optional(__S(2216, __c69, 8)),
+        }),
+      ).annotate({ identifier: "Elements" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          emoji: S.optional(__S(2016, __c63, 0)),
+          reactionCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EmojiReactionSummary" });
+    case 11:
+      return S.Array(__S(2218, __c69, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          commandId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SlashCommand" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          items: S.optional(__S(1449, __c45, 9)),
+        }),
+      ).annotate({ identifier: "SelectionItems" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          widget: S.optional(S.String),
+          suggestions: S.optional(__S(2221, __c69, 13)),
+        }),
+      ).annotate({ identifier: "UpdatedWidget" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(__S(1480, __c46, 8)),
+        }),
+      ).annotate({ identifier: "Dialog" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          statusCode: S.optional(S.String),
+          userFacingMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionStatus" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          dialog: S.optional(__S(2223, __c69, 15)),
+          actionStatus: S.optional(__S(2224, __c69, 16)),
+        }),
+      ).annotate({ identifier: "DialogAction" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          updatedWidget: S.optional(__S(2222, __c69, 14)),
+          dialogAction: S.optional(__S(2225, __c69, 17)),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ActionResponse" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          fallbackText: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          threadReply: S.optional(S.Boolean),
+          silent: S.optional(S.Boolean),
+          privateMessageViewer: S.optional(__S(1600, __c50, 0)),
+          argumentText: S.optional(S.String),
+          cardsV2: S.optional(__S(2144, __c67, 0)),
+          accessoryWidgets: S.optional(__S(2176, __c68, 0)),
+          matchedUrl: S.optional(__S(2177, __c68, 1)),
+          cards: S.optional(__S(2196, __c68, 20)),
+          space: S.optional(__S(2281, __c71, 9)),
+          sender: S.optional(__S(1600, __c50, 0)),
+          deletionMetadata: S.optional(__S(2197, __c68, 21)),
+          clientAssignedMessageId: S.optional(S.String),
+          quotedMessageMetadata: S.optional(__S(2211, __c69, 3)),
+          thread: S.optional(__S(2114, __c66, 2)),
+          attachedGifs: S.optional(__S(2213, __c69, 5)),
+          attachment: S.optional(__S(2199, __c68, 23)),
+          elements: S.optional(__S(2217, __c69, 9)),
+          annotations: S.optional(__S(2209, __c69, 1)),
+          lastUpdateTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          emojiReactionSummaries: S.optional(__S(2219, __c69, 11)),
+          formattedText: S.optional(S.String),
+          slashCommand: S.optional(__S(2220, __c69, 12)),
+          markupSyntax: S.optional(S.String),
+          text: S.optional(S.String),
+          actionResponse: S.optional(__S(2226, __c69, 18)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Message" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(__S(2227, __c69, 19)),
+        }),
+      ).annotate({ identifier: "CommitStreamMessageResponse" });
   }
 }
 function __c71(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2271, __c70, 31));
+      return S.suspend(() =>
+        S.Struct({
+          assistantManagersAllowed: S.optional(S.Boolean),
+          managersAllowed: S.optional(S.Boolean),
+          membersAllowed: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PermissionSetting" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(2272, __c71, 0)),
-          actionMethodName: S.optional(S.String),
+          modifySpaceDetails: S.optional(__S(2272, __c71, 0)),
+          postMessages: S.optional(__S(2272, __c71, 0)),
+          replyMessages: S.optional(__S(2272, __c71, 0)),
+          toggleHistory: S.optional(__S(2272, __c71, 0)),
+          viewSpaceMembership: S.optional(__S(2272, __c71, 0)),
+          manageMembersAndGroups: S.optional(__S(2272, __c71, 0)),
+          manageApps: S.optional(__S(2272, __c71, 0)),
+          manageWebhooks: S.optional(__S(2272, __c71, 0)),
+          useAtMentionAll: S.optional(__S(2272, __c71, 0)),
         }),
-      ).annotate({ identifier: "FormAction" });
+      ).annotate({ identifier: "PermissionSettings" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(__S(2273, __c71, 1)),
-          openLink: S.optional(__S(2250, __c70, 10)),
-        }),
-      ).annotate({ identifier: "OnClick" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          imageUrl: S.optional(S.String),
-          onClick: S.optional(__S(2274, __c71, 2)),
-          aspectRatio: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Image" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          iconUrl: S.optional(S.String),
-          icon: S.optional(S.String),
-          name: S.optional(S.String),
-          onClick: S.optional(__S(2274, __c71, 2)),
-        }),
-      ).annotate({ identifier: "ImageButton" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          text: S.optional(S.String),
-          onClick: S.optional(__S(2274, __c71, 2)),
-        }),
-      ).annotate({ identifier: "TextButton" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          imageButton: S.optional(__S(2276, __c71, 4)),
-          textButton: S.optional(__S(2277, __c71, 5)),
-        }),
-      ).annotate({ identifier: "Button" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          iconUrl: S.optional(S.String),
-          contentMultiline: S.optional(S.Boolean),
-          topLabel: S.optional(S.String),
-          icon: S.optional(S.String),
-          bottomLabel: S.optional(S.String),
-          button: S.optional(__S(2278, __c71, 6)),
-          onClick: S.optional(__S(2274, __c71, 2)),
-          content: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "KeyValue" });
-    case 8:
-      return S.Array(__S(2278, __c71, 6));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          image: S.optional(__S(2275, __c71, 3)),
-          textParagraph: S.optional(__S(1440, __c45, 0)),
-          keyValue: S.optional(__S(2279, __c71, 7)),
-          buttons: S.optional(__S(2280, __c71, 8)),
-        }),
-      ).annotate({ identifier: "WidgetMarkup" });
-    case 10:
-      return S.Array(__S(2281, __c71, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          header: S.optional(S.String),
-          widgets: S.optional(__S(2282, __c71, 10)),
-        }),
-      ).annotate({ identifier: "Section" });
-    case 12:
-      return S.Array(__S(2283, __c71, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          subtitle: S.optional(S.String),
-          imageStyle: S.optional(S.String),
-          title: S.optional(S.String),
-          imageUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CardHeader" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          onClick: S.optional(__S(2274, __c71, 2)),
-          actionLabel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CardAction" });
-    case 15:
-      return S.Array(__S(2286, __c71, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          sections: S.optional(__S(2284, __c71, 12)),
-          header: S.optional(__S(2285, __c71, 13)),
-          name: S.optional(S.String),
-          cardActions: S.optional(__S(2287, __c71, 15)),
-        }),
-      ).annotate({ identifier: "Card" });
-    case 17:
-      return S.Array(__S(2288, __c71, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          deletionType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeletionMetadata" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          createTime: S.optional(S.String),
-          slashCommand: S.optional(__S(2240, __c70, 0)),
-          lastUpdateTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          clientAssignedMessageId: S.optional(S.String),
-          threadReply: S.optional(S.Boolean),
-          markupSyntax: S.optional(S.String),
-          attachedGifs: S.optional(__S(2242, __c70, 2)),
-          accessoryWidgets: S.optional(__S(2243, __c70, 3)),
-          sender: S.optional(__S(1632, __c51, 0)),
-          actionResponse: S.optional(__S(2249, __c70, 9)),
-          matchedUrl: S.optional(__S(2250, __c70, 10)),
-          elements: S.optional(__S(2254, __c70, 14)),
-          quotedMessageMetadata: S.optional(__S(2268, __c70, 28)),
-          annotations: S.optional(__S(2265, __c70, 25)),
-          emojiReactionSummaries: S.optional(__S(2270, __c70, 30)),
-          cards: S.optional(__S(2289, __c71, 17)),
-          fallbackText: S.optional(S.String),
-          argumentText: S.optional(S.String),
-          attachment: S.optional(__S(2266, __c70, 26)),
-          text: S.optional(S.String),
-          name: S.optional(S.String),
-          thread: S.optional(__S(2178, __c68, 2)),
-          privateMessageViewer: S.optional(__S(1632, __c51, 0)),
-          deletionMetadata: S.optional(__S(2290, __c71, 18)),
-          silent: S.optional(S.Boolean),
-          cardsV2: S.optional(__S(2208, __c69, 0)),
-          space: S.optional(__S(2345, __c73, 9)),
-          formattedText: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Message" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(__S(2291, __c71, 19)),
-        }),
-      ).annotate({ identifier: "CommitStreamMessageResponse" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          guidelines: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SpaceDetails" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           joinedDirectHumanUserCount: S.optional(S.Number),
           joinedGroupCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MembershipCount" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          membersAllowed: S.optional(S.Boolean),
-          assistantManagersAllowed: S.optional(S.Boolean),
-          managersAllowed: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PermissionSetting" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          useAtMentionAll: S.optional(__S(2338, __c73, 2)),
-          modifySpaceDetails: S.optional(__S(2338, __c73, 2)),
-          manageWebhooks: S.optional(__S(2338, __c73, 2)),
-          toggleHistory: S.optional(__S(2338, __c73, 2)),
-          manageApps: S.optional(__S(2338, __c73, 2)),
-          viewSpaceMembership: S.optional(__S(2338, __c73, 2)),
-          manageMembersAndGroups: S.optional(__S(2338, __c73, 2)),
-          replyMessages: S.optional(__S(2338, __c73, 2)),
-          postMessages: S.optional(__S(2338, __c73, 2)),
-        }),
-      ).annotate({ identifier: "PermissionSettings" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          audience: S.optional(__S(2368, __c74, 0)),
+          audience: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "Principal" });
+    case 4:
+      return S.Array(__S(2275, __c71, 3));
     case 5:
-      return S.Array(__S(2340, __c73, 4));
+      return S.suspend(() =>
+        S.Struct({
+          principals: S.optional(__S(2276, __c71, 4)),
+        }),
+      ).annotate({ identifier: "AccessPermissionSetting" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          principals: S.optional(__S(2341, __c73, 5)),
+          joinSpaceSetting: S.optional(__S(2277, __c71, 5)),
+          viewSpaceMembershipSetting: S.optional(__S(2277, __c71, 5)),
+          discoverSpaceSetting: S.optional(__S(2277, __c71, 5)),
         }),
-      ).annotate({ identifier: "AccessPermissionSetting" });
+      ).annotate({ identifier: "AccessPermissionSettings" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          joinSpaceSetting: S.optional(__S(2342, __c73, 6)),
-          discoverSpaceSetting: S.optional(__S(2342, __c73, 6)),
-          viewSpaceMembershipSetting: S.optional(__S(2342, __c73, 6)),
+          audience: S.optional(S.String),
+          accessPermissionSettings: S.optional(__S(2278, __c71, 6)),
+          accessState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AccessPermissionSettings" });
+      ).annotate({ identifier: "AccessSettings" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          accessPermissionSettings: S.optional(__S(2343, __c73, 7)),
-          accessState: S.optional(S.String),
-          audience: S.optional(S.String),
+          description: S.optional(S.String),
+          guidelines: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AccessSettings" });
+      ).annotate({ identifier: "SpaceDetails" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          externalUserAllowed: S.optional(S.Boolean),
-          adminInstalled: S.optional(S.Boolean),
-          spaceDetails: S.optional(__S(2336, __c73, 0)),
-          sessionEnableTime: S.optional(S.String),
+          permissionSettings: S.optional(__S(2273, __c71, 1)),
           importMode: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          threaded: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          customer: S.optional(S.String),
-          importModeExpireTime: S.optional(S.String),
-          spaceThreadingState: S.optional(S.String),
-          spaceType: S.optional(S.String),
-          sessionState: S.optional(S.String),
-          singleUserBotDm: S.optional(S.Boolean),
-          membershipCount: S.optional(__S(2337, __c73, 1)),
-          permissionSettings: S.optional(__S(2339, __c73, 3)),
-          spaceUri: S.optional(S.String),
-          lastActiveTime: S.optional(S.String),
-          predefinedPermissionSettings: S.optional(S.String),
-          accessSettings: S.optional(__S(2344, __c73, 8)),
           createTime: S.optional(S.String),
+          lastActiveTime: S.optional(S.String),
+          name: S.optional(S.String),
+          spaceType: S.optional(S.String),
+          membershipCount: S.optional(__S(2274, __c71, 2)),
+          displayName: S.optional(S.String),
+          type: S.optional(S.String),
           spaceHistoryState: S.optional(S.String),
+          sessionEnableTime: S.optional(S.String),
+          threaded: S.optional(S.Boolean),
+          adminInstalled: S.optional(S.Boolean),
+          spaceUri: S.optional(S.String),
+          accessSettings: S.optional(__S(2279, __c71, 7)),
+          singleUserBotDm: S.optional(S.Boolean),
+          spaceThreadingState: S.optional(S.String),
+          predefinedPermissionSettings: S.optional(S.String),
+          externalUserAllowed: S.optional(S.Boolean),
+          importModeExpireTime: S.optional(S.String),
+          sessionState: S.optional(S.String),
+          customer: S.optional(S.String),
+          spaceDetails: S.optional(__S(2280, __c71, 8)),
         }),
       ).annotate({ identifier: "Space" });
   }
 }
-function __c74(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6303,28 +6309,28 @@ function __c74(j: number): any {
       ).annotate({ identifier: "Audience" });
   }
 }
-function __c75(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          filename: S.optional(S.String),
           fileContent: S.optional(S.String),
+          filename: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomEmojiPayload" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          payload: S.optional(__S(2400, __c75, 0)),
-          temporaryImageUri: S.optional(S.String),
           uid: S.optional(S.String),
+          temporaryImageUri: S.optional(S.String),
           emojiName: S.optional(S.String),
+          payload: S.optional(__S(2336, __c73, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CustomEmoji" });
   }
 }
-function __c76(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6335,7 +6341,7 @@ function __c76(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2432, __c76, 0),
+          __S(2368, __c74, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6351,22 +6357,22 @@ function __c76(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sectionItem: S.optional(__S(1888, __c59, 0)),
+          sectionItem: S.optional(__S(1856, __c58, 0)),
         }),
       ).annotate({ identifier: "MoveSectionItemResponse" });
   }
 }
-function __c77(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2345, __c73, 9),
+          __S(2281, __c71, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
@@ -6374,17 +6380,17 @@ function __c77(j: number): any {
       ).annotate({ identifier: "PatchSpacesRequest" });
   }
 }
-function __c78(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3168, __c99, 0),
+          __S(3104, __c97, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
@@ -6392,17 +6398,17 @@ function __c78(j: number): any {
       ).annotate({ identifier: "PatchSpacesMembersRequest" });
   }
 }
-function __c79(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2291, __c71, 19),
+          __S(2227, __c69, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             allowMissing: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
@@ -6410,16 +6416,16 @@ function __c79(j: number): any {
       ).annotate({ identifier: "PatchSpacesMessagesRequest" });
   }
 }
-function __c80(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1344, __c42, 0),
+          __S(1312, __c41, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
@@ -6427,12 +6433,12 @@ function __c80(j: number): any {
       ).annotate({ identifier: "PatchSpacesStreamMessagesRequest" });
   }
 }
-function __c81(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2178, __c68, 2),
+          __S(2114, __c66, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6444,16 +6450,16 @@ function __c81(j: number): any {
       ).annotate({ identifier: "PatchSpacesThreadsRequest" });
   }
 }
-function __c82(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1090, __c34, 2),
+          __S(1058, __c33, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
@@ -6461,7 +6467,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "PatchUsersAvailabilityRequest" });
   }
 }
-function __c83(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6469,8 +6475,8 @@ function __c83(j: number): any {
           __S(224, __c7, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
@@ -6478,12 +6484,12 @@ function __c83(j: number): any {
       ).annotate({ identifier: "PatchUsersSectionsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1152, __c36, 0),
+          __S(1120, __c35, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6495,19 +6501,19 @@ function __c84(j: number): any {
       ).annotate({ identifier: "PatchUsersSpacesSpaceNotificationSettingRequest" });
   }
 }
-function __c85(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sortOrder: S.optional(S.Number),
           relativePosition: S.optional(S.String),
+          sortOrder: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PositionSectionRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2720, __c85, 0),
+          __S(2656, __c83, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6528,14 +6534,14 @@ function __c85(j: number): any {
       ).annotate({ identifier: "PositionSectionResponse" });
   }
 }
-function __c86(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(1600, __c50, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1568, __c49, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6546,28 +6552,28 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CompleteImportSpacesRequest" });
   }
 }
-function __c87(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          space: S.optional(__S(2345, __c73, 9)),
+          space: S.optional(__S(2281, __c71, 9)),
         }),
       ).annotate({ identifier: "CompleteImportSpaceResponse" });
   }
 }
-function __c88(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cardsV2: S.optional(__S(2208, __c69, 0)),
+          cardsV2: S.optional(__S(2144, __c67, 0)),
         }),
       ).annotate({ identifier: "ReplaceMessageCardsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2816, __c88, 0),
+          __S(2752, __c86, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -6582,17 +6588,17 @@ function __c88(j: number): any {
       ).annotate({ identifier: "ReplaceCardsSpacesMessagesRequest" });
   }
 }
-function __c89(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          useAdminAccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6604,23 +6610,23 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(960, __c30, 0)),
-          nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
-          spaces: S.optional(__S(640, __c20, 0)),
+          results: S.optional(__S(928, __c29, 0)),
+          spaces: S.optional(__S(608, __c19, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSpacesResponse" });
   }
 }
-function __c90(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pageSize: S.optional(S.Number),
+          markupSyntax: S.optional(S.String),
           orderBy: S.optional(S.String),
           view: S.optional(S.String),
-          markupSyntax: S.optional(S.String),
           filter: S.optional(S.String),
           pageToken: S.optional(S.String),
         }),
@@ -6628,7 +6634,7 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2880, __c90, 0),
+          __S(2816, __c88, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -6644,36 +6650,36 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          spaceMuteSetting: S.optional(S.String),
           read: S.optional(S.Boolean),
-          message: S.optional(__S(2291, __c71, 19)),
+          spaceMuteSetting: S.optional(S.String),
+          message: S.optional(__S(2227, __c69, 19)),
         }),
       ).annotate({ identifier: "SearchMessageResult" });
     case 3:
-      return S.Array(__S(2882, __c90, 2));
+      return S.Array(__S(2818, __c88, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(2883, __c90, 3)),
+          results: S.optional(__S(2819, __c88, 3)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchMessagesResponse" });
   }
 }
-function __c91(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          space: S.optional(__S(2345, __c73, 9)),
-          memberships: S.optional(__S(1280, __c40, 0)),
+          memberships: S.optional(__S(1248, __c39, 0)),
+          space: S.optional(__S(2281, __c71, 9)),
           requestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetUpSpaceRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(2912, __c91, 0),
+          __S(2848, __c89, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6687,16 +6693,16 @@ function __c91(j: number): any {
       ).annotate({ identifier: "SetupSpacesRequest" });
   }
 }
-function __c92(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(736, __c23, 0),
+          __S(704, __c22, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
@@ -6704,17 +6710,17 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateSpaceReadStateUsersSpacesRequest" });
   }
 }
-function __c93(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2291, __c71, 19),
+          __S(2227, __c69, 19),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            allowMissing: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PUT", uri: "v1/{+name}", baseUrl: "https://chat.googleapis.com/" }),
@@ -6722,12 +6728,12 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UpdateSpacesMessagesRequest" });
   }
 }
-function __c94(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(736, __c23, 0),
+          __S(704, __c22, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -6739,7 +6745,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UpdateThreadReadStateUsersSpacesThreadsRequest" });
   }
 }
-function __c95(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6750,7 +6756,7 @@ function __c95(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(3040, __c95, 0),
+          __S(2976, __c93, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -6773,17 +6779,17 @@ function __c95(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attachmentDataRef: S.optional(__S(2144, __c67, 0)),
+          attachmentDataRef: S.optional(__S(2080, __c65, 0)),
         }),
       ).annotate({ identifier: "UploadAttachmentResponse" });
   }
 }
-function __c96(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2401, __c75, 1),
+          __S(2337, __c73, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -6797,12 +6803,12 @@ function __c96(j: number): any {
       ).annotate({ identifier: "CreateCustomEmojisRequest" });
   }
 }
-function __c97(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(2345, __c73, 9),
+          __S(2281, __c71, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
@@ -6813,12 +6819,12 @@ function __c97(j: number): any {
       ).annotate({ identifier: "CreateSpacesRequest" });
   }
 }
-function __c98(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3168, __c99, 0),
+          __S(3104, __c97, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -6834,19 +6840,19 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateSpacesMembersRequest" });
   }
 }
-function __c99(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          affiliation: S.optional(S.String),
           role: S.optional(S.String),
-          member: S.optional(__S(1632, __c51, 0)),
+          groupMember: S.optional(__S(2304, __c72, 0)),
+          affiliation: S.optional(S.String),
           createTime: S.optional(S.String),
+          deleteTime: S.optional(S.String),
+          member: S.optional(__S(1600, __c50, 0)),
           state: S.optional(S.String),
           name: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          groupMember: S.optional(__S(2368, __c74, 0)),
         }),
       ).annotate({ identifier: "Membership" });
   }

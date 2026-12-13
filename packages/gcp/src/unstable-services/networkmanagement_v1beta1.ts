@@ -135,15 +135,16 @@ export interface CancelProjectsLocationsGlobalOperationsRequest {
   /** Request body */
   body?: CancelOperationRequest | undefined;
 }
-export type VpcFlowLogsConfigTargetResourceStateEnum =
-  | "TARGET_RESOURCE_STATE_UNSPECIFIED"
-  | "TARGET_RESOURCE_EXISTS"
-  | "TARGET_RESOURCE_DOES_NOT_EXIST";
+export type VpcFlowLogsConfigStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
+export type VpcFlowLogsConfigMetadataEnum =
+  | "METADATA_UNSPECIFIED"
+  | "INCLUDE_ALL_METADATA"
+  | "EXCLUDE_ALL_METADATA"
+  | "CUSTOM_METADATA";
 export type VpcFlowLogsConfigCrossProjectMetadataEnum =
   | "CROSS_PROJECT_METADATA_UNSPECIFIED"
   | "CROSS_PROJECT_METADATA_ENABLED"
   | "CROSS_PROJECT_METADATA_DISABLED";
-export type StringMap = { [key: string]: string | undefined };
 export type VpcFlowLogsConfigAggregationIntervalEnum =
   | "AGGREGATION_INTERVAL_UNSPECIFIED"
   | "INTERVAL_5_SEC"
@@ -152,53 +153,52 @@ export type VpcFlowLogsConfigAggregationIntervalEnum =
   | "INTERVAL_5_MIN"
   | "INTERVAL_10_MIN"
   | "INTERVAL_15_MIN";
-export type VpcFlowLogsConfigMetadataEnum =
-  | "METADATA_UNSPECIFIED"
-  | "INCLUDE_ALL_METADATA"
-  | "EXCLUDE_ALL_METADATA"
-  | "CUSTOM_METADATA";
-export type VpcFlowLogsConfigStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
 export type StringList = Array<string>;
+export type VpcFlowLogsConfigTargetResourceStateEnum =
+  | "TARGET_RESOURCE_STATE_UNSPECIFIED"
+  | "TARGET_RESOURCE_EXISTS"
+  | "TARGET_RESOURCE_DOES_NOT_EXIST";
 export type VpcFlowLogsConfigConnectionLoggingEnum =
   | "CONNECTION_LOGGING_UNSPECIFIED"
   | "CONNECTION_LOGGING_ENABLED"
   | "CONNECTION_LOGGING_DISABLED";
+export type StringMap = { [key: string]: string | undefined };
 /** A configuration to generate VPC Flow Logs. */
 export interface VpcFlowLogsConfig {
-  /** Output only. Describes the state of the configured target resource for diagnostic purposes. */
-  targetResourceState?: VpcFlowLogsConfigTargetResourceStateEnum | (string & {}) | undefined;
-  /** Optional. Determines whether to include cross project annotations in the logs. This field is available only for organization configurations. If not specified in org configs will be set to CROSS_PROJECT_METADATA_ENABLED. */
-  crossProjectMetadata?: VpcFlowLogsConfigCrossProjectMetadataEnum | (string & {}) | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. */
-  labels?: StringMap | undefined;
-  /** Traffic will be logged from the Interconnect Attachment. Format: projects/{project_id}/regions/{region}/interconnectAttachments/{name} */
-  interconnectAttachment?: string | undefined;
-  /** Optional. Export filter used to define which VPC Flow Logs should be logged. */
-  filterExpr?: string | undefined;
-  /** Optional. The aggregation interval for the logs. Default value is INTERVAL_5_SEC. */
-  aggregationInterval?: VpcFlowLogsConfigAggregationIntervalEnum | (string & {}) | undefined;
-  /** Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` */
-  name?: string | undefined;
-  /** Output only. The time the config was created. */
-  createTime?: string | undefined;
   /** Traffic will be logged from VMs within the subnetwork. Format: projects/{project_id}/regions/{region}/subnetworks/{name} */
   subnet?: string | undefined;
-  /** Optional. Configures whether all, none or a subset of metadata fields should be added to the reported VPC flow logs. Default value is INCLUDE_ALL_METADATA. */
-  metadata?: VpcFlowLogsConfigMetadataEnum | (string & {}) | undefined;
-  /** Optional. The value of the field must be in (0, 1]. The sampling rate of VPC Flow Logs where 1.0 means all collected logs are reported. Setting the sampling rate to 0.0 is not allowed. If you want to disable VPC Flow Logs, use the state field instead. Default value is 1.0. */
-  flowSampling?: number | undefined;
-  /** Optional. The user-supplied description of the VPC Flow Logs configuration. Maximum of 512 characters. */
-  description?: string | undefined;
-  /** Traffic will be logged from VMs, VPN tunnels and Interconnect Attachments within the network. Format: projects/{project_id}/global/networks/{name} */
-  network?: string | undefined;
   /** Optional. The state of the VPC Flow Log configuration. Default value is ENABLED. When creating a new configuration, it must be enabled. Setting state=DISABLED will pause the log generation for this config. */
   state?: VpcFlowLogsConfigStateEnum | (string & {}) | undefined;
-  /** Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA). */
-  metadataFields?: StringList | undefined;
+  /** Optional. Configures whether all, none or a subset of metadata fields should be added to the reported VPC flow logs. Default value is INCLUDE_ALL_METADATA. */
+  metadata?: VpcFlowLogsConfigMetadataEnum | (string & {}) | undefined;
   /** Output only. The time the config was updated. */
   updateTime?: string | undefined;
+  /** Optional. Export filter used to define which VPC Flow Logs should be logged. */
+  filterExpr?: string | undefined;
+  /** Optional. Determines whether to include cross project annotations in the logs. This field is available only for organization configurations. If not specified in org configs will be set to CROSS_PROJECT_METADATA_ENABLED. */
+  crossProjectMetadata?: VpcFlowLogsConfigCrossProjectMetadataEnum | (string & {}) | undefined;
+  /** Optional. The aggregation interval for the logs. Default value is INTERVAL_5_SEC. */
+  aggregationInterval?: VpcFlowLogsConfigAggregationIntervalEnum | (string & {}) | undefined;
+  /** Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA). */
+  metadataFields?: StringList | undefined;
+  /** Output only. Describes the state of the configured target resource for diagnostic purposes. */
+  targetResourceState?: VpcFlowLogsConfigTargetResourceStateEnum | (string & {}) | undefined;
   /** Optional. Configures whether connection logging is enabled for VPC Flow Logs. */
   connectionLogging?: VpcFlowLogsConfigConnectionLoggingEnum | (string & {}) | undefined;
+  /** Optional. The user-supplied description of the VPC Flow Logs configuration. Maximum of 512 characters. */
+  description?: string | undefined;
+  /** Traffic will be logged from the Interconnect Attachment. Format: projects/{project_id}/regions/{region}/interconnectAttachments/{name} */
+  interconnectAttachment?: string | undefined;
+  /** Output only. The time the config was created. */
+  createTime?: string | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. */
+  labels?: StringMap | undefined;
+  /** Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` */
+  name?: string | undefined;
+  /** Optional. The value of the field must be in (0, 1]. The sampling rate of VPC Flow Logs where 1.0 means all collected logs are reported. Setting the sampling rate to 0.0 is not allowed. If you want to disable VPC Flow Logs, use the state field instead. Default value is 1.0. */
+  flowSampling?: number | undefined;
+  /** Traffic will be logged from VMs, VPN tunnels and Interconnect Attachments within the network. Format: projects/{project_id}/global/networks/{name} */
+  network?: string | undefined;
   /** Traffic will be logged from the VPN Tunnel. Format: projects/{project_id}/regions/{region}/vpnTunnels/{name} */
   vpnTunnel?: string | undefined;
 }
@@ -214,26 +214,56 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
 }
+/** Wrapper for Cloud Function attributes. */
+export interface CloudFunctionEndpoint {
+  /** A [Cloud Function](https://cloud.google.com/functions) name. */
+  uri?: string | undefined;
+}
+export type EndpointForwardingRuleTargetEnum =
+  | "FORWARDING_RULE_TARGET_UNSPECIFIED"
+  | "INSTANCE"
+  | "LOAD_BALANCER"
+  | "VPN_GATEWAY"
+  | "PSC";
+/** Wrapper for the App Engine service version attributes. */
+export interface AppEngineVersionEndpoint {
+  /** An [App Engine](https://cloud.google.com/appengine) [service version](https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions) name. */
+  uri?: string | undefined;
+}
+/** Wrapper for Cloud Run revision attributes. */
+export interface CloudRunRevisionEndpoint {
+  /** A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) URI. The format is: projects/{project}/locations/{location}/revisions/{revision} */
+  uri?: string | undefined;
+  /** Output only. The URI of the Cloud Run service that the revision belongs to. The format is: projects/{project}/locations/{location}/services/{service}. Mutually exclusive with worker_pool_uri. */
+  serviceUri?: string | undefined;
+  /** Output only. The URI of the worker pool that the revision belongs to. The format is: projects/{project}/locations/{location}/workerPools/{workerPool}. Mutually exclusive with service_uri. */
+  workerPoolUri?: string | undefined;
+}
+export type EndpointNetworkTypeEnum =
+  | "NETWORK_TYPE_UNSPECIFIED"
+  | "GCP_NETWORK"
+  | "NON_GCP_NETWORK"
+  | "INTERNET";
 export type EndpointLoadBalancerTypeEnum =
   | "LOAD_BALANCER_TYPE_UNSPECIFIED"
   | "HTTPS_ADVANCED_LOAD_BALANCER"
@@ -246,172 +276,131 @@ export type EndpointLoadBalancerTypeEnum =
   | "NETWORK_LOAD_BALANCER"
   | "LEGACY_NETWORK_LOAD_BALANCER"
   | "TCP_UDP_INTERNAL_LOAD_BALANCER";
-/** Wrapper for Cloud Function attributes. */
-export interface CloudFunctionEndpoint {
-  /** A [Cloud Function](https://cloud.google.com/functions) name. */
-  uri?: string | undefined;
-}
-export type EndpointForwardingRuleTargetEnum =
-  | "FORWARDING_RULE_TARGET_UNSPECIFIED"
-  | "INSTANCE"
-  | "LOAD_BALANCER"
-  | "VPN_GATEWAY"
-  | "PSC";
-export type EndpointNetworkTypeEnum =
-  | "NETWORK_TYPE_UNSPECIFIED"
-  | "GCP_NETWORK"
-  | "NON_GCP_NETWORK"
-  | "INTERNET";
-/** Wrapper for the App Engine service version attributes. */
-export interface AppEngineVersionEndpoint {
-  /** An [App Engine](https://cloud.google.com/appengine) [service version](https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions) name. */
-  uri?: string | undefined;
-}
-/** Wrapper for Cloud Run revision attributes. */
-export interface CloudRunRevisionEndpoint {
-  /** Output only. The URI of the Cloud Run service that the revision belongs to. The format is: projects/{project}/locations/{location}/services/{service}. Mutually exclusive with worker_pool_uri. */
-  serviceUri?: string | undefined;
-  /** Output only. The URI of the worker pool that the revision belongs to. The format is: projects/{project}/locations/{location}/workerPools/{workerPool}. Mutually exclusive with service_uri. */
-  workerPoolUri?: string | undefined;
-  /** A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) URI. The format is: projects/{project}/locations/{location}/revisions/{revision} */
-  uri?: string | undefined;
-}
 /** Source or destination of the Connectivity Test. */
 export interface Endpoint {
-  /** Output only. Type of the load balancer the forwarding rule points to. */
-  loadBalancerType?: EndpointLoadBalancerTypeEnum | (string & {}) | undefined;
-  /** For source endpoints, endpoint project ID. Used according to the `network_type`. Not relevant for destination endpoints. */
-  projectId?: string | undefined;
-  /** A [Redis Cluster](https://cloud.google.com/memorystore/docs/cluster) URI. Applicable only to destination endpoint. */
-  redisCluster?: string | undefined;
-  /** A Compute Engine instance URI. */
-  instance?: string | undefined;
-  /** A [Cloud Run](https://cloud.google.com/run) [job](https://docs.cloud.google.com/run/docs/reference/rest/v2/projects.locations.jobs#Job) URI. Applicable only to source endpoint. The format is: projects/{project}/locations/{location}/jobs/{job} */
-  cloudRunJob?: string | undefined;
   /** A cluster URI for [Google Kubernetes Engine cluster control plane](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture). */
   gkeMasterCluster?: string | undefined;
   /** A [Cloud SQL](https://cloud.google.com/sql) instance URI. */
   cloudSqlInstance?: string | undefined;
-  /** A [Datastream Private Connection](https://docs.cloud.google.com/datastream/docs/reference/rest/v1/projects.locations.privateConnections) name format: projects/{project}/locations/{location}/privateConnections/{privateConnection}. */
-  datastreamPrivateConnection?: string | undefined;
   /** A [Cloud Function](https://cloud.google.com/functions). Applicable only to source endpoint. */
   cloudFunction?: CloudFunctionEndpoint | undefined;
-  /** A forwarding rule and its corresponding IP address represent the frontend configuration of a Google Cloud load balancer. Forwarding rules are also used for protocol forwarding, Private Service Connect and other network services to provide forwarding information in the control plane. Applicable only to destination endpoint. Format: `projects/{project}/global/forwardingRules/{id}` or `projects/{project}/regions/{region}/forwardingRules/{id}` */
-  forwardingRule?: string | undefined;
-  /** Output only. Specifies the type of the target of the forwarding rule. */
-  forwardingRuleTarget?: EndpointForwardingRuleTargetEnum | (string & {}) | undefined;
-  /** A VPC network URI. For source endpoints, used according to the `network_type`. For destination endpoints, used only when the source is an external IP address endpoint, and the destination is an internal IP address endpoint. */
-  network?: string | undefined;
-  /** A [Redis Instance](https://cloud.google.com/memorystore/docs/redis) URI. Applicable only to destination endpoint. */
-  redisInstance?: string | undefined;
-  /** DNS endpoint of [Google Kubernetes Engine cluster control plane](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture). Requires gke_master_cluster to be set, can't be used simultaneoulsly with ip_address or network. Applicable only to destination endpoint. */
-  fqdn?: string | undefined;
-  /** Output only. ID of the load balancer the forwarding rule points to. Empty for forwarding rules not related to load balancers. */
-  loadBalancerId?: string | undefined;
-  /** A [GKE Pod](https://cloud.google.com/kubernetes-engine/docs/concepts/pod) URI. */
-  gkePod?: string | undefined;
-  /** For source endpoints, type of the network where the endpoint is located. Not relevant for destination endpoints. */
-  networkType?: EndpointNetworkTypeEnum | (string & {}) | undefined;
-  /** The IP address of the endpoint, which can be an external or internal IP. */
-  ipAddress?: string | undefined;
+  /** For source endpoints, endpoint project ID. Used according to the `network_type`. Not relevant for destination endpoints. */
+  projectId?: string | undefined;
   /** The IP protocol port of the endpoint. Only applicable when protocol is TCP or UDP. */
   port?: number | undefined;
-  /** A [DMS Private Connection](https://docs.cloud.google.com/database-migration/docs/reference/rest/v1/projects.locations.privateConnections) name format: projects/{project}/locations/{location}/privateConnections/{privateConnection}. */
-  dmsPrivateConnection?: string | undefined;
+  /** A [Redis Instance](https://cloud.google.com/memorystore/docs/redis) URI. Applicable only to destination endpoint. */
+  redisInstance?: string | undefined;
+  /** A Compute Engine instance URI. */
+  instance?: string | undefined;
+  /** Output only. Specifies the type of the target of the forwarding rule. */
+  forwardingRuleTarget?: EndpointForwardingRuleTargetEnum | (string & {}) | undefined;
   /** An [App Engine](https://cloud.google.com/appengine) [service version](https://cloud.google.com/appengine/docs/admin-api/reference/rest/v1/apps.services.versions). Applicable only to source endpoint. */
   appEngineVersion?: AppEngineVersionEndpoint | undefined;
+  /** A [Redis Cluster](https://cloud.google.com/memorystore/docs/cluster) URI. Applicable only to destination endpoint. */
+  redisCluster?: string | undefined;
+  /** A forwarding rule and its corresponding IP address represent the frontend configuration of a Google Cloud load balancer. Forwarding rules are also used for protocol forwarding, Private Service Connect and other network services to provide forwarding information in the control plane. Applicable only to destination endpoint. Format: `projects/{project}/global/forwardingRules/{id}` or `projects/{project}/regions/{region}/forwardingRules/{id}` */
+  forwardingRule?: string | undefined;
   /** A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get). Applicable to source endpoints for Cloud Run service and worker pool revisions, and to destination endpoints for Cloud Run worker pool revisions. */
   cloudRunRevision?: CloudRunRevisionEndpoint | undefined;
+  /** For source endpoints, type of the network where the endpoint is located. Not relevant for destination endpoints. */
+  networkType?: EndpointNetworkTypeEnum | (string & {}) | undefined;
+  /** A VPC network URI. For source endpoints, used according to the `network_type`. For destination endpoints, used only when the source is an external IP address endpoint, and the destination is an internal IP address endpoint. */
+  network?: string | undefined;
+  /** A [GKE Pod](https://cloud.google.com/kubernetes-engine/docs/concepts/pod) URI. */
+  gkePod?: string | undefined;
+  /** DNS endpoint of [Google Kubernetes Engine cluster control plane](https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture). Requires gke_master_cluster to be set, can't be used simultaneoulsly with ip_address or network. Applicable only to destination endpoint. */
+  fqdn?: string | undefined;
+  /** A [Cloud Run](https://cloud.google.com/run) [job](https://docs.cloud.google.com/run/docs/reference/rest/v2/projects.locations.jobs#Job) URI. Applicable only to source endpoint. The format is: projects/{project}/locations/{location}/jobs/{job} */
+  cloudRunJob?: string | undefined;
+  /** A [DMS Private Connection](https://docs.cloud.google.com/database-migration/docs/reference/rest/v1/projects.locations.privateConnections) name format: projects/{project}/locations/{location}/privateConnections/{privateConnection}. */
+  dmsPrivateConnection?: string | undefined;
+  /** Output only. Type of the load balancer the forwarding rule points to. */
+  loadBalancerType?: EndpointLoadBalancerTypeEnum | (string & {}) | undefined;
+  /** Output only. ID of the load balancer the forwarding rule points to. Empty for forwarding rules not related to load balancers. */
+  loadBalancerId?: string | undefined;
+  /** The IP address of the endpoint, which can be an external or internal IP. */
+  ipAddress?: string | undefined;
+  /** A [Datastream Private Connection](https://docs.cloud.google.com/datastream/docs/reference/rest/v1/projects.locations.privateConnections) name format: projects/{project}/locations/{location}/privateConnections/{privateConnection}. */
+  datastreamPrivateConnection?: string | undefined;
 }
 /** For display only. The specification of the endpoints for the test. EndpointInfo is derived from source and destination Endpoint and validated by the backend data plane model. */
 export interface EndpointInfo {
-  /** Source IP address. */
-  sourceIp?: string | undefined;
-  /** IP protocol in string format, for example: "TCP", "UDP", "ICMP". */
-  protocol?: string | undefined;
-  /** URI of the network where this packet is sent to. Format: `projects/{project}/global/networks/{network}` */
-  destinationNetworkUri?: string | undefined;
-  /** Destination port. Only valid when protocol is TCP or UDP. */
-  destinationPort?: number | undefined;
-  /** Destination IP address. */
-  destinationIp?: string | undefined;
-  /** Source port. Only valid when protocol is TCP or UDP. */
-  sourcePort?: number | undefined;
-  /** URI of the network where this packet originates from. Format: `projects/{project}/global/networks/{network}` */
-  sourceNetworkUri?: string | undefined;
   /** URI of the source telemetry agent this packet originates from. */
   sourceAgentUri?: string | undefined;
+  /** Destination IP address. */
+  destinationIp?: string | undefined;
+  /** URI of the network where this packet originates from. Format: `projects/{project}/global/networks/{network}` */
+  sourceNetworkUri?: string | undefined;
+  /** Source IP address. */
+  sourceIp?: string | undefined;
+  /** URI of the network where this packet is sent to. Format: `projects/{project}/global/networks/{network}` */
+  destinationNetworkUri?: string | undefined;
+  /** Source port. Only valid when protocol is TCP or UDP. */
+  sourcePort?: number | undefined;
+  /** Destination port. Only valid when protocol is TCP or UDP. */
+  destinationPort?: number | undefined;
+  /** IP protocol in string format, for example: "TCP", "UDP", "ICMP". */
+  protocol?: string | undefined;
 }
-/** For display only. Metadata associated with resolving an endpoint supporting direct VPC ingress. */
-export interface DirectVpcIngressConnectionInfo {
-  /** Selected IP range. */
-  selectedIpRange?: string | undefined;
-  /** URI of the subnetwork for direct ingress. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` */
-  subnetworkUri?: string | undefined;
-  /** Region in which the Direct VPC ingress is deployed. */
-  region?: string | undefined;
-  /** URI of the endpoint to which the destination IP address is resolved. */
-  endpointUri?: string | undefined;
-  /** Selected destination IP address, from the selected IP range. */
-  selectedIpAddress?: string | undefined;
-  /** URI of the VPC network for direct ingress. Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
+/** For display only. Metadata associated with a Cloud Run revision. */
+export interface CloudRunRevisionInfo {
+  /** Location in which this revision is deployed. */
+  location?: string | undefined;
+  /** URI of Cloud Run service this revision belongs to. Format: `projects/{project}/locations/{location}/services/{service}` Mutually exclusive with `worker_pool_uri`. */
+  serviceUri?: string | undefined;
+  /** IP address of a Cloud Run revision. If the Cloud Run revision is in dual-stack subnetwork, this is the IP address relevant to the trace. Populated for `ARRIVE_AT_CLOUD_RUN_REVISION` steps. */
+  ipAddress?: string | undefined;
+  /** URI of the Cloud Run revision. Format: `projects/{project}/locations/{location}/revisions/{revision}` */
+  uri?: string | undefined;
+  /** URI of Cloud Run worker pool this revision belongs to. Format: `projects/{project}/locations/{location}/workerPools/{worker_pool}` Mutually exclusive with `service_uri`. */
+  workerPoolUri?: string | undefined;
+  /** Name of a Cloud Run revision. */
+  displayName?: string | undefined;
 }
-export type ForwardInfoTargetEnum =
+export type DeliverInfoGoogleServiceTypeEnum =
+  | "GOOGLE_SERVICE_TYPE_UNSPECIFIED"
+  | "IAP"
+  | "GFE_PROXY_OR_HEALTH_CHECK_PROBER"
+  | "CLOUD_DNS"
+  | "PRIVATE_GOOGLE_ACCESS"
+  | "SERVERLESS_VPC_ACCESS";
+export type DeliverInfoTargetEnum =
   | "TARGET_UNSPECIFIED"
-  | "PEERING_VPC"
-  | "VPN_GATEWAY"
-  | "INTERCONNECT"
+  | "INSTANCE"
+  | "INTERNET"
+  | "GOOGLE_API"
   | "GKE_MASTER"
-  | "IMPORTED_CUSTOM_ROUTE_NEXT_HOP"
   | "CLOUD_SQL_INSTANCE"
-  | "ANOTHER_PROJECT"
-  | "NCC_HUB"
-  | "ROUTER_APPLIANCE"
-  | "SECURE_WEB_PROXY_GATEWAY";
-/** Details of the final state "forward" and associated resource. */
-export interface ForwardInfo {
-  /** Target type where this packet is forwarded to. */
-  target?: ForwardInfoTargetEnum | (string & {}) | undefined;
+  | "PSC_PUBLISHED_SERVICE"
+  | "PSC_GOOGLE_API"
+  | "PSC_VPC_SC"
+  | "SERVERLESS_NEG"
+  | "STORAGE_BUCKET"
+  | "PRIVATE_NETWORK"
+  | "CLOUD_FUNCTION"
+  | "APP_ENGINE_VERSION"
+  | "CLOUD_RUN_REVISION"
+  | "GOOGLE_MANAGED_SERVICE"
+  | "REDIS_INSTANCE"
+  | "REDIS_CLUSTER"
+  | "GKE_POD"
+  | "CLOUD_RUN_JOB"
+  | "DMS_PRIVATE_CONNECTION"
+  | "DATASTREAM_PRIVATE_CONNECTION";
+/** Details of the final state "deliver" and associated resource. */
+export interface DeliverInfo {
+  /** PSC Google API target the packet is delivered to (if applicable). */
+  pscGoogleApiTarget?: string | undefined;
+  /** Name of the Cloud Storage Bucket the packet is delivered to (if applicable). */
+  storageBucket?: string | undefined;
+  /** Recognized type of a Google Service the packet is delivered to (if applicable). */
+  googleServiceType?: DeliverInfoGoogleServiceTypeEnum | (string & {}) | undefined;
+  /** Target type where the packet is delivered to. */
+  target?: DeliverInfoTargetEnum | (string & {}) | undefined;
   /** IP address of the target (if applicable). */
   ipAddress?: string | undefined;
-  /** URI of the resource that the packet is forwarded to. Format: * `projects/{project}/global/networks/{network}` (VPC peering network) * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (VPN gateway) */
+  /** URI of the resource that the packet is delivered to. For example: * `"projects/{project}/zones/{zone}/instances/{instance}"` * `"projects/{project}/regions/{region}/networkEndpointGroups/{network_endpoint_group}"` */
   resourceUri?: string | undefined;
-}
-export type GkeNetworkPolicySkippedInfoReasonEnum =
-  | "REASON_UNSPECIFIED"
-  | "NETWORK_POLICY_DISABLED"
-  | "INGRESS_SOURCE_ON_SAME_NODE"
-  | "EGRESS_FROM_NODE_NETWORK_NAMESPACE_POD"
-  | "NETWORK_POLICY_NOT_APPLIED_TO_RESPONSE_TRAFFIC"
-  | "NETWORK_POLICY_ANALYSIS_UNSUPPORTED";
-/** For display only. Contains information about why GKE Network Policy evaluation was skipped. */
-export interface GkeNetworkPolicySkippedInfo {
-  /** Reason why Network Policy evaluation was skipped. */
-  reason?: GkeNetworkPolicySkippedInfoReasonEnum | (string & {}) | undefined;
-}
-export type InterconnectAttachmentInfoTypeEnum =
-  | "TYPE_UNSPECIFIED"
-  | "DEDICATED"
-  | "PARTNER"
-  | "PARTNER_PROVIDER"
-  | "L2_DEDICATED";
-/** For display only. Metadata associated with an Interconnect attachment. */
-export interface InterconnectAttachmentInfo {
-  /** Name of a Google Cloud region where the Interconnect attachment is configured. */
-  region?: string | undefined;
-  /** The type of interconnect attachment this is. */
-  type?: InterconnectAttachmentInfoTypeEnum | (string & {}) | undefined;
-  /** Appliance IP address that was matched for L2_DEDICATED attachments. */
-  l2AttachmentMatchedIpAddress?: string | undefined;
-  /** URI of the Interconnect attachment. Format: `projects/{project}/regions/{region}/interconnectAttachments/{attachment}` */
-  uri?: string | undefined;
-  /** URI of the Cloud Router to be used for dynamic routing. Format: `projects/{project}/regions/{region}/routers/{router}` */
-  cloudRouterUri?: string | undefined;
-  /** Name of an Interconnect attachment. */
-  displayName?: string | undefined;
-  /** URI of the Interconnect. Format: `projects/{project}/global/interconnects/{interconnect}` */
-  interconnectUri?: string | undefined;
 }
 /** For display only. Metadata associated with a Cloud Redis Instance. */
 export interface RedisInstanceInfo {
@@ -419,146 +408,236 @@ export interface RedisInstanceInfo {
   readEndpointIp?: string | undefined;
   /** URI of a Cloud Redis Instance in format "projects/{project}/locations/{location}/instances/{instance}" */
   uri?: string | undefined;
-  /** URI of a Cloud Redis Instance network in format "projects/{project}/global/networks/{network}". */
-  networkUri?: string | undefined;
-  /** Region in which the Cloud Redis Instance is defined. */
-  region?: string | undefined;
   /** Primary endpoint IP address of a Cloud Redis Instance. */
   primaryEndpointIp?: string | undefined;
+  /** URI of a Cloud Redis Instance network in format "projects/{project}/global/networks/{network}". */
+  networkUri?: string | undefined;
   /** Name of a Cloud Redis Instance. */
   displayName?: string | undefined;
-}
-/** For display only. Metadata associated with ProxyConnection. */
-export interface ProxyConnectionInfo {
-  /** URI of the proxy subnet. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` */
-  subnetUri?: string | undefined;
-  /** Destination port of an original connection. Only valid when protocol is TCP or UDP. */
-  oldDestinationPort?: number | undefined;
-  /** Source IP address of a new connection. */
-  newSourceIp?: string | undefined;
-  /** Destination IP address of a new connection. */
-  newDestinationIp?: string | undefined;
-  /** Source port of an original connection. Only valid when protocol is TCP or UDP. */
-  oldSourcePort?: number | undefined;
-  /** IP protocol in string format, for example: "TCP", "UDP", "ICMP". */
-  protocol?: string | undefined;
-  /** Destination IP address of an original connection */
-  oldDestinationIp?: string | undefined;
-  /** Source IP address of an original connection. */
-  oldSourceIp?: string | undefined;
-  /** URI of the VPC network where connection is proxied. Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
-  /** Destination port of a new connection. Only valid when protocol is TCP or UDP. */
-  newDestinationPort?: number | undefined;
-  /** Source port of a new connection. Only valid when protocol is TCP or UDP. */
-  newSourcePort?: number | undefined;
-}
-export type FirewallInfoTargetTypeEnum =
-  | "TARGET_TYPE_UNSPECIFIED"
-  | "INSTANCES"
-  | "INTERNAL_MANAGED_LB";
-export type FirewallInfoFirewallRuleTypeEnum =
-  | "FIREWALL_RULE_TYPE_UNSPECIFIED"
-  | "HIERARCHICAL_FIREWALL_POLICY_RULE"
-  | "VPC_FIREWALL_RULE"
-  | "IMPLIED_VPC_FIREWALL_RULE"
-  | "SERVERLESS_VPC_ACCESS_MANAGED_FIREWALL_RULE"
-  | "NETWORK_FIREWALL_POLICY_RULE"
-  | "NETWORK_REGIONAL_FIREWALL_POLICY_RULE"
-  | "SYSTEM_NETWORK_FIREWALL_POLICY_RULE"
-  | "SYSTEM_REGIONAL_NETWORK_FIREWALL_POLICY_RULE"
-  | "UNSUPPORTED_FIREWALL_POLICY_RULE"
-  | "TRACKING_STATE"
-  | "ANALYSIS_SKIPPED";
-/** For display only. Metadata associated with a VPC firewall rule, an implied VPC firewall rule, or a firewall policy rule. */
-export interface FirewallInfo {
-  /** The URI of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. Format: * `locations/global/firewallPolicies/{policy}` (hierarchical policy) * `projects/{project}/global/firewallPolicies/{policy}` (global network firewall policy) * `projects/{project}/regions/{region}/firewallPolicies/{policy}` */
-  policyUri?: string | undefined;
-  /** The URI of the firewall rule in format * `locations/global/firewallPolicies/{policy}/priority/{priority}` (hierarchical policy) * `projects/{project}/global/firewallPolicies/{policy}/priority/{priority}` (global network firewall policy) * `projects/{project}/regions/{region}/firewallPolicies/{policy}/priority/{priority}` (regional network firewall policy) * `projects/{project}/global/firewalls/{firewall}` (VPC firewall rule). This field is not applicable to implied VPC firewall rules. */
-  uri?: string | undefined;
-  /** Possible values: INGRESS, EGRESS */
-  direction?: string | undefined;
-  /** The URI of the VPC network that the firewall rule is associated with in format "projects/{project}/global/networks/{network}". This field is not applicable to hierarchical firewall policy rules. */
-  networkUri?: string | undefined;
-  /** The priority of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. */
-  policyPriority?: number | undefined;
-  /** The display name of the firewall rule. This field might be empty for firewall policy rules. */
-  displayName?: string | undefined;
-  /** Target type of the firewall rule. */
-  targetType?: FirewallInfoTargetTypeEnum | (string & {}) | undefined;
-  /** The target tags defined by the VPC firewall rule. This field is not applicable to firewall policy rules. */
-  targetTags?: StringList | undefined;
-  /** The name of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. */
-  policy?: string | undefined;
-  /** The priority of the firewall rule. */
-  priority?: number | undefined;
-  /** The target service accounts specified by the firewall rule. */
-  targetServiceAccounts?: StringList | undefined;
-  /** The firewall rule's type. */
-  firewallRuleType?: FirewallInfoFirewallRuleTypeEnum | (string & {}) | undefined;
-  /** Possible values: ALLOW, DENY, APPLY_SECURITY_PROFILE_GROUP */
-  action?: string | undefined;
-}
-export type LoadBalancerInfoLoadBalancerTypeEnum =
-  | "LOAD_BALANCER_TYPE_UNSPECIFIED"
-  | "INTERNAL_TCP_UDP"
-  | "NETWORK_TCP_UDP"
-  | "HTTP_PROXY"
-  | "TCP_PROXY"
-  | "SSL_PROXY";
-export type LoadBalancerBackendHealthCheckFirewallStateEnum =
-  | "HEALTH_CHECK_FIREWALL_STATE_UNSPECIFIED"
-  | "CONFIGURED"
-  | "MISCONFIGURED";
-/** For display only. Metadata associated with a specific load balancer backend. */
-export interface LoadBalancerBackend {
-  /** State of the health check firewall configuration. */
-  healthCheckFirewallState?:
-    | LoadBalancerBackendHealthCheckFirewallStateEnum
-    | (string & {})
-    | undefined;
-  /** A list of firewall rule URIs blocking probes from health check IP ranges. */
-  healthCheckBlockingFirewallRules?: StringList | undefined;
-  /** A list of firewall rule URIs allowing probes from health check IP ranges. */
-  healthCheckAllowingFirewallRules?: StringList | undefined;
-  /** URI of the backend instance or network endpoint. Format: * `projects/{project}/zones/{zone}/instances/{instance}` (instance) * `projects/{project}/zones/{zone}/networkEndpointGroups/{neg}` (zonal NEG) * `projects/{project}/regions/{region}/networkEndpointGroups/{neg}` (regional NEG) * `projects/{project}/global/networkEndpointGroups/{neg}` (global NEG) */
-  uri?: string | undefined;
-  /** Name of a Compute Engine instance or network endpoint. */
-  displayName?: string | undefined;
-}
-export type LoadBalancerBackendList = Array<LoadBalancerBackend>;
-export type LoadBalancerInfoBackendTypeEnum =
-  | "BACKEND_TYPE_UNSPECIFIED"
-  | "BACKEND_SERVICE"
-  | "TARGET_POOL"
-  | "TARGET_INSTANCE";
-/** For display only. Metadata associated with a load balancer. */
-export interface LoadBalancerInfo {
-  /** Type of the load balancer. */
-  loadBalancerType?: LoadBalancerInfoLoadBalancerTypeEnum | (string & {}) | undefined;
-  /** URI of the health check for the load balancer. Deprecated and no longer populated as different load balancer backends might have different health checks. */
-  healthCheckUri?: string | undefined;
-  /** URI of the backend associated with the load balancer. Format: * `projects/{project}/regions/{region}/backendServices/{backend_service}` * `projects/{project}/global/backendServices/{backend_service}` * `projects/{project}/regions/{region}/targetPools/{target_pool}` * `projects/{project}/zones/{zone}/targetInstances/{target_instance}` */
-  backendUri?: string | undefined;
-  /** Information for the loadbalancer backends. */
-  backends?: LoadBalancerBackendList | undefined;
-  /** Type of load balancer's backend configuration. */
-  backendType?: LoadBalancerInfoBackendTypeEnum | (string & {}) | undefined;
-}
-/** For display only. Metadata associated with a Cloud SQL instance. */
-export interface CloudSQLInstanceInfo {
-  /** External IP address of a Cloud SQL instance. */
-  externalIp?: string | undefined;
-  /** URI of a Cloud SQL instance network or empty string if the instance does not have one. In format "projects/{project}/global/networks/{network}". */
-  networkUri?: string | undefined;
-  /** Region in which the Cloud SQL instance is running. */
+  /** Region in which the Cloud Redis Instance is defined. */
   region?: string | undefined;
-  /** URI of a Cloud SQL instance in format "projects/{project}/instances/{instance}" */
+}
+/** For display only. Metadata associated with a Compute Engine network. */
+export interface NetworkInfo {
+  /** The region of the subnet matching the source IP address of the test. */
+  region?: string | undefined;
+  /** URI of a Compute Engine network in format "projects/{project}/global/networks/{network}" */
   uri?: string | undefined;
-  /** Name of a Cloud SQL instance. */
+  /** Name of a Compute Engine network. */
   displayName?: string | undefined;
-  /** Internal IP address of a Cloud SQL instance. */
+  /** URI of the subnet matching the source IP address of the test in format "projects/{project}/regions/{region}/subnetworks/{subnetwork}" */
+  matchedSubnetUri?: string | undefined;
+  /** The IP range of the subnet matching the source IP address of the test. */
+  matchedIpRange?: string | undefined;
+}
+export type ViewerPermissionMissingInfoResourceTypesItemEnum =
+  | "RESOURCE_TYPE_UNSPECIFIED"
+  | "FIREWALL"
+  | "INSTANCE"
+  | "FORWARDING_RULE";
+export type ViewerPermissionMissingInfoResourceTypesItemEnumList = Array<
+  ViewerPermissionMissingInfoResourceTypesItemEnum | (string & {})
+>;
+/** For display only. Metadata associated with a step that was redacted due to missing permissions. */
+export interface ViewerPermissionMissingInfo {
+  /** Types of the resources that the user does not have permission to view. */
+  resourceTypes?: ViewerPermissionMissingInfoResourceTypesItemEnumList | undefined;
+}
+/** For display only. Metadata associated with a Google Kubernetes Engine (GKE) Pod. */
+export interface GkePodInfo {
+  /** URI of a GKE Pod. For Pods in regional Clusters, the URI format is: `projects/{project}/locations/{location}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}` For Pods in zonal Clusters, the URI format is: `projects/{project}/zones/{zone}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}` */
+  podUri?: string | undefined;
+  /** URI of the network containing the GKE Pod. Format: `projects/{project}/global/networks/{network}` */
+  networkUri?: string | undefined;
+  /** IP address of a GKE Pod. If the Pod is dual-stack, this is the IP address relevant to the trace. */
+  ipAddress?: string | undefined;
+}
+export type ServerlessEndpointInfoEndpointTypeEnum =
+  | "SERVERLESS_ENDPOINT_TYPE_UNSPECIFIED"
+  | "CLOUD_RUN_WORKER_POOL_REVISION";
+/** For display only. Metadata associated with ARRIVE_AT_SERVERLESS_ENDPOINT state. */
+export interface ServerlessEndpointInfo {
+  /** IP address of the serverless endpoint. */
+  ipAddress?: string | undefined;
+  /** Type of the serverless endpoint. */
+  endpointType?: ServerlessEndpointInfoEndpointTypeEnum | (string & {}) | undefined;
+  /** URI of the worker pool that is parent to the revision (if relevant). */
+  workerPoolUri?: string | undefined;
+  /** URI of the serverless endpoint. Currently only Cloud Run worker pool revisions are supported, in format: `projects/{project}/locations/{location}/revisions/{revision}` */
+  uri?: string | undefined;
+  /** URI of the serverless endpoint network. Format: `projects/{project}/global/networks/{network}` */
+  networkUri?: string | undefined;
+}
+/** For display only. Metadata associated with a Compute Engine VPN gateway. */
+export interface VpnGatewayInfo {
+  /** URI of the VPC network where the VPN gateway is configured. Format: `projects/{project}/global/networks/{network}` */
+  networkUri?: string | undefined;
+  /** Name of a Google Cloud region where this VPN gateway is configured. */
+  region?: string | undefined;
+  /** IP address of the VPN gateway. */
+  ipAddress?: string | undefined;
+  /** URI of the VPN gateway. Format: * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (HA VPN gateway) * `projects/{project}/regions/{region}/targetVpnGateways/{target_vpn_gateway}` (Classic VPN gateway) */
+  uri?: string | undefined;
+  /** Name of a VPN gateway. */
+  displayName?: string | undefined;
+  /** URI of the VPN tunnel associated with the VPN gateway. There may be multiple VPN tunnels configured on a VPN gateway, and only the one relevant to the test is displayed. Format: `projects/{project}/regions/{region}/vpnTunnels/{vpn_tunnel}` */
+  vpnTunnelUri?: string | undefined;
+}
+export type IpMasqueradingSkippedInfoReasonEnum =
+  | "REASON_UNSPECIFIED"
+  | "DESTINATION_IP_IN_CONFIGURED_NON_MASQUERADE_RANGE"
+  | "DESTINATION_IP_IN_DEFAULT_NON_MASQUERADE_RANGE"
+  | "DESTINATION_ON_SAME_NODE"
+  | "DEFAULT_SNAT_DISABLED"
+  | "NO_MASQUERADING_FOR_IPV6"
+  | "POD_USES_NODE_NETWORK_NAMESPACE"
+  | "NO_MASQUERADING_FOR_RETURN_PACKET";
+/** For display only. Contains information about why IP masquerading was skipped for the packet. */
+export interface IpMasqueradingSkippedInfo {
+  /** Reason why IP masquerading was not applied. */
+  reason?: IpMasqueradingSkippedInfoReasonEnum | (string & {}) | undefined;
+  /** The matched non-masquerade IP range. Only set if reason is DESTINATION_IP_IN_CONFIGURED_NON_MASQUERADE_RANGE or DESTINATION_IP_IN_DEFAULT_NON_MASQUERADE_RANGE. */
+  nonMasqueradeRange?: string | undefined;
+}
+/** For display only. Metadata associated with resolving an endpoint supporting direct VPC ingress. */
+export interface DirectVpcIngressConnectionInfo {
+  /** URI of the subnetwork for direct ingress. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` */
+  subnetworkUri?: string | undefined;
+  /** Region in which the Direct VPC ingress is deployed. */
+  region?: string | undefined;
+  /** URI of the endpoint to which the destination IP address is resolved. */
+  endpointUri?: string | undefined;
+  /** URI of the VPC network for direct ingress. Format: `projects/{project}/global/networks/{network}` */
+  networkUri?: string | undefined;
+  /** Selected IP range. */
+  selectedIpRange?: string | undefined;
+  /** Selected destination IP address, from the selected IP range. */
+  selectedIpAddress?: string | undefined;
+}
+export type RouteInfoRouteTypeEnum =
+  | "ROUTE_TYPE_UNSPECIFIED"
+  | "SUBNET"
+  | "STATIC"
+  | "DYNAMIC"
+  | "PEERING_SUBNET"
+  | "PEERING_STATIC"
+  | "PEERING_DYNAMIC"
+  | "POLICY_BASED"
+  | "ADVERTISED";
+export type RouteInfoRouteScopeEnum = "ROUTE_SCOPE_UNSPECIFIED" | "NETWORK" | "NCC_HUB";
+export type RouteInfoNextHopTypeEnum =
+  | "NEXT_HOP_TYPE_UNSPECIFIED"
+  | "NEXT_HOP_IP"
+  | "NEXT_HOP_INSTANCE"
+  | "NEXT_HOP_NETWORK"
+  | "NEXT_HOP_PEERING"
+  | "NEXT_HOP_INTERCONNECT"
+  | "NEXT_HOP_VPN_TUNNEL"
+  | "NEXT_HOP_VPN_GATEWAY"
+  | "NEXT_HOP_INTERNET_GATEWAY"
+  | "NEXT_HOP_BLACKHOLE"
+  | "NEXT_HOP_ILB"
+  | "NEXT_HOP_ROUTER_APPLIANCE"
+  | "NEXT_HOP_NCC_HUB"
+  | "SECURE_WEB_PROXY_GATEWAY";
+/** For display only. Metadata associated with a Compute Engine route. */
+export interface RouteInfo {
+  /** Instance tags of the route. */
+  instanceTags?: StringList | undefined;
+  /** URI of the NCC Hub the route is advertised by in format "projects/{project}/locations/global/hubs/{hub}". PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub only. */
+  nccHubUri?: string | undefined;
+  /** Source IP address range of the route. POLICY_BASED routes only. */
+  srcIpRange?: string | undefined;
+  /** URI of the next hop resource. */
+  nextHopUri?: string | undefined;
+  /** For ADVERTISED dynamic routes, the URI of the Cloud Router that advertised the corresponding IP prefix in format "projects/{project}/regions/{region}/routers/{router}". */
+  advertisedRouteSourceRouterUri?: string | undefined;
+  /** URI of a VPC network where the next hop resource is located in format "projects/{project}/global/networks/{network}". */
+  nextHopNetworkUri?: string | undefined;
+  /** Name of a route. */
+  displayName?: string | undefined;
+  /** Protocols of the route. POLICY_BASED routes only. */
+  protocols?: StringList | undefined;
+  /** Priority of the route. */
+  priority?: number | undefined;
+  /** For PEERING_SUBNET and PEERING_STATIC routes, the URI of the originating SUBNET/STATIC route. Format: `projects/{project}/global/routes/{route}` */
+  originatingRouteUri?: string | undefined;
+  /** URI of a VPC network where route is located in format "projects/{project}/global/networks/{network}". */
+  networkUri?: string | undefined;
+  /** String type of the next hop of the route (for example, "VPN tunnel"). Deprecated in favor of the next_hop_type and next_hop_uri fields, not used in new tests. */
+  nextHop?: string | undefined;
+  /** Region of the route. DYNAMIC, PEERING_DYNAMIC, POLICY_BASED and ADVERTISED routes only. If set for POLICY_BASED route, this is a region of VLAN attachments for Cloud Interconnect the route applies to. If set to "all" for POLICY_BASED route, the route applies to VLAN attachments of Cloud Interconnect in all regions. */
+  region?: string | undefined;
+  /** For ADVERTISED routes, the URI of their next hop, i.e. the URI of the hybrid endpoint (VPN tunnel, Interconnect attachment, NCC router appliance) the advertised prefix is advertised through, or URI of the source peered network. Deprecated in favor of the next_hop_uri field, not used in new tests. */
+  advertisedRouteNextHopUri?: string | undefined;
+  /** Type of route. */
+  routeType?: RouteInfoRouteTypeEnum | (string & {}) | undefined;
+  /** Source port ranges of the route. POLICY_BASED routes only. */
+  srcPortRanges?: StringList | undefined;
+  /** Indicates where route is applicable. Deprecated, routes with NCC_HUB scope are not included in the trace in new tests. */
+  routeScope?: RouteInfoRouteScopeEnum | (string & {}) | undefined;
+  /** URI of the destination NCC Spoke in format "projects/{project}/locations/{location}/spokes/{spoke}" (regional) or "projects/{project}/locations/global/spokes/{spoke}" (global). PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub only. */
+  nccSpokeUri?: string | undefined;
+  /** For PEERING_SUBNET, PEERING_STATIC and PEERING_DYNAMIC routes, the name of the originating SUBNET/STATIC/DYNAMIC route. */
+  originatingRouteDisplayName?: string | undefined;
+  /** Type of next hop. */
+  nextHopType?: RouteInfoNextHopTypeEnum | (string & {}) | undefined;
+  /** Destination port ranges of the route. POLICY_BASED routes only. */
+  destPortRanges?: StringList | undefined;
+  /** For SUBNET, STATIC and PEERING_SUBNET (only for peering network) URI of a route in format "projects/{project}/global/routes/{route}". For POLICY_BASED routes URI of a route in format "projects/{project}/locations/{location}/policyBasedRoutes/{route}". Not set for other route types. */
+  uri?: string | undefined;
+  /** For PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub, the URI of the corresponding route in NCC Hub's routing table. Format: `projects/{project}/locations/global/hubs/{hub}/routeTables/{route_table}/routes/{route}` */
+  nccHubRouteUri?: string | undefined;
+  /** Destination IP range of the route. */
+  destIpRange?: string | undefined;
+}
+/** For display only. Metadata associated with a serverless direct VPC egress connection. */
+export interface DirectVpcEgressConnectionInfo {
+  /** URI of the VPC network for direct egress. Format: `projects/{project}/global/networks/{network}` */
+  networkUri?: string | undefined;
+  /** Selected starting IP address, from the selected IP range. */
+  selectedIpAddress?: string | undefined;
+  /** URI of the subnetwork for direct egress. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` */
+  subnetworkUri?: string | undefined;
+  /** Region in which the Direct VPC egress is deployed. */
+  region?: string | undefined;
+  /** Selected IP range. */
+  selectedIpRange?: string | undefined;
+}
+export type InstanceInfoStatusEnum = "STATUS_UNSPECIFIED" | "RUNNING" | "NOT_RUNNING";
+/** For display only. Metadata associated with a Compute Engine instance. */
+export interface InstanceInfo {
+  /** Name of the network interface of a Compute Engine instance. */
+  interface?: string | undefined;
+  /** URI of a Compute Engine instance in format "projects/{project}/zones/{zone}/instances/{instance}" */
+  uri?: string | undefined;
+  /** The status of the instance. */
+  status?: InstanceInfoStatusEnum | (string & {}) | undefined;
+  /** URI of the PSC network attachment the NIC is attached to (if relevant) in format "projects/{project}/regions/{region}/networkAttachments/{network_attachment}" */
+  pscNetworkAttachmentUri?: string | undefined;
+  /** External IP address of the network interface. */
+  externalIp?: string | undefined;
+  /** Indicates whether the Compute Engine instance is running. Deprecated: use the `status` field instead. */
+  running?: boolean | undefined;
+  /** URI of a Compute Engine network in format "projects/{project}/global/networks/{network}" */
+  networkUri?: string | undefined;
+  /** Network tags configured on the instance. */
+  networkTags?: StringList | undefined;
+  /** Name of a Compute Engine instance. */
+  displayName?: string | undefined;
+  /** Service account authorized for the instance. */
+  serviceAccount?: string | undefined;
+  /** Internal IP address of the network interface. */
   internalIp?: string | undefined;
+}
+/** For display only. Metadata associated with a VPC connector. */
+export interface VpcConnectorInfo {
+  /** URI of a VPC connector. Format: `projects/{project}/locations/{location}/connectors/{connector}` */
+  uri?: string | undefined;
+  /** Name of a VPC connector. */
+  displayName?: string | undefined;
+  /** Location in which the VPC connector is deployed. */
+  location?: string | undefined;
 }
 export type AbortInfoCauseEnum =
   | "CAUSE_UNSPECIFIED"
@@ -611,155 +690,379 @@ export type AbortInfoCauseEnum =
   | "CLOUD_RUN_RESOURCE_NOT_CONNECTED_TO_VPC";
 /** Details of the final state "abort" and associated resource. */
 export interface AbortInfo {
+  /** IP address that caused the abort. */
+  ipAddress?: string | undefined;
+  /** List of project IDs the user specified in the request but lacks access to. In this case, analysis is aborted with the PERMISSION_DENIED cause. */
+  projectsMissingPermission?: StringList | undefined;
   /** Causes that the analysis is aborted. */
   cause?: AbortInfoCauseEnum | (string & {}) | undefined;
   /** URI of the resource that caused the abort. Format: * `projects/{project}/global/networks/{network}` (VPC network) * `projects/{project}/zones/{zone}/instances/{instance}` (VM instance) */
   resourceUri?: string | undefined;
-  /** List of project IDs the user specified in the request but lacks access to. In this case, analysis is aborted with the PERMISSION_DENIED cause. */
-  projectsMissingPermission?: StringList | undefined;
-  /** IP address that caused the abort. */
-  ipAddress?: string | undefined;
 }
-export type RouteInfoRouteScopeEnum = "ROUTE_SCOPE_UNSPECIFIED" | "NETWORK" | "NCC_HUB";
-export type RouteInfoNextHopTypeEnum =
-  | "NEXT_HOP_TYPE_UNSPECIFIED"
-  | "NEXT_HOP_IP"
-  | "NEXT_HOP_INSTANCE"
-  | "NEXT_HOP_NETWORK"
-  | "NEXT_HOP_PEERING"
-  | "NEXT_HOP_INTERCONNECT"
-  | "NEXT_HOP_VPN_TUNNEL"
-  | "NEXT_HOP_VPN_GATEWAY"
-  | "NEXT_HOP_INTERNET_GATEWAY"
-  | "NEXT_HOP_BLACKHOLE"
-  | "NEXT_HOP_ILB"
-  | "NEXT_HOP_ROUTER_APPLIANCE"
-  | "NEXT_HOP_NCC_HUB"
-  | "SECURE_WEB_PROXY_GATEWAY";
-export type RouteInfoRouteTypeEnum =
-  | "ROUTE_TYPE_UNSPECIFIED"
-  | "SUBNET"
-  | "STATIC"
-  | "DYNAMIC"
-  | "PEERING_SUBNET"
-  | "PEERING_STATIC"
-  | "PEERING_DYNAMIC"
-  | "POLICY_BASED"
-  | "ADVERTISED";
-/** For display only. Metadata associated with a Compute Engine route. */
-export interface RouteInfo {
-  /** Source port ranges of the route. POLICY_BASED routes only. */
-  srcPortRanges?: StringList | undefined;
-  /** Destination IP range of the route. */
-  destIpRange?: string | undefined;
-  /** Region of the route. DYNAMIC, PEERING_DYNAMIC, POLICY_BASED and ADVERTISED routes only. If set for POLICY_BASED route, this is a region of VLAN attachments for Cloud Interconnect the route applies to. If set to "all" for POLICY_BASED route, the route applies to VLAN attachments of Cloud Interconnect in all regions. */
-  region?: string | undefined;
-  /** URI of the NCC Hub the route is advertised by in format "projects/{project}/locations/global/hubs/{hub}". PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub only. */
-  nccHubUri?: string | undefined;
-  /** Destination port ranges of the route. POLICY_BASED routes only. */
-  destPortRanges?: StringList | undefined;
-  /** For ADVERTISED routes, the URI of their next hop, i.e. the URI of the hybrid endpoint (VPN tunnel, Interconnect attachment, NCC router appliance) the advertised prefix is advertised through, or URI of the source peered network. Deprecated in favor of the next_hop_uri field, not used in new tests. */
-  advertisedRouteNextHopUri?: string | undefined;
-  /** For PEERING_SUBNET and PEERING_STATIC routes, the URI of the originating SUBNET/STATIC route. Format: `projects/{project}/global/routes/{route}` */
-  originatingRouteUri?: string | undefined;
-  /** Indicates where route is applicable. Deprecated, routes with NCC_HUB scope are not included in the trace in new tests. */
-  routeScope?: RouteInfoRouteScopeEnum | (string & {}) | undefined;
-  /** Name of a route. */
-  displayName?: string | undefined;
-  /** For PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub, the URI of the corresponding route in NCC Hub's routing table. Format: `projects/{project}/locations/global/hubs/{hub}/routeTables/{route_table}/routes/{route}` */
-  nccHubRouteUri?: string | undefined;
-  /** String type of the next hop of the route (for example, "VPN tunnel"). Deprecated in favor of the next_hop_type and next_hop_uri fields, not used in new tests. */
-  nextHop?: string | undefined;
-  /** Type of next hop. */
-  nextHopType?: RouteInfoNextHopTypeEnum | (string & {}) | undefined;
-  /** For PEERING_SUBNET, PEERING_STATIC and PEERING_DYNAMIC routes, the name of the originating SUBNET/STATIC/DYNAMIC route. */
-  originatingRouteDisplayName?: string | undefined;
-  /** URI of a VPC network where the next hop resource is located in format "projects/{project}/global/networks/{network}". */
-  nextHopNetworkUri?: string | undefined;
-  /** For SUBNET, STATIC and PEERING_SUBNET (only for peering network) URI of a route in format "projects/{project}/global/routes/{route}". For POLICY_BASED routes URI of a route in format "projects/{project}/locations/{location}/policyBasedRoutes/{route}". Not set for other route types. */
-  uri?: string | undefined;
-  /** Priority of the route. */
-  priority?: number | undefined;
-  /** Instance tags of the route. */
-  instanceTags?: StringList | undefined;
-  /** URI of the destination NCC Spoke in format "projects/{project}/locations/{location}/spokes/{spoke}" (regional) or "projects/{project}/locations/global/spokes/{spoke}" (global). PEERING_SUBNET and PEERING_DYNAMIC routes that are advertised by NCC Hub only. */
-  nccSpokeUri?: string | undefined;
-  /** Source IP address range of the route. POLICY_BASED routes only. */
-  srcIpRange?: string | undefined;
-  /** For ADVERTISED dynamic routes, the URI of the Cloud Router that advertised the corresponding IP prefix in format "projects/{project}/regions/{region}/routers/{router}". */
-  advertisedRouteSourceRouterUri?: string | undefined;
-  /** Protocols of the route. POLICY_BASED routes only. */
-  protocols?: StringList | undefined;
-  /** URI of a VPC network where route is located in format "projects/{project}/global/networks/{network}". */
+/** For display only. Metadata associated with ProxyConnection. */
+export interface ProxyConnectionInfo {
+  /** Destination port of a new connection. Only valid when protocol is TCP or UDP. */
+  newDestinationPort?: number | undefined;
+  /** URI of the proxy subnet. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` */
+  subnetUri?: string | undefined;
+  /** URI of the VPC network where connection is proxied. Format: `projects/{project}/global/networks/{network}` */
   networkUri?: string | undefined;
-  /** URI of the next hop resource. */
-  nextHopUri?: string | undefined;
-  /** Type of route. */
-  routeType?: RouteInfoRouteTypeEnum | (string & {}) | undefined;
-}
-/** For display only. Metadata associated with a Redis Cluster. */
-export interface RedisClusterInfo {
-  /** Discovery endpoint IP address of a Redis Cluster. */
-  discoveryEndpointIpAddress?: string | undefined;
-  /** Name of a Redis Cluster. */
-  displayName?: string | undefined;
-  /** URI of a Redis Cluster in format "projects/{project}/locations/{location}/clusters/{cluster}" */
-  uri?: string | undefined;
-  /** Name of the region in which the Redis Cluster is defined. For example, "us-central1". */
-  location?: string | undefined;
-  /** Secondary endpoint IP address of a Redis Cluster. */
-  secondaryEndpointIpAddress?: string | undefined;
-  /** URI of the network containing the Redis Cluster endpoints in format "projects/{project}/global/networks/{network}". */
-  networkUri?: string | undefined;
-}
-/** For display only. Metadata associated with a serverless direct VPC egress connection. */
-export interface DirectVpcEgressConnectionInfo {
-  /** Selected starting IP address, from the selected IP range. */
-  selectedIpAddress?: string | undefined;
-  /** Selected IP range. */
-  selectedIpRange?: string | undefined;
-  /** URI of the VPC network for direct egress. Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
-  /** URI of the subnetwork for direct egress. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` */
-  subnetworkUri?: string | undefined;
-  /** Region in which the Direct VPC egress is deployed. */
-  region?: string | undefined;
+  /** Source IP address of a new connection. */
+  newSourceIp?: string | undefined;
+  /** Source port of an original connection. Only valid when protocol is TCP or UDP. */
+  oldSourcePort?: number | undefined;
+  /** Destination IP address of an original connection */
+  oldDestinationIp?: string | undefined;
+  /** Source IP address of an original connection. */
+  oldSourceIp?: string | undefined;
+  /** Source port of a new connection. Only valid when protocol is TCP or UDP. */
+  newSourcePort?: number | undefined;
+  /** IP protocol in string format, for example: "TCP", "UDP", "ICMP". */
+  protocol?: string | undefined;
+  /** Destination IP address of a new connection. */
+  newDestinationIp?: string | undefined;
+  /** Destination port of an original connection. Only valid when protocol is TCP or UDP. */
+  oldDestinationPort?: number | undefined;
 }
 /** For display only. Metadata associated with a serverless public connection. */
 export interface ServerlessExternalConnectionInfo {
   /** Selected starting IP address, from the Google dynamic address pool. */
   selectedIpAddress?: string | undefined;
 }
-/** For display only. Metadata associated with the serverless network endpoint group backend. */
-export interface ServerlessNegInfo {
-  /** URI of the serverless network endpoint group in format "projects/{project}/regions/{region}/networkEndpointGroups/{network_endpoint_group}". */
-  negUri?: string | undefined;
+export type ForwardInfoTargetEnum =
+  | "TARGET_UNSPECIFIED"
+  | "PEERING_VPC"
+  | "VPN_GATEWAY"
+  | "INTERCONNECT"
+  | "GKE_MASTER"
+  | "IMPORTED_CUSTOM_ROUTE_NEXT_HOP"
+  | "CLOUD_SQL_INSTANCE"
+  | "ANOTHER_PROJECT"
+  | "NCC_HUB"
+  | "ROUTER_APPLIANCE"
+  | "SECURE_WEB_PROXY_GATEWAY";
+/** Details of the final state "forward" and associated resource. */
+export interface ForwardInfo {
+  /** IP address of the target (if applicable). */
+  ipAddress?: string | undefined;
+  /** URI of the resource that the packet is forwarded to. Format: * `projects/{project}/global/networks/{network}` (VPC peering network) * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (VPN gateway) */
+  resourceUri?: string | undefined;
+  /** Target type where this packet is forwarded to. */
+  target?: ForwardInfoTargetEnum | (string & {}) | undefined;
 }
-export type VpnTunnelInfoRoutingTypeEnum =
-  | "ROUTING_TYPE_UNSPECIFIED"
-  | "ROUTE_BASED"
-  | "POLICY_BASED"
-  | "DYNAMIC";
-/** For display only. Metadata associated with a Compute Engine VPN tunnel. */
-export interface VpnTunnelInfo {
-  /** URI of the VPN gateway at local end of the tunnel. Format: * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (HA VPN gateway) * `projects/{project}/regions/{region}/targetVpnGateways/{target_vpn_gateway}` (Classic VPN gateway) */
-  sourceGateway?: string | undefined;
-  /** Name of a Google Cloud region where this VPN tunnel is configured. */
-  region?: string | undefined;
-  /** Remote VPN gateway's IP address. */
-  remoteGatewayIp?: string | undefined;
-  /** Type of the routing policy. */
-  routingType?: VpnTunnelInfoRoutingTypeEnum | (string & {}) | undefined;
-  /** Local VPN gateway's IP address. */
-  sourceGatewayIp?: string | undefined;
-  /** Name of a VPN tunnel. */
-  displayName?: string | undefined;
-  /** URI of the VPC network where the VPN tunnel is configured. Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
-  /** URI of a VPN gateway at remote end of the tunnel. Format: * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (GCP HA VPN gateway) * `projects/{project}/global/peerVpnGateways/{peer_vpn_gateway}` (GCP peer VPN gateway) */
-  remoteGateway?: string | undefined;
-  /** URI of the VPN tunnel. Format: `projects/{project}/regions/{region}/vpnTunnels/{vpn_tunnel}` */
+/** For display only. Metadata associated with Storage Bucket. */
+export interface StorageBucketInfo {
+  /** Cloud Storage Bucket name. */
+  bucket?: string | undefined;
+}
+export type ForwardingRuleInfoEnvoyHealthCheckFirewallsConfigStateEnum =
+  | "HEALTH_CHECK_FIREWALLS_CONFIG_STATE_UNSPECIFIED"
+  | "FIREWALLS_CONFIGURED"
+  | "FIREWALLS_PARTIALLY_CONFIGURED"
+  | "FIREWALLS_NOT_CONFIGURED"
+  | "FIREWALLS_UNSUPPORTED";
+/** For display only. Metadata associated with a Compute Engine forwarding rule. */
+export interface ForwardingRuleInfo {
+  /** URI of the forwarding rule in format "projects/{project}/global/forwardingRules/{forwarding_rule}" (global) or "projects/{project}/regions/{region}/forwardingRules/{forwarding_rule}" (regional). */
   uri?: string | undefined;
+  /** Port range defined in the forwarding rule that matches the packet. */
+  matchedPortRange?: string | undefined;
+  /** Name of the load balancer the forwarding rule belongs to. Empty for forwarding rules not related to load balancers (like PSC forwarding rules). */
+  loadBalancerName?: string | undefined;
+  /** Target type of the forwarding rule. */
+  target?: string | undefined;
+  /** URI of the PSC service attachment this forwarding rule targets (if applicable) in format "projects/{project}/regions/{region}/serviceAttachments/{service_attachment}". */
+  pscServiceAttachmentUri?: string | undefined;
+  /** VIP of the forwarding rule. */
+  vip?: string | undefined;
+  /** Name of the forwarding rule. */
+  displayName?: string | undefined;
+  /** Output only. State of the firewalls allowing health check traffic to the load balancer frontend (Envoy proxies). This is the result of the firewall configuration analysis verifying that health check traffic from required IP ranges to the the Envoy-based load balancer frontend is allowed by firewall rules with the load balancer target. */
+  envoyHealthCheckFirewallsConfigState?:
+    | ForwardingRuleInfoEnvoyHealthCheckFirewallsConfigStateEnum
+    | (string & {})
+    | undefined;
+  /** URI of a VPC network where the forwarding rule is located in format "projects/{project}/global/networks/{network}". */
+  networkUri?: string | undefined;
+  /** PSC Google API target this forwarding rule targets (if applicable). */
+  pscGoogleApiTarget?: string | undefined;
+  /** Region of the forwarding rule. Set only for regional forwarding rules. */
+  region?: string | undefined;
+  /** Protocol defined in the forwarding rule that matches the packet. */
+  matchedProtocol?: string | undefined;
+}
+export type NatInfoTypeEnum =
+  | "TYPE_UNSPECIFIED"
+  | "INTERNAL_TO_EXTERNAL"
+  | "EXTERNAL_TO_INTERNAL"
+  | "CLOUD_NAT"
+  | "PRIVATE_SERVICE_CONNECT"
+  | "GKE_POD_IP_MASQUERADING";
+export type NatInfoCloudNatGatewayTypeEnum =
+  | "CLOUD_NAT_GATEWAY_TYPE_UNSPECIFIED"
+  | "PUBLIC_NAT44"
+  | "PUBLIC_NAT64"
+  | "PRIVATE_NAT_NCC"
+  | "PRIVATE_NAT_HYBRID"
+  | "PRIVATE_NAT64";
+/** For display only. Metadata associated with NAT. */
+export interface NatInfo {
+  /** URI of the VPC network where NAT translation takes place. Format: `projects/{project}/global/networks/{network}` */
+  networkUri?: string | undefined;
+  /** Source port before NAT translation. Only valid when protocol is TCP or UDP. */
+  oldSourcePort?: number | undefined;
+  /** Destination port before NAT translation. Only valid when protocol is TCP or UDP. */
+  oldDestinationPort?: number | undefined;
+  /** Destination IP address after NAT translation. */
+  newDestinationIp?: string | undefined;
+  /** Type of NAT. */
+  type?: NatInfoTypeEnum | (string & {}) | undefined;
+  /** Source port after NAT translation. Only valid when protocol is TCP or UDP. */
+  newSourcePort?: number | undefined;
+  /** Source IP address after NAT translation. */
+  newSourceIp?: string | undefined;
+  /** The name of Cloud NAT Gateway. Only valid when type is CLOUD_NAT. */
+  natGatewayName?: string | undefined;
+  /** Destination port after NAT translation. Only valid when protocol is TCP or UDP. */
+  newDestinationPort?: number | undefined;
+  /** The number of the NAT rule that was matched. Only valid when `type` is CLOUD_NAT. */
+  ruleNumber?: number | undefined;
+  /** URI of the Cloud Router. Only valid when type is CLOUD_NAT. Format: `projects/{project}/regions/{region}/routers/{router}` */
+  routerUri?: string | undefined;
+  /** IP protocol in string format, for example: "TCP", "UDP", "ICMP". */
+  protocol?: string | undefined;
+  /** Type of Cloud NAT gateway. Only valid when `type` is CLOUD_NAT. */
+  cloudNatGatewayType?: NatInfoCloudNatGatewayTypeEnum | (string & {}) | undefined;
+  /** Destination IP address before NAT translation. */
+  oldDestinationIp?: string | undefined;
+  /** Source IP address before NAT translation. */
+  oldSourceIp?: string | undefined;
+}
+export type GkeNetworkPolicySkippedInfoReasonEnum =
+  | "REASON_UNSPECIFIED"
+  | "NETWORK_POLICY_DISABLED"
+  | "INGRESS_SOURCE_ON_SAME_NODE"
+  | "EGRESS_FROM_NODE_NETWORK_NAMESPACE_POD"
+  | "NETWORK_POLICY_NOT_APPLIED_TO_RESPONSE_TRAFFIC"
+  | "NETWORK_POLICY_ANALYSIS_UNSUPPORTED";
+/** For display only. Contains information about why GKE Network Policy evaluation was skipped. */
+export interface GkeNetworkPolicySkippedInfo {
+  /** Reason why Network Policy evaluation was skipped. */
+  reason?: GkeNetworkPolicySkippedInfoReasonEnum | (string & {}) | undefined;
+}
+export type GoogleServiceInfoGoogleServiceTypeEnum =
+  | "GOOGLE_SERVICE_TYPE_UNSPECIFIED"
+  | "IAP"
+  | "GFE_PROXY_OR_HEALTH_CHECK_PROBER"
+  | "CLOUD_DNS"
+  | "GOOGLE_API"
+  | "GOOGLE_API_PSC"
+  | "GOOGLE_API_VPC_SC"
+  | "SERVERLESS_VPC_ACCESS";
+/** For display only. Details of a Google Service sending packets to a VPC network. Although the source IP might be a publicly routable address, some Google Services use special routes within Google production infrastructure to reach Compute Engine Instances. https://cloud.google.com/vpc/docs/routes#special_return_paths */
+export interface GoogleServiceInfo {
+  /** Source IP address. */
+  sourceIp?: string | undefined;
+  /** Recognized type of a Google Service. */
+  googleServiceType?: GoogleServiceInfoGoogleServiceTypeEnum | (string & {}) | undefined;
+}
+/** For display only. Metadata associated with a Cloud Function. */
+export interface CloudFunctionInfo {
+  /** Location in which the Cloud Function is deployed. */
+  location?: string | undefined;
+  /** Latest successfully deployed version id of the Cloud Function. */
+  versionId?: string | undefined;
+  /** Name of a Cloud Function. */
+  displayName?: string | undefined;
+  /** URI of the Cloud Function. Format: `projects/{project}/locations/{location}/functions/{function}` */
+  uri?: string | undefined;
+}
+export type LoadBalancerBackendInfoHealthCheckFirewallsConfigStateEnum =
+  | "HEALTH_CHECK_FIREWALLS_CONFIG_STATE_UNSPECIFIED"
+  | "FIREWALLS_CONFIGURED"
+  | "FIREWALLS_PARTIALLY_CONFIGURED"
+  | "FIREWALLS_NOT_CONFIGURED"
+  | "FIREWALLS_UNSUPPORTED";
+/** For display only. Metadata associated with the load balancer backend. */
+export interface LoadBalancerBackendInfo {
+  /** PSC Google API target this PSC NEG backend targets (if applicable). */
+  pscGoogleApiTarget?: string | undefined;
+  /** URI of the backend bucket this backend targets (if applicable) in format "projects/{project}/global/backendBuckets/{backend_bucket}". */
+  backendBucketUri?: string | undefined;
+  /** URI of the backend instance (if applicable) in format "projects/{project}/zones/{zone}/instances/{instance}". Populated for instance group backends, and zonal NEG backends. */
+  instanceUri?: string | undefined;
+  /** URI of the PSC service attachment this PSC NEG backend targets (if applicable) in format "projects/{project}/regions/{region}/serviceAttachments/{service_attachment}". */
+  pscServiceAttachmentUri?: string | undefined;
+  /** URI of the health check attached to this backend (if applicable). Format: * `projects/{project}/global/healthChecks/{health_check}` * `projects/{project}/regions/{region}/healthChecks/{health_check}` * `projects/{project}/global/httpHealthChecks/{health_check}` (legacy) */
+  healthCheckUri?: string | undefined;
+  /** URI of the network endpoint group this backend belongs to (if applicable) Format: * `projects/{project}/zones/{zone}/networkEndpointGroups/{neg}` (zonal NEG) * `projects/{project}/regions/{region}/networkEndpointGroups/{neg}` (regional NEG) * `projects/{project}/global/networkEndpointGroups/{neg}` (global NEG) */
+  networkEndpointGroupUri?: string | undefined;
+  /** URI of the instance group this backend belongs to (if applicable) in format "projects/{project}/zones/{zone}/instanceGroups/{instance_group}". */
+  instanceGroupUri?: string | undefined;
+  /** Output only. Health check firewalls configuration state for the backend. This is a result of the static firewall analysis (verifying that health check traffic from required IP ranges to the backend is allowed or not). The backend might still be unhealthy even if these firewalls are configured. Please refer to the documentation for more information: https://cloud.google.com/load-balancing/docs/firewall-rules */
+  healthCheckFirewallsConfigState?:
+    | LoadBalancerBackendInfoHealthCheckFirewallsConfigStateEnum
+    | (string & {})
+    | undefined;
+  /** Display name of the backend. For example, it might be an instance name for the instance group backends, or an IP address and port for zonal network endpoint group backends. */
+  name?: string | undefined;
+  /** URI of the backend service this backend belongs to (if applicable) in format "projects/{project}/regions/{region}/backendServices/{backend_service}" (regional) or "projects/{project}/global/backendServices/{backend_service}" (global). */
+  backendServiceUri?: string | undefined;
+}
+export type StepStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "START_FROM_INSTANCE"
+  | "START_FROM_INTERNET"
+  | "START_FROM_GOOGLE_SERVICE"
+  | "START_FROM_PRIVATE_NETWORK"
+  | "START_FROM_GKE_MASTER"
+  | "START_FROM_CLOUD_SQL_INSTANCE"
+  | "START_FROM_GKE_POD"
+  | "START_FROM_REDIS_INSTANCE"
+  | "START_FROM_REDIS_CLUSTER"
+  | "START_FROM_CLOUD_FUNCTION"
+  | "START_FROM_APP_ENGINE_VERSION"
+  | "START_FROM_CLOUD_RUN_REVISION"
+  | "START_FROM_CLOUD_RUN_JOB"
+  | "START_FROM_STORAGE_BUCKET"
+  | "START_FROM_PSC_PUBLISHED_SERVICE"
+  | "START_FROM_SERVERLESS_NEG"
+  | "START_FROM_DMS_PRIVATE_CONNECTION"
+  | "START_FROM_DATASTREAM_PRIVATE_CONNECTION"
+  | "APPLY_INGRESS_FIREWALL_RULE"
+  | "APPLY_EGRESS_FIREWALL_RULE"
+  | "APPLY_ROUTE"
+  | "APPLY_FORWARDING_RULE"
+  | "ANALYZE_LOAD_BALANCER_BACKEND"
+  | "SPOOFING_APPROVED"
+  | "ARRIVE_AT_INSTANCE"
+  | "ARRIVE_AT_INTERNAL_LOAD_BALANCER"
+  | "ARRIVE_AT_EXTERNAL_LOAD_BALANCER"
+  | "ARRIVE_AT_HYBRID_SUBNET"
+  | "ARRIVE_AT_VPN_GATEWAY"
+  | "ARRIVE_AT_VPN_TUNNEL"
+  | "ARRIVE_AT_INTERCONNECT_ATTACHMENT"
+  | "ARRIVE_AT_VPC_CONNECTOR"
+  | "ARRIVE_AT_GKE_POD"
+  | "ARRIVE_AT_SERVERLESS_ENDPOINT"
+  | "RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS"
+  | "DIRECT_VPC_EGRESS_CONNECTION"
+  | "SERVERLESS_EXTERNAL_CONNECTION"
+  | "ARRIVE_AT_GOOGLE_MANAGED_SERVICE"
+  | "NGFW_PACKET_INSPECTION"
+  | "NAT"
+  | "SKIP_GKE_POD_IP_MASQUERADING"
+  | "SKIP_GKE_INGRESS_NETWORK_POLICY"
+  | "SKIP_GKE_EGRESS_NETWORK_POLICY"
+  | "APPLY_INGRESS_GKE_NETWORK_POLICY"
+  | "APPLY_EGRESS_GKE_NETWORK_POLICY"
+  | "PROXY_CONNECTION"
+  | "DELIVER"
+  | "DROP"
+  | "FORWARD"
+  | "ABORT"
+  | "VIEWER_PERMISSION_MISSING";
+/** For display only. Metadata associated with a GKE Network Policy. */
+export interface GkeNetworkPolicyInfo {
+  /** Possible values: INGRESS, EGRESS */
+  direction?: string | undefined;
+  /** The URI of the Network Policy. Format for a Network Policy in a zonal cluster: `projects//zones//clusters//k8s/namespaces//networking.k8s.io/networkpolicies/` Format for a Network Policy in a regional cluster: `projects//locations//clusters//k8s/namespaces//networking.k8s.io/networkpolicies/` */
+  uri?: string | undefined;
+  /** The name of the Network Policy. */
+  displayName?: string | undefined;
+  /** Possible values: ALLOW, DENY */
+  action?: string | undefined;
+}
+/** For display only. Metadata associated with a layer 7 packet inspection by the firewall. */
+export interface NgfwPacketInspectionInfo {
+  /** URI of the security profile group associated with this firewall packet inspection. Format: `organizations/{organization}/locations/global/securityProfileGroups/{security_profile_group}` */
+  securityProfileGroupUri?: string | undefined;
+}
+/** For display only. Metadata associated with a Private Connection. */
+export interface PrivateConnectionInfo {
+  /** URI of the Private Connection in format "projects/{project}/locations/{location}/privateConnections/{private_connection}" */
+  uri?: string | undefined;
+}
+/** For display only. Metadata associated with an App Engine version. */
+export interface AppEngineVersionInfo {
+  /** Name of an App Engine version. */
+  displayName?: string | undefined;
+  /** App Engine execution environment for a version. */
+  environment?: string | undefined;
+  /** Runtime of the App Engine version. */
+  runtime?: string | undefined;
+  /** URI of the App Engine version. Format: `apps/{app}/services/{service}/versions/{version}` */
+  uri?: string | undefined;
+}
+/** For display only. Metadata associated with a Cloud SQL instance. */
+export interface CloudSQLInstanceInfo {
+  /** Region in which the Cloud SQL instance is running. */
+  region?: string | undefined;
+  /** Internal IP address of a Cloud SQL instance. */
+  internalIp?: string | undefined;
+  /** Name of a Cloud SQL instance. */
+  displayName?: string | undefined;
+  /** URI of a Cloud SQL instance network or empty string if the instance does not have one. In format "projects/{project}/global/networks/{network}". */
+  networkUri?: string | undefined;
+  /** External IP address of a Cloud SQL instance. */
+  externalIp?: string | undefined;
+  /** URI of a Cloud SQL instance in format "projects/{project}/instances/{instance}" */
+  uri?: string | undefined;
+}
+export type FirewallInfoFirewallRuleTypeEnum =
+  | "FIREWALL_RULE_TYPE_UNSPECIFIED"
+  | "HIERARCHICAL_FIREWALL_POLICY_RULE"
+  | "VPC_FIREWALL_RULE"
+  | "IMPLIED_VPC_FIREWALL_RULE"
+  | "SERVERLESS_VPC_ACCESS_MANAGED_FIREWALL_RULE"
+  | "NETWORK_FIREWALL_POLICY_RULE"
+  | "NETWORK_REGIONAL_FIREWALL_POLICY_RULE"
+  | "SYSTEM_NETWORK_FIREWALL_POLICY_RULE"
+  | "SYSTEM_REGIONAL_NETWORK_FIREWALL_POLICY_RULE"
+  | "UNSUPPORTED_FIREWALL_POLICY_RULE"
+  | "TRACKING_STATE"
+  | "ANALYSIS_SKIPPED";
+export type FirewallInfoTargetTypeEnum =
+  | "TARGET_TYPE_UNSPECIFIED"
+  | "INSTANCES"
+  | "INTERNAL_MANAGED_LB";
+/** For display only. Metadata associated with a VPC firewall rule, an implied VPC firewall rule, or a firewall policy rule. */
+export interface FirewallInfo {
+  /** The URI of the firewall rule in format * `locations/global/firewallPolicies/{policy}/priority/{priority}` (hierarchical policy) * `projects/{project}/global/firewallPolicies/{policy}/priority/{priority}` (global network firewall policy) * `projects/{project}/regions/{region}/firewallPolicies/{policy}/priority/{priority}` (regional network firewall policy) * `projects/{project}/global/firewalls/{firewall}` (VPC firewall rule). This field is not applicable to implied VPC firewall rules. */
+  uri?: string | undefined;
+  /** The target tags defined by the VPC firewall rule. This field is not applicable to firewall policy rules. */
+  targetTags?: StringList | undefined;
+  /** The URI of the VPC network that the firewall rule is associated with in format "projects/{project}/global/networks/{network}". This field is not applicable to hierarchical firewall policy rules. */
+  networkUri?: string | undefined;
+  /** The URI of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. Format: * `locations/global/firewallPolicies/{policy}` (hierarchical policy) * `projects/{project}/global/firewallPolicies/{policy}` (global network firewall policy) * `projects/{project}/regions/{region}/firewallPolicies/{policy}` */
+  policyUri?: string | undefined;
+  /** The firewall rule's type. */
+  firewallRuleType?: FirewallInfoFirewallRuleTypeEnum | (string & {}) | undefined;
+  /** The priority of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. */
+  policyPriority?: number | undefined;
+  /** Target type of the firewall rule. */
+  targetType?: FirewallInfoTargetTypeEnum | (string & {}) | undefined;
+  /** The priority of the firewall rule. */
+  priority?: number | undefined;
+  /** The display name of the firewall rule. This field might be empty for firewall policy rules. */
+  displayName?: string | undefined;
+  /** Possible values: ALLOW, DENY, APPLY_SECURITY_PROFILE_GROUP */
+  action?: string | undefined;
+  /** The name of the firewall policy that this rule is associated with. This field is not applicable to VPC firewall rules and implied VPC firewall rules. */
+  policy?: string | undefined;
+  /** Possible values: INGRESS, EGRESS */
+  direction?: string | undefined;
+  /** The target service accounts specified by the firewall rule. */
+  targetServiceAccounts?: StringList | undefined;
+}
+/** For display only. Metadata associated with a hybrid subnet. */
+export interface HybridSubnetInfo {
+  /** Name of a hybrid subnet. */
+  displayName?: string | undefined;
+  /** URI of the hybrid subnet. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` */
+  uri?: string | undefined;
+  /** Name of a Google Cloud region where the hybrid subnet is configured. */
+  region?: string | undefined;
 }
 export type DropInfoCauseEnum =
   | "CAUSE_UNSPECIFIED"
@@ -876,319 +1179,82 @@ export type DropInfoCauseEnum =
   | "PRIVATE_CONNECTION_NO_RUNNING_INSTANCE";
 /** Details of the final state "drop" and associated resource. */
 export interface DropInfo {
-  /** Source IP address of the dropped packet (if relevant). */
-  sourceIp?: string | undefined;
-  /** Geolocation (region code) of the destination IP address (if relevant). */
-  destinationGeolocationCode?: string | undefined;
+  /** Cause that the packet is dropped. */
+  cause?: DropInfoCauseEnum | (string & {}) | undefined;
   /** Region of the dropped packet (if relevant). */
   region?: string | undefined;
   /** URI of the resource that caused the drop. Format: * `projects/{project}/global/firewalls/{firewall}` (firewall rule) * `projects/{project}/global/routes/{route}` (subnet, static or peering subnet route) * `projects/{project}/locations/{location}/policyBasedRoutes/{route}` (policy-based route) */
   resourceUri?: string | undefined;
   /** Geolocation (region code) of the source IP address (if relevant). */
   sourceGeolocationCode?: string | undefined;
-  /** Cause that the packet is dropped. */
-  cause?: DropInfoCauseEnum | (string & {}) | undefined;
   /** Destination IP address of the dropped packet (if relevant). */
   destinationIp?: string | undefined;
-}
-/** For display only. Metadata associated with a hybrid subnet. */
-export interface HybridSubnetInfo {
-  /** URI of the hybrid subnet. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}` */
-  uri?: string | undefined;
-  /** Name of a Google Cloud region where the hybrid subnet is configured. */
-  region?: string | undefined;
-  /** Name of a hybrid subnet. */
-  displayName?: string | undefined;
-}
-/** For display only. Metadata associated with a Cloud Run job. */
-export interface CloudRunJobInfo {
-  /** Location in which this job is deployed. */
-  location?: string | undefined;
-  /** Name of a Cloud Run job. */
-  displayName?: string | undefined;
-  /** URI of the Cloud Run job. Format: `projects/{project}/locations/{location}/jobs/{job}` */
-  uri?: string | undefined;
-}
-export type LoadBalancerBackendInfoHealthCheckFirewallsConfigStateEnum =
-  | "HEALTH_CHECK_FIREWALLS_CONFIG_STATE_UNSPECIFIED"
-  | "FIREWALLS_CONFIGURED"
-  | "FIREWALLS_PARTIALLY_CONFIGURED"
-  | "FIREWALLS_NOT_CONFIGURED"
-  | "FIREWALLS_UNSUPPORTED";
-/** For display only. Metadata associated with the load balancer backend. */
-export interface LoadBalancerBackendInfo {
-  /** PSC Google API target this PSC NEG backend targets (if applicable). */
-  pscGoogleApiTarget?: string | undefined;
-  /** URI of the health check attached to this backend (if applicable). Format: * `projects/{project}/global/healthChecks/{health_check}` * `projects/{project}/regions/{region}/healthChecks/{health_check}` * `projects/{project}/global/httpHealthChecks/{health_check}` (legacy) */
-  healthCheckUri?: string | undefined;
-  /** Output only. Health check firewalls configuration state for the backend. This is a result of the static firewall analysis (verifying that health check traffic from required IP ranges to the backend is allowed or not). The backend might still be unhealthy even if these firewalls are configured. Please refer to the documentation for more information: https://cloud.google.com/load-balancing/docs/firewall-rules */
-  healthCheckFirewallsConfigState?:
-    | LoadBalancerBackendInfoHealthCheckFirewallsConfigStateEnum
-    | (string & {})
-    | undefined;
-  /** URI of the network endpoint group this backend belongs to (if applicable) Format: * `projects/{project}/zones/{zone}/networkEndpointGroups/{neg}` (zonal NEG) * `projects/{project}/regions/{region}/networkEndpointGroups/{neg}` (regional NEG) * `projects/{project}/global/networkEndpointGroups/{neg}` (global NEG) */
-  networkEndpointGroupUri?: string | undefined;
-  /** URI of the backend service this backend belongs to (if applicable) in format "projects/{project}/regions/{region}/backendServices/{backend_service}" (regional) or "projects/{project}/global/backendServices/{backend_service}" (global). */
-  backendServiceUri?: string | undefined;
-  /** URI of the backend instance (if applicable) in format "projects/{project}/zones/{zone}/instances/{instance}". Populated for instance group backends, and zonal NEG backends. */
-  instanceUri?: string | undefined;
-  /** URI of the instance group this backend belongs to (if applicable) in format "projects/{project}/zones/{zone}/instanceGroups/{instance_group}". */
-  instanceGroupUri?: string | undefined;
-  /** URI of the backend bucket this backend targets (if applicable) in format "projects/{project}/global/backendBuckets/{backend_bucket}". */
-  backendBucketUri?: string | undefined;
-  /** URI of the PSC service attachment this PSC NEG backend targets (if applicable) in format "projects/{project}/regions/{region}/serviceAttachments/{service_attachment}". */
-  pscServiceAttachmentUri?: string | undefined;
-  /** Display name of the backend. For example, it might be an instance name for the instance group backends, or an IP address and port for zonal network endpoint group backends. */
-  name?: string | undefined;
-}
-export type ForwardingRuleInfoEnvoyHealthCheckFirewallsConfigStateEnum =
-  | "HEALTH_CHECK_FIREWALLS_CONFIG_STATE_UNSPECIFIED"
-  | "FIREWALLS_CONFIGURED"
-  | "FIREWALLS_PARTIALLY_CONFIGURED"
-  | "FIREWALLS_NOT_CONFIGURED"
-  | "FIREWALLS_UNSUPPORTED";
-/** For display only. Metadata associated with a Compute Engine forwarding rule. */
-export interface ForwardingRuleInfo {
-  /** VIP of the forwarding rule. */
-  vip?: string | undefined;
-  /** Output only. State of the firewalls allowing health check traffic to the load balancer frontend (Envoy proxies). This is the result of the firewall configuration analysis verifying that health check traffic from required IP ranges to the the Envoy-based load balancer frontend is allowed by firewall rules with the load balancer target. */
-  envoyHealthCheckFirewallsConfigState?:
-    | ForwardingRuleInfoEnvoyHealthCheckFirewallsConfigStateEnum
-    | (string & {})
-    | undefined;
-  /** Port range defined in the forwarding rule that matches the packet. */
-  matchedPortRange?: string | undefined;
-  /** URI of the PSC service attachment this forwarding rule targets (if applicable) in format "projects/{project}/regions/{region}/serviceAttachments/{service_attachment}". */
-  pscServiceAttachmentUri?: string | undefined;
-  /** Protocol defined in the forwarding rule that matches the packet. */
-  matchedProtocol?: string | undefined;
-  /** Name of the forwarding rule. */
-  displayName?: string | undefined;
-  /** Target type of the forwarding rule. */
-  target?: string | undefined;
-  /** PSC Google API target this forwarding rule targets (if applicable). */
-  pscGoogleApiTarget?: string | undefined;
-  /** URI of a VPC network where the forwarding rule is located in format "projects/{project}/global/networks/{network}". */
-  networkUri?: string | undefined;
-  /** URI of the forwarding rule in format "projects/{project}/global/forwardingRules/{forwarding_rule}" (global) or "projects/{project}/regions/{region}/forwardingRules/{forwarding_rule}" (regional). */
-  uri?: string | undefined;
-  /** Region of the forwarding rule. Set only for regional forwarding rules. */
-  region?: string | undefined;
-  /** Name of the load balancer the forwarding rule belongs to. Empty for forwarding rules not related to load balancers (like PSC forwarding rules). */
-  loadBalancerName?: string | undefined;
-}
-/** For display only. Metadata associated with a GKE Network Policy. */
-export interface GkeNetworkPolicyInfo {
-  /** The URI of the Network Policy. Format for a Network Policy in a zonal cluster: `projects//zones//clusters//k8s/namespaces//networking.k8s.io/networkpolicies/` Format for a Network Policy in a regional cluster: `projects//locations//clusters//k8s/namespaces//networking.k8s.io/networkpolicies/` */
-  uri?: string | undefined;
-  /** The name of the Network Policy. */
-  displayName?: string | undefined;
-  /** Possible values: INGRESS, EGRESS */
-  direction?: string | undefined;
-  /** Possible values: ALLOW, DENY */
-  action?: string | undefined;
-}
-/** For display only. Metadata associated with a Google Kubernetes Engine (GKE) Pod. */
-export interface GkePodInfo {
-  /** URI of a GKE Pod. For Pods in regional Clusters, the URI format is: `projects/{project}/locations/{location}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}` For Pods in zonal Clusters, the URI format is: `projects/{project}/zones/{zone}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}` */
-  podUri?: string | undefined;
-  /** URI of the network containing the GKE Pod. Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
-  /** IP address of a GKE Pod. If the Pod is dual-stack, this is the IP address relevant to the trace. */
-  ipAddress?: string | undefined;
-}
-/** For display only. Metadata associated with an App Engine version. */
-export interface AppEngineVersionInfo {
-  /** URI of the App Engine version. Format: `apps/{app}/services/{service}/versions/{version}` */
-  uri?: string | undefined;
-  /** Name of an App Engine version. */
-  displayName?: string | undefined;
-  /** App Engine execution environment for a version. */
-  environment?: string | undefined;
-  /** Runtime of the App Engine version. */
-  runtime?: string | undefined;
-}
-/** For display only. Metadata associated with a Private Connection. */
-export interface PrivateConnectionInfo {
-  /** URI of the Private Connection in format "projects/{project}/locations/{location}/privateConnections/{private_connection}" */
-  uri?: string | undefined;
-}
-/** For display only. Metadata associated with a Cloud Function. */
-export interface CloudFunctionInfo {
-  /** Name of a Cloud Function. */
-  displayName?: string | undefined;
-  /** URI of the Cloud Function. Format: `projects/{project}/locations/{location}/functions/{function}` */
-  uri?: string | undefined;
-  /** Latest successfully deployed version id of the Cloud Function. */
-  versionId?: string | undefined;
-  /** Location in which the Cloud Function is deployed. */
-  location?: string | undefined;
-}
-/** For display only. Metadata associated with a Compute Engine VPN gateway. */
-export interface VpnGatewayInfo {
-  /** URI of the VPN tunnel associated with the VPN gateway. There may be multiple VPN tunnels configured on a VPN gateway, and only the one relevant to the test is displayed. Format: `projects/{project}/regions/{region}/vpnTunnels/{vpn_tunnel}` */
-  vpnTunnelUri?: string | undefined;
-  /** URI of the VPN gateway. Format: * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (HA VPN gateway) * `projects/{project}/regions/{region}/targetVpnGateways/{target_vpn_gateway}` (Classic VPN gateway) */
-  uri?: string | undefined;
-  /** Name of a VPN gateway. */
-  displayName?: string | undefined;
-  /** Name of a Google Cloud region where this VPN gateway is configured. */
-  region?: string | undefined;
-  /** IP address of the VPN gateway. */
-  ipAddress?: string | undefined;
-  /** URI of the VPC network where the VPN gateway is configured. Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
-}
-export type ViewerPermissionMissingInfoResourceTypesItemEnum =
-  | "RESOURCE_TYPE_UNSPECIFIED"
-  | "FIREWALL"
-  | "INSTANCE"
-  | "FORWARDING_RULE";
-export type ViewerPermissionMissingInfoResourceTypesItemEnumList = Array<
-  ViewerPermissionMissingInfoResourceTypesItemEnum | (string & {})
->;
-/** For display only. Metadata associated with a step that was redacted due to missing permissions. */
-export interface ViewerPermissionMissingInfo {
-  /** Types of the resources that the user does not have permission to view. */
-  resourceTypes?: ViewerPermissionMissingInfoResourceTypesItemEnumList | undefined;
-}
-/** For display only. Metadata associated with a layer 7 packet inspection by the firewall. */
-export interface NgfwPacketInspectionInfo {
-  /** URI of the security profile group associated with this firewall packet inspection. Format: `organizations/{organization}/locations/global/securityProfileGroups/{security_profile_group}` */
-  securityProfileGroupUri?: string | undefined;
-}
-export type GoogleServiceInfoGoogleServiceTypeEnum =
-  | "GOOGLE_SERVICE_TYPE_UNSPECIFIED"
-  | "IAP"
-  | "GFE_PROXY_OR_HEALTH_CHECK_PROBER"
-  | "CLOUD_DNS"
-  | "GOOGLE_API"
-  | "GOOGLE_API_PSC"
-  | "GOOGLE_API_VPC_SC"
-  | "SERVERLESS_VPC_ACCESS";
-/** For display only. Details of a Google Service sending packets to a VPC network. Although the source IP might be a publicly routable address, some Google Services use special routes within Google production infrastructure to reach Compute Engine Instances. https://cloud.google.com/vpc/docs/routes#special_return_paths */
-export interface GoogleServiceInfo {
-  /** Recognized type of a Google Service. */
-  googleServiceType?: GoogleServiceInfoGoogleServiceTypeEnum | (string & {}) | undefined;
-  /** Source IP address. */
+  /** Source IP address of the dropped packet (if relevant). */
   sourceIp?: string | undefined;
+  /** Geolocation (region code) of the destination IP address (if relevant). */
+  destinationGeolocationCode?: string | undefined;
 }
-/** For display only. Metadata associated with a VPC connector. */
-export interface VpcConnectorInfo {
-  /** Name of a VPC connector. */
-  displayName?: string | undefined;
-  /** Location in which the VPC connector is deployed. */
-  location?: string | undefined;
-  /** URI of a VPC connector. Format: `projects/{project}/locations/{location}/connectors/{connector}` */
-  uri?: string | undefined;
-}
-export type NatInfoCloudNatGatewayTypeEnum =
-  | "CLOUD_NAT_GATEWAY_TYPE_UNSPECIFIED"
-  | "PUBLIC_NAT44"
-  | "PUBLIC_NAT64"
-  | "PRIVATE_NAT_NCC"
-  | "PRIVATE_NAT_HYBRID"
-  | "PRIVATE_NAT64";
-export type NatInfoTypeEnum =
+export type InterconnectAttachmentInfoTypeEnum =
   | "TYPE_UNSPECIFIED"
-  | "INTERNAL_TO_EXTERNAL"
-  | "EXTERNAL_TO_INTERNAL"
-  | "CLOUD_NAT"
-  | "PRIVATE_SERVICE_CONNECT"
-  | "GKE_POD_IP_MASQUERADING";
-/** For display only. Metadata associated with NAT. */
-export interface NatInfo {
-  /** The number of the NAT rule that was matched. Only valid when `type` is CLOUD_NAT. */
-  ruleNumber?: number | undefined;
-  /** Type of Cloud NAT gateway. Only valid when `type` is CLOUD_NAT. */
-  cloudNatGatewayType?: NatInfoCloudNatGatewayTypeEnum | (string & {}) | undefined;
-  /** Source port before NAT translation. Only valid when protocol is TCP or UDP. */
-  oldSourcePort?: number | undefined;
-  /** Destination IP address after NAT translation. */
-  newDestinationIp?: string | undefined;
-  /** Type of NAT. */
-  type?: NatInfoTypeEnum | (string & {}) | undefined;
-  /** URI of the VPC network where NAT translation takes place. Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
-  /** Source IP address after NAT translation. */
-  newSourceIp?: string | undefined;
-  /** The name of Cloud NAT Gateway. Only valid when type is CLOUD_NAT. */
-  natGatewayName?: string | undefined;
-  /** IP protocol in string format, for example: "TCP", "UDP", "ICMP". */
-  protocol?: string | undefined;
-  /** Destination IP address before NAT translation. */
-  oldDestinationIp?: string | undefined;
-  /** Source port after NAT translation. Only valid when protocol is TCP or UDP. */
-  newSourcePort?: number | undefined;
-  /** Destination port before NAT translation. Only valid when protocol is TCP or UDP. */
-  oldDestinationPort?: number | undefined;
-  /** Destination port after NAT translation. Only valid when protocol is TCP or UDP. */
-  newDestinationPort?: number | undefined;
-  /** Source IP address before NAT translation. */
-  oldSourceIp?: string | undefined;
-  /** URI of the Cloud Router. Only valid when type is CLOUD_NAT. Format: `projects/{project}/regions/{region}/routers/{router}` */
-  routerUri?: string | undefined;
-}
-export type DeliverInfoTargetEnum =
-  | "TARGET_UNSPECIFIED"
-  | "INSTANCE"
-  | "INTERNET"
-  | "GOOGLE_API"
-  | "GKE_MASTER"
-  | "CLOUD_SQL_INSTANCE"
-  | "PSC_PUBLISHED_SERVICE"
-  | "PSC_GOOGLE_API"
-  | "PSC_VPC_SC"
-  | "SERVERLESS_NEG"
-  | "STORAGE_BUCKET"
-  | "PRIVATE_NETWORK"
-  | "CLOUD_FUNCTION"
-  | "APP_ENGINE_VERSION"
-  | "CLOUD_RUN_REVISION"
-  | "GOOGLE_MANAGED_SERVICE"
-  | "REDIS_INSTANCE"
-  | "REDIS_CLUSTER"
-  | "GKE_POD"
-  | "CLOUD_RUN_JOB"
-  | "DMS_PRIVATE_CONNECTION"
-  | "DATASTREAM_PRIVATE_CONNECTION";
-export type DeliverInfoGoogleServiceTypeEnum =
-  | "GOOGLE_SERVICE_TYPE_UNSPECIFIED"
-  | "IAP"
-  | "GFE_PROXY_OR_HEALTH_CHECK_PROBER"
-  | "CLOUD_DNS"
-  | "PRIVATE_GOOGLE_ACCESS"
-  | "SERVERLESS_VPC_ACCESS";
-/** Details of the final state "deliver" and associated resource. */
-export interface DeliverInfo {
-  /** URI of the resource that the packet is delivered to. For example: * `"projects/{project}/zones/{zone}/instances/{instance}"` * `"projects/{project}/regions/{region}/networkEndpointGroups/{network_endpoint_group}"` */
-  resourceUri?: string | undefined;
-  /** IP address of the target (if applicable). */
-  ipAddress?: string | undefined;
-  /** Target type where the packet is delivered to. */
-  target?: DeliverInfoTargetEnum | (string & {}) | undefined;
-  /** Recognized type of a Google Service the packet is delivered to (if applicable). */
-  googleServiceType?: DeliverInfoGoogleServiceTypeEnum | (string & {}) | undefined;
-  /** Name of the Cloud Storage Bucket the packet is delivered to (if applicable). */
-  storageBucket?: string | undefined;
-  /** PSC Google API target the packet is delivered to (if applicable). */
-  pscGoogleApiTarget?: string | undefined;
-}
-export type ServerlessEndpointInfoEndpointTypeEnum =
-  | "SERVERLESS_ENDPOINT_TYPE_UNSPECIFIED"
-  | "CLOUD_RUN_WORKER_POOL_REVISION";
-/** For display only. Metadata associated with ARRIVE_AT_SERVERLESS_ENDPOINT state. */
-export interface ServerlessEndpointInfo {
-  /** IP address of the serverless endpoint. */
-  ipAddress?: string | undefined;
-  /** Type of the serverless endpoint. */
-  endpointType?: ServerlessEndpointInfoEndpointTypeEnum | (string & {}) | undefined;
-  /** URI of the serverless endpoint network. Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
-  /** URI of the serverless endpoint. Currently only Cloud Run worker pool revisions are supported, in format: `projects/{project}/locations/{location}/revisions/{revision}` */
+  | "DEDICATED"
+  | "PARTNER"
+  | "PARTNER_PROVIDER"
+  | "L2_DEDICATED";
+/** For display only. Metadata associated with an Interconnect attachment. */
+export interface InterconnectAttachmentInfo {
+  /** URI of the Interconnect. Format: `projects/{project}/global/interconnects/{interconnect}` */
+  interconnectUri?: string | undefined;
+  /** The type of interconnect attachment this is. */
+  type?: InterconnectAttachmentInfoTypeEnum | (string & {}) | undefined;
+  /** Appliance IP address that was matched for L2_DEDICATED attachments. */
+  l2AttachmentMatchedIpAddress?: string | undefined;
+  /** Name of a Google Cloud region where the Interconnect attachment is configured. */
+  region?: string | undefined;
+  /** URI of the Interconnect attachment. Format: `projects/{project}/regions/{region}/interconnectAttachments/{attachment}` */
   uri?: string | undefined;
-  /** URI of the worker pool that is parent to the revision (if relevant). */
-  workerPoolUri?: string | undefined;
+  /** Name of an Interconnect attachment. */
+  displayName?: string | undefined;
+  /** URI of the Cloud Router to be used for dynamic routing. Format: `projects/{project}/regions/{region}/routers/{router}` */
+  cloudRouterUri?: string | undefined;
+}
+export type VpnTunnelInfoRoutingTypeEnum =
+  | "ROUTING_TYPE_UNSPECIFIED"
+  | "ROUTE_BASED"
+  | "POLICY_BASED"
+  | "DYNAMIC";
+/** For display only. Metadata associated with a Compute Engine VPN tunnel. */
+export interface VpnTunnelInfo {
+  /** URI of a VPN gateway at remote end of the tunnel. Format: * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (GCP HA VPN gateway) * `projects/{project}/global/peerVpnGateways/{peer_vpn_gateway}` (GCP peer VPN gateway) */
+  remoteGateway?: string | undefined;
+  /** URI of the VPN tunnel. Format: `projects/{project}/regions/{region}/vpnTunnels/{vpn_tunnel}` */
+  uri?: string | undefined;
+  /** Type of the routing policy. */
+  routingType?: VpnTunnelInfoRoutingTypeEnum | (string & {}) | undefined;
+  /** URI of the VPC network where the VPN tunnel is configured. Format: `projects/{project}/global/networks/{network}` */
+  networkUri?: string | undefined;
+  /** Remote VPN gateway's IP address. */
+  remoteGatewayIp?: string | undefined;
+  /** Local VPN gateway's IP address. */
+  sourceGatewayIp?: string | undefined;
+  /** Name of a VPN tunnel. */
+  displayName?: string | undefined;
+  /** URI of the VPN gateway at local end of the tunnel. Format: * `projects/{project}/regions/{region}/vpnGateways/{vpn_gateway}` (HA VPN gateway) * `projects/{project}/regions/{region}/targetVpnGateways/{target_vpn_gateway}` (Classic VPN gateway) */
+  sourceGateway?: string | undefined;
+  /** Name of a Google Cloud region where this VPN tunnel is configured. */
+  region?: string | undefined;
+}
+/** For display only. Metadata associated with a Google Kubernetes Engine (GKE) cluster master. */
+export interface GKEMasterInfo {
+  /** External IP address of a GKE cluster control plane. */
+  externalIp?: string | undefined;
+  /** URI of the GKE cluster. Format: * `projects/{project}/locations/{location}/clusters/{cluster}` (regional cluster) * `projects/{project}/zones/{zone}/clusters/{cluster}` (zonal cluster) */
+  clusterUri?: string | undefined;
+  /** Internal IP address of a GKE cluster control plane. */
+  internalIp?: string | undefined;
+  /** URI of the GKE cluster network. Format: `projects/{project}/global/networks/{network}` */
+  clusterNetworkUri?: string | undefined;
+  /** DNS endpoint of a GKE cluster control plane. */
+  dnsEndpoint?: string | undefined;
 }
 export type GoogleManagedServiceInfoServiceTypeEnum =
   | "SERVICE_TYPE_UNSPECIFIED"
@@ -1200,252 +1266,186 @@ export type GoogleManagedServiceInfoServiceTypeEnum =
   | "DATASTREAM_PRIVATE_CONNECTION";
 /** For display only. Metadata associated with ARRIVE_AT_GOOGLE_MANAGED_SERVICE state. */
 export interface GoogleManagedServiceInfo {
-  /** URI of the Google-managed service endpoint network (if relevant). Format: `projects/{project}/global/networks/{network}` */
-  networkUri?: string | undefined;
-  /** URI of the Google-managed service. For example: * `"projects/{project}/instances/{instance}"` (Cloud SQL) * `"projects/{project}/locations/{location}/instances/{instance}"` (Redis Instance) */
-  serviceUri?: string | undefined;
-  /** IP address of the Google-managed service endpoint (if relevant). */
-  ipAddress?: string | undefined;
   /** Type of a Google-managed service. */
   serviceType?: GoogleManagedServiceInfoServiceTypeEnum | (string & {}) | undefined;
-}
-/** For display only. Metadata associated with a Compute Engine network. */
-export interface NetworkInfo {
-  /** URI of the subnet matching the source IP address of the test in format "projects/{project}/regions/{region}/subnetworks/{subnetwork}" */
-  matchedSubnetUri?: string | undefined;
-  /** The IP range of the subnet matching the source IP address of the test. */
-  matchedIpRange?: string | undefined;
-  /** The region of the subnet matching the source IP address of the test. */
-  region?: string | undefined;
-  /** URI of a Compute Engine network in format "projects/{project}/global/networks/{network}" */
-  uri?: string | undefined;
-  /** Name of a Compute Engine network. */
-  displayName?: string | undefined;
-}
-/** For display only. Metadata associated with a Google Kubernetes Engine (GKE) cluster master. */
-export interface GKEMasterInfo {
-  /** External IP address of a GKE cluster control plane. */
-  externalIp?: string | undefined;
-  /** URI of the GKE cluster network. Format: `projects/{project}/global/networks/{network}` */
-  clusterNetworkUri?: string | undefined;
-  /** URI of the GKE cluster. Format: * `projects/{project}/locations/{location}/clusters/{cluster}` (regional cluster) * `projects/{project}/zones/{zone}/clusters/{cluster}` (zonal cluster) */
-  clusterUri?: string | undefined;
-  /** Internal IP address of a GKE cluster control plane. */
-  internalIp?: string | undefined;
-  /** DNS endpoint of a GKE cluster control plane. */
-  dnsEndpoint?: string | undefined;
-}
-export type IpMasqueradingSkippedInfoReasonEnum =
-  | "REASON_UNSPECIFIED"
-  | "DESTINATION_IP_IN_CONFIGURED_NON_MASQUERADE_RANGE"
-  | "DESTINATION_IP_IN_DEFAULT_NON_MASQUERADE_RANGE"
-  | "DESTINATION_ON_SAME_NODE"
-  | "DEFAULT_SNAT_DISABLED"
-  | "NO_MASQUERADING_FOR_IPV6"
-  | "POD_USES_NODE_NETWORK_NAMESPACE"
-  | "NO_MASQUERADING_FOR_RETURN_PACKET";
-/** For display only. Contains information about why IP masquerading was skipped for the packet. */
-export interface IpMasqueradingSkippedInfo {
-  /** The matched non-masquerade IP range. Only set if reason is DESTINATION_IP_IN_CONFIGURED_NON_MASQUERADE_RANGE or DESTINATION_IP_IN_DEFAULT_NON_MASQUERADE_RANGE. */
-  nonMasqueradeRange?: string | undefined;
-  /** Reason why IP masquerading was not applied. */
-  reason?: IpMasqueradingSkippedInfoReasonEnum | (string & {}) | undefined;
-}
-/** For display only. Metadata associated with Storage Bucket. */
-export interface StorageBucketInfo {
-  /** Cloud Storage Bucket name. */
-  bucket?: string | undefined;
-}
-export type InstanceInfoStatusEnum = "STATUS_UNSPECIFIED" | "RUNNING" | "NOT_RUNNING";
-/** For display only. Metadata associated with a Compute Engine instance. */
-export interface InstanceInfo {
-  /** Network tags configured on the instance. */
-  networkTags?: StringList | undefined;
-  /** Name of a Compute Engine instance. */
-  displayName?: string | undefined;
-  /** Indicates whether the Compute Engine instance is running. Deprecated: use the `status` field instead. */
-  running?: boolean | undefined;
-  /** URI of a Compute Engine instance in format "projects/{project}/zones/{zone}/instances/{instance}" */
-  uri?: string | undefined;
-  /** URI of a Compute Engine network in format "projects/{project}/global/networks/{network}" */
-  networkUri?: string | undefined;
-  /** Name of the network interface of a Compute Engine instance. */
-  interface?: string | undefined;
-  /** Internal IP address of the network interface. */
-  internalIp?: string | undefined;
-  /** URI of the PSC network attachment the NIC is attached to (if relevant) in format "projects/{project}/regions/{region}/networkAttachments/{network_attachment}" */
-  pscNetworkAttachmentUri?: string | undefined;
-  /** The status of the instance. */
-  status?: InstanceInfoStatusEnum | (string & {}) | undefined;
-  /** Service account authorized for the instance. */
-  serviceAccount?: string | undefined;
-  /** External IP address of the network interface. */
-  externalIp?: string | undefined;
-}
-export type StepStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "START_FROM_INSTANCE"
-  | "START_FROM_INTERNET"
-  | "START_FROM_GOOGLE_SERVICE"
-  | "START_FROM_PRIVATE_NETWORK"
-  | "START_FROM_GKE_MASTER"
-  | "START_FROM_CLOUD_SQL_INSTANCE"
-  | "START_FROM_GKE_POD"
-  | "START_FROM_REDIS_INSTANCE"
-  | "START_FROM_REDIS_CLUSTER"
-  | "START_FROM_CLOUD_FUNCTION"
-  | "START_FROM_APP_ENGINE_VERSION"
-  | "START_FROM_CLOUD_RUN_REVISION"
-  | "START_FROM_CLOUD_RUN_JOB"
-  | "START_FROM_STORAGE_BUCKET"
-  | "START_FROM_PSC_PUBLISHED_SERVICE"
-  | "START_FROM_SERVERLESS_NEG"
-  | "START_FROM_DMS_PRIVATE_CONNECTION"
-  | "START_FROM_DATASTREAM_PRIVATE_CONNECTION"
-  | "APPLY_INGRESS_FIREWALL_RULE"
-  | "APPLY_EGRESS_FIREWALL_RULE"
-  | "APPLY_ROUTE"
-  | "APPLY_FORWARDING_RULE"
-  | "ANALYZE_LOAD_BALANCER_BACKEND"
-  | "SPOOFING_APPROVED"
-  | "ARRIVE_AT_INSTANCE"
-  | "ARRIVE_AT_INTERNAL_LOAD_BALANCER"
-  | "ARRIVE_AT_EXTERNAL_LOAD_BALANCER"
-  | "ARRIVE_AT_HYBRID_SUBNET"
-  | "ARRIVE_AT_VPN_GATEWAY"
-  | "ARRIVE_AT_VPN_TUNNEL"
-  | "ARRIVE_AT_INTERCONNECT_ATTACHMENT"
-  | "ARRIVE_AT_VPC_CONNECTOR"
-  | "ARRIVE_AT_GKE_POD"
-  | "ARRIVE_AT_SERVERLESS_ENDPOINT"
-  | "RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS"
-  | "DIRECT_VPC_EGRESS_CONNECTION"
-  | "SERVERLESS_EXTERNAL_CONNECTION"
-  | "ARRIVE_AT_GOOGLE_MANAGED_SERVICE"
-  | "NGFW_PACKET_INSPECTION"
-  | "NAT"
-  | "SKIP_GKE_POD_IP_MASQUERADING"
-  | "SKIP_GKE_INGRESS_NETWORK_POLICY"
-  | "SKIP_GKE_EGRESS_NETWORK_POLICY"
-  | "APPLY_INGRESS_GKE_NETWORK_POLICY"
-  | "APPLY_EGRESS_GKE_NETWORK_POLICY"
-  | "PROXY_CONNECTION"
-  | "DELIVER"
-  | "DROP"
-  | "FORWARD"
-  | "ABORT"
-  | "VIEWER_PERMISSION_MISSING";
-/** For display only. Metadata associated with a Cloud Run revision. */
-export interface CloudRunRevisionInfo {
-  /** URI of Cloud Run service this revision belongs to. Format: `projects/{project}/locations/{location}/services/{service}` Mutually exclusive with `worker_pool_uri`. */
+  /** URI of the Google-managed service. For example: * `"projects/{project}/instances/{instance}"` (Cloud SQL) * `"projects/{project}/locations/{location}/instances/{instance}"` (Redis Instance) */
   serviceUri?: string | undefined;
-  /** Name of a Cloud Run revision. */
-  displayName?: string | undefined;
-  /** Location in which this revision is deployed. */
-  location?: string | undefined;
-  /** URI of the Cloud Run revision. Format: `projects/{project}/locations/{location}/revisions/{revision}` */
-  uri?: string | undefined;
-  /** IP address of a Cloud Run revision. If the Cloud Run revision is in dual-stack subnetwork, this is the IP address relevant to the trace. Populated for `ARRIVE_AT_CLOUD_RUN_REVISION` steps. */
+  /** URI of the Google-managed service endpoint network (if relevant). Format: `projects/{project}/global/networks/{network}` */
+  networkUri?: string | undefined;
+  /** IP address of the Google-managed service endpoint (if relevant). */
   ipAddress?: string | undefined;
-  /** URI of Cloud Run worker pool this revision belongs to. Format: `projects/{project}/locations/{location}/workerPools/{worker_pool}` Mutually exclusive with `service_uri`. */
-  workerPoolUri?: string | undefined;
+}
+/** For display only. Metadata associated with a Cloud Run job. */
+export interface CloudRunJobInfo {
+  /** URI of the Cloud Run job. Format: `projects/{project}/locations/{location}/jobs/{job}` */
+  uri?: string | undefined;
+  /** Location in which this job is deployed. */
+  location?: string | undefined;
+  /** Name of a Cloud Run job. */
+  displayName?: string | undefined;
+}
+export type LoadBalancerInfoBackendTypeEnum =
+  | "BACKEND_TYPE_UNSPECIFIED"
+  | "BACKEND_SERVICE"
+  | "TARGET_POOL"
+  | "TARGET_INSTANCE";
+export type LoadBalancerBackendHealthCheckFirewallStateEnum =
+  | "HEALTH_CHECK_FIREWALL_STATE_UNSPECIFIED"
+  | "CONFIGURED"
+  | "MISCONFIGURED";
+/** For display only. Metadata associated with a specific load balancer backend. */
+export interface LoadBalancerBackend {
+  /** URI of the backend instance or network endpoint. Format: * `projects/{project}/zones/{zone}/instances/{instance}` (instance) * `projects/{project}/zones/{zone}/networkEndpointGroups/{neg}` (zonal NEG) * `projects/{project}/regions/{region}/networkEndpointGroups/{neg}` (regional NEG) * `projects/{project}/global/networkEndpointGroups/{neg}` (global NEG) */
+  uri?: string | undefined;
+  /** A list of firewall rule URIs blocking probes from health check IP ranges. */
+  healthCheckBlockingFirewallRules?: StringList | undefined;
+  /** A list of firewall rule URIs allowing probes from health check IP ranges. */
+  healthCheckAllowingFirewallRules?: StringList | undefined;
+  /** State of the health check firewall configuration. */
+  healthCheckFirewallState?:
+    | LoadBalancerBackendHealthCheckFirewallStateEnum
+    | (string & {})
+    | undefined;
+  /** Name of a Compute Engine instance or network endpoint. */
+  displayName?: string | undefined;
+}
+export type LoadBalancerBackendList = Array<LoadBalancerBackend>;
+export type LoadBalancerInfoLoadBalancerTypeEnum =
+  | "LOAD_BALANCER_TYPE_UNSPECIFIED"
+  | "INTERNAL_TCP_UDP"
+  | "NETWORK_TCP_UDP"
+  | "HTTP_PROXY"
+  | "TCP_PROXY"
+  | "SSL_PROXY";
+/** For display only. Metadata associated with a load balancer. */
+export interface LoadBalancerInfo {
+  /** Type of load balancer's backend configuration. */
+  backendType?: LoadBalancerInfoBackendTypeEnum | (string & {}) | undefined;
+  /** URI of the health check for the load balancer. Deprecated and no longer populated as different load balancer backends might have different health checks. */
+  healthCheckUri?: string | undefined;
+  /** URI of the backend associated with the load balancer. Format: * `projects/{project}/regions/{region}/backendServices/{backend_service}` * `projects/{project}/global/backendServices/{backend_service}` * `projects/{project}/regions/{region}/targetPools/{target_pool}` * `projects/{project}/zones/{zone}/targetInstances/{target_instance}` */
+  backendUri?: string | undefined;
+  /** Information for the loadbalancer backends. */
+  backends?: LoadBalancerBackendList | undefined;
+  /** Type of the load balancer. */
+  loadBalancerType?: LoadBalancerInfoLoadBalancerTypeEnum | (string & {}) | undefined;
+}
+/** For display only. Metadata associated with the serverless network endpoint group backend. */
+export interface ServerlessNegInfo {
+  /** URI of the serverless network endpoint group in format "projects/{project}/regions/{region}/networkEndpointGroups/{network_endpoint_group}". */
+  negUri?: string | undefined;
+}
+/** For display only. Metadata associated with a Redis Cluster. */
+export interface RedisClusterInfo {
+  /** URI of the network containing the Redis Cluster endpoints in format "projects/{project}/global/networks/{network}". */
+  networkUri?: string | undefined;
+  /** Name of a Redis Cluster. */
+  displayName?: string | undefined;
+  /** Discovery endpoint IP address of a Redis Cluster. */
+  discoveryEndpointIpAddress?: string | undefined;
+  /** URI of a Redis Cluster in format "projects/{project}/locations/{location}/clusters/{cluster}" */
+  uri?: string | undefined;
+  /** Name of the region in which the Redis Cluster is defined. For example, "us-central1". */
+  location?: string | undefined;
+  /** Secondary endpoint IP address of a Redis Cluster. */
+  secondaryEndpointIpAddress?: string | undefined;
 }
 /** A simulated forwarding path is composed of multiple steps. Each step has a well-defined state and an associated configuration. */
 export interface Step {
-  /** Display information of a serverless direct VPC ingress connection. */
-  directVpcIngressConnection?: DirectVpcIngressConnectionInfo | undefined;
-  /** Display information of the final state "forward" and reason. */
-  forward?: ForwardInfo | undefined;
-  /** Display information of the reason why GKE Network Policy evaluation was skipped. */
-  gkeNetworkPolicySkipped?: GkeNetworkPolicySkippedInfo | undefined;
-  /** Display information of an interconnect attachment. */
-  interconnectAttachment?: InterconnectAttachmentInfo | undefined;
-  /** Display information of a Redis Instance. */
-  redisInstance?: RedisInstanceInfo | undefined;
-  /** Display information of a ProxyConnection. */
-  proxyConnection?: ProxyConnectionInfo | undefined;
-  /** Display information of a Compute Engine firewall rule. */
-  firewall?: FirewallInfo | undefined;
-  /** Display information of the load balancers. Deprecated in favor of the `load_balancer_backend_info` field, not used in new tests. */
-  loadBalancer?: LoadBalancerInfo | undefined;
-  /** Display information of a Cloud SQL instance. */
-  cloudSqlInstance?: CloudSQLInstanceInfo | undefined;
-  /** Display information of the final state "abort" and reason. */
-  abort?: AbortInfo | undefined;
-  /** Display information of a Compute Engine route. */
-  route?: RouteInfo | undefined;
-  /** Display information of a Redis Cluster. */
-  redisCluster?: RedisClusterInfo | undefined;
-  /** Display information of a serverless direct VPC egress connection. */
-  directVpcEgressConnection?: DirectVpcEgressConnectionInfo | undefined;
-  /** Display information of a serverless public (external) connection. */
-  serverlessExternalConnection?: ServerlessExternalConnectionInfo | undefined;
-  /** Display information of a Serverless network endpoint group backend. Used only for return traces. */
-  serverlessNeg?: ServerlessNegInfo | undefined;
-  /** Display information of a Compute Engine VPN tunnel. */
-  vpnTunnel?: VpnTunnelInfo | undefined;
-  /** Display information of the final state "drop" and reason. */
-  drop?: DropInfo | undefined;
-  /** Display information of a hybrid subnet. */
-  hybridSubnet?: HybridSubnetInfo | undefined;
-  /** Display information of a Cloud Run job. */
-  cloudRunJob?: CloudRunJobInfo | undefined;
-  /** Display information of a specific load balancer backend. */
-  loadBalancerBackendInfo?: LoadBalancerBackendInfo | undefined;
-  /** Display information of a Compute Engine forwarding rule. */
-  forwardingRule?: ForwardingRuleInfo | undefined;
-  /** Display information of a GKE Network Policy. */
-  gkeNetworkPolicy?: GkeNetworkPolicyInfo | undefined;
-  /** Display information of a Google Kubernetes Engine Pod. */
-  gkePod?: GkePodInfo | undefined;
-  /** Display information of an App Engine service version. */
-  appEngineVersion?: AppEngineVersionInfo | undefined;
-  /** Display information of a DMS Private Connection. */
-  dmsPrivateConnection?: PrivateConnectionInfo | undefined;
-  /** Display information of a Cloud Function. */
-  cloudFunction?: CloudFunctionInfo | undefined;
-  /** Display information of a Compute Engine VPN gateway. */
-  vpnGateway?: VpnGatewayInfo | undefined;
-  /** Display information of the source and destination under analysis. The endpoint information in an intermediate state may differ with the initial input, as it might be modified by state like NAT, or Connection Proxy. */
-  endpoint?: EndpointInfo | undefined;
-  /** Display information of a step that is redacted due to missing permissions. */
-  viewerPermissionMissingInfo?: ViewerPermissionMissingInfo | undefined;
-  /** Display information of a layer 7 packet inspection by the firewall. */
-  ngfwPacketInspection?: NgfwPacketInspectionInfo | undefined;
-  /** Display information of a Google service */
-  googleService?: GoogleServiceInfo | undefined;
-  /** A description of the step. Usually this is a summary of the state. */
-  description?: string | undefined;
-  /** Display information of a VPC connector. */
-  vpcConnector?: VpcConnectorInfo | undefined;
-  /** Display information of a NAT. */
-  nat?: NatInfo | undefined;
-  /** Display information of the final state "deliver" and reason. */
-  deliver?: DeliverInfo | undefined;
-  /** Display information of a Serverless endpoint. */
-  serverlessEndpoint?: ServerlessEndpointInfo | undefined;
-  /** Display information of a Google-managed service. */
-  googleManagedService?: GoogleManagedServiceInfo | undefined;
-  /** Display information of a Google Cloud network. */
-  network?: NetworkInfo | undefined;
-  /** Display information of a Google Kubernetes Engine cluster master. */
-  gkeMaster?: GKEMasterInfo | undefined;
-  /** Display information of the reason why GKE Pod IP masquerading was skipped. */
-  ipMasqueradingSkipped?: IpMasqueradingSkippedInfo | undefined;
-  /** Display information of a Storage Bucket. Used only for return traces. */
-  storageBucket?: StorageBucketInfo | undefined;
-  /** Display information of a Compute Engine instance. */
-  instance?: InstanceInfo | undefined;
-  /** This is a step that leads to the final state Drop. */
-  causesDrop?: boolean | undefined;
-  /** Each step is in one of the pre-defined states. */
-  state?: StepStateEnum | (string & {}) | undefined;
-  /** Display information of a Datastream Private Connection. */
-  datastreamPrivateConnection?: PrivateConnectionInfo | undefined;
-  /** Project ID that contains the configuration this step is validating. */
-  projectId?: string | undefined;
   /** Display information of a Cloud Run revision. */
   cloudRunRevision?: CloudRunRevisionInfo | undefined;
+  /** Display information of the final state "deliver" and reason. */
+  deliver?: DeliverInfo | undefined;
+  /** Display information of a Redis Instance. */
+  redisInstance?: RedisInstanceInfo | undefined;
+  /** Display information of a Google Cloud network. */
+  network?: NetworkInfo | undefined;
+  /** Display information of a step that is redacted due to missing permissions. */
+  viewerPermissionMissingInfo?: ViewerPermissionMissingInfo | undefined;
+  /** Display information of a Google Kubernetes Engine Pod. */
+  gkePod?: GkePodInfo | undefined;
+  /** Display information of a Serverless endpoint. */
+  serverlessEndpoint?: ServerlessEndpointInfo | undefined;
+  /** Display information of a Compute Engine VPN gateway. */
+  vpnGateway?: VpnGatewayInfo | undefined;
+  /** Display information of the reason why GKE Pod IP masquerading was skipped. */
+  ipMasqueradingSkipped?: IpMasqueradingSkippedInfo | undefined;
+  /** Display information of a serverless direct VPC ingress connection. */
+  directVpcIngressConnection?: DirectVpcIngressConnectionInfo | undefined;
+  /** A description of the step. Usually this is a summary of the state. */
+  description?: string | undefined;
+  /** Display information of a Compute Engine route. */
+  route?: RouteInfo | undefined;
+  /** Display information of a serverless direct VPC egress connection. */
+  directVpcEgressConnection?: DirectVpcEgressConnectionInfo | undefined;
+  /** Display information of a Compute Engine instance. */
+  instance?: InstanceInfo | undefined;
+  /** Display information of a VPC connector. */
+  vpcConnector?: VpcConnectorInfo | undefined;
+  /** Display information of the final state "abort" and reason. */
+  abort?: AbortInfo | undefined;
+  /** Display information of a ProxyConnection. */
+  proxyConnection?: ProxyConnectionInfo | undefined;
+  /** This is a step that leads to the final state Drop. */
+  causesDrop?: boolean | undefined;
+  /** Display information of a serverless public (external) connection. */
+  serverlessExternalConnection?: ServerlessExternalConnectionInfo | undefined;
+  /** Display information of the final state "forward" and reason. */
+  forward?: ForwardInfo | undefined;
+  /** Display information of a Storage Bucket. Used only for return traces. */
+  storageBucket?: StorageBucketInfo | undefined;
+  /** Display information of a Compute Engine forwarding rule. */
+  forwardingRule?: ForwardingRuleInfo | undefined;
+  /** Display information of a NAT. */
+  nat?: NatInfo | undefined;
+  /** Display information of the reason why GKE Network Policy evaluation was skipped. */
+  gkeNetworkPolicySkipped?: GkeNetworkPolicySkippedInfo | undefined;
+  /** Display information of a Google service */
+  googleService?: GoogleServiceInfo | undefined;
+  /** Display information of a Cloud Function. */
+  cloudFunction?: CloudFunctionInfo | undefined;
+  /** Display information of a specific load balancer backend. */
+  loadBalancerBackendInfo?: LoadBalancerBackendInfo | undefined;
+  /** Each step is in one of the pre-defined states. */
+  state?: StepStateEnum | (string & {}) | undefined;
+  /** Display information of a GKE Network Policy. */
+  gkeNetworkPolicy?: GkeNetworkPolicyInfo | undefined;
+  /** Display information of a layer 7 packet inspection by the firewall. */
+  ngfwPacketInspection?: NgfwPacketInspectionInfo | undefined;
+  /** Display information of a DMS Private Connection. */
+  dmsPrivateConnection?: PrivateConnectionInfo | undefined;
+  /** Display information of an App Engine service version. */
+  appEngineVersion?: AppEngineVersionInfo | undefined;
+  /** Display information of a Datastream Private Connection. */
+  datastreamPrivateConnection?: PrivateConnectionInfo | undefined;
+  /** Display information of a Cloud SQL instance. */
+  cloudSqlInstance?: CloudSQLInstanceInfo | undefined;
+  /** Display information of a Compute Engine firewall rule. */
+  firewall?: FirewallInfo | undefined;
+  /** Display information of a hybrid subnet. */
+  hybridSubnet?: HybridSubnetInfo | undefined;
+  /** Display information of the final state "drop" and reason. */
+  drop?: DropInfo | undefined;
+  /** Display information of an interconnect attachment. */
+  interconnectAttachment?: InterconnectAttachmentInfo | undefined;
+  /** Display information of a Compute Engine VPN tunnel. */
+  vpnTunnel?: VpnTunnelInfo | undefined;
+  /** Display information of the source and destination under analysis. The endpoint information in an intermediate state may differ with the initial input, as it might be modified by state like NAT, or Connection Proxy. */
+  endpoint?: EndpointInfo | undefined;
+  /** Display information of a Google Kubernetes Engine cluster master. */
+  gkeMaster?: GKEMasterInfo | undefined;
+  /** Display information of a Google-managed service. */
+  googleManagedService?: GoogleManagedServiceInfo | undefined;
+  /** Display information of a Cloud Run job. */
+  cloudRunJob?: CloudRunJobInfo | undefined;
+  /** Display information of the load balancers. Deprecated in favor of the `load_balancer_backend_info` field, not used in new tests. */
+  loadBalancer?: LoadBalancerInfo | undefined;
+  /** Display information of a Serverless network endpoint group backend. Used only for return traces. */
+  serverlessNeg?: ServerlessNegInfo | undefined;
+  /** Display information of a Redis Cluster. */
+  redisCluster?: RedisClusterInfo | undefined;
+  /** Project ID that contains the configuration this step is validating. */
+  projectId?: string | undefined;
 }
 export type StepList = Array<Step>;
 /** Trace represents one simulated packet forwarding path. * Each trace contains multiple ordered steps. * Each step is in a particular state with associated configuration. * State is categorized as final or non-final states. * Each final state has a reason associated. * Each trace must end with a final state (the last step). ``` |---------------------Trace----------------------| Step1(State) Step2(State) --- StepN(State(final)) ``` */
@@ -1475,23 +1475,14 @@ export interface ReachabilityDetails {
   /** The overall result of the test's configuration analysis. */
   result?: ReachabilityDetailsResultEnum | (string & {}) | undefined;
 }
+export type ProbingDetailsAbortCauseEnum =
+  | "PROBING_ABORT_CAUSE_UNSPECIFIED"
+  | "PERMISSION_DENIED"
+  | "NO_SOURCE_LOCATION";
 /** Representation of a network edge location as per https://cloud.google.com/vpc/docs/edge-locations. */
 export interface EdgeLocation {
   /** Name of the metropolitan area. */
   metropolitanArea?: string | undefined;
-}
-/** Latency percentile rank and value. */
-export interface LatencyPercentile {
-  /** Percentage of samples this data point applies to. */
-  percent?: number | undefined;
-  /** percent-th percentile of latency observed, in microseconds. Fraction of percent/100 of samples have latency lower or equal to the value of this field. */
-  latencyMicros?: string | undefined;
-}
-export type LatencyPercentileList = Array<LatencyPercentile>;
-/** Describes measured latency distribution. */
-export interface LatencyDistribution {
-  /** Representative latency percentiles. */
-  latencyPercentiles?: LatencyPercentileList | undefined;
 }
 export type SingleEdgeResponseResultEnum =
   | "PROBING_RESULT_UNSPECIFIED"
@@ -1499,26 +1490,35 @@ export type SingleEdgeResponseResultEnum =
   | "UNREACHABLE"
   | "REACHABILITY_INCONSISTENT"
   | "UNDETERMINED";
+/** Latency percentile rank and value. */
+export interface LatencyPercentile {
+  /** percent-th percentile of latency observed, in microseconds. Fraction of percent/100 of samples have latency lower or equal to the value of this field. */
+  latencyMicros?: string | undefined;
+  /** Percentage of samples this data point applies to. */
+  percent?: number | undefined;
+}
+export type LatencyPercentileList = Array<LatencyPercentile>;
+/** Describes measured latency distribution. */
+export interface LatencyDistribution {
+  /** Representative latency percentiles. */
+  latencyPercentiles?: LatencyPercentileList | undefined;
+}
 /** Probing results for a single edge device. */
 export interface SingleEdgeResponse {
-  /** The EdgeLocation from which a packet, destined to the internet, will egress the Google network. This will only be populated for a connectivity test which has an internet destination address. The absence of this field *must not* be used as an indication that the destination is part of the Google network. */
-  destinationEgressLocation?: EdgeLocation | undefined;
   /** Number of probes that reached the destination. */
   successfulProbeCount?: number | undefined;
-  /** Number of probes sent. */
-  sentProbeCount?: number | undefined;
-  /** Latency as measured by active probing in one direction: from the source to the destination endpoint. */
-  probingLatency?: LatencyDistribution | undefined;
-  /** The overall result of active probing for this egress device. */
-  result?: SingleEdgeResponseResultEnum | (string & {}) | undefined;
   /** Router name in the format '{router}.{metroshard}'. For example: pf01.aaa01, pr02.aaa01. */
   destinationRouter?: string | undefined;
+  /** The overall result of active probing for this egress device. */
+  result?: SingleEdgeResponseResultEnum | (string & {}) | undefined;
+  /** Latency as measured by active probing in one direction: from the source to the destination endpoint. */
+  probingLatency?: LatencyDistribution | undefined;
+  /** Number of probes sent. */
+  sentProbeCount?: number | undefined;
+  /** The EdgeLocation from which a packet, destined to the internet, will egress the Google network. This will only be populated for a connectivity test which has an internet destination address. The absence of this field *must not* be used as an indication that the destination is part of the Google network. */
+  destinationEgressLocation?: EdgeLocation | undefined;
 }
 export type SingleEdgeResponseList = Array<SingleEdgeResponse>;
-export type ProbingDetailsAbortCauseEnum =
-  | "PROBING_ABORT_CAUSE_UNSPECIFIED"
-  | "PERMISSION_DENIED"
-  | "NO_SOURCE_LOCATION";
 export type ProbingDetailsResultEnum =
   | "PROBING_RESULT_UNSPECIFIED"
   | "REACHABLE"
@@ -1527,69 +1527,69 @@ export type ProbingDetailsResultEnum =
   | "UNDETERMINED";
 /** Results of active probing from the last run of the test. */
 export interface ProbingDetails {
-  /** Probing results for all edge devices. */
-  edgeResponses?: SingleEdgeResponseList | undefined;
-  /** The reason probing was aborted. */
-  abortCause?: ProbingDetailsAbortCauseEnum | (string & {}) | undefined;
-  /** The source and destination endpoints derived from the test input and used for active probing. */
-  endpointInfo?: EndpointInfo | undefined;
   /** Details about an internal failure or the cancellation of active probing. */
   error?: Status | undefined;
-  /** The overall result of active probing. */
-  result?: ProbingDetailsResultEnum | (string & {}) | undefined;
-  /** Number of probes that reached the destination. */
-  successfulProbeCount?: number | undefined;
-  /** The EdgeLocation from which a packet, destined to the internet, will egress the Google network. This will only be populated for a connectivity test which has an internet destination address. The absence of this field *must not* be used as an indication that the destination is part of the Google network. */
-  destinationEgressLocation?: EdgeLocation | undefined;
-  /** Number of probes sent. */
-  sentProbeCount?: number | undefined;
-  /** Latency as measured by active probing in one direction: from the source to the destination endpoint. */
-  probingLatency?: LatencyDistribution | undefined;
+  /** The source and destination endpoints derived from the test input and used for active probing. */
+  endpointInfo?: EndpointInfo | undefined;
+  /** The reason probing was aborted. */
+  abortCause?: ProbingDetailsAbortCauseEnum | (string & {}) | undefined;
   /** Whether all relevant edge devices were probed. */
   probedAllDevices?: boolean | undefined;
   /** The time that reachability was assessed through active probing. */
   verifyTime?: string | undefined;
+  /** The EdgeLocation from which a packet, destined to the internet, will egress the Google network. This will only be populated for a connectivity test which has an internet destination address. The absence of this field *must not* be used as an indication that the destination is part of the Google network. */
+  destinationEgressLocation?: EdgeLocation | undefined;
+  /** Probing results for all edge devices. */
+  edgeResponses?: SingleEdgeResponseList | undefined;
+  /** Latency as measured by active probing in one direction: from the source to the destination endpoint. */
+  probingLatency?: LatencyDistribution | undefined;
+  /** Number of probes that reached the destination. */
+  successfulProbeCount?: number | undefined;
+  /** The overall result of active probing. */
+  result?: ProbingDetailsResultEnum | (string & {}) | undefined;
+  /** Number of probes sent. */
+  sentProbeCount?: number | undefined;
 }
 /** A Connectivity Test for a network reachability analysis. */
 export interface ConnectivityTest {
-  /** Required. Destination specification of the Connectivity Test. You can use a combination of destination IP address, URI of a supported endpoint, project ID, or VPC network to identify the destination location. Reachability analysis proceeds even if the destination location is ambiguous. However, the test result might include endpoints or use a destination that you don't intend to test. */
-  destination?: Endpoint | undefined;
-  /** Whether the analysis should skip firewall checking. Default value is false. */
-  bypassFirewallChecks?: boolean | undefined;
-  /** IP Protocol of the test. When not provided, "TCP" is assumed. */
-  protocol?: string | undefined;
+  /** Output only. The display name of a Connectivity Test. */
+  displayName?: string | undefined;
   /** Identifier. Unique name of the resource using the form: `projects/{project_id}/locations/global/connectivityTests/{test}` */
   name?: string | undefined;
   /** Required. Source specification of the Connectivity Test. You can use a combination of source IP address, URI of a supported endpoint, project ID, or VPC network to identify the source location. Reachability analysis might proceed even if the source location is ambiguous. However, the test result might include endpoints or use a source that you don't intend to test. */
   source?: Endpoint | undefined;
-  /** The user-supplied description of the Connectivity Test. Maximum of 512 characters. */
-  description?: string | undefined;
   /** Output only. The time the test's configuration was updated. */
   updateTime?: string | undefined;
-  /** Output only. The reachability details of this test from the latest run. The details are updated when creating a new test, updating an existing test, or triggering a one-time rerun of an existing test. */
-  reachabilityDetails?: ReachabilityDetails | undefined;
-  /** Output only. The display name of a Connectivity Test. */
-  displayName?: string | undefined;
-  /** Other projects that may be relevant for reachability analysis. This is applicable to scenarios where a test can cross project boundaries. */
-  relatedProjects?: StringList | undefined;
-  /** Output only. The reachability details of this test from the latest run for the return path. The details are updated when creating a new test, updating an existing test, or triggering a one-time rerun of an existing test. */
-  returnReachabilityDetails?: ReachabilityDetails | undefined;
-  /** Whether run analysis for the return path from destination to source. Default value is false. */
-  roundTrip?: boolean | undefined;
   /** Resource labels to represent user-provided metadata. */
   labels?: StringMap | undefined;
+  /** Output only. The reachability details of this test from the latest run. The details are updated when creating a new test, updating an existing test, or triggering a one-time rerun of an existing test. */
+  reachabilityDetails?: ReachabilityDetails | undefined;
+  /** Output only. The reachability details of this test from the latest run for the return path. The details are updated when creating a new test, updating an existing test, or triggering a one-time rerun of an existing test. */
+  returnReachabilityDetails?: ReachabilityDetails | undefined;
   /** Output only. The probing details of this test from the latest run, present for applicable tests only. The details are updated when creating a new test, updating an existing test, or triggering a one-time rerun of an existing test. */
   probingDetails?: ProbingDetails | undefined;
+  /** Other projects that may be relevant for reachability analysis. This is applicable to scenarios where a test can cross project boundaries. */
+  relatedProjects?: StringList | undefined;
+  /** Whether the analysis should skip firewall checking. Default value is false. */
+  bypassFirewallChecks?: boolean | undefined;
+  /** IP Protocol of the test. When not provided, "TCP" is assumed. */
+  protocol?: string | undefined;
   /** Output only. The time the test was created. */
   createTime?: string | undefined;
+  /** Required. Destination specification of the Connectivity Test. You can use a combination of destination IP address, URI of a supported endpoint, project ID, or VPC network to identify the destination location. Reachability analysis proceeds even if the destination location is ambiguous. However, the test result might include endpoints or use a destination that you don't intend to test. */
+  destination?: Endpoint | undefined;
+  /** Whether run analysis for the return path from destination to source. Default value is false. */
+  roundTrip?: boolean | undefined;
+  /** The user-supplied description of the Connectivity Test. Maximum of 512 characters. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsGlobalConnectivityTestsRequest extends ConnectivityTest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The logical name of the Connectivity Test in your project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter. * Must be unique within the customer project */
-  testId?: string | undefined;
   /** Required. The parent resource of the Connectivity Test to create: `projects/{project_id}/locations/global` */
   parent: string;
+  /** Required. The logical name of the Connectivity Test in your project with the following restrictions: * Must contain only lowercase letters, numbers, and hyphens. * Must start with a letter. * Must be between 1-40 characters. * Must end with a number or a letter. * Must be unique within the customer project */
+  testId?: string | undefined;
 }
 export interface CreateProjectsLocationsVpcFlowLogsConfigsRequest extends VpcFlowLogsConfig {
   /** Selector specifying which fields to include in a partial response. */
@@ -1632,35 +1632,17 @@ export interface DeleteProjectsLocationsVpcFlowLogsConfigsRequest {
 export interface GetEffectiveFlowLogsConfigsProjectsLocationsVpcFlowLogsConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource to get the effective VPC Flow Logs configuration for. The resource must belong to the same project as the parent. The resource must be a network, subnetwork, interconnect attachment, VPN tunnel, or a project. */
-  resource?: string | undefined;
-  /** Optional. Page token from an earlier query, as returned in `next_page_token`. */
-  pageToken?: string | undefined;
-  /** Optional. Lists the `EffectiveVpcFlowLogsConfigs` that match the filter expression. A filter expression must use the supported [CEL logic operators] (https://cloud.google.com/vpc/docs/about-flow-logs-records#supported_cel_logic_operators). */
-  filter?: string | undefined;
   /** Optional. Number of `EffectiveVpcFlowLogsConfigs` to return. Default is 30. */
   pageSize?: number | undefined;
   /** Required. The parent resource of the VpcFlowLogsConfig, specified in the following format: `projects/{project_id}/locations/global` */
   parent: string;
+  /** Optional. Lists the `EffectiveVpcFlowLogsConfigs` that match the filter expression. A filter expression must use the supported [CEL logic operators] (https://cloud.google.com/vpc/docs/about-flow-logs-records#supported_cel_logic_operators). */
+  filter?: string | undefined;
+  /** Required. The resource to get the effective VPC Flow Logs configuration for. The resource must belong to the same project as the parent. The resource must be a network, subnetwork, interconnect attachment, VPN tunnel, or a project. */
+  resource?: string | undefined;
+  /** Optional. Page token from an earlier query, as returned in `next_page_token`. */
+  pageToken?: string | undefined;
 }
-export type EffectiveVpcFlowLogsConfigMetadataEnum =
-  | "METADATA_UNSPECIFIED"
-  | "INCLUDE_ALL_METADATA"
-  | "EXCLUDE_ALL_METADATA"
-  | "CUSTOM_METADATA";
-export type EffectiveVpcFlowLogsConfigConnectionLoggingEnum =
-  | "CONNECTION_LOGGING_UNSPECIFIED"
-  | "CONNECTION_LOGGING_ENABLED"
-  | "CONNECTION_LOGGING_DISABLED";
-export type EffectiveVpcFlowLogsConfigAggregationIntervalEnum =
-  | "AGGREGATION_INTERVAL_UNSPECIFIED"
-  | "INTERVAL_5_SEC"
-  | "INTERVAL_30_SEC"
-  | "INTERVAL_1_MIN"
-  | "INTERVAL_5_MIN"
-  | "INTERVAL_10_MIN"
-  | "INTERVAL_15_MIN";
-export type EffectiveVpcFlowLogsConfigStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
 export type EffectiveVpcFlowLogsConfigScopeEnum =
   | "SCOPE_UNSPECIFIED"
   | "SUBNET"
@@ -1669,6 +1651,24 @@ export type EffectiveVpcFlowLogsConfigScopeEnum =
   | "VPN_TUNNEL"
   | "INTERCONNECT_ATTACHMENT"
   | "ORGANIZATION";
+export type EffectiveVpcFlowLogsConfigConnectionLoggingEnum =
+  | "CONNECTION_LOGGING_UNSPECIFIED"
+  | "CONNECTION_LOGGING_ENABLED"
+  | "CONNECTION_LOGGING_DISABLED";
+export type EffectiveVpcFlowLogsConfigStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
+export type EffectiveVpcFlowLogsConfigAggregationIntervalEnum =
+  | "AGGREGATION_INTERVAL_UNSPECIFIED"
+  | "INTERVAL_5_SEC"
+  | "INTERVAL_30_SEC"
+  | "INTERVAL_1_MIN"
+  | "INTERVAL_5_MIN"
+  | "INTERVAL_10_MIN"
+  | "INTERVAL_15_MIN";
+export type EffectiveVpcFlowLogsConfigMetadataEnum =
+  | "METADATA_UNSPECIFIED"
+  | "INCLUDE_ALL_METADATA"
+  | "EXCLUDE_ALL_METADATA"
+  | "CUSTOM_METADATA";
 export type EffectiveVpcFlowLogsConfigCrossProjectMetadataEnum =
   | "CROSS_PROJECT_METADATA_UNSPECIFIED"
   | "CROSS_PROJECT_METADATA_ENABLED"
@@ -1677,42 +1677,42 @@ export type EffectiveVpcFlowLogsConfigCrossProjectMetadataEnum =
 export interface EffectiveVpcFlowLogsConfig {
   /** Traffic will be logged from VMs within the subnetwork. Format: projects/{project_id}/regions/{region}/subnetworks/{name} */
   subnet?: string | undefined;
-  /** The value of the field must be in (0, 1]. The sampling rate of VPC Flow Logs where 1.0 means all collected logs are reported. Setting the sampling rate to 0.0 is not allowed. If you want to disable VPC Flow Logs, use the state field instead. Default value is 1.0. */
-  flowSampling?: number | undefined;
-  /** Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA). */
-  metadataFields?: StringList | undefined;
-  /** Configures whether all, none or a subset of metadata fields should be added to the reported VPC flow logs. Default value is INCLUDE_ALL_METADATA. */
-  metadata?: EffectiveVpcFlowLogsConfigMetadataEnum | undefined;
+  /** Specifies the scope of the config (e.g., SUBNET, NETWORK, ORGANIZATION..). */
+  scope?: EffectiveVpcFlowLogsConfigScopeEnum | undefined;
   /** Optional. Configures whether connection logging is enabled for VPC Flow Logs. */
   connectionLogging?: EffectiveVpcFlowLogsConfigConnectionLoggingEnum | undefined;
   /** Traffic will be logged from the Interconnect Attachment. Format: projects/{project_id}/regions/{region}/interconnectAttachments/{name} */
   interconnectAttachment?: string | undefined;
-  /** The aggregation interval for the logs. Default value is INTERVAL_5_SEC. */
-  aggregationInterval?: EffectiveVpcFlowLogsConfigAggregationIntervalEnum | undefined;
-  /** The state of the VPC Flow Log configuration. Default value is ENABLED. When creating a new configuration, it must be enabled. Setting state=DISABLED will pause the log generation for this config. */
-  state?: EffectiveVpcFlowLogsConfigStateEnum | undefined;
-  /** Traffic will be logged from VMs, VPN tunnels and Interconnect Attachments within the network. Format: projects/{project_id}/global/networks/{name} */
-  network?: string | undefined;
-  /** Specifies the scope of the config (e.g., SUBNET, NETWORK, ORGANIZATION..). */
-  scope?: EffectiveVpcFlowLogsConfigScopeEnum | undefined;
-  /** Traffic will be logged from the VPN Tunnel. Format: projects/{project_id}/regions/{region}/vpnTunnels/{name} */
-  vpnTunnel?: string | undefined;
-  /** Export filter used to define which VPC Flow Logs should be logged. */
-  filterExpr?: string | undefined;
-  /** Determines whether to include cross project annotations in the logs. This field is available only for organization configurations. If not specified in org configs will be set to CROSS_PROJECT_METADATA_ENABLED. */
-  crossProjectMetadata?: EffectiveVpcFlowLogsConfigCrossProjectMetadataEnum | undefined;
   /** Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For a Compute config, the name will be the path of the subnet: `projects/{project_id}/regions/{region}/subnetworks/{subnet_id}` */
   name?: string | undefined;
+  /** The state of the VPC Flow Log configuration. Default value is ENABLED. When creating a new configuration, it must be enabled. Setting state=DISABLED will pause the log generation for this config. */
+  state?: EffectiveVpcFlowLogsConfigStateEnum | undefined;
+  /** Export filter used to define which VPC Flow Logs should be logged. */
+  filterExpr?: string | undefined;
+  /** The aggregation interval for the logs. Default value is INTERVAL_5_SEC. */
+  aggregationInterval?: EffectiveVpcFlowLogsConfigAggregationIntervalEnum | undefined;
+  /** The value of the field must be in (0, 1]. The sampling rate of VPC Flow Logs where 1.0 means all collected logs are reported. Setting the sampling rate to 0.0 is not allowed. If you want to disable VPC Flow Logs, use the state field instead. Default value is 1.0. */
+  flowSampling?: number | undefined;
+  /** Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA). */
+  metadataFields?: StringList | undefined;
+  /** Traffic will be logged from the VPN Tunnel. Format: projects/{project_id}/regions/{region}/vpnTunnels/{name} */
+  vpnTunnel?: string | undefined;
+  /** Traffic will be logged from VMs, VPN tunnels and Interconnect Attachments within the network. Format: projects/{project_id}/global/networks/{name} */
+  network?: string | undefined;
+  /** Configures whether all, none or a subset of metadata fields should be added to the reported VPC flow logs. Default value is INCLUDE_ALL_METADATA. */
+  metadata?: EffectiveVpcFlowLogsConfigMetadataEnum | undefined;
+  /** Determines whether to include cross project annotations in the logs. This field is available only for organization configurations. If not specified in org configs will be set to CROSS_PROJECT_METADATA_ENABLED. */
+  crossProjectMetadata?: EffectiveVpcFlowLogsConfigCrossProjectMetadataEnum | undefined;
 }
 export type EffectiveVpcFlowLogsConfigList = Array<EffectiveVpcFlowLogsConfig>;
 /** Response for the `ShowEffectiveFlowLogsConfigs` method. */
 export interface ShowEffectiveFlowLogsConfigsResponse {
-  /** Locations that could not be reached (when querying all locations with `-`). */
-  unreachable?: StringList | undefined;
-  /** List of Effective Vpc Flow Logs configurations. */
-  effectiveFlowLogsConfigs?: EffectiveVpcFlowLogsConfigList | undefined;
   /** Page token to fetch the next set of configurations. */
   nextPageToken?: string | undefined;
+  /** List of Effective Vpc Flow Logs configurations. */
+  effectiveFlowLogsConfigs?: EffectiveVpcFlowLogsConfigList | undefined;
+  /** Locations that could not be reached (when querying all locations with `-`). */
+  unreachable?: StringList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsGlobalConnectivityTestsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1724,21 +1724,21 @@ export interface GetIamPolicyProjectsLocationsGlobalConnectivityTestsRequest {
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
   title?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface Binding {
-  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
-  role?: string | undefined;
   /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
   members?: StringList | undefined;
+  /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
+  role?: string | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
 }
@@ -1766,14 +1766,14 @@ export interface AuditConfig {
 export type AuditConfigList = Array<AuditConfig>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface Policy {
-  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
-  version?: number | undefined;
   /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
   bindings?: BindingList | undefined;
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: AuditConfigList | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
+  version?: number | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: AuditConfigList | undefined;
 }
 export interface GetOrganizationsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1783,16 +1783,16 @@ export interface GetOrganizationsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
   displayName?: string | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
 }
 export interface GetOrganizationsLocationsGlobalOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1833,12 +1833,12 @@ export interface GetProjectsLocationsVpcFlowLogsConfigsRequest {
 export interface ListOrganizationsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
@@ -1847,20 +1847,20 @@ export interface ListOrganizationsLocationsRequest {
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListOrganizationsLocationsGlobalOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** The name of the operation's parent resource. */
   name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
@@ -1869,100 +1869,100 @@ export interface ListOrganizationsLocationsGlobalOperationsRequest {
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
+  unreachable?: StringList | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
-  /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
-  unreachable?: StringList | undefined;
 }
 export interface ListOrganizationsLocationsVpcFlowLogsConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The parent resource of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global` */
+  parent: string;
   /** Optional. Number of `VpcFlowLogsConfigs` to return. */
   pageSize?: number | undefined;
+  /** Optional. Field to use to sort the list. */
+  orderBy?: string | undefined;
   /** Optional. Page token from an earlier query, as returned in `next_page_token`. */
   pageToken?: string | undefined;
   /** Optional. Lists the `VpcFlowLogsConfigs` that match the filter expression. A filter expression must use the supported [CEL logic operators] (https://cloud.google.com/vpc/docs/about-flow-logs-records#supported_cel_logic_operators). */
   filter?: string | undefined;
-  /** Optional. Field to use to sort the list. */
-  orderBy?: string | undefined;
-  /** Required. The parent resource of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global` */
-  parent: string;
 }
 export type VpcFlowLogsConfigList = Array<VpcFlowLogsConfig>;
 /** Response for the `ListVpcFlowLogsConfigs` method. */
 export interface ListVpcFlowLogsConfigsResponse {
+  /** Page token to fetch the next set of configurations. */
+  nextPageToken?: string | undefined;
   /** Locations that could not be reached (when querying all locations with `-`). */
   unreachable?: StringList | undefined;
   /** List of VPC Flow Log configurations. */
   vpcFlowLogsConfigs?: VpcFlowLogsConfigList | undefined;
-  /** Page token to fetch the next set of configurations. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
   /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
   extraLocationTypes?: StringList | undefined;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsGlobalConnectivityTestsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Field to use to sort the list. */
-  orderBy?: string | undefined;
   /** Optional. Lists the `ConnectivityTests` that match the filter expression. A filter expression filters the resources listed in the response. The expression must be of the form ` ` where operators: `<`, `>`, `<=`, `>=`, `!=`, `=`, `:` are supported (colon `:` represents a HAS operator which is roughly synonymous with equality). can refer to a proto or JSON field, or a synthetic field. Field names can be camelCase or snake_case. Examples: - Filter by name: name = "projects/proj-1/locations/global/connectivityTests/test-1 - Filter by labels: - Resources that have a key called `foo` labels.foo:* - Resources that have a key called `foo` whose value is `bar` labels.foo = bar */
   filter?: string | undefined;
-  /** Required. The parent resource of the Connectivity Tests: `projects/{project_id}/locations/global` */
-  parent: string;
-  /** Optional. Page token from an earlier query, as returned in `next_page_token`. */
-  pageToken?: string | undefined;
   /** Optional. Number of `ConnectivityTests` to return. */
   pageSize?: number | undefined;
+  /** Optional. Field to use to sort the list. */
+  orderBy?: string | undefined;
+  /** Optional. Page token from an earlier query, as returned in `next_page_token`. */
+  pageToken?: string | undefined;
+  /** Required. The parent resource of the Connectivity Tests: `projects/{project_id}/locations/global` */
+  parent: string;
 }
 export type ConnectivityTestList = Array<ConnectivityTest>;
 /** Response for the `ListConnectivityTests` method. */
 export interface ListConnectivityTestsResponse {
-  /** List of Connectivity Tests. */
-  resources?: ConnectivityTestList | undefined;
   /** Page token to fetch the next set of Connectivity Tests. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached (when querying all locations with `-`). */
   unreachable?: StringList | undefined;
+  /** List of Connectivity Tests. */
+  resources?: ConnectivityTestList | undefined;
 }
 export interface ListProjectsLocationsGlobalOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The standard list page token. */
-  pageToken?: string | undefined;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
+  /** The standard list page token. */
+  pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export interface ListProjectsLocationsVpcFlowLogsConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Page token from an earlier query, as returned in `next_page_token`. */
-  pageToken?: string | undefined;
   /** Optional. Field to use to sort the list. */
   orderBy?: string | undefined;
-  /** Optional. Number of `VpcFlowLogsConfigs` to return. */
-  pageSize?: number | undefined;
+  /** Optional. Page token from an earlier query, as returned in `next_page_token`. */
+  pageToken?: string | undefined;
   /** Required. The parent resource of the VpcFlowLogsConfig, in one of the following formats: - For project-level resources: `projects/{project_id}/locations/global` - For organization-level resources: `organizations/{organization_id}/locations/global` */
   parent: string;
+  /** Optional. Number of `VpcFlowLogsConfigs` to return. */
+  pageSize?: number | undefined;
   /** Optional. Lists the `VpcFlowLogsConfigs` that match the filter expression. A filter expression must use the supported [CEL logic operators] (https://cloud.google.com/vpc/docs/about-flow-logs-records#supported_cel_logic_operators). */
   filter?: string | undefined;
 }
@@ -1972,10 +1972,10 @@ export interface PatchOrganizationsLocationsVpcFlowLogsConfigsRequest extends Om
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` */
-  name: string;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. For example, to change the state of the configuration to ENABLED, specify `update_mask` = `"state"`, and the `vpc_flow_logs_config` would be: `vpc_flow_logs_config = { name = "projects/my-project/locations/global/vpcFlowLogsConfigs/my-config" state = "ENABLED" }` */
   updateMask?: string | undefined;
+  /** Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` */
+  name: string;
 }
 export interface PatchProjectsLocationsGlobalConnectivityTestsRequest extends Omit<
   ConnectivityTest,
@@ -1983,10 +1983,10 @@ export interface PatchProjectsLocationsGlobalConnectivityTestsRequest extends Om
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Unique name of the resource using the form: `projects/{project_id}/locations/global/connectivityTests/{test}` */
-  name: string;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. */
   updateMask?: string | undefined;
+  /** Identifier. Unique name of the resource using the form: `projects/{project_id}/locations/global/connectivityTests/{test}` */
+  name: string;
 }
 export interface PatchProjectsLocationsVpcFlowLogsConfigsRequest extends Omit<
   VpcFlowLogsConfig,
@@ -1994,22 +1994,22 @@ export interface PatchProjectsLocationsVpcFlowLogsConfigsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` */
-  name: string;
   /** Required. Mask of fields to update. At least one path must be supplied in this field. For example, to change the state of the configuration to ENABLED, specify `update_mask` = `"state"`, and the `vpc_flow_logs_config` would be: `vpc_flow_logs_config = { name = "projects/my-project/locations/global/vpcFlowLogsConfigs/my-config" state = "ENABLED" }` */
   updateMask?: string | undefined;
+  /** Identifier. Unique name of the configuration. The name can have one of the following forms: - For project-level configurations: `projects/{project_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` - For organization-level configurations: `organizations/{organization_id}/locations/global/vpcFlowLogsConfigs/{vpc_flow_logs_config_id}` */
+  name: string;
 }
 export interface QueryOrgVpcFlowLogsConfigsProjectsLocationsVpcFlowLogsConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. Page token from an earlier query, as returned in `next_page_token`. */
   pageToken?: string | undefined;
-  /** Required. The parent resource of the VpcFlowLogsConfig, specified in the following format: `projects/{project_id}/locations/global` */
-  parent: string;
   /** Optional. Lists the `VpcFlowLogsConfigs` that match the filter expression. A filter expression must use the supported [CEL logic operators] (https://cloud.google.com/vpc/docs/about-flow-logs-records#supported_cel_logic_operators). */
   filter?: string | undefined;
   /** Optional. Number of `VpcFlowLogsConfigs` to return. */
   pageSize?: number | undefined;
+  /** Required. The parent resource of the VpcFlowLogsConfig, specified in the following format: `projects/{project_id}/locations/global` */
+  parent: string;
 }
 /** Response for the `QueryVpcFlowLogsConfigs` method. */
 export interface QueryOrgVpcFlowLogsConfigsResponse {
@@ -2032,10 +2032,10 @@ export interface RerunProjectsLocationsGlobalConnectivityTestsRequest {
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
-  updateMask?: string | undefined;
   /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
   policy?: Policy | undefined;
+  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
+  updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsGlobalConnectivityTestsRequest extends SetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2073,11 +2073,11 @@ export const cancelOrganizationsLocationsGlobalOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1024,
-    __c32,
+    1056,
+    __c33,
     0,
   ) as any as S.Schema<CancelOrganizationsLocationsGlobalOperationsRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<Empty>,
+  output: __S(1088, __c34, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2099,8 +2099,8 @@ export const cancelProjectsLocationsGlobalOperations: API.OperationMethod<
   CancelProjectsLocationsGlobalOperationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<CancelProjectsLocationsGlobalOperationsRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<Empty>,
+  input: __S(1120, __c35, 0) as any as S.Schema<CancelProjectsLocationsGlobalOperationsRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2123,11 +2123,11 @@ export const createOrganizationsLocationsVpcFlowLogsConfigs: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1120,
-    __c35,
+    1152,
+    __c36,
     0,
   ) as any as S.Schema<CreateOrganizationsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2150,11 +2150,11 @@ export const createProjectsLocationsGlobalConnectivityTests: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1344,
-    __c42,
+    1376,
+    __c43,
     0,
   ) as any as S.Schema<CreateProjectsLocationsGlobalConnectivityTestsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2176,8 +2176,8 @@ export const createProjectsLocationsVpcFlowLogsConfigs: API.OperationMethod<
   CreateProjectsLocationsVpcFlowLogsConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<CreateProjectsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  input: __S(1472, __c46, 0) as any as S.Schema<CreateProjectsLocationsVpcFlowLogsConfigsRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2200,11 +2200,11 @@ export const deleteOrganizationsLocationsGlobalOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1472,
-    __c46,
+    1504,
+    __c47,
     0,
   ) as any as S.Schema<DeleteOrganizationsLocationsGlobalOperationsRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<Empty>,
+  output: __S(1088, __c34, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2227,7 +2227,7 @@ export const deleteOrganizationsLocationsVpcFlowLogsConfigs: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteOrganizationsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2250,7 +2250,7 @@ export const deleteProjectsLocationsGlobalConnectivityTests: API.OperationMethod
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<DeleteProjectsLocationsGlobalConnectivityTestsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2273,7 +2273,7 @@ export const deleteProjectsLocationsGlobalOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DeleteProjectsLocationsGlobalOperationsRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<Empty>,
+  output: __S(1088, __c34, 0) as any as S.Schema<Empty>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2296,7 +2296,7 @@ export const deleteProjectsLocationsVpcFlowLogsConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<DeleteProjectsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2384,7 +2384,7 @@ export const getOrganizationsLocationsGlobalOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetOrganizationsLocationsGlobalOperationsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2402,7 +2402,7 @@ export const getOrganizationsLocationsVpcFlowLogsConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetOrganizationsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<VpcFlowLogsConfig>,
+  output: __S(1344, __c42, 0) as any as S.Schema<VpcFlowLogsConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2438,7 +2438,7 @@ export const getProjectsLocationsGlobalConnectivityTests: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetProjectsLocationsGlobalConnectivityTestsRequest>,
-  output: __S(1435, __c44, 27) as any as S.Schema<ConnectivityTest>,
+  output: __S(1467, __c45, 27) as any as S.Schema<ConnectivityTest>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2456,7 +2456,7 @@ export const getProjectsLocationsGlobalOperations: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetProjectsLocationsGlobalOperationsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2474,7 +2474,7 @@ export const getProjectsLocationsVpcFlowLogsConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetProjectsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<VpcFlowLogsConfig>,
+  output: __S(1344, __c42, 0) as any as S.Schema<VpcFlowLogsConfig>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2533,7 +2533,7 @@ export const listOrganizationsLocationsVpcFlowLogsConfigs: API.PaginatedOperatio
   ListVpcFlowLogsConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListOrganizationsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<ListVpcFlowLogsConfigsResponse>,
+  output: __S(640, __c20, 0) as any as S.Schema<ListVpcFlowLogsConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2552,7 +2552,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GcpOpContext,
   ListLocationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListProjectsLocationsRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<ListLocationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -2572,8 +2572,8 @@ export const listProjectsLocationsGlobalConnectivityTests: API.PaginatedOperatio
   GcpOpContext,
   ListConnectivityTestsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<ListProjectsLocationsGlobalConnectivityTestsRequest>,
-  output: __S(706, __c22, 2) as any as S.Schema<ListConnectivityTestsResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<ListProjectsLocationsGlobalConnectivityTestsRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<ListConnectivityTestsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2592,7 +2592,7 @@ export const listProjectsLocationsGlobalOperations: API.PaginatedOperationMethod
   GcpOpContext,
   ListOperationsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListProjectsLocationsGlobalOperationsRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<ListProjectsLocationsGlobalOperationsRequest>,
   output: __S(577, __c18, 1) as any as S.Schema<ListOperationsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -2612,8 +2612,8 @@ export const listProjectsLocationsVpcFlowLogsConfigs: API.PaginatedOperationMeth
   GcpOpContext,
   ListVpcFlowLogsConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ListProjectsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<ListVpcFlowLogsConfigsResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<ListProjectsLocationsVpcFlowLogsConfigsRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<ListVpcFlowLogsConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2637,11 +2637,11 @@ export const patchOrganizationsLocationsVpcFlowLogsConfigs: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    800,
-    __c25,
+    832,
+    __c26,
     0,
   ) as any as S.Schema<PatchOrganizationsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2664,11 +2664,11 @@ export const patchProjectsLocationsGlobalConnectivityTests: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    832,
-    __c26,
+    864,
+    __c27,
     0,
   ) as any as S.Schema<PatchProjectsLocationsGlobalConnectivityTestsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2690,8 +2690,8 @@ export const patchProjectsLocationsVpcFlowLogsConfigs: API.OperationMethod<
   PatchProjectsLocationsVpcFlowLogsConfigsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<PatchProjectsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  input: __S(896, __c28, 0) as any as S.Schema<PatchProjectsLocationsVpcFlowLogsConfigsRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2713,11 +2713,11 @@ export const queryOrgVpcFlowLogsConfigsProjectsLocationsVpcFlowLogsConfigs: API.
   QueryOrgVpcFlowLogsConfigsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    896,
-    __c28,
+    928,
+    __c29,
     0,
   ) as any as S.Schema<QueryOrgVpcFlowLogsConfigsProjectsLocationsVpcFlowLogsConfigsRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<QueryOrgVpcFlowLogsConfigsResponse>,
+  output: __S(929, __c29, 1) as any as S.Schema<QueryOrgVpcFlowLogsConfigsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2741,11 +2741,11 @@ export const rerunProjectsLocationsGlobalConnectivityTests: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    928,
-    __c29,
+    960,
+    __c30,
     0,
   ) as any as S.Schema<RerunProjectsLocationsGlobalConnectivityTestsRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<Operation>,
+  output: __S(1248, __c39, 0) as any as S.Schema<Operation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2768,8 +2768,8 @@ export const setIamPolicyProjectsLocationsGlobalConnectivityTests: API.Operation
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    961,
-    __c30,
+    993,
+    __c31,
     1,
   ) as any as S.Schema<SetIamPolicyProjectsLocationsGlobalConnectivityTestsRequest>,
   output: __S(199, __c6, 7) as any as S.Schema<Policy>,
@@ -2795,11 +2795,11 @@ export const testIamPermissionsProjectsLocationsGlobalConnectivityTests: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    993,
-    __c31,
+    1025,
+    __c32,
     1,
   ) as any as S.Schema<TestIamPermissionsProjectsLocationsGlobalConnectivityTestsRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<TestIamPermissionsResponse>,
+  output: __S(1024, __c32, 0) as any as S.Schema<TestIamPermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -2883,11 +2883,11 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          resource: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2902,19 +2902,19 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           subnet: S.optional(S.String),
-          flowSampling: S.optional(S.Number),
-          metadataFields: S.optional(__S(1248, __c39, 0)),
-          metadata: S.optional(S.String),
+          scope: S.optional(S.String),
           connectionLogging: S.optional(S.String),
           interconnectAttachment: S.optional(S.String),
-          aggregationInterval: S.optional(S.String),
-          state: S.optional(S.String),
-          network: S.optional(S.String),
-          scope: S.optional(S.String),
-          vpnTunnel: S.optional(S.String),
-          filterExpr: S.optional(S.String),
-          crossProjectMetadata: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
+          filterExpr: S.optional(S.String),
+          aggregationInterval: S.optional(S.String),
+          flowSampling: S.optional(S.Number),
+          metadataFields: S.optional(__S(1280, __c40, 0)),
+          vpnTunnel: S.optional(S.String),
+          network: S.optional(S.String),
+          metadata: S.optional(S.String),
+          crossProjectMetadata: S.optional(S.String),
         }),
       ).annotate({ identifier: "EffectiveVpcFlowLogsConfig" });
     case 2:
@@ -2922,9 +2922,9 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1248, __c39, 0)),
-          effectiveFlowLogsConfigs: S.optional(__S(130, __c4, 2)),
           nextPageToken: S.optional(S.String),
+          effectiveFlowLogsConfigs: S.optional(__S(130, __c4, 2)),
+          unreachable: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "ShowEffectiveFlowLogsConfigsResponse" });
   }
@@ -2952,17 +2952,17 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.optional(S.String),
           expression: S.optional(S.String),
-          description: S.optional(S.String),
           title: S.optional(S.String),
+          location: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          members: S.optional(__S(1280, __c40, 0)),
           role: S.optional(S.String),
-          members: S.optional(__S(1248, __c39, 0)),
           condition: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "Binding" });
@@ -2972,7 +2972,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           logType: S.optional(S.String),
-          exemptedMembers: S.optional(__S(1248, __c39, 0)),
+          exemptedMembers: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 4:
@@ -2989,10 +2989,10 @@ function __c6(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
           bindings: S.optional(__S(194, __c6, 2)),
-          auditConfigs: S.optional(__S(198, __c6, 6)),
           etag: S.optional(S.String),
+          version: S.optional(S.Number),
+          auditConfigs: S.optional(__S(198, __c6, 6)),
         }),
       ).annotate({ identifier: "Policy" });
   }
@@ -3019,11 +3019,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(1280, __c40, 0)),
           name: S.optional(S.String),
-          metadata: S.optional(__S(1152, __c36, 0)),
-          locationId: S.optional(S.String),
+          labels: S.optional(__S(1312, __c41, 0)),
+          metadata: S.optional(__S(1184, __c37, 0)),
           displayName: S.optional(S.String),
+          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -3136,11 +3136,11 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3158,8 +3158,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(512, __c16, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -3170,9 +3170,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -3188,13 +3188,13 @@ function __c17(j: number): any {
 function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1216, __c38, 0));
+      return S.Array(__S(1248, __c39, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(1280, __c40, 0)),
           operations: S.optional(__S(576, __c18, 0)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1248, __c39, 0)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3205,11 +3205,11 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3223,13 +3223,11 @@ function __c19(j: number): any {
 function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1312, __c41, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(1248, __c39, 0)),
-          vpcFlowLogsConfigs: S.optional(__S(640, __c20, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(1280, __c40, 0)),
+          vpcFlowLogsConfigs: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "ListVpcFlowLogsConfigsResponse" });
   }
@@ -3237,14 +3235,20 @@ function __c20(j: number): any {
 function __c21(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(1344, __c42, 0));
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(1248, __c39, 0).pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3255,17 +3259,17 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3275,28 +3279,28 @@ function __c22(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsGlobalConnectivityTestsRequest" });
     case 1:
-      return S.Array(__S(1435, __c44, 27));
+      return S.Array(__S(1467, __c45, 27));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(705, __c22, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(1248, __c39, 0)),
+          unreachable: S.optional(__S(1280, __c40, 0)),
+          resources: S.optional(__S(737, __c23, 1)),
         }),
       ).annotate({ identifier: "ListConnectivityTestsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3307,16 +3311,16 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsGlobalOperationsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -3328,16 +3332,16 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ListProjectsLocationsVpcFlowLogsConfigsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1312, __c41, 0),
+          __S(1344, __c42, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3349,16 +3353,16 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PatchOrganizationsLocationsVpcFlowLogsConfigsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1435, __c44, 27),
+          __S(1467, __c45, 27),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3370,16 +3374,16 @@ function __c26(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsGlobalConnectivityTestsRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1312, __c41, 0),
+          __S(1344, __c42, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -3391,16 +3395,16 @@ function __c27(j: number): any {
       ).annotate({ identifier: "PatchProjectsLocationsVpcFlowLogsConfigsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3411,16 +3415,24 @@ function __c28(j: number): any {
       ).annotate({
         identifier: "QueryOrgVpcFlowLogsConfigsProjectsLocationsVpcFlowLogsConfigsRequest",
       });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          unreachable: S.optional(__S(1280, __c40, 0)),
+          vpcFlowLogsConfigs: S.optional(__S(672, __c21, 0)),
+          nextPageToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryOrgVpcFlowLogsConfigsResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(1056, __c33, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1088, __c34, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3431,19 +3443,19 @@ function __c29(j: number): any {
       ).annotate({ identifier: "RerunProjectsLocationsGlobalConnectivityTestsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           policy: S.optional(__S(199, __c6, 7)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(960, __c30, 0),
+          __S(992, __c31, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -3458,18 +3470,18 @@ function __c30(j: number): any {
       ).annotate({ identifier: "SetIamPolicyProjectsLocationsGlobalConnectivityTestsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(1248, __c39, 0)),
+          permissions: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "TestIamPermissionsRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(992, __c31, 0),
+          __S(1024, __c32, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             resource: S.String.pipe(T.Label()),
@@ -3486,14 +3498,14 @@ function __c31(j: number): any {
       });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(1056, __c33, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1088, __c34, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3504,20 +3516,20 @@ function __c32(j: number): any {
       ).annotate({ identifier: "CancelOrganizationsLocationsGlobalOperationsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelOperationRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(1056, __c33, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(1088, __c34, 0).pipe(T.HttpBody())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3528,12 +3540,12 @@ function __c34(j: number): any {
       ).annotate({ identifier: "CancelProjectsLocationsGlobalOperationsRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1312, __c41, 0),
+          __S(1344, __c42, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             vpcFlowLogsConfigId: S.optional(S.String.pipe(T.Query())),
@@ -3549,89 +3561,89 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateOrganizationsLocationsVpcFlowLogsConfigsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1152, __c36, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          details: S.optional(__S(1184, __c37, 0)),
-          code: S.optional(S.Number),
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Status" });
-  }
-}
 function __c38(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(1184, __c37, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(1152, __c36, 0)),
-          name: S.optional(S.String),
-          error: S.optional(__S(1185, __c37, 1)),
-          done: S.optional(S.Boolean),
-          metadata: S.optional(__S(1152, __c36, 0)),
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
+          details: S.optional(__S(1216, __c38, 0)),
         }),
-      ).annotate({ identifier: "Operation" });
+      ).annotate({ identifier: "Status" });
   }
 }
 function __c39(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(__S(1217, __c38, 1)),
+          name: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          response: S.optional(__S(1184, __c37, 0)),
+          metadata: S.optional(__S(1184, __c37, 0)),
+        }),
+      ).annotate({ identifier: "Operation" });
   }
 }
 function __c40(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(S.String);
   }
 }
 function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          targetResourceState: S.optional(S.String),
-          crossProjectMetadata: S.optional(S.String),
-          labels: S.optional(__S(1280, __c40, 0)),
-          interconnectAttachment: S.optional(S.String),
-          filterExpr: S.optional(S.String),
-          aggregationInterval: S.optional(S.String),
-          name: S.optional(S.String),
-          createTime: S.optional(S.String),
-          subnet: S.optional(S.String),
-          metadata: S.optional(S.String),
-          flowSampling: S.optional(S.Number),
-          description: S.optional(S.String),
-          network: S.optional(S.String),
-          state: S.optional(S.String),
-          metadataFields: S.optional(__S(1248, __c39, 0)),
-          updateTime: S.optional(S.String),
-          connectionLogging: S.optional(S.String),
-          vpnTunnel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VpcFlowLogsConfig" });
+      return S.Record(S.String, S.String);
   }
 }
 function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          subnet: S.optional(S.String),
+          state: S.optional(S.String),
+          metadata: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          filterExpr: S.optional(S.String),
+          crossProjectMetadata: S.optional(S.String),
+          aggregationInterval: S.optional(S.String),
+          metadataFields: S.optional(__S(1280, __c40, 0)),
+          targetResourceState: S.optional(S.String),
+          connectionLogging: S.optional(S.String),
+          description: S.optional(S.String),
+          interconnectAttachment: S.optional(S.String),
+          createTime: S.optional(S.String),
+          labels: S.optional(__S(1312, __c41, 0)),
+          name: S.optional(S.String),
+          flowSampling: S.optional(S.Number),
+          network: S.optional(S.String),
+          vpnTunnel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VpcFlowLogsConfig" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(1435, __c44, 27),
+          __S(1467, __c45, 27),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            testId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            testId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -3643,7 +3655,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsGlobalConnectivityTestsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3654,321 +3666,103 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          uri: S.optional(S.String),
           serviceUri: S.optional(S.String),
           workerPoolUri: S.optional(S.String),
-          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudRunRevisionEndpoint" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          loadBalancerType: S.optional(S.String),
-          projectId: S.optional(S.String),
-          redisCluster: S.optional(S.String),
-          instance: S.optional(S.String),
-          cloudRunJob: S.optional(S.String),
           gkeMasterCluster: S.optional(S.String),
           cloudSqlInstance: S.optional(S.String),
-          datastreamPrivateConnection: S.optional(S.String),
-          cloudFunction: S.optional(__S(1376, __c43, 0)),
-          forwardingRule: S.optional(S.String),
-          forwardingRuleTarget: S.optional(S.String),
-          network: S.optional(S.String),
-          redisInstance: S.optional(S.String),
-          fqdn: S.optional(S.String),
-          loadBalancerId: S.optional(S.String),
-          gkePod: S.optional(S.String),
-          networkType: S.optional(S.String),
-          ipAddress: S.optional(S.String),
+          cloudFunction: S.optional(__S(1408, __c44, 0)),
+          projectId: S.optional(S.String),
           port: S.optional(S.Number),
+          redisInstance: S.optional(S.String),
+          instance: S.optional(S.String),
+          forwardingRuleTarget: S.optional(S.String),
+          appEngineVersion: S.optional(__S(1408, __c44, 0)),
+          redisCluster: S.optional(S.String),
+          forwardingRule: S.optional(S.String),
+          cloudRunRevision: S.optional(__S(1409, __c44, 1)),
+          networkType: S.optional(S.String),
+          network: S.optional(S.String),
+          gkePod: S.optional(S.String),
+          fqdn: S.optional(S.String),
+          cloudRunJob: S.optional(S.String),
           dmsPrivateConnection: S.optional(S.String),
-          appEngineVersion: S.optional(__S(1376, __c43, 0)),
-          cloudRunRevision: S.optional(__S(1377, __c43, 1)),
+          loadBalancerType: S.optional(S.String),
+          loadBalancerId: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          datastreamPrivateConnection: S.optional(S.String),
         }),
       ).annotate({ identifier: "Endpoint" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sourceIp: S.optional(S.String),
-          protocol: S.optional(S.String),
-          destinationNetworkUri: S.optional(S.String),
-          destinationPort: S.optional(S.Number),
-          destinationIp: S.optional(S.String),
-          sourcePort: S.optional(S.Number),
-          sourceNetworkUri: S.optional(S.String),
           sourceAgentUri: S.optional(S.String),
+          destinationIp: S.optional(S.String),
+          sourceNetworkUri: S.optional(S.String),
+          sourceIp: S.optional(S.String),
+          destinationNetworkUri: S.optional(S.String),
+          sourcePort: S.optional(S.Number),
+          destinationPort: S.optional(S.Number),
+          protocol: S.optional(S.String),
         }),
       ).annotate({ identifier: "EndpointInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          selectedIpRange: S.optional(S.String),
-          subnetworkUri: S.optional(S.String),
-          region: S.optional(S.String),
-          endpointUri: S.optional(S.String),
-          selectedIpAddress: S.optional(S.String),
-          networkUri: S.optional(S.String),
+          location: S.optional(S.String),
+          serviceUri: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          uri: S.optional(S.String),
+          workerPoolUri: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DirectVpcIngressConnectionInfo" });
+      ).annotate({ identifier: "CloudRunRevisionInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          pscGoogleApiTarget: S.optional(S.String),
+          storageBucket: S.optional(S.String),
+          googleServiceType: S.optional(S.String),
           target: S.optional(S.String),
           ipAddress: S.optional(S.String),
           resourceUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ForwardInfo" });
+      ).annotate({ identifier: "DeliverInfo" });
     case 6:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GkeNetworkPolicySkippedInfo" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String),
-          type: S.optional(S.String),
-          l2AttachmentMatchedIpAddress: S.optional(S.String),
-          uri: S.optional(S.String),
-          cloudRouterUri: S.optional(S.String),
-          displayName: S.optional(S.String),
-          interconnectUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InterconnectAttachmentInfo" });
-    case 8:
       return S.suspend(() =>
         S.Struct({
           readEndpointIp: S.optional(S.String),
           uri: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          region: S.optional(S.String),
           primaryEndpointIp: S.optional(S.String),
+          networkUri: S.optional(S.String),
           displayName: S.optional(S.String),
+          region: S.optional(S.String),
         }),
       ).annotate({ identifier: "RedisInstanceInfo" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String),
+          uri: S.optional(S.String),
+          displayName: S.optional(S.String),
+          matchedSubnetUri: S.optional(S.String),
+          matchedIpRange: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkInfo" });
+    case 8:
+      return S.Array(S.String);
     case 9:
       return S.suspend(() =>
         S.Struct({
-          subnetUri: S.optional(S.String),
-          oldDestinationPort: S.optional(S.Number),
-          newSourceIp: S.optional(S.String),
-          newDestinationIp: S.optional(S.String),
-          oldSourcePort: S.optional(S.Number),
-          protocol: S.optional(S.String),
-          oldDestinationIp: S.optional(S.String),
-          oldSourceIp: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          newDestinationPort: S.optional(S.Number),
-          newSourcePort: S.optional(S.Number),
+          resourceTypes: S.optional(__S(1416, __c44, 8)),
         }),
-      ).annotate({ identifier: "ProxyConnectionInfo" });
+      ).annotate({ identifier: "ViewerPermissionMissingInfo" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          policyUri: S.optional(S.String),
-          uri: S.optional(S.String),
-          direction: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          policyPriority: S.optional(S.Number),
-          displayName: S.optional(S.String),
-          targetType: S.optional(S.String),
-          targetTags: S.optional(__S(1248, __c39, 0)),
-          policy: S.optional(S.String),
-          priority: S.optional(S.Number),
-          targetServiceAccounts: S.optional(__S(1248, __c39, 0)),
-          firewallRuleType: S.optional(S.String),
-          action: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FirewallInfo" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          healthCheckFirewallState: S.optional(S.String),
-          healthCheckBlockingFirewallRules: S.optional(__S(1248, __c39, 0)),
-          healthCheckAllowingFirewallRules: S.optional(__S(1248, __c39, 0)),
-          uri: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LoadBalancerBackend" });
-    case 12:
-      return S.Array(__S(1387, __c43, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          loadBalancerType: S.optional(S.String),
-          healthCheckUri: S.optional(S.String),
-          backendUri: S.optional(S.String),
-          backends: S.optional(__S(1388, __c43, 12)),
-          backendType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LoadBalancerInfo" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          externalIp: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          region: S.optional(S.String),
-          uri: S.optional(S.String),
-          displayName: S.optional(S.String),
-          internalIp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudSQLInstanceInfo" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          cause: S.optional(S.String),
-          resourceUri: S.optional(S.String),
-          projectsMissingPermission: S.optional(__S(1248, __c39, 0)),
-          ipAddress: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AbortInfo" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          srcPortRanges: S.optional(__S(1248, __c39, 0)),
-          destIpRange: S.optional(S.String),
-          region: S.optional(S.String),
-          nccHubUri: S.optional(S.String),
-          destPortRanges: S.optional(__S(1248, __c39, 0)),
-          advertisedRouteNextHopUri: S.optional(S.String),
-          originatingRouteUri: S.optional(S.String),
-          routeScope: S.optional(S.String),
-          displayName: S.optional(S.String),
-          nccHubRouteUri: S.optional(S.String),
-          nextHop: S.optional(S.String),
-          nextHopType: S.optional(S.String),
-          originatingRouteDisplayName: S.optional(S.String),
-          nextHopNetworkUri: S.optional(S.String),
-          uri: S.optional(S.String),
-          priority: S.optional(S.Number),
-          instanceTags: S.optional(__S(1248, __c39, 0)),
-          nccSpokeUri: S.optional(S.String),
-          srcIpRange: S.optional(S.String),
-          advertisedRouteSourceRouterUri: S.optional(S.String),
-          protocols: S.optional(__S(1248, __c39, 0)),
-          networkUri: S.optional(S.String),
-          nextHopUri: S.optional(S.String),
-          routeType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RouteInfo" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          discoveryEndpointIpAddress: S.optional(S.String),
-          displayName: S.optional(S.String),
-          uri: S.optional(S.String),
-          location: S.optional(S.String),
-          secondaryEndpointIpAddress: S.optional(S.String),
-          networkUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RedisClusterInfo" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          selectedIpAddress: S.optional(S.String),
-          selectedIpRange: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          subnetworkUri: S.optional(S.String),
-          region: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DirectVpcEgressConnectionInfo" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          selectedIpAddress: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServerlessExternalConnectionInfo" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          negUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServerlessNegInfo" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          sourceGateway: S.optional(S.String),
-          region: S.optional(S.String),
-          remoteGatewayIp: S.optional(S.String),
-          routingType: S.optional(S.String),
-          sourceGatewayIp: S.optional(S.String),
-          displayName: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          remoteGateway: S.optional(S.String),
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VpnTunnelInfo" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          sourceIp: S.optional(S.String),
-          destinationGeolocationCode: S.optional(S.String),
-          region: S.optional(S.String),
-          resourceUri: S.optional(S.String),
-          sourceGeolocationCode: S.optional(S.String),
-          cause: S.optional(S.String),
-          destinationIp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DropInfo" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-          region: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HybridSubnetInfo" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          location: S.optional(S.String),
-          displayName: S.optional(S.String),
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudRunJobInfo" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          pscGoogleApiTarget: S.optional(S.String),
-          healthCheckUri: S.optional(S.String),
-          healthCheckFirewallsConfigState: S.optional(S.String),
-          networkEndpointGroupUri: S.optional(S.String),
-          backendServiceUri: S.optional(S.String),
-          instanceUri: S.optional(S.String),
-          instanceGroupUri: S.optional(S.String),
-          backendBucketUri: S.optional(S.String),
-          pscServiceAttachmentUri: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LoadBalancerBackendInfo" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          vip: S.optional(S.String),
-          envoyHealthCheckFirewallsConfigState: S.optional(S.String),
-          matchedPortRange: S.optional(S.String),
-          pscServiceAttachmentUri: S.optional(S.String),
-          matchedProtocol: S.optional(S.String),
-          displayName: S.optional(S.String),
-          target: S.optional(S.String),
-          pscGoogleApiTarget: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          uri: S.optional(S.String),
-          region: S.optional(S.String),
-          loadBalancerName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ForwardingRuleInfo" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-          displayName: S.optional(S.String),
-          direction: S.optional(S.String),
-          action: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GkeNetworkPolicyInfo" });
-    case 28:
       return S.suspend(() =>
         S.Struct({
           podUri: S.optional(S.String),
@@ -3976,247 +3770,465 @@ function __c43(j: number): any {
           ipAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "GkePodInfo" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-          displayName: S.optional(S.String),
-          environment: S.optional(S.String),
-          runtime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AppEngineVersionInfo" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          uri: S.optional(S.String),
-          versionId: S.optional(S.String),
-          location: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CloudFunctionInfo" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          vpnTunnelUri: S.optional(S.String),
-          uri: S.optional(S.String),
-          displayName: S.optional(S.String),
-          region: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          networkUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VpnGatewayInfo" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          resourceTypes: S.optional(__S(1408, __c44, 0)),
-        }),
-      ).annotate({ identifier: "ViewerPermissionMissingInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          securityProfileGroupUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NgfwPacketInspectionInfo" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          googleServiceType: S.optional(S.String),
-          sourceIp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleServiceInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          location: S.optional(S.String),
-          uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VpcConnectorInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          ruleNumber: S.optional(S.Number),
-          cloudNatGatewayType: S.optional(S.String),
-          oldSourcePort: S.optional(S.Number),
-          newDestinationIp: S.optional(S.String),
-          type: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          newSourceIp: S.optional(S.String),
-          natGatewayName: S.optional(S.String),
-          protocol: S.optional(S.String),
-          oldDestinationIp: S.optional(S.String),
-          newSourcePort: S.optional(S.Number),
-          oldDestinationPort: S.optional(S.Number),
-          newDestinationPort: S.optional(S.Number),
-          oldSourceIp: S.optional(S.String),
-          routerUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NatInfo" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          resourceUri: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          target: S.optional(S.String),
-          googleServiceType: S.optional(S.String),
-          storageBucket: S.optional(S.String),
-          pscGoogleApiTarget: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeliverInfo" });
-    case 7:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           ipAddress: S.optional(S.String),
           endpointType: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          uri: S.optional(S.String),
           workerPoolUri: S.optional(S.String),
+          uri: S.optional(S.String),
+          networkUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServerlessEndpointInfo" });
-    case 8:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           networkUri: S.optional(S.String),
-          serviceUri: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          serviceType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleManagedServiceInfo" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          matchedSubnetUri: S.optional(S.String),
-          matchedIpRange: S.optional(S.String),
           region: S.optional(S.String),
+          ipAddress: S.optional(S.String),
           uri: S.optional(S.String),
           displayName: S.optional(S.String),
+          vpnTunnelUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NetworkInfo" });
-    case 10:
+      ).annotate({ identifier: "VpnGatewayInfo" });
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          externalIp: S.optional(S.String),
-          clusterNetworkUri: S.optional(S.String),
-          clusterUri: S.optional(S.String),
-          internalIp: S.optional(S.String),
-          dnsEndpoint: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GKEMasterInfo" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          nonMasqueradeRange: S.optional(S.String),
           reason: S.optional(S.String),
+          nonMasqueradeRange: S.optional(S.String),
         }),
       ).annotate({ identifier: "IpMasqueradingSkippedInfo" });
-    case 12:
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          subnetworkUri: S.optional(S.String),
+          region: S.optional(S.String),
+          endpointUri: S.optional(S.String),
+          networkUri: S.optional(S.String),
+          selectedIpRange: S.optional(S.String),
+          selectedIpAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DirectVpcIngressConnectionInfo" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          instanceTags: S.optional(__S(1280, __c40, 0)),
+          nccHubUri: S.optional(S.String),
+          srcIpRange: S.optional(S.String),
+          nextHopUri: S.optional(S.String),
+          advertisedRouteSourceRouterUri: S.optional(S.String),
+          nextHopNetworkUri: S.optional(S.String),
+          displayName: S.optional(S.String),
+          protocols: S.optional(__S(1280, __c40, 0)),
+          priority: S.optional(S.Number),
+          originatingRouteUri: S.optional(S.String),
+          networkUri: S.optional(S.String),
+          nextHop: S.optional(S.String),
+          region: S.optional(S.String),
+          advertisedRouteNextHopUri: S.optional(S.String),
+          routeType: S.optional(S.String),
+          srcPortRanges: S.optional(__S(1280, __c40, 0)),
+          routeScope: S.optional(S.String),
+          nccSpokeUri: S.optional(S.String),
+          originatingRouteDisplayName: S.optional(S.String),
+          nextHopType: S.optional(S.String),
+          destPortRanges: S.optional(__S(1280, __c40, 0)),
+          uri: S.optional(S.String),
+          nccHubRouteUri: S.optional(S.String),
+          destIpRange: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RouteInfo" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          networkUri: S.optional(S.String),
+          selectedIpAddress: S.optional(S.String),
+          subnetworkUri: S.optional(S.String),
+          region: S.optional(S.String),
+          selectedIpRange: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DirectVpcEgressConnectionInfo" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          interface: S.optional(S.String),
+          uri: S.optional(S.String),
+          status: S.optional(S.String),
+          pscNetworkAttachmentUri: S.optional(S.String),
+          externalIp: S.optional(S.String),
+          running: S.optional(S.Boolean),
+          networkUri: S.optional(S.String),
+          networkTags: S.optional(__S(1280, __c40, 0)),
+          displayName: S.optional(S.String),
+          serviceAccount: S.optional(S.String),
+          internalIp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstanceInfo" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          displayName: S.optional(S.String),
+          location: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VpcConnectorInfo" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          ipAddress: S.optional(S.String),
+          projectsMissingPermission: S.optional(__S(1280, __c40, 0)),
+          cause: S.optional(S.String),
+          resourceUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AbortInfo" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          newDestinationPort: S.optional(S.Number),
+          subnetUri: S.optional(S.String),
+          networkUri: S.optional(S.String),
+          newSourceIp: S.optional(S.String),
+          oldSourcePort: S.optional(S.Number),
+          oldDestinationIp: S.optional(S.String),
+          oldSourceIp: S.optional(S.String),
+          newSourcePort: S.optional(S.Number),
+          protocol: S.optional(S.String),
+          newDestinationIp: S.optional(S.String),
+          oldDestinationPort: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ProxyConnectionInfo" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          selectedIpAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServerlessExternalConnectionInfo" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          ipAddress: S.optional(S.String),
+          resourceUri: S.optional(S.String),
+          target: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ForwardInfo" });
+    case 23:
       return S.suspend(() =>
         S.Struct({
           bucket: S.optional(S.String),
         }),
       ).annotate({ identifier: "StorageBucketInfo" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          matchedPortRange: S.optional(S.String),
+          loadBalancerName: S.optional(S.String),
+          target: S.optional(S.String),
+          pscServiceAttachmentUri: S.optional(S.String),
+          vip: S.optional(S.String),
+          displayName: S.optional(S.String),
+          envoyHealthCheckFirewallsConfigState: S.optional(S.String),
+          networkUri: S.optional(S.String),
+          pscGoogleApiTarget: S.optional(S.String),
+          region: S.optional(S.String),
+          matchedProtocol: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ForwardingRuleInfo" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          networkUri: S.optional(S.String),
+          oldSourcePort: S.optional(S.Number),
+          oldDestinationPort: S.optional(S.Number),
+          newDestinationIp: S.optional(S.String),
+          type: S.optional(S.String),
+          newSourcePort: S.optional(S.Number),
+          newSourceIp: S.optional(S.String),
+          natGatewayName: S.optional(S.String),
+          newDestinationPort: S.optional(S.Number),
+          ruleNumber: S.optional(S.Number),
+          routerUri: S.optional(S.String),
+          protocol: S.optional(S.String),
+          cloudNatGatewayType: S.optional(S.String),
+          oldDestinationIp: S.optional(S.String),
+          oldSourceIp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NatInfo" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GkeNetworkPolicySkippedInfo" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          sourceIp: S.optional(S.String),
+          googleServiceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleServiceInfo" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.optional(S.String),
+          versionId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudFunctionInfo" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          pscGoogleApiTarget: S.optional(S.String),
+          backendBucketUri: S.optional(S.String),
+          instanceUri: S.optional(S.String),
+          pscServiceAttachmentUri: S.optional(S.String),
+          healthCheckUri: S.optional(S.String),
+          networkEndpointGroupUri: S.optional(S.String),
+          instanceGroupUri: S.optional(S.String),
+          healthCheckFirewallsConfigState: S.optional(S.String),
+          name: S.optional(S.String),
+          backendServiceUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LoadBalancerBackendInfo" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          direction: S.optional(S.String),
+          uri: S.optional(S.String),
+          displayName: S.optional(S.String),
+          action: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GkeNetworkPolicyInfo" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          securityProfileGroupUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NgfwPacketInspectionInfo" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          environment: S.optional(S.String),
+          runtime: S.optional(S.String),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AppEngineVersionInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String),
+          internalIp: S.optional(S.String),
+          displayName: S.optional(S.String),
+          networkUri: S.optional(S.String),
+          externalIp: S.optional(S.String),
+          uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudSQLInstanceInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          targetTags: S.optional(__S(1280, __c40, 0)),
+          networkUri: S.optional(S.String),
+          policyUri: S.optional(S.String),
+          firewallRuleType: S.optional(S.String),
+          policyPriority: S.optional(S.Number),
+          targetType: S.optional(S.String),
+          priority: S.optional(S.Number),
+          displayName: S.optional(S.String),
+          action: S.optional(S.String),
+          policy: S.optional(S.String),
+          direction: S.optional(S.String),
+          targetServiceAccounts: S.optional(__S(1280, __c40, 0)),
+        }),
+      ).annotate({ identifier: "FirewallInfo" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          uri: S.optional(S.String),
+          region: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HybridSubnetInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cause: S.optional(S.String),
+          region: S.optional(S.String),
+          resourceUri: S.optional(S.String),
+          sourceGeolocationCode: S.optional(S.String),
+          destinationIp: S.optional(S.String),
+          sourceIp: S.optional(S.String),
+          destinationGeolocationCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DropInfo" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          interconnectUri: S.optional(S.String),
+          type: S.optional(S.String),
+          l2AttachmentMatchedIpAddress: S.optional(S.String),
+          region: S.optional(S.String),
+          uri: S.optional(S.String),
+          displayName: S.optional(S.String),
+          cloudRouterUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InterconnectAttachmentInfo" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          remoteGateway: S.optional(S.String),
+          uri: S.optional(S.String),
+          routingType: S.optional(S.String),
+          networkUri: S.optional(S.String),
+          remoteGatewayIp: S.optional(S.String),
+          sourceGatewayIp: S.optional(S.String),
+          displayName: S.optional(S.String),
+          sourceGateway: S.optional(S.String),
+          region: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VpnTunnelInfo" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          externalIp: S.optional(S.String),
+          clusterUri: S.optional(S.String),
+          internalIp: S.optional(S.String),
+          clusterNetworkUri: S.optional(S.String),
+          dnsEndpoint: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GKEMasterInfo" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          serviceType: S.optional(S.String),
+          serviceUri: S.optional(S.String),
+          networkUri: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleManagedServiceInfo" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          location: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CloudRunJobInfo" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          healthCheckBlockingFirewallRules: S.optional(__S(1280, __c40, 0)),
+          healthCheckAllowingFirewallRules: S.optional(__S(1280, __c40, 0)),
+          healthCheckFirewallState: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LoadBalancerBackend" });
+    case 11:
+      return S.Array(__S(1450, __c45, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          backendType: S.optional(S.String),
+          healthCheckUri: S.optional(S.String),
+          backendUri: S.optional(S.String),
+          backends: S.optional(__S(1451, __c45, 11)),
+          loadBalancerType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LoadBalancerInfo" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          networkTags: S.optional(__S(1248, __c39, 0)),
-          displayName: S.optional(S.String),
-          running: S.optional(S.Boolean),
-          uri: S.optional(S.String),
-          networkUri: S.optional(S.String),
-          interface: S.optional(S.String),
-          internalIp: S.optional(S.String),
-          pscNetworkAttachmentUri: S.optional(S.String),
-          status: S.optional(S.String),
-          serviceAccount: S.optional(S.String),
-          externalIp: S.optional(S.String),
+          negUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "InstanceInfo" });
+      ).annotate({ identifier: "ServerlessNegInfo" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          serviceUri: S.optional(S.String),
+          networkUri: S.optional(S.String),
           displayName: S.optional(S.String),
-          location: S.optional(S.String),
+          discoveryEndpointIpAddress: S.optional(S.String),
           uri: S.optional(S.String),
-          ipAddress: S.optional(S.String),
-          workerPoolUri: S.optional(S.String),
+          location: S.optional(S.String),
+          secondaryEndpointIpAddress: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudRunRevisionInfo" });
+      ).annotate({ identifier: "RedisClusterInfo" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          directVpcIngressConnection: S.optional(__S(1380, __c43, 4)),
-          forward: S.optional(__S(1381, __c43, 5)),
-          gkeNetworkPolicySkipped: S.optional(__S(1382, __c43, 6)),
-          interconnectAttachment: S.optional(__S(1383, __c43, 7)),
-          redisInstance: S.optional(__S(1384, __c43, 8)),
-          proxyConnection: S.optional(__S(1385, __c43, 9)),
-          firewall: S.optional(__S(1386, __c43, 10)),
-          loadBalancer: S.optional(__S(1389, __c43, 13)),
-          cloudSqlInstance: S.optional(__S(1390, __c43, 14)),
-          abort: S.optional(__S(1391, __c43, 15)),
-          route: S.optional(__S(1392, __c43, 16)),
-          redisCluster: S.optional(__S(1393, __c43, 17)),
-          directVpcEgressConnection: S.optional(__S(1394, __c43, 18)),
-          serverlessExternalConnection: S.optional(__S(1395, __c43, 19)),
-          serverlessNeg: S.optional(__S(1396, __c43, 20)),
-          vpnTunnel: S.optional(__S(1397, __c43, 21)),
-          drop: S.optional(__S(1398, __c43, 22)),
-          hybridSubnet: S.optional(__S(1399, __c43, 23)),
-          cloudRunJob: S.optional(__S(1400, __c43, 24)),
-          loadBalancerBackendInfo: S.optional(__S(1401, __c43, 25)),
-          forwardingRule: S.optional(__S(1402, __c43, 26)),
-          gkeNetworkPolicy: S.optional(__S(1403, __c43, 27)),
-          gkePod: S.optional(__S(1404, __c43, 28)),
-          appEngineVersion: S.optional(__S(1405, __c43, 29)),
-          dmsPrivateConnection: S.optional(__S(1376, __c43, 0)),
-          cloudFunction: S.optional(__S(1406, __c43, 30)),
-          vpnGateway: S.optional(__S(1407, __c43, 31)),
-          endpoint: S.optional(__S(1379, __c43, 3)),
-          viewerPermissionMissingInfo: S.optional(__S(1409, __c44, 1)),
-          ngfwPacketInspection: S.optional(__S(1410, __c44, 2)),
-          googleService: S.optional(__S(1411, __c44, 3)),
+          cloudRunRevision: S.optional(__S(1412, __c44, 4)),
+          deliver: S.optional(__S(1413, __c44, 5)),
+          redisInstance: S.optional(__S(1414, __c44, 6)),
+          network: S.optional(__S(1415, __c44, 7)),
+          viewerPermissionMissingInfo: S.optional(__S(1417, __c44, 9)),
+          gkePod: S.optional(__S(1418, __c44, 10)),
+          serverlessEndpoint: S.optional(__S(1419, __c44, 11)),
+          vpnGateway: S.optional(__S(1420, __c44, 12)),
+          ipMasqueradingSkipped: S.optional(__S(1421, __c44, 13)),
+          directVpcIngressConnection: S.optional(__S(1422, __c44, 14)),
           description: S.optional(S.String),
-          vpcConnector: S.optional(__S(1412, __c44, 4)),
-          nat: S.optional(__S(1413, __c44, 5)),
-          deliver: S.optional(__S(1414, __c44, 6)),
-          serverlessEndpoint: S.optional(__S(1415, __c44, 7)),
-          googleManagedService: S.optional(__S(1416, __c44, 8)),
-          network: S.optional(__S(1417, __c44, 9)),
-          gkeMaster: S.optional(__S(1418, __c44, 10)),
-          ipMasqueradingSkipped: S.optional(__S(1419, __c44, 11)),
-          storageBucket: S.optional(__S(1420, __c44, 12)),
-          instance: S.optional(__S(1421, __c44, 13)),
+          route: S.optional(__S(1423, __c44, 15)),
+          directVpcEgressConnection: S.optional(__S(1424, __c44, 16)),
+          instance: S.optional(__S(1425, __c44, 17)),
+          vpcConnector: S.optional(__S(1426, __c44, 18)),
+          abort: S.optional(__S(1427, __c44, 19)),
+          proxyConnection: S.optional(__S(1428, __c44, 20)),
           causesDrop: S.optional(S.Boolean),
+          serverlessExternalConnection: S.optional(__S(1429, __c44, 21)),
+          forward: S.optional(__S(1430, __c44, 22)),
+          storageBucket: S.optional(__S(1431, __c44, 23)),
+          forwardingRule: S.optional(__S(1432, __c44, 24)),
+          nat: S.optional(__S(1433, __c44, 25)),
+          gkeNetworkPolicySkipped: S.optional(__S(1434, __c44, 26)),
+          googleService: S.optional(__S(1435, __c44, 27)),
+          cloudFunction: S.optional(__S(1436, __c44, 28)),
+          loadBalancerBackendInfo: S.optional(__S(1437, __c44, 29)),
           state: S.optional(S.String),
-          datastreamPrivateConnection: S.optional(__S(1376, __c43, 0)),
+          gkeNetworkPolicy: S.optional(__S(1438, __c44, 30)),
+          ngfwPacketInspection: S.optional(__S(1439, __c44, 31)),
+          dmsPrivateConnection: S.optional(__S(1408, __c44, 0)),
+          appEngineVersion: S.optional(__S(1440, __c45, 0)),
+          datastreamPrivateConnection: S.optional(__S(1408, __c44, 0)),
+          cloudSqlInstance: S.optional(__S(1441, __c45, 1)),
+          firewall: S.optional(__S(1442, __c45, 2)),
+          hybridSubnet: S.optional(__S(1443, __c45, 3)),
+          drop: S.optional(__S(1444, __c45, 4)),
+          interconnectAttachment: S.optional(__S(1445, __c45, 5)),
+          vpnTunnel: S.optional(__S(1446, __c45, 6)),
+          endpoint: S.optional(__S(1411, __c44, 3)),
+          gkeMaster: S.optional(__S(1447, __c45, 7)),
+          googleManagedService: S.optional(__S(1448, __c45, 8)),
+          cloudRunJob: S.optional(__S(1449, __c45, 9)),
+          loadBalancer: S.optional(__S(1452, __c45, 12)),
+          serverlessNeg: S.optional(__S(1453, __c45, 13)),
+          redisCluster: S.optional(__S(1454, __c45, 14)),
           projectId: S.optional(S.String),
-          cloudRunRevision: S.optional(__S(1422, __c44, 14)),
         }),
       ).annotate({ identifier: "Step" });
     case 16:
-      return S.Array(__S(1423, __c44, 15));
+      return S.Array(__S(1455, __c45, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          endpointInfo: S.optional(__S(1379, __c43, 3)),
-          steps: S.optional(__S(1424, __c44, 16)),
+          endpointInfo: S.optional(__S(1411, __c44, 3)),
+          steps: S.optional(__S(1456, __c45, 16)),
           forwardTraceId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Trace" });
     case 18:
-      return S.Array(__S(1425, __c44, 17));
+      return S.Array(__S(1457, __c45, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(1185, __c37, 1)),
-          traces: S.optional(__S(1426, __c44, 18)),
+          error: S.optional(__S(1217, __c38, 1)),
+          traces: S.optional(__S(1458, __c45, 18)),
           verifyTime: S.optional(S.String),
           result: S.optional(S.String),
         }),
@@ -4230,75 +4242,75 @@ function __c44(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          percent: S.optional(S.Number),
           latencyMicros: S.optional(S.String),
+          percent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LatencyPercentile" });
     case 22:
-      return S.Array(__S(1429, __c44, 21));
+      return S.Array(__S(1461, __c45, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          latencyPercentiles: S.optional(__S(1430, __c44, 22)),
+          latencyPercentiles: S.optional(__S(1462, __c45, 22)),
         }),
       ).annotate({ identifier: "LatencyDistribution" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          destinationEgressLocation: S.optional(__S(1428, __c44, 20)),
           successfulProbeCount: S.optional(S.Number),
-          sentProbeCount: S.optional(S.Number),
-          probingLatency: S.optional(__S(1431, __c44, 23)),
-          result: S.optional(S.String),
           destinationRouter: S.optional(S.String),
+          result: S.optional(S.String),
+          probingLatency: S.optional(__S(1463, __c45, 23)),
+          sentProbeCount: S.optional(S.Number),
+          destinationEgressLocation: S.optional(__S(1460, __c45, 20)),
         }),
       ).annotate({ identifier: "SingleEdgeResponse" });
     case 25:
-      return S.Array(__S(1432, __c44, 24));
+      return S.Array(__S(1464, __c45, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          edgeResponses: S.optional(__S(1433, __c44, 25)),
+          error: S.optional(__S(1217, __c38, 1)),
+          endpointInfo: S.optional(__S(1411, __c44, 3)),
           abortCause: S.optional(S.String),
-          endpointInfo: S.optional(__S(1379, __c43, 3)),
-          error: S.optional(__S(1185, __c37, 1)),
-          result: S.optional(S.String),
-          successfulProbeCount: S.optional(S.Number),
-          destinationEgressLocation: S.optional(__S(1428, __c44, 20)),
-          sentProbeCount: S.optional(S.Number),
-          probingLatency: S.optional(__S(1431, __c44, 23)),
           probedAllDevices: S.optional(S.Boolean),
           verifyTime: S.optional(S.String),
+          destinationEgressLocation: S.optional(__S(1460, __c45, 20)),
+          edgeResponses: S.optional(__S(1465, __c45, 25)),
+          probingLatency: S.optional(__S(1463, __c45, 23)),
+          successfulProbeCount: S.optional(S.Number),
+          result: S.optional(S.String),
+          sentProbeCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ProbingDetails" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          destination: S.optional(__S(1378, __c43, 2)),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          source: S.optional(__S(1410, __c44, 2)),
+          updateTime: S.optional(S.String),
+          labels: S.optional(__S(1312, __c41, 0)),
+          reachabilityDetails: S.optional(__S(1459, __c45, 19)),
+          returnReachabilityDetails: S.optional(__S(1459, __c45, 19)),
+          probingDetails: S.optional(__S(1466, __c45, 26)),
+          relatedProjects: S.optional(__S(1280, __c40, 0)),
           bypassFirewallChecks: S.optional(S.Boolean),
           protocol: S.optional(S.String),
-          name: S.optional(S.String),
-          source: S.optional(__S(1378, __c43, 2)),
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          reachabilityDetails: S.optional(__S(1427, __c44, 19)),
-          displayName: S.optional(S.String),
-          relatedProjects: S.optional(__S(1248, __c39, 0)),
-          returnReachabilityDetails: S.optional(__S(1427, __c44, 19)),
-          roundTrip: S.optional(S.Boolean),
-          labels: S.optional(__S(1280, __c40, 0)),
-          probingDetails: S.optional(__S(1434, __c44, 26)),
           createTime: S.optional(S.String),
+          destination: S.optional(__S(1410, __c44, 2)),
+          roundTrip: S.optional(S.Boolean),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectivityTest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1312, __c41, 0),
+          __S(1344, __c42, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             vpcFlowLogsConfigId: S.optional(S.String.pipe(T.Query())),
@@ -4314,7 +4326,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateProjectsLocationsVpcFlowLogsConfigsRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
