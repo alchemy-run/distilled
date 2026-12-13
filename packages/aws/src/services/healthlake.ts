@@ -1443,7 +1443,7 @@ export type RestoreFHIRDatastoreError =
   | ValidationException
   | CommonErrors;
 /**
- * Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.
+ * Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.
  */
 export const restoreFHIRDatastore: API.OperationMethod<
   RestoreFHIRDatastoreRequest & RegionInput,
