@@ -34,6 +34,7 @@ import {
   SsoStartUrl,
   type ResolvedCredentials,
 } from "./credentials-service.ts";
+import { Endpoint } from "./endpoint.ts";
 import { parseSSOSessionData } from "./util/parse-ini.ts";
 import {
   getConfigFilepath,
@@ -502,8 +503,10 @@ export const makeAuthService = () =>
               roleName: sso_role_name,
               accountId: sso_account_id,
               accessToken,
+              region: profile.sso_region,
             }).pipe(
               Effect.provide(additionalProperties),
+              Effect.provideService(Endpoint, Effect.succeed(undefined)),
               Effect.provideService(
                 Credentials,
                 Effect.succeed(
