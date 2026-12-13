@@ -48,6 +48,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "apache-superset" },
   { package: "archil" },
   { package: "argocd" },
+  { package: "attio" },
   { package: "auth0" },
   { package: "aws" },
   { package: "axiom" },

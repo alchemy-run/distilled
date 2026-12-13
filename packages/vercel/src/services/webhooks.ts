@@ -61,7 +61,6 @@ export class NotFound
   ) {}
 
 export type CreateWebhookRequestEventsItem =
-  | "budget.reached"
   | "domain.created"
   | "domain.dns.records.changed"
   | "domain.transfer-in.started"
@@ -100,6 +99,7 @@ export type CreateWebhookRequestEventsItem =
   | "function.archival-required"
   | "function.removal-required"
   | "alerts.triggered"
+  | "alert.action_triggered"
   | "integration-configuration.permission-upgraded"
   | "integration-configuration.removed"
   | "integration-configuration.scope-change-confirmed"
@@ -199,6 +199,7 @@ export type CreateWebhookResponseEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -361,6 +362,7 @@ export type GetWebhookResponseEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -513,6 +515,7 @@ export type GetWebhooksResponseBodyCase0ItemEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
@@ -744,6 +747,7 @@ export type GetWebhooksResponseBodyCase1ItemEventsItem =
   | "ai-gateway.auto-reload.limit-reached"
   | "ai-gateway.balance-depleted"
   | "ai-gateway.budget.updated"
+  | "alert.action_triggered"
   | "alerts.triggered"
   | "botid.anomaly"
   | "budget.reached"
