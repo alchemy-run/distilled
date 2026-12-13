@@ -9,8 +9,8 @@
  *             per-service base URL (rootUrl + servicePath) read from the
  *             extended `T.Http({ ... baseUrl })` trait; `{+param}`
  *             path tokens (Google discovery paths like `v1/{+name}` carry
- *             multi-segment resource names) keep their `/` and encode
- *             each segment, with core's `encodeLabel` checks;
+ *             multi-segment resource names) keep their `/` and `%XX`
+ *             escapes and encode the rest, with core's label checks;
  *             query params (arrays as repeated `k=v`), plus `alt=json`
  *             on every request; a single
  *             `HttpBody()` member as the whole JSON request body; a
@@ -42,6 +42,8 @@ import {
   getAnn,
   getProps,
   hasPropAnn,
+  InvalidInput,
+  invalidLabel,
   matchTypedError,
   nameOf,
   responseErrorFields,
@@ -172,6 +174,36 @@ export const authHeaders = Effect.gen(function* () {
   return headers;
 });
 
+/**
+ * Encode a `{+name}` label the way RFC 6570 reserved expansion and Google's
+ * own clients do: keep the `/` separators and any `%XX` escape, encode the
+ * rest of each segment. Google documents IDs that hold a `/` as one escaped
+ * segment, e.g. the quota metric in
+ * `.../consumerQuotaMetrics/compute.googleapis.com%2Fcpus/limits/%2Fproject%2Fregion`;
+ * encoding that `%` again (`%252F`) addresses another resource.
+ */
+const encodeReservedLabel = (member: string, value: unknown): string | InvalidInput => {
+  const refused = invalidLabel(member, value, true);
+  if (refused) return refused;
+  const segments = String(value).replace(/^\/+/, "").split("/");
+  // A URL parser reads `%2e` as `.`, so an escaped dot segment moves up a level too.
+  if (segments.some((s) => /^(\.|%2e){1,2}$/i.test(s))) {
+    return new InvalidInput({
+      member,
+      message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: as a path label it would address another resource`,
+    });
+  }
+  return segments
+    .map((segment) =>
+      segment
+        .split(/(%[0-9A-Fa-f]{2})/)
+        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws only on a lone surrogate, which `invalidLabel` refused above
+        .map((part, i) => (i % 2 === 1 ? part : encodeURIComponent(part)))
+        .join(""),
+    )
+    .join("/");
+};
+
 /** The file of a resumable session opened without it (`./resumable-upload.ts`). */
 export interface SessionFile {
   readonly contentType: string;
@@ -214,10 +246,12 @@ export const build = (
       if (hasPropAnn(prop, labelSymbol)) {
         const token = nameOf(prop, labelSymbol);
         // `{+name}` is a multi-segment resource name (`projects/p/secrets/s`):
-        // like core's greedy `{name+}`, each segment is encoded and the `/`
-        // kept (google/api/http.proto). Plain `{name}` is fully encoded.
+        // RFC 6570 reserved expansion keeps `/` and `%XX` escapes
+        // (`encodeReservedLabel`). Plain `{name}` is fully encoded.
         const greedy = uri.includes(`{+${token}}`);
-        const label = encodeLabel(String(prop.name), value, greedy);
+        const label = greedy
+          ? encodeReservedLabel(String(prop.name), value)
+          : encodeLabel(String(prop.name), value);
         if (typeof label !== "string") return yield* Effect.fail(label);
         uri = uri.replace(greedy ? `{+${token}}` : `{${token}}`, () => label);
         // The upload path carries the same tokens.
