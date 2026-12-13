@@ -2785,7 +2785,7 @@ export interface GetSettingAccountRequest {
 }
 export interface DnsSettingsInternalDnsResponse {
   /** The ID of the zone to fallback to. */
-  referenceZoneId: string;
+  referenceZoneId: string | null;
 }
 export interface DnsSettingsSoaResponse {
   /** Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone. */
@@ -6713,7 +6713,7 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceZoneId: S.String.pipe(T.Body("reference_zone_id")),
+          referenceZoneId: S.NullOr(S.String).pipe(T.Body("reference_zone_id")),
         }),
       ).annotate({ identifier: "DnsSettingsInternalDnsResponse" });
     case 1:
