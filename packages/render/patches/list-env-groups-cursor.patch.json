@@ -1,0 +1,28 @@
+{
+  "description": "listEnvGroups returns the same `{ cursor, <item> }` wrapper every other Render list returns, not the bare environment groups the spec declares. Observed on the live API (2026-12-09): `GET /env-groups` answered `[{\"cursor\":\"uI6-…\",\"envGroup\":{\"id\":\"evg-…\",\"name\":\"…\",\"ownerId\":\"tea-…\",\"serviceLinks\":[],\"createdAt\":\"…\",\"updatedAt\":\"…\"}}]`. Decoding it as `EnvGroupMeta` left every field undefined, so callers could not read ids, names or service links, and could not page. Add `EnvGroupMetaWithCursor` (shaped like `BlueprintWithCursor`) and make it the list's member.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.render.api#EnvGroupMetaWithCursor",
+      "value": {
+        "type": "structure",
+        "members": {
+          "envGroup": {
+            "target": "com.render.api#EnvGroupMeta",
+            "traits": { "smithy.api#required": {} }
+          },
+          "cursor": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#required": {} }
+          }
+        },
+        "traits": { "smithy.api#documentation": "An environment group with a cursor" }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.render.api#ListEnvGroupsResponseBodyList/member/target",
+      "value": "com.render.api#EnvGroupMetaWithCursor"
+    }
+  ]
+}

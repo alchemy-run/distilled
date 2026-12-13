@@ -1473,6 +1473,7 @@ export type V1alpha1ApplicationSetStatusApplicationStatusList =
 export interface V1alpha1ApplicationSetCondition {
   lastTransitionTime?: string | undefined;
   message?: string | undefined;
+  observedGeneration?: number | undefined;
   reason?: string | undefined;
   status?: string | undefined;
   type?: string | undefined;
@@ -1755,8 +1756,30 @@ export type V1alpha1SourceIntegrityGitPoliciesList = Array<V1alpha1SourceIntegri
 export interface V1alpha1SourceIntegrityGit {
   policies?: V1alpha1SourceIntegrityGitPoliciesList | undefined;
 }
+export type V1alpha1SourceIntegrityHelmPolicyProvenanceKeysList = Array<string>;
+/** SourceIntegrityHelmPolicyProvenance requires the chart's .prov file to be signed by one of Keys and to carry the chart's digest. An empty Keys list rejects every chart. */
+export interface V1alpha1SourceIntegrityHelmPolicyProvenance {
+  keys?: V1alpha1SourceIntegrityHelmPolicyProvenanceKeysList | undefined;
+}
+/** SourceIntegrityHelmPolicyRepo is a glob matched against the Helm repoURL; a leading ! excludes. */
+export interface V1alpha1SourceIntegrityHelmPolicyRepo {
+  url?: string | undefined;
+}
+export type V1alpha1SourceIntegrityHelmPolicyReposList =
+  Array<V1alpha1SourceIntegrityHelmPolicyRepo>;
+/** SourceIntegrityHelmPolicy applies Provenance to Helm repositories matching Repos. */
+export interface V1alpha1SourceIntegrityHelmPolicy {
+  provenance?: V1alpha1SourceIntegrityHelmPolicyProvenance | undefined;
+  repos?: V1alpha1SourceIntegrityHelmPolicyReposList | undefined;
+}
+export type V1alpha1SourceIntegrityHelmPoliciesList = Array<V1alpha1SourceIntegrityHelmPolicy>;
+/** SourceIntegrityHelm holds policies for Helm chart provenance verification. */
+export interface V1alpha1SourceIntegrityHelm {
+  policies?: V1alpha1SourceIntegrityHelmPoliciesList | undefined;
+}
 export interface V1alpha1SourceIntegrity {
   git?: V1alpha1SourceIntegrityGit | undefined;
+  helm?: V1alpha1SourceIntegrityHelm | undefined;
 }
 export type V1alpha1AppProjectSpecSourceNamespacesList = Array<string>;
 export type V1alpha1AppProjectSpecSourceReposList = Array<string>;
@@ -1911,6 +1934,8 @@ export interface CreateRepoCredsServiceWriteRepositoryCredentialsRequest {
   useAzureWorkloadIdentity?: boolean | undefined;
   username?: string | undefined;
 }
+/** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+export type CreateRepositoryServiceRepositoryRequestSparsePathsList = Array<string>;
 export interface CreateRepositoryServiceRepositoryRequest {
   /** Whether to create in upsert mode. */
   upsert?: boolean | undefined;
@@ -1944,6 +1969,8 @@ export interface CreateRepositoryServiceRepositoryRequest {
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
+  /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+  sparsePaths?: CreateRepositoryServiceRepositoryRequestSparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
   sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
@@ -1955,6 +1982,8 @@ export interface CreateRepositoryServiceRepositoryRequest {
   /** WebhookManifestCacheWarmDisabled disables manifest cache warming during webhook processing for this repository. When set, webhook handlers will only trigger reconciliation for affected applications and skip Redis cache operations for unaffected ones. Recommended for large monorepos with plain YAML manifests. */
   webhookManifestCacheWarmDisabled?: boolean | undefined;
 }
+/** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+export type V1alpha1RepositorySparsePathsList = Array<string>;
 export interface V1alpha1Repository {
   azureActiveDirectoryEndpoint?: string | undefined;
   azureServicePrincipalClientId?: string | undefined;
@@ -1984,6 +2013,8 @@ export interface V1alpha1Repository {
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
+  /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+  sparsePaths?: V1alpha1RepositorySparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
   sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
@@ -1995,6 +2026,8 @@ export interface V1alpha1Repository {
   /** WebhookManifestCacheWarmDisabled disables manifest cache warming during webhook processing for this repository. When set, webhook handlers will only trigger reconciliation for affected applications and skip Redis cache operations for unaffected ones. Recommended for large monorepos with plain YAML manifests. */
   webhookManifestCacheWarmDisabled?: boolean | undefined;
 }
+/** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+export type CreateRepositoryServiceWriteRepositoryRequestSparsePathsList = Array<string>;
 export interface CreateRepositoryServiceWriteRepositoryRequest {
   /** Whether to create in upsert mode. */
   upsert?: boolean | undefined;
@@ -2028,6 +2061,8 @@ export interface CreateRepositoryServiceWriteRepositoryRequest {
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
+  /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+  sparsePaths?: CreateRepositoryServiceWriteRepositoryRequestSparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
   sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
@@ -2189,6 +2224,8 @@ export interface GetApplicationServiceRequest {
   project?: GetApplicationServiceRequestProjectList | undefined;
   /** the application names to restrict returned list applications (used by the UI favorites filter). An entry may be qualified as 'namespace/name' to match only the application in that namespace. */
   names?: GetApplicationServiceRequestNamesList | undefined;
+  /** the fields the client needs, as a comma-separated list in the format of the HTTP API's 'fields' query parameter: for example 'items.metadata.name,items.status.health' for a list, or 'result.application.metadata.name' for a watch. A leading '-' lists the fields to leave out instead. Only List and Watch use it; other calls ignore it. It lets the server leave out data that the HTTP API drops for the same selection. The applications returned hold at least the fields the selection keeps and may hold more: Watch always keeps the name and returns the whole field that holds a selected sub-field (such as status.health), List and Watch return whole applications for a selection with a leading '-', and Watch also returns them for a selected path outside the fields the HTTP API can select from a list. The HTTP gateway filters its responses to the selection either way. */
+  fields?: string | undefined;
 }
 export interface GetApplicationServiceApplicationSyncWindowsRequest {
   name: string;
@@ -2605,6 +2642,8 @@ export interface ListApplicationServiceRequest {
   project?: ListApplicationServiceRequestProjectList | undefined;
   /** the application names to restrict returned list applications (used by the UI favorites filter). An entry may be qualified as 'namespace/name' to match only the application in that namespace. */
   names?: ListApplicationServiceRequestNamesList | undefined;
+  /** the fields the client needs, as a comma-separated list in the format of the HTTP API's 'fields' query parameter: for example 'items.metadata.name,items.status.health' for a list, or 'result.application.metadata.name' for a watch. A leading '-' lists the fields to leave out instead. Only List and Watch use it; other calls ignore it. It lets the server leave out data that the HTTP API drops for the same selection. The applications returned hold at least the fields the selection keeps and may hold more: Watch always keeps the name and returns the whole field that holds a selected sub-field (such as status.health), List and Watch return whole applications for a selection with a leading '-', and Watch also returns them for a selected path outside the fields the HTTP API can select from a list. The HTTP gateway filters its responses to the selection either way. */
+  fields?: string | undefined;
 }
 export type V1alpha1ApplicationListItemsList = Array<V1alpha1Application>;
 export interface V1alpha1ApplicationList {
@@ -3110,6 +3149,8 @@ export interface UpdateRepoCredsServiceWriteRepositoryCredentialsRequest {
   useAzureWorkloadIdentity?: boolean | undefined;
   username?: string | undefined;
 }
+/** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+export type UpdateRepositoryServiceRepositoryRequestSparsePathsList = Array<string>;
 export interface UpdateRepositoryServiceRepositoryRequest {
   /** Repo contains the URL to the remote repository */
   repo_repo: string;
@@ -3141,6 +3182,8 @@ export interface UpdateRepositoryServiceRepositoryRequest {
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
+  /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+  sparsePaths?: UpdateRepositoryServiceRepositoryRequestSparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
   sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
@@ -3152,6 +3195,8 @@ export interface UpdateRepositoryServiceRepositoryRequest {
   /** WebhookManifestCacheWarmDisabled disables manifest cache warming during webhook processing for this repository. When set, webhook handlers will only trigger reconciliation for affected applications and skip Redis cache operations for unaffected ones. Recommended for large monorepos with plain YAML manifests. */
   webhookManifestCacheWarmDisabled?: boolean | undefined;
 }
+/** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+export type UpdateRepositoryServiceWriteRepositoryRequestSparsePathsList = Array<string>;
 export interface UpdateRepositoryServiceWriteRepositoryRequest {
   /** Repo contains the URL to the remote repository */
   repo_repo: string;
@@ -3183,6 +3228,8 @@ export interface UpdateRepositoryServiceWriteRepositoryRequest {
   project?: string | undefined;
   proxy?: string | undefined;
   repo?: string | undefined;
+  /** SparsePaths specifies which directories to checkout when using sparse checkout with partial clone. Each entry must be a directory path relative to the repository root (e.g., "charts" or "apps/foo"). Leading slashes are rejected by git's cone-mode parser; trailing slashes are accepted and stripped. If empty, a full checkout will be used; otherwise a partial clone with the listed directories will be used. */
+  sparsePaths?: UpdateRepositoryServiceWriteRepositoryRequestSparsePathsList | undefined;
   /** SSHPrivateKey contains the PEM data for authenticating at the repo server. Only used with Git repos. */
   sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
   tlsClientCertData?: string | undefined;
@@ -3340,6 +3387,8 @@ export interface WatchApplicationServiceRequest {
   project?: WatchApplicationServiceRequestProjectList | undefined;
   /** the application names to restrict returned list applications (used by the UI favorites filter). An entry may be qualified as 'namespace/name' to match only the application in that namespace. */
   names?: WatchApplicationServiceRequestNamesList | undefined;
+  /** the fields the client needs, as a comma-separated list in the format of the HTTP API's 'fields' query parameter: for example 'items.metadata.name,items.status.health' for a list, or 'result.application.metadata.name' for a watch. A leading '-' lists the fields to leave out instead. Only List and Watch use it; other calls ignore it. It lets the server leave out data that the HTTP API drops for the same selection. The applications returned hold at least the fields the selection keeps and may hold more: Watch always keeps the name and returns the whole field that holds a selected sub-field (such as status.health), List and Watch return whole applications for a selection with a leading '-', and Watch also returns them for a selected path outside the fields the HTTP API can select from a list. The HTTP gateway filters its responses to the selection either way. */
+  fields?: string | undefined;
 }
 /** ApplicationWatchEvent contains information about application change. */
 export interface V1alpha1ApplicationWatchEvent {
@@ -3679,7 +3728,7 @@ export const createProjectService: API.OperationMethod<
   ArgocdOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<CreateProjectServiceRequest>,
-  output: __S(889, __c27, 25) as any as S.Schema<V1alpha1AppProject>,
+  output: __S(893, __c27, 29) as any as S.Schema<V1alpha1AppProject>,
   errors: [],
   serviceErrors: ArgocdServiceErrors,
   protocol: ArgocdProtocol,
@@ -4271,7 +4320,7 @@ export const getProjectService: API.OperationMethod<
   ArgocdOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<GetProjectServiceRequest>,
-  output: __S(889, __c27, 25) as any as S.Schema<V1alpha1AppProject>,
+  output: __S(893, __c27, 29) as any as S.Schema<V1alpha1AppProject>,
   errors: [],
   serviceErrors: ArgocdServiceErrors,
   protocol: ArgocdProtocol,
@@ -5119,7 +5168,7 @@ export const updateProjectService: API.OperationMethod<
   ArgocdOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4704, __c147, 0) as any as S.Schema<UpdateProjectServiceRequest>,
-  output: __S(889, __c27, 25) as any as S.Schema<V1alpha1AppProject>,
+  output: __S(893, __c27, 29) as any as S.Schema<V1alpha1AppProject>,
   errors: [],
   serviceErrors: ArgocdServiceErrors,
   protocol: ArgocdProtocol,
@@ -5530,6 +5579,7 @@ function __c8(j: number): any {
           appNamespace: S.optional(S.String.pipe(T.Query())),
           project: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
           names: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/stream/applications", code: 200 })),
       ).annotate({ identifier: "WatchApplicationServiceRequest" });
     case 1:
@@ -6125,6 +6175,7 @@ function __c15(j: number): any {
         S.Struct({
           lastTransitionTime: S.optional(S.String),
           message: S.optional(S.String),
+          observedGeneration: S.optional(S.Number),
           reason: S.optional(S.String),
           status: S.optional(S.String),
           type: S.optional(S.String),
@@ -6386,7 +6437,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project: S.optional(__S(889, __c27, 25)),
+          project: S.optional(__S(893, __c27, 29)),
           upsert: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectServiceRequest" });
@@ -6517,10 +6568,32 @@ function __c27(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
+          keys: S.optional(__S(1984, __c62, 0)),
+        }),
+      ).annotate({ identifier: "V1alpha1SourceIntegrityHelmPolicyProvenance" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          provenance: S.optional(__S(884, __c27, 20)),
+          repos: S.optional(__S(880, __c27, 16)),
+        }),
+      ).annotate({ identifier: "V1alpha1SourceIntegrityHelmPolicy" });
+    case 22:
+      return S.Array(__S(885, __c27, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          policies: S.optional(__S(886, __c27, 22)),
+        }),
+      ).annotate({ identifier: "V1alpha1SourceIntegrityHelm" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
           git: S.optional(__S(883, __c27, 19)),
+          helm: S.optional(__S(887, __c27, 23)),
         }),
       ).annotate({ identifier: "V1alpha1SourceIntegrity" });
-    case 21:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           clusterResourceBlacklist: S.optional(__S(865, __c27, 1)),
@@ -6534,32 +6607,32 @@ function __c27(j: number): any {
           permitOnlyProjectScopedClusters: S.optional(S.Boolean),
           roles: S.optional(__S(875, __c27, 11)),
           signatureKeys: S.optional(__S(877, __c27, 13)),
-          sourceIntegrity: S.optional(__S(884, __c27, 20)),
+          sourceIntegrity: S.optional(__S(888, __c27, 24)),
           sourceNamespaces: S.optional(__S(1984, __c62, 0)),
           sourceRepos: S.optional(__S(1984, __c62, 0)),
           syncWindows: S.optional(__S(833, __c26, 1)),
         }),
       ).annotate({ identifier: "V1alpha1AppProjectSpec" });
-    case 22:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           items: S.optional(__S(873, __c27, 9)),
         }),
       ).annotate({ identifier: "V1alpha1JWTTokens" });
-    case 23:
-      return S.Record(S.String, __S(886, __c27, 22));
-    case 24:
+    case 27:
+      return S.Record(S.String, __S(890, __c27, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          jwtTokensByRole: S.optional(__S(887, __c27, 23)),
+          jwtTokensByRole: S.optional(__S(891, __c27, 27)),
         }),
       ).annotate({ identifier: "V1alpha1AppProjectStatus" });
-    case 25:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(3525, __c110, 5)),
-          spec: S.optional(__S(885, __c27, 21)),
-          status: S.optional(__S(888, __c27, 24)),
+          spec: S.optional(__S(889, __c27, 25)),
+          status: S.optional(__S(892, __c27, 28)),
         }),
       ).annotate({ identifier: "V1alpha1AppProject" });
   }
@@ -6791,6 +6864,7 @@ function __c35(j: number): any {
           project: S.optional(S.String),
           proxy: S.optional(S.String),
           repo: S.optional(S.String),
+          sparsePaths: S.optional(__S(1984, __c62, 0)),
           sshPrivateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tlsClientCertData: S.optional(S.String),
           tlsClientCertKey: S.optional(S.String),
@@ -6832,6 +6906,7 @@ function __c36(j: number): any {
           project: S.optional(S.String),
           proxy: S.optional(S.String),
           repo: S.optional(S.String),
+          sparsePaths: S.optional(__S(1984, __c62, 0)),
           sshPrivateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tlsClientCertData: S.optional(S.String),
           tlsClientCertKey: S.optional(S.String),
@@ -6875,6 +6950,7 @@ function __c37(j: number): any {
           project: S.optional(S.String),
           proxy: S.optional(S.String),
           repo: S.optional(S.String),
+          sparsePaths: S.optional(__S(1984, __c62, 0)),
           sshPrivateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tlsClientCertData: S.optional(S.String),
           tlsClientCertKey: S.optional(S.String),
@@ -7182,6 +7258,7 @@ function __c59(j: number): any {
           appNamespace: S.optional(S.String.pipe(T.Query())),
           project: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
           names: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/applications/{name}", code: 200 })),
       ).annotate({ identifier: "GetApplicationServiceRequest" });
   }
@@ -7583,7 +7660,7 @@ function __c78(j: number): any {
         S.Struct({
           clusters: S.optional(__S(2560, __c80, 0)),
           globalProjects: S.optional(__S(2528, __c79, 0)),
-          project: S.optional(__S(889, __c27, 25)),
+          project: S.optional(__S(893, __c27, 29)),
           repositories: S.optional(__S(2592, __c81, 0)),
         }),
       ).annotate({ identifier: "ProjectDetailedProjectsResponse" });
@@ -7592,7 +7669,7 @@ function __c78(j: number): any {
 function __c79(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(889, __c27, 25));
+      return S.Array(__S(893, __c27, 29));
   }
 }
 function __c80(j: number): any {
@@ -8113,6 +8190,7 @@ function __c97(j: number): any {
           appNamespace: S.optional(S.String.pipe(T.Query())),
           project: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
           names: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
+          fields: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/applications", code: 200 })),
       ).annotate({ identifier: "ListApplicationServiceRequest" });
     case 1:
@@ -9477,7 +9555,7 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_metadata_name: S.String.pipe(T.Label()),
-          project: S.optional(__S(889, __c27, 25)),
+          project: S.optional(__S(893, __c27, 29)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v1/projects/{project_metadata_name}", code: 200 }),
         ),
@@ -9581,6 +9659,7 @@ function __c150(j: number): any {
           project: S.optional(S.String),
           proxy: S.optional(S.String),
           repo: S.optional(S.String),
+          sparsePaths: S.optional(__S(1984, __c62, 0)),
           sshPrivateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tlsClientCertData: S.optional(S.String),
           tlsClientCertKey: S.optional(S.String),
@@ -9623,6 +9702,7 @@ function __c151(j: number): any {
           project: S.optional(S.String),
           proxy: S.optional(S.String),
           repo: S.optional(S.String),
+          sparsePaths: S.optional(__S(1984, __c62, 0)),
           sshPrivateKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           tlsClientCertData: S.optional(S.String),
           tlsClientCertKey: S.optional(S.String),

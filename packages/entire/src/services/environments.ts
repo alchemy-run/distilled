@@ -63,7 +63,7 @@ export interface Environment {
   etag: string;
   /** Environment id (ULID); stable across versions. */
   id: string;
-  /** True for an Environment Entire keeps for the project, one per runs_on, saved by Entire the first time an agent needs it: Self-hosted (runs_on self_hosted, when an agent sends that runs_on or an agent defined in a repository runs there; runners are bound to it as to any self_hosted environment) and Entire (runs_on entire, when an agent defined in a repository runs on Entire's machines). It cannot be replaced or archived. */
+  /** True for an Environment Entire keeps for the project, one per runs_on, saved by Entire the first time an agent needs it: Self-hosted (runs_on self_hosted, when an agent sends that runs_on or a workflow agent runs there; runners are bound to it as to any self_hosted environment) and Entire (runs_on entire, when a workflow agent runs on Entire's machines). It cannot be replaced or archived. */
   managed: boolean;
   /** Display name. */
   name: string;
