@@ -863,6 +863,12 @@
       "path": "./packages/anthropic/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/attio/tsconfig.json"
+    },
+    {
+      "path": "./packages/attio/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/entire/tsconfig.json"
     },
     {

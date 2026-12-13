@@ -763,3 +763,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-grafana-cloud.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/attio/specs/spec-mirror-attio"]
+	path = packages/attio/specs/spec-mirror-attio
+	url = https://github.com/distilled-mirror/spec-mirror-attio.git
+	ignore = dirty
+	shallow = true
