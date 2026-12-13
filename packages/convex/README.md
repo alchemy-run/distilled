@@ -91,23 +91,25 @@ path. `runFunctionByPath` calls a root function through its URL path.
 import * as Redacted from "effect/Redacted";
 import * as Functions from "@distilled.cloud/convex/functions";
 
-const authorization = Redacted.make(`Convex ${process.env.CONVEX_DEPLOY_KEY!}`);
-const read = Functions.runFunction({
-  authorization,
-  componentPath: "counter",
-  path: "test:read",
-  args: { n: 41 },
-  format: "convex_encoded_json",
-});
+const read = (key: Redacted.Redacted<string>) =>
+  Functions.runFunction({
+    authorization: Redacted.make(`Convex ${Redacted.value(key)}`),
+    componentPath: "counter",
+    path: "test:read",
+    args: { n: 41 },
+    format: "convex_encoded_json",
+  });
 ```
 
 For the CLI's inline queries, `runTestFunction` in
 `@distilled.cloud/convex/unstable/functions` takes a bundled query module,
 `args`, `format` and a redacted `adminKey` in the body. It needs
-`deployment:functions:runTestQuery`. To query a component pass its
-`componentId`. The CLI looks up the ID by calling `query` with admin
-authorization, `path: "_system/frontend/components:list"` and `args: [{}]`.
-Both operations can return `status: "error"` with HTTP 200.
+`deployment:functions:runTestQuery`. To query a component, pass its
+`componentId`. The CLI resolves that ID through a WebSocket subscription to
+`_system/frontend/components:list`. To read the same list over HTTP, call
+`query` with admin authorization, `path: "_system/frontend/components:list"`
+and `args: [{}]`. Match the component's mount path to its ID in the result.
+Check `status` even on HTTP 200.
 
 ## Code push
 
