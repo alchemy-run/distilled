@@ -92,7 +92,8 @@ export type ExperimentResourceReferenceObject =
   | "product"
   | "plan"
   | "account"
-  | "checkout_configuration";
+  | "checkout_configuration"
+  | "automation";
 export interface ExperimentResourceReference {
   /** Referenced resource tag, belonging to the experiment owner. */
   id: string;
@@ -228,12 +229,12 @@ export interface Experiment {
   /** The treatment that won, set when the experiment was ended. Once set, every evaluation returns this arm to every caller regardless of targeting or allocation, and no further exposures are recorded. `null` means control won -- an ended experiment with no winning arm evaluates to `control` for everyone. Always `null` for feature flags, which simply evaluate to disabled once ended. */
   winning_arm?: string | null | undefined;
 }
-/** Randomization unit, and the only identity the assignment is keyed on -- evaluation fails rather than falling back to another. `user` (default) uses `subject[user_id]`; `account` uses `subject[account_id]`, so every user of an account gets the same arm; `anonymous` uses the anonymous id and survives sign-in. Fixed after creation. */
-export type CreateExperimentRequestBucketBy = "user" | "account" | "anonymous";
+/** Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. `user` (default) uses `subject[user_id]`. `account` uses `subject[account_id]`, so every user of an account gets the same arm. `anonymous` uses the anonymous id and survives sign-in. `member` uses `subject[member_id]`, the member of the account the subject is, with or without a user. Fixed after creation. */
+export type CreateExperimentRequestBucketBy = "user" | "account" | "anonymous" | "member";
 export type CreateExperimentRequestControl = ExperimentControl;
 /** How the experiment is decided. `autopilot` ends it as soon as a result is outside the margin of error, shipping the arm that won or keeping control if it lost. If its window passes with no clear result, `autopilot` keeps control. `require_approval` leaves every arm serving for the owner to end. Omit to leave it to the owner. Not accepted on feature flags. */
 export type CreateExperimentRequestDecisionMode = "autopilot" | "require_approval";
-/** `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and needs `target_stats`. Defaults to `experiment`. */
+/** `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and reads `target_stats`, or its `related_resource`'s primary stats when left out. Defaults to `experiment`. */
 export type CreateExperimentRequestKind = "experiment" | "beforeafter";
 /** Up to 20 key-value pairs you can attach to the experiment for your own use, such as which pages it changes. Keys are at most 40 characters and values at most 500. */
 export type CreateExperimentRequestMetadataMap = { [key: string]: string | undefined };
@@ -293,7 +294,7 @@ export type CreateExperimentRequestVariantsList = Array<CreateExperimentRequestV
 export interface CreateExperimentRequest {
   /** Owning account ID. Required; ownership cannot change. */
   account_id: string;
-  /** Randomization unit, and the only identity the assignment is keyed on -- evaluation fails rather than falling back to another. `user` (default) uses `subject[user_id]`; `account` uses `subject[account_id]`, so every user of an account gets the same arm; `anonymous` uses the anonymous id and survives sign-in. Fixed after creation. */
+  /** Randomization unit, and the only identity the assignment is keyed on. Evaluation fails rather than falling back to another identity. `user` (default) uses `subject[user_id]`. `account` uses `subject[account_id]`, so every user of an account gets the same arm. `anonymous` uses the anonymous id and survives sign-in. `member` uses `subject[member_id]`, the member of the account the subject is, with or without a user. Fixed after creation. */
   bucket_by?: CreateExperimentRequestBucketBy | (string & {}) | undefined;
   control?: ExperimentControl | undefined;
   /** How the experiment is decided. `autopilot` ends it as soon as a result is outside the margin of error, shipping the arm that won or keeping control if it lost. If its window passes with no clear result, `autopilot` keeps control. `require_approval` leaves every arm serving for the owner to end. Omit to leave it to the owner. Not accepted on feature flags. */
@@ -302,7 +303,7 @@ export interface CreateExperimentRequest {
   flag_key: string;
   /** Required for full experiments; rejected on feature flags. Structure it as "If we [change] for [cohort], then [measurable behavior] will [increase/decrease], resulting in [business outcome], because [evidence]. Created by [name]." Evidence should be something real -- a baseline number, a funnel breakdown -- not a guess, and [name] is you, not something to leave blank. */
   hypothesis?: string | null | undefined;
-  /** `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and needs `target_stats`. Defaults to `experiment`. */
+  /** `experiment` assigns its subjects to arms and takes `variants`. `beforeafter` compares a change with the period before it: it assigns nobody and reads `target_stats`, or its `related_resource`'s primary stats when left out. Defaults to `experiment`. */
   kind?: CreateExperimentRequestKind | (string & {}) | undefined;
   /** Up to 20 key-value pairs you can attach to the experiment for your own use, such as which pages it changes. Keys are at most 40 characters and values at most 500. */
   metadata?: CreateExperimentRequestMetadataMap | undefined;
@@ -334,15 +335,19 @@ export interface EndExperimentRequest {
 export interface EvaluateExperimentExposuresRequestSubject {
   account_id?: string | undefined;
   anonymous_id?: string | undefined;
+  member_id?: string | undefined;
   user_id?: string | undefined;
 }
+export type EvaluateExperimentExposuresRequestFlagKeysList = Array<string>;
 export interface EvaluateExperimentExposuresRequest {
-  /** Bucketing subject: the user, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used; when it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`. */
+  /** Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`. */
   subject?: EvaluateExperimentExposuresRequestSubject | undefined;
   /** Restricts batch evaluation to this related resource; omitted batches contain only unbound experiments. */
   related_resource?: ExperimentResourceReference | undefined;
   /** Flag or experiment to evaluate -- the flag_key handle or the `expt_` id. Omit to return all flags the caller qualifies for. */
   flag_key?: string | undefined;
+  /** Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`. */
+  flag_keys?: EvaluateExperimentExposuresRequestFlagKeysList | undefined;
   /** Owning account ID. Required when evaluating by flag_key or in a batch; optional for an expt_ ID. */
   account_id?: string | undefined;
   /** JSON-encoded scalar values that property targeting conditions match against. Numeric and boolean strings are coerced. Nested query keys such as properties[variant]=pro remain accepted for existing callers. */
@@ -615,7 +620,7 @@ export const createExperiment: API.OperationMethod<
 }));
 
 export type EndExperimentError = BadRequest | Conflict | WhopOpError;
-/** End Experiment Concludes the experiment and records required `findings`. Pass `winning_arm` to serve the winning treatment to everyone. Omit it when control won. Ended experiments cannot restart, but may be ended again to correct the winner. Requires `experiment:manage` on the owning account. Passing `winning_arm` needs Economic Intelligence on for the owning account, like activating. Ending without one does not. */
+/** End Experiment Concludes the experiment and records required `findings`. Pass `winning_arm` to serve the winning treatment to everyone. A treatment on an automation is published as its live version. Omit it when control won. Ended experiments cannot restart, but may be ended again to correct the winner. Requires `experiment:manage` on the owning account. Passing `winning_arm` needs Economic Intelligence on for the owning account, like activating. Ending without one does not. */
 export const endExperiment: API.OperationMethod<
   EndExperimentRequest,
   Experiment,
@@ -633,15 +638,15 @@ export const endExperiment: API.OperationMethod<
 }));
 
 export type EvaluateExperimentExposuresError = WhopOpError;
-/** Evaluate Experiments Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or omit it to evaluate every active flag in the account and related resource scope. Requires no authentication; when a credential resolves, its authentication method, API key ID, and signed-in user ID are recorded on the exposure event. */
+/** Evaluate Experiments Evaluates experiments and feature flags for a subject and records an exposure. Pass `flag_key` to evaluate one flag, or `flag_keys` to evaluate several flags in one request. Omit both to evaluate every active flag in the account and related resource scope. Requires no authentication. When a credential resolves, the exposure event records its authentication method, API key ID, and signed-in user ID. */
 export const evaluateExperimentExposures: API.OperationMethod<
   EvaluateExperimentExposuresRequest,
   EvaluateExperimentExposuresResponse,
   EvaluateExperimentExposuresError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c9, 1) as any as S.Schema<EvaluateExperimentExposuresRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<EvaluateExperimentExposuresResponse>,
+  input: __S(146, __c9, 2) as any as S.Schema<EvaluateExperimentExposuresRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<EvaluateExperimentExposuresResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -988,21 +993,25 @@ function __c9(j: number): any {
         S.Struct({
           account_id: S.optional(S.String),
           anonymous_id: S.optional(S.String),
+          member_id: S.optional(S.String),
           user_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "EvaluateExperimentExposuresRequestSubject" });
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           subject: S.optional(__S(144, __c9, 0).pipe(T.Query())),
           related_resource: S.optional(__S(64, __c4, 0).pipe(T.Query())),
           flag_key: S.optional(S.String.pipe(T.Query())),
+          flag_keys: S.optional(__S(145, __c9, 1).pipe(T.Query())),
           account_id: S.optional(S.String.pipe(T.Query())),
           properties: S.optional(S.String.pipe(T.Query())),
           log_exposure: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/experiments/exposures", code: 200 })),
       ).annotate({ identifier: "EvaluateExperimentExposuresRequest" });
-    case 2:
+    case 3:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
         identifier: "EvaluateExperimentExposuresResponse",
       });

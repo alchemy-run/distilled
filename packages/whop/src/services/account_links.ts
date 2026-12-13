@@ -89,7 +89,7 @@ export class UnprocessableEntity
 }
 
 /** The different use cases for generating an account link. */
-export type AccountLinkUseCases = "account_onboarding" | "payouts_portal";
+export type AccountLinkUseCases = "account_onboarding" | "payouts_portal" | "cards_portal";
 export interface CreateAccountLinkRequest {
   /** The unique identifier of the company to generate the link for, starting with 'biz_'. Must be a sub-merchant of the API key's company. */
   account_id: string;
@@ -97,7 +97,7 @@ export interface CreateAccountLinkRequest {
   refresh_url: string;
   /** The URL to redirect the user to when they want to return to your site, such as 'https://example.com/return'. */
   return_url: string;
-  /** The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding. */
+  /** The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding. */
   use_case: AccountLinkUseCases | (string & {});
 }
 /** A temporary, time-limited URL that grants a user access to an external account management page. */

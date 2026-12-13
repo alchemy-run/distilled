@@ -513,7 +513,7 @@ export interface UserEarnings {
   first_earned_at: string | null;
   /** Gross income from accounts the user owns or is owner-authorized on. */
   owned_accounts: UserEarningsAmount;
-  /** Partner commissions posted to the user's wallet. Pending Partner payouts are excluded until they post; later reversals do not reduce gross income. */
+  /** Partner commissions posted to the user's wallet or to accounts they own. Also counts team member payouts from partner organizations they don't own. Pending Partner payouts are excluded until they post. Later reversals do not reduce gross income. */
   partners: UserEarningsAmount;
   /** Gross income from the user's personal wallet. */
   personal: UserEarningsAmount;
@@ -787,7 +787,7 @@ export interface AccountFeeRate {
   /** The percentage of the transaction, where `2` means 2%. `null` when unavailable. */
   percentage: number | null;
 }
-/** The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region. */
+/** The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region. */
 export type AccountFeeRegion =
   | "usa"
   | "eu"
@@ -811,7 +811,9 @@ export type AccountFeeRegion =
   | "sv"
   | "hn"
   | "ec"
-  | "py";
+  | "py"
+  | "bo"
+  | "za";
 /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
 export type AccountFeeRegionalRateSource = "default" | "custom" | "inherited";
 export interface AccountFeeRegionalRate {
@@ -853,7 +855,7 @@ export interface AccountFee {
   minimum: AccountFeeRate | null;
   /** The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component. */
   percentage: number | null;
-  /** The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region. */
+  /** The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region. */
   region: AccountFeeRegion | null;
   /** The rate, source, default, reset rate, and editable limits in every other region this fee varies by, keyed by region. Empty for a fee that does not vary by region. */
   regions: AccountFeeRegionsMap;

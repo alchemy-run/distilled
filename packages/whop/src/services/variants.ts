@@ -106,6 +106,8 @@ export type PaymentMethodTypes =
   | "alipay"
   | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
   | "amazon_pay"
   | "apple"
   | "apple_pay"
@@ -153,6 +155,7 @@ export type PaymentMethodTypes =
   | "international_bank_wire"
   | "kakao_pay"
   | "klarna"
+  | "klarna_pay_later"
   | "klarna_pay_now"
   | "konbini"
   | "kr_card"
@@ -315,7 +318,7 @@ export interface CreateVariantRequest {
   stock?: number | null | undefined;
   /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
   three_ds_level?: CreateVariantRequestThreeDsLevel | (string & {}) | null | undefined;
-  /** The display name of the variant shown to customers on the product page. Maximum 30 characters. */
+  /** The display name of the variant shown to customers on the product page. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial duration before the first recurring charge. */
   trial_period_days?: number | null | undefined;
@@ -462,7 +465,7 @@ export interface Variant {
   tax_type: VariantTaxType;
   /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level: VariantThreeDsLevel | null;
-  /** Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
+  /** Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
   title: string | null;
   /** Free trial days before the first renewal charge. `null` if no trial is configured or the user has already used a trial for this variant. */
   trial_period_days: number | null;
@@ -628,7 +631,7 @@ export interface VariantListItem {
   strike_through_renewal_price: number | null;
   /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` inherits the account default. */
   three_ds_level: VariantListItemThreeDsLevel | null;
-  /** Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
+  /** Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set. */
   title: string | null;
   /** Free trial days before the first renewal charge. `null` if no trial is configured or the user has already used a trial for this variant. */
   trial_period_days: number | null;
@@ -748,7 +751,7 @@ export interface UpdateVariantRequest {
   strike_through_renewal_price?: number | null | undefined;
   /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. Send `null` to inherit the account default. */
   three_ds_level?: UpdateVariantRequestThreeDsLevel | (string & {}) | null | undefined;
-  /** The display name of the variant shown to customers on the product page. Maximum 30 characters. */
+  /** The display name of the variant shown to customers on the product page. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial duration before the first recurring charge. */
   trial_period_days?: number | null | undefined;

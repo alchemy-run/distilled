@@ -90,8 +90,8 @@ export class NotFound
   declare readonly body?: V1ErrorResponse | string;
 }
 
-/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
-export type CreateAutomationStepRequestActionType = "wait" | "email" | "message";
+/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+export type CreateAutomationStepRequestActionType = "wait" | "email" | "message" | "logic_branch";
 export interface AutomationStepWaitConfig {
   /** Seconds the member waits before the next step, from 1 to 31,536,000 (365 days). */
   delay_seconds: number;
@@ -108,26 +108,35 @@ export interface AutomationStepMessageConfig {
   /** The team member the message comes from, as a user ID prefixed `user_`. Only that member can name themselves. `null` sends as the account owner. */
   sender_id: string | null;
 }
-/** The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for an `email` or a `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out. */
+export type AutomationStepBranchConfigBranchesList = Array<string>;
+export interface AutomationStepBranchConfig {
+  branches: AutomationStepBranchConfigBranchesList;
+  /** The name shown on the step, such as `Has spent over $1,000?`. Up to 255 characters. */
+  name: string;
+}
+/** The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or a `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out. */
 export type AutomationStepConfig =
   | AutomationStepWaitConfig
   | AutomationStepEmailConfig
-  | AutomationStepMessageConfig;
+  | AutomationStepMessageConfig
+  | AutomationStepBranchConfig;
 export interface CreateAutomationStepRequest {
-  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
+  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
   action_type: CreateAutomationStepRequestActionType | (string & {});
   /** ID of the automation to add the step to, prefixed `ato_`. */
   automation_id: string;
   config?: AutomationStepConfig | undefined;
+  /** The branch of `previous_step_id` the new step runs on, as that step's `config.branches` spells it. Required when the previous step is a `logic_branch`. */
+  previous_step_branch?: string | null | undefined;
   /** ID of the draft step the new one runs after, prefixed `atos_`. Leave it out to make the new step run first. */
   previous_step_id?: string | null | undefined;
-  /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
+  /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
   source_code?: string | null | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
-export type AutomationStepActionType = "wait" | "email" | "message";
+/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+export type AutomationStepActionType = "wait" | "email" | "message" | "logic_branch";
 export type AutomationStepIssuesList = Array<string>;
 /** Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified. */
 export type AutomationStepPurpose = "transactional" | "marketing";
@@ -156,11 +165,11 @@ export interface AutomationStepUserSender {
 /** Who a step's message comes from. `type` picks the shape: an `email_address` for an `email` step, a `user` on the team for a `message` step. */
 export type AutomationStepSender = AutomationStepEmailAddressSender | AutomationStepUserSender;
 export interface AutomationStep {
-  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
+  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
   action_type: AutomationStepActionType;
   /** ID of the automation the step belongs to, prefixed `ato_`. */
   automation_id: string;
-  /** The step's settings for its `action_type`: `delay_seconds` for a `wait`, and `sender_id` and `attachment_ids` for an `email` or `message`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out. */
+  /** The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out. */
   config: AutomationStepConfig;
   /** When the step was created, as an ISO 8601 timestamp. */
   created_at: string;
@@ -169,13 +178,15 @@ export interface AutomationStep {
   issues: AutomationStepIssuesList;
   /** Identifies the same step across versions. A new step gets a key no step of the automation has used. */
   key: number;
+  /** The branch of `previous_step_id` this step runs on, as that step's `config.branches` spells it. `null` unless the previous step is a `logic_branch`. */
+  previous_step_branch: string | null;
   /** ID of the step this one runs after, prefixed `atos_`. `null` when it runs first, directly after the member enrolls. */
   previous_step_id: string | null;
   /** Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified. */
   purpose: AutomationStepPurpose | null;
   /** The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender. */
   sender: AutomationStepSender | null;
-  /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
+  /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
   source_code: string | null;
   /** When the step was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
@@ -235,16 +246,18 @@ export interface PreviewAutomationStepRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-/** The step's action type: `email` or `message`. */
-export type AutomationStepPreviewActionType = "email" | "message";
-/** What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. */
-export type AutomationStepPreviewOutcome = "sent" | "skipped" | "exited";
+/** The step's action type: `email`, `message` or `logic_branch`. */
+export type AutomationStepPreviewActionType = "email" | "message" | "logic_branch";
+/** What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. `branched` means a `logic_branch` step took one of its branches. */
+export type AutomationStepPreviewOutcome = "sent" | "skipped" | "exited" | "branched";
 export interface AutomationStepPreview {
-  /** The step's action type: `email` or `message`. */
+  /** The step's action type: `email`, `message` or `logic_branch`. */
   action_type: AutomationStepPreviewActionType;
+  /** The branch the member takes. `null` unless a `logic_branch` step branched. */
+  branch: string | null;
   /** The email's HTML, with Whop's footer. Its unsubscribe link is a placeholder until the email is sent. `null` unless an `email` step sends. */
   html: string | null;
-  /** What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. */
+  /** What the step does for this member: `sent` its message, `skipped` it and moved on to the next step, or `exited` the automation. `branched` means a `logic_branch` step took one of its branches. */
   outcome: AutomationStepPreviewOutcome;
   /** The inbox preview line after the subject. `null` when the email has none. */
   preheader: string | null;
@@ -255,15 +268,15 @@ export interface AutomationStepPreview {
   /** The message as plain text: the message on a `message` step, or the email's plain-text version with Whop's footer. `null` unless the step sends. */
   text: string | null;
 }
-/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
-export type UpdateAutomationStepRequestActionType = "wait" | "email" | "message";
+/** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
+export type UpdateAutomationStepRequestActionType = "wait" | "email" | "message" | "logic_branch";
 export interface UpdateAutomationStepRequest {
   /** Automation step ID, prefixed `atos_`. */
   id: string;
-  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round. */
+  /** What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round. */
   action_type?: UpdateAutomationStepRequestActionType | (string & {}) | undefined;
   config?: AutomationStepConfig | undefined;
-  /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
+  /** An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()` or `message.skip()` from `whop:message`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. A `logic_branch` step's code returns one of `config.branches`. Up to 64,000 characters. `null` on a `wait`, and until it is written. */
   source_code?: string | null | undefined;
 }
 export interface V1ErrorResponseError {
@@ -278,7 +291,7 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateAutomationStepError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Create Automation Step Adds a step to an automation's draft version, directly after `previous_step_id`, or first when it's left out. The step that held that position now runs after the new one. Steps can't be moved, so add each one where it belongs. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with. */
+/** Create Automation Step Adds a step to an automation's draft version, directly after `previous_step_id`, or first when it's left out. The step that held that position now runs after the new one, on the first branch of a new `logic_branch` step. Steps can't be moved, so add each one where it belongs. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with. */
 export const createAutomationStep: API.OperationMethod<
   CreateAutomationStepRequest,
   AutomationStep,
@@ -296,7 +309,7 @@ export const createAutomationStep: API.OperationMethod<
 }));
 
 export type DeleteAutomationStepError = WhopOpError;
-/** Delete Automation Step Deletes a step of the draft version. The step after it runs in its place. Members already in the automation aren't affected until the draft is published. */
+/** Delete Automation Step Deletes a step of the draft version. The step after it runs in its place. Deleting a `logic_branch` step also deletes the steps on its branches. Members already in the automation aren't affected until the draft is published. */
 export const deleteAutomationStep: API.OperationMethod<
   DeleteAutomationStepRequest,
   AutomationStep,
@@ -332,7 +345,7 @@ export const getAutomationStep: API.OperationMethod<
 }));
 
 export type ListAutomationStepsError = BadRequest | WhopOpError;
-/** List Automation Steps Lists automation steps. With `automation_id`, lists one version of that automation in the order its steps run: the draft version unless `version` names another. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by `key`. */
+/** List Automation Steps Lists automation steps. With `automation_id`, lists one version of that automation in the order its steps run: the draft version unless `version` names another. The steps on each branch of a `logic_branch` step come directly after it. Without it, lists the steps of every version of every automation, newest first. Steps get new IDs at every publish, so list them again afterwards and match them up by `key`. */
 export const listAutomationSteps: API.PaginatedOperationMethod<
   ListAutomationStepsRequest,
   ListAutomationStepsResponse,
@@ -362,7 +375,7 @@ export const listAutomationSteps: API.PaginatedOperationMethod<
 ) as any;
 
 export type PreviewAutomationStepError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Preview Automation Step Runs an `email` or `message` step's code for one member, as if they had reached it, and returns what it would send. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold except `payout:account:read`, so previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code. */
+/** Preview Automation Step Runs an `email`, `message` or `logic_branch` step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code. */
 export const previewAutomationStep: API.OperationMethod<
   PreviewAutomationStepRequest,
   AutomationStepPreview,
@@ -380,7 +393,7 @@ export const previewAutomationStep: API.OperationMethod<
 }));
 
 export type UpdateAutomationStepError = BadRequest | WhopOpError;
-/** Update Automation Step Edits a step of the draft version. A published version's steps never change; edit the same `key` in the draft instead. `previous_step_id` can't change. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with. */
+/** Update Automation Step Edits a step of the draft version. A published version's steps never change. Edit the same `key` in the draft instead. `previous_step_id` and `previous_step_branch` can't change. Setting `source_code` also needs every read permission listed for previewing a step, which the step's code reads the account with. */
 export const updateAutomationStep: API.OperationMethod<
   UpdateAutomationStepRequest,
   AutomationStep,
@@ -424,6 +437,7 @@ function __c1(j: number): any {
           action_type: S.String,
           automation_id: S.String,
           config: S.optional(S.Unknown),
+          previous_step_branch: S.optional(S.NullOr(S.String)),
           previous_step_id: S.optional(S.NullOr(S.String)),
           source_code: S.optional(S.NullOr(S.String)),
           idempotency_key: S.optional(
@@ -447,6 +461,7 @@ function __c2(j: number): any {
           id: S.String,
           issues: __S(8, __c2, 0),
           key: S.Number,
+          previous_step_branch: S.NullOr(S.String),
           previous_step_id: S.NullOr(S.String),
           purpose: S.NullOr(S.String),
           sender: S.NullOr(S.Unknown),
@@ -531,6 +546,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action_type: S.String,
+          branch: S.NullOr(S.String),
           html: S.NullOr(S.String),
           outcome: S.String,
           preheader: S.NullOr(S.String),

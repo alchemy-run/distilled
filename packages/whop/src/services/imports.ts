@@ -92,13 +92,12 @@ export class NotFound
 
 /** The uploaded export files: the IDs of files uploaded through the files API. Required for file sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`). */
 export type CreateImportRequestFileIdsList = Array<string>;
-/** Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither. */
+/** Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`. */
 export type CreateImportRequestSource =
   | "jobber"
   | "housecall_pro"
   | "servicetitan"
   | "csv_customers"
-  | "stripe"
   | "shopify"
   | "woocommerce"
   | "gumroad"
@@ -118,8 +117,7 @@ export type CreateImportRequestTypesItem =
   | "products"
   | "quotes"
   | "invoices"
-  | "subscriptions"
-  | "payment_methods";
+  | "subscriptions";
 /** Which data types to preview. Defaults to all the source has. */
 export type CreateImportRequestTypesList = Array<CreateImportRequestTypesItem | (string & {})>;
 export interface CreateImportRequest {
@@ -129,23 +127,17 @@ export interface CreateImportRequest {
   file_ids?: CreateImportRequestFileIdsList | undefined;
   /** Whether imported products are visible on the storefront. */
   products_visible?: boolean | undefined;
-  /** Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, store sources like `shopify` take `url`, and `stripe` takes neither. */
+  /** Where to import from. File sources (`jobber`, `housecall_pro`, `servicetitan`, `csv_customers`) take `file_ids`, and store sources like `shopify` take `url`. */
   source: CreateImportRequestSource | (string & {});
   /** Which data types to preview. Defaults to all the source has. */
   types?: CreateImportRequestTypesList | undefined;
-  /** The store or creator page address. Required for store sources (every source except the file sources and `stripe`). */
+  /** The store or creator page address. Required for store sources (every source except the file sources). */
   url?: string | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
 /** The data type of the record that failed. */
-export type ImportFailureType =
-  | "customers"
-  | "products"
-  | "quotes"
-  | "invoices"
-  | "subscriptions"
-  | "payment_methods";
+export type ImportFailureType = "customers" | "products" | "quotes" | "invoices" | "subscriptions";
 export interface ImportFailure {
   /** Why the record was not imported. */
   message: string;
@@ -156,13 +148,7 @@ export interface ImportFailure {
 }
 export type ImportErrorsList = Array<ImportFailure>;
 /** The data type these counts are for. */
-export type ImportPreviewType =
-  | "customers"
-  | "products"
-  | "quotes"
-  | "invoices"
-  | "subscriptions"
-  | "payment_methods";
+export type ImportPreviewType = "customers" | "products" | "quotes" | "invoices" | "subscriptions";
 export interface ImportPreview {
   /** Records the source has for this type. */
   total: number;
@@ -171,13 +157,7 @@ export interface ImportPreview {
 }
 export type ImportPreviewList = Array<ImportPreview>;
 /** The data type these counts are for. */
-export type ImportCountType =
-  | "customers"
-  | "products"
-  | "quotes"
-  | "invoices"
-  | "subscriptions"
-  | "payment_methods";
+export type ImportCountType = "customers" | "products" | "quotes" | "invoices" | "subscriptions";
 export interface ImportCount {
   /** Records newly added. */
   created: number;
@@ -199,7 +179,6 @@ export type ImportSource =
   | "housecall_pro"
   | "servicetitan"
   | "csv_customers"
-  | "stripe"
   | "shopify"
   | "woocommerce"
   | "gumroad"
@@ -214,22 +193,10 @@ export type ImportSource =
   | "nas"
   | "hotmart"
   | "stripe_links";
-/** `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final. */
-export type ImportStatus =
-  | "previewing"
-  | "ready"
-  | "running"
-  | "awaiting_transfer"
-  | "completed"
-  | "failed";
+/** `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final. */
+export type ImportStatus = "previewing" | "ready" | "running" | "completed" | "failed";
 /** The data types this import covers. */
-export type ImportTypesItem =
-  | "customers"
-  | "products"
-  | "quotes"
-  | "invoices"
-  | "subscriptions"
-  | "payment_methods";
+export type ImportTypesItem = "customers" | "products" | "quotes" | "invoices" | "subscriptions";
 export type ImportTypesList = Array<ImportTypesItem>;
 export interface Import {
   /** The account the data is imported into, prefixed `biz_`. */
@@ -251,12 +218,12 @@ export interface Import {
   source: ImportSource;
   /** When the import started writing, as an ISO 8601 timestamp. */
   started_at: string | null;
-  /** `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final. */
+  /** `previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final. */
   status: ImportStatus;
   types: ImportTypesList;
   /** When the import last changed, as an ISO 8601 timestamp. */
   updated_at: string;
-  /** The store or creator page address. Null for file and Stripe sources. */
+  /** The store or creator page address. Null for file sources. */
   url: string | null;
 }
 export interface GetImportRequest {
@@ -268,8 +235,7 @@ export type ImportConfirmRequestTypesItem =
   | "products"
   | "quotes"
   | "invoices"
-  | "subscriptions"
-  | "payment_methods";
+  | "subscriptions";
 /** Which of the import's data types to write. Defaults to all of them. */
 export type ImportConfirmRequestTypesList = Array<ImportConfirmRequestTypesItem | (string & {})>;
 export interface ImportConfirmRequest {

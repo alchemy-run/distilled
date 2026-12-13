@@ -151,6 +151,25 @@ export interface MemberLastActivityMessage {
   /** Always `message`. */
   type: MemberLastActivityMessageType;
 }
+/** The event. */
+export type MemberLastActivityEventEventName =
+  | "payment.completed"
+  | "payment.disputed"
+  | "payment.resolution.created"
+  | "pixel.checkout_started"
+  | "pixel.custom";
+/** Always `event`. */
+export type MemberLastActivityEventType = "event";
+export interface MemberLastActivityEvent {
+  /** The event. */
+  event_name: MemberLastActivityEventEventName;
+  /** The event ID. */
+  id: string;
+  /** Always `event`. */
+  type: MemberLastActivityEventType;
+}
+/** What happened at the member's `last_activity_at`. `type` says which kind it is. */
+export type MemberLastActivity = MemberLastActivityMessage | MemberLastActivityEvent;
 /** The member's latest lifecycle state on the account, derived from their memberships, such as `paid_subscriber`, `canceling`, or `churned`. `null` until it is first computed. */
 export type MemberMostRecentAction =
   | "canceling"
@@ -219,8 +238,8 @@ export interface Member {
   joined_at: string;
   /** When the member last opened the account's content, as an ISO 8601 timestamp. `null` if they never have. */
   last_accessed_at: string | null;
-  /** What happened at `last_activity_at`: a message in the member's support chat. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`. */
-  last_activity: MemberLastActivityMessage | null;
+  /** What happened at `last_activity_at`: a message in the member's support chat, or an event such as a successful payment. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`. */
+  last_activity: MemberLastActivity | null;
   /** When the member and the account last interacted, as an ISO 8601 timestamp. For example, a message in the member's support chat. */
   last_activity_at: string | null;
   /** Your own key-value data stored on this member. `null` when none is set. */
@@ -476,7 +495,7 @@ export const createMember: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<CreateMemberRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<Member>,
+  output: __S(51, __c6, 3) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -494,7 +513,7 @@ export const createMemberNote: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<CreateMemberNoteRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<MemberNote>,
+  output: __S(65, __c8, 1) as any as S.Schema<MemberNote>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -530,7 +549,7 @@ export const getMember: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<Member>,
+  output: __S(51, __c6, 3) as any as S.Schema<Member>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -656,7 +675,7 @@ export const updateMember: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(25, __c3, 1) as any as S.Schema<UpdateMemberRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<Member>,
+  output: __S(51, __c6, 3) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -719,7 +738,7 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/members", code: 200 })),
       ).annotate({ identifier: "ListMembersRequest" });
     case 3:
-      return S.Array(__S(52, __c6, 4));
+      return S.Array(__S(51, __c6, 3));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -791,16 +810,6 @@ function __c5(j: number): any {
           url: S.String,
         }),
       ).annotate({ identifier: "UserProfilePicture" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          badges: __S(41, __c5, 1),
-          id: S.String,
-          name: S.NullOr(S.String),
-          profile_picture: __S(42, __c5, 2),
-          username: S.String,
-        }),
-      ).annotate({ identifier: "UserSummary" });
   }
 }
 function __c6(j: number): any {
@@ -817,24 +826,13 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          author: S.NullOr(__S(43, __c5, 3)),
-          channel_id: S.String,
-          created_at: S.String,
-          id: S.String,
-          plain_content: S.NullOr(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "MemberLastActivityMessage" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           amount: S.String,
           currency: S.String,
           decimals: S.Number,
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           badges: __S(41, __c5, 1),
@@ -847,7 +845,7 @@ function __c6(j: number): any {
           username: S.String,
         }),
       ).annotate({ identifier: "MemberUser" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           access_level: S.String,
@@ -860,7 +858,7 @@ function __c6(j: number): any {
           id: S.String,
           joined_at: S.String,
           last_accessed_at: S.NullOr(S.String),
-          last_activity: S.NullOr(__S(49, __c6, 1)),
+          last_activity: S.NullOr(S.Unknown),
           last_activity_at: S.NullOr(S.String),
           metadata: S.NullOr(S.Unknown),
           most_recent_action: S.NullOr(S.String),
@@ -870,8 +868,8 @@ function __c6(j: number): any {
           status: S.String,
           token_balance: S.Number,
           unsubscribe_status: S.NullOr(S.String),
-          usd_total_spent: __S(50, __c6, 2),
-          user: S.NullOr(__S(51, __c6, 3)),
+          usd_total_spent: __S(49, __c6, 1),
+          user: S.NullOr(__S(50, __c6, 2)),
         }),
       ).annotate({ identifier: "Member" });
   }
@@ -895,7 +893,17 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: S.NullOr(__S(43, __c5, 3)),
+          badges: __S(41, __c5, 1),
+          id: S.String,
+          name: S.NullOr(S.String),
+          profile_picture: __S(42, __c5, 2),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserSummary" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          author: S.NullOr(__S(64, __c8, 0)),
           content: S.String,
           created_at: S.String,
           id: S.String,
@@ -995,7 +1003,7 @@ function __c12(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/members/{member_id}/notes", code: 200 })),
       ).annotate({ identifier: "ListMemberNotesRequest" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(65, __c8, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({

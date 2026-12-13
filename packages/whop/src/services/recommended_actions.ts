@@ -177,11 +177,72 @@ export interface RecommendedActionEmailPreview {
   /** The email's subject line, as rendered for one of the account's members. */
   subject: string;
 }
-/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. New shapes can be added, so skip a preview you do not recognize. */
+export interface RecommendedActionBlastAudience {
+  /** Recipients counted when the recommendation was written. */
+  count: number;
+  /** The selected audience's display name. */
+  label: string;
+}
+export interface RecommendedActionBlastPreview {
+  /** The audience and recipient count prepared for approval. */
+  audience: RecommendedActionBlastAudience;
+  /** The final email, or null for a chat message. */
+  email: RecommendedActionEmailPreview | null;
+}
+/** Button on the ad. */
+export type RecommendedActionAdVideoPreviewCallToAction =
+  | "shop_now"
+  | "learn_more"
+  | "sign_up"
+  | "subscribe"
+  | "get_offer";
+export interface RecommendedActionAdVideoPreview {
+  /** Button on the ad. */
+  call_to_action: RecommendedActionAdVideoPreviewCallToAction;
+  /** Words shown under the video, such as `Meal plans that fit your week`. */
+  headline: string;
+  /** Sentence shown beside the video. */
+  primary_text: string;
+  /** Page the ad links to. */
+  url: string;
+  /** File ID of the ad's video, prefixed `file_`. Running the action launches a new ad campaign with this video ad. */
+  video_id: string;
+  /** URL the ad's video plays from. */
+  video_url: string;
+}
+/** The event that enrolls a member in the automation. `null` when members are enrolled by hand. */
+export type RecommendedActionAutomationPreviewTriggerEvent =
+  | "payment.succeeded"
+  | "payment.failed"
+  | "membership.activated"
+  | "membership.trial_ending_soon"
+  | "membership.cancel_at_period_end_changed"
+  | "member.created"
+  | "invoice.created"
+  | "invoice.paid"
+  | "invoice.past_due"
+  | "refund.created"
+  | "dispute.created"
+  | "resolution_center_case.created"
+  | "resolution_center_case.decided"
+  | "course_lesson_interaction.completed"
+  | "events.created"
+  | "shipment.created"
+  | "shipment.updated";
+export interface RecommendedActionAutomationPreview {
+  /** The automation the action writes a new version of, prefixed `ato_`. The action's `workflow` steps are the changes to its draft. */
+  automation_id: string;
+  /** The event that enrolls a member in the automation. `null` when members are enrolled by hand. */
+  trigger_event: RecommendedActionAutomationPreviewTriggerEvent | null;
+}
+/** The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize. */
 export type RecommendedActionPreview =
   | RecommendedActionWebsitePreview
   | RecommendedActionCheckoutChangePreview
-  | RecommendedActionEmailPreview;
+  | RecommendedActionEmailPreview
+  | RecommendedActionBlastPreview
+  | RecommendedActionAdVideoPreview
+  | RecommendedActionAutomationPreview;
 /** Where the action is. `preparing` while its work is built, and it cannot run yet. `ready` when it can run. `running` while its steps are sent. `executed` when every step succeeded. `failed` when the run ended before every step succeeded. `dismissed` when the owner chose not to run it. `superseded` when Whop retired it, such as for a newer action. */
 export type RecommendedActionStatus =
   | "preparing"
@@ -206,13 +267,24 @@ export interface RecommendedActionStat {
 export type RecommendedActionTargetStatsList = Array<RecommendedActionStat>;
 /** What kind of change the action makes. New values can be added, so skip an action whose type you do not know. */
 export type RecommendedActionType =
-  | "add_cancel_offer"
   | "create_message_automation"
   | "create_email_automation"
+  | "send_message_blast"
+  | "send_email_blast"
+  | "optimize_message_automation"
+  | "optimize_email_automation"
   | "improve_landing_page"
   | "fix_broken_website"
-  | "clone_and_ab_test_site"
-  | "optimize_checkout";
+  | "improve_seo"
+  | "improve_site_speed"
+  | "create_website"
+  | "add_seasonal_campaign"
+  | "add_order_bump"
+  | "add_lead_capture"
+  | "optimize_checkout"
+  | "add_payment_method"
+  | "make_checkout_onbrand"
+  | "create_and_launch_ad_campaign";
 /** Where the step is in the run. `pending` until the run sends it. `skipped` means an earlier step failed, so this step was not sent. */
 export type RecommendedActionWorkflowStepStatus =
   | "pending"
@@ -247,7 +319,7 @@ export interface RecommendedAction {
   experiment_id: string | null;
   /** Recommended action ID, prefixed `reca_`. */
   id: string;
-  /** The change the action makes when it runs, to show before running it. `type` picks the shape. New types can be added, so skip a preview whose `type` you do not know. `null` while the action is `preparing`, or when the action has nothing to show. */
+  /** The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html` and a video ad `video_url`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show. */
   preview: RecommendedActionPreview | null;
   /** Why Whop recommends the action, written for the account owner. */
   reasoning: string;

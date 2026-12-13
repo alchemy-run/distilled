@@ -272,7 +272,7 @@ export interface CreatePaymentQuoteRequestVariant {
   renewal_price?: number | null | undefined;
   /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
   split_pay_required_payments?: number | null | undefined;
-  /** Variant title. */
+  /** Variant title. Maximum 80 characters. */
   title?: string | null | undefined;
   /** Free trial days before renewal. */
   trial_period_days?: number | null | undefined;

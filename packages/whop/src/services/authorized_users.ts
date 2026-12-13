@@ -170,13 +170,13 @@ export interface AuthorizedUser {
   user: AuthorizedUserUser;
 }
 export interface DeleteAuthorizedUserRequest {
-  /** The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque. */
+  /** The ID of the authorized user or user to remove. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque. */
   id: string;
   account_id?: string | undefined;
 }
 export type DeleteAuthorizedUserResponse = boolean;
 export interface GetAuthorizedUserRequest {
-  /** The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`; treat them as opaque. */
+  /** The unique identifier of the authorized user to retrieve. Team member IDs may start with `ausr_` or `mber_`. Treat them as opaque. */
   id: string;
 }
 export interface ListAuthorizedUserRequest {
