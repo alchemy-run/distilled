@@ -771,11 +771,11 @@ export interface OrganizationTeamBasic {
   /** The project group shown in the organization project switcher, or null if it has no group. */
   project_group: string | null;
 }
-export type OrganizationTeamsList = Array<OrganizationTeamBasic>;
-export type OrganizationProjectsItemMap = { [key: string]: unknown | undefined };
-export type OrganizationProjectsList = Array<OrganizationProjectsItemMap>;
-export type OrganizationAvailableProductFeaturesList = Array<unknown>;
-export type OrganizationMetadataMap = { [key: string]: string | undefined };
+export type OrganizationOutputTeamsList = Array<OrganizationTeamBasic>;
+export type OrganizationOutputProjectsItemMap = { [key: string]: unknown | undefined };
+export type OrganizationOutputProjectsList = Array<OrganizationOutputProjectsItemMap>;
+export type OrganizationOutputAvailableProductFeaturesList = Array<unknown>;
+export type OrganizationOutputMetadataMap = { [key: string]: string | undefined };
 export interface OrganizationMemberNoticeAction {
   /** Text on the button shown next to the notice. */
   label: string;
@@ -789,7 +789,14 @@ export interface OrganizationMemberNotice {
   action?: OrganizationMemberNoticeAction | null | undefined;
 }
 /** IP addresses and CIDR blocks allowed to access this organization. Empty means every IP is allowed. */
-export type OrganizationIpRestrictionsList = Array<string>;
+export type OrganizationOutputIpRestrictionsList = Array<string>;
+/** * `scim` - SCIM */
+export type IPRestrictionFeatureAreaEnum = "scim";
+/** Feature areas excluded from organization IP restrictions. */
+export type OrganizationOutputIpRestrictionsExcludedFeatureAreasList =
+  Array<IPRestrictionFeatureAreaEnum>;
+/** IDs of organization members excluded from IP restrictions. Visible to organization admins. */
+export type OrganizationOutputIpRestrictionsExcludedUserIdsList = Array<number>;
 export interface OrganizationExternalProjectLink {
   id: string;
   /** Name shown for the project in the project switcher. */
@@ -798,8 +805,8 @@ export interface OrganizationExternalProjectLink {
   url: string;
 }
 /** Projects on other PostHog instances, such as another cloud region, shown in the project switcher. Set by PostHog staff. */
-export type OrganizationExternalProjectLinksList = Array<OrganizationExternalProjectLink>;
-export interface Organization {
+export type OrganizationOutputExternalProjectLinksList = Array<OrganizationExternalProjectLink>;
+export interface OrganizationOutput {
   id?: string | undefined;
   name?: string | undefined;
   slug?: string | undefined;
@@ -810,16 +817,18 @@ export interface Organization {
   /** When the requesting user joined this organization. Null if the user is not a member. */
   membership_joined_at: string | null;
   plugins_access_level?: OrganizationPluginsAccessLevelEnum | undefined;
-  teams?: OrganizationTeamsList | undefined;
-  projects?: OrganizationProjectsList | undefined;
-  available_product_features?: OrganizationAvailableProductFeaturesList | null | undefined;
+  teams?: OrganizationOutputTeamsList | undefined;
+  projects?: OrganizationOutputProjectsList | undefined;
+  available_product_features?: OrganizationOutputAvailableProductFeaturesList | null | undefined;
   /** Legacy field; member-join emails are controlled per user in account notification settings. */
   is_member_join_email_enabled?: boolean | undefined;
-  metadata?: OrganizationMetadataMap | undefined;
+  metadata?: OrganizationOutputMetadataMap | undefined;
   customer_id?: string | null | undefined;
   enforce_2fa?: boolean | null | undefined;
   /** When True, logins, signups, and invites for this organization are restricted to email addresses on its verified domains. */
   enforce_verified_domains?: boolean | null | undefined;
+  /** When True and the organization has member governance, its members can't belong to any other organization. */
+  enforce_exclusive_membership?: boolean | undefined;
   members_can_invite?: boolean | null | undefined;
   /** When True, organization members (below admin) are allowed to create new projects. Admins and owners can always create projects. */
   members_can_create_projects?: boolean | null | undefined;
@@ -856,13 +865,21 @@ export interface Organization {
   /** When True, access controls resolve with the most specific matching rule. When False, the legacy resolution order applies. */
   uses_most_specific_access_resolution?: boolean | null | undefined;
   /** IP addresses and CIDR blocks allowed to access this organization. Empty means every IP is allowed. */
-  ip_restrictions?: OrganizationIpRestrictionsList | undefined;
+  ip_restrictions?: OrganizationOutputIpRestrictionsList | undefined;
   /** When False, the IP allowlist is kept but not enforced. */
   ip_restrictions_enabled?: boolean | undefined;
+  /** Feature areas excluded from organization IP restrictions. */
+  ip_restrictions_excluded_feature_areas?:
+    | OrganizationOutputIpRestrictionsExcludedFeatureAreasList
+    | undefined;
+  /** IDs of organization members excluded from IP restrictions. Visible to organization admins. */
+  ip_restrictions_excluded_user_ids?:
+    | OrganizationOutputIpRestrictionsExcludedUserIdsList
+    | undefined;
   /** A warning when the current request's IP address is not in the saved allowlist. */
   ip_restrictions_warning: string | null;
   /** Projects on other PostHog instances, such as another cloud region, shown in the project switcher. Set by PostHog staff. */
-  external_project_links: OrganizationExternalProjectLinksList;
+  external_project_links: OrganizationOutputExternalProjectLinksList;
 }
 /** Serializer for `Organization` model with minimal attributes to speeed up loading and transfer times. Also used for nested serializers. */
 export interface OrganizationBasic {
@@ -943,7 +960,7 @@ export interface UserOutput {
   has_password?: boolean | undefined;
   id?: number | undefined;
   /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
+  is_staff: boolean;
   is_impersonated?: boolean | null | undefined;
   is_impersonated_until?: string | null | undefined;
   is_impersonated_read_only?: boolean | null | undefined;
@@ -953,7 +970,7 @@ export interface UserOutput {
   /** When the last re-authentication stops counting as fresh. Changing `email` after this needs a new re-authentication. Null when the session has none on record. */
   fresh_reauth_expires_at?: string | null | undefined;
   team?: TeamBasic | undefined;
-  organization?: Organization | undefined;
+  organization?: OrganizationOutput | undefined;
   organizations?: UserOutputOrganizationsList | undefined;
   events_column_config?: unknown | undefined;
   is_2fa_enabled?: boolean | undefined;
@@ -980,6 +997,8 @@ export interface UserOutput {
   onboarding_delegated_to_organization_id?: string | null | undefined;
   onboarding_delegation_accepted_at?: string | null | undefined;
   is_organization_first_user?: boolean | null | undefined;
+  /** Whether this user can create a new organization. Null unless the user is the requesting user. */
+  can_create_organization: boolean | null;
   /** Real-time notification types that currently have a live dispatch site. Drives the in-app notifications settings UI. Read-only. */
   active_realtime_notification_types?: UserOutputActiveRealtimeNotificationTypesList | undefined;
   pending_invites?: UserOutputPendingInvitesList | undefined;
@@ -1028,8 +1047,6 @@ export interface CreateUsersRequestEmailVerificationRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: CreateUsersRequestEmailVerificationRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1070,8 +1087,6 @@ export interface CreateUsersScenePersonalisationRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: CreateUsersScenePersonalisationRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1105,6 +1120,8 @@ export interface CreateUsersSignalAutonomyRequest {
   slack_notification_direct_message?: boolean | undefined;
   /** P0 is highest. Null = notify for every priority. When set, reports without a priority judgment do not notify. * `P0` - P0 * `P1` - P1 * `P2` - P2 * `P3` - P3 * `P4` - P4 */
   slack_notification_min_priority?: AutonomyPriorityEnum | (string & {}) | null | undefined;
+  /** Set false to opt out of automatic Slack direct messages for P0 to P2 reports across all projects, or true to receive them again. True by default. */
+  slack_automatic_direct_messages?: boolean | undefined;
   /** Add this user as a GitHub assignee on implementation pull requests for reports that suggest them as reviewer. Off by default. Turning it off stops future assignment and never removes an existing assignee. */
   github_assign_on_pull_request?: boolean | undefined;
   /** Open implementation pull requests for reports that suggest this user as reviewer ready for review instead of draft, so the full CI matrix runs without anybody clicking Ready. Null follows the project default. A ready pull request runs the full matrix on every push. */
@@ -1133,6 +1150,8 @@ export interface SignalUserAutonomyConfig {
     | SignalUserAutonomyConfigSlackNotificationMinPriority
     | null
     | undefined;
+  /** Whether to receive automatic Slack direct messages for P0 to P2 reports assigned to this user across all projects. True by default; a missing config row also counts as true. */
+  slack_automatic_direct_messages?: boolean | undefined;
   /** Whether to add this user as a GitHub assignee on implementation pull requests for reports that suggest them as reviewer. Off by default. Assignment is additive, so turning it off never removes an assignee from a pull request that already has one. */
   github_assign_on_pull_request?: boolean | undefined;
   /** Whether implementation pull requests for reports that suggest this user as reviewer open ready for review instead of draft, so the full CI matrix starts right away. Null follows the project's default_open_pull_request_ready. Applies only when the pull request is created; a pull request somebody converts back to draft stays draft. */
@@ -1160,8 +1179,6 @@ export interface CreateUsersTwoFactorBackupCodeRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: CreateUsersTwoFactorBackupCodeRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1200,8 +1217,6 @@ export interface CreateUsersValidate2faRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: CreateUsersValidate2faRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1486,8 +1501,6 @@ export interface UpdateUserRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UpdateUserRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1529,8 +1542,6 @@ export interface UpdateUsersHedgehogConfigPartialRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UpdateUsersHedgehogConfigPartialRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1569,8 +1580,6 @@ export interface UpdateUsersPartialRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UpdateUsersPartialRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1625,8 +1634,6 @@ export interface UsersCancelEmailChangeRequestPartialUpdateRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UsersCancelEmailChangeRequestPartialUpdateRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1770,8 +1777,6 @@ export interface UsersTwoFactorDisableCreateRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UsersTwoFactorDisableCreateRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1814,8 +1819,6 @@ export interface UsersTwoFactorValidateCreateRequest {
   anonymize_data?: boolean | null | undefined;
   allow_impersonation?: boolean | null | undefined;
   toolbar_mode?: UsersTwoFactorValidateCreateRequestToolbarMode | null | undefined;
-  /** Designates whether the user can log into this admin site. */
-  is_staff?: boolean | undefined;
   set_current_organization?: string | undefined;
   set_current_team?: string | undefined;
   password?: string | Redacted.Redacted<string> | undefined;
@@ -1914,7 +1917,7 @@ export const createUsersOnboardingSkip: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<CreateUsersOnboardingSkipRequest>,
-  output: __S(1523, __c47, 19) as any as S.Schema<UserOutput>,
+  output: __S(1525, __c47, 21) as any as S.Schema<UserOutput>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2045,7 +2048,7 @@ export const getUser: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(1523, __c47, 19) as any as S.Schema<UserOutput>,
+  output: __S(1525, __c47, 21) as any as S.Schema<UserOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2337,7 +2340,7 @@ export const updateUser: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(1523, __c47, 19) as any as S.Schema<UserOutput>,
+  output: __S(1525, __c47, 21) as any as S.Schema<UserOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2376,7 +2379,7 @@ export const updateUsersPartial: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<UpdateUsersPartialRequest>,
-  output: __S(1523, __c47, 19) as any as S.Schema<UserOutput>,
+  output: __S(1525, __c47, 21) as any as S.Schema<UserOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2687,6 +2690,7 @@ function __c0(j: number): any {
           slack_notification_channel: S.optional(S.NullOr(S.String)),
           slack_notification_direct_message: S.optional(S.Boolean),
           slack_notification_min_priority: S.optional(S.NullOr(S.String)),
+          slack_automatic_direct_messages: S.optional(S.Boolean),
           github_assign_on_pull_request: S.optional(S.Boolean),
           github_open_pull_request_ready: S.optional(S.NullOr(S.Boolean)),
         }).pipe(
@@ -2716,6 +2720,7 @@ function __c1(j: number): any {
           slack_notification_integration_id: S.optional(S.NullOr(S.Number)),
           slack_notification_channel: S.optional(S.NullOr(S.String)),
           slack_notification_min_priority: S.optional(S.NullOr(S.Unknown)),
+          slack_automatic_direct_messages: S.optional(S.Boolean),
           github_assign_on_pull_request: S.optional(S.Boolean),
           github_open_pull_request_ready: S.optional(S.NullOr(S.Boolean)),
           created_at: S.optional(S.String),
@@ -2737,7 +2742,6 @@ function __c2(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -2771,7 +2775,6 @@ function __c3(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3023,7 +3026,7 @@ function __c16(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/users/", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(1523, __c47, 19));
+      return S.Array(__S(1525, __c47, 21));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3163,7 +3166,6 @@ function __c21(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3219,7 +3221,6 @@ function __c24(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3251,7 +3252,6 @@ function __c25(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3302,7 +3302,6 @@ function __c27(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3570,7 +3569,6 @@ function __c40(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3616,7 +3614,6 @@ function __c42(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3753,6 +3750,10 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationMemberNotice" });
     case 10:
+      return S.Array(S.String);
+    case 11:
+      return S.Array(S.Number);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3760,9 +3761,9 @@ function __c47(j: number): any {
           url: S.String,
         }),
       ).annotate({ identifier: "OrganizationExternalProjectLink" });
-    case 11:
-      return S.Array(__S(1514, __c47, 10));
-    case 12:
+    case 13:
+      return S.Array(__S(1516, __c47, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -3782,6 +3783,7 @@ function __c47(j: number): any {
           customer_id: S.optional(S.NullOr(S.String)),
           enforce_2fa: S.optional(S.NullOr(S.Boolean)),
           enforce_verified_domains: S.optional(S.NullOr(S.Boolean)),
+          enforce_exclusive_membership: S.optional(S.Boolean),
           members_can_invite: S.optional(S.NullOr(S.Boolean)),
           members_can_create_projects: S.optional(S.NullOr(S.Boolean)),
           members_can_use_personal_api_keys: S.optional(S.Boolean),
@@ -3804,11 +3806,13 @@ function __c47(j: number): any {
           uses_most_specific_access_resolution: S.optional(S.NullOr(S.Boolean)),
           ip_restrictions: S.optional(__S(1472, __c46, 0)),
           ip_restrictions_enabled: S.optional(S.Boolean),
+          ip_restrictions_excluded_feature_areas: S.optional(__S(1514, __c47, 10)),
+          ip_restrictions_excluded_user_ids: S.optional(__S(1515, __c47, 11)),
           ip_restrictions_warning: S.NullOr(S.String),
-          external_project_links: __S(1515, __c47, 11),
+          external_project_links: __S(1517, __c47, 13),
         }),
-      ).annotate({ identifier: "Organization" });
-    case 13:
+      ).annotate({ identifier: "OrganizationOutput" });
+    case 15:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -3822,18 +3826,18 @@ function __c47(j: number): any {
           is_pending_deletion: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "OrganizationBasic" });
-    case 14:
-      return S.Array(__S(1517, __c47, 13));
-    case 15:
+    case 16:
+      return S.Array(__S(1519, __c47, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           scene: S.optional(S.String),
           dashboard: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ScenePersonalisationBasic" });
-    case 16:
-      return S.Array(__S(1519, __c47, 15));
-    case 17:
+    case 18:
+      return S.Array(__S(1521, __c47, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -3843,9 +3847,9 @@ function __c47(j: number): any {
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "PendingInvite" });
-    case 18:
-      return S.Array(__S(1521, __c47, 17));
-    case 19:
+    case 20:
+      return S.Array(__S(1523, __c47, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           date_joined: S.optional(S.String),
@@ -3864,7 +3868,7 @@ function __c47(j: number): any {
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
           has_password: S.optional(S.Boolean),
           id: S.optional(S.Number),
-          is_staff: S.optional(S.Boolean),
+          is_staff: S.Boolean,
           is_impersonated: S.optional(S.NullOr(S.Boolean)),
           is_impersonated_until: S.optional(S.NullOr(S.String)),
           is_impersonated_read_only: S.optional(S.NullOr(S.Boolean)),
@@ -3872,14 +3876,14 @@ function __c47(j: number): any {
           sensitive_session_expires_at: S.optional(S.NullOr(S.String)),
           fresh_reauth_expires_at: S.optional(S.NullOr(S.String)),
           team: S.optional(__S(1506, __c47, 2)),
-          organization: S.optional(__S(1516, __c47, 12)),
-          organizations: S.optional(__S(1518, __c47, 14)),
+          organization: S.optional(__S(1518, __c47, 14)),
+          organizations: S.optional(__S(1520, __c47, 16)),
           events_column_config: S.optional(S.Unknown),
           is_2fa_enabled: S.optional(S.Boolean),
           has_social_auth: S.optional(S.Boolean),
           has_sso_enforcement: S.optional(S.Boolean),
           has_seen_product_intro_for: S.optional(S.Unknown),
-          scene_personalisation: S.optional(__S(1520, __c47, 16)),
+          scene_personalisation: S.optional(__S(1522, __c47, 18)),
           theme_mode: S.optional(S.NullOr(S.Unknown)),
           hedgehog_config: S.optional(S.Unknown),
           allow_sidebar_suggestions: S.optional(S.NullOr(S.Boolean)),
@@ -3895,8 +3899,9 @@ function __c47(j: number): any {
           onboarding_delegated_to_organization_id: S.optional(S.NullOr(S.String)),
           onboarding_delegation_accepted_at: S.optional(S.NullOr(S.String)),
           is_organization_first_user: S.optional(S.NullOr(S.Boolean)),
+          can_create_organization: S.NullOr(S.Boolean),
           active_realtime_notification_types: S.optional(__S(1472, __c46, 0)),
-          pending_invites: S.optional(__S(1522, __c47, 18)),
+          pending_invites: S.optional(__S(1524, __c47, 20)),
           requires_credential_review: S.optional(S.Boolean),
           personal_api_keys_limit: S.Number,
         }),
@@ -3942,7 +3947,6 @@ function __c50(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3976,7 +3980,6 @@ function __c51(j: number): any {
           anonymize_data: S.optional(S.NullOr(S.Boolean)),
           allow_impersonation: S.optional(S.NullOr(S.Boolean)),
           toolbar_mode: S.optional(S.NullOr(S.Unknown)),
-          is_staff: S.optional(S.Boolean),
           set_current_organization: S.optional(S.String),
           set_current_team: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),

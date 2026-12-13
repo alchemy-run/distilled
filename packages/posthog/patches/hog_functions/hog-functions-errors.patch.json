@@ -93,22 +93,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.posthog.hog_functions#HogFunctionsEnableBackfillsCreate/errors",
-      "before": "traits",
-      "value": [
-        {
-          "target": "com.posthog.hog_functions#BadRequest"
-        },
-        {
-          "target": "com.posthog.hog_functions#Forbidden"
-        },
-        {
-          "target": "com.posthog.hog_functions#NotFound"
-        }
-      ]
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.posthog.hog_functions#HogFunctionsInvocationsCreate/errors",
       "before": "traits",
       "value": [

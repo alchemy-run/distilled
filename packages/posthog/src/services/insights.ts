@@ -979,8 +979,12 @@ export interface HogQLQueryModifiers {
     | null
     | undefined;
   formatCsvAllowDoubleQuotes?: boolean | null | undefined;
+  /** On a query that filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), set `ignore_data_skipping_indices` to the minmax indexes of the materialized event columns that the query never reads. ClickHouse otherwise builds a condition from the whole filter for each of them. The rows returned do not change. */
+  ignoreUnreadColumnSkipIndexes?: boolean | null | undefined;
   inCohortVia?: InCohortVia | (string & {}) | null | undefined;
   inlineCohortCalculation?: InlineCohortCalculation | (string & {}) | null | undefined;
+  /** Print the other filters of an events read as an explicit `PREWHERE` when its WHERE filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), so ClickHouse evaluates the classification after them and does not prepare it again for every part it reads. The rows returned do not change. A read that keeps only bots reads the columns it selects for every row the other filters keep. */
+  keepBotClassificationOutOfPrewhere?: boolean | null | undefined;
   materializationMode?: MaterializationMode | (string & {}) | null | undefined;
   /** Reuse eligible bounded event aggregates within one query execution. When unset, the server may enable it via the cloud feature flag. */
   materializeRepeatedCTEs?: boolean | null | undefined;
@@ -8238,6 +8242,8 @@ export interface ChartSettings {
   scatter?: ScatterChartSettings | null | undefined;
   seriesBreakdownColumn?: string | null | undefined;
   showAnnotations?: boolean | null | undefined;
+  /** Dashes each line and area series into its last point, for a last row whose period is still in progress. */
+  showLastPointAsIncomplete?: boolean | null | undefined;
   showLegend?: boolean | null | undefined;
   showMovingAverage?: boolean | null | undefined;
   showNullsAsZero?: boolean | null | undefined;
@@ -8432,6 +8438,7 @@ export interface BIPaneSettings {
   /** Calculate reference lines from each pane or from all returned worksheet marks. */
   referenceLines?: ReferenceLines | (string & {}) | null | undefined;
 }
+export type PivotInitialState = "expanded" | "collapsed";
 export type BIConditionGroupFiltersList = Array<string>;
 export type BIConditionGroupGroupsList = Array<BIConditionGroup>;
 export type Operator1 = "AND" | "OR";
@@ -8540,6 +8547,8 @@ export interface BIConfig {
   missingDates?: MissingDates | (string & {}) | null | undefined;
   /** Split the returned groups into charts using these ordered dimension IDs. */
   panes?: BIPaneSettings | null | undefined;
+  /** Initial state of row and column groups, including on dashboard tiles. Unset means expanded. */
+  pivotInitialState?: PivotInitialState | (string & {}) | null | undefined;
   /** Executable catalog query snapshot. Dates and grouping belong to the definition, not the shelves. */
   querySnapshot?: HogQLQuery | null | undefined;
   resultFilterGroup?: BIConditionGroup | null | undefined;
@@ -10166,7 +10175,7 @@ export const createInsightsSharingPassword: API.OperationMethod<
 }));
 
 export type CreateInsightsViewedError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Record that the current user has just viewed one or more insights. Submitted ids that do not belong to the current project or that point at deleted insights are silently dropped, as are views from impersonated staff-support sessions. Returns 201 on success regardless of how many ids were retained. */
+/** Record that the current user has just viewed one or more insights. Submitted ids that do not belong to the current project, that point at deleted insights, or that point at insights the current user cannot view are silently dropped, as are views from impersonated staff-support sessions. Returns 201 on success regardless of how many ids were retained. */
 export const createInsightsViewed: API.OperationMethod<
   CreateInsightsViewedRequest,
   CreateInsightsViewedResponse,
@@ -10219,7 +10228,7 @@ export const getInsightsActivity: API.OperationMethod<
 }));
 
 export type GetInsightsAllActivityError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Project-wide audit trail across all insights -- who created, edited, deleted, or restored insights, what changed (with before/after diffs), and when. Useful for surfacing what people (or agents) have been working on recently. */
+/** Project-wide audit trail across all insights the current user can view -- who created, edited, deleted, or restored insights, what changed (with before/after diffs), and when. Useful for surfacing what people (or agents) have been working on recently. */
 export const getInsightsAllActivity: API.OperationMethod<
   GetInsightsAllActivityRequest,
   ActivityLogPaginatedResponse,
