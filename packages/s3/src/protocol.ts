@@ -89,6 +89,7 @@ import {
   getAwsAuthSigv4,
   getProtocol,
   hasHttpPayload,
+  hasNoAuth,
   isStreamingType,
   type ProtocolAnnotationValue,
   protocolSymbol,
@@ -133,6 +134,8 @@ interface Prepared {
   readonly sigv4: { name: string } | undefined;
   /** Legacy SigV2 (SimpleDB only) -- signs via body parameters, no header. */
   readonly sigv2: AwsAuthSigv2Trait | undefined;
+  /** The model lists no auth scheme for the operation: it is sent unsigned. */
+  readonly noAuth: boolean;
   readonly serviceSdkId: string | undefined;
   readonly resolveEndpoint: ReturnType<typeof makeEndpointResolver>;
   /**
@@ -183,6 +186,7 @@ const prepare = (config: API.ProtocolOperationConfig): Prepared => {
     ownErrors: config.errors?.length ?? 0,
     sigv4: getAwsAuthSigv4(inputAst),
     sigv2: getAwsAuthSigv2(inputAst),
+    noAuth: hasNoAuth(inputAst),
     serviceSdkId,
     resolveEndpoint: makeEndpointResolver(op),
     textBody:
@@ -416,6 +420,19 @@ const toHttpRequest = (
   // For streaming bodies, we can't compute a hash
   // so we use UNSIGNED-PAYLOAD and don't pass the body to the signer
   const isStreamingBody = isStreamBody(resolvedRequest.body);
+  if (prepared.noAuth) {
+    // Lower-case names, as the signer returns them: `httpRequestOf` reads
+    // `content-type` and `content-length` by that name.
+    const headers: Record<string, string> = {};
+    for (const name of Object.keys(resolvedRequest.headers)) {
+      headers[name.toLowerCase()] = resolvedRequest.headers[name]!;
+    }
+    return httpRequestOf(
+      { method: resolvedRequest.method, url: `${endpoint}${fullPath}`, headers },
+      resolvedRequest.body,
+      isStreamingBody,
+    );
+  }
   // Check if content-sha256 header is already set (e.g., by checksum middleware)
   // Check if service provides its own checksum (e.g., EBS x-amz-Checksum header)
   // In this case, the body should not be included in SigV4 signing

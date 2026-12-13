@@ -17,11 +17,13 @@ import * as Credentials from "../src/credentials.ts";
 import * as Endpoint from "../src/endpoint.ts";
 import { AwsProtocol } from "../src/protocol.ts";
 import * as Retry from "../src/retry.ts";
+import * as CognitoIdentity from "../src/services/cognito-identity.ts";
 import * as DynamoDB from "../src/services/dynamodb.ts";
 import * as EC2 from "../src/services/ec2.ts";
 import * as KMS from "../src/services/kms.ts";
 import * as Lambda from "../src/services/lambda.ts";
 import * as S3 from "../src/services/s3.ts";
+import * as SSOOIDC from "../src/services/sso-oidc.ts";
 import * as STS from "../src/services/sts.ts";
 
 interface Canned {
@@ -302,4 +304,55 @@ describe("S3 InvalidAccessKeyId", () => {
       expect((exit as { value: { _tag: string } }).value._tag).toBe("InvalidAccessKeyId");
     });
   }
+});
+
+describe("operations whose model lists no auth scheme (smithy.api#auth: [])", () => {
+  const headersOf = async (call: () => Effect.Effect<unknown, unknown, any>) => {
+    const { sent } = await run(() => Effect.exit(call()), { status: 200, body: "{}" });
+    expect(sent.length).toBe(1);
+    return (sent[0] as { headers: Record<string, string> }).headers;
+  };
+
+  for (const [name, call, contentType] of [
+    [
+      "SSO OIDC createToken (restJson1)",
+      () =>
+        SSOOIDC.createToken({
+          clientId: "client",
+          clientSecret: "secret",
+          grantType: "refresh_token",
+          refreshToken: "refresh",
+        }),
+      "application/json",
+    ],
+    [
+      "Cognito Identity getId (awsJson1_1)",
+      () => CognitoIdentity.getId({ IdentityPoolId: "us-west-2:pool" }),
+      "application/x-amz-json-1.1",
+    ],
+    [
+      "STS assumeRoleWithWebIdentity (awsQuery)",
+      () =>
+        STS.assumeRoleWithWebIdentity({
+          RoleArn: "arn:aws:iam::123456789012:role/r",
+          RoleSessionName: "s",
+          WebIdentityToken: "a.b.c",
+        }),
+      "application/x-www-form-urlencoded",
+    ],
+  ] as const) {
+    test(`${name} is sent without a signature`, async () => {
+      const headers = await headersOf(call);
+      expect(headers.authorization).toBeUndefined();
+      expect(headers["x-amz-date"]).toBeUndefined();
+      expect(headers["x-amz-security-token"]).toBeUndefined();
+      expect(headers["content-type"]).toBe(contentType);
+    });
+  }
+
+  test("an operation of the same service without the mark is signed", async () => {
+    const headers = await headersOf(() => STS.getCallerIdentity({}));
+    expect(headers.authorization).toMatch(/^AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE\//);
+    expect(headers["x-amz-security-token"]).toBe("token");
+  });
 });

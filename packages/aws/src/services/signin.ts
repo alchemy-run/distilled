@@ -1359,6 +1359,7 @@ function __c4(j: number): any {
             ver,
             rules,
             T.StaticContextParams({ IsControlPlane: { value: false } }),
+            T.NoAuth(),
           ),
         ),
       ).annotate({ identifier: "CreateOAuth2TokenRequest" });
@@ -1440,6 +1441,7 @@ function __c6(j: number): any {
               ver,
               rules,
               T.StaticContextParams({ IsOAuthEndpoint: { value: true } }),
+              T.NoAuth(),
             ),
           ),
       ).annotate({ identifier: "CreateOAuth2TokenWithTokenExchangeRequest" });

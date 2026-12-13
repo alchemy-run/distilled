@@ -544,7 +544,17 @@ function __c0(j: number): any {
           scope: S.optional(__S(4, __c1, 0)),
           redirectUri: S.optional(S.String),
           codeVerifier: S.optional(SensitiveString),
-        }).pipe(T.all(T.Http({ method: "POST", uri: "/token" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/token" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.NoAuth(),
+          ),
+        ),
       ).annotate({ identifier: "CreateTokenRequest" });
     case 1:
       return S.suspend(() =>
@@ -616,7 +626,15 @@ function __c3(j: number): any {
           issuerUrl: S.optional(S.String),
           entitledApplicationArn: S.optional(S.String),
         }).pipe(
-          T.all(T.Http({ method: "POST", uri: "/client/register" }), svc, auth, proto, ver, rules),
+          T.all(
+            T.Http({ method: "POST", uri: "/client/register" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+            T.NoAuth(),
+          ),
         ),
       ).annotate({ identifier: "RegisterClientRequest" });
     case 1:
@@ -644,6 +662,7 @@ function __c4(j: number): any {
             proto,
             ver,
             rules,
+            T.NoAuth(),
           ),
         ),
       ).annotate({ identifier: "StartDeviceAuthorizationRequest" });

@@ -11952,7 +11952,7 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "DeleteUserRequest" });
   }
@@ -11962,7 +11962,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ UserAttributeNames: __S(4992, __c156, 0), AccessToken: SensitiveString }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "DeleteUserAttributesRequest" });
   }
@@ -12024,7 +12024,7 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString, CredentialId: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "DeleteWebAuthnCredentialRequest" });
   }
@@ -12259,7 +12259,7 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: S.optional(SensitiveString), DeviceKey: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "ForgetDeviceRequest" });
   }
@@ -12275,7 +12275,9 @@ function __c56(j: number): any {
           Username: SensitiveString,
           AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "ForgotPasswordRequest" });
   }
 }
@@ -12377,7 +12379,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ DeviceKey: S.String, AccessToken: S.optional(SensitiveString) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "GetDeviceRequest" });
   }
@@ -12502,7 +12504,9 @@ function __c70(j: number): any {
           ClientSecret: S.optional(SensitiveString),
           DeviceKey: S.optional(S.String),
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "GetTokensFromRefreshTokenRequest" });
     case 1:
       return S.suspend(() =>
@@ -12545,7 +12549,7 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "GetUserRequest" });
     case 1:
@@ -12568,7 +12572,9 @@ function __c74(j: number): any {
           AccessToken: SensitiveString,
           AttributeName: S.String,
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "GetUserAttributeVerificationCodeRequest" });
   }
 }
@@ -12577,7 +12583,7 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "GetUserAuthFactorsRequest" });
   }
@@ -12682,7 +12688,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "GlobalSignOutRequest" });
   }
@@ -12699,7 +12705,9 @@ function __c83(j: number): any {
           AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
           UserContextData: S.optional(__S(6464, __c202, 0)),
           Session: S.optional(SensitiveString),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "InitiateAuthRequest" });
   }
 }
@@ -12780,7 +12788,9 @@ function __c87(j: number): any {
           AccessToken: SensitiveString,
           Limit: S.optional(S.Number),
           PaginationToken: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "ListDevicesRequest" });
   }
 }
@@ -13068,7 +13078,7 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString, NextToken: S.optional(S.String) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "ListUserSessionsRequest" });
   }
@@ -13100,7 +13110,9 @@ function __c103(j: number): any {
           AccessToken: SensitiveString,
           NextToken: S.optional(S.String),
           MaxResults: S.optional(S.Number),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "ListWebAuthnCredentialsRequest" });
     case 1:
       return S.suspend(() =>
@@ -13132,7 +13144,9 @@ function __c104(j: number): any {
           Username: SensitiveString,
           AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "ResendConfirmationCodeRequest" });
   }
 }
@@ -13148,7 +13162,9 @@ function __c105(j: number): any {
           AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
           UserContextData: S.optional(__S(6464, __c202, 0)),
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "RespondToAuthChallengeRequest" });
   }
 }
@@ -13161,7 +13177,9 @@ function __c106(j: number): any {
           ClientId: SensitiveString,
           ClientSecret: S.optional(SensitiveString),
           RevokeAssociatedSessions: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "RevokeTokenRequest" });
   }
 }
@@ -13173,7 +13191,9 @@ function __c107(j: number): any {
           AccessToken: SensitiveString,
           SessionId: S.String,
           RevokeAssociatedSessions: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "RevokeUserSessionRequest" });
   }
 }
@@ -13224,7 +13244,9 @@ function __c111(j: number): any {
           EmailMfaSettings: S.optional(__S(6016, __c188, 0)),
           WebAuthnMfaSettings: S.optional(__S(5984, __c187, 0)),
           AccessToken: SensitiveString,
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "SetUserMFAPreferenceRequest" });
   }
 }
@@ -13272,7 +13294,7 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString, MFAOptions: __S(4833, __c151, 1) }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "SetUserSettingsRequest" });
   }
@@ -13291,7 +13313,9 @@ function __c116(j: number): any {
           AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
           UserContextData: S.optional(__S(6464, __c202, 0)),
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "SignUpRequest" });
     case 1:
       return S.suspend(() =>
@@ -13329,7 +13353,7 @@ function __c119(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "StartWebAuthnRegistrationRequest" });
     case 1:
@@ -13378,7 +13402,9 @@ function __c123(j: number): any {
           EventId: S.String,
           FeedbackToken: SensitiveString,
           FeedbackValue: S.String,
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "UpdateAuthEventFeedbackRequest" });
   }
 }
@@ -13418,7 +13444,9 @@ function __c126(j: number): any {
           AccessToken: SensitiveString,
           DeviceKey: S.String,
           DeviceRememberedStatus: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "UpdateDeviceStatusRequest" });
   }
 }
@@ -13511,7 +13539,9 @@ function __c133(j: number): any {
           UserAttributes: __S(4801, __c150, 1),
           AccessToken: SensitiveString,
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "UpdateUserAttributesRequest" });
     case 1:
       return S.Array(__S(1856, __c58, 0));
@@ -13621,7 +13651,9 @@ function __c138(j: number): any {
           Session: S.optional(SensitiveString),
           UserCode: SensitiveString,
           FriendlyDeviceName: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "VerifySoftwareTokenRequest" });
     case 1:
       return S.suspend(() =>
@@ -13634,7 +13666,7 @@ function __c139(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString, AttributeName: S.String, Code: S.String }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "VerifyUserAttributeRequest" });
   }
@@ -14405,7 +14437,9 @@ function __c195(j: number): any {
         S.Struct({
           AccessToken: S.optional(SensitiveString),
           Session: S.optional(SensitiveString),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "AssociateSoftwareTokenRequest" });
     case 1:
       return S.suspend(() =>
@@ -14463,7 +14497,9 @@ function __c198(j: number): any {
           PreviousPassword: S.optional(SensitiveString),
           ProposedPassword: SensitiveString,
           AccessToken: SensitiveString,
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "ChangePasswordRequest" });
   }
 }
@@ -14472,7 +14508,7 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({ AccessToken: SensitiveString, Credential: S.Any }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "CompleteWebAuthnRegistrationRequest" });
   }
@@ -14490,7 +14526,9 @@ function __c200(j: number): any {
           DeviceKey: S.String,
           DeviceSecretVerifierConfig: S.optional(__S(6400, __c200, 0)),
           DeviceName: S.optional(S.String),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "ConfirmDeviceRequest" });
     case 2:
       return S.suspend(() =>
@@ -14511,7 +14549,9 @@ function __c201(j: number): any {
           AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
           UserContextData: S.optional(__S(6464, __c202, 0)),
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "ConfirmForgotPasswordRequest" });
   }
 }
@@ -14537,7 +14577,9 @@ function __c203(j: number): any {
           UserContextData: S.optional(__S(6464, __c202, 0)),
           ClientMetadata: S.optional(__S(4704, __c147, 0)),
           Session: S.optional(SensitiveString),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
       ).annotate({ identifier: "ConfirmSignUpRequest" });
     case 1:
       return S.suspend(() => S.Struct({ Session: S.optional(SensitiveString) }).pipe(ns)).annotate({
