@@ -82,9 +82,13 @@ export type AnthropicBetaCase1 =
   | "skills-2025-10-02"
   | "cache-diagnosis-2026-04-07"
   | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "platform-efs-attestation-2026-11-05"
   | "user-profiles-billing-2026-10-01";
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
 export type AnthropicBeta = string | AnthropicBetaCase1;
@@ -113,6 +117,24 @@ export interface BetaEnrollmentUrl {
 export type CreateUserProfileRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** How the platform uses the API on behalf of the entity this profile represents. `application`: the platform sells a product that uses the API behind the scenes, and the profile represents an individual end-user of that product. `passthrough`: the platform resells raw inference, and the profile identifies the resold-to company. */
 export type BetaUserProfileAccessType = "application" | "passthrough";
+/** The platform found the end customer in a version of the attestation key's eligibility list. */
+export interface BetaUserProfilePolicyAttestationListMatch {
+  type: string;
+  /** ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`. */
+  eligibility_list_id: string;
+}
+/** The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`. */
+export interface BetaUserProfilePolicyAttestationDefinition {
+  type: string;
+}
+/** A policy attestation to record and how the platform established it, discriminated by `type`: `list` or `policy`. */
+export type BetaUserProfilePolicyAttestationParams =
+  | BetaUserProfilePolicyAttestationListMatch
+  | BetaUserProfilePolicyAttestationDefinition;
+/** Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it. */
+export type CreateUserProfileRequestPolicyAttestationsMap = {
+  [key: string]: BetaUserProfilePolicyAttestationParams | null | undefined;
+};
 /** The status of the entity's account on the platform, as the platform states it: `active`; `suspended`, when the platform has restricted the account and may restore it; or `blocked`, when the platform has barred it. It records the platform's decision only. The statuses that Anthropic itself reports for the profile, such as its status in a program, are Anthropic's decisions and do not change with it. */
 export type BetaUserProfileExternalUserAccountStatus = "active" | "suspended" | "blocked";
 /** What kind of entity the profile represents, as the platform states it: `individual`, `business`, `non_profit` or `government`. */
@@ -146,19 +168,29 @@ export interface CreateUserProfileRequest {
   anthropicBeta?: CreateUserProfileRequestAnthropicBetaList | undefined;
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
-  /** Platform's own identifier for this user. Not enforced unique. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`. */
-  external_id?: string | null | undefined;
   /** Optional for all profiles. Real-world name of the entity this profile represents (company or individual); for a company the platform resells Claude access to (`access_type` `passthrough`), that company's name where known. Maximum 255 characters. */
   name?: string | null | undefined;
   /** How the platform uses the API for this entity. `application` (default): the profile represents an individual end-user of the platform's product. `passthrough`: the profile identifies a company the platform resells Claude access to. */
   access_type?: BetaUserProfileAccessType | (string & {}) | undefined;
-  /** When the entity this profile represents opened its account with the platform, in RFC 3339 format: for an `application` profile, when the end-user signed up; for a `passthrough` profile, when the company became the platform's customer. Must be a complete timestamp no more than 1 minute in the future. Optional. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`. */
-  external_user_onboarded_at?: string | undefined;
+  /** Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it. */
+  policy_attestations?: CreateUserProfileRequestPolicyAttestationsMap | undefined;
   /** Details about the entity this profile represents, as the platform states them. Every field is optional. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which take the top-level `external_id` (and, under `user-profiles-2026-08-18`, `external_user_onboarded_at`) instead. */
   external_user_details?: BetaUserProfileExternalUserDetailsParams | undefined;
   /** Free-form key-value data to attach to this user profile. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. Values must be non-empty strings. */
   metadata?: CreateUserProfileRequestMetadataMap | undefined;
 }
+/** The attestation was recorded without saying how it was established. */
+export type BetaUserProfilePolicyAttestationUnspecified =
+  BetaUserProfilePolicyAttestationDefinition;
+/** A recorded policy attestation and how the platform established it, discriminated by `type`: `list`, `policy` or `unspecified`. Treat a `type` you do not recognize as `unspecified`; more may be added. */
+export type BetaUserProfilePolicyAttestation =
+  | BetaUserProfilePolicyAttestationListMatch
+  | BetaUserProfilePolicyAttestationDefinition
+  | BetaUserProfilePolicyAttestationDefinition;
+/** Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds. */
+export type BetaUserProfilePolicyAttestationsMap = {
+  [key: string]: BetaUserProfilePolicyAttestation | undefined;
+};
 /** Details about the entity this profile represents, as the platform states them. Anthropic does not verify them. Every field is present, `null` until the platform supplies a value. */
 export interface BetaUserProfileExternalUserDetails {
   /** The platform's own reference for the entity. `null` until the platform supplies one. */
@@ -176,17 +208,106 @@ export interface BetaUserProfileExternalUserDetails {
   /** The platform-computed hash of the entity's email address. `null` until the platform supplies one. */
   email_hash: string | null;
 }
-/** Status of the trust grant. */
-export type BetaUserProfileTrustGrantStatus = "active" | "pending" | "rejected";
-/** The status of one trust grant on a user profile, listed in the profile's `trust_grants` map under the grant's name. */
-export interface BetaUserProfileTrustGrant {
-  /** Status of the trust grant. */
-  status: BetaUserProfileTrustGrantStatus;
+/** Anthropic's enforcement status of this profile: `unrestricted`, `pending`, `restricted` or `banned`. More values may be added; read a value you do not recognize as `restricted`. */
+export type BetaUserProfileEnforcementStatus = "unrestricted" | "pending" | "restricted" | "banned";
+/** Why Anthropic placed this enforcement action: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. More values may be added; read a value you do not recognize as `unspecified`. */
+export type BetaUserProfileEnforcementActionReason =
+  | "unsupported_region"
+  | "fraud_or_abuse"
+  | "high_harm"
+  | "usage_policy_violation"
+  | "account_compromise"
+  | "unspecified";
+/** The next step on this enforcement action: `verify` means the end user can clear the action by passing an identity check. More values may be added; read a value you do not recognize as `null`. */
+export type BetaUserProfileEnforcementActionNextStep = "verify";
+/** Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part. */
+export interface BetaUserProfileEnforcementActionRestriction {
+  type: string;
+  /** The action's ID (`enac_...`), stable while the action is open. */
+  id: string;
+  /** Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. */
+  reason: BetaUserProfileEnforcementActionReason;
+  /** The next step on the action: `verify` or `null`. `verify`: the end user can clear it now by passing an identity check. `null`: there is nothing the end user can do now to clear it, including while Anthropic reviews an identity check the end user submitted. */
+  action: BetaUserProfileEnforcementActionNextStep | null;
+  /** When Anthropic opened the action, in RFC 3339 format. */
+  opened_at: string;
+  /** When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`. */
+  expires_at: string | null;
 }
-/** Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight. */
-export type BetaUserProfileTrustGrantsMap = {
-  [key: string]: BetaUserProfileTrustGrant | undefined;
+/** Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again. */
+export interface BetaUserProfileEnforcementActionBan {
+  type: string;
+  /** The action's ID (`enac_...`), stable while the action is open. */
+  id: string;
+  /** Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. */
+  reason: BetaUserProfileEnforcementActionReason;
+  /** Always `null`: the end user cannot clear a ban. */
+  action: BetaUserProfileEnforcementActionNextStep | null;
+  /** When Anthropic opened the action, in RFC 3339 format. */
+  opened_at: string;
+  /** Always `null`: a ban has no end date. */
+  expires_at: string | null;
+}
+/** A limit Anthropic has placed on the entity this profile represents and not yet resolved, discriminated by `type`: `restriction` or `ban`. More types may be added; read a `type` you do not recognize as `restriction`. */
+export type BetaUserProfileEnforcementAction =
+  | BetaUserProfileEnforcementActionRestriction
+  | BetaUserProfileEnforcementActionBan;
+/** The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers. */
+export type BetaUserProfileEnforcementActionsList = Array<BetaUserProfileEnforcementAction>;
+/** A user profile's status in a program. Each program's `status` field says what the values mean there. */
+export type BetaUserProfileProgramStatus = "active" | "pending" | "rejected";
+/** `active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile. */
+export type BetaUserProfileCyberTierStatus = "active" | "inactive";
+/** One tier of the Cyber Verification Program. */
+export interface BetaUserProfileCyberTier {
+  /** `active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile. */
+  status: BetaUserProfileCyberTierStatus;
+}
+/** The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Access) and `c` (Defense Access). A response reports either every tier or none. When it reports them, as retrieving the profile normally does, every tier has a key, whether or not it applies to the profile. When it does not, as in the list of user profiles, `tiers` is `{}`, which does not mean that the tiers are inactive. No tier implies another, so read the tier you need. Anthropic may add tiers; ignore a key you do not recognize. */
+export type BetaUserProfileCyberProgramTiersMap = {
+  [key: string]: BetaUserProfileCyberTier | undefined;
 };
+/** What a request that names the profile must allow to get the relaxed safeguards of the profile's `active` tiers. A field reads `true` when at least one of those tiers has the requirement and Anthropic has not waived it on that tier for the profile. A request that does not meet a requirement is still served, without the relaxed safeguards of the tiers that have it. The values differ between profiles and can change, so read them rather than assuming them. */
+export interface BetaUserProfileCyberRequirements {
+  /** Whether Anthropic must be able to retain the request's inference data. */
+  data_retention: boolean;
+  /** Whether Anthropic personnel must be allowed to review the data retained from the request. */
+  human_review: boolean;
+}
+/** A user profile's standing in the Cyber Verification Program, which relaxes cyber safeguards for requests that name the profile. */
+export interface BetaUserProfileCyberProgram {
+  /** `active` when at least one tier is `active`, or when the profile has the program's access to earlier models. That access is not a tier: a profile that has it alone reads `active` with every tier `inactive`, or with `tiers` `{}` on a response that does not report tiers. When nothing is `active`, `pending` means that an application or enrollment is under review, or that what Anthropic approved does not yet apply to this profile, and `rejected` means that the application or enrollment was declined. */
+  status: BetaUserProfileProgramStatus;
+  /** The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Access) and `c` (Defense Access). A response reports either every tier or none. When it reports them, as retrieving the profile normally does, every tier has a key, whether or not it applies to the profile. When it does not, as in the list of user profiles, `tiers` is `{}`, which does not mean that the tiers are inactive. No tier implies another, so read the tier you need. Anthropic may add tiers; ignore a key you do not recognize. */
+  tiers: BetaUserProfileCyberProgramTiersMap;
+  /** What a request that names the profile must allow to get the relaxed safeguards of every `active` tier. `null` when no tier is `active`, and wherever `tiers` is `{}`. */
+  requirements: BetaUserProfileCyberRequirements | null;
+}
+/** `active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step. */
+export type BetaUserProfileEfsFeatureStatus = "active" | "inactive";
+/** One feature of Enterprise Frontier Safeguards. */
+export interface BetaUserProfileEfsFeature {
+  /** `active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step. */
+  status: BetaUserProfileEfsFeatureStatus;
+}
+/** The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize. */
+export type BetaUserProfileEfsProgramFeaturesMap = {
+  [key: string]: BetaUserProfileEfsFeature | undefined;
+};
+/** A user profile's standing in Enterprise Frontier Safeguards, a program under which Anthropic approves the entity the profile represents and may approve any of the program's features. */
+export interface BetaUserProfileEfsProgram {
+  /** Anthropic's decision on the entity the profile represents: `pending` while it is awaited, `active` once Anthropic has approved the entity for the program, or `rejected` once Anthropic has declined or has removed the entity from the program. `active` does not mean that any one feature is approved: read the feature you need in `features`. */
+  status: BetaUserProfileProgramStatus;
+  /** The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize. */
+  features: BetaUserProfileEfsProgramFeaturesMap;
+}
+/** A user profile's standing in each program. A program is a set of capabilities or exemptions that Anthropic approves for the entity the profile represents. A program reads `null` when the profile has no status in it, when the caller's organization is not entitled to read programs, or when the response does not report that program. Retrieving the profile reports every program. Anthropic may add programs; ignore a key you do not recognize. */
+export interface BetaUserProfilePrograms {
+  /** The profile's standing in the Cyber Verification Program. `null` when the profile has no status in it. Only retrieving the profile gives the full answer: a list or update response can show `null`, or a status other than `active`, for a profile that reads `active` when retrieved. */
+  cyber: BetaUserProfileCyberProgram | null;
+  /** The profile's standing in Enterprise Frontier Safeguards. `null` unless the platform's attestation for the program is in place on this profile, or the entity it represents has applied to the program. A list of user profiles does not report this program: there it reads `null` for every profile, so retrieve the profile to read it. */
+  efs: BetaUserProfileEfsProgram | null;
+}
 /** Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
 export type BetaUserProfileMetadataMap = { [key: string]: string | undefined };
 /** A record of an entity that the platform serves through the API, such as an end-user of the platform's product or a company that the platform resells Claude access to. A Messages, Message Batches or token counting request can send a profile's `id` in the `anthropic-user-profile-id` header to attribute the request to that entity. */
@@ -195,18 +316,20 @@ export interface BetaUserProfile {
   id: string;
   /** Object type. Always `user_profile`. */
   type: string;
-  /** Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`. */
-  external_id?: string | null | undefined;
   /** Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one. */
   name: string | null;
   /** How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header. */
-  access_type?: BetaUserProfileAccessType | undefined;
-  /** When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`. */
-  external_user_onboarded_at?: string | null | undefined;
+  access_type: BetaUserProfileAccessType;
+  /** Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds. */
+  policy_attestations: BetaUserProfilePolicyAttestationsMap;
   /** Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`. */
-  external_user_details?: BetaUserProfileExternalUserDetails | undefined;
-  /** Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight. */
-  trust_grants: BetaUserProfileTrustGrantsMap;
+  external_user_details: BetaUserProfileExternalUserDetails;
+  /** Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers. */
+  enforcement_status: BetaUserProfileEnforcementStatus;
+  /** The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers. */
+  enforcement_actions: BetaUserProfileEnforcementActionsList;
+  /** The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead. */
+  programs: BetaUserProfilePrograms;
   /** When this user profile was created, in RFC 3339 format. */
   created_at: string;
   /** Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
@@ -217,9 +340,7 @@ export interface BetaUserProfile {
 /** Optional header to specify the beta version(s) you want to use. */
 export type CreateUserProfileActionUrlRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** The end-user that the profile represents enrolls in a program. */
-export interface BetaUserProfileEnrollEndUserAction {
-  type: string;
-}
+export type BetaUserProfileEnrollEndUserAction = BetaUserProfilePolicyAttestationDefinition;
 export interface CreateUserProfileActionUrlRequest {
   /** The ID of the user profile the action is for (`uprof_...`). */
   user_profile_id: string;
@@ -230,7 +351,7 @@ export interface CreateUserProfileActionUrlRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
   /** The action that the person who opens the URL takes. */
-  action: BetaUserProfileEnrollEndUserAction;
+  action: BetaUserProfilePolicyAttestationDefinition;
 }
 /** A URL to give to the person who takes the requested action. */
 export interface BetaUserProfileActionUrl {
@@ -258,6 +379,51 @@ export interface BetaDeletedUserProfile {
   id: string;
   /** Object type. Always `user_profile_deleted`. */
   type: string;
+}
+/** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+export type DownloadEligibilityListRequestAnthropicBetaList = Array<AnthropicBeta>;
+export interface DownloadEligibilityListRequest {
+  /** The ID of the version whose file to download (`elst_...`). */
+  eligibility_list_id: string;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+  /** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+  anthropicBeta?: DownloadEligibilityListRequestAnthropicBetaList | undefined;
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  anthropicWorkspaceId?: string | undefined;
+}
+export interface DownloadEligibilityListResponse {}
+/** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+export type GetEligibilityListRequestAnthropicBetaList = Array<AnthropicBeta>;
+export interface GetEligibilityListRequest {
+  /** The ID of the version to read (`elst_...`). */
+  eligibility_list_id: string;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+  /** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+  anthropicBeta?: GetEligibilityListRequestAnthropicBetaList | undefined;
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  anthropicWorkspaceId?: string | undefined;
+}
+/** The length and hash of a version's file: of the file itself, not of a compressed transfer. */
+export interface BetaEligibilityListFile {
+  /** The file's length in bytes. */
+  size_bytes: number;
+  /** The SHA-256 of the file's bytes, as 64 lowercase hexadecimal characters. */
+  sha256: string;
+}
+/** One version of an eligibility list: the organizations that Anthropic has determined meet the definition in one of its policies. Each version is complete, is one file, and never changes. */
+export interface BetaEligibilityList {
+  /** Object type. Always `eligibility_list`. */
+  type: string;
+  /** Unique identifier for this version, prefixed `elst_`. Each version of a list has a new one. */
+  id: string;
+  /** The policy attestation key that names this version's list. */
+  policy: string;
+  /** The length and hash of this version's file, for checking a downloaded copy. */
+  file: BetaEligibilityListFile;
+  /** When Anthropic published this version, in RFC 3339 format. */
+  created_at: string;
 }
 /** This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header. */
 export type GetGoogleManagedDataControlsRequestAnthropicBetaList = Array<AnthropicBeta>;
@@ -523,10 +689,38 @@ export interface GetUserProfileRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+export type ListEligibilityListsRequestAnthropicBetaList = Array<AnthropicBeta>;
+export interface ListEligibilityListsRequest {
+  /** The policy attestation key that names the list. A value that names no list returns no versions. */
+  policy: string;
+  /** The cursor for the page to return, taken from `next_page` in a previous response. Leave it out to get the first page. */
+  page?: string | undefined;
+  /** The maximum number of versions to return, from 1 to 1000. Defaults to 20. */
+  limit?: number | undefined;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+  /** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+  anthropicBeta?: ListEligibilityListsRequestAnthropicBetaList | undefined;
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  anthropicWorkspaceId?: string | undefined;
+}
+/** Versions on this page. */
+export type BetaListEligibilityListsResponseDataList = Array<BetaEligibilityList>;
+/** A page of eligibility list versions, newest first. */
+export interface BetaListEligibilityListsResponse {
+  /** Versions on this page. */
+  data: BetaListEligibilityListsResponseDataList;
+  /** Cursor for the next page, or `null` when there are no more results. */
+  next_page: string | null;
+}
 /** The direction that a list of user profiles is sorted in. */
 export type BetaUserProfileListOrder = "asc" | "desc";
 /** Sort field for listing user profiles: `created_at` (default) or `name` (case-insensitive; profiles without a name sort last). */
 export type BetaUserProfileListOrderBy = "created_at" | "name";
+export type ListUserProfilesRequestEnforcementStatusList = Array<
+  BetaUserProfileEnforcementStatus | (string & {})
+>;
 /** Optional header to specify the beta version(s) you want to use. */
 export type ListUserProfilesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListUserProfilesRequest {
@@ -538,6 +732,8 @@ export interface ListUserProfilesRequest {
   order?: BetaUserProfileListOrder | (string & {}) | undefined;
   /** The field to sort user profiles by, in the direction that `order` sets. Defaults to `created_at`. */
   order_by?: BetaUserProfileListOrderBy | (string & {}) | undefined;
+  /** Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment. */
+  enforcement_status__?: ListUserProfilesRequestEnforcementStatusList | undefined;
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
   /** Optional header to specify the beta version(s) you want to use. */
@@ -557,7 +753,7 @@ export interface BetaListUserProfilesResponse {
 /** This endpoint is in beta: requests must send `google-managed-data-controls-2026-09-01` in this header. */
 export type UpdateGoogleManagedDataControlsRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Turns the control off and removes every region's key. */
-export type BetaGoogleManagedCmekDisabledParams = BetaUserProfileEnrollEndUserAction;
+export type BetaGoogleManagedCmekDisabledParams = BetaUserProfilePolicyAttestationDefinition;
 export type BetaGoogleManagedCmekEnabledParamsExternalKeyIdsMap = {
   [key: string]: string | null | undefined;
 };
@@ -569,10 +765,10 @@ export interface BetaGoogleManagedCmekEnabledParams {
 }
 /** How to set the `cmek` control, discriminated by `type`. */
 export type BetaGoogleManagedCmekControlParams =
-  | BetaUserProfileEnrollEndUserAction
+  | BetaUserProfilePolicyAttestationDefinition
   | BetaGoogleManagedCmekEnabledParams;
 /** Turns the control off and removes every region's bucket. */
-export type BetaGoogleManagedStorageDisabledParams = BetaUserProfileEnrollEndUserAction;
+export type BetaGoogleManagedStorageDisabledParams = BetaUserProfilePolicyAttestationDefinition;
 /** The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket. */
 export type BetaGoogleManagedStorageEnabledParamsBucketsMap = {
   [key: string]: BetaGoogleManagedBucketReference | null | undefined;
@@ -585,7 +781,7 @@ export interface BetaGoogleManagedStorageEnabledParams {
 }
 /** How to set the `storage` control, discriminated by `type`. */
 export type BetaGoogleManagedStorageControlParams =
-  | BetaUserProfileEnrollEndUserAction
+  | BetaUserProfilePolicyAttestationDefinition
   | BetaGoogleManagedStorageEnabledParams;
 export interface UpdateGoogleManagedDataControlsRequest {
   /** The ID of the user profile whose Google-managed data controls to update (`uprof_...`). */
@@ -605,6 +801,10 @@ export interface UpdateGoogleManagedDataControlsRequest {
 export type UpdateUserProfileRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key, set its value to an empty string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. */
 export type UpdateUserProfileRequestMetadataMap = { [key: string]: string | undefined };
+/** Policy attestations to merge into the stored set, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation, and replaces the stored value whole. A key sent with `null` is withdrawn. Keys not provided are left unchanged. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it. */
+export type UpdateUserProfileRequestPolicyAttestationsMap = {
+  [key: string]: BetaUserProfilePolicyAttestationParams | null | undefined;
+};
 export interface UpdateUserProfileRequest {
   /** The ID of the user profile to update (`uprof_...`). */
   user_profile_id: string;
@@ -614,16 +814,14 @@ export interface UpdateUserProfileRequest {
   anthropicBeta?: UpdateUserProfileRequestAnthropicBetaList | undefined;
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
-  /** If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`. */
-  external_id?: string | null | undefined;
   /** Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key, set its value to an empty string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. */
   metadata?: UpdateUserProfileRequestMetadataMap | undefined;
   /** If present, replaces the stored name. Omit to leave unchanged. Maximum 255 characters. */
   name?: string | null | undefined;
   /** If present, replaces the stored access type. Omit to leave unchanged. */
   access_type?: BetaUserProfileAccessType | (string & {}) | null | undefined;
-  /** If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`. */
-  external_user_onboarded_at?: string | undefined;
+  /** Policy attestations to merge into the stored set, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation, and replaces the stored value whole. A key sent with `null` is withdrawn. Keys not provided are left unchanged. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it. */
+  policy_attestations?: UpdateUserProfileRequestPolicyAttestationsMap | undefined;
   /** Details about the entity this profile represents, as the platform states them. Each field sent replaces the stored value; omit a field to leave it unchanged. Once set, a value cannot be cleared and `null` is rejected. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers. */
   external_user_details?: BetaUserProfileExternalUserDetailsParams | undefined;
 }
@@ -653,8 +851,8 @@ export const createUserProfile: API.OperationMethod<
   CreateUserProfileError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateUserProfileRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<BetaUserProfile>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateUserProfileRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<BetaUserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -671,8 +869,8 @@ export const createUserProfileActionUrl: API.OperationMethod<
   CreateUserProfileActionUrlError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c5, 1) as any as S.Schema<CreateUserProfileActionUrlRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<BetaUserProfileActionUrl>,
+  input: __S(113, __c7, 1) as any as S.Schema<CreateUserProfileActionUrlRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<BetaUserProfileActionUrl>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -689,14 +887,50 @@ export const deleteUserProfile: API.OperationMethod<
   DeleteUserProfileError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteUserProfileRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<BetaDeletedUserProfile>,
+  input: __S(128, __c8, 0) as any as S.Schema<DeleteUserProfileRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<BetaDeletedUserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteUserProfile",
+}));
+
+export type DownloadEligibilityListError = AnthropicOpError;
+/** Download Eligibility List Download the file of one version of an eligibility list. Compare the copy's length and SHA-256 with the version's `file.size_bytes` and `file.sha256`, and download again if either differs. Only platforms that Anthropic has approved for this can call it. */
+export const downloadEligibilityList: API.OperationMethod<
+  DownloadEligibilityListRequest,
+  DownloadEligibilityListResponse,
+  DownloadEligibilityListError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<DownloadEligibilityListRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<DownloadEligibilityListResponse>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DownloadEligibilityList",
+}));
+
+export type GetEligibilityListError = AnthropicOpError;
+/** Get Eligibility List Read one version of an eligibility list. Only platforms that Anthropic has approved for this can call it. */
+export const getEligibilityList: API.OperationMethod<
+  GetEligibilityListRequest,
+  BetaEligibilityList,
+  GetEligibilityListError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<GetEligibilityListRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<BetaEligibilityList>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEligibilityList",
 }));
 
 export type GetGoogleManagedDataControlsError = AnthropicOpError;
@@ -707,8 +941,8 @@ export const getGoogleManagedDataControls: API.OperationMethod<
   GetGoogleManagedDataControlsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetGoogleManagedDataControlsRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<BetaGoogleManagedDataControls>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetGoogleManagedDataControlsRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<BetaGoogleManagedDataControls>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -725,8 +959,8 @@ export const getUserProfile: API.OperationMethod<
   GetUserProfileError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetUserProfileRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<BetaUserProfile>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetUserProfileRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<BetaUserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -734,6 +968,35 @@ export const getUserProfile: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetUserProfile",
 }));
+
+export type ListEligibilityListsError = AnthropicOpError;
+/** List Eligibility Lists List the versions of the eligibility list that `policy` names, newest first. To learn whether the newest version has changed from the one you hold, send `limit=1` and compare the `id`. Only platforms that Anthropic has approved for this can call it. */
+export const listEligibilityLists: API.PaginatedOperationMethod<
+  ListEligibilityListsRequest,
+  BetaListEligibilityListsResponse,
+  ListEligibilityListsError,
+  AnthropicOpContext,
+  BetaEligibilityList
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(240, __c15, 0) as any as S.Schema<ListEligibilityListsRequest>,
+    output: __S(242, __c15, 2) as any as S.Schema<BetaListEligibilityListsResponse>,
+    errors: [],
+    serviceErrors: AnthropicServiceErrors,
+    protocol: AnthropicProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListEligibilityLists",
+    pagination: {
+      mode: "cursor",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type ListUserProfilesError = AnthropicOpError;
 /** List User Profiles List the user profiles in your organization, newest first by default. See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/user-profiles) for how to set up and manage profiles. */
@@ -745,8 +1008,8 @@ export const listUserProfiles: API.PaginatedOperationMethod<
   BetaUserProfile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<ListUserProfilesRequest>,
-    output: __S(82, __c10, 2) as any as S.Schema<BetaListUserProfilesResponse>,
+    input: __S(257, __c16, 1) as any as S.Schema<ListUserProfilesRequest>,
+    output: __S(259, __c16, 3) as any as S.Schema<BetaListUserProfilesResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -772,8 +1035,8 @@ export const updateGoogleManagedDataControls: API.OperationMethod<
   UpdateGoogleManagedDataControlsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<UpdateGoogleManagedDataControlsRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<BetaGoogleManagedDataControls>,
+  input: __S(80, __c5, 0) as any as S.Schema<UpdateGoogleManagedDataControlsRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<BetaGoogleManagedDataControls>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -790,8 +1053,8 @@ export const updateUserProfile: API.OperationMethod<
   UpdateUserProfileError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<UpdateUserProfileRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<BetaUserProfile>,
+  input: __S(96, __c6, 0) as any as S.Schema<UpdateUserProfileRequest>,
+  output: __S(74, __c4, 10) as any as S.Schema<BetaUserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -808,7 +1071,7 @@ function __c0(j: number): any {
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -840,14 +1103,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          external_id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           access_type: S.optional(S.String),
-          external_user_onboarded_at: S.optional(S.String),
-          external_user_details: S.optional(__S(32, __c4, 0)),
-          metadata: S.optional(__S(24, __c3, 0)),
+          policy_attestations: S.optional(__S(48, __c3, 0)),
+          external_user_details: S.optional(__S(49, __c3, 1)),
+          metadata: S.optional(__S(64, __c4, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/user_profiles", code: 200 })),
       ).annotate({ identifier: "CreateUserProfileRequest" });
   }
@@ -855,48 +1117,8 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          reference_id: S.NullOr(S.String),
-          onboarded_at: S.NullOr(S.String),
-          account_status: S.NullOr(S.String),
-          entity_type: S.NullOr(S.String),
-          country: S.NullOr(S.String),
-          name_hash: S.NullOr(S.String),
-          email_hash: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "BetaUserProfileExternalUserDetails" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-        }),
-      ).annotate({ identifier: "BetaUserProfileTrustGrant" });
-    case 3:
-      return S.Record(S.String, __S(26, __c3, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          type: S.String,
-          external_id: S.optional(S.NullOr(S.String)),
-          name: S.NullOr(S.String),
-          access_type: S.optional(S.String),
-          external_user_onboarded_at: S.optional(S.NullOr(S.String)),
-          external_user_details: S.optional(__S(25, __c3, 1)),
-          trust_grants: __S(27, __c3, 3),
-          created_at: S.String,
-          metadata: __S(24, __c3, 0),
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "BetaUserProfile" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           reference_id: S.optional(S.NullOr(S.String)),
@@ -910,22 +1132,137 @@ function __c4(j: number): any {
       ).annotate({ identifier: "BetaUserProfileExternalUserDetailsParams" });
   }
 }
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.Record(S.String, S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          reference_id: S.NullOr(S.String),
+          onboarded_at: S.NullOr(S.String),
+          account_status: S.NullOr(S.String),
+          entity_type: S.NullOr(S.String),
+          country: S.NullOr(S.String),
+          name_hash: S.NullOr(S.String),
+          email_hash: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaUserProfileExternalUserDetails" });
+    case 3:
+      return S.Array(S.Unknown);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+        }),
+      ).annotate({ identifier: "BetaUserProfileCyberTier" });
+    case 5:
+      return S.Record(S.String, __S(68, __c4, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data_retention: S.Boolean,
+          human_review: S.Boolean,
+        }),
+      ).annotate({ identifier: "BetaUserProfileCyberRequirements" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          tiers: __S(69, __c4, 5),
+          requirements: S.NullOr(__S(70, __c4, 6)),
+        }),
+      ).annotate({ identifier: "BetaUserProfileCyberProgram" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          features: __S(69, __c4, 5),
+        }),
+      ).annotate({ identifier: "BetaUserProfileEfsProgram" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          cyber: S.NullOr(__S(71, __c4, 7)),
+          efs: S.NullOr(__S(72, __c4, 8)),
+        }),
+      ).annotate({ identifier: "BetaUserProfilePrograms" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          name: S.NullOr(S.String),
+          access_type: S.String,
+          policy_attestations: __S(65, __c4, 1),
+          external_user_details: __S(66, __c4, 2),
+          enforcement_status: S.String,
+          enforcement_actions: __S(67, __c4, 3),
+          programs: __S(73, __c4, 9),
+          created_at: S.String,
+          metadata: __S(64, __c4, 0),
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "BetaUserProfile" });
+  }
+}
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_profile_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+          cmek: S.optional(S.Unknown),
+          storage: S.optional(S.Unknown),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/user_profiles/{user_profile_id}/providers/google/data_controls",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateGoogleManagedDataControlsRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_profile_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+          metadata: S.optional(__S(64, __c4, 0)),
+          name: S.optional(S.NullOr(S.String)),
+          access_type: S.optional(S.NullOr(S.String)),
+          policy_attestations: S.optional(__S(48, __c3, 0)),
+          external_user_details: S.optional(__S(49, __c3, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/user_profiles/{user_profile_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateUserProfileRequest" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
         }),
-      ).annotate({ identifier: "BetaUserProfileEnrollEndUserAction" });
+      ).annotate({ identifier: "BetaUserProfilePolicyAttestationDefinition" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          action: __S(40, __c5, 0),
+          action: __S(112, __c7, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -944,14 +1281,14 @@ function __c5(j: number): any {
       ).annotate({ identifier: "BetaUserProfileActionUrl" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/v1/user_profiles/{user_profile_id}", code: 200 }),
@@ -966,14 +1303,77 @@ function __c6(j: number): any {
       ).annotate({ identifier: "BetaDeletedUserProfile" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          eligibility_list_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DownloadEligibilityListRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "DownloadEligibilityListResponse",
+      });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          eligibility_list_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/user_profiles/eligibility_lists/{eligibility_list_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetEligibilityListRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          size_bytes: S.Number,
+          sha256: S.String,
+        }),
+      ).annotate({ identifier: "BetaEligibilityListFile" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          policy: S.String,
+          file: __S(176, __c11, 0),
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "BetaEligibilityList" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -985,7 +1385,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetGoogleManagedDataControlsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1000,82 +1400,71 @@ function __c8(j: number): any {
       ).annotate({ identifier: "BetaGoogleManagedDataControls" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/user_profiles/{user_profile_id}", code: 200 })),
       ).annotate({ identifier: "GetUserProfileRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policy: S.String.pipe(T.Query()),
+          page: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/user_profiles/eligibility_lists", code: 200 })),
+      ).annotate({ identifier: "ListEligibilityListsRequest" });
+    case 1:
+      return S.Array(__S(177, __c11, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(241, __c15, 1),
+          next_page: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaListEligibilityListsResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
+          enforcement_status__: S.optional(
+            __S(256, __c16, 0).pipe(T.Query("enforcement_status[]")),
+          ),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/user_profiles", code: 200 })),
       ).annotate({ identifier: "ListUserProfilesRequest" });
-    case 1:
-      return S.Array(__S(28, __c3, 4));
     case 2:
+      return S.Array(__S(74, __c4, 10));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(81, __c10, 1),
+          data: __S(258, __c16, 2),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaListUserProfilesResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_profile_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          cmek: S.optional(S.Unknown),
-          storage: S.optional(S.Unknown),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/user_profiles/{user_profile_id}/providers/google/data_controls",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateGoogleManagedDataControlsRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_profile_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          external_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(24, __c3, 0)),
-          name: S.optional(S.NullOr(S.String)),
-          access_type: S.optional(S.NullOr(S.String)),
-          external_user_onboarded_at: S.optional(S.String),
-          external_user_details: S.optional(__S(32, __c4, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/user_profiles/{user_profile_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateUserProfileRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
