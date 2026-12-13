@@ -6002,7 +6002,6 @@ export type ListMessagesResponseBodyList = Array<MessageResponse>;
 export type ListMessagesResponse = ListMessagesResponseBodyList | null;
 export interface ListMyConnectionsRequest {}
 export type ConnectedAccountProviders =
-  | "battlenet"
   | "bluesky"
   | "bungie"
   | "ebay"
@@ -6012,11 +6011,9 @@ export type ConnectedAccountProviders =
   | "instagram"
   | "letterboxd"
   | "mastodon"
-  | "leagueoflegends"
   | "paypal"
   | "playstation"
   | "reddit"
-  | "riotgames"
   | "roblox"
   | "skype"
   | "spotify"

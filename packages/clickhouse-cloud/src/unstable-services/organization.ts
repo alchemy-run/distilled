@@ -5,8 +5,10 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { ClickHouseCloudServiceErrors } from "../errors.ts";
+import { paginateCursor } from "../pagination.ts";
 import {
   ClickHouseCloudProtocol,
+  ClickHouseCloudPaginatedProtocol,
   type ClickHouseCloudOpError,
   type ClickHouseCloudOpContext,
 } from "../protocol.ts";
@@ -59,6 +61,8 @@ export interface ByocInfrastructureEnrollmentToken {
   token: string | Redacted.Redacted<string>;
   /** When the token expires. ISO-8601 */
   expiresAt: string;
+  /** URL the connector redeems the token at */
+  enrollEndpoint?: string | undefined;
 }
 export interface GetByocInfrastructureRequest {
   /** ID of the requested organization. */
@@ -100,41 +104,39 @@ export type ByocInfrastructureDetailsVpcAvailabilityZoneListList = Array<string>
 export type ByocInfrastructureDetailsByoVpcPrivateSubnetIdsList = Array<string>;
 /** Secondary IP range names pinned for pod IPs (GCP BYO-VPC only). Absent when all secondary ranges are used */
 export type ByocInfrastructureDetailsByoVpcPodCidrRangeNamesList = Array<string>;
-/** Availability zones the cluster spans */
+/** Availability zones as registered, in registration order. Absent when none were registered: the connector uses the zones of the cluster's private subnets */
 export type ByocReportedRestrictedFactsAvailabilityZonesList = Array<string>;
-/** Direct image mode only: IAM roles of the cluster nodes */
+/** Direct image mode only: IAM roles of the cluster nodes, in registration order */
 export type ByocReportedRestrictedFactsNodeRoleArnsList = Array<string>;
 export interface ByocReportedRestrictedFacts {
   /** Name of the EKS cluster the connector runs in */
-  clusterName?: string | undefined;
+  clusterName: string;
   /** Node group the platform components run on */
-  platformNodeGroup?: string | undefined;
-  /** Availability zones the cluster spans */
+  platformNodeGroup: string;
+  /** Availability zones as registered, in registration order. Absent when none were registered: the connector uses the zones of the cluster's private subnets */
   availabilityZones?: ByocReportedRestrictedFactsAvailabilityZonesList | undefined;
-  /** Prefix of the namespace each service runs in. Absent when the data plane reports none, in which case services use `ns-` */
-  namespacePrefix?: string | undefined;
+  /** Prefix of the namespace each service runs in */
+  namespacePrefix: string;
   /** Direct image mode only: IAM role of the connector executor */
   executorRoleArn?: string | undefined;
-  /** Direct image mode only: IAM roles of the cluster nodes */
+  /** Direct image mode only: IAM roles of the cluster nodes, in registration order */
   nodeRoleArns?: ByocReportedRestrictedFactsNodeRoleArnsList | undefined;
   /** How the connector pulls platform images: `direct` or `bundle` */
-  imageMode?: string | undefined;
+  imageMode: string;
   /** Bundle image mode only: OCI repository root holding the platform images */
   imageRegistry?: string | undefined;
-  /** S3 bucket services store data in */
+  /** S3 bucket services store data in. Optional only for data plane rows without storage: this API always registers it */
   dataBucket?: string | undefined;
-  /** S3 bucket services store backups in */
+  /** S3 bucket services store backups in. Optional only for data plane rows without storage: this API always registers it */
   backupBucket?: string | undefined;
-  /** IAM role services assume to reach the buckets */
+  /** IAM role services assume to reach the buckets. Optional only for data plane rows without storage: this API always registers it */
   storageRoleArn?: string | undefined;
-  /** Remote-write URL of the connector scraper */
+  /** Remote-write URL of the connector scraper. Absent when none was registered, which `enableMonitoring` false allows */
   scraperEndpoint?: string | undefined;
   /** Whether the monitoring components are installed */
-  enableMonitoring?: boolean | undefined;
-  /** Whether the volume snapshot controller is installed */
-  enableSnapshotController?: boolean | undefined;
+  enableMonitoring: boolean;
   /** Whether the ClickHouse autoscaler is installed */
-  enableAutoscaler?: boolean | undefined;
+  enableAutoscaler: boolean;
 }
 export interface ByocConnectorComponent {
   /** Connector component, e.g. scraper, executor or troubleshooter */
@@ -344,6 +346,38 @@ export interface ListOrganizationQuotasRequest {
 /** List of results. */
 export type ListOrganizationQuotasResponseBodyList = Array<OrganizationQuota>;
 export type ListOrganizationQuotasResponse = ListOrganizationQuotasResponseBodyList;
+export interface OrganizationRegionsGetListRequest {
+  /** ID of the requested organization. */
+  organizationId: string;
+  /** Maximum number of results to return. */
+  limit?: number | undefined;
+  /** Opaque cursor from a previous response's `nextCursor`, marking where to resume the list. */
+  cursor?: string | undefined;
+}
+export interface Region {
+  /** Region ID to pass as `region` when creating a service. A private region ID may not appear in the `region` enum of `POST /services`. The API still accepts it. */
+  id: string;
+  /** Cloud provider. One of 'aws', 'gcp', 'azure'. */
+  provider: string;
+  /** Display name of the region. */
+  name: string;
+  /** Whether this region takes new services from the organization. It is false when the region has limited capacity and only takes new services from organizations that already run a service there or were given access. It is also false when the organization's marketplace subscription limits it to another cloud provider. It does not check limits that apply to the whole organization, such as its service count. Creating a service also needs the control-plane:organization:create-service permission. */
+  canCreateService: boolean;
+}
+/** List of results. */
+export type OrganizationRegionsGetListResponseResultList = Array<Region>;
+export interface OrganizationRegionsGetListResponse {
+  /** HTTP status code. */
+  status?: number | undefined;
+  /** Unique id assigned to every request. UUIDv4 */
+  requestId?: string | undefined;
+  /** List of results. */
+  result: OrganizationRegionsGetListResponseResultList;
+  /** Maximum number of results returned in this page. */
+  limit?: number | undefined;
+  /** Cursor for the next page, to be sent as the `cursor` query parameter. Null on the last page. */
+  nextCursor?: string | null | undefined;
+}
 export interface UpdateByocInfrastructureCustomerAuthorizedAccessRequest {
   /** ID of the organization that owns the BYOC infrastructure. */
   organizationId: string;
@@ -438,8 +472,6 @@ export interface ByocRestrictedFacts {
   scraperEndpoint?: string | undefined;
   /** Install the monitoring components. Default true */
   enableMonitoring?: boolean | undefined;
-  /** Install the volume snapshot controller. Default true */
-  enableSnapshotController?: boolean | undefined;
   /** Install the ClickHouse autoscaler. Default false */
   enableAutoscaler?: boolean | undefined;
 }
@@ -535,8 +567,8 @@ export const getByocInfrastructure: API.OperationMethod<
   GetByocInfrastructureError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetByocInfrastructureRequest>,
-  output: __S(37, __c4, 5) as any as S.Schema<ByocInfrastructureDetails>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetByocInfrastructureRequest>,
+  output: __S(45, __c5, 5) as any as S.Schema<ByocInfrastructureDetails>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -553,8 +585,8 @@ export const getByocInfrastructureCustomerAuthorizedAccess: API.OperationMethod<
   GetByocInfrastructureCustomerAuthorizedAccessError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetByocInfrastructureCustomerAuthorizedAccessRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<ByocCustomerAuthorizedAccess>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetByocInfrastructureCustomerAuthorizedAccessRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ByocCustomerAuthorizedAccess>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -571,8 +603,8 @@ export const getByocInfrastructurePrivateEndpointConfig: API.OperationMethod<
   GetByocInfrastructurePrivateEndpointConfigError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetByocInfrastructurePrivateEndpointConfigRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<ByocInfrastructurePrivateEndpointConfig>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetByocInfrastructurePrivateEndpointConfigRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<ByocInfrastructurePrivateEndpointConfig>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -589,8 +621,8 @@ export const getByocInfrastructureProgress: API.OperationMethod<
   GetByocInfrastructureProgressError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetByocInfrastructureProgressRequest>,
-  output: __S(76, __c9, 4) as any as S.Schema<ByocInfrastructureProgress>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetByocInfrastructureProgressRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<ByocInfrastructureProgress>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -607,8 +639,8 @@ export const getByocInfrastructureTags: API.OperationMethod<
   GetByocInfrastructureTagsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetByocInfrastructureTagsRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<ByocInfrastructureTagsResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetByocInfrastructureTagsRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<ByocInfrastructureTagsResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -625,8 +657,8 @@ export const getOrganizationQuota: API.OperationMethod<
   GetOrganizationQuotaError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetOrganizationQuotaRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<OrganizationQuota>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetOrganizationQuotaRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<OrganizationQuota>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -643,8 +675,8 @@ export const listOrganizationPublicPreviews: API.OperationMethod<
   ListOrganizationPublicPreviewsError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<ListOrganizationPublicPreviewsRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<ListOrganizationPublicPreviewsResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<ListOrganizationPublicPreviewsRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<ListOrganizationPublicPreviewsResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -661,8 +693,8 @@ export const listOrganizationQuotas: API.OperationMethod<
   ListOrganizationQuotasError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ListOrganizationQuotasRequest>,
-  output: __S(130, __c16, 2) as any as S.Schema<ListOrganizationQuotasResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<ListOrganizationQuotasRequest>,
+  output: __S(138, __c17, 2) as any as S.Schema<ListOrganizationQuotasResponse>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -670,6 +702,35 @@ export const listOrganizationQuotas: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "ListOrganizationQuotas",
 }));
+
+export type OrganizationRegionsGetListError = ClickHouseCloudOpError;
+/** List regions **Disclaimer:** This beta endpoint is evolving; the API contract may change. <br /><br /> Returns the public regions and the private regions open to the organization, ordered by provider and ID, and whether each one takes new services from the organization. A BYOC service or a service restored from a backup can still be created in a region that has limited capacity. Results are capped at `limit` (default and maximum 100) per page. Pass the returned `nextCursor` as `cursor` to fetch the next page, repeating until it is null. */
+export const organizationRegionsGetList: API.PaginatedOperationMethod<
+  OrganizationRegionsGetListRequest,
+  OrganizationRegionsGetListResponse,
+  OrganizationRegionsGetListError,
+  ClickHouseCloudOpContext,
+  Region
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(8, __c1, 0) as any as S.Schema<OrganizationRegionsGetListRequest>,
+    output: __S(11, __c1, 3) as any as S.Schema<OrganizationRegionsGetListResponse>,
+    errors: [],
+    serviceErrors: ClickHouseCloudServiceErrors,
+    protocol: ClickHouseCloudPaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "OrganizationRegionsGetList",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "nextCursor",
+      items: "result",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type UpdateByocInfrastructureCustomerAuthorizedAccessError = ClickHouseCloudOpError;
 /** Update BYOC infrastructure customer-authorized access **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> Replaces the customer setting that controls when ClickHouse personnel may access the BYOC infrastructure. Allow access with `mode: always`, deny it with `mode: never`, or allow it for a single window with `mode: window`, `startTimestamp` and `durationSeconds`. Returns the stored setting together with the data plane verdict. */
@@ -680,11 +741,11 @@ export const updateByocInfrastructureCustomerAuthorizedAccess: API.OperationMeth
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8,
-    __c1,
+    16,
+    __c2,
     0,
   ) as any as S.Schema<UpdateByocInfrastructureCustomerAuthorizedAccessRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<ByocCustomerAuthorizedAccess>,
+  output: __S(64, __c8, 0) as any as S.Schema<ByocCustomerAuthorizedAccess>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -701,8 +762,8 @@ export const updateOrganizationPublicPreview: API.OperationMethod<
   UpdateOrganizationPublicPreviewError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateOrganizationPublicPreviewRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<PublicPreview>,
+  input: __S(24, __c3, 0) as any as S.Schema<UpdateOrganizationPublicPreviewRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<PublicPreview>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -719,8 +780,8 @@ export const validateByocInfrastructure: API.OperationMethod<
   ValidateByocInfrastructureError,
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26, __c3, 2) as any as S.Schema<ValidateByocInfrastructureRequest>,
-  output: __S(29, __c3, 5) as any as S.Schema<ByocInfrastructureValidation>,
+  input: __S(34, __c4, 2) as any as S.Schema<ValidateByocInfrastructureRequest>,
+  output: __S(37, __c4, 5) as any as S.Schema<ByocInfrastructureValidation>,
   errors: [FeatureUnavailable],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -751,11 +812,47 @@ function __c0(j: number): any {
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
           expiresAt: S.String,
+          enrollEndpoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "ByocInfrastructureEnrollmentToken" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/organizations/{organizationId}/regions", code: 200 }),
+        ),
+      ).annotate({ identifier: "OrganizationRegionsGetListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          provider: S.String,
+          name: S.String,
+          canCreateService: S.Boolean,
+        }),
+      ).annotate({ identifier: "Region" });
+    case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.Number),
+          requestId: S.optional(S.String),
+          result: __S(10, __c1, 2),
+          limit: S.optional(S.Number),
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "OrganizationRegionsGetListResponse" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -775,7 +872,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "UpdateByocInfrastructureCustomerAuthorizedAccessRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -793,7 +890,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationPublicPreviewRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -802,10 +899,10 @@ function __c3(j: number): any {
         S.Struct({
           clusterName: S.String,
           platformNodeGroup: S.optional(S.String),
-          availabilityZones: S.optional(__S(40, __c5, 0)),
+          availabilityZones: S.optional(__S(48, __c6, 0)),
           namespacePrefix: S.optional(S.String),
           executorRoleArn: S.optional(S.String),
-          nodeRoleArns: S.optional(__S(40, __c5, 0)),
+          nodeRoleArns: S.optional(__S(48, __c6, 0)),
           imageMode: S.String,
           imageRegistry: S.optional(S.String),
           dataBucket: S.String,
@@ -813,7 +910,6 @@ function __c3(j: number): any {
           storageRoleArn: S.String,
           scraperEndpoint: S.optional(S.String),
           enableMonitoring: S.optional(S.Boolean),
-          enableSnapshotController: S.optional(S.Boolean),
           enableAutoscaler: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ByocRestrictedFacts" });
@@ -823,19 +919,19 @@ function __c3(j: number): any {
           organizationId: S.String.pipe(T.Label()),
           regionId: S.String,
           accountId: S.String,
-          availabilityZoneSuffixes: S.optional(__S(24, __c3, 0)),
+          availabilityZoneSuffixes: S.optional(__S(32, __c4, 0)),
           vpcCidrRange: S.optional(S.String),
           externalId: S.optional(S.String),
           tenantId: S.optional(S.String),
           servicePrincipalClientId: S.optional(S.String),
           vpcId: S.optional(S.String),
-          privateSubnetIds: S.optional(__S(40, __c5, 0)),
-          publicSubnetIds: S.optional(__S(40, __c5, 0)),
-          gcpPodCidrRangeNames: S.optional(__S(40, __c5, 0)),
+          privateSubnetIds: S.optional(__S(48, __c6, 0)),
+          publicSubnetIds: S.optional(__S(48, __c6, 0)),
+          gcpPodCidrRangeNames: S.optional(__S(48, __c6, 0)),
           gcpSharedVpcHostProjectId: S.optional(S.String),
-          tags: S.optional(__S(88, __c11, 0)),
+          tags: S.optional(__S(96, __c12, 0)),
           accessModel: S.optional(S.String),
-          restrictedFacts: S.optional(__S(25, __c3, 1)),
+          restrictedFacts: S.optional(__S(33, __c4, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -855,7 +951,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "ByocInfrastructureValidationCheck" });
     case 4:
-      return S.Array(__S(27, __c3, 3));
+      return S.Array(__S(35, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -863,12 +959,12 @@ function __c3(j: number): any {
           allPassed: S.optional(S.Boolean),
           anyPassed: S.optional(S.Boolean),
           supported: S.optional(S.Boolean),
-          checks: S.optional(__S(28, __c3, 4)),
+          checks: S.optional(__S(36, __c4, 4)),
         }),
       ).annotate({ identifier: "ByocInfrastructureValidation" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -886,21 +982,20 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clusterName: S.optional(S.String),
-          platformNodeGroup: S.optional(S.String),
-          availabilityZones: S.optional(__S(40, __c5, 0)),
-          namespacePrefix: S.optional(S.String),
+          clusterName: S.String,
+          platformNodeGroup: S.String,
+          availabilityZones: S.optional(__S(48, __c6, 0)),
+          namespacePrefix: S.String,
           executorRoleArn: S.optional(S.String),
-          nodeRoleArns: S.optional(__S(40, __c5, 0)),
-          imageMode: S.optional(S.String),
+          nodeRoleArns: S.optional(__S(48, __c6, 0)),
+          imageMode: S.String,
           imageRegistry: S.optional(S.String),
           dataBucket: S.optional(S.String),
           backupBucket: S.optional(S.String),
           storageRoleArn: S.optional(S.String),
           scraperEndpoint: S.optional(S.String),
-          enableMonitoring: S.optional(S.Boolean),
-          enableSnapshotController: S.optional(S.Boolean),
-          enableAutoscaler: S.optional(S.Boolean),
+          enableMonitoring: S.Boolean,
+          enableAutoscaler: S.Boolean,
         }),
       ).annotate({ identifier: "ByocReportedRestrictedFacts" });
     case 2:
@@ -913,12 +1008,12 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "ByocConnectorComponent" });
     case 3:
-      return S.Array(__S(34, __c4, 2));
+      return S.Array(__S(42, __c5, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           lastHeartbeatAt: S.optional(S.String),
-          components: S.optional(__S(35, __c4, 3)),
+          components: S.optional(__S(43, __c5, 3)),
           platformState: S.optional(S.String),
           platformDetail: S.optional(S.String),
         }),
@@ -936,27 +1031,27 @@ function __c4(j: number): any {
           enablePrivateLoadBalancer: S.optional(S.Boolean),
           enablePublicLoadBalancer: S.optional(S.Boolean),
           vpcCidrRange: S.optional(S.String),
-          vpcAvailabilityZoneList: S.optional(__S(40, __c5, 0)),
+          vpcAvailabilityZoneList: S.optional(__S(48, __c6, 0)),
           isByoVpc: S.optional(S.Boolean),
           byoVpcId: S.optional(S.String),
-          byoVpcPrivateSubnetIds: S.optional(__S(40, __c5, 0)),
-          byoVpcPodCidrRangeNames: S.optional(__S(40, __c5, 0)),
+          byoVpcPrivateSubnetIds: S.optional(__S(48, __c6, 0)),
+          byoVpcPodCidrRangeNames: S.optional(__S(48, __c6, 0)),
           byoVpcSharedVpcHostProjectId: S.optional(S.String),
           gcpPscSubnetId: S.optional(S.String),
           accessModel: S.optional(S.String),
-          restrictedFacts: S.optional(__S(33, __c4, 1)),
-          connector: S.optional(__S(36, __c4, 4)),
+          restrictedFacts: S.optional(__S(41, __c5, 1)),
+          connector: S.optional(__S(44, __c5, 4)),
         }),
       ).annotate({ identifier: "ByocInfrastructureDetails" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -973,7 +1068,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetByocInfrastructureCustomerAuthorizedAccessRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -987,7 +1082,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ByocCustomerAuthorizedAccess" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1011,7 +1106,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ByocInfrastructurePrivateEndpointConfig" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1027,7 +1122,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "GetByocInfrastructureProgressRequest" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(74, __c9, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(82, __c10, 2)));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1035,23 +1130,23 @@ function __c9(j: number): any {
           status: S.optional(S.String),
           updatedAt: S.optional(S.String),
           message: S.optional(S.String),
-          subStages: S.optional(__S(73, __c9, 1)),
+          subStages: S.optional(__S(81, __c10, 1)),
         }),
       ).annotate({ identifier: "ByocInfrastructureProgressStage" });
     case 3:
-      return S.Array(__S(74, __c9, 2));
+      return S.Array(__S(82, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           status: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          stages: S.optional(__S(75, __c9, 3)),
+          stages: S.optional(__S(83, __c10, 3)),
         }),
       ).annotate({ identifier: "ByocInfrastructureProgress" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1069,18 +1164,18 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tags: __S(88, __c11, 0),
+          tags: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "ByocInfrastructureTagsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1097,7 +1192,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetOrganizationQuotaRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1113,7 +1208,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "OrganizationQuota" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1124,14 +1219,14 @@ function __c14(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationPublicPreviewsRequest" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(128, __c16, 0));
     case 2:
-      return S.suspend(() => __S(113, __c14, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(121, __c15, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListOrganizationPublicPreviewsResponse",
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1146,7 +1241,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "PublicPreview" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1157,9 +1252,9 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationQuotasRequest" });
     case 1:
-      return S.Array(__S(104, __c13, 0));
+      return S.Array(__S(112, __c14, 0));
     case 2:
-      return S.suspend(() => __S(129, __c16, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(137, __c17, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListOrganizationQuotasResponse",
       });
   }
